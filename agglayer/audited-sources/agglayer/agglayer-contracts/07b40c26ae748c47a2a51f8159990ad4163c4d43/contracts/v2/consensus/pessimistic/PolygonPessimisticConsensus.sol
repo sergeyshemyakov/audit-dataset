@@ -1,13 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0
 pragma solidity 0.8.28;
 
-import "../../lib/PolygonConsensusBase.sol";
 import "../../interfaces/IPolygonPessimisticConsensus.sol";
+import "../../lib/PolygonConsensusBase.sol";
 
-contract PolygonPessimisticConsensus is
-    PolygonConsensusBase,
-    IPolygonPessimisticConsensus
-{
+contract PolygonPessimisticConsensus is PolygonConsensusBase, IPolygonPessimisticConsensus {
     uint32 public constant CONSENSUS_TYPE = 0;
 
     /**
@@ -21,14 +18,7 @@ contract PolygonPessimisticConsensus is
         IERC20Upgradeable _pol,
         IPolygonZkEVMBridgeV2 _bridgeAddress,
         PolygonRollupManager _rollupManager
-    )
-        PolygonConsensusBase(
-            _globalExitRootManager,
-            _pol,
-            _bridgeAddress,
-            _rollupManager
-        )
-    {}
+    ) PolygonConsensusBase(_globalExitRootManager, _pol, _bridgeAddress, _rollupManager) {}
 
     /**
      * Note Return the necessary consensus information for the proof hashed

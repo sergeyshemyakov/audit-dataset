@@ -78,7 +78,8 @@ library RLPReader {
             // We don't need to check itemCount < out.length explicitly because Solidity already
             // handles this check on our behalf, we'd just be wasting gas.
             out_[itemCount] = RLPItem({
-                length: itemLength + itemOffset, ptr: MemoryPointer.wrap(MemoryPointer.unwrap(_in.ptr) + offset)
+                length: itemLength + itemOffset,
+                ptr: MemoryPointer.wrap(MemoryPointer.unwrap(_in.ptr) + offset)
             });
 
             itemCount += 1;

@@ -45,7 +45,7 @@ import "../public/PublicInputOffsets.sol";
  *   `applicationData`, described below, masked to 250 bits.
  *
  *   The `applicationData` holds the following information:
- *   | 1. The ID of the current batch for which the operator is submitting the update. 
+ *   | 1. The ID of the current batch for which the operator is submitting the update.
  *   | 2. The expected ID of the last batch accepted on chain. This allows the operator submitting
  *   |    state updates to ensure the same batch order is accepted on-chain as was intended by the
  *   |    operator in the event that more than one valid update may have been generated based on

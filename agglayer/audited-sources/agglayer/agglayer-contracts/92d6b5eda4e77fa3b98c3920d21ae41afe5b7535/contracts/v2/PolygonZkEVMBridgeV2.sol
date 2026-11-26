@@ -2,27 +2,29 @@
 
 pragma solidity 0.8.28;
 
-import "./lib/DepositContractV2.sol";
-import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import "../interfaces/IBasePolygonZkEVMGlobalExitRoot.sol";
 import "../interfaces/IBridgeMessageReceiver.sol";
-import "./interfaces/IPolygonZkEVMBridgeV2.sol";
+
 import "../lib/EmergencyManager.sol";
 import "../lib/GlobalExitRootLib.sol";
-import "./lib/BytecodeStorer.sol";
-import {ITokenWrappedBridgeUpgradeable, TokenWrappedBridgeUpgradeable, IERC20Metadata} from "./lib/TokenWrappedBridgeUpgradeable.sol";
-import {ERC1967Utils} from "@openzeppelin/contracts5/proxy/ERC1967/ERC1967Utils.sol";
+import "./interfaces/IPolygonZkEVMBridgeV2.sol";
+
 import {IProxyAdmin} from "./interfaces/IProxyAdmin.sol";
+import "./lib/BytecodeStorer.sol";
+import "./lib/DepositContractV2.sol";
+import {
+    IERC20Metadata,
+    ITokenWrappedBridgeUpgradeable,
+    TokenWrappedBridgeUpgradeable
+} from "./lib/TokenWrappedBridgeUpgradeable.sol";
+import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
+import {ERC1967Utils} from "@openzeppelin/contracts5/proxy/ERC1967/ERC1967Utils.sol";
 
 /**
  * PolygonZkEVMBridge that will be deployed on Ethereum and all Polygon rollups
  * Contract responsible to manage the token interactions with other networks
  */
-contract PolygonZkEVMBridgeV2 is
-    DepositContractV2,
-    EmergencyManager,
-    IPolygonZkEVMBridgeV2
-{
+contract PolygonZkEVMBridgeV2 is DepositContractV2, EmergencyManager, IPolygonZkEVMBridgeV2 {
     using SafeERC20 for ITokenWrappedBridgeUpgradeable;
 
     // Wrapped Token information struct
@@ -137,21 +139,14 @@ contract PolygonZkEVMBridgeV2 is
      * @dev Emitted when a claim is done from another network
      */
     event ClaimEvent(
-        uint256 globalIndex,
-        uint32 originNetwork,
-        address originAddress,
-        address destinationAddress,
-        uint256 amount
+        uint256 globalIndex, uint32 originNetwork, address originAddress, address destinationAddress, uint256 amount
     );
 
     /**
      * @dev Emitted when a new wrapped token is created
      */
     event NewWrappedToken(
-        uint32 originNetwork,
-        address originTokenAddress,
-        address wrappedTokenAddress,
-        bytes metadata
+        uint32 originNetwork, address originTokenAddress, address wrappedTokenAddress, bytes metadata
     );
 
     /**
@@ -159,20 +154,14 @@ contract PolygonZkEVMBridgeV2 is
      * @param oldProxiedTokensManager The previous ProxiedTokensManager.
      * @param newProxiedTokensManager The new ProxiedTokensManager.
      */
-    event AcceptProxiedTokensManagerRole(
-        address oldProxiedTokensManager,
-        address newProxiedTokensManager
-    );
+    event AcceptProxiedTokensManagerRole(address oldProxiedTokensManager, address newProxiedTokensManager);
 
     /**
      * @notice Emitted when the proxiedTokensManager starts the two-step transfer role setting a new pending proxiedTokensManager.
      * @param currentProxiedTokensManager The current proxiedTokensManager.
      * @param newProxiedTokensManager The new pending proxiedTokensManager.
      */
-    event TransferProxiedTokensManagerRole(
-        address currentProxiedTokensManager,
-        address newProxiedTokensManager
-    );
+    event TransferProxiedTokensManagerRole(address currentProxiedTokensManager, address newProxiedTokensManager);
 
     /// @dev Modifier to retrieve initializer version value previous on using the reinitializer modifier, its used in the initialize function.
     modifier getInitializedVersion() {
@@ -189,9 +178,7 @@ contract PolygonZkEVMBridgeV2 is
 
         // Deploy the implementation of the wrapped token contract
         /// @dev its the address where proxy wrapped tokens with deterministic address will point
-        wrappedTokenBridgeImplementation = address(
-            new TokenWrappedBridgeUpgradeable()
-        );
+        wrappedTokenBridgeImplementation = address(new TokenWrappedBridgeUpgradeable());
         // Disable initializers on the implementation following the best practices
         _disableInitializers();
     }
@@ -253,12 +240,7 @@ contract PolygonZkEVMBridgeV2 is
     /**
      * @notice initializer to set PolygonTimelock as proxiedTokensManager
      */
-    function initialize()
-        public
-        virtual
-        getInitializedVersion
-        reinitializer(2)
-    {
+    function initialize() public virtual getInitializedVersion reinitializer(2) {
         if (_initializerVersion == 0) {
             revert InvalidInitializeFunction();
         }
@@ -284,10 +266,7 @@ contract PolygonZkEVMBridgeV2 is
         // Retrieve owner from proxyAdmin and set it as proxiedTokensManager
         proxiedTokensManager = IProxyAdmin(proxyAdmin).owner();
 
-        require(
-            proxiedTokensManager != address(0),
-            InvalidZeroProxyAdminOwner(proxyAdmin)
-        );
+        require(proxiedTokensManager != address(0), InvalidZeroProxyAdminOwner(proxyAdmin));
 
         emit AcceptProxiedTokensManagerRole(address(0), proxiedTokensManager);
     }
@@ -348,44 +327,26 @@ contract PolygonZkEVMBridgeV2 is
                 // Burn tokens
                 /// @dev in case this function is called from a sovereign bridge that has remapped wethToken with a non-standard token,
                 /// we have to add to the leaf the amount received to the bridge, not the amount sent
-                leafAmount = _bridgeWrappedAsset(
-                    ITokenWrappedBridgeUpgradeable(token),
-                    amount
-                );
+                leafAmount = _bridgeWrappedAsset(ITokenWrappedBridgeUpgradeable(token), amount);
 
                 // Both origin network and originTokenAddress will be 0
                 // Metadata will be empty
             } else {
-                TokenInformation memory tokenInfo = wrappedTokenToTokenInfo[
-                    token
-                ];
+                TokenInformation memory tokenInfo = wrappedTokenToTokenInfo[token];
 
-                if (
-                    tokenInfo.originTokenAddress != address(0) ||
-                    tokenInfo.originNetwork != _MAINNET_NETWORK_ID
-                ) {
+                if (tokenInfo.originTokenAddress != address(0) || tokenInfo.originNetwork != _MAINNET_NETWORK_ID) {
                     // The token is a wrapped token from another network
                     /// @dev in case this function is called from a sovereign bridge that has remapped the token with a non-standard token,
                     /// we have to add to the leaf the amount received to the bridge, not the amount sent
-                    leafAmount = _bridgeWrappedAsset(
-                        ITokenWrappedBridgeUpgradeable(token),
-                        amount
-                    );
+                    leafAmount = _bridgeWrappedAsset(ITokenWrappedBridgeUpgradeable(token), amount);
 
                     originTokenAddress = tokenInfo.originTokenAddress;
                     originNetwork = tokenInfo.originNetwork;
                 } else {
                     // In order to support fee tokens check the amount received, not the transferred
-                    uint256 balanceBefore = ITokenWrappedBridgeUpgradeable(
-                        token
-                    ).balanceOf(address(this));
-                    ITokenWrappedBridgeUpgradeable(token).safeTransferFrom(
-                        msg.sender,
-                        address(this),
-                        amount
-                    );
-                    uint256 balanceAfter = ITokenWrappedBridgeUpgradeable(token)
-                        .balanceOf(address(this));
+                    uint256 balanceBefore = ITokenWrappedBridgeUpgradeable(token).balanceOf(address(this));
+                    ITokenWrappedBridgeUpgradeable(token).safeTransferFrom(msg.sender, address(this), amount);
+                    uint256 balanceAfter = ITokenWrappedBridgeUpgradeable(token).balanceOf(address(this));
 
                     // Override leafAmount with the received amount
                     leafAmount = balanceAfter - balanceBefore;
@@ -444,13 +405,7 @@ contract PolygonZkEVMBridgeV2 is
             revert NoValueInMessagesOnGasTokenNetworks();
         }
 
-        _bridgeMessage(
-            destinationNetwork,
-            destinationAddress,
-            msg.value,
-            forceUpdateGlobalExitRoot,
-            metadata
-        );
+        _bridgeMessage(destinationNetwork, destinationAddress, msg.value, forceUpdateGlobalExitRoot, metadata);
     }
 
     /**
@@ -479,13 +434,7 @@ contract PolygonZkEVMBridgeV2 is
         /// we have to add to the leaf the amount received to the bridge, not the amount sent
         uint256 leafAmount = _bridgeWrappedAsset(WETHToken, amountWETH);
 
-        _bridgeMessage(
-            destinationNetwork,
-            destinationAddress,
-            leafAmount,
-            forceUpdateGlobalExitRoot,
-            metadata
-        );
+        _bridgeMessage(destinationNetwork, destinationAddress, leafAmount, forceUpdateGlobalExitRoot, metadata);
     }
 
     /**
@@ -587,25 +536,14 @@ contract PolygonZkEVMBridgeV2 is
             keccak256(metadata)
         );
 
-        emit ClaimEvent(
-            globalIndex,
-            originNetwork,
-            originTokenAddress,
-            destinationAddress,
-            amount
-        );
+        emit ClaimEvent(globalIndex, originNetwork, originTokenAddress, destinationAddress, amount);
 
         // Transfer funds
-        if (
-            originTokenAddress == address(0) &&
-            originNetwork == _MAINNET_NETWORK_ID
-        ) {
+        if (originTokenAddress == address(0) && originNetwork == _MAINNET_NETWORK_ID) {
             if (address(WETHToken) == address(0)) {
                 // Ether is the native token
                 /* solhint-disable avoid-low-level-calls */
-                (bool success, ) = destinationAddress.call{value: amount}(
-                    new bytes(0)
-                );
+                (bool success,) = destinationAddress.call{value: amount}(new bytes(0));
                 if (!success) {
                     revert EtherTransferFailed();
                 }
@@ -615,15 +553,10 @@ contract PolygonZkEVMBridgeV2 is
             }
         } else {
             // Check if it's gas token
-            if (
-                originTokenAddress == gasTokenAddress &&
-                gasTokenNetwork == originNetwork
-            ) {
+            if (originTokenAddress == gasTokenAddress && gasTokenNetwork == originNetwork) {
                 // Transfer gas token
                 /* solhint-disable avoid-low-level-calls */
-                (bool success, ) = destinationAddress.call{value: amount}(
-                    new bytes(0)
-                );
+                (bool success,) = destinationAddress.call{value: amount}(new bytes(0));
                 if (!success) {
                     revert EtherTransferFailed();
                 }
@@ -631,56 +564,32 @@ contract PolygonZkEVMBridgeV2 is
                 // Transfer tokens
                 if (originNetwork == networkID) {
                     // The token is an ERC20 from this network
-                    ITokenWrappedBridgeUpgradeable(originTokenAddress)
-                        .safeTransfer(destinationAddress, amount);
+                    ITokenWrappedBridgeUpgradeable(originTokenAddress).safeTransfer(destinationAddress, amount);
                 } else {
                     // The tokens is not from this network
                     // Create a wrapper for the token if not exist yet
-                    bytes32 tokenInfoHash = keccak256(
-                        abi.encodePacked(originNetwork, originTokenAddress)
-                    );
-                    address wrappedToken = tokenInfoToWrappedToken[
-                        tokenInfoHash
-                    ];
+                    bytes32 tokenInfoHash = keccak256(abi.encodePacked(originNetwork, originTokenAddress));
+                    address wrappedToken = tokenInfoToWrappedToken[tokenInfoHash];
 
                     if (wrappedToken == address(0)) {
                         // Get ERC20 metadata
 
                         // Create a new wrapped erc20 using create2
-                        ITokenWrappedBridgeUpgradeable newWrappedToken = _deployWrappedToken(
-                                tokenInfoHash,
-                                metadata
-                            );
+                        ITokenWrappedBridgeUpgradeable newWrappedToken = _deployWrappedToken(tokenInfoHash, metadata);
 
                         // Mint tokens for the destination address
-                        _claimWrappedAsset(
-                            newWrappedToken,
-                            destinationAddress,
-                            amount
-                        );
+                        _claimWrappedAsset(newWrappedToken, destinationAddress, amount);
 
                         // Create mappings
-                        tokenInfoToWrappedToken[tokenInfoHash] = address(
-                            newWrappedToken
-                        );
+                        tokenInfoToWrappedToken[tokenInfoHash] = address(newWrappedToken);
 
-                        wrappedTokenToTokenInfo[
-                            address(newWrappedToken)
-                        ] = TokenInformation(originNetwork, originTokenAddress);
+                        wrappedTokenToTokenInfo[address(newWrappedToken)] =
+                            TokenInformation(originNetwork, originTokenAddress);
 
-                        emit NewWrappedToken(
-                            originNetwork,
-                            originTokenAddress,
-                            address(newWrappedToken),
-                            metadata
-                        );
+                        emit NewWrappedToken(originNetwork, originTokenAddress, address(newWrappedToken), metadata);
                     } else {
                         // Use the existing wrapped erc20
-                        _claimWrappedAsset(
-                            ITokenWrappedBridgeUpgradeable(wrappedToken),
-                            destinationAddress,
-                            amount
-                        );
+                        _claimWrappedAsset(ITokenWrappedBridgeUpgradeable(wrappedToken), destinationAddress, amount);
                     }
                 }
             }
@@ -747,13 +656,7 @@ contract PolygonZkEVMBridgeV2 is
             keccak256(metadata)
         );
 
-        emit ClaimEvent(
-            globalIndex,
-            originNetwork,
-            originAddress,
-            destinationAddress,
-            amount
-        );
+        emit ClaimEvent(globalIndex, originNetwork, originAddress, destinationAddress, amount);
 
         // Execute message
         bool success;
@@ -761,11 +664,8 @@ contract PolygonZkEVMBridgeV2 is
             // Native token is ether
             // Transfer ether
             /* solhint-disable avoid-low-level-calls */
-            (success, ) = destinationAddress.call{value: amount}(
-                abi.encodeCall(
-                    IBridgeMessageReceiver.onMessageReceived,
-                    (originAddress, originNetwork, metadata)
-                )
+            (success,) = destinationAddress.call{value: amount}(
+                abi.encodeCall(IBridgeMessageReceiver.onMessageReceived, (originAddress, originNetwork, metadata))
             );
         } else {
             // Mint wETH tokens
@@ -773,11 +673,8 @@ contract PolygonZkEVMBridgeV2 is
 
             // Execute message
             /* solhint-disable avoid-low-level-calls */
-            (success, ) = destinationAddress.call(
-                abi.encodeCall(
-                    IBridgeMessageReceiver.onMessageReceived,
-                    (originAddress, originNetwork, metadata)
-                )
+            (success,) = destinationAddress.call(
+                abi.encodeCall(IBridgeMessageReceiver.onMessageReceived, (originAddress, originNetwork, metadata))
             );
         }
 
@@ -822,13 +719,7 @@ contract PolygonZkEVMBridgeV2 is
             mainnetExitRoot,
             rollupExitRoot,
             getLeafValue(
-                leafType,
-                originNetwork,
-                originAddress,
-                destinationNetwork,
-                destinationAddress,
-                amount,
-                metadataHash
+                leafType, originNetwork, originAddress, destinationNetwork, destinationAddress, amount, metadataHash
             )
         );
     }
@@ -838,19 +729,13 @@ contract PolygonZkEVMBridgeV2 is
      * @param originNetwork Origin network
      * @param originTokenAddress Origin token address, address of the token at the origin network.
      */
-    function getTokenWrappedAddress(
-        uint32 originNetwork,
-        address originTokenAddress
-    ) external view returns (address) {
-        return
-            tokenInfoToWrappedToken[
-                keccak256(abi.encodePacked(originNetwork, originTokenAddress))
-            ];
+    function getTokenWrappedAddress(uint32 originNetwork, address originTokenAddress) external view returns (address) {
+        return tokenInfoToWrappedToken[keccak256(abi.encodePacked(originNetwork, originTokenAddress))];
     }
 
     /**
      * @notice Function to activate the emergency state
-     " Only can be called by the Polygon ZK-EVM in extreme situations
+     *  " Only can be called by the Polygon ZK-EVM in extreme situations
      */
     function activateEmergencyState() external virtual onlyRollupManager {
         _activateEmergencyState();
@@ -858,7 +743,7 @@ contract PolygonZkEVMBridgeV2 is
 
     /**
      * @notice Function to deactivate the emergency state
-     " Only can be called by the Polygon ZK-EVM
+     *  " Only can be called by the Polygon ZK-EVM
      */
     function deactivateEmergencyState() external virtual onlyRollupManager {
         _deactivateEmergencyState();
@@ -885,13 +770,7 @@ contract PolygonZkEVMBridgeV2 is
     ) internal virtual {
         _addLeaf(
             getLeafValue(
-                leafType,
-                originNetwork,
-                originAddress,
-                destinationNetwork,
-                destinationAddress,
-                amount,
-                metadataHash
+                leafType, originNetwork, originAddress, destinationNetwork, destinationAddress, amount, metadataHash
             )
         );
     }
@@ -915,13 +794,9 @@ contract PolygonZkEVMBridgeV2 is
     ) internal virtual {
         // Check blockhash where the global exit root was set
         // Note that previous timestamps were set, since in only checked if != 0 it's ok
-        uint256 blockHashGlobalExitRoot = globalExitRootManager
-            .globalExitRootMap(
-                GlobalExitRootLib.calculateGlobalExitRoot(
-                    mainnetExitRoot,
-                    rollupExitRoot
-                )
-            );
+        uint256 blockHashGlobalExitRoot = globalExitRootManager.globalExitRootMap(
+            GlobalExitRootLib.calculateGlobalExitRoot(mainnetExitRoot, rollupExitRoot)
+        );
 
         // check that this global exit root exist
         if (blockHashGlobalExitRoot == 0) {
@@ -939,20 +814,10 @@ contract PolygonZkEVMBridgeV2 is
             leafIndex = uint32(globalIndex);
 
             // Reconstruct global index to assert that all unused bits are 0
-            require(
-                _GLOBAL_INDEX_MAINNET_FLAG + uint256(leafIndex) == globalIndex,
-                InvalidGlobalIndex()
-            );
+            require(_GLOBAL_INDEX_MAINNET_FLAG + uint256(leafIndex) == globalIndex, InvalidGlobalIndex());
 
             // Verify merkle proof
-            if (
-                !verifyMerkleProof(
-                    leafValue,
-                    smtProofLocalExitRoot,
-                    leafIndex,
-                    mainnetExitRoot
-                )
-            ) {
+            if (!verifyMerkleProof(leafValue, smtProofLocalExitRoot, leafIndex, mainnetExitRoot)) {
                 revert InvalidSmtProof();
             }
         } else {
@@ -964,11 +829,7 @@ contract PolygonZkEVMBridgeV2 is
             leafIndex = uint32(globalIndex);
 
             // Reconstruct global index to assert that all unused bits are 0
-            require(
-                (uint256(indexRollup) << uint256(32)) + uint256(leafIndex) ==
-                    globalIndex,
-                InvalidGlobalIndex()
-            );
+            require((uint256(indexRollup) << uint256(32)) + uint256(leafIndex) == globalIndex, InvalidGlobalIndex());
 
             // Verify merkle proof against rollup exit root
             if (
@@ -992,23 +853,14 @@ contract PolygonZkEVMBridgeV2 is
      * @param leafIndex Index
      * @param sourceBridgeNetwork Origin network
      */
-    function isClaimed(
-        uint32 leafIndex,
-        uint32 sourceBridgeNetwork
-    ) external view virtual returns (bool) {
+    function isClaimed(uint32 leafIndex, uint32 sourceBridgeNetwork) external view virtual returns (bool) {
         uint256 globalIndex;
 
         // For consistency with the previous set nullifiers
-        if (
-            networkID == _MAINNET_NETWORK_ID &&
-            sourceBridgeNetwork == _ZKEVM_NETWORK_ID
-        ) {
+        if (networkID == _MAINNET_NETWORK_ID && sourceBridgeNetwork == _ZKEVM_NETWORK_ID) {
             globalIndex = uint256(leafIndex);
         } else {
-            globalIndex =
-                uint256(leafIndex) +
-                uint256(sourceBridgeNetwork) *
-                _MAX_LEAFS_PER_NETWORK;
+            globalIndex = uint256(leafIndex) + uint256(sourceBridgeNetwork) * _MAX_LEAFS_PER_NETWORK;
         }
         (uint256 wordPos, uint256 bitPos) = _bitmapPositions(globalIndex);
         uint256 mask = (1 << bitPos);
@@ -1020,23 +872,14 @@ contract PolygonZkEVMBridgeV2 is
      * @param leafIndex Index
      * @param sourceBridgeNetwork Origin network
      */
-    function _setAndCheckClaimed(
-        uint32 leafIndex,
-        uint32 sourceBridgeNetwork
-    ) internal virtual {
+    function _setAndCheckClaimed(uint32 leafIndex, uint32 sourceBridgeNetwork) internal virtual {
         uint256 globalIndex;
 
         // For consistency with the previous set nullifiers
-        if (
-            networkID == _MAINNET_NETWORK_ID &&
-            sourceBridgeNetwork == _ZKEVM_NETWORK_ID
-        ) {
+        if (networkID == _MAINNET_NETWORK_ID && sourceBridgeNetwork == _ZKEVM_NETWORK_ID) {
             globalIndex = uint256(leafIndex);
         } else {
-            globalIndex =
-                uint256(leafIndex) +
-                uint256(sourceBridgeNetwork) *
-                _MAX_LEAFS_PER_NETWORK;
+            globalIndex = uint256(leafIndex) + uint256(sourceBridgeNetwork) * _MAX_LEAFS_PER_NETWORK;
         }
         (uint256 wordPos, uint256 bitPos) = _bitmapPositions(globalIndex);
         uint256 mask = 1 << bitPos;
@@ -1055,36 +898,25 @@ contract PolygonZkEVMBridgeV2 is
      * This is a two step process, the pending ProxiedTokensManager must accepted to finalize the process
      * @param newProxiedTokensManager Address of the new pending ProxiedTokensManager
      */
-    function transferProxiedTokensManagerRole(
-        address newProxiedTokensManager
-    ) external {
+    function transferProxiedTokensManagerRole(address newProxiedTokensManager) external {
         require(msg.sender == proxiedTokensManager, OnlyProxiedTokensManager());
 
         pendingProxiedTokensManager = newProxiedTokensManager;
 
-        emit TransferProxiedTokensManagerRole(
-            proxiedTokensManager,
-            newProxiedTokensManager
-        );
+        emit TransferProxiedTokensManagerRole(proxiedTokensManager, newProxiedTokensManager);
     }
 
     /**
      * @notice Allow the current pending ProxiedTokensManager to accept the ProxiedTokensManager role
      */
     function acceptProxiedTokensManagerRole() external {
-        require(
-            msg.sender == pendingProxiedTokensManager,
-            OnlyPendingProxiedTokensManager()
-        );
+        require(msg.sender == pendingProxiedTokensManager, OnlyPendingProxiedTokensManager());
 
         address oldProxiedTokensManager = proxiedTokensManager;
         proxiedTokensManager = pendingProxiedTokensManager;
         delete pendingProxiedTokensManager;
 
-        emit AcceptProxiedTokensManagerRole(
-            oldProxiedTokensManager,
-            proxiedTokensManager
-        );
+        emit AcceptProxiedTokensManagerRole(oldProxiedTokensManager, proxiedTokensManager);
     }
 
     /**
@@ -1111,10 +943,11 @@ contract PolygonZkEVMBridgeV2 is
      * @param amount Amount of tokens
      * @return Amount of tokens that must be added to the leaf after the bridge operation
      */
-    function _bridgeWrappedAsset(
-        ITokenWrappedBridgeUpgradeable tokenWrapped,
-        uint256 amount
-    ) internal virtual returns (uint256) {
+    function _bridgeWrappedAsset(ITokenWrappedBridgeUpgradeable tokenWrapped, uint256 amount)
+        internal
+        virtual
+        returns (uint256)
+    {
         // Burn tokens
         tokenWrapped.burn(msg.sender, amount);
         return amount;
@@ -1127,11 +960,10 @@ contract PolygonZkEVMBridgeV2 is
      * @param destinationAddress Minted token receiver
      * @param amount Amount of tokens
      */
-    function _claimWrappedAsset(
-        ITokenWrappedBridgeUpgradeable tokenWrapped,
-        address destinationAddress,
-        uint256 amount
-    ) internal virtual {
+    function _claimWrappedAsset(ITokenWrappedBridgeUpgradeable tokenWrapped, address destinationAddress, uint256 amount)
+        internal
+        virtual
+    {
         // Mint tokens
         tokenWrapped.mint(destinationAddress, amount);
     }
@@ -1140,41 +972,21 @@ contract PolygonZkEVMBridgeV2 is
      * @notice Function decode an index into a wordPos and bitPos
      * @param index Index
      */
-    function _bitmapPositions(
-        uint256 index
-    ) internal pure returns (uint256 wordPos, uint256 bitPos) {
+    function _bitmapPositions(uint256 index) internal pure returns (uint256 wordPos, uint256 bitPos) {
         wordPos = uint248(index >> 8);
         bitPos = uint8(index);
     }
 
     /**
      * @notice Function to call token permit method of extended ERC20
-     + @param token ERC20 token address
+     *  + @param token ERC20 token address
      * @param permitData Raw data of the call `permit` of the token
      */
     function _permit(address token, bytes calldata permitData) internal {
         bytes4 sig = bytes4(permitData[:4]);
         if (sig == _PERMIT_SIGNATURE) {
-            (
-                address owner,
-                address spender,
-                uint256 value,
-                uint256 deadline,
-                uint8 v,
-                bytes32 r,
-                bytes32 s
-            ) = abi.decode(
-                    permitData[4:],
-                    (
-                        address,
-                        address,
-                        uint256,
-                        uint256,
-                        uint8,
-                        bytes32,
-                        bytes32
-                    )
-                );
+            (address owner, address spender, uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) =
+                abi.decode(permitData[4:], (address, address, uint256, uint256, uint8, bytes32, bytes32));
             if (owner != msg.sender) {
                 revert NotValidOwner();
             }
@@ -1192,18 +1004,7 @@ contract PolygonZkEVMBridgeV2 is
             // the following transferFrom should be fail. This prevents DoS attacks from using a signature
             // before the smart contract call
             /* solhint-disable avoid-low-level-calls */
-            address(token).call(
-                abi.encodeWithSelector(
-                    _PERMIT_SIGNATURE,
-                    owner,
-                    spender,
-                    value,
-                    deadline,
-                    v,
-                    r,
-                    s
-                )
-            );
+            address(token).call(abi.encodeWithSelector(_PERMIT_SIGNATURE, owner, spender, value, deadline, v, r, s));
         } else {
             if (sig != _PERMIT_SIGNATURE_DAI) {
                 revert NotValidSignature();
@@ -1218,19 +1019,7 @@ contract PolygonZkEVMBridgeV2 is
                 uint8 v,
                 bytes32 r,
                 bytes32 s
-            ) = abi.decode(
-                    permitData[4:],
-                    (
-                        address,
-                        address,
-                        uint256,
-                        uint256,
-                        bool,
-                        uint8,
-                        bytes32,
-                        bytes32
-                    )
-                );
+            ) = abi.decode(permitData[4:], (address, address, uint256, uint256, bool, uint8, bytes32, bytes32));
 
             if (holder != msg.sender) {
                 revert NotValidOwner();
@@ -1245,17 +1034,7 @@ contract PolygonZkEVMBridgeV2 is
             // before the smart contract call
             /* solhint-disable avoid-low-level-calls */
             address(token).call(
-                abi.encodeWithSelector(
-                    _PERMIT_SIGNATURE_DAI,
-                    holder,
-                    spender,
-                    nonce,
-                    expiry,
-                    allowed,
-                    v,
-                    r,
-                    s
-                )
+                abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s)
             );
         }
     }
@@ -1266,37 +1045,28 @@ contract PolygonZkEVMBridgeV2 is
      * tokenInfoHash will be used as salt for all wrapped except for bridge native WETH, that will be bytes32(0)
      * @param initializationArgs Encoded constructor args for the wrapped token
      */
-    function _deployWrappedToken(
-        bytes32 salt,
-        bytes memory initializationArgs
-    ) internal returns (ITokenWrappedBridgeUpgradeable newWrappedTokenProxy) {
+    function _deployWrappedToken(bytes32 salt, bytes memory initializationArgs)
+        internal
+        returns (ITokenWrappedBridgeUpgradeable newWrappedTokenProxy)
+    {
         /// @dev A bytecode stored on chain is used to deploy the proxy in a way that ALWAYS it's used the same
         /// bytecode, therefore the proxy addresses are the same in all chains as they are deployed deterministically with same init bytecode
         /// @dev there is no constructor args as the implementation address + owner of the proxied are set at constructor level and taken from the bridge itself
-        bytes memory proxyInitBytecode = abi.encodePacked(
-            INIT_BYTECODE_TRANSPARENT_PROXY()
-        );
+        bytes memory proxyInitBytecode = abi.encodePacked(INIT_BYTECODE_TRANSPARENT_PROXY());
 
         // Deploy wrapped token proxy
         /// @solidity memory-safe-assembly
         assembly {
-            newWrappedTokenProxy := create2(
-                0,
-                add(proxyInitBytecode, 0x20),
-                mload(proxyInitBytecode),
-                salt
-            )
+            newWrappedTokenProxy := create2(0, add(proxyInitBytecode, 0x20), mload(proxyInitBytecode), salt)
         }
-        if (address(newWrappedTokenProxy) == address(0))
+        if (address(newWrappedTokenProxy) == address(0)) {
             revert FailedProxyDeployment();
+        }
 
         // Initialize the wrapped token
-        (string memory name, string memory symbol, uint8 decimals) = abi.decode(
-            initializationArgs,
-            (string, string, uint8)
-        );
-        ITokenWrappedBridgeUpgradeable(address(newWrappedTokenProxy))
-            .initialize(name, symbol, decimals);
+        (string memory name, string memory symbol, uint8 decimals) =
+            abi.decode(initializationArgs, (string, string, uint8));
+        ITokenWrappedBridgeUpgradeable(address(newWrappedTokenProxy)).initialize(name, symbol, decimals);
     }
 
     /**
@@ -1307,11 +1077,7 @@ contract PolygonZkEVMBridgeV2 is
     }
 
     /// @notice This function is used to get the implementation address of the wrapped token bridge
-    function getWrappedTokenBridgeImplementation()
-        external
-        view
-        returns (address)
-    {
+    function getWrappedTokenBridgeImplementation() external view returns (address) {
         return wrappedTokenBridgeImplementation;
     }
 
@@ -1321,9 +1087,7 @@ contract PolygonZkEVMBridgeV2 is
      * @param token The address of the ERC-20 token contract
      */
     function _safeSymbol(address token) internal view returns (string memory) {
-        (bool success, bytes memory data) = address(token).staticcall(
-            abi.encodeCall(IERC20Metadata.symbol, ())
-        );
+        (bool success, bytes memory data) = address(token).staticcall(abi.encodeCall(IERC20Metadata.symbol, ()));
         return success ? _returnDataToString(data) : "NO_SYMBOL";
     }
 
@@ -1332,9 +1096,7 @@ contract PolygonZkEVMBridgeV2 is
      * @param token The address of the ERC-20 token contract.
      */
     function _safeName(address token) internal view returns (string memory) {
-        (bool success, bytes memory data) = address(token).staticcall(
-            abi.encodeCall(IERC20Metadata.name, ())
-        );
+        (bool success, bytes memory data) = address(token).staticcall(abi.encodeCall(IERC20Metadata.name, ()));
         return success ? _returnDataToString(data) : "NO_NAME";
     }
 
@@ -1344,9 +1106,7 @@ contract PolygonZkEVMBridgeV2 is
      * @param token The address of the ERC-20 token contract
      */
     function _safeDecimals(address token) internal view returns (uint8) {
-        (bool success, bytes memory data) = address(token).staticcall(
-            abi.encodeCall(IERC20Metadata.decimals, ())
-        );
+        (bool success, bytes memory data) = address(token).staticcall(abi.encodeCall(IERC20Metadata.decimals, ()));
         return success && data.length == 32 ? abi.decode(data, (uint8)) : 18;
     }
 
@@ -1355,9 +1115,7 @@ contract PolygonZkEVMBridgeV2 is
      * returns 'NOT_VALID_ENCODING' as fallback value.
      * @param data returned data
      */
-    function _returnDataToString(
-        bytes memory data
-    ) internal pure returns (string memory) {
+    function _returnDataToString(bytes memory data) internal pure returns (string memory) {
         if (data.length >= 64) {
             return abi.decode(data, (string));
         } else if (data.length == 32) {
@@ -1390,16 +1148,8 @@ contract PolygonZkEVMBridgeV2 is
      * @notice Returns the encoded token metadata
      * @param token Address of the token
      */
-
-    function getTokenMetadata(
-        address token
-    ) public view returns (bytes memory) {
-        return
-            abi.encode(
-                _safeName(token),
-                _safeSymbol(token),
-                _safeDecimals(token)
-            );
+    function getTokenMetadata(address token) public view returns (bytes memory) {
+        return abi.encode(_safeName(token), _safeSymbol(token), _safeDecimals(token));
     }
 
     /**
@@ -1408,14 +1158,8 @@ contract PolygonZkEVMBridgeV2 is
      *  Using the on chain bytecode, we assure that transparent proxy is always deployed with the exact same bytecode, necessary to have all deployed wrapped token
      *  with the same address on all the chains.
      */
-    function INIT_BYTECODE_TRANSPARENT_PROXY()
-        public
-        view
-        returns (bytes memory)
-    {
-        return
-            IBytecodeStorer(wrappedTokenBytecodeStorer)
-                .INIT_BYTECODE_TRANSPARENT_PROXY();
+    function INIT_BYTECODE_TRANSPARENT_PROXY() public view returns (bytes memory) {
+        return IBytecodeStorer(wrappedTokenBytecodeStorer).INIT_BYTECODE_TRANSPARENT_PROXY();
     }
 
     /**
@@ -1423,20 +1167,12 @@ contract PolygonZkEVMBridgeV2 is
      * @param originNetwork Origin network
      * @param originTokenAddress Origin token address, address of the token at the origin network.
      */
-    function computeTokenProxyAddress(
-        uint32 originNetwork,
-        address originTokenAddress
-    ) public view returns (address) {
-        bytes32 salt = keccak256(
-            abi.encodePacked(originNetwork, originTokenAddress)
-        );
+    function computeTokenProxyAddress(uint32 originNetwork, address originTokenAddress) public view returns (address) {
+        bytes32 salt = keccak256(abi.encodePacked(originNetwork, originTokenAddress));
 
         bytes32 hashCreate2 = keccak256(
             abi.encodePacked(
-                bytes1(0xff),
-                address(this),
-                salt,
-                keccak256(abi.encodePacked(INIT_BYTECODE_TRANSPARENT_PROXY()))
+                bytes1(0xff), address(this), salt, keccak256(abi.encodePacked(INIT_BYTECODE_TRANSPARENT_PROXY()))
             )
         );
 

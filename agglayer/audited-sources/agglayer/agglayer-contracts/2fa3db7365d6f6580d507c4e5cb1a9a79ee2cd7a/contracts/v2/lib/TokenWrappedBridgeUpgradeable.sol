@@ -2,7 +2,8 @@
 pragma solidity 0.8.28;
 
 // Main functionality.
-import {ERC20PermitUpgradeable} from "@openzeppelin/contracts-upgradeable5/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
+import {ERC20PermitUpgradeable} from
+    "@openzeppelin/contracts-upgradeable5/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
 
 // Other functionality.
 import {Initializable} from "@openzeppelin/contracts-upgradeable5/proxy/utils/Initializable.sol";
@@ -13,11 +14,7 @@ import {ITokenWrappedBridgeUpgradeable} from "../interfaces/ITokenWrappedBridgeU
 // This contract contains the solidity code that compiles into the BASE_INIT_BYTECODE_WRAPPED_TOKEN_UPGRADEABLE constant on the PolygonZkEVMBridgeV2
 // This contract should remain untouched, even if it's not used directly as dependency. The main use is to verify on block explorers
 // and check the implementation.
-contract TokenWrappedBridgeUpgradeable is
-    Initializable,
-    ERC20PermitUpgradeable,
-    ITokenWrappedBridgeUpgradeable
-{
+contract TokenWrappedBridgeUpgradeable is Initializable, ERC20PermitUpgradeable, ITokenWrappedBridgeUpgradeable {
     /// @dev Storage of TokenWrappedBridgeUpgradeable contract.
     /// @dev It's implemented on a custom ERC-7201 namespace to reduce the risk of storage collisions when using with upgradeable contracts.
     /// @custom:storage-location erc7201:agglayer.storage.TokenWrappedBridgeUpgradeable
@@ -38,8 +35,7 @@ contract TokenWrappedBridgeUpgradeable is
 
     // Checks if the sender is the bridge
     modifier onlyBridge() {
-        TokenWrappedBridgeUpgradeableStorage
-            storage $ = _getTokenWrappedBridgeUpgradeableStorage();
+        TokenWrappedBridgeUpgradeableStorage storage $ = _getTokenWrappedBridgeUpgradeableStorage();
 
         // Only bridge can mint and burn tokens
         require(msg.sender == $.bridgeAddress, OnlyBridge());
@@ -61,11 +57,7 @@ contract TokenWrappedBridgeUpgradeable is
     ////////////////////////////////////////////////////////////
     //                  Initialization                        //
     ////////////////////////////////////////////////////////////
-    function initialize(
-        string memory name,
-        string memory symbol,
-        uint8 __decimals
-    ) external initializer {
+    function initialize(string memory name, string memory symbol, uint8 __decimals) external initializer {
         // Check inputs
         require(bytes(name).length > 0, InvalidName());
         require(bytes(symbol).length > 0, InvalidSymbol());
@@ -76,8 +68,7 @@ contract TokenWrappedBridgeUpgradeable is
         __ERC20Permit_init(name);
 
         // Initialize storage
-        TokenWrappedBridgeUpgradeableStorage
-            storage $ = _getTokenWrappedBridgeUpgradeableStorage();
+        TokenWrappedBridgeUpgradeableStorage storage $ = _getTokenWrappedBridgeUpgradeableStorage();
         $.decimals = __decimals;
         $.bridgeAddress = msg.sender;
     }
@@ -101,15 +92,13 @@ contract TokenWrappedBridgeUpgradeable is
 
     /// @notice The number of decimals of the token.
     function decimals() public view override returns (uint8) {
-        TokenWrappedBridgeUpgradeableStorage
-            storage $ = _getTokenWrappedBridgeUpgradeableStorage();
+        TokenWrappedBridgeUpgradeableStorage storage $ = _getTokenWrappedBridgeUpgradeableStorage();
         return $.decimals;
     }
 
     /// @notice The address of the bridge contract.
     function bridgeAddress() public view returns (address) {
-        TokenWrappedBridgeUpgradeableStorage
-            storage $ = _getTokenWrappedBridgeUpgradeableStorage();
+        TokenWrappedBridgeUpgradeableStorage storage $ = _getTokenWrappedBridgeUpgradeableStorage();
         return $.bridgeAddress;
     }
 

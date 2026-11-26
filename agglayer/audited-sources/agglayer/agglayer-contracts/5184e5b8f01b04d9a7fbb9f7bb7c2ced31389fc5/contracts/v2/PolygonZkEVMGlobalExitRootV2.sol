@@ -2,20 +2,16 @@
 
 pragma solidity 0.8.20;
 
-import "./interfaces/IPolygonZkEVMGlobalExitRootV2.sol";
-import "./lib/PolygonZkEVMGlobalExitRootBaseStorage.sol";
 import "../lib/GlobalExitRootLib.sol";
+import "./interfaces/IPolygonZkEVMGlobalExitRootV2.sol";
 import "./lib/DepositContractBase.sol";
+import "./lib/PolygonZkEVMGlobalExitRootBaseStorage.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 
 /**
  * Contract responsible for managing the exit roots across multiple networks
  */
-contract PolygonZkEVMGlobalExitRootV2 is
-    PolygonZkEVMGlobalExitRootBaseStorage,
-    DepositContractBase,
-    Initializable
-{
+contract PolygonZkEVMGlobalExitRootV2 is PolygonZkEVMGlobalExitRootBaseStorage, DepositContractBase, Initializable {
     // PolygonZkEVMBridge address
     address public immutable bridgeAddress;
 
@@ -27,11 +23,7 @@ contract PolygonZkEVMGlobalExitRootV2 is
     /**
      * @dev Emitted when the global exit root is updated
      */
-    event UpdateL1InfoTree(
-        bytes32 indexed mainnetExitRoot,
-        bytes32 indexed rollupExitRoot,
-        bytes32 currentL1InfoRoot
-    );
+    event UpdateL1InfoTree(bytes32 indexed mainnetExitRoot, bytes32 indexed rollupExitRoot, bytes32 currentL1InfoRoot);
 
     /**
      * @dev Emitted when the global exit root manager starts adding leafs to the L1InfoRootMap
@@ -84,10 +76,8 @@ contract PolygonZkEVMGlobalExitRootV2 is
             revert OnlyAllowedContracts();
         }
 
-        bytes32 newGlobalExitRoot = GlobalExitRootLib.calculateGlobalExitRoot(
-            cacheLastMainnetExitRoot,
-            cacheLastRollupExitRoot
-        );
+        bytes32 newGlobalExitRoot =
+            GlobalExitRootLib.calculateGlobalExitRoot(cacheLastMainnetExitRoot, cacheLastRollupExitRoot);
 
         // If it already exists, do not modify the blockhash
         if (globalExitRootMap[newGlobalExitRoot] == 0) {
@@ -95,13 +85,7 @@ contract PolygonZkEVMGlobalExitRootV2 is
             globalExitRootMap[newGlobalExitRoot] = lastBlockHash;
 
             // save new leaf in L1InfoTree
-            _addLeaf(
-                getLeafValue(
-                    newGlobalExitRoot,
-                    lastBlockHash,
-                    uint64(block.timestamp)
-                )
-            );
+            _addLeaf(getLeafValue(newGlobalExitRoot, lastBlockHash, uint64(block.timestamp)));
 
             // Get the current historic root
             bytes32 currentL1InfoRoot = getRoot();
@@ -109,11 +93,7 @@ contract PolygonZkEVMGlobalExitRootV2 is
             // Store L1InfoRoot
             l1InfoRootMap[uint32(depositCount)] = currentL1InfoRoot;
 
-            emit UpdateL1InfoTree(
-                cacheLastMainnetExitRoot,
-                cacheLastRollupExitRoot,
-                currentL1InfoRoot
-            );
+            emit UpdateL1InfoTree(cacheLastMainnetExitRoot, cacheLastRollupExitRoot, currentL1InfoRoot);
         }
     }
 
@@ -121,22 +101,13 @@ contract PolygonZkEVMGlobalExitRootV2 is
      * @notice Return last global exit root
      */
     function getLastGlobalExitRoot() public view returns (bytes32) {
-        return
-            GlobalExitRootLib.calculateGlobalExitRoot(
-                lastMainnetExitRoot,
-                lastRollupExitRoot
-            );
+        return GlobalExitRootLib.calculateGlobalExitRoot(lastMainnetExitRoot, lastRollupExitRoot);
     }
 
     /**
      * @notice Computes and returns the merkle root of the L1InfoTree
      */
-    function getRoot()
-        public
-        view
-        override(DepositContractBase, IPolygonZkEVMGlobalExitRootV2)
-        returns (bytes32)
-    {
+    function getRoot() public view override(DepositContractBase, IPolygonZkEVMGlobalExitRootV2) returns (bytes32) {
         return super.getRoot();
     }
 
@@ -146,14 +117,11 @@ contract PolygonZkEVMGlobalExitRootV2 is
      * @param lastBlockHash Last accesible block hash
      * @param timestamp Ethereum timestamp in seconds
      */
-    function getLeafValue(
-        bytes32 newGlobalExitRoot,
-        uint256 lastBlockHash,
-        uint64 timestamp
-    ) public pure returns (bytes32) {
-        return
-            keccak256(
-                abi.encodePacked(newGlobalExitRoot, lastBlockHash, timestamp)
-            );
+    function getLeafValue(bytes32 newGlobalExitRoot, uint256 lastBlockHash, uint64 timestamp)
+        public
+        pure
+        returns (bytes32)
+    {
+        return keccak256(abi.encodePacked(newGlobalExitRoot, lastBlockHash, timestamp));
     }
 }

@@ -412,6 +412,22 @@ _Commit dates unavailable: 1 revision(s) have no timestamp._
 | <a href="https://github.com/mantle-xyz/revm/commit/59cbd488006b8b1cd557a704b30e612c9a67445b"><code>59cbd488006b8b1cd557a704b30e612c9a67445b</code></a> | July 4, 2025 | <code>crates/handler/src/handler.rs</code> (other)<br><code>crates/interpreter/src/gas.rs</code> (other)<br><code>crates/op-revm/src/constants.rs</code> (other)<br><code>crates/op-revm/src/evm.rs</code> (other)<br><code>crates/op-revm/src/handler.rs</code> (other)<br><code>crates/op-revm/src/l1block.rs</code> (other)<br><code>crates/op-revm/src/lib.rs</code> (other)<br><code>crates/op-revm/src/transaction.rs</code> (other)<br><code>crates/op-revm/src/transaction/abstraction.rs</code> (other)<br><code>crates/op-revm/src/transaction/bvm_eth.rs</code> (other)<br><code>crates/op-revm/src/transaction/deposit.rs</code> (other)<br><code>crates/op-revm/src/transaction/error.rs</code> (other)<br><code>examples/block_traces/src/main.rs</code> (other) |
 | <a href="https://github.com/mantle-xyz/revm/commit/7412a0d6707ec96aa9ae9cb3e6cb8e975029f1f0"><code>7412a0d6707ec96aa9ae9cb3e6cb8e975029f1f0</code></a> | September 4, 2025 | <code>crates/handler/src/handler.rs</code> (other)<br><code>crates/interpreter/src/gas.rs</code> (other)<br><code>crates/op-revm/src/constants.rs</code> (other)<br><code>crates/op-revm/src/evm.rs</code> (other)<br><code>crates/op-revm/src/handler.rs</code> (other)<br><code>crates/op-revm/src/l1block.rs</code> (other)<br><code>crates/op-revm/src/lib.rs</code> (other)<br><code>crates/op-revm/src/transaction.rs</code> (other)<br><code>crates/op-revm/src/transaction/abstraction.rs</code> (other)<br><code>crates/op-revm/src/transaction/bvm_eth.rs</code> (other)<br><code>crates/op-revm/src/transaction/deposit.rs</code> (other)<br><code>crates/op-revm/src/transaction/error.rs</code> (other)<br><code>examples/block_traces/src/main.rs</code> (other) |
 
+## Report for mantle-v2
+
+- Report: [blocksec-mantle-mantle-v2-elysium-2026-10.md](<reports/blocksec-mantle-mantle-v2-elysium-2026-10.md>)
+- Auditor: BlockSec
+- Date: 2026-10-26
+- Description: BlockSec audit of the mantle-v2 upgrade that aligns the CrossDomainMessenger gas budgets with the Glamsterdam hard fork gas costs, limited to the changes from baseline Version 0 to Version 1 in CrossDomainMessenger, L1CrossDomainMessenger and L2CrossDomainMessenger. One Low finding (no upper bound on the withdrawal gas limit) was fixed in Version 2 (PR #408).
+- Code the report does not list: excluded by the report
+- Third-party dependencies: the report says they were not reviewed
+
+### Repository: <a href="https://github.com/mantle-xyz/mantle-v2"><code>mantle-xyz/mantle-v2</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/mantle-xyz/mantle-v2/compare/2a3541c9ef0a641bb853e561e15135afb38aa2e3...8df5df7b871e2a3b8f297221cb860852f343893e"><code>2a3541c9ef0a641bb853e561e15135afb38aa2e3…8df5df7b871e2a3b8f297221cb860852f343893e</code></a> (commit range) | August 26, 2026 – September 20, 2026 | <code>packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol</code><br><code>packages/contracts-bedrock/src/L1/L1CrossDomainMessenger.sol</code><br><code>packages/contracts-bedrock/src/L2/L2CrossDomainMessenger.sol</code> |
+| <a href="https://github.com/mantle-xyz/mantle-v2/commit/d34de734101af0b4252ddb77987267586c7f8352"><code>d34de734101af0b4252ddb77987267586c7f8352</code></a> | October 21, 2026 | <code>packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol</code><br><code>packages/contracts-bedrock/src/L2/L2CrossDomainMessenger.sol</code> |
+
 ## Irrelevant reports
 
 ### Mantle Node, Batcher, Proposer, and Tooling Incremental Audit
@@ -454,3 +470,10 @@ _Commit dates unavailable: 1 revision(s) have no timestamp._
 - Report: [irrelevant/2025_03-sigmaprime-mantle-eigenda-integration-security-assessment.md](<reports/irrelevant/2025_03-sigmaprime-mantle-eigenda-integration-security-assessment.md>)
 - Auditor: Sigma Prime
 - Description: Sigma Prime time-boxed review (Everest) of mantle-v2 PRs #163, #184 and #185 and op-geth PRs #84, #93 and #95, covering Mantle&#x27;s EigenDA integration in op-batcher, op-node and op-service, the RIP-7212 precompile and meta-transaction disabling. The scope is entirely offchain node, batcher and execution-client Go code.
+
+### Report for Reth
+
+- Report: [irrelevant/blocksec-mantle-reth-elysium-2026-10.md](<reports/irrelevant/blocksec-mantle-reth-elysium-2026-10.md>)
+- Auditor: BlockSec
+- Date: 2026-10-08
+- Description: BlockSec audit of Mantle&#x27;s customized fork of the Rust execution client reth (selected op-reth and mantle-reth crates and reth patches covering hardfork rules, deposit processing, the fee model, the preconfirmation transaction pool and Mantle RPC methods), with fixes reviewed at a second commit. The scope is entirely offchain execution-client (node) software.

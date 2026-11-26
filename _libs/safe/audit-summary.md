@@ -555,3 +555,73 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | Revision | Commit date | Audited files or directories |
 | --- | --- | --- |
 | <a href="https://github.com/gnosis/zodiac/commit/2ddb81b9dab11821aaef3011d83ed7acce63cff9"><code>2ddb81b9dab11821aaef3011d83ed7acce63cff9</code></a> | February 5, 2023 | <code>contracts/core/Modifier.sol</code> |
+
+## Zodiac V3 Audit
+
+- Report: [come-du-crest-zodiac-roles-modifier-v3-2026-08.md](<reports/come-du-crest-zodiac-roles-modifier-v3-2026-08.md>)
+- Auditor: Côme du Crest
+- Date: 2026-08-06
+- Description: Audits all contracts of zodiac-core and of the Zodiac Roles Modifier v3 (contracts-v3), and reviews the subsequent fix commits up to the rebased and merged revision.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/gnosisguild/zodiac-core"><code>gnosisguild/zodiac-core</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/gnosisguild/zodiac-core/commit/11708aca2f75a29a0a8a40be6aa8e8b925e8c9ad"><code>11708aca2f75a29a0a8a40be6aa8e8b925e8c9ad</code></a> | February 27, 2026 | <code>contracts</code> (recursive directory) |
+| <a href="https://github.com/gnosisguild/zodiac-core/commit/adeb727ced3479913056fb21f113163e0344e800"><code>adeb727ced3479913056fb21f113163e0344e800</code></a> | March 5, 2026 | <code>contracts</code> (recursive directory) |
+
+### Repository: <a href="https://github.com/gnosisguild/zodiac-modifier-roles"><code>gnosisguild/zodiac-modifier-roles</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/gnosisguild/zodiac-modifier-roles/commit/3c6f49d92128db20794774974f15b6c3b27dacf3"><code>3c6f49d92128db20794774974f15b6c3b27dacf3</code></a> | March 12, 2026 | <code>packages/evm/contracts</code> (recursive directory) |
+| <a href="https://github.com/gnosisguild/zodiac-modifier-roles/commit/a28ac04242b9cf56e8353cf8fa88cb26d9d346ed"><code>a28ac04242b9cf56e8353cf8fa88cb26d9d346ed</code></a> | April 23, 2026 | <code>packages/evm/contracts</code> (recursive directory) |
+| <a href="https://github.com/gnosisguild/zodiac-modifier-roles/commit/172723b165d482c5565e413e9927604b0dc168b6"><code>172723b165d482c5565e413e9927604b0dc168b6</code></a> | May 27, 2026 | <code>packages/evm/contracts</code> (recursive directory) |
+| <a href="https://github.com/gnosisguild/zodiac-modifier-roles/commit/81a09dfb83e1910422ab5854e88aa3dd1a9d3185"><code>81a09dfb83e1910422ab5854e88aa3dd1a9d3185</code></a> | July 20, 2026 | <code>packages/evm/contracts</code> (recursive directory) |
+| <a href="https://github.com/gnosisguild/zodiac-modifier-roles/commit/d50a1b2b5b3caf499027b4f1e49fd64e5135c513"><code>d50a1b2b5b3caf499027b4f1e49fd64e5135c513</code></a> | October 15, 2026 | <code>packages/evm/contracts</code> (recursive directory) |
+
+## Zodiac Reality Module Security Review
+
+- Report: [g0-group-zodiac-reality-module-2021-09.md](<reports/g0-group-zodiac-reality-module-2021-09.md>)
+- Auditor: G0 Group
+- Date: 2021-09-01
+- Description: Reviews the three Reality Module contracts of the Zodiac Reality Module repository and names a later revision with no known issues.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/gnosis/zodiac-module-reality"><code>gnosis/zodiac-module-reality</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/gnosis/zodiac-module-reality/commit/9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8"><code>9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8</code></a> | September 3, 2021 | <code>contracts/RealityModule.sol</code><br><code>contracts/RealityModuleERC20.sol</code><br><code>contracts/RealityModuleETH.sol</code> |
+| <a href="https://github.com/gnosis/zodiac-module-reality/commit/54976497fe79b7133532b76402bbffdd8156db21"><code>54976497fe79b7133532b76402bbffdd8156db21</code></a> | September 12, 2021 | <code>contracts/RealityModule.sol</code><br><code>contracts/RealityModuleERC20.sol</code><br><code>contracts/RealityModuleETH.sol</code> |
+
+## Zodiac OZ Governor Module Security Review
+
+- Report: [g0-group-zodiac-oz-governor-module-2022-11.md](<reports/g0-group-zodiac-oz-governor-module-2022-11.md>)
+- Auditor: G0 Group
+- Date: 2022-11-01
+- Description: Reviews all Solidity files in the contracts directory of the Zodiac OZ Governor Module and verifies the revision that fixes the reported issue.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/gnosis/zodiac-module-oz-governor"><code>gnosis/zodiac-module-oz-governor</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/gnosis/zodiac-module-oz-governor/commit/e997d8b8678362d671f47d84052c84d5d7b533d8"><code>e997d8b8678362d671f47d84052c84d5d7b533d8</code></a> | November 4, 2022 | <code>contracts</code> (recursive directory) |
+| <a href="https://github.com/gnosis/zodiac-module-oz-governor/commit/e8281f03779427cd1716e078b712f42473f36e7c"><code>e8281f03779427cd1716e078b712f42473f36e7c</code></a> | November 15, 2022 | <code>contracts</code> (recursive directory) |
+
+## Zodiac AMB Module Security Review
+
+- Report: [g0-group-zodiac-amb-module-2021-09.md](<reports/g0-group-zodiac-amb-module-2021-09.md>)
+- Auditor: G0 Group
+- Date: 2021-09-01
+- Description: Reviews AMBModule.sol of the Zodiac Bridge (AMB) Module and names a later revision with no known issues.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/gnosis/zodiac-module-bridge"><code>gnosis/zodiac-module-bridge</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/gnosis/zodiac-module-bridge/commit/397f05763ac10aacce726ac28b315cea89633ac6"><code>397f05763ac10aacce726ac28b315cea89633ac6</code></a> | September 1, 2021 | <code>contracts/AMBModule.sol</code> |
+| <a href="https://github.com/gnosis/zodiac-module-bridge/commit/52948975e26e71b0672ed9460ce3f1beff40e33c"><code>52948975e26e71b0672ed9460ce3f1beff40e33c</code></a> | September 9, 2021 | <code>contracts/AMBModule.sol</code> |

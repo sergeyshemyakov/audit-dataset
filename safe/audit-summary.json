@@ -4818,6 +4818,122 @@
           }
         }
       ]
+    },
+    {
+      "id": "runtime-verification-safe-gnosissafe-security-audit-2019-02",
+      "report_file": "runtime-verification-safe-gnosissafe-security-audit-2019-02.md",
+      "title": "Security Audit Report: GnosisSafe Contract",
+      "description": "Manual security audit, performed as part of the formal verification engagement, of selected security-critical functions of the GnosisSafe contract (transaction execution, signature checking, payment, owner, module and master-copy management) without add-on modules, at the Solidity and compiled EVM bytecode level.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Runtime Verification",
+      "report_date": "2019-02-27",
+      "repositories": [
+        {
+          "id": "safe-fndn/safe-smart-account",
+          "url": "https://github.com/safe-fndn/safe-smart-account"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "safe-fndn/safe-smart-account",
+          "paths": {
+            "contracts/GnosisSafe.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "427d6f7e779431333c54bcb4d4cde31e4d57ce96",
+                    "timestamp": "2018-11-25T22:24:30Z",
+                    "url": "https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "1",
+                    "2",
+                    "4",
+                    "5",
+                    "7",
+                    "9"
+                  ]
+                }
+              ]
+            },
+            "contracts/common/MasterCopy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "427d6f7e779431333c54bcb4d4cde31e4d57ce96",
+                    "timestamp": "2018-11-25T22:24:30Z",
+                    "url": "https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "6"
+                  ]
+                }
+              ]
+            },
+            "contracts/base/OwnerManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "427d6f7e779431333c54bcb4d4cde31e4d57ce96",
+                    "timestamp": "2018-11-25T22:24:30Z",
+                    "url": "https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "3",
+                    "7"
+                  ]
+                }
+              ]
+            },
+            "contracts/base/ModuleManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "427d6f7e779431333c54bcb4d4cde31e4d57ce96",
+                    "timestamp": "2018-11-25T22:24:30Z",
+                    "url": "https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/common/SignatureDecoder.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "427d6f7e779431333c54bcb4d4cde31e4d57ce96",
+                    "timestamp": "2018-11-25T22:24:30Z",
+                    "url": "https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "8"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

@@ -5,6 +5,7 @@ import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol"
 import {IBigStepper} from "interfaces/dispute/IBigStepper.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
+
 import {BondDistributionMode, Claim, Clock, Duration, Hash, Position} from "src/dispute/lib/Types.sol";
 import {Types} from "src/libraries/Types.sol";
 
@@ -73,6 +74,7 @@ interface IFaultDisputeGameV2 is IDisputeGame {
     error GameNotFinalized();
     error GameNotResolved();
     error GamePaused();
+
     event Move(uint256 indexed parentIndex, Claim indexed claim, address indexed claimant);
     event GameClosed(BondDistributionMode bondDistributionMode);
 

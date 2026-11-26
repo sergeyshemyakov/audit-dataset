@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "celo",
   "reports": [
     {
@@ -8,7 +8,7 @@
       "title": "Celo Smart Contract Audit Report (CeloSuperchainConfig, 3rd audit)",
       "description": "Third Hashlock manual security audit of the CeloSuperchainConfig.sol contract in celo-org/optimism, which implements Celo's two-tier (local plus upstream SuperchainConfig) pause mechanism. Covers the initial audited commit and a fix-review commit; only one Gas and one QA finding were reported, both resolved.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "Hashlock Pty Ltd",
       "report_date": "2026-03-31",
       "repositories": [
@@ -55,7 +55,7 @@
       "title": "Celo Smart Contract Audit Report (Optimism and Superchain, 2nd audit)",
       "description": "Second Hashlock review of Celo's custom-gas-token (CGT) modifications to the OP Stack contracts in celo-org/optimism, scoped as the diffs op-deployer/v0.4.7...celo-contracts/v4.1.0 and op-deployer/v0.5.2...celo-contracts/v5.0.0 across L1 portal/bridge/messenger/SystemConfig/OPContractsManager contracts, L2 bridge/messenger/L1Block/ETHLiquidity/WETH contracts, and related interfaces and libraries. The report prints the commits 2c50c87 (the first Celo commit of the v4.1.0 branch) and c138180 (the upstream base of the v5.0.0 branch), neither of which holds the audited Celo changes; the audited revisions are the heads of the two branches before the audit, 55317e3 (v4.1.0) and 8d76b55 (v5.0.0), and the fix of the one Medium finding (ETHLockbox misaccounting in OptimismPortal2 with CGT withdrawals, resolved) is f62faa2 / d804482 \"Audit fix: CGT vs Lockbox\", which changes OptimismPortal2.sol and SystemConfig.sol. Four QA and one gas finding were also reported; no High/Critical findings.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "Hashlock Pty Ltd",
       "report_date": "2026-02-28",
       "repositories": [
@@ -618,7 +618,7 @@
       "title": "NM-0579 Celo Contracts 13 Security Review",
       "description": "Nethermind security review of the changes in the Celo core-contracts/13 release relative to core-contracts/12, covering 21 Solidity files in the celo-monorepo (governance, election, validators, epoch management, CELO token and related interfaces). Fixes were verified at final commit 89fa8f26; no Critical/High/Medium findings were reported.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "Nethermind Security",
       "report_date": "2025-07-25",
       "repositories": [
@@ -1145,7 +1145,7 @@
       "title": "NM-0561 Celo Custom Gas Token Security Review",
       "description": "Nethermind security review of the Celo fork of Optimism op-contracts v2.0.0 and v3.0.0, covering only the diffs that re-introduce the Custom Gas Token (CELO as native gas token) feature. The review found no issues of any severity.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "Nethermind Security",
       "report_date": "2025-07-01",
       "repositories": [
@@ -1626,7 +1626,7 @@
       "title": "cLabs Celo L2 Security Assessment",
       "description": "Trail of Bits reviewed cLabs' Celo L2 (an OP Stack fork) at celo-monorepo 89591e1 plus PR #11261, op-geth c6d7b55, and optimism 50977c3, covering token duality, alternative fee currencies, the release/core-contracts/11-to-12 smart contract diff with a comprehensive review of EpochManager and CeloUnreleasedTreasury, the L1-to-L2 data migration tooling, and alt-DA batcher support. The report found no High findings (2 Medium) and includes a December 2024 fix review of seven PRs resolving eight of ten issues.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "Trail of Bits",
       "report_date": "2024-12-19",
       "repositories": [
@@ -2096,7 +2096,7 @@
       "title": "Celo Audit Competition Summary Report",
       "description": "Summary of the Immunefi audit competition (13 Nov - 6 Dec 2024) on Celo's smart contracts (staking and multisig architecture, 5,253 nSLOC) plus selected celo-org/optimism Go tooling, which yielded 3 critical, 3 high, 1 low/medium and 1 insight reports. Only the top three reports are detailed, targeting LockedGold.sol and EpochManager.sol in celo-monorepo and check-derivation/main.go in celo-org/optimism.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "Immunefi (audit competition)",
       "report_date": "2024-12-06",
       "repositories": [
@@ -2185,7 +2185,7 @@
       "title": "Security Review Report for Celo (Staked CELO pull requests)",
       "description": "Hexens reviewed the smart contract changes introduced by several pull requests to the celo-org/staked-celo repository (accounting fixes and new pausability functionality), scoped at tree commit 32c0e187 of the repository. Fixes were verified at commit c3b7fef0; one High finding (double voting via inconsistent proposal expiration in Vote.sol) was identified and fixed.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "Hexens",
       "report_date": "2024-04-01",
       "repositories": [
@@ -2283,7 +2283,7 @@
       "title": "cLabs Equivalent Tokens Review (Security Assessment Summary Report)",
       "description": "Trail of Bits reviewed the differential changes (PR diffs) of Core Contracts Release 11 in celo-monorepo, focusing on the SortedOracles equivalent-tokens upgrade and the new FeeCurrencyAdapter, plus smaller changes to GasPriceMinimum, Governance and LockedGold. A fix review of the remediation PRs was performed on February 21, 2024.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "Trail of Bits",
       "report_date": "2024-02-21",
       "repositories": [
@@ -2579,7 +2579,7 @@
       "title": "Security Review Report for cLabs",
       "description": "Hexens reviewed the cLabs celo-monorepo pull requests bundled for Contract Release 10 (issue #10375), chiefly the Governance/LockedGold vote-delegation changes, the Ultra Green Celo FeeHandler contracts and the GasPriceMinimum basefee update, plus a January 2026 review of the PR #11617 delegation fix. The audit reported 8 Critical and 2 High findings, all fixed or acknowledged and validated by Hexens.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "Hexens",
       "report_date": "2023-07-14",
       "repositories": [
@@ -3262,7 +3262,7 @@
       "title": "CELO Liquid Staking (staked-celo) Report",
       "description": "Verilog Solutions reviewed nine pull requests (#72, #74, #75, #80, #82, #88, #93, #97, #120) to the celo-org/staked-celo liquid staking contracts, covering validator deprecation and health checks, governance voting for stCELO holders, storage compatibility, support for more than 10 validator groups, and default/specific group voting strategies. The engagement was a PR-diff review; no High or Medium findings were reported (one Low and five Informational, all resolved in PRs #119 and #122).",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "excluded",
       "auditor": "Verilog Solutions",
       "report_date": "2023-03-27",
       "repositories": [
@@ -3909,7 +3909,7 @@
       "title": "Celo Monorepo Report (PR Audit #9798-#10159)",
       "description": "Verilog Solutions reviewed 11 pull requests to the Celo core protocol contracts in celo-monorepo, covering governance voting changes, election voting for more than 10 groups, ReleaseGold withdrawals, CELO token burn, read-only Attestations, fee burning and proxy/deployer housekeeping. The audit is a diff-based review of the PR changes; no High findings were reported and the two Medium findings were resolved in follow-up PRs.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "excluded",
       "auditor": "Verilog Solutions",
       "report_date": "2023-03-09",
       "repositories": [
@@ -4952,7 +4952,7 @@
       "title": "Celo Contracts Audit - PR#9740",
       "description": "Verilog Solutions audited the OdisPayments contract, its interface and proxy introduced in celo-monorepo PR #9740, which lets users pay cUSD for ODIS quota. The review found no High findings, one acknowledged Medium (locked funds) and one Informational issue resolved via a follow-up commit.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "excluded",
       "auditor": "Verilog Solutions",
       "report_date": "2022-09-20",
       "repositories": [
@@ -5047,7 +5047,7 @@
       "title": "Smart Contract Code Review and Security Analysis Report for CLABS (Celo Contracts Release 8 / ASv2)",
       "description": "Hacken reviewed the Celo ASv2 federated attestation and escrow contracts (FederatedAttestations, Escrow) together with their common helper contracts in celo-monorepo packages/protocol, with an initial review at commit d3322f4 and a second review of fixes at commit c1bd057. One High finding (Escrow withdrawals after expiry) was reported and fixed; remaining issues were Medium/Low.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "excluded",
       "auditor": "Hacken OÜ",
       "report_date": "2022-07-29",
       "repositories": [
@@ -5265,7 +5265,7 @@
       "title": "Celo Contracts Audit (Release 7, Part I)",
       "description": "OpenZeppelin reviewed all changes to production Solidity files in celo-monorepo PRs 9041, 8993 and 8334, covering the new cREAL (Brazilian Real) stable token contracts, validator payment delegation in Accounts/Validators, and Exchange initialization without a stable token address. No critical or high severity issues were found; one Medium issue was fixed in PR 9283.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "OpenZeppelin",
       "report_date": "2022-06-16",
       "repositories": [
@@ -5519,7 +5519,7 @@
       "title": "Celo Contracts Audit (Release 7, Part II)",
       "description": "OpenZeppelin reviewed the production Solidity changes in celo-monorepo PRs #9252 (Exchange.setSpread bounds check), #9367 (Reserve.addToken oracle check removal) and #9369 (LockedGold.getPendingWithdrawal), which together with Part I form Celo's Release 7. Only Low and informational issues were found; fixes were verified in follow-up PRs.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "OpenZeppelin",
       "report_date": "2022-06-16",
       "repositories": [
@@ -5605,7 +5605,8 @@
       "title": "Smart Contract Assessment - Staked Celo - Phase 2",
       "description": "Static analysis and manual review of the Staked Celo smart contracts (contracts directory) on master plus two unmerged branches (rebasing wrapper token and voting limit), delivered April 21, 2022. A reassessment of master after the branches were merged was delivered May 4, 2022 and re-checked the status of the original findings.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded",
       "auditor": "FTI Consulting",
       "report_date": "2022-05-04",
       "repositories": [
@@ -5677,7 +5678,7 @@
       "title": "Celo Contracts Audit – Release 6",
       "description": "Diff audit by OpenZeppelin of the changes in pull requests #8300, #8349, #8360, #8475, #8750, #8751, #8831 and #8854 to Celo's core protocol contracts and upgrade deployment scripts planned for Core Contracts Release 6. No critical or high severity issues were found; four low-severity findings were reported and fixed.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2022-02-23",
       "repositories": [
@@ -6138,7 +6139,7 @@
       "title": "Celo Contracts Audit Release 5",
       "description": "Diff audit of the Celo core contract changes introduced in celo-monorepo pull requests #8129 (GrandaMento stability mechanism and supporting Reserve/StableToken/Registry changes), #7837 (UsingRegistryV2) and #8060 (Validators bugfix). Only production Solidity files within those PR diffs were in scope.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2021-08-27",
       "repositories": [
@@ -6293,7 +6294,7 @@
       "title": "Celo Contracts Audit – Release 4",
       "description": "OpenZeppelin reviewed the diff of Celo core contracts between tags celo-core-contracts-v4.post-audit and celo-core-contracts-v5.pre-audit, covering generalized signer authorizations, InitializableV2, proxy clone factory, identity proxies, and cGLD-to-CELO renames. Fixes were verified at tag celo-core-contracts-v5.post-audit.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "OpenZeppelin",
       "report_date": "2021-05-24",
       "repositories": [
@@ -6947,7 +6948,7 @@
       "title": "Celo Contracts Audit",
       "description": "OpenZeppelin's multi-phase audit of the Celo core smart contracts in celo-monorepo/packages/protocol/contracts: a full review for mainnet (phases 1-2, Jan-Mar 2020) followed by diff audits of Releases 1-3 (2020-2021), including release/verification scripts in packages/protocol/scripts and lib. Node software, VM implementation, oracles, tests and mock contracts were out of scope.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2021-02-05",
       "repositories": [
@@ -11359,7 +11360,7 @@
       "title": "Formal Verification of Celo Governance Protocol",
       "description": "Certora Prover formal verification of cLabs-provided invariants for Celo governance contracts (BondedDeposits/Accounts/LockedGold, Election, ReleaseGold, linked-list libraries) plus ERC20-spec checks of StableToken, integrated into CI across two phases. Three High-severity bugs were found and fixed before release; the report lists only the latest monitored commits per phase.",
       "isRelevant": true,
-      "imports": "not_audited",
+      "unlisted": "not_mentioned",
       "auditor": "Certora",
       "report_date": null,
       "repositories": [
@@ -11652,6 +11653,188 @@
       "report_date": "2020-04-15",
       "repositories": [],
       "scopes": []
+    },
+    {
+      "id": "hashlock-celo-staked-celo-2025-10",
+      "report_file": "hashlock-celo-staked-celo.md",
+      "title": "Celo Smart Contract Audit Report (Staked CELO)",
+      "description": "Hashlock manual security audit (October 2025) of seven Staked CELO contracts (Account, DefaultStrategy, GroupHealth, Managed, Manager, Pausable, SpecificGroupStrategy) at commit a3c350a, with a fix review at commit 9c85724. One Medium, three Low, one Gas and four QA findings were reported, all resolved or acknowledged; no High findings.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Hashlock Pty Ltd",
+      "report_date": "2025-10-31",
+      "repositories": [
+        {
+          "id": "celo-org/staked-celo",
+          "url": "https://github.com/celo-org/staked-celo"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "celo-org/staked-celo",
+          "paths": {
+            "contracts/Account.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+                    "timestamp": "2024-11-06T11:49:09Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/a3c350a23ed3aade246a2bb0a93ec53a7607a5be/contracts/Account.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+                    "timestamp": "2025-12-15T08:35:15Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/9c85724899f1f0185d9d57bbd8e602e1b6a7f710/contracts/Account.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/DefaultStrategy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+                    "timestamp": "2024-11-06T11:49:09Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/a3c350a23ed3aade246a2bb0a93ec53a7607a5be/contracts/DefaultStrategy.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+                    "timestamp": "2025-12-15T08:35:15Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/9c85724899f1f0185d9d57bbd8e602e1b6a7f710/contracts/DefaultStrategy.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/GroupHealth.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+                    "timestamp": "2024-11-06T11:49:09Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/a3c350a23ed3aade246a2bb0a93ec53a7607a5be/contracts/GroupHealth.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+                    "timestamp": "2025-12-15T08:35:15Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/9c85724899f1f0185d9d57bbd8e602e1b6a7f710/contracts/GroupHealth.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Managed.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+                    "timestamp": "2024-11-06T11:49:09Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/a3c350a23ed3aade246a2bb0a93ec53a7607a5be/contracts/Managed.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+                    "timestamp": "2025-12-15T08:35:15Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/9c85724899f1f0185d9d57bbd8e602e1b6a7f710/contracts/Managed.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Manager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+                    "timestamp": "2024-11-06T11:49:09Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/a3c350a23ed3aade246a2bb0a93ec53a7607a5be/contracts/Manager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+                    "timestamp": "2025-12-15T08:35:15Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/9c85724899f1f0185d9d57bbd8e602e1b6a7f710/contracts/Manager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Pausable.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+                    "timestamp": "2024-11-06T11:49:09Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/a3c350a23ed3aade246a2bb0a93ec53a7607a5be/contracts/Pausable.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/SpecificGroupStrategy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+                    "timestamp": "2024-11-06T11:49:09Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/a3c350a23ed3aade246a2bb0a93ec53a7607a5be/contracts/SpecificGroupStrategy.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+                    "timestamp": "2025-12-15T08:35:15Z",
+                    "url": "https://github.com/celo-org/staked-celo/blob/9c85724899f1f0185d9d57bbd8e602e1b6a7f710/contracts/SpecificGroupStrategy.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

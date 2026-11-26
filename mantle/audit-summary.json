@@ -18972,6 +18972,115 @@
           }
         }
       ]
+    },
+    {
+      "id": "blocksec-mantle-v2-elysium-2026-10",
+      "report_file": "blocksec-mantle-mantle-v2-elysium-2026-10.md",
+      "title": "Report for mantle-v2",
+      "description": "BlockSec audit of the mantle-v2 upgrade that aligns the CrossDomainMessenger gas budgets with the Glamsterdam hard fork gas costs, limited to the changes from baseline Version 0 to Version 1 in CrossDomainMessenger, L1CrossDomainMessenger and L2CrossDomainMessenger. One Low finding (no upper bound on the withdrawal gas limit) was fixed in Version 2 (PR #408).",
+      "isRelevant": true,
+      "unlisted": "excluded",
+      "dependencies": "excluded",
+      "auditor": "BlockSec",
+      "report_date": "2026-10-26",
+      "repositories": [
+        {
+          "id": "mantle-xyz/mantle-v2",
+          "url": "https://github.com/mantle-xyz/mantle-v2"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mantle-xyz/mantle-v2",
+          "paths": {
+            "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "2a3541c9ef0a641bb853e561e15135afb38aa2e3",
+                    "start_timestamp": "2026-08-26T03:32:43Z",
+                    "end_commit": "8df5df7b871e2a3b8f297221cb860852f343893e",
+                    "end_timestamp": "2026-09-20T06:50:07Z",
+                    "url": "https://github.com/mantle-xyz/mantle-v2/compare/2a3541c9ef0a641bb853e561e15135afb38aa2e3...8df5df7b871e2a3b8f297221cb860852f343893e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d34de734101af0b4252ddb77987267586c7f8352",
+                    "timestamp": "2026-10-21T06:43:33Z",
+                    "url": "https://github.com/mantle-xyz/mantle-v2/commit/d34de734101af0b4252ddb77987267586c7f8352"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L1/L1CrossDomainMessenger.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "2a3541c9ef0a641bb853e561e15135afb38aa2e3",
+                    "start_timestamp": "2026-08-26T03:32:43Z",
+                    "end_commit": "8df5df7b871e2a3b8f297221cb860852f343893e",
+                    "end_timestamp": "2026-09-20T06:50:07Z",
+                    "url": "https://github.com/mantle-xyz/mantle-v2/compare/2a3541c9ef0a641bb853e561e15135afb38aa2e3...8df5df7b871e2a3b8f297221cb860852f343893e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/L2CrossDomainMessenger.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "2a3541c9ef0a641bb853e561e15135afb38aa2e3",
+                    "start_timestamp": "2026-08-26T03:32:43Z",
+                    "end_commit": "8df5df7b871e2a3b8f297221cb860852f343893e",
+                    "end_timestamp": "2026-09-20T06:50:07Z",
+                    "url": "https://github.com/mantle-xyz/mantle-v2/compare/2a3541c9ef0a641bb853e561e15135afb38aa2e3...8df5df7b871e2a3b8f297221cb860852f343893e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d34de734101af0b4252ddb77987267586c7f8352",
+                    "timestamp": "2026-10-21T06:43:33Z",
+                    "url": "https://github.com/mantle-xyz/mantle-v2/commit/d34de734101af0b4252ddb77987267586c7f8352"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "blocksec-mantle-reth-elysium-2026-10",
+      "report_file": "irrelevant/blocksec-mantle-reth-elysium-2026-10.md",
+      "title": "Report for Reth",
+      "description": "BlockSec audit of Mantle's customized fork of the Rust execution client reth (selected op-reth and mantle-reth crates and reth patches covering hardfork rules, deposit processing, the fee model, the preconfirmation transaction pool and Mantle RPC methods), with fixes reviewed at a second commit. The scope is entirely offchain execution-client (node) software.",
+      "isRelevant": false,
+      "auditor": "BlockSec",
+      "report_date": "2026-10-08",
+      "repositories": [
+        {
+          "id": "mantle-xyz/reth",
+          "url": "https://github.com/mantle-xyz/reth"
+        }
+      ],
+      "scopes": []
     }
   ]
 }

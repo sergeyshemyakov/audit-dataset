@@ -1,7 +1,502 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "collection": "scroll",
   "sources": [
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/access/IAccessControl.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/access/IAccessControl.sol",
+          "git_object": "23f0770a0100520c12012ae40f1a96aa7c32e972",
+          "git_mode": "100644",
+          "sha256": "140304b7e99d517c57a13f391dfd3b550ca633a507f7b2af130f391b6cd89cc5"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/interfaces/IERC1363.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/interfaces/IERC1363.sol",
+          "git_object": "7bf3e1f7bbe9a20d1bef5468a55786556c6525aa",
+          "git_mode": "100644",
+          "sha256": "0b3974644228d5df5d9050662a8b4e0b9d7a208efc8b49e687089a7563b93e88"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/interfaces/IERC165.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/interfaces/IERC165.sol",
+          "git_object": "d2c99a5bdfe9611dcfc67e8f0c40164d64ab5dd3",
+          "git_mode": "100644",
+          "sha256": "dfb3f56fa928a7c6cae41a7ce2c86b9210fa18d33fa26389099d66a0fa790368"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/interfaces/IERC1967.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/interfaces/IERC1967.sol",
+          "git_object": "95d222ec61eb05bb6e9d4fa89b7233b0326e8cdc",
+          "git_mode": "100644",
+          "sha256": "c4e901318ab6d4963582c62c62ce988a34c68dbae71846b67decacde79e9a317"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/interfaces/IERC20.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/interfaces/IERC20.sol",
+          "git_object": "078e9ec9b403252bd480873adf10add00076eb0b",
+          "git_mode": "100644",
+          "sha256": "0158e2d3e0e28bedd99eec13dcf1a8aa3a70a5b7e4bb2ad709609c95fcc740d1"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/interfaces/IERC4626.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/interfaces/IERC4626.sol",
+          "git_object": "5f785c3f34e00551988e324e8dc6b38565787cb9",
+          "git_mode": "100644",
+          "sha256": "d569464c7b7dc29d97f11330f0c8c0009a2fd756b1bef227903943c640ea538f"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/interfaces/draft-IERC1822.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/interfaces/draft-IERC1822.sol",
+          "git_object": "2edb85deb174e6bc0553125d7f90af88b8632076",
+          "git_mode": "100644",
+          "sha256": "73653312bc2eda0ec231553a5295242eaef2d4f46a023532d45fe76cbd0f565f"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/interfaces/draft-IERC6093.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/interfaces/draft-IERC6093.sol",
+          "git_object": "aef2b0a0eb956a02ef20a7840e826d36fdd25589",
+          "git_mode": "100644",
+          "sha256": "df936240c9a5d342582cbda70dd773b1c1d0e0dda3042b1c17b902ef0c36827b"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/proxy/ERC1967/ERC1967Utils.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/proxy/ERC1967/ERC1967Utils.sol",
+          "git_object": "ffa77cc7da89211c1788eaa8cd0ae8f7b7069e29",
+          "git_mode": "100644",
+          "sha256": "9a00f119353fdf2c7783118208c51a24fd34343632609d2f3375a5582006f966"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/proxy/beacon/IBeacon.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/proxy/beacon/IBeacon.sol",
+          "git_object": "f911b15a01bd21545c67a617e7deee967ef7ddb4",
+          "git_mode": "100644",
+          "sha256": "c1c9726bbb0ec4c540c7c98059dcded69a8586b46c168036672381033ee76239"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/IERC20.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/IERC20.sol",
+          "git_object": "b493743a10c4fba04d91014cbdb7f69b639480c1",
+          "git_mode": "100644",
+          "sha256": "01b6f5c4fa45fd38822b286ecef6daf983d27306dd6362496fa71b3e4600b72c"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/extensions/IERC20Metadata.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/extensions/IERC20Metadata.sol",
+          "git_object": "87bbafa84b834af1da027455bdc2e8a87beeb438",
+          "git_mode": "100644",
+          "sha256": "0b7132f17d14d1d84b41b0bb429be62dafdff00fd3470f68724d8018eb07f57a"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/utils/SafeERC20.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/utils/SafeERC20.sol",
+          "git_object": "883e8d30c97e027a6d1ed38568c1c7fa22324164",
+          "git_mode": "100644",
+          "sha256": "22c18f7f8657745b1225bce200b167c0e98b5b7a0a336575403a310a6eb7eda5"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Address.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/Address.sol",
+          "git_object": "cb90227d50231b35e2aee6b5fc42d468aea6519a",
+          "git_mode": "100644",
+          "sha256": "fee76dc45f38b5b15061a1faedda800ea8899c35d354eb8d846f729df3ebf111"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Arrays.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/Arrays.sol",
+          "git_object": "511354a5f67cfd7aa28d73412be0af036f41a44c",
+          "git_mode": "100644",
+          "sha256": "82be8d2b76c17c64d98fe8ef5d52d9807cf8f7efc3b327618308e8c6828fb4f6"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Comparators.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/Comparators.sol",
+          "git_object": "a8c5e73dfea5275c8b59556f375846bf326612bc",
+          "git_mode": "100644",
+          "sha256": "52fb1c8f57967d42a3214bde4a8a414ab25c2e3a844d00e171ca56487024e009"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Errors.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/Errors.sol",
+          "git_object": "442fc18920f87e8d8923e8e86c4b3de6b529d01c",
+          "git_mode": "100644",
+          "sha256": "0704b9d6c032cca8512a3bc3f30f49f86f1f03102d2896a3d23e794b82efea66"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Panic.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/Panic.sol",
+          "git_object": "e168824d34b3f0ba0be33317fb34b9e74fc148b6",
+          "git_mode": "100644",
+          "sha256": "270fc8401c1a13fae6a7a4a2dd6e381b95d658896701e51f0d3e2688acab3dec"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/SlotDerivation.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/SlotDerivation.sol",
+          "git_object": "df23efa284a55b461b16d237d1dc28e5c61f20a1",
+          "git_mode": "100644",
+          "sha256": "daddbbeb265c87b7172548d58baede96b167cd89c6c7884ff2705676fab69438"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/StorageSlot.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/StorageSlot.sol",
+          "git_object": "aebb10524a2c82aa78ceb8394e5f3c1b0e5abeea",
+          "git_mode": "100644",
+          "sha256": "75704538dcb223239280c6726d9a31cf769a7816718517c997fc7d63bdb70778"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/introspection/IERC165.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/introspection/IERC165.sol",
+          "git_object": "be1932f267f9c794f21d934a6bc21a322c6d2709",
+          "git_mode": "100644",
+          "sha256": "9055c2994b37dea1a41b7b7926dcb510f05dbe2540b0aafc5fbee9558fffd0ca"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/math/Math.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/math/Math.sol",
+          "git_object": "f0d608a2dea029035ee3551e111c11b530665959",
+          "git_mode": "100644",
+          "sha256": "860bf93a211c1a5bc729ef466eae0c51ee8acc9084e7ecf77a1acb6bff80ff6a"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/math/SafeCast.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/math/SafeCast.sol",
+          "git_object": "b345ede1e6994a12d8ca5ba4b6e87401952cb116",
+          "git_mode": "100644",
+          "sha256": "9769274bf53f26a7c7896c526ea1980dc9bea5bf5c2a5fd04870008c4afc1de9"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/structs/EnumerableMap.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/structs/EnumerableMap.sol",
+          "git_object": "68ce32230a3b7d77183525b46476496394788dc8",
+          "git_mode": "100644",
+          "sha256": "0ad713a654fcbff3b9a1749f96e1f74eae635ff1b52b444fd554552081f1cdcd"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/structs/EnumerableSet.sol",
+      "path_kind": "file",
+      "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0",
+      "files": [
+        {
+          "path": "contracts/utils/structs/EnumerableSet.sol",
+          "git_object": "fbf742a60e7df4a91967b681d6deb9b365580d62",
+          "git_mode": "100644",
+          "sha256": "53507e71995d0e76d29d6dd897d0bcc3f069fd81f03cb431d7342bdfcc0d5345"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "source_path": "contracts/access/AccessControlUpgradeable.sol",
+      "path_kind": "file",
+      "commit": "e725abddf1e01cf05ace496e950fc8e243cc7cab",
+      "files": [
+        {
+          "path": "contracts/access/AccessControlUpgradeable.sol",
+          "git_object": "6955b35e333c659aa2ef3ad08a337519afcd34a3",
+          "git_mode": "100644",
+          "sha256": "cb35745bad121333cec2795e04c3e8f77a242fb65d17823d710703bd4c4634be"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "source_path": "contracts/proxy/utils/Initializable.sol",
+      "path_kind": "file",
+      "commit": "e725abddf1e01cf05ace496e950fc8e243cc7cab",
+      "files": [
+        {
+          "path": "contracts/proxy/utils/Initializable.sol",
+          "git_object": "0d05fdb0e134edd9f0705e7270408da7fb277c1e",
+          "git_mode": "100644",
+          "sha256": "f527a063813c2bf60c153fb08e38539578935402894fcc36fac42324ca325d3b"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "source_path": "contracts/proxy/utils/UUPSUpgradeable.sol",
+      "path_kind": "file",
+      "commit": "e725abddf1e01cf05ace496e950fc8e243cc7cab",
+      "files": [
+        {
+          "path": "contracts/proxy/utils/UUPSUpgradeable.sol",
+          "git_object": "d1b4a32ec71a1aead1bec42d12d82f4a33b506f9",
+          "git_mode": "100644",
+          "sha256": "160e315e726755039e58b8e8593d994cd0bf1ed6191dbc64b361685c795b45c8"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "source_path": "contracts/token/ERC20/ERC20Upgradeable.sol",
+      "path_kind": "file",
+      "commit": "e725abddf1e01cf05ace496e950fc8e243cc7cab",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/ERC20Upgradeable.sol",
+          "git_object": "0c36cf12b299d790cf0c4ee394f802aff278946c",
+          "git_mode": "100644",
+          "sha256": "75e9308b064482a84a112b31ab6dc80567691c026406c9d2c7751dc9670b651e"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "source_path": "contracts/token/ERC20/extensions/ERC4626Upgradeable.sol",
+      "path_kind": "file",
+      "commit": "e725abddf1e01cf05ace496e950fc8e243cc7cab",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/extensions/ERC4626Upgradeable.sol",
+          "git_object": "c04b686b8e9c8c50308268decae9cd253ffa8085",
+          "git_mode": "100644",
+          "sha256": "39841afc88826e2cf191f807688fe263618365feb1f4c5c756e8ac49cc1aea6c"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "source_path": "contracts/utils/ContextUpgradeable.sol",
+      "path_kind": "file",
+      "commit": "e725abddf1e01cf05ace496e950fc8e243cc7cab",
+      "files": [
+        {
+          "path": "contracts/utils/ContextUpgradeable.sol",
+          "git_object": "5aa9b48bb39754a0f8f89bb78b6656b72fafd97d",
+          "git_mode": "100644",
+          "sha256": "28401cc292dca3ff2dbdb488d9b8a51db9e41ab6cef03c7416d0bc2a22ee34a8"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "source_path": "contracts/utils/ReentrancyGuardUpgradeable.sol",
+      "path_kind": "file",
+      "commit": "e725abddf1e01cf05ace496e950fc8e243cc7cab",
+      "files": [
+        {
+          "path": "contracts/utils/ReentrancyGuardUpgradeable.sol",
+          "git_object": "5c66d6fb2d150bf56bc3c80d8f4fa6f69d279007",
+          "git_mode": "100644",
+          "sha256": "edb21c7ba7f53eba97211a1482c1c0cb2f6e9618a33353ade7f5c950889c8dd7"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "source_path": "contracts/utils/introspection/ERC165Upgradeable.sol",
+      "path_kind": "file",
+      "commit": "e725abddf1e01cf05ace496e950fc8e243cc7cab",
+      "files": [
+        {
+          "path": "contracts/utils/introspection/ERC165Upgradeable.sol",
+          "git_object": "296c4a1e1181cef02544602d22a0de4b83b62d90",
+          "git_mode": "100644",
+          "sha256": "e2656a02097eca3be7759bcbd5f674ee95c5641485cf1000353e6b66d593e078"
+        }
+      ]
+    },
     {
       "repository": "scroll-tech/governance-crosschain-bridges",
       "repository_url": "https://github.com/scroll-tech/governance-crosschain-bridges",
@@ -658,7 +1153,7 @@
           "path": "contracts/src/libraries/verifier/ZkTrieVerifier.sol",
           "git_object": "fb89f2b3ee64d178ff0aae37e9a99c2e353fdeeb",
           "git_mode": "100644",
-          "sha256": "60dd982bb6984c7c972aaa9a1f63245cdcfcdef649ae0ece222d5b76dcab3c38"
+          "sha256": "3d91b6778071bef917e5ee27212f95437d87f61998afd3544bb5624ed075be29"
         }
       ]
     },
@@ -5113,7 +5608,7 @@
           "path": "contracts/src/libraries/verifier/ZkTrieVerifier.sol",
           "git_object": "16444c8b458cedeb09cf9f08b1650c701d78c6ae",
           "git_mode": "100644",
-          "sha256": "deee6c34175146075ab48d367081955d1247a44fea4472adb1e9902b7ae3ba6f"
+          "sha256": "cebaacf45385c1b8807931cac1f560a8c4696c94153825e51cf5468185760ee7"
         }
       ]
     },
@@ -5938,7 +6433,7 @@
           "path": "contracts/src/libraries/verifier/ZkTrieVerifier.sol",
           "git_object": "21fa3b7a5809ed44a7e3f437fc0b87762783b2a8",
           "git_mode": "100644",
-          "sha256": "3d5cfaa04c828cbb634097cd55f2e192d0bd1adf3e2d802b888e9d3cbc9562c1"
+          "sha256": "f50ce98d12a7c0ff3adcc4ffda9e3110c56fc0f2d19fc61f8d61368a695dbbb8"
         }
       ]
     },
@@ -5968,7 +6463,7 @@
           "path": "contracts/src/libraries/verifier/ZkTrieVerifier.sol",
           "git_object": "5e4f0c2d779d099bb0b93c959f9bbdb76c0de522",
           "git_mode": "100644",
-          "sha256": "eb9f595d5e422517591f3bd7ce025de137b3b58cfd438f59b67ef877934c5514"
+          "sha256": "6ab3f5bf3379a46ceef8112066d9434caf16303587be2323b27301c4ed02046a"
         }
       ]
     },
@@ -5983,7 +6478,7 @@
           "path": "contracts/src/libraries/verifier/ZkTrieVerifier.sol",
           "git_object": "aa2f13817170e4d472007c4d25e223f0d97be6af",
           "git_mode": "100644",
-          "sha256": "e7c6857c8affd60121aa77345ef1b7095180d0303b31e931025726995e28f472"
+          "sha256": "1bbc4b2a90bb284d4a4d2501108b59a624ff201b1112387892ef4cbb57ad4e95"
         }
       ]
     },
@@ -6875,6 +7370,36 @@
     {
       "repository": "scroll-tech/usx-contracts",
       "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/StakedUSX.sol",
+      "path_kind": "file",
+      "commit": "0b8d34eca7da2fb587078c65fa52ef357dce3387",
+      "files": [
+        {
+          "path": "src/StakedUSX.sol",
+          "git_object": "6b0430a527bc5ab7b4ee4e64c445517762cdda0b",
+          "git_mode": "100644",
+          "sha256": "425473ddf7ff02fccdb12a9f12734570d0ae2219f23923400da07f059547165e"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/StakedUSX.sol",
+      "path_kind": "file",
+      "commit": "245487350cabfd2f3ad327e46f9cfec3848fce7f",
+      "files": [
+        {
+          "path": "src/StakedUSX.sol",
+          "git_object": "43a3a645a80522a42f1a2319e002a924e3c50359",
+          "git_mode": "100644",
+          "sha256": "25e70cb4a0505308afc6fde0f92f0062e590b507c4782e8abafcb712be8876e4"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
       "source_path": "src/cloak",
       "path_kind": "directory_recursive",
       "commit": "27a4597ee0d1848dd18a840079e7bad091f7029b",
@@ -6914,6 +7439,216 @@
           "git_object": "16791003495640a092bc57f95484fe47fd8ef3fe",
           "git_mode": "100644",
           "sha256": "cb369d172d103be9a5daad41842cc6de7ac768ddcd5d27f35c253700c41c8235"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/TreasuryDiamond.sol",
+      "path_kind": "file",
+      "commit": "5b7f9b9f041b31c265edfb08b06713619d8db4c7",
+      "files": [
+        {
+          "path": "src/TreasuryDiamond.sol",
+          "git_object": "c8b6e65c6bff3677612d74f0c029d69a97a3ec29",
+          "git_mode": "100644",
+          "sha256": "7b76246e47e8888fc455028bca86078e5772136635707dbc7e18be850895774c"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/StakedUSX.sol",
+      "path_kind": "file",
+      "commit": "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715",
+      "files": [
+        {
+          "path": "src/StakedUSX.sol",
+          "git_object": "7366c66ee255bb62fc0b03e38ebde3ff6425057b",
+          "git_mode": "100644",
+          "sha256": "344ab1ae075a8a18b4e10fd9dff8713d5727618277c9066060047a296fe8a8c0"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/TreasuryDiamond.sol",
+      "path_kind": "file",
+      "commit": "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715",
+      "files": [
+        {
+          "path": "src/TreasuryDiamond.sol",
+          "git_object": "3db635bad3df1f92c85f1793024e8edaf688cbd7",
+          "git_mode": "100644",
+          "sha256": "d0fb480ab95e3a1cbd80b7cc7fa922b7c5fd7dbf06136cb5491865d26947376e"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/TreasuryStorage.sol",
+      "path_kind": "file",
+      "commit": "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715",
+      "files": [
+        {
+          "path": "src/TreasuryStorage.sol",
+          "git_object": "0c7f9db0dc8bef29ec5305573576a0ea1a399bed",
+          "git_mode": "100644",
+          "sha256": "f938414e9fe0b8bbd14fda7b5a4304855822f1b17566841e7cf20282c39593c6"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/USX.sol",
+      "path_kind": "file",
+      "commit": "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715",
+      "files": [
+        {
+          "path": "src/USX.sol",
+          "git_object": "6507b8a1cdcc8db8a709b09dc58619f823034561",
+          "git_mode": "100644",
+          "sha256": "62a8a08ffe0de3f01ac8ba1fd01a71f5cb209e2fa38934aec7fa1e38c476793d"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/asset-manager/AssetManager.sol",
+      "path_kind": "file",
+      "commit": "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715",
+      "files": [
+        {
+          "path": "src/asset-manager/AssetManager.sol",
+          "git_object": "44c51821e1ee59734116c7f69842b5705a612520",
+          "git_mode": "100644",
+          "sha256": "e8b33946a5b05ce7c85e0a9f6397793e6cca5d1b067d4acc1a6423f628d5f4c9"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/facets/AssetManagerAllocatorFacet.sol",
+      "path_kind": "file",
+      "commit": "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715",
+      "files": [
+        {
+          "path": "src/facets/AssetManagerAllocatorFacet.sol",
+          "git_object": "4854f547ce03035a4da578539a3733eb172f38a6",
+          "git_mode": "100644",
+          "sha256": "dfb0052cae60d8e2844e1e349e93d8ba60cbae1deb4cff5dd1e7ae5454b6e44e"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/facets/RewardDistributorFacet.sol",
+      "path_kind": "file",
+      "commit": "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715",
+      "files": [
+        {
+          "path": "src/facets/RewardDistributorFacet.sol",
+          "git_object": "a83b17499da1973a32f1b546ef33691f28fec502",
+          "git_mode": "100644",
+          "sha256": "484670498dcf10005b7895cedd97f24d8af877e966b4a0038186ccca65e8488d"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/interfaces/IAssetManager.sol",
+      "path_kind": "file",
+      "commit": "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715",
+      "files": [
+        {
+          "path": "src/interfaces/IAssetManager.sol",
+          "git_object": "89fde893b464e9449be150f3f4d5d4ccb6d494d6",
+          "git_mode": "100644",
+          "sha256": "7c5109eab633c71824ea40230aea78cad7f6b6b329b9cc8e9cc29d938327aea4"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/interfaces/IStakedUSX.sol",
+      "path_kind": "file",
+      "commit": "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715",
+      "files": [
+        {
+          "path": "src/interfaces/IStakedUSX.sol",
+          "git_object": "56883689014d5db3ee242b465ebd695dc72247dc",
+          "git_mode": "100644",
+          "sha256": "24fe31d3e35c7f1519126e9d7ebbcd2ee6b00c1025f2be68cfd8a5750d9168ad"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/interfaces/ITreasury.sol",
+      "path_kind": "file",
+      "commit": "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715",
+      "files": [
+        {
+          "path": "src/interfaces/ITreasury.sol",
+          "git_object": "9825cb4f716cee5660db153e6500fb8ad46d707f",
+          "git_mode": "100644",
+          "sha256": "3a9a688adf522dcbda17b28de7aaa2e44b6c97c9f1d8b4511068d57c26477e4b"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/interfaces/IUSX.sol",
+      "path_kind": "file",
+      "commit": "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715",
+      "files": [
+        {
+          "path": "src/interfaces/IUSX.sol",
+          "git_object": "b3a009f22a919d41eca320fd89c91317604e1924",
+          "git_mode": "100644",
+          "sha256": "fd19dd0cffc88bf7d8c42c96101bc5b3fd0ec97cde2e1ef606b81865a5849470"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/StakedUSX.sol",
+      "path_kind": "file",
+      "commit": "a4cf34cf354b532716e19ad5608f404a5383f0c5",
+      "files": [
+        {
+          "path": "src/StakedUSX.sol",
+          "git_object": "49ff1f2003b25b1c1b7fbac39e6054700220771f",
+          "git_mode": "100644",
+          "sha256": "bd2b53243d3969f4e82d2a8d40c816b6b78e0d1f3447007befc449d7b8f3c0d8"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/StakedUSX.sol",
+      "path_kind": "file",
+      "commit": "bb2ad497e0f7233afcb4be9464aa3510d3c53b80",
+      "files": [
+        {
+          "path": "src/StakedUSX.sol",
+          "git_object": "e954a8c5b0ff0ebb59839a7c4805d35788233fb6",
+          "git_mode": "100644",
+          "sha256": "4a568bf4cf81dfdc21935505ac008b2101a78150613393b67a8c96a3e96c406b"
         }
       ]
     },
@@ -7088,6 +7823,81 @@
           "git_object": "3b1b6b6fd3628a82ee65ac23ec823c8eef191a06",
           "git_mode": "100644",
           "sha256": "1ed9a0ddb3c61ea179efd8c8bd5bc1f4ed158d9bae2dbf1253166eda7eeed9c5"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/StakedUSX.sol",
+      "path_kind": "file",
+      "commit": "d8587d2c4c977e22120d2e520c820249f9ba47bf",
+      "files": [
+        {
+          "path": "src/StakedUSX.sol",
+          "git_object": "0cbe97a782972a09ddd7c1fe9b10404d52e6a738",
+          "git_mode": "100644",
+          "sha256": "0bb5716d25cfdf02d49a27301a8282c39057307167d03c68224143fb3021e382"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/USX.sol",
+      "path_kind": "file",
+      "commit": "d8587d2c4c977e22120d2e520c820249f9ba47bf",
+      "files": [
+        {
+          "path": "src/USX.sol",
+          "git_object": "e0a921402339233ac0acc49cf52cd6b9f23732f7",
+          "git_mode": "100644",
+          "sha256": "be01ae0cf7b82b9702135aa5d3930e971319ee1380bef10a4f07c8889f295824"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/USX.sol",
+      "path_kind": "file",
+      "commit": "e7afce3be39f4783cbc617961b4f070d9ffd9b92",
+      "files": [
+        {
+          "path": "src/USX.sol",
+          "git_object": "e55f325cedf72f8bf6e373bcb574d2f8c4dafbcc",
+          "git_mode": "100644",
+          "sha256": "f5c127c928e84b147fc35eacc494cc0447b3bb52390561e8bb0da09e6171348f"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/facets/AssetManagerAllocatorFacet.sol",
+      "path_kind": "file",
+      "commit": "e7afce3be39f4783cbc617961b4f070d9ffd9b92",
+      "files": [
+        {
+          "path": "src/facets/AssetManagerAllocatorFacet.sol",
+          "git_object": "cfa69d419d379caa66539c43c054e454fe3f4f68",
+          "git_mode": "100644",
+          "sha256": "e45649326b2f4c26adfec839b7eb52eb773ac2ac55eeee56d87f33af911380bc"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/asset-manager/AssetManager.sol",
+      "path_kind": "file",
+      "commit": "fe49fae0d1649a496ca91857cd5e3b310e7c70a6",
+      "files": [
+        {
+          "path": "src/asset-manager/AssetManager.sol",
+          "git_object": "bd07787761a7aa6563155dc91e16754caefa391c",
+          "git_mode": "100644",
+          "sha256": "a328e4a04b88f4fdc6907b68af26de63159e128ebd6c66fba036a0fc59ac6a70"
         }
       ]
     }
@@ -8599,5 +9409,495 @@
       "reason": "path kind zk is not fetched"
     }
   ],
-  "unavailable": []
+  "unavailable": [],
+  "imports": {
+    "scroll-tech/usx-contracts": {
+      "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715": {
+        "lib/openzeppelin-contracts-upgradeable/contracts/access/AccessControlUpgradeable.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/IAccessControl.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/IAccessControl.sol"
+          },
+          {
+            "import": "../utils/ContextUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "../utils/introspection/ERC165Upgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/utils/introspection/ERC165Upgradeable.sol"
+          },
+          {
+            "import": "../proxy/utils/Initializable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol": [
+          {
+            "import": "@openzeppelin/contracts/interfaces/draft-IERC1822.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol"
+          },
+          {
+            "import": "./Initializable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/ERC20Upgradeable.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol"
+          },
+          {
+            "import": "../../utils/ContextUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/interfaces/draft-IERC6093.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol"
+          },
+          {
+            "import": "../../proxy/utils/Initializable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC4626Upgradeable.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol"
+          },
+          {
+            "import": "../ERC20Upgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/ERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/interfaces/IERC4626.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC4626.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "../../../proxy/utils/Initializable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/contracts/utils/ContextUpgradeable.sol": [
+          {
+            "import": "../proxy/utils/Initializable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/contracts/utils/ReentrancyGuardUpgradeable.sol": [
+          {
+            "import": "../proxy/utils/Initializable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/contracts/utils/introspection/ERC165Upgradeable.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "../../proxy/utils/Initializable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/access/IAccessControl.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol": [
+          {
+            "import": "./IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol"
+          },
+          {
+            "import": "./IERC165.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC165.sol": [
+          {
+            "import": "../utils/introspection/IERC165.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC20.sol": [
+          {
+            "import": "../token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC4626.sol": [
+          {
+            "import": "../token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "../token/ERC20/extensions/IERC20Metadata.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC1822.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/draft-IERC6093.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol": [
+          {
+            "import": "../beacon/IBeacon.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol"
+          },
+          {
+            "import": "../../interfaces/IERC1967.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC1967.sol"
+          },
+          {
+            "import": "../../utils/Address.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          },
+          {
+            "import": "../../utils/StorageSlot.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/beacon/IBeacon.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Metadata.sol": [
+          {
+            "import": "../IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol": [
+          {
+            "import": "../IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "../../../interfaces/IERC1363.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/interfaces/IERC1363.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Address.sol": [
+          {
+            "import": "./Errors.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Errors.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Arrays.sol": [
+          {
+            "import": "./Comparators.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Comparators.sol"
+          },
+          {
+            "import": "./SlotDerivation.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol"
+          },
+          {
+            "import": "./StorageSlot.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol"
+          },
+          {
+            "import": "./math/Math.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Comparators.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Errors.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Panic.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/SlotDerivation.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/StorageSlot.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/math/Math.sol": [
+          {
+            "import": "../Panic.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Panic.sol"
+          },
+          {
+            "import": "./SafeCast.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol": [],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/structs/EnumerableMap.sol": [
+          {
+            "import": "./EnumerableSet.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/structs/EnumerableSet.sol": [
+          {
+            "import": "../Arrays.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/Arrays.sol"
+          },
+          {
+            "import": "../math/Math.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+          }
+        ],
+        "src/StakedUSX.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC4626Upgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/extensions/ERC4626Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/SafeCast.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/math/SafeCast.sol"
+          },
+          {
+            "import": "./interfaces/ITreasury.sol",
+            "path": "src/interfaces/ITreasury.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/utils/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "./interfaces/IStakedUSX.sol",
+            "path": "src/interfaces/IStakedUSX.sol"
+          }
+        ],
+        "src/TreasuryDiamond.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/utils/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Utils.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/proxy/ERC1967/ERC1967Utils.sol"
+          },
+          {
+            "import": "./TreasuryStorage.sol",
+            "path": "src/TreasuryStorage.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "./interfaces/IUSX.sol",
+            "path": "src/interfaces/IUSX.sol"
+          },
+          {
+            "import": "./interfaces/IStakedUSX.sol",
+            "path": "src/interfaces/IStakedUSX.sol"
+          }
+        ],
+        "src/TreasuryStorage.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "./interfaces/IUSX.sol",
+            "path": "src/interfaces/IUSX.sol"
+          },
+          {
+            "import": "./interfaces/IStakedUSX.sol",
+            "path": "src/interfaces/IStakedUSX.sol"
+          }
+        ],
+        "src/USX.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/token/ERC20/ERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "./interfaces/ITreasury.sol",
+            "path": "src/interfaces/ITreasury.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/utils/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "./interfaces/IUSX.sol",
+            "path": "src/interfaces/IUSX.sol"
+          }
+        ],
+        "src/asset-manager/AssetManager.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/structs/EnumerableMap.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/structs/EnumerableMap.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/access/AccessControlUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/UUPSUpgradeable.sol"
+          },
+          {
+            "import": "../interfaces/IAssetManager.sol",
+            "path": "src/interfaces/IAssetManager.sol"
+          }
+        ],
+        "src/facets/AssetManagerAllocatorFacet.sol": [
+          {
+            "import": "../TreasuryStorage.sol",
+            "path": "src/TreasuryStorage.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/utils/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "../interfaces/IAssetManager.sol",
+            "path": "src/interfaces/IAssetManager.sol"
+          }
+        ],
+        "src/facets/RewardDistributorFacet.sol": [
+          {
+            "import": "../TreasuryStorage.sol",
+            "path": "src/TreasuryStorage.sol"
+          },
+          {
+            "import": "./AssetManagerAllocatorFacet.sol",
+            "path": "src/facets/AssetManagerAllocatorFacet.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/contracts/utils/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "../interfaces/IStakedUSX.sol",
+            "path": "src/interfaces/IStakedUSX.sol"
+          }
+        ],
+        "src/interfaces/IAssetManager.sol": [],
+        "src/interfaces/IStakedUSX.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "./ITreasury.sol",
+            "path": "src/interfaces/ITreasury.sol"
+          }
+        ],
+        "src/interfaces/ITreasury.sol": [],
+        "src/interfaces/IUSX.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          }
+        ]
+      }
+    }
+  },
+  "trees": {
+    "scroll-tech/usx-contracts": {
+      "a249fa0fc4a21d943e6e53cb656b2f9d42c2b715": {
+        "mounts": {
+          "lib/openzeppelin-contracts-upgradeable": {
+            "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+            "commit": "e725abddf1e01cf05ace496e950fc8e243cc7cab"
+          },
+          "lib/openzeppelin-contracts-upgradeable/lib/openzeppelin-contracts": {
+            "repository": "OpenZeppelin/openzeppelin-contracts",
+            "commit": "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0"
+          }
+        },
+        "vendored": [],
+        "packages": {}
+      }
+    }
+  },
+  "dependencies": {
+    "OpenZeppelin/openzeppelin-contracts": {
+      "url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "commits": {
+        "c64a1edb67b6e3f4a15cca8909c9482ad33a02b0": 1752768623
+      }
+    },
+    "OpenZeppelin/openzeppelin-contracts-upgradeable": {
+      "url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "commits": {
+        "e725abddf1e01cf05ace496e950fc8e243cc7cab": 1752768717
+      }
+    }
+  }
 }

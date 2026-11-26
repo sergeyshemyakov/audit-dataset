@@ -208,3 +208,17 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/safe-fndn/safe-smart-account/commit/07d4fc7b298a69226bfdfd260bed7d92557cfd26"><code>07d4fc7b298a69226bfdfd260bed7d92557cfd26</code></a> | July 24, 2024 | <code>contracts/libraries/SafeMigration.sol</code><br><code>contracts/libraries/SafeToL2Setup.sol</code><br><code>contracts/libraries/SafeToL2Migration.sol</code> |
 | <a href="https://github.com/safe-fndn/safe-smart-account/commit/b541cd7e5d745b223644024b930b19a2a3836d1e"><code>b541cd7e5d745b223644024b930b19a2a3836d1e</code></a> | August 28, 2024 | <code>contracts/libraries/SafeMigration.sol</code><br><code>contracts/libraries/SafeToL2Setup.sol</code><br><code>contracts/libraries/SafeToL2Migration.sol</code> |
+
+## Security Audit Report: GnosisSafe Contract
+
+- Report: [runtime-verification-safe-gnosissafe-security-audit-2019-02.md](<reports/runtime-verification-safe-gnosissafe-security-audit-2019-02.md>)
+- Auditor: Runtime Verification
+- Date: 2019-02-27
+- Description: Manual security audit, performed as part of the formal verification engagement, of selected security-critical functions of the GnosisSafe contract (transaction execution, signature checking, payment, owner, module and master-copy management) without add-on modules, at the Solidity and compiled EVM bytecode level.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/safe-fndn/safe-smart-account"><code>safe-fndn/safe-smart-account</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"><code>427d6f7e779431333c54bcb4d4cde31e4d57ce96</code></a> | November 25, 2018 | <code>contracts/GnosisSafe.sol</code><br><code>contracts/common/MasterCopy.sol</code><br><code>contracts/base/OwnerManager.sol</code><br><code>contracts/base/ModuleManager.sol</code><br><code>contracts/common/SignatureDecoder.sol</code> |

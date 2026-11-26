@@ -7,16 +7,16 @@ pragma solidity ^0.8.33;
  * @custom:security-contact security-report@linea.build
  */
 interface IL2MessageServiceV1 {
-  /**
-   * @notice Returns the ABI version and not the reinitialize version.
-   * @return contractVersion The contract ABI version.
-   */
-  function CONTRACT_VERSION() external view returns (string memory contractVersion);
+    /**
+     * @notice Returns the ABI version and not the reinitialize version.
+     * @return contractVersion The contract ABI version.
+     */
+    function CONTRACT_VERSION() external view returns (string memory contractVersion);
 
-  /**
-   * @notice The Fee Manager sets a minimum fee to address DOS protection.
-   * @dev MINIMUM_FEE_SETTER_ROLE is required to set the minimum fee.
-   * @param _feeInWei New minimum fee in Wei.
-   */
-  function setMinimumFee(uint256 _feeInWei) external;
+    /**
+     * @notice The Fee Manager sets a minimum fee to address DOS protection.
+     * @dev MINIMUM_FEE_SETTER_ROLE is required to set the minimum fee.
+     * @param _feeInWei New minimum fee in Wei.
+     */
+    function setMinimumFee(uint256 _feeInWei) external;
 }

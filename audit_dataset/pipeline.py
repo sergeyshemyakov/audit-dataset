@@ -24,9 +24,8 @@ def run_pipeline(root: Path, collection: Collection, lookup: bool, forge: str) -
     print(f"{result.sources} sources, {result.files} files; skipped {result.skipped}, "
           f"unavailable {result.unavailable}, omitted files {result.omitted}")
     print(f"== format {collection.name}")
-    _, _, failed = format_collections(root, [collection], forge, check=False)
-    if failed:
-        raise DatasetError(f"{failed} Solidity file(s) could not be parsed by forge fmt")
+    # Files forge fmt cannot parse are reported there and stay as fetched.
+    format_collections(root, [collection], forge, check=False)
     print(f"== index {collection.name}")
     count, problems = index_collection(collection)
     if problems:

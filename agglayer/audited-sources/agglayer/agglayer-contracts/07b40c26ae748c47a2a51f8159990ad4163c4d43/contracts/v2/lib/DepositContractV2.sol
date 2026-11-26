@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0
 pragma solidity ^0.8.20;
 
-import "@openzeppelin/contracts-upgradeable4/security/ReentrancyGuardUpgradeable.sol";
 import "./DepositContractBase.sol";
+import "@openzeppelin/contracts-upgradeable4/security/ReentrancyGuardUpgradeable.sol";
 
 /**
  * This contract will be used in the PolygonZkEVMBridge contract, it inherits the DepositContractBase and adds the logic
@@ -28,17 +28,10 @@ contract DepositContractV2 is ReentrancyGuardUpgradeable, DepositContractBase {
         uint256 amount,
         bytes32 metadataHash
     ) public pure returns (bytes32) {
-        return
-            keccak256(
-                abi.encodePacked(
-                    leafType,
-                    originNetwork,
-                    originAddress,
-                    destinationNetwork,
-                    destinationAddress,
-                    amount,
-                    metadataHash
-                )
-            );
+        return keccak256(
+            abi.encodePacked(
+                leafType, originNetwork, originAddress, destinationNetwork, destinationAddress, amount, metadataHash
+            )
+        );
     }
 }

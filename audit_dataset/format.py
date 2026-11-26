@@ -9,9 +9,11 @@ that the result does not depend on the installed forge version's defaults, on a
 from __future__ import annotations
 
 import hashlib
+import os
 import re
 import subprocess
 import tempfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from . import DatasetError
@@ -38,13 +40,13 @@ ignore = []
 """
 
 # forge fmt reports unparsable input as `Failed to parse Solidity code for <path>.`
-PARSE_FAILURE_RE = re.compile(r"Failed to parse Solidity code for (.+?)\.\s*$", re.M)
+# up to 1.3 and as `solar run failed` from 1.5 on. Given several files it stops at
+# the first such file (1.3) or passes over it without a word (1.5), so each file
+# is formatted by a run of its own.
+PARSE_FAILURE_RE = re.compile(r"Failed to parse Solidity code for|solar run failed")
 # In --check mode each file that is not already formatted is reported as `Diff in <path>:`.
 CHECK_DIFF_RE = re.compile(r"^Diff in (.+):$", re.M)
 ANSI_RE = re.compile(r"\x1b\[[0-9;]*m")
-# Keep argument lists well below the OS limit while still amortising process startup.
-CHUNK_SIZE = 200
-
 
 def export_config(root: Path) -> bool:
     """Write the shared config to ``<root>/foundry.toml``; True when it changed."""
@@ -83,22 +85,28 @@ def run_forge_fmt(forge: str, root: Path, paths: list[Path], check: bool) -> str
 def format_collection(
     collection: Collection, forge_root: Path, forge: str, check: bool
 ) -> tuple[int, list[Path], list[Path]]:
-    """Format one collection; returns file count, changed paths and parse failures."""
+    """Format one collection; returns file count, changed paths and parse failures.
+
+    A file forge fmt cannot parse is left as fetched and reported, not treated as
+    an error: the dataset holds Solidity from 2016 on and commits that never
+    compiled, and no forge version parses all of it.
+    """
     sources = solidity_files(collection)
-    changed: list[Path] = []
-    failed: list[Path] = []
-    for start in range(0, len(sources), CHUNK_SIZE):
-        chunk = sources[start:start + CHUNK_SIZE]
+
+    def format_file(path: Path) -> tuple[bool, bool]:
         # forge fmt exits non-zero both for unformatted input in --check mode and
-        # for parse errors, so failures are read out of its output instead.
-        before = {} if check else {path: digest(path) for path in chunk}
-        output = run_forge_fmt(forge, forge_root, chunk, check)
-        failed.extend(Path(reported.strip()) for reported in PARSE_FAILURE_RE.findall(output))
-        if check:
-            changed.extend(Path(reported.strip()) for reported in CHECK_DIFF_RE.findall(output))
-        else:
-            changed.extend(path for path in chunk if digest(path) != before[path])
-    return len(sources), sorted(changed), sorted(failed)
+        # for parse errors, so the outcome is read out of its output instead.
+        before = None if check else digest(path)
+        output = run_forge_fmt(forge, forge_root, [path], check)
+        if PARSE_FAILURE_RE.search(output):
+            return False, True
+        return bool(CHECK_DIFF_RE.search(output)) if check else digest(path) != before, False
+
+    with ThreadPoolExecutor(os.cpu_count()) as pool:
+        outcomes = list(pool.map(format_file, sources))
+    changed = [path for path, (differs, _) in zip(sources, outcomes) if differs]
+    failed = [path for path, (_, unparsable) in zip(sources, outcomes) if unparsable]
+    return len(sources), changed, failed
 
 
 def require_forge_fmt(forge: str) -> None:
@@ -119,7 +127,7 @@ def require_forge_fmt(forge: str) -> None:
 def format_collections(
     root: Path, collections: list[Collection], forge: str, check: bool
 ) -> tuple[int, int, int]:
-    """Format every collection; returns totals of files, changed and failed."""
+    """Format every collection; returns totals of files, changed and unparsable."""
     require_forge_fmt(forge)
     if not check and export_config(root):
         print(f"exported fmt config to {root / EXPORTED_CONFIG_NAME}")
@@ -132,9 +140,9 @@ def format_collections(
         for collection in collections:
             count, changed, failed = format_collection(collection, forge_root, forge, check)
             verb = "need formatting" if check else "reformatted"
-            print(f"{collection.name}: {count} files, {len(changed)} {verb}, {len(failed)} failed")
+            print(f"{collection.name}: {count} files, {len(changed)} {verb}, {len(failed)} do not parse")
             for path in failed:
-                print(f"  failed to parse: {path}")
+                print(f"  does not parse, left as fetched: {path.relative_to(collection.sources_dir)}")
             totals[0] += count
             totals[1] += len(changed)
             totals[2] += len(failed)

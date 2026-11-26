@@ -1,0 +1,898 @@
+{
+  "_libs/agora": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/voteagora/agora-governor/tree/master/audits",
+        "note": "audits directory of the Agora Governor repo (Trust Security v1.0)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/voteagora/ERC20VotesPartialDelegationUpgradeable/tree/main/audits",
+        "note": "audits directory of the partial delegation token repo (OpenZeppelin v1.0.0)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "_libs/eth-infinitism": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/eth-infinitism/account-abstraction/tree/develop/audits",
+        "note": "audits directory of the account-abstraction repo (OpenZeppelin, Spearbit, Cantina PDFs)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "_libs/op-succinct": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/succinctlabs/op-succinct/tree/main/audits",
+        "note": "audits directory of the op-succinct repo (4 reports, all in inventory)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "_libs/openzeppelin": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/tree/master/audits",
+        "note": "audits directory of OpenZeppelin Contracts, with README index table",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/tree/master/fv/reports",
+        "note": "Certora formal verification reports directory of OpenZeppelin Contracts",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://contracts.openzeppelin.com/security",
+        "note": "OpenZeppelin Contracts Security Center with audit reports table per release",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/OpenZeppelin/openzeppelin-community-contracts/tree/master/audits",
+        "note": "audits directory of OpenZeppelin Community Contracts",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/OpenZeppelin/openzeppelin-confidential-contracts/tree/master/audits",
+        "note": "audits directory of OpenZeppelin Confidential Contracts",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/OpenZeppelin/uniswap-hooks/tree/master/audits",
+        "note": "audits directory of OpenZeppelin Uniswap Hooks library",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "_libs/safe": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/safe-fndn/safe-smart-account/tree/main/docs",
+        "note": "docs directory of the Safe smart account repo, holds all core audit reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/safe-fndn/safe-modules/tree/main/modules",
+        "note": "Safe modules; reports sit in modules/<module>/docs/<version>/ (4337, allowances, passkey, recovery)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://docs.safefoundation.org/security/audits",
+        "note": "official Safe docs audits page listing smart account and module audits",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/zodiaceco/zodiac/tree/master/audits",
+        "note": "audits directory of the Zodiac repo",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/zodiaceco/zodiac-modifier-roles/tree/main/packages/evm/docs",
+        "note": "Zodiac Roles Modifier audit reports directory (Audit01 to Audit05)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/zodiaceco/zodiac-modifier-delay/tree/main/audits",
+        "note": "audits directory of the Zodiac Delay Modifier repo",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/zodiaceco/zodiac-module-reality/tree/main/audits",
+        "note": "audits directory of the Zodiac Reality Module repo",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/zodiaceco/zodiac-module-oz-governor/tree/main/audits",
+        "note": "audits directory of the Zodiac OZ Governor Module repo",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/zodiaceco/zodiac-module-bridge/tree/main/audits",
+        "note": "audits directory of the Zodiac Bridge (AMB) Module repo",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "_libs/solady": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/Vectorized/solady/tree/main/audits",
+        "note": "audits directory of the Solady repo",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "_libs/solmate": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/transmissions11/solmate/tree/main/audits",
+        "note": "audits directory of the Solmate repo (holds the v6 Fixed Point Solutions report)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "_libs/sp1": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/succinctlabs/sp1/tree/main/audits",
+        "note": "audits directory of the SP1 repo (8 reports; linked from SP1 docs)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/succinctlabs/sp1-contracts/tree/main/audits",
+        "note": "audits directory of the sp1-contracts repo (currently only veridise.pdf)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://veridise.com/audits-archive/company/succinct/",
+        "note": "Veridise client page listing its Succinct audits",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "_libs/zk-kit": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/zk-kit/zk-kit",
+        "note": "repo README package table with Audited column linking audit reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/zk-kit/zk-kit.solidity",
+        "note": "Solidity repo README package table with Audited column linking reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/zk-kit/zk-kit.circom",
+        "note": "Circom repo README package table with Audited column linking reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "agglayer": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/agglayer/agglayer-contracts/tree/main/audits",
+        "note": "audits directory of the Agglayer contracts repo (Hexens, Sigma Prime, Spearbit)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/agglayer/agglayer/tree/main/docs/audits",
+        "note": "audits directory of the Agglayer node repo (Trail of Bits, Sigma Prime)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://docs.polygon.technology/tools/security/reports",
+        "note": "Polygon docs security reports page; Agglayer section links audit directories",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/sigp/public-audits/tree/master/reports/polygon",
+        "note": "Sigma Prime publications repo, Polygon client directory (LXLY bridge, POL token)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "arbitrum": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://docs.arbitrum.io/audit-reports",
+        "note": "Arbitrum docs audit reports page; full dated list, updated through Nov 2026",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/OffchainLabs/arbitrum-docs/tree/master/public/audit-reports",
+        "note": "PDF directory behind the docs audit page, in the docs repository",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/OffchainLabs/governance/tree/main/audits",
+        "note": "audits directory of the governance repo (Trail of Bits, Code4rena)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/OffchainLabs/token-bridge-contracts/tree/main/audits",
+        "note": "audits directory of the token bridge contracts repo (two reports)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/OpenZeppelin/rust-contracts-stylus/tree/main/audits",
+        "note": "audits directory of OpenZeppelin Contracts for Stylus (reports held as irrelevant)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "aztecnetwork": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/AztecProtocol/audit-reports",
+        "note": "Aztec's official audit reports repo (Barretenberg, l1-contracts, TGE folders)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/AztecProtocol/aztec-security/tree/main/Audits",
+        "note": "Older Aztec Connect era reports (Solidified bridges, Arbitrary Execution); stale since 2023",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/AztecProtocol/ignition-contracts/tree/master/audit-reports",
+        "note": "audit-reports directory of the ignition-contracts repo; one Cantina report so far",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://veridise.com/audits-archive/company/aztec/",
+        "note": "Veridise client page for Aztec; lists Governance and Bigfield reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "base": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/base/contracts/tree/main/audits",
+        "note": "audits directory of Base contracts repo, with README index table",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/base/base/tree/main/audits",
+        "note": "audits directory of Base node repo, one subdirectory per hardfork",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/base/nitro-validator/tree/main/audits",
+        "note": "audits directory of the nitro-validator repo (two Cantina reports)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://reports.immunefi.com/base",
+        "note": "Immunefi published findings of the Base Azul audit competition",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "bob": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/bob-collective/bob/tree/master/docs/docs/docs/reference/audits",
+        "note": "audits directory of BOB docs in the bob repo (PDFs plus index.md)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://docs.gobob.xyz/docs/reference/audits",
+        "note": "BOB docs audits page, lists all 19 reports by product",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/boundless-xyz/kailua/tree/main/audits",
+        "note": "audits directory of the Kailua repo (Veridise reports, incl. Oct 2025, Feb 2026)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://www.commonprefix.com/clients/bob",
+        "note": "Common Prefix client page for BOB (FusionLock and Onramp audits)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "celo": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://celo.org/audits",
+        "note": "Celo's official smart contract audits page: core contract releases and OP contracts",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/celo-org/celo-monorepo/tree/master/packages/protocol/security-reviews",
+        "note": "security-reviews directory of celo-monorepo protocol package (one report so far)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/celo-org/staked-celo/tree/master/audit",
+        "note": "audit directory of the staked-celo repo (Hexens, FTI, Immunefi competition)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://hashlock.com/audits/celo",
+        "note": "Hashlock client page for Celo, three reports listed",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "compound": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://docs.compound.xyz/v2/security/",
+        "note": "Compound v2 docs security page listing nine OpenZeppelin and Trail of Bits audits",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/compound-finance/compound-governance/tree/main/audit",
+        "note": "audit directory of the Compound governance repo (one OpenZeppelin PDF)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/abdk-consulting/audits/tree/main/compound_labs",
+        "note": "ABDK publications repo, Compound Labs directory (Quark audit only)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "ethscriptions": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://docs.facet.org/reference/security-audits",
+        "note": "Facet docs Security Audits page; publishes the shared Facet-stack reports this collection holds",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "facet": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://docs.facet.org/reference/security-audits",
+        "note": "Facet docs Security Audits page: Zellic 2024 reports, Cantina 2025 ZK fault proofs",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://cantina.xyz/u/Facet",
+        "note": "Cantina client profile for Facet, lists its reviews (one so far)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "ink": {
+    "last_discovery": "2026-11-25",
+    "sources": []
+  },
+  "katana": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://docs.katana.network/katana/additional-resources/security-overview",
+        "note": "Katana docs security overview listing audits per component with report links",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/agglayer/vault-bridge/tree/main/audit",
+        "note": "audit directory of the Vault Bridge repo (Sigma Prime, ChainSecurity, Certora)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/katana-network/kat-token/tree/main/audit",
+        "note": "audit directory of the KAT token repo (Certora)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/katana-network/lz-kat-upgradeable/tree/main/audits",
+        "note": "audits directory of the KAT LayerZero OFT repo (Hexens)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/aragon/katana-governance/tree/develop/audits",
+        "note": "audits directory of Aragon's Katana governance repo (Cantina)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/katana-network/sushi-v3-lp-staking-offchainAccounting/tree/main/audits",
+        "note": "audits directory of the Katana SushiStaker repo (Bailsec)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "lighter": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://docs.lighter.xyz/security/security-audits",
+        "note": "Security Audits page of Lighter docs, nine attached report files",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "linea": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/main/docs/audits.md",
+        "note": "canonical Linea audit catalog in the monorepo, all auditors, by component",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/Consensys/gnark/tree/master/audits",
+        "note": "audits directory of gnark repo; holds the Least Authority Linea zkEVM report",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://leastauthority.com/blog/tag/linea/",
+        "note": "Least Authority posts tagged Linea, each linking a Linea audit report",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "mantle": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/mantle-xyz/mantle-v2/tree/main/docs/security-reviews",
+        "note": "security-reviews directory of mantle-v2, per-upgrade subfolders plus README index",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://docs.mantle.xyz/network/more/audits",
+        "note": "Mantle docs audits page listing reports per network upgrade",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/mantlenetworkio/mantle/tree/main/audits",
+        "note": "audits directory of the archived Mantle v1 repo (2023 reports)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "morph": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/morph-l2/audits",
+        "note": "Morph's audits repository, subdirectories per auditor (blocksec, slowmist, tob)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "optimism": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/ethereum-optimism/optimism/tree/develop/docs/security-reviews",
+        "note": "security-reviews directory of the Optimism monorepo, with README index table",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/voteagora/optimism-governor/tree/main/audits",
+        "note": "audits directory of the Agora Optimism Governor repo (three reports)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "privacy-pools": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/0xbow-io/privacy-pools-core/tree/main/audit",
+        "note": "audit directory of the privacy-pools-core repo (Oxorio and Auditware reports)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/oxor-io/public_audits/tree/master/Privacy%20Pools",
+        "note": "Oxorio publications repo, Privacy Pools directory (v1, core, precommitment PDFs)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/Auditware/audits/tree/main/0xbow",
+        "note": "Auditware publications repo, 0xbow client directory (core, batch relayer, seed phrase)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "privacy-pools-v2": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/0xbow-io/privacy-pools-v2-monorepo/tree/main/audits",
+        "note": "audits directory of the public v2 monorepo (Auditware, Consensys Diligence)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/Auditware/audits/tree/main/0xbow",
+        "note": "Auditware publications repo, 0xbow client directory; currently holds only v1 reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "railgun": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://assets.railgun.org/docs/audits/",
+        "note": "Railgun's own file index of all audit PDFs (ABDK, Hacken, Zokyo, HashCloak)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/zokyo-sec/audit-reports/tree/main/RAILGUN",
+        "note": "Zokyo publications repo, RAILGUN directory with six reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/abdk-consulting/audits/tree/main/railgun",
+        "note": "ABDK publications repo, railgun directory (one Circom and Solidity report)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://hacken.io/audits/right-to-privacy/",
+        "note": "Hacken client page for Railgun (Right to Privacy); blocks curl, needs a browser",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "roninnetwork": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://docs.roninchain.com/basics/audits",
+        "note": "Ronin docs audits page: bridge (Verichains, Beosin) and DPoS (CertiK) reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://docs.skymavis.com/basics/audits",
+        "note": "Sky Mavis docs audits page: Ronin bridge, wallet, DPoS, marketplace, launchpad, Axie reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/axieinfinity/audit-reports/tree/main",
+        "note": "Sky Mavis audit-reports repo with ronin-bridge, ronin-wallet, axie-infinity directories (old)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "safe": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/safe-fndn/safe-smart-account/tree/main/docs",
+        "note": "docs directory of the Safe smart account repo holding all audit PDFs",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://docs.safefoundation.org/security/audits",
+        "note": "Safe Foundation docs audits page, per-version smart account and module audits",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://docs.safe.global/advanced/smart-account-audits",
+        "note": "older Safe docs audits page, per-version list up to v1.4.0",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/runtimeverification/verified-smart-contracts/tree/master/gnosis",
+        "note": "Runtime Verification directory with Gnosis Safe formal verification and audit PDFs",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "scroll": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/scroll-tech/scroll-audits",
+        "note": "Scroll's dedicated audit reports repo, one directory per component or upgrade",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://docs.scroll.io/en/technology/security/audits-and-bug-bounty",
+        "note": "Scroll docs audits page; also links OpenZeppelin blog reports missing from the repo",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/scroll-tech/usx-contracts/tree/main/audit",
+        "note": "audit directory of Scroll's USX contracts repo, one Zellic report so far",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "starknet": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/starkware-libs/starknet-staking/tree/main/docs/audits",
+        "note": "audits directory of the staking repo (Staking V1, V2, BTC Staking)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/starkware-libs/strkBTC/tree/main/audits",
+        "note": "audits directory of the strkBTC repo (ChainSecurity bridge, Zellic ERC20)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/starkware-libs/starkex-contracts/tree/master/audit",
+        "note": "audit directory of starkex-contracts (StarkEx v1-v4.5, verifier reports)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/starknet-io/starknet-stack-resources/tree/main/Audits",
+        "note": "Audits directory with CryptoExperts verifier reports; stale since 2024",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/starkware-libs/starkware-starknet-utils/tree/main/docs/audit",
+        "note": "audit directory of the starknet-utils repo (Cairo Security Clan)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/starkware-libs/usdc-migration/tree/main/docs/audit",
+        "note": "audit directory of the usdc-migration repo (OpenZeppelin)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/starkware-libs/starknet-privacy/tree/main/docs/audit",
+        "note": "audit directory of the starknet-privacy repo (Privacy V1 report)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/abdk-consulting/audits/tree/main/starkware",
+        "note": "ABDK publications directory for StarkWare (OS cryptography, Perpetual reports)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "taiko": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/taikoxyz/taiko-mono/tree/main/packages/protocol/audit",
+        "note": "audit directory of the protocol package; holds all inventory auditors' reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://www.halborn.com/audits/taiko",
+        "note": "Halborn client page for Taiko; currently lists the DAO Contracts report",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "tornado-cash": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/abdk-consulting/audits/tree/main/tornado",
+        "note": "ABDK publications repo, Tornado directory with four ABDK reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/tornadocash/tornado-core/blob/master/README.md",
+        "note": "tornado-core README, 'Was it audited?' section linking the three 2019 ABDK reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/tornadocash/tornado-nova/tree/master/resources",
+        "note": "tornado-nova resources directory holding the Zeropool Tornado pool audit PDF",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "umbra": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/ScopeLift/umbra-protocol/blob/master/frontend/src/pages/FAQ.vue",
+        "note": "Source of Umbra FAQ 'Has Umbra been audited?', links Consensys and Least Authority reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "unichain": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/Uniswap/unichain-contracts/tree/main/audit",
+        "note": "audit directory of the unichain-contracts repo, holds two Cantina PDFs",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "uniswapv2": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://developers.uniswap.org/docs/protocols/v2/audits",
+        "note": "Uniswap developer docs audits page for v2; describes the dapp.org audit",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "uniswapv3": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://github.com/Uniswap/v3-core/tree/main/audits",
+        "note": "audits directory of v3-core (Trail of Bits, ABDK)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/Uniswap/v3-periphery/tree/main/audits",
+        "note": "audits directory of v3-periphery (ABDK)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://developers.uniswap.org/docs/protocols/v3/audits",
+        "note": "Uniswap developer docs audits page for v3, links core and periphery reports",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/abdk-consulting/audits/tree/main/uniswap",
+        "note": "ABDK publications repo, Uniswap client directory (v3 and other Uniswap products)",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  },
+  "zksync2": {
+    "last_discovery": "2026-11-25",
+    "sources": [
+      {
+        "url": "https://docs.zksync.io/zksync-protocol/security/audits",
+        "note": "ZKsync docs audits page, about 73 entries, updated through November 2026",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/matter-labs/era-contracts/tree/main/audits",
+        "note": "audits directory of era-contracts repo, with v28 and v33 subdirectories",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/matter-labs/zksync-os/tree/main/audits",
+        "note": "audits directory of zksync-os repo (OpenZeppelin, Audittens, Taran)",
+        "added": "2026-11-25",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/zksync-association/zk-governance/tree/master/audits",
+        "note": "audits directory of ZKsync governance contracts repo",
+        "added": "2026-11-25",
+        "failing_since": null
+      }
+    ]
+  }
+}

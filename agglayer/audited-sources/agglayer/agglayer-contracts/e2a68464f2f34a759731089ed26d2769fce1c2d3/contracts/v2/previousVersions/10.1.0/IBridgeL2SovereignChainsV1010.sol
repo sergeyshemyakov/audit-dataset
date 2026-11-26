@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0
 
 pragma solidity ^0.8.20;
+
 import "../../../interfaces/IBasePolygonZkEVMGlobalExitRoot.sol";
 import "./IPolygonZkEVMBridgeV2V1010.sol";
 
@@ -91,23 +92,17 @@ interface IBridgeL2SovereignChainsV1010 is IPolygonZkEVMBridgeV2V1010 {
     error InvalidLBTLeaf();
 
     /**
-     @dev Thrown when trying to substract more rather than available balance
+     * @dev Thrown when trying to substract more rather than available balance
      */
     error LocalBalanceTreeUnderflow(
-        uint32 originNetwork,
-        address originTokenAddress,
-        uint256 amount,
-        uint256 localBalanceTreeAmount
+        uint32 originNetwork, address originTokenAddress, uint256 amount, uint256 localBalanceTreeAmount
     );
 
     /**
-     @dev Thrown when trying to add an amount over the maximum allowed balance
+     * @dev Thrown when trying to add an amount over the maximum allowed balance
      */
     error LocalBalanceTreeOverflow(
-        uint32 originNetwork,
-        address originTokenAddress,
-        uint256 amount,
-        uint256 localBalanceTreeAmount
+        uint32 originNetwork, address originTokenAddress, uint256 amount, uint256 localBalanceTreeAmount
     );
 
     /**

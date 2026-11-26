@@ -40,7 +40,9 @@ library DoubleEndedQueue {
     function pushBack(Bytes32Deque storage deque, bytes32 value) internal {
         unchecked {
             uint128 backIndex = deque._end;
-            if (backIndex + 1 == deque._begin) Panic.panic(Panic.RESOURCE_ERROR);
+            if (backIndex + 1 == deque._begin) {
+                Panic.panic(Panic.RESOURCE_ERROR);
+            }
             deque._data[backIndex] = value;
             deque._end = backIndex + 1;
         }
@@ -54,7 +56,9 @@ library DoubleEndedQueue {
     function popBack(Bytes32Deque storage deque) internal returns (bytes32 value) {
         unchecked {
             uint128 backIndex = deque._end;
-            if (backIndex == deque._begin) Panic.panic(Panic.EMPTY_ARRAY_POP);
+            if (backIndex == deque._begin) {
+                Panic.panic(Panic.EMPTY_ARRAY_POP);
+            }
             --backIndex;
             value = deque._data[backIndex];
             delete deque._data[backIndex];
@@ -70,7 +74,9 @@ library DoubleEndedQueue {
     function pushFront(Bytes32Deque storage deque, bytes32 value) internal {
         unchecked {
             uint128 frontIndex = deque._begin - 1;
-            if (frontIndex == deque._end) Panic.panic(Panic.RESOURCE_ERROR);
+            if (frontIndex == deque._end) {
+                Panic.panic(Panic.RESOURCE_ERROR);
+            }
             deque._data[frontIndex] = value;
             deque._begin = frontIndex;
         }
@@ -84,7 +90,9 @@ library DoubleEndedQueue {
     function popFront(Bytes32Deque storage deque) internal returns (bytes32 value) {
         unchecked {
             uint128 frontIndex = deque._begin;
-            if (frontIndex == deque._end) Panic.panic(Panic.EMPTY_ARRAY_POP);
+            if (frontIndex == deque._end) {
+                Panic.panic(Panic.EMPTY_ARRAY_POP);
+            }
             value = deque._data[frontIndex];
             delete deque._data[frontIndex];
             deque._begin = frontIndex + 1;
@@ -97,7 +105,9 @@ library DoubleEndedQueue {
      * Reverts with {Panic-ARRAY_OUT_OF_BOUNDS} if the queue is empty.
      */
     function front(Bytes32Deque storage deque) internal view returns (bytes32 value) {
-        if (empty(deque)) Panic.panic(Panic.ARRAY_OUT_OF_BOUNDS);
+        if (empty(deque)) {
+            Panic.panic(Panic.ARRAY_OUT_OF_BOUNDS);
+        }
         return deque._data[deque._begin];
     }
 
@@ -107,7 +117,9 @@ library DoubleEndedQueue {
      * Reverts with {Panic-ARRAY_OUT_OF_BOUNDS} if the queue is empty.
      */
     function back(Bytes32Deque storage deque) internal view returns (bytes32 value) {
-        if (empty(deque)) Panic.panic(Panic.ARRAY_OUT_OF_BOUNDS);
+        if (empty(deque)) {
+            Panic.panic(Panic.ARRAY_OUT_OF_BOUNDS);
+        }
         unchecked {
             return deque._data[deque._end - 1];
         }
@@ -120,7 +132,9 @@ library DoubleEndedQueue {
      * Reverts with {Panic-ARRAY_OUT_OF_BOUNDS} if the index is out of bounds.
      */
     function at(Bytes32Deque storage deque, uint256 index) internal view returns (bytes32 value) {
-        if (index >= length(deque)) Panic.panic(Panic.ARRAY_OUT_OF_BOUNDS);
+        if (index >= length(deque)) {
+            Panic.panic(Panic.ARRAY_OUT_OF_BOUNDS);
+        }
         // By construction, length is a uint128, so the check above ensures that index can be safely downcast to uint128
         unchecked {
             return deque._data[deque._begin + uint128(index)];

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "linea",
   "reports": [
     {
@@ -3092,7 +3092,7 @@
     {
       "id": "cyfrin-linea-contracts-2024-05",
       "report_file": "2024_05-cyfrin-linea-contracts-audit.md",
-      "title": "Linea Audit Report (Cyfrin, v2.0)",
+      "title": "Linea Audit Report (v2.0)",
       "description": "Manual review of the Linea L1/L2 message service, token bridge and rollup contracts focused on blob submission/finalization gas optimizations, deprecation of old messaging storage and transient-storage use. Two High findings (deprecated message sender breaking TokenBridge completion for old messages, one-way ERC721 bridging) were fixed and the mitigations merged into the public linea-contracts repository.",
       "isRelevant": true,
       "auditor": "Cyfrin",
@@ -19611,6 +19611,3837 @@
                     "commit": "08622461a7de6160250c2eadc94efd47fd3a5a8d",
                     "timestamp": "2026-02-17T12:14:25Z",
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/08622461a7de6160250c2eadc94efd47fd3a5a8d/contracts/src/verifiers/interfaces/IPlonkVerifier.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "least-authority-linea-gnark-arithm-and-gkr-2024-09",
+      "report_file": "least-authority-linea-gnark-arithm-and-gkr-2024-09.md",
+      "title": "gnark Security Audit Report",
+      "description": "Phase 1 of the Linea prover and cryptography library audits: gnark's GKR, sumcheck and polynomial gadgets and constraint system, and gnark-crypto's BLS12-377, BN254 and BW6-761 field, extension tower, FFT, IOP, MiMC, hash-to-field, sumcheck and KZG code. The issues found carry no severity rating; a verification review was performed at later revisions of both repositories.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded",
+      "auditor": "Least Authority",
+      "report_date": "2024-09-20",
+      "repositories": [
+        {
+          "id": "Consensys-Incorporated/gnark",
+          "url": "https://github.com/Consensys-Incorporated/gnark"
+        },
+        {
+          "id": "Consensys-Incorporated/gnark-crypto",
+          "url": "https://github.com/Consensys-Incorporated/gnark-crypto"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Consensys-Incorporated/gnark",
+          "paths": {
+            "std/gkr": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "std/polynomial": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "std/sumcheck": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/blueprint.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/blueprint_hint.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/blueprint_logderivlookup.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/blueprint_r1cs.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/blueprint_scs.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/commitment.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/core.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/debug_info.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/doc.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/field.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/gkr.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/hint.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/instruction_tree.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/level_builder_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/linear_expression.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/log.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/marshal.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/r1cs.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/r1cs_sparse.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/r1cs_sparse_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/r1cs_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/string_utils.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/system.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/term.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/bn254": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "constraint/solver": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "02d4678924927050149ccda18dce6133a15601ff",
+                    "timestamp": "2024-06-03T16:21:40Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/02d4678924927050149ccda18dce6133a15601ff"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3a0fa0f316437854d56bf10a1e75811df9697f46",
+                    "timestamp": "2024-09-14T16:15:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/3a0fa0f316437854d56bf10a1e75811df9697f46"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "Consensys-Incorporated/gnark-crypto",
+          "paths": {
+            "ecc/bls12-377/bls12-377.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/g1.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/g1_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/g2.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/g2_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/hash_to_g1.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/hash_to_g1_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/hash_to_g2.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/hash_to_g2_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/marshal.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/marshal_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/multiexp.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/multiexp_affine.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/multiexp_jacobian.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/multiexp_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/pairing.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/pairing_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fp/hash_to_field": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/arith.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/asm.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/asm_noadx.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/doc.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/element.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/element_exp.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/element_ops_amd64.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/element_ops_purego.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/element_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/generator.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/vector.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/vector_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/fft": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/hash_to_field": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/iop": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/mimc": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/polynomial": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/sumcheck": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/internal/fptower": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/kzg": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bls12-377/fr/permutation/permutation.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "not_audited"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            },
+            "ecc/bn254/bn254.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/g1.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/g1_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/g2.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/g2_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/hash_to_g1.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/hash_to_g1_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/hash_to_g2.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/hash_to_g2_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/hash_vectors_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/marshal.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/marshal_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/multiexp.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/multiexp_affine.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/multiexp_jacobian.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/multiexp_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/pairing.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/pairing_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fp/hash_to_field": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/arith.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/asm.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/asm_noadx.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/doc.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/element.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/element_exp.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/element_ops_amd64.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/element_ops_purego.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/element_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/generator.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/vector.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/vector_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/fft": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/hash_to_field": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/iop": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/mimc": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/polynomial": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/fr/sumcheck": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/internal/fptower": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/kzg": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254/internal/fptower/e2_amd64.s": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "not_audited"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            },
+            "ecc/bw6-761/bw6-761.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/g1.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/g1_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/g2.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/g2_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/hash_to_g1.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/hash_to_g1_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/hash_to_g2.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/hash_to_g2_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/marshal.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/marshal_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/multiexp.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/multiexp_affine.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/multiexp_jacobian.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/multiexp_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/pairing.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/pairing_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fp/hash_to_field": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/arith.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/asm.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/asm_noadx.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/doc.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/element.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/element_exp.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/element_ops_amd64.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/element_ops_purego.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/element_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/generator.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/vector.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/vector_test.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/fft": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/hash_to_field": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/iop": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/mimc": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/polynomial": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/fr/sumcheck": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/internal/fptower": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bw6-761/kzg": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "564b6f724c3beac52d805e6e600d0a1fda9770b5",
+                    "timestamp": "2024-05-04T01:37:51Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/564b6f724c3beac52d805e6e600d0a1fda9770b5"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "703a260c2f991d01e245adf53d20f76af4210c5f",
+                    "timestamp": "2024-09-14T16:18:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/703a260c2f991d01e245adf53d20f76af4210c5f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "zksecurity-linea-gnark-std-2024-05",
+      "report_file": "zksecurity-linea-gnark-std-2024-05.md",
+      "title": "Audit of Linea's gnark std",
+      "description": "Three-week review of parts of the gnark std circuit library: non-native field and curve arithmetic, multiplexers, range checks and the in-circuit PLONK and KZG verifiers. Four High soundness issues (multicommit challenge derivation, bitslice partition, native GLV decomposition, uint conversion) were found and answered with fix pull requests; the report names no audited commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "zkSecurity",
+      "report_date": "2024-05-20",
+      "repositories": [
+        {
+          "id": "Consensys-Incorporated/gnark",
+          "url": "https://github.com/Consensys-Incorporated/gnark"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Consensys-Incorporated/gnark",
+          "paths": {
+            "std/multicommit/nativecommit.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1b4d2e891ccdd1809983c617473748aa24cae053",
+                    "timestamp": "2024-07-18T21:00:46Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/1b4d2e891ccdd1809983c617473748aa24cae053"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "std/math/bitslice/partition.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "91ca00ae6afd810c9945f2de4c6a52091eacf899",
+                    "timestamp": "2024-06-12T14:39:04Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/91ca00ae6afd810c9945f2de4c6a52091eacf899"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "std/algebra/native": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "56dfc030b4661e7b535fab2b54422b27349a221f",
+                    "timestamp": "2024-06-13T08:33:19Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/56dfc030b4661e7b535fab2b54422b27349a221f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "std/math/uints": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "55e8a66a11d7957c559a7e8f6d8da6f1c6f2b846",
+                    "timestamp": "2024-06-12T12:07:58Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/55e8a66a11d7957c559a7e8f6d8da6f1c6f2b846"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "std/math/emulated": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e8d1d8cde2c813f479b54d1f2e4200560b3395b4",
+                    "timestamp": "2024-07-11T22:03:50Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/e8d1d8cde2c813f479b54d1f2e4200560b3395b4"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "std/math/emulated/field_assert.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7d978b71ad0da13f81c0c7b00f181833359b6bdf",
+                    "timestamp": "2024-07-18T20:48:59Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/7d978b71ad0da13f81c0c7b00f181833359b6bdf"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "std/hash/mimc": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b805021eb8055bb7817f985241094c98c4360f13",
+                    "timestamp": "2024-07-11T22:54:29Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/b805021eb8055bb7817f985241094c98c4360f13"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "std/math/emulated/custommod.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a49b59193bbf10f50eb3a63735c24d8ead08f25f",
+                    "timestamp": "2024-07-23T23:37:58Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/a49b59193bbf10f50eb3a63735c24d8ead08f25f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "std/math/bits/naf.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e460d90f8f4e4491d65cdfeee891399a6840f686",
+                    "timestamp": "2024-06-12T13:50:13Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/e460d90f8f4e4491d65cdfeee891399a6840f686"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "std/recursion/wrapped_hash.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b805021eb8055bb7817f985241094c98c4360f13",
+                    "timestamp": "2024-07-11T22:54:29Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/b805021eb8055bb7817f985241094c98c4360f13"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sigma-prime-ethereum-foundation-c-kzg-go-kzg-2023-05",
+      "report_file": "irrelevant/sigma-prime-ethereum-foundation-c-kzg-go-kzg-2023-05.md",
+      "title": "c-kzg & go-kzg Security Assessment Report",
+      "description": "Time-boxed review and differential fuzzing, commissioned by the Ethereum Foundation, of the EIP-4844 KZG libraries go-kzg-4844 and c-kzg-4844 and the language bindings of the latter. The whole scope is external cryptographic dependencies used by node software, not Linea's contracts, circuits or prover.",
+      "isRelevant": false,
+      "auditor": "Sigma Prime",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "crate-crypto/go-kzg-4844",
+          "url": "https://github.com/crate-crypto/go-kzg-4844"
+        },
+        {
+          "id": "ethereum/c-kzg-4844",
+          "url": "https://github.com/ethereum/c-kzg-4844"
+        }
+      ],
+      "scopes": []
+    },
+    {
+      "id": "kudelski-algorand-gnark-crypto-2022-10",
+      "report_file": "kudelski-algorand-gnark-crypto-2022-10.md",
+      "title": "Audit of gnark-crypto",
+      "description": "Code audit, commissioned by the Algorand Foundation, of the BLS12-381 and BN254 elliptic curve code of Consensys' gnark-crypto library, with constant-time analysis out of scope. Two Medium, five Low and twelve Informational findings were reported.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Kudelski Security",
+      "report_date": "2022-10-20",
+      "repositories": [
+        {
+          "id": "Consensys-Incorporated/gnark-crypto",
+          "url": "https://github.com/Consensys-Incorporated/gnark-crypto"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Consensys-Incorporated/gnark-crypto",
+          "paths": {
+            "ecc/bls12-381": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "450e0206211eea38bbb5b5ffddf262efe65bd011",
+                    "timestamp": "2022-06-22T17:19:07Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/450e0206211eea38bbb5b5ffddf262efe65bd011"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "ecc/bn254": {
+              "path_kind": "directory_recursive",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "450e0206211eea38bbb5b5ffddf262efe65bd011",
+                    "timestamp": "2022-06-22T17:19:07Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark-crypto/commit/450e0206211eea38bbb5b5ffddf262efe65bd011"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "least-authority-worldcoin-groth16-verifier-2023-08",
+      "report_file": "least-authority-worldcoin-groth16-verifier-2023-08.md",
+      "title": "Groth16 Verifier in EVM Smart Contract Security Audit Report",
+      "description": "Review, commissioned by Worldcoin, of gnark pull request 810, which rewrites the Go template of the Groth16 Solidity verifier with gas-optimized assembly and adds compressed-proof verification. Only three suggestions were made, all resolved at the verification revision.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded",
+      "auditor": "Least Authority",
+      "report_date": "2023-08-25",
+      "repositories": [
+        {
+          "id": "Consensys-Incorporated/gnark",
+          "url": "https://github.com/Consensys-Incorporated/gnark"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Consensys-Incorporated/gnark",
+          "paths": {
+            "internal/backend/bn254/groth16/solidity.go": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30141357125254002fbac1319c3b6843e46e2b91",
+                    "timestamp": "2023-08-14T10:50:13Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/30141357125254002fbac1319c3b6843e46e2b91"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c14ec3381860e1c61f8a5a6431f7dd377a514e13",
+                    "timestamp": "2023-08-24T18:48:31Z",
+                    "url": "https://github.com/Consensys-Incorporated/gnark/commit/c14ec3381860e1c61f8a5a6431f7dd377a514e13"
                   },
                   "status": "partially_audited_without_major_findings"
                 }

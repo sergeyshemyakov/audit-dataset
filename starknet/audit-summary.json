@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "starknet",
   "reports": [
     {
@@ -5306,6 +5306,2711 @@
                     "url": "https://github.com/starkware-libs/starkware-starknet-utils/commit/142ba4fd8525368690969f623c682e33230ce866"
                   },
                   "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "openzeppelin-starknet-privacy-2026-05",
+      "report_file": "openzeppelin-starknet-privacy-contracts-2026-05.md",
+      "title": "Starknet Privacy Contracts Audit",
+      "description": "OpenZeppelin audit of the Starknet Privacy Pool Cairo contract (UTXO-based private ERC-20 transfers for the STRK20 privacy standard) in packages/privacy/src of starknet-privacy at commit c5e2fb5. No critical or high severity issues were reported; two Medium, five Low and four Note findings, with fixes referenced by pull request and commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "OpenZeppelin",
+      "report_date": "2026-05-29",
+      "repositories": [
+        {
+          "id": "starkware-libs/starknet-privacy",
+          "url": "https://github.com/starkware-libs/starknet-privacy"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "starkware-libs/starknet-privacy",
+          "paths": {
+            "packages/privacy/src/actions.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba",
+                    "timestamp": "2026-03-19T13:22:26Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e205062dddb63ae2f15591da94403c3e78c2cee7",
+                    "timestamp": "2026-04-19T08:52:05Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/e205062dddb63ae2f15591da94403c3e78c2cee7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/privacy/src/errors.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba",
+                    "timestamp": "2026-03-19T13:22:26Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b70e518b75e8ddbf484febc35f6c4effdce85ede",
+                    "timestamp": "2026-04-19T10:06:05Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/b70e518b75e8ddbf484febc35f6c4effdce85ede"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "539f9e1f3ef8f42e139a80ef4915e41262f40d82",
+                    "timestamp": "2026-04-30T12:18:41Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/539f9e1f3ef8f42e139a80ef4915e41262f40d82"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/privacy/src/events.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba",
+                    "timestamp": "2026-03-19T13:22:26Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/privacy/src/hashes.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba",
+                    "timestamp": "2026-03-19T13:22:26Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/privacy/src/interface.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba",
+                    "timestamp": "2026-03-19T13:22:26Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0b17527b22c5260bcb0ad8002dea3965577efb01",
+                    "timestamp": "2026-04-19T09:19:21Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/0b17527b22c5260bcb0ad8002dea3965577efb01"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/privacy/src/lib.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba",
+                    "timestamp": "2026-03-19T13:22:26Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/privacy/src/objects.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba",
+                    "timestamp": "2026-03-19T13:22:26Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/privacy/src/privacy.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba",
+                    "timestamp": "2026-03-19T13:22:26Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e205062dddb63ae2f15591da94403c3e78c2cee7",
+                    "timestamp": "2026-04-19T08:52:05Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/e205062dddb63ae2f15591da94403c3e78c2cee7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "539f9e1f3ef8f42e139a80ef4915e41262f40d82",
+                    "timestamp": "2026-04-30T12:18:41Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/539f9e1f3ef8f42e139a80ef4915e41262f40d82"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/privacy/src/utils.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba",
+                    "timestamp": "2026-03-19T13:22:26Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b70e518b75e8ddbf484febc35f6c4effdce85ede",
+                    "timestamp": "2026-04-19T10:06:05Z",
+                    "url": "https://github.com/starkware-libs/starknet-privacy/commit/b70e518b75e8ddbf484febc35f6c4effdce85ede"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "peckshield-starkex-v3-0-2021-07",
+      "report_file": "peckshield-starkware-starkex-v3.0-2021-07.md",
+      "title": "StarkEx v3.0 Smart Contract Audit",
+      "description": "PeckShield audit of the StarkEx v3.0 Solidity contracts (code reorganization and on-chain vaults) in starkex-contracts at commit 17e6dd3, with fixes checked in at e42fede. Two Low findings were reported and fixed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "PeckShield",
+      "report_date": "2021-07-02",
+      "repositories": [
+        {
+          "id": "starkware-libs/starkex-contracts",
+          "url": "https://github.com/starkware-libs/starkex-contracts"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "starkware-libs/starkex-contracts",
+          "paths": {
+            "common-contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "17e6dd3",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/17e6dd3"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e42fedeb2d6a262edc7ed5086e4cecddc2df087e",
+                    "timestamp": "2021-06-14T06:47:49Z",
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/e42fedeb2d6a262edc7ed5086e4cecddc2df087e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "evm-verifier": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "17e6dd3",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/17e6dd3"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e42fedeb2d6a262edc7ed5086e4cecddc2df087e",
+                    "timestamp": "2021-06-14T06:47:49Z",
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/e42fedeb2d6a262edc7ed5086e4cecddc2df087e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "scalable-dex": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "17e6dd3",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/17e6dd3"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e42fedeb2d6a262edc7ed5086e4cecddc2df087e",
+                    "timestamp": "2021-06-14T06:47:49Z",
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/e42fedeb2d6a262edc7ed5086e4cecddc2df087e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "peckshield-starkex-v4-0-2021-11",
+      "report_file": "peckshield-starkware-starkex-v4.0-2021-11.md",
+      "title": "StarkEx v4.0 Smart Contract Audit",
+      "description": "PeckShield audit of the StarkEx v4.0 Solidity contracts (non-custodial user registration and code reorganization) at commit f03bbd0 of the private starkex2.0-contracts repository, with the post-fix commit 0efa9ce, which is published in starkex-contracts as StarkEx v4.0. One Informational finding was reported and resolved.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "PeckShield",
+      "report_date": "2021-11-08",
+      "repositories": [
+        {
+          "id": "starkware-libs/starkex-contracts",
+          "url": "https://github.com/starkware-libs/starkex-contracts"
+        },
+        {
+          "id": "starkware-libs/starkex2.0-contracts",
+          "url": "https://github.com/starkware-libs/starkex2.0-contracts"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "starkware-libs/starkex-contracts",
+          "paths": {
+            "common-contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f03bbd0",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/f03bbd0"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0efa9ce324b04226de5dcd7a0139b109bca8f074",
+                    "timestamp": "2021-10-14T12:26:56Z",
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/0efa9ce324b04226de5dcd7a0139b109bca8f074"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "evm-verifier": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f03bbd0",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/f03bbd0"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0efa9ce324b04226de5dcd7a0139b109bca8f074",
+                    "timestamp": "2021-10-14T12:26:56Z",
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/0efa9ce324b04226de5dcd7a0139b109bca8f074"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "scalable-dex": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f03bbd0",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/f03bbd0"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0efa9ce324b04226de5dcd7a0139b109bca8f074",
+                    "timestamp": "2021-10-14T12:26:56Z",
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/0efa9ce324b04226de5dcd7a0139b109bca8f074"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "peckshield-starkex-v4-5-2022-05",
+      "report_file": "peckshield-starkware-starkex-v4.5-2022-05.md",
+      "title": "StarkEx v4.5 Smart Contract Audit",
+      "description": "PeckShield audit of the StarkEx v4.5 Solidity contracts at commits 1ab2620 and 90dd00d of the private starkex2.0-contracts repository, with the post-fix commit f4ed79b, which is published in starkex-contracts as StarkEx v4.5. Three low-impact coding-practice findings were reported and resolved or confirmed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "PeckShield",
+      "report_date": "2022-05-15",
+      "repositories": [
+        {
+          "id": "starkware-libs/starkex-contracts",
+          "url": "https://github.com/starkware-libs/starkex-contracts"
+        },
+        {
+          "id": "starkware-libs/starkex2.0-contracts",
+          "url": "https://github.com/starkware-libs/starkex2.0-contracts"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "starkware-libs/starkex-contracts",
+          "paths": {
+            "common-contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1ab2620",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/1ab2620"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "90dd00d",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/90dd00d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f4ed79bb04b56d587618c24312e87d81e4efc56b",
+                    "timestamp": "2022-05-16T08:30:59Z",
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/f4ed79bb04b56d587618c24312e87d81e4efc56b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "evm-verifier": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1ab2620",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/1ab2620"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "90dd00d",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/90dd00d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f4ed79bb04b56d587618c24312e87d81e4efc56b",
+                    "timestamp": "2022-05-16T08:30:59Z",
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/f4ed79bb04b56d587618c24312e87d81e4efc56b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "scalable-dex": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1ab2620",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/1ab2620"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "90dd00d",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/90dd00d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f91c804",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/f91c804"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f4ed79bb04b56d587618c24312e87d81e4efc56b",
+                    "timestamp": "2022-05-16T08:30:59Z",
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/f4ed79bb04b56d587618c24312e87d81e4efc56b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "peckshield-starkperpetual-v1-0-2021-02",
+      "report_file": "peckshield-starkware-starkperpetual-v1.0-2021-02.md",
+      "title": "StarkPerpetual v1.0 Smart Contract Audit",
+      "description": "PeckShield audit of the StarkPerpetual v1.0 Solidity contracts (the perpetual sub-directory and surrounding contracts, excluding the cryptographic proof verifier and its assembly) at commit 2a60039 of the private starkex2.0-contracts repository, with the post-fix commit b2cc6f9, which is published in starkex-contracts as StarkPerpetual v1.0. One Medium, three Low and three Informational findings were reported and fixed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "PeckShield",
+      "report_date": "2021-02-21",
+      "repositories": [
+        {
+          "id": "starkware-libs/starkex-contracts",
+          "url": "https://github.com/starkware-libs/starkex-contracts"
+        },
+        {
+          "id": "starkware-libs/starkex2.0-contracts",
+          "url": "https://github.com/starkware-libs/starkex2.0-contracts"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "starkware-libs/starkex-contracts",
+          "paths": {
+            "scalable-dex/contracts/src/perpetual": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a60039",
+                    "timestamp": null,
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/2a60039"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2cc6f961b85478781b7d517d793638084f6c66a",
+                    "timestamp": "2021-02-21T11:23:39Z",
+                    "url": "https://github.com/starkware-libs/starkex-contracts/commit/b2cc6f961b85478781b7d517d793638084f6c66a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "abdk-stark-perpetual-cairo-2022-02",
+      "report_file": "abdk-starkware-perpetual-cairo-2022-02.md",
+      "title": "StarkWare Perpetual Cairo Audit",
+      "description": "ABDK Consulting audit of the StarkPerpetual Cairo program (exchange and perpetual definitions, orders, positions, transactions, batch execution) and the Cairo common library files it uses in stark-perpetual at commit 9327c64, with the fixes reviewed at 0bf87e5. Three Critical and three Major issues were found and are marked fixed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "ABDK Consulting",
+      "report_date": "2022-02-28",
+      "repositories": [
+        {
+          "id": "starkware-libs/stark-perpetual",
+          "url": "https://github.com/starkware-libs/stark-perpetual"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "starkware-libs/stark-perpetual",
+          "paths": {
+            "src/services/exchange/cairo/definitions/constants.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/exchange/cairo/order.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/exchange/cairo/signature_message_hashes.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/definitions/constants.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/definitions/general_config.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/definitions/general_config_hash.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-9"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/definitions/objects.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/definitions/perpetual_error_code.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/oracle/oracle_price.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-2"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/order/limit_order.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/order/order.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-3",
+                    "CVF-12"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/order/validate_limit_order.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/output/data_availability.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/output/forced.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/output/program_input.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/output/program_output.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/add_asset.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/check_smaller_holdings.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/funding.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/hash.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/position.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/serialize_change.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/status.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/update_position.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/validate_state_transition.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/state/state.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/batch_config.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/conditional_transfer.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/deleverage.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/deposit.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/execute_limit_order.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/forced_trade.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/forced_withdrawal.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/funding_tick.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/liquidate.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/oracle_prices_tick.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/trade.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/transaction.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/transfer.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/withdrawal.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/execute_batch_utils.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/execute_batch.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/main.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/alloc.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/cairo_builtins.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/dict_access.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/dict.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/find_element.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/hash_chain.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/hash_state.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/hash.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/invoke.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/math_cmp.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-6"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/math.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/memcpy.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/merkle_multi_update.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/merkle_update.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/registers.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/serialize.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/signature.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/small_merkle_tree.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/starkware/cairo/common/squash_dict.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9327c640e59bd15764833505560478d33aa6a8b1",
+                    "timestamp": "2021-07-25T12:44:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0bf87e5c34bd9171482e45ebe037b52933a21689",
+                    "timestamp": "2022-02-09T14:22:44Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "abdk-stark-perpetual-v3-1-2023-11",
+      "report_file": "abdk-starkware-perpetual-v3.1-2023-11.md",
+      "title": "StarkWare Perpetual V3.1 Cairo Code Audit",
+      "description": "ABDK Consulting audit of StarkPerpetual v3.1, limited to the diff between commits d1edb22 and eaa2846 of stark-perpetual in the listed Cairo files, with fixes provided in e6189aa. One Major issue was found and is marked fixed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "ABDK Consulting",
+      "report_date": "2023-11-07",
+      "repositories": [
+        {
+          "id": "starkware-libs/stark-perpetual",
+          "url": "https://github.com/starkware-libs/stark-perpetual"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "starkware-libs/stark-perpetual",
+          "paths": {
+            "src/services/exchange/cairo/definitions/constants.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/definitions/general_config_hash.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/definitions/general_config.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/definitions/perpetual_error_code.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/oracle/oracle_price.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/order/order.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/output/data_availability.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/output/program_output.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/add_asset.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/update_position.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/deleverage.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/funding_tick.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/liquidate.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/withdrawal.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/main.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "d1edb2203440b54e71458b10bf0bb646d8597caf",
+                    "start_timestamp": "2022-03-24T11:26:51Z",
+                    "end_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "end_timestamp": "2023-03-15T15:19:38Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "abdk-stark-perpetual-v3-2-2023-11",
+      "report_file": "abdk-starkware-perpetual-v3.2-2023-11.md",
+      "title": "StarkWare Perpetual V3.2 Cairo Code Audit",
+      "description": "ABDK Consulting audit of StarkPerpetual v3.2, limited to the diff between commits eaa2846 and e6189aa of stark-perpetual in the listed Cairo files, with fixes provided in 3eb3a26. Two Major issues were found and are marked fixed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "ABDK Consulting",
+      "report_date": "2023-11-07",
+      "repositories": [
+        {
+          "id": "starkware-libs/stark-perpetual",
+          "url": "https://github.com/starkware-libs/stark-perpetual"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "starkware-libs/stark-perpetual",
+          "paths": {
+            "src/services/exchange/cairo/definitions/constants.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/exchange/cairo/signature_message_hashes.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-3"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3eb3a26366f412cf8d0643f65e33d8b2eb5904fc",
+                    "timestamp": "2023-10-09T08:28:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/3eb3a26366f412cf8d0643f65e33d8b2eb5904fc"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/definitions/constants.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/definitions/general_config_hash.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/definitions/general_config.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3eb3a26366f412cf8d0643f65e33d8b2eb5904fc",
+                    "timestamp": "2023-10-09T08:28:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/3eb3a26366f412cf8d0643f65e33d8b2eb5904fc"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/order/order.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/output/data_availability.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/output/forced.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/position/status.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/transactions/withdrawal.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/execute_batch_utils.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-2"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3eb3a26366f412cf8d0643f65e33d8b2eb5904fc",
+                    "timestamp": "2023-10-09T08:28:46Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/commit/3eb3a26366f412cf8d0643f65e33d8b2eb5904fc"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/services/perpetual/cairo/execute_batch.cairo": {
+              "path_kind": "file",
+              "kind": "cairo",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "eaa284683deec190407fece98b96546d10f6ad67",
+                    "start_timestamp": "2023-03-15T15:19:38Z",
+                    "end_commit": "e6189aa6aad3e9d9a2f3b61474e7e284e73153f5",
+                    "end_timestamp": "2023-07-25T12:21:01Z",
+                    "url": "https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             }

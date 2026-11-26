@@ -111,27 +111,18 @@ contract AggchainFEP is AggchainBase {
     /// @param l2BlockNumber The L2 block number of the output root.
     /// @param l1Timestamp   The L1 timestamp when proposed.
     event OutputProposed(
-        bytes32 indexed outputRoot,
-        uint256 indexed l2OutputIndex,
-        uint256 indexed l2BlockNumber,
-        uint256 l1Timestamp
+        bytes32 indexed outputRoot, uint256 indexed l2OutputIndex, uint256 indexed l2BlockNumber, uint256 l1Timestamp
     );
 
     /// @notice Emitted when the rollup config hash is updated.
     /// @param oldRollupConfigHash The old rollup config hash.
     /// @param newRollupConfigHash The new rollup config hash.
-    event RollupConfigHashUpdated(
-        bytes32 indexed oldRollupConfigHash,
-        bytes32 indexed newRollupConfigHash
-    );
+    event RollupConfigHashUpdated(bytes32 indexed oldRollupConfigHash, bytes32 indexed newRollupConfigHash);
 
     /// @notice Emitted when the submission interval is updated.
     /// @param oldSubmissionInterval The old submission interval.
     /// @param newSubmissionInterval The new submission interval.
-    event SubmissionIntervalUpdated(
-        uint256 oldSubmissionInterval,
-        uint256 newSubmissionInterval
-    );
+    event SubmissionIntervalUpdated(uint256 oldSubmissionInterval, uint256 newSubmissionInterval);
 
     /// @notice Emitted when the optimistic mode is enabled.
     event EnableOptimisticMode();
@@ -143,33 +134,23 @@ contract AggchainFEP is AggchainBase {
     /// @param currentOptimisticModeManager The current pending optimisticModeManager
     /// @param newPendingOptimisticModeManager The new pending optimisticModeManager
     event TransferOptimisticModeManagerRole(
-        address currentOptimisticModeManager,
-        address newPendingOptimisticModeManager
+        address currentOptimisticModeManager, address newPendingOptimisticModeManager
     );
 
     /// @notice Emitted when the pending optimisticModeManager accepts the optimisticModeManager role
     /// @param oldOptimisticModeManager The old optimisticModeManager
     /// @param newOptimisticModeManager The new optimisticModeManager
-    event AcceptOptimisticModeManagerRole(
-        address oldOptimisticModeManager,
-        address newOptimisticModeManager
-    );
+    event AcceptOptimisticModeManagerRole(address oldOptimisticModeManager, address newOptimisticModeManager);
 
     /// @notice Emitted when the aggregation verification key is updated.
     /// @param oldAggregationVkey The old aggregation verification key.
     /// @param newAggregationVkey The new aggregation verification key.
-    event AggregationVkeyUpdated(
-        bytes32 indexed oldAggregationVkey,
-        bytes32 indexed newAggregationVkey
-    );
+    event AggregationVkeyUpdated(bytes32 indexed oldAggregationVkey, bytes32 indexed newAggregationVkey);
 
     /// @notice Emitted when the range verification key commitment is updated.
     /// @param oldRangeVkeyCommitment The old range verification key commitment.
     /// @param newRangeVkeyCommitment The new range verification key commitment.
-    event RangeVkeyCommitmentUpdated(
-        bytes32 indexed oldRangeVkeyCommitment,
-        bytes32 indexed newRangeVkeyCommitment
-    );
+    event RangeVkeyCommitmentUpdated(bytes32 indexed oldRangeVkeyCommitment, bytes32 indexed newRangeVkeyCommitment);
 
     ////////////////////////////////////////////////////////////
     //                         Errors                         //
@@ -251,15 +232,7 @@ contract AggchainFEP is AggchainBase {
         IPolygonZkEVMBridgeV2 _bridgeAddress,
         PolygonRollupManager _rollupManager,
         IAggLayerGateway _aggLayerGateway
-    )
-        AggchainBase(
-            _globalExitRootManager,
-            _pol,
-            _bridgeAddress,
-            _rollupManager,
-            _aggLayerGateway
-        )
-    {}
+    ) AggchainBase(_globalExitRootManager, _pol, _bridgeAddress, _rollupManager, _aggLayerGateway) {}
 
     ////////////////////////////////////////////////////////////
     //              Functions: initialization                 //
@@ -270,9 +243,12 @@ contract AggchainFEP is AggchainBase {
     ///                  Second initialization does not initialize PolygonConsensusBase parameters
     ///                  Second initialization can happen if a chain is upgraded from a PolygonPessimisticConsensus
     /// @param initializeBytesAggchain Encoded bytes to initialize the aggchain
-    function initialize(
-        bytes memory initializeBytesAggchain
-    ) external onlyAggchainManager getInitializedVersion reinitializer(2) {
+    function initialize(bytes memory initializeBytesAggchain)
+        external
+        onlyAggchainManager
+        getInitializedVersion
+        reinitializer(2)
+    {
         // initialize all parameters
         if (_initializerVersion == 0) {
             // Decode the struct
@@ -291,20 +267,9 @@ contract AggchainFEP is AggchainBase {
                 string memory _trustedSequencerURL,
                 string memory _networkName
             ) = abi.decode(
-                    initializeBytesAggchain,
-                    (
-                        InitParams,
-                        bool,
-                        bytes32,
-                        bytes2,
-                        address,
-                        address,
-                        address,
-                        address,
-                        string,
-                        string
-                    )
-                );
+                initializeBytesAggchain,
+                (InitParams, bool, bytes32, bytes2, address, address, address, address, string, string)
+            );
 
             // init FEP params
             _initializeAggchain(_initParams);
@@ -333,21 +298,14 @@ contract AggchainFEP is AggchainBase {
                 bytes32 _initOwnedAggchainVKey,
                 bytes2 _initAggchainVKeyVersion,
                 address _vKeyManager
-            ) = abi.decode(
-                    initializeBytesAggchain,
-                    (InitParams, bool, bytes32, bytes2, address)
-                );
+            ) = abi.decode(initializeBytesAggchain, (InitParams, bool, bytes32, bytes2, address));
 
             // init FEP params
             _initializeAggchain(_initParams);
 
             // Set aggchainBase variables
             _initializeAggchainBase(
-                _useDefaultGateway,
-                _initOwnedAggchainVKey,
-                _initAggchainVKeyVersion,
-                _vKeyManager,
-                AGGCHAIN_TYPE
+                _useDefaultGateway, _initOwnedAggchainVKey, _initAggchainVKeyVersion, _vKeyManager, AGGCHAIN_TYPE
             );
         } else {
             // This case should never happen because reinitializer is 2 so initializer version is 0 or 1, but it's here to avoid any possible future issue if the reinitializer version is increased
@@ -424,15 +382,10 @@ contract AggchainFEP is AggchainBase {
     /// aggchainData._l2BlockNumber Proposed new l2 bock number
     ///
     /// @return aggchainHash resulting aggchain hash
-    function getAggchainHash(
-        bytes memory aggchainData
-    ) external view returns (bytes32) {
+    function getAggchainHash(bytes memory aggchainData) external view returns (bytes32) {
         // decode the aggchainData
-        (
-            bytes2 _aggchainVKeyVersion,
-            bytes32 _outputRoot,
-            uint256 _l2BlockNumber
-        ) = abi.decode(aggchainData, (bytes2, bytes32, uint256));
+        (bytes2 _aggchainVKeyVersion, bytes32 _outputRoot, uint256 _l2BlockNumber) =
+            abi.decode(aggchainData, (bytes2, bytes32, uint256));
 
         // check blockNumber
         if (_l2BlockNumber < nextBlockNumber()) {
@@ -449,10 +402,7 @@ contract AggchainFEP is AggchainBase {
             revert L2OutputRootCannotBeZero();
         }
 
-        bytes4 aggchainVKeySelector = getAggchainVKeySelector(
-            _aggchainVKeyVersion,
-            AGGCHAIN_TYPE
-        );
+        bytes4 aggchainVKeySelector = getAggchainVKeySelector(_aggchainVKeyVersion, AGGCHAIN_TYPE);
 
         bytes32 aggchainParams = keccak256(
             abi.encodePacked(
@@ -465,14 +415,7 @@ contract AggchainFEP is AggchainBase {
             )
         );
 
-        return
-            keccak256(
-                abi.encodePacked(
-                    CONSENSUS_TYPE,
-                    getAggchainVKey(aggchainVKeySelector),
-                    aggchainParams
-                )
-            );
+        return keccak256(abi.encodePacked(CONSENSUS_TYPE, getAggchainVKey(aggchainVKeySelector), aggchainParams));
     }
 
     /// @notice Getter for the submissionInterval.
@@ -492,9 +435,7 @@ contract AggchainFEP is AggchainBase {
     /// @notice Returns an output by index. Needed to return a struct instead of a tuple.
     /// @param _l2OutputIndex Index of the output to return.
     /// @return l2Output The output at the given index.
-    function getL2Output(
-        uint256 _l2OutputIndex
-    ) external view returns (OutputProposal memory) {
+    function getL2Output(uint256 _l2OutputIndex) external view returns (OutputProposal memory) {
         return l2Outputs[_l2OutputIndex];
     }
 
@@ -516,10 +457,7 @@ contract AggchainFEP is AggchainBase {
     ///         block number.
     /// @return latestBlockNumber Latest submitted L2 block number.
     function latestBlockNumber() public view returns (uint256) {
-        return
-            l2Outputs.length == 0
-                ? startingBlockNumber
-                : l2Outputs[l2Outputs.length - 1].l2BlockNumber;
+        return l2Outputs.length == 0 ? startingBlockNumber : l2Outputs[l2Outputs.length - 1].l2BlockNumber;
     }
 
     /// @notice Computes the block number of the next L2 block that needs to be checkpointed.
@@ -531,12 +469,8 @@ contract AggchainFEP is AggchainBase {
     /// @notice Returns the L2 timestamp corresponding to a given L2 block number.
     /// @param _l2BlockNumber The L2 block number of the target block.
     /// @return L2timestamp timestamp of the given block.
-    function computeL2Timestamp(
-        uint256 _l2BlockNumber
-    ) public view returns (uint256) {
-        return
-            startingTimestamp +
-            ((_l2BlockNumber - startingBlockNumber) * l2BlockTime);
+    function computeL2Timestamp(uint256 _l2BlockNumber) public view returns (uint256) {
+        return startingTimestamp + ((_l2BlockNumber - startingBlockNumber) * l2BlockTime);
     }
 
     ////////////////////////////////////////////////////////////
@@ -546,21 +480,11 @@ contract AggchainFEP is AggchainBase {
     /// @notice Callback when pessimistic proof is verified, can only be called by the rollup manager
     ///         Stores the necessary chain data when the pessimistic proof is verified
     /// @param aggchainData Custom data provided by the chain
-    function onVerifyPessimistic(
-        bytes memory aggchainData
-    ) external onlyRollupManager {
+    function onVerifyPessimistic(bytes memory aggchainData) external onlyRollupManager {
         // decode the aggchainData
-        (, bytes32 _outputRoot, uint256 _l2BlockNumber) = abi.decode(
-            aggchainData,
-            (bytes2, bytes32, uint256)
-        );
+        (, bytes32 _outputRoot, uint256 _l2BlockNumber) = abi.decode(aggchainData, (bytes2, bytes32, uint256));
 
-        emit OutputProposed(
-            _outputRoot,
-            nextOutputIndex(),
-            _l2BlockNumber,
-            block.timestamp
-        );
+        emit OutputProposed(_outputRoot, nextOutputIndex(), _l2BlockNumber, block.timestamp);
 
         l2Outputs.push(
             OutputProposal({
@@ -577,9 +501,7 @@ contract AggchainFEP is AggchainBase {
 
     /// @notice Update the submission interval.
     /// @param _submissionInterval The new submission interval.
-    function updateSubmissionInterval(
-        uint256 _submissionInterval
-    ) external onlyAggchainManager {
+    function updateSubmissionInterval(uint256 _submissionInterval) external onlyAggchainManager {
         if (_submissionInterval == 0) {
             revert SubmissionIntervalMustBeGreaterThanZero();
         }
@@ -590,9 +512,7 @@ contract AggchainFEP is AggchainBase {
 
     /// @notice Updates the aggregation verification key.
     /// @param _aggregationVkey The new aggregation verification key.
-    function updateAggregationVkey(
-        bytes32 _aggregationVkey
-    ) external onlyAggchainManager {
+    function updateAggregationVkey(bytes32 _aggregationVkey) external onlyAggchainManager {
         if (_aggregationVkey == bytes32(0)) {
             revert AggregationVkeyMustBeDifferentThanZero();
         }
@@ -603,25 +523,18 @@ contract AggchainFEP is AggchainBase {
 
     /// @notice Updates the range verification key commitment.
     /// @param _rangeVkeyCommitment The new range verification key commitment.
-    function updateRangeVkeyCommitment(
-        bytes32 _rangeVkeyCommitment
-    ) external onlyAggchainManager {
+    function updateRangeVkeyCommitment(bytes32 _rangeVkeyCommitment) external onlyAggchainManager {
         if (_rangeVkeyCommitment == bytes32(0)) {
             revert RangeVkeyCommitmentMustBeDifferentThanZero();
         }
 
-        emit RangeVkeyCommitmentUpdated(
-            rangeVkeyCommitment,
-            _rangeVkeyCommitment
-        );
+        emit RangeVkeyCommitmentUpdated(rangeVkeyCommitment, _rangeVkeyCommitment);
         rangeVkeyCommitment = _rangeVkeyCommitment;
     }
 
     /// @notice Updates the rollup config hash.
     /// @param _rollupConfigHash The new rollup config hash.
-    function updateRollupConfigHash(
-        bytes32 _rollupConfigHash
-    ) external onlyAggchainManager {
+    function updateRollupConfigHash(bytes32 _rollupConfigHash) external onlyAggchainManager {
         if (_rollupConfigHash == bytes32(0)) {
             revert RollupConfigHashMustBeDifferentThanZero();
         }
@@ -657,15 +570,10 @@ contract AggchainFEP is AggchainBase {
     /// @notice Starts the optimisticModeManager role transfer
     /// This is a two step process, the pending optimisticModeManager must accepted to finalize the process
     /// @param newOptimisticModeManager Address of the new optimisticModeManager
-    function transferOptimisticModeManagerRole(
-        address newOptimisticModeManager
-    ) external onlyOptimisticModeManager {
+    function transferOptimisticModeManagerRole(address newOptimisticModeManager) external onlyOptimisticModeManager {
         pendingOptimisticModeManager = newOptimisticModeManager;
 
-        emit TransferOptimisticModeManagerRole(
-            optimisticModeManager,
-            newOptimisticModeManager
-        );
+        emit TransferOptimisticModeManagerRole(optimisticModeManager, newOptimisticModeManager);
     }
 
     /// @notice Allow the current pending optimisticModeManager to accept the optimisticModeManager role
@@ -678,9 +586,6 @@ contract AggchainFEP is AggchainBase {
         optimisticModeManager = pendingOptimisticModeManager;
         delete pendingOptimisticModeManager;
 
-        emit AcceptOptimisticModeManagerRole(
-            oldOptimisticModeManager,
-            optimisticModeManager
-        );
+        emit AcceptOptimisticModeManagerRole(oldOptimisticModeManager, optimisticModeManager);
     }
 }

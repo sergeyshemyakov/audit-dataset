@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
-import {ISP1Verifier} from "./interfaces/ISP1Verifier.sol";
+
 import {IAgglayerGateway} from "./interfaces/IAgglayerGateway.sol";
+import {ISP1Verifier} from "./interfaces/ISP1Verifier.sol";
 import {IVersion} from "./interfaces/IVersion.sol";
-import {Initializable} from "@openzeppelin/contracts-upgradeable5/proxy/utils/Initializable.sol";
+
 import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable5/access/AccessControlUpgradeable.sol";
+import {Initializable} from "@openzeppelin/contracts-upgradeable5/proxy/utils/Initializable.sol";
 // Based on https://github.com/succinctlabs/sp1-contracts/blob/main/contracts/src/SP1VerifierGateway.sol
 
 /**
@@ -13,30 +15,22 @@ import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable5/acc
  * It supports adding and freezing PP verification keys and verifying the PP.
  * Also maintains the default verification keys of aggchains
  */
-contract AgglayerGateway is
-    Initializable,
-    AccessControlUpgradeable,
-    IAgglayerGateway,
-    IVersion
-{
+contract AgglayerGateway is Initializable, AccessControlUpgradeable, IAgglayerGateway, IVersion {
     ////////////////////////////////////////////////////////////
     //                  Constants & Immutables                //
     ////////////////////////////////////////////////////////////
     // Roles
     // Default admin role, can grant roles to addresses
     // @dev value: 0x131410eab1236cee2db19035b0e825c94e5ab705dffe23321dd53856da531617
-    bytes32 internal constant AGGCHAIN_DEFAULT_VKEY_ROLE =
-        keccak256("AGGCHAIN_DEFAULT_VKEY_ROLE");
+    bytes32 internal constant AGGCHAIN_DEFAULT_VKEY_ROLE = keccak256("AGGCHAIN_DEFAULT_VKEY_ROLE");
 
     // Can add a route to a pessimistic verification key.
     // @dev value 0x0fdc2a718b96bc741c7544001e3dd7c26730802c54781668fa78a120e622629b
-    bytes32 internal constant AL_ADD_PP_ROUTE_ROLE =
-        keccak256("AL_ADD_PP_ROUTE_ROLE");
+    bytes32 internal constant AL_ADD_PP_ROUTE_ROLE = keccak256("AL_ADD_PP_ROUTE_ROLE");
 
     // Can freeze a route to a pessimistic verification key.
     // @dev value 0xca75ae4228cde6195f9fa3dbde8dc352fb30aa63780717a378ccfc50274355dd
-    bytes32 internal constant AL_FREEZE_PP_ROUTE_ROLE =
-        keccak256("AL_FREEZE_PP_ROUTE_ROLE");
+    bytes32 internal constant AL_FREEZE_PP_ROUTE_ROLE = keccak256("AL_FREEZE_PP_ROUTE_ROLE");
 
     // Can manage multisig signers and threshold
     // @dev value 0x0c3038a1ecdf82843b70709289ff1703351ad391e3e27df7f6fa7d913601e15e
@@ -59,12 +53,10 @@ contract AgglayerGateway is
     //                       Mappings                         //
     ////////////////////////////////////////////////////////////
     // Mapping with the default aggchain verification keys
-    mapping(bytes4 defaultAggchainSelector => bytes32 defaultAggchainVKey)
-        public defaultAggchainVKeys;
+    mapping(bytes4 defaultAggchainSelector => bytes32 defaultAggchainVKey) public defaultAggchainVKeys;
 
     // Mapping with the pessimistic verification key routes
-    mapping(bytes4 pessimisticVKeySelector => AggLayerVerifierRoute)
-        public pessimisticVKeyRoutes;
+    mapping(bytes4 pessimisticVKeySelector => AggLayerVerifierRoute) public pessimisticVKeyRoutes;
 
     ////////////////////////////////////////////////////////////
     //                      Multisig                          //
@@ -145,11 +137,8 @@ contract AgglayerGateway is
         }
 
         if (
-            multisigRole == address(0) ||
-            defaultAdmin == address(0) ||
-            aggchainDefaultVKeyRole == address(0) ||
-            addRouteRole == address(0) ||
-            freezeRouteRole == address(0)
+            multisigRole == address(0) || defaultAdmin == address(0) || aggchainDefaultVKeyRole == address(0)
+                || addRouteRole == address(0) || freezeRouteRole == address(0)
         ) {
             revert InvalidZeroAddress();
         }
@@ -160,11 +149,7 @@ contract AgglayerGateway is
         _grantRole(AL_FREEZE_PP_ROUTE_ROLE, freezeRouteRole);
         _grantRole(AL_MULTISIG_ROLE, multisigRole);
 
-        _addPessimisticVKeyRoute(
-            pessimisticVKeySelector,
-            verifier,
-            pessimisticVKey
-        );
+        _addPessimisticVKeyRoute(pessimisticVKeySelector, verifier, pessimisticVKey);
 
         // Add the signers to the contract
         _updateSignersAndThreshold(
@@ -180,11 +165,11 @@ contract AgglayerGateway is
      * @param signersToAdd Array of signers to add with their URLs
      * @param newThreshold New threshold value
      */
-    function initialize(
-        address multisigRole,
-        SignerInfo[] memory signersToAdd,
-        uint256 newThreshold
-    ) external getInitializedVersion reinitializer(2) {
+    function initialize(address multisigRole, SignerInfo[] memory signersToAdd, uint256 newThreshold)
+        external
+        getInitializedVersion
+        reinitializer(2)
+    {
         if (_initializerVersion != 1) {
             revert InvalidInitializer();
         }
@@ -215,10 +200,7 @@ contract AgglayerGateway is
      * proof[4:8]: 4 bytes selector SP1 verifier
      * proof[8:]: proof
      */
-    function verifyPessimisticProof(
-        bytes calldata publicValues,
-        bytes calldata proofBytes
-    ) external view {
+    function verifyPessimisticProof(bytes calldata publicValues, bytes calldata proofBytes) external view {
         /// @dev By protocol the proof should at least have the 4 bytes selector, the other bytes are not part of our protocol
         if (proofBytes.length < 4) {
             revert InvalidProofBytesLength();
@@ -233,11 +215,7 @@ contract AgglayerGateway is
             revert RouteIsFrozen(ppSelector);
         }
 
-        ISP1Verifier(route.verifier).verifyProof(
-            route.pessimisticVKey,
-            publicValues,
-            proofBytes[4:]
-        );
+        ISP1Verifier(route.verifier).verifyProof(route.pessimisticVKey, publicValues, proofBytes[4:]);
     }
 
     /**
@@ -246,11 +224,9 @@ contract AgglayerGateway is
      * @param verifier The address of the verifier contract.
      * @param pessimisticVKey New pessimistic program verification key
      */
-    function _addPessimisticVKeyRoute(
-        bytes4 pessimisticVKeySelector,
-        address verifier,
-        bytes32 pessimisticVKey
-    ) internal {
+    function _addPessimisticVKeyRoute(bytes4 pessimisticVKeySelector, address verifier, bytes32 pessimisticVKey)
+        internal
+    {
         if (verifier == address(0)) {
             revert InvalidZeroAddress();
         }
@@ -262,9 +238,7 @@ contract AgglayerGateway is
             revert VKeyCannotBeZero();
         }
 
-        AggLayerVerifierRoute storage route = pessimisticVKeyRoutes[
-            pessimisticVKeySelector
-        ];
+        AggLayerVerifierRoute storage route = pessimisticVKeyRoutes[pessimisticVKeySelector];
         if (route.verifier != address(0)) {
             revert RouteAlreadyExists(pessimisticVKeySelector, route.verifier);
         }
@@ -280,28 +254,19 @@ contract AgglayerGateway is
      * @param verifier The address of the verifier contract.
      * @param pessimisticVKey New pessimistic program verification key
      */
-    function addPessimisticVKeyRoute(
-        bytes4 pessimisticVKeySelector,
-        address verifier,
-        bytes32 pessimisticVKey
-    ) external onlyRole(AL_ADD_PP_ROUTE_ROLE) {
-        _addPessimisticVKeyRoute(
-            pessimisticVKeySelector,
-            verifier,
-            pessimisticVKey
-        );
+    function addPessimisticVKeyRoute(bytes4 pessimisticVKeySelector, address verifier, bytes32 pessimisticVKey)
+        external
+        onlyRole(AL_ADD_PP_ROUTE_ROLE)
+    {
+        _addPessimisticVKeyRoute(pessimisticVKeySelector, verifier, pessimisticVKey);
     }
 
     /**
      * @notice Function to freeze a pessimistic verification key route
      * @param pessimisticVKeySelector The 4 bytes selector to freeze the pessimistic verification key route.
      */
-    function freezePessimisticVKeyRoute(
-        bytes4 pessimisticVKeySelector
-    ) external onlyRole(AL_FREEZE_PP_ROUTE_ROLE) {
-        AggLayerVerifierRoute storage route = pessimisticVKeyRoutes[
-            pessimisticVKeySelector
-        ];
+    function freezePessimisticVKeyRoute(bytes4 pessimisticVKeySelector) external onlyRole(AL_FREEZE_PP_ROUTE_ROLE) {
+        AggLayerVerifierRoute storage route = pessimisticVKeyRoutes[pessimisticVKeySelector];
         if (route.verifier == address(0)) {
             revert RouteNotFound(pessimisticVKeySelector);
         }
@@ -311,11 +276,7 @@ contract AgglayerGateway is
 
         route.frozen = true;
 
-        emit RouteFrozen(
-            pessimisticVKeySelector,
-            route.verifier,
-            route.pessimisticVKey
-        );
+        emit RouteFrozen(pessimisticVKeySelector, route.verifier, route.pessimisticVKey);
     }
 
     ////////////////////////////////////////////////////////////
@@ -327,10 +288,10 @@ contract AgglayerGateway is
      * @dev First 2 bytes of the selector  are the 'verification key identifier', the last 2 bytes are the aggchain type (ex: FEP, ECDSA)
      * @param newAggchainVKey New default aggchain verification key to be added
      */
-    function addDefaultAggchainVKey(
-        bytes4 defaultAggchainSelector,
-        bytes32 newAggchainVKey
-    ) external onlyRole(AGGCHAIN_DEFAULT_VKEY_ROLE) {
+    function addDefaultAggchainVKey(bytes4 defaultAggchainSelector, bytes32 newAggchainVKey)
+        external
+        onlyRole(AGGCHAIN_DEFAULT_VKEY_ROLE)
+    {
         // Check already exists
         if (defaultAggchainVKeys[defaultAggchainSelector] != bytes32(0)) {
             revert AggchainVKeyAlreadyExists();
@@ -352,10 +313,10 @@ contract AgglayerGateway is
      * @param defaultAggchainSelector The 4 bytes selector to update the default aggchain verification keys.
      * @param newDefaultAggchainVKey Updated default aggchain verification key value
      */
-    function updateDefaultAggchainVKey(
-        bytes4 defaultAggchainSelector,
-        bytes32 newDefaultAggchainVKey
-    ) external onlyRole(AGGCHAIN_DEFAULT_VKEY_ROLE) {
+    function updateDefaultAggchainVKey(bytes4 defaultAggchainSelector, bytes32 newDefaultAggchainVKey)
+        external
+        onlyRole(AGGCHAIN_DEFAULT_VKEY_ROLE)
+    {
         // Check if the key exists
         if (defaultAggchainVKeys[defaultAggchainSelector] == bytes32(0)) {
             revert AggchainVKeyNotFound();
@@ -370,20 +331,14 @@ contract AgglayerGateway is
         bytes32 previousVKey = defaultAggchainVKeys[defaultAggchainSelector];
         defaultAggchainVKeys[defaultAggchainSelector] = newDefaultAggchainVKey;
 
-        emit UpdateDefaultAggchainVKey(
-            defaultAggchainSelector,
-            previousVKey,
-            newDefaultAggchainVKey
-        );
+        emit UpdateDefaultAggchainVKey(defaultAggchainSelector, previousVKey, newDefaultAggchainVKey);
     }
 
     /**
      * @notice Function to unset a default aggchain verification key from the mapping
      * @param defaultAggchainSelector The 4 bytes selector to update the default aggchain verification keys.
      */
-    function unsetDefaultAggchainVKey(
-        bytes4 defaultAggchainSelector
-    ) external onlyRole(AGGCHAIN_DEFAULT_VKEY_ROLE) {
+    function unsetDefaultAggchainVKey(bytes4 defaultAggchainSelector) external onlyRole(AGGCHAIN_DEFAULT_VKEY_ROLE) {
         // Check if the key exists
         if (defaultAggchainVKeys[defaultAggchainSelector] == bytes32(0)) {
             revert AggchainVKeyNotFound();
@@ -400,9 +355,7 @@ contract AgglayerGateway is
      * @param defaultAggchainSelector The default aggchain selector for the verification key.
      * @dev First 2 bytes of the selector  are the 'verification key identifier', the last 2 bytes are the aggchain type (ex: FEP, ECDSA)
      */
-    function getDefaultAggchainVKey(
-        bytes4 defaultAggchainSelector
-    ) external view returns (bytes32) {
+    function getDefaultAggchainVKey(bytes4 defaultAggchainSelector) external view returns (bytes32) {
         if (defaultAggchainVKeys[defaultAggchainSelector] == bytes32(0)) {
             revert AggchainVKeyNotFound();
         }
@@ -434,11 +387,7 @@ contract AgglayerGateway is
         SignerInfo[] memory _signersToAdd,
         uint256 _newThreshold
     ) external onlyRole(AL_MULTISIG_ROLE) {
-        _updateSignersAndThreshold(
-            _signersToRemove,
-            _signersToAdd,
-            _newThreshold
-        );
+        _updateSignersAndThreshold(_signersToRemove, _signersToAdd, _newThreshold);
     }
 
     /**
@@ -457,9 +406,7 @@ contract AgglayerGateway is
         // When removing multiple signers, we must process them from highest index to lowest
         if (_signersToRemove.length > 1) {
             for (uint256 i = 0; i < _signersToRemove.length - 1; i++) {
-                if (
-                    _signersToRemove[i].index <= _signersToRemove[i + 1].index
-                ) {
+                if (_signersToRemove[i].index <= _signersToRemove[i + 1].index) {
                     revert IndicesNotInDescendingOrder();
                 }
             }
@@ -467,10 +414,7 @@ contract AgglayerGateway is
 
         // Remove signers (in descending index order to avoid index shifting issues)
         for (uint256 i = 0; i < _signersToRemove.length; i++) {
-            _removeSignerInternal(
-                _signersToRemove[i].addr,
-                _signersToRemove[i].index
-            );
+            _removeSignerInternal(_signersToRemove[i].addr, _signersToRemove[i].index);
         }
 
         // Add new signers
@@ -482,10 +426,7 @@ contract AgglayerGateway is
             revert AggchainSignersTooHigh();
         }
 
-        if (
-            _newThreshold > aggchainSigners.length ||
-            (aggchainSigners.length != 0 && _newThreshold == 0)
-        ) {
+        if (_newThreshold > aggchainSigners.length || (aggchainSigners.length != 0 && _newThreshold == 0)) {
             revert InvalidThreshold();
         }
 
@@ -522,10 +463,7 @@ contract AgglayerGateway is
      * @param _signer Address of the signer to remove
      * @param _signerIndex Index of the signer in the aggchainSigners array
      */
-    function _removeSignerInternal(
-        address _signer,
-        uint256 _signerIndex
-    ) internal {
+    function _removeSignerInternal(address _signer, uint256 _signerIndex) internal {
         // Cache array length
         uint256 signersLength = aggchainSigners.length;
 
@@ -552,15 +490,9 @@ contract AgglayerGateway is
      * @dev Combines threshold and signers array into a single hash for efficient verification
      */
     function _updateAggchainMultisigHash() internal {
-        aggchainMultisigHash = keccak256(
-            abi.encodePacked(threshold, aggchainSigners)
-        );
+        aggchainMultisigHash = keccak256(abi.encodePacked(threshold, aggchainSigners));
 
-        emit SignersAndThresholdUpdated(
-            aggchainSigners,
-            threshold,
-            aggchainMultisigHash
-        );
+        emit SignersAndThresholdUpdated(aggchainSigners, threshold, aggchainMultisigHash);
     }
 
     /**
@@ -614,19 +546,10 @@ contract AgglayerGateway is
      * @notice Get all aggchainSigners with their URLs
      * @return Array of SignerInfo structs containing signer addresses and URLs
      */
-    function getAggchainSignerInfos()
-        external
-        view
-        returns (SignerInfo[] memory)
-    {
-        SignerInfo[] memory signerInfos = new SignerInfo[](
-            aggchainSigners.length
-        );
+    function getAggchainSignerInfos() external view returns (SignerInfo[] memory) {
+        SignerInfo[] memory signerInfos = new SignerInfo[](aggchainSigners.length);
         for (uint256 i = 0; i < aggchainSigners.length; i++) {
-            signerInfos[i] = SignerInfo({
-                addr: aggchainSigners[i],
-                url: signerToURLs[aggchainSigners[i]]
-            });
+            signerInfos[i] = SignerInfo({addr: aggchainSigners[i], url: signerToURLs[aggchainSigners[i]]});
         }
         return signerInfos;
     }

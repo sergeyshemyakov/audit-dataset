@@ -7,13 +7,13 @@ pragma solidity ^0.8.33;
  * @custom:security-contact security-report@linea.build
  */
 interface IPermissionsManager {
-  /**
-   * @notice Structure defining a role and its associated address.
-   * @param addressWithRole The address with the role.
-   * @param role The role associated with the address.
-   */
-  struct RoleAddress {
-    address addressWithRole;
-    bytes32 role;
-  }
+    /**
+     * @notice Structure defining a role and its associated address.
+     * @param addressWithRole The address with the role.
+     * @param role The role associated with the address.
+     */
+    struct RoleAddress {
+        address addressWithRole;
+        bytes32 role;
+    }
 }

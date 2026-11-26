@@ -5,6 +5,7 @@ import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol"
 import {IBigStepper} from "interfaces/dispute/IBigStepper.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
+
 import {Claim, Clock, Duration, GameType, Hash, Position} from "src/dispute/lib/Types.sol";
 import {Types} from "src/libraries/Types.sol";
 

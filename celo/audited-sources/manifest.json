@@ -1,7 +1,112 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "collection": "celo",
   "sources": [
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/access/Ownable.sol",
+      "path_kind": "file",
+      "commit": "b53c43242fc9c0e435b66178c3847c4a1b417cc1",
+      "files": [
+        {
+          "path": "contracts/access/Ownable.sol",
+          "git_object": "0b2ca8e3c89fcb6eb82d49548afe0ef7886b6db1",
+          "git_mode": "100644",
+          "sha256": "75e3c97011e75627ffb36f4a2799a4e887e1a3e27ed427490e82d7b6f51cc5c9"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/security/ReentrancyGuard.sol",
+      "path_kind": "file",
+      "commit": "b53c43242fc9c0e435b66178c3847c4a1b417cc1",
+      "files": [
+        {
+          "path": "contracts/security/ReentrancyGuard.sol",
+          "git_object": "ec8ccc7c7a1103e5ee45850f097b510a9ddf4b2d",
+          "git_mode": "100644",
+          "sha256": "aa73590d5265031c5bb64b5c0e7f84c44cf5f8539e6d8606b763adac784e8b2e"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/IERC20.sol",
+      "path_kind": "file",
+      "commit": "b53c43242fc9c0e435b66178c3847c4a1b417cc1",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/IERC20.sol",
+          "git_object": "c89cd48daf6ad3cffae39c4c7c11ad6649a2b89c",
+          "git_mode": "100644",
+          "sha256": "4a98d55a2649c81b61d956798f50082fdbff978578ceb73fd7665d642ff9d41b"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Context.sol",
+      "path_kind": "file",
+      "commit": "b53c43242fc9c0e435b66178c3847c4a1b417cc1",
+      "files": [
+        {
+          "path": "contracts/utils/Context.sol",
+          "git_object": "f304065b46068cf2c19856506d063ef8f8585f1e",
+          "git_mode": "100644",
+          "sha256": "1458c260d010a08e4c20a4a517882259a23a4baa0b5bd9add9fb6d6a1549814a"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/math/Math.sol",
+      "path_kind": "file",
+      "commit": "b53c43242fc9c0e435b66178c3847c4a1b417cc1",
+      "files": [
+        {
+          "path": "contracts/utils/math/Math.sol",
+          "git_object": "03d5218453b7fec9589bab0a862181c3ad72c1fc",
+          "git_mode": "100644",
+          "sha256": "259b145649e562dced1a2b0af5353a9a775025d3281a1375f70b04efe357ca60"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/proxy/utils/Initializable.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/proxy/utils/Initializable.sol",
+          "git_object": "67a81e0a5f35743d0228aba21f38ef6277670b9f",
+          "git_mode": "100644",
+          "sha256": "36cf1b60e8da3e2bca15b187f775780310bb219c30dccd6258123c43fbf84ad8"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Address.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/utils/Address.sol",
+          "git_object": "b4d19692e4d8b029e48234b4126b0eef69e0309d",
+          "git_mode": "100644",
+          "sha256": "5cc1a5b7ccbc2f85e39e363c0ff185a2817651e6f17dd76dd706ece7068d9893"
+        }
+      ]
+    },
     {
       "repository": "celo-org/celo-monorepo",
       "repository_url": "https://github.com/celo-org/celo-monorepo",
@@ -1341,6 +1446,201 @@
     {
       "repository": "celo-org/celo-monorepo",
       "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/Initializable.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/Initializable.sol",
+          "git_object": "19f08d3ce020272198757f01d61dc22566d870f5",
+          "git_mode": "100644",
+          "sha256": "ccf87b418c0bfd4b7a26822de33a29057f671dca5da3d13b41e7ece5707e7988"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/Proxy.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/Proxy.sol",
+          "git_object": "889ad2540f87c69c7dcf4a09bd18015d1d239b5e",
+          "git_mode": "100644",
+          "sha256": "563caf74f795246d5cf0eb6cd3c032094a7caed45307c84f7cbbe604e1e00a91"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/UsingRegistryV2.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/UsingRegistryV2.sol",
+          "git_object": "b9d9291ae21ad11a11af21d7fa694258393626f8",
+          "git_mode": "100644",
+          "sha256": "b489d13c8e9c9007d95846c387ed3be07bed44addf83545236348b193760d0b1"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IAccounts.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol",
+          "git_object": "54b4d089d66f74948c43ab0f1a7b36cf5e71d0e5",
+          "git_mode": "100644",
+          "sha256": "e0ef7313fd15c5550502a46763701b6b5e0b2b179cd44ea483a52bcce3d00ea0"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol",
+          "git_object": "7b13155a4819634e37a6b7b502f2a2ea2efcb664",
+          "git_mode": "100644",
+          "sha256": "8663bec8511b587f2f5d077e612fab0da79a01a5fe5f1a3edb9808e6fa14dfb4"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol",
+          "git_object": "4b102e208ccbc4cbcecee25482a1092ebc11130f",
+          "git_mode": "100644",
+          "sha256": "c38eb595fa0ae3261531990543d2bde8af5e11e9cea423e0ebeb9d1c697a4c3e"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IFreezer.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IFreezer.sol",
+          "git_object": "8450a4ed0d1d43f643988761722ffcaf49d8ffbe",
+          "git_mode": "100644",
+          "sha256": "71810b96c9d017c735eb84cc1d97bbe2090f9d1244eb415494f4362b902985fa"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IRegistry.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IRegistry.sol",
+          "git_object": "fd082c4d4421a6ec03768a9d4b993cb559c9274f",
+          "git_mode": "100644",
+          "sha256": "e150d4c7621ffeb0e231937572ead77b3687160efca91aa49f3a3c81f92745c0"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol",
+          "git_object": "34d5213d5d9709c1358f62c7fbdd356cd9808044",
+          "git_mode": "100644",
+          "sha256": "65115189e7653035cf2068bce95e8b53f0ea68f112c3250b270242044d1bc90f"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IElection.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IElection.sol",
+          "git_object": "9215649caea92350cc4b546d8f8c3c0d4e0ac90a",
+          "git_mode": "100644",
+          "sha256": "d8c28d8c6b18583b6629e1a2e0755c67555b0fb2d90b941682f03c02a8b260fe"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol",
+          "git_object": "c205443e9ee825ec06d43f44676949e783b33881",
+          "git_mode": "100644",
+          "sha256": "a96d2ecdbdcffd40ce8666047bcee499b8b70d20d9eee7a0a2a432ab7f68f4ad"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol",
+          "git_object": "9b9504b56dcca42761f6b1851c1e748c11fc6939",
+          "git_mode": "100644",
+          "sha256": "8a36de0b02693b9d32fe7cc1b8479b082328cc1041de8c39a19bf03bc325c786"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IValidators.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol",
+          "git_object": "eb076d0cc72d53ea06b06ffb9153740209689320",
+          "git_mode": "100644",
+          "sha256": "8615958e23d3f572e1e751fafc9869fa1d2cbac3d60ec8efd39dfe7ae2865cf3"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
       "source_path": "packages/protocol/contracts/identity/OdisPayments.sol",
       "path_kind": "file",
       "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
@@ -1350,6 +1650,36 @@
           "git_object": "33caf67832283ccd32be69333d898144264ee616",
           "git_mode": "100644",
           "sha256": "e2767e3a9ecefd92cd5b51ac4848861530ffe9a4e7f6f5459c31ef71b34e42bc"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol",
+          "git_object": "30ae62d449c286417a0df76e1d308c8c52820a3f",
+          "git_mode": "100644",
+          "sha256": "d1170c252a5d99ed24051c1cdef36f730d083752ccd6bc12e2e071e03d769995"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol",
+          "git_object": "03a64597028212624165b5e2f6b937d118ab0588",
+          "git_mode": "100644",
+          "sha256": "887b69d8cfcaa2229a9abc3daf2c5ad01107fb5be9ca095b30dff3cd97c2aa45"
         }
       ]
     },
@@ -1371,6 +1701,21 @@
     {
       "repository": "celo-org/celo-monorepo",
       "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IRandom.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol",
+          "git_object": "ba339ebf43423e8174bc22e22edaf538d6dafc5a",
+          "git_mode": "100644",
+          "sha256": "34237df59bdd0d7d16b3bc13b88c27c183473b5b15e6078fce8b5b70f3d671cc"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
       "source_path": "packages/protocol/contracts/identity/proxies/OdisPaymentsProxy.sol",
       "path_kind": "file",
       "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
@@ -1380,6 +1725,66 @@
           "git_object": "9114e1a5f9368ac2bda7f0f12d62949612d094a9",
           "git_mode": "100644",
           "sha256": "2a125287b7adfa16c271cfd9f170c89946fa6c718a8f782d1de4edbbde2833d6"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IExchange.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IExchange.sol",
+          "git_object": "c93ffad16b081fb3b555fa01ee79f7b57b542245",
+          "git_mode": "100644",
+          "sha256": "cea03260e4a3e4754e00d07c5680b2daf0941f9ae53a2d1f2f54cf530215d784"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IReserve.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IReserve.sol",
+          "git_object": "45af127ca99b712dc9db4905429245bcb259f7f1",
+          "git_mode": "100644",
+          "sha256": "3eb21b872781566ba63481b3b6956bef3a3fa0bc012afd26422a37557444b3aa"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol",
+          "git_object": "0bff05e79049a8d02e20b69ae1339bb2ebed4596",
+          "git_mode": "100644",
+          "sha256": "d9a3a0370e327ce472e8a561fb7743c9025d03b855c9728ea2538bdc53f96ec2"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol",
+      "path_kind": "file",
+      "commit": "1452cccf55a506454f6fec72d268b78121c027cd",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol",
+          "git_object": "74c43c96181f8d903948a390700c495041839595",
+          "git_mode": "100644",
+          "sha256": "e0a496060f7257acf9e999275525946a40a97ad26925970c3bc9b5a57bcf4068"
         }
       ]
     },
@@ -2766,6 +3171,201 @@
     {
       "repository": "celo-org/celo-monorepo",
       "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/Initializable.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/Initializable.sol",
+          "git_object": "19f08d3ce020272198757f01d61dc22566d870f5",
+          "git_mode": "100644",
+          "sha256": "ccf87b418c0bfd4b7a26822de33a29057f671dca5da3d13b41e7ece5707e7988"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/Proxy.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/Proxy.sol",
+          "git_object": "889ad2540f87c69c7dcf4a09bd18015d1d239b5e",
+          "git_mode": "100644",
+          "sha256": "563caf74f795246d5cf0eb6cd3c032094a7caed45307c84f7cbbe604e1e00a91"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/UsingRegistryV2.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/UsingRegistryV2.sol",
+          "git_object": "6986ad5eed66d14c762698302d91b35844405e82",
+          "git_mode": "100644",
+          "sha256": "0674fdc18995412b24bda58119c25b97a89b173957ab6c1a89c05719ef080a9a"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IAccounts.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol",
+          "git_object": "54b4d089d66f74948c43ab0f1a7b36cf5e71d0e5",
+          "git_mode": "100644",
+          "sha256": "e0ef7313fd15c5550502a46763701b6b5e0b2b179cd44ea483a52bcce3d00ea0"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol",
+          "git_object": "7b13155a4819634e37a6b7b502f2a2ea2efcb664",
+          "git_mode": "100644",
+          "sha256": "8663bec8511b587f2f5d077e612fab0da79a01a5fe5f1a3edb9808e6fa14dfb4"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol",
+          "git_object": "4b102e208ccbc4cbcecee25482a1092ebc11130f",
+          "git_mode": "100644",
+          "sha256": "c38eb595fa0ae3261531990543d2bde8af5e11e9cea423e0ebeb9d1c697a4c3e"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IFreezer.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IFreezer.sol",
+          "git_object": "8450a4ed0d1d43f643988761722ffcaf49d8ffbe",
+          "git_mode": "100644",
+          "sha256": "71810b96c9d017c735eb84cc1d97bbe2090f9d1244eb415494f4362b902985fa"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IRegistry.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IRegistry.sol",
+          "git_object": "fd082c4d4421a6ec03768a9d4b993cb559c9274f",
+          "git_mode": "100644",
+          "sha256": "e150d4c7621ffeb0e231937572ead77b3687160efca91aa49f3a3c81f92745c0"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol",
+          "git_object": "34d5213d5d9709c1358f62c7fbdd356cd9808044",
+          "git_mode": "100644",
+          "sha256": "65115189e7653035cf2068bce95e8b53f0ea68f112c3250b270242044d1bc90f"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IElection.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IElection.sol",
+          "git_object": "9215649caea92350cc4b546d8f8c3c0d4e0ac90a",
+          "git_mode": "100644",
+          "sha256": "d8c28d8c6b18583b6629e1a2e0755c67555b0fb2d90b941682f03c02a8b260fe"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol",
+          "git_object": "c205443e9ee825ec06d43f44676949e783b33881",
+          "git_mode": "100644",
+          "sha256": "a96d2ecdbdcffd40ce8666047bcee499b8b70d20d9eee7a0a2a432ab7f68f4ad"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol",
+          "git_object": "9b9504b56dcca42761f6b1851c1e748c11fc6939",
+          "git_mode": "100644",
+          "sha256": "8a36de0b02693b9d32fe7cc1b8479b082328cc1041de8c39a19bf03bc325c786"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IValidators.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol",
+          "git_object": "eb076d0cc72d53ea06b06ffb9153740209689320",
+          "git_mode": "100644",
+          "sha256": "8615958e23d3f572e1e751fafc9869fa1d2cbac3d60ec8efd39dfe7ae2865cf3"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
       "source_path": "packages/protocol/contracts/identity/OdisPayments.sol",
       "path_kind": "file",
       "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
@@ -2775,6 +3375,36 @@
           "git_object": "33caf67832283ccd32be69333d898144264ee616",
           "git_mode": "100644",
           "sha256": "e2767e3a9ecefd92cd5b51ac4848861530ffe9a4e7f6f5459c31ef71b34e42bc"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol",
+          "git_object": "30ae62d449c286417a0df76e1d308c8c52820a3f",
+          "git_mode": "100644",
+          "sha256": "d1170c252a5d99ed24051c1cdef36f730d083752ccd6bc12e2e071e03d769995"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol",
+          "git_object": "03a64597028212624165b5e2f6b937d118ab0588",
+          "git_mode": "100644",
+          "sha256": "887b69d8cfcaa2229a9abc3daf2c5ad01107fb5be9ca095b30dff3cd97c2aa45"
         }
       ]
     },
@@ -2796,6 +3426,21 @@
     {
       "repository": "celo-org/celo-monorepo",
       "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IRandom.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol",
+          "git_object": "ba339ebf43423e8174bc22e22edaf538d6dafc5a",
+          "git_mode": "100644",
+          "sha256": "34237df59bdd0d7d16b3bc13b88c27c183473b5b15e6078fce8b5b70f3d671cc"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
       "source_path": "packages/protocol/contracts/identity/proxies/OdisPaymentsProxy.sol",
       "path_kind": "file",
       "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
@@ -2805,6 +3450,66 @@
           "git_object": "9114e1a5f9368ac2bda7f0f12d62949612d094a9",
           "git_mode": "100644",
           "sha256": "2a125287b7adfa16c271cfd9f170c89946fa6c718a8f782d1de4edbbde2833d6"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IExchange.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IExchange.sol",
+          "git_object": "c93ffad16b081fb3b555fa01ee79f7b57b542245",
+          "git_mode": "100644",
+          "sha256": "cea03260e4a3e4754e00d07c5680b2daf0941f9ae53a2d1f2f54cf530215d784"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IReserve.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IReserve.sol",
+          "git_object": "45af127ca99b712dc9db4905429245bcb259f7f1",
+          "git_mode": "100644",
+          "sha256": "3eb21b872781566ba63481b3b6956bef3a3fa0bc012afd26422a37557444b3aa"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol",
+          "git_object": "0bff05e79049a8d02e20b69ae1339bb2ebed4596",
+          "git_mode": "100644",
+          "sha256": "d9a3a0370e327ce472e8a561fb7743c9025d03b855c9728ea2538bdc53f96ec2"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol",
+      "path_kind": "file",
+      "commit": "4bf959b1fde04aa953ffdb54d17c9b915e08bada",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol",
+          "git_object": "74c43c96181f8d903948a390700c495041839595",
+          "git_mode": "100644",
+          "sha256": "e0a496060f7257acf9e999275525946a40a97ad26925970c3bc9b5a57bcf4068"
         }
       ]
     },
@@ -4994,7 +5699,7 @@
           "path": "packages/protocol/contracts/common/FeeHandlerSeller.sol",
           "git_object": "24d703c1d02c47f4f3ae40ef58ae5fe32b2f7895",
           "git_mode": "100644",
-          "sha256": "3ed33596adc4b778077d767e22b96b676d7675c3c5786cf32db504d28feb30da"
+          "sha256": "bf1bf77b797ed01204f708812eb869ec03b39a61369c132150b4b87c5f33d3b7"
         },
         {
           "path": "packages/protocol/contracts/common/FixidityLib.sol",
@@ -6479,7 +7184,7 @@
           "path": "packages/protocol/contracts/common/FeeHandlerSeller.sol",
           "git_object": "24d703c1d02c47f4f3ae40ef58ae5fe32b2f7895",
           "git_mode": "100644",
-          "sha256": "3ed33596adc4b778077d767e22b96b676d7675c3c5786cf32db504d28feb30da"
+          "sha256": "bf1bf77b797ed01204f708812eb869ec03b39a61369c132150b4b87c5f33d3b7"
         }
       ]
     },
@@ -9044,7 +9749,7 @@
           "path": "packages/protocol/contracts/common/FeeHandlerSeller.sol",
           "git_object": "3e3da4fbe0f8ae6f018ce12d7059ea00d419fa8b",
           "git_mode": "100644",
-          "sha256": "7700590b9c55320d2abab8733cff2a75dc3e6b6108b02f0c7cc260f79cf068be"
+          "sha256": "ed8b3f3fea3306c5eafec61277b827acaa27c99862fbed4165b01cb38f83b346"
         }
       ]
     },
@@ -9336,6 +10041,81 @@
     {
       "repository": "celo-org/celo-monorepo",
       "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IAccounts.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol",
+          "git_object": "54b4d089d66f74948c43ab0f1a7b36cf5e71d0e5",
+          "git_mode": "100644",
+          "sha256": "e0ef7313fd15c5550502a46763701b6b5e0b2b179cd44ea483a52bcce3d00ea0"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol",
+          "git_object": "7b13155a4819634e37a6b7b502f2a2ea2efcb664",
+          "git_mode": "100644",
+          "sha256": "8663bec8511b587f2f5d077e612fab0da79a01a5fe5f1a3edb9808e6fa14dfb4"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol",
+          "git_object": "4b102e208ccbc4cbcecee25482a1092ebc11130f",
+          "git_mode": "100644",
+          "sha256": "c38eb595fa0ae3261531990543d2bde8af5e11e9cea423e0ebeb9d1c697a4c3e"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IFreezer.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IFreezer.sol",
+          "git_object": "8450a4ed0d1d43f643988761722ffcaf49d8ffbe",
+          "git_mode": "100644",
+          "sha256": "71810b96c9d017c735eb84cc1d97bbe2090f9d1244eb415494f4362b902985fa"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IRegistry.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IRegistry.sol",
+          "git_object": "fd082c4d4421a6ec03768a9d4b993cb559c9274f",
+          "git_mode": "100644",
+          "sha256": "e150d4c7621ffeb0e231937572ead77b3687160efca91aa49f3a3c81f92745c0"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
       "source_path": "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol",
       "path_kind": "file",
       "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
@@ -9345,6 +10125,66 @@
           "git_object": "34d5213d5d9709c1358f62c7fbdd356cd9808044",
           "git_mode": "100644",
           "sha256": "65115189e7653035cf2068bce95e8b53f0ea68f112c3250b270242044d1bc90f"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IElection.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IElection.sol",
+          "git_object": "9215649caea92350cc4b546d8f8c3c0d4e0ac90a",
+          "git_mode": "100644",
+          "sha256": "d8c28d8c6b18583b6629e1a2e0755c67555b0fb2d90b941682f03c02a8b260fe"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol",
+          "git_object": "c205443e9ee825ec06d43f44676949e783b33881",
+          "git_mode": "100644",
+          "sha256": "a96d2ecdbdcffd40ce8666047bcee499b8b70d20d9eee7a0a2a432ab7f68f4ad"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol",
+          "git_object": "9b9504b56dcca42761f6b1851c1e748c11fc6939",
+          "git_mode": "100644",
+          "sha256": "8a36de0b02693b9d32fe7cc1b8479b082328cc1041de8c39a19bf03bc325c786"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IValidators.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol",
+          "git_object": "eb076d0cc72d53ea06b06ffb9153740209689320",
+          "git_mode": "100644",
+          "sha256": "8615958e23d3f572e1e751fafc9869fa1d2cbac3d60ec8efd39dfe7ae2865cf3"
         }
       ]
     },
@@ -9375,6 +10215,126 @@
           "git_object": "2013d2562dcf59682ae0ade041774859d2cb6e33",
           "git_mode": "100644",
           "sha256": "88bb06f10d2ed79a1fadb81f612681ecd2029f4cec8dc86065de84368ec8186b"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol",
+          "git_object": "30ae62d449c286417a0df76e1d308c8c52820a3f",
+          "git_mode": "100644",
+          "sha256": "d1170c252a5d99ed24051c1cdef36f730d083752ccd6bc12e2e071e03d769995"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IEscrow.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IEscrow.sol",
+          "git_object": "965a31d63dc5dc18c5074e8d367d2767a99e3d54",
+          "git_mode": "100644",
+          "sha256": "cc68aad1445103c292bfe83b16a52b94e6c4bed24dba6fb4f2194c4d970979d4"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol",
+          "git_object": "03a64597028212624165b5e2f6b937d118ab0588",
+          "git_mode": "100644",
+          "sha256": "887b69d8cfcaa2229a9abc3daf2c5ad01107fb5be9ca095b30dff3cd97c2aa45"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IRandom.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol",
+          "git_object": "ba339ebf43423e8174bc22e22edaf538d6dafc5a",
+          "git_mode": "100644",
+          "sha256": "34237df59bdd0d7d16b3bc13b88c27c183473b5b15e6078fce8b5b70f3d671cc"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IExchange.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IExchange.sol",
+          "git_object": "c93ffad16b081fb3b555fa01ee79f7b57b542245",
+          "git_mode": "100644",
+          "sha256": "cea03260e4a3e4754e00d07c5680b2daf0941f9ae53a2d1f2f54cf530215d784"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IReserve.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IReserve.sol",
+          "git_object": "45af127ca99b712dc9db4905429245bcb259f7f1",
+          "git_mode": "100644",
+          "sha256": "3eb21b872781566ba63481b3b6956bef3a3fa0bc012afd26422a37557444b3aa"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol",
+          "git_object": "0bff05e79049a8d02e20b69ae1339bb2ebed4596",
+          "git_mode": "100644",
+          "sha256": "d9a3a0370e327ce472e8a561fb7743c9025d03b855c9728ea2538bdc53f96ec2"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol",
+      "path_kind": "file",
+      "commit": "c1bd057484c4601436eb35c563d431f80d5f94b6",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol",
+          "git_object": "74c43c96181f8d903948a390700c495041839595",
+          "git_mode": "100644",
+          "sha256": "e0a496060f7257acf9e999275525946a40a97ad26925970c3bc9b5a57bcf4068"
         }
       ]
     },
@@ -10626,6 +11586,81 @@
     {
       "repository": "celo-org/celo-monorepo",
       "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IAccounts.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol",
+          "git_object": "54b4d089d66f74948c43ab0f1a7b36cf5e71d0e5",
+          "git_mode": "100644",
+          "sha256": "e0ef7313fd15c5550502a46763701b6b5e0b2b179cd44ea483a52bcce3d00ea0"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol",
+          "git_object": "7b13155a4819634e37a6b7b502f2a2ea2efcb664",
+          "git_mode": "100644",
+          "sha256": "8663bec8511b587f2f5d077e612fab0da79a01a5fe5f1a3edb9808e6fa14dfb4"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol",
+          "git_object": "4b102e208ccbc4cbcecee25482a1092ebc11130f",
+          "git_mode": "100644",
+          "sha256": "c38eb595fa0ae3261531990543d2bde8af5e11e9cea423e0ebeb9d1c697a4c3e"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IFreezer.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IFreezer.sol",
+          "git_object": "8450a4ed0d1d43f643988761722ffcaf49d8ffbe",
+          "git_mode": "100644",
+          "sha256": "71810b96c9d017c735eb84cc1d97bbe2090f9d1244eb415494f4362b902985fa"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/common/interfaces/IRegistry.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/common/interfaces/IRegistry.sol",
+          "git_object": "fd082c4d4421a6ec03768a9d4b993cb559c9274f",
+          "git_mode": "100644",
+          "sha256": "e150d4c7621ffeb0e231937572ead77b3687160efca91aa49f3a3c81f92745c0"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
       "source_path": "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol",
       "path_kind": "file",
       "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
@@ -10635,6 +11670,66 @@
           "git_object": "34d5213d5d9709c1358f62c7fbdd356cd9808044",
           "git_mode": "100644",
           "sha256": "65115189e7653035cf2068bce95e8b53f0ea68f112c3250b270242044d1bc90f"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IElection.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IElection.sol",
+          "git_object": "9215649caea92350cc4b546d8f8c3c0d4e0ac90a",
+          "git_mode": "100644",
+          "sha256": "d8c28d8c6b18583b6629e1a2e0755c67555b0fb2d90b941682f03c02a8b260fe"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol",
+          "git_object": "c205443e9ee825ec06d43f44676949e783b33881",
+          "git_mode": "100644",
+          "sha256": "a96d2ecdbdcffd40ce8666047bcee499b8b70d20d9eee7a0a2a432ab7f68f4ad"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol",
+          "git_object": "9b9504b56dcca42761f6b1851c1e748c11fc6939",
+          "git_mode": "100644",
+          "sha256": "8a36de0b02693b9d32fe7cc1b8479b082328cc1041de8c39a19bf03bc325c786"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/governance/interfaces/IValidators.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol",
+          "git_object": "eb076d0cc72d53ea06b06ffb9153740209689320",
+          "git_mode": "100644",
+          "sha256": "8615958e23d3f572e1e751fafc9869fa1d2cbac3d60ec8efd39dfe7ae2865cf3"
         }
       ]
     },
@@ -10665,6 +11760,126 @@
           "git_object": "1a0a762e5acef3483201214cf3f7375e3636ff4a",
           "git_mode": "100644",
           "sha256": "27a01eb9cf2bc2a8e9bc343313c5ba3b04f30e47bd6d3e334b4d226636efe057"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol",
+          "git_object": "30ae62d449c286417a0df76e1d308c8c52820a3f",
+          "git_mode": "100644",
+          "sha256": "d1170c252a5d99ed24051c1cdef36f730d083752ccd6bc12e2e071e03d769995"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IEscrow.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IEscrow.sol",
+          "git_object": "b7590e3c3925a165f505d4b3dae3ffbfbf6a8945",
+          "git_mode": "100644",
+          "sha256": "0ab7128f913751c41063cb4fe68304613b4c432863734052380198d971ea359e"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol",
+          "git_object": "27b0cb447ec13b63fe036a8d8229bdc4b7a05d7b",
+          "git_mode": "100644",
+          "sha256": "ff415b495fd0768259efdd375a2a9bbddfa155cfd906e35469ef3cbff47abce1"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/identity/interfaces/IRandom.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol",
+          "git_object": "ba339ebf43423e8174bc22e22edaf538d6dafc5a",
+          "git_mode": "100644",
+          "sha256": "34237df59bdd0d7d16b3bc13b88c27c183473b5b15e6078fce8b5b70f3d671cc"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IExchange.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IExchange.sol",
+          "git_object": "c93ffad16b081fb3b555fa01ee79f7b57b542245",
+          "git_mode": "100644",
+          "sha256": "cea03260e4a3e4754e00d07c5680b2daf0941f9ae53a2d1f2f54cf530215d784"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IReserve.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IReserve.sol",
+          "git_object": "45af127ca99b712dc9db4905429245bcb259f7f1",
+          "git_mode": "100644",
+          "sha256": "3eb21b872781566ba63481b3b6956bef3a3fa0bc012afd26422a37557444b3aa"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol",
+          "git_object": "0bff05e79049a8d02e20b69ae1339bb2ebed4596",
+          "git_mode": "100644",
+          "sha256": "d9a3a0370e327ce472e8a561fb7743c9025d03b855c9728ea2538bdc53f96ec2"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/celo-monorepo",
+      "repository_url": "https://github.com/celo-org/celo-monorepo",
+      "source_path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol",
+      "path_kind": "file",
+      "commit": "d3322f46d877db11ee705f22e7fb103085d10301",
+      "files": [
+        {
+          "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol",
+          "git_object": "74c43c96181f8d903948a390700c495041839595",
+          "git_mode": "100644",
+          "sha256": "e0a496060f7257acf9e999275525946a40a97ad26925970c3bc9b5a57bcf4068"
         }
       ]
     },
@@ -13200,6 +14415,96 @@
     {
       "repository": "celo-org/optimism",
       "repository_url": "https://github.com/celo-org/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/L1/IProxyAdminOwnedBase.sol",
+      "path_kind": "file",
+      "commit": "39e96786cefc75bec597b229f339262fc6ec72f6",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/L1/IProxyAdminOwnedBase.sol",
+          "git_object": "a2281f32c6d88dbe099ff67ff9a3300fbcbd7815",
+          "git_mode": "100644",
+          "sha256": "5e96fb328689a151d2b4996e4e19133fe26d96c6c7154aaa2eeebd3c282a2521"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/optimism",
+      "repository_url": "https://github.com/celo-org/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/L1/ISuperchainConfig.sol",
+      "path_kind": "file",
+      "commit": "39e96786cefc75bec597b229f339262fc6ec72f6",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/L1/ISuperchainConfig.sol",
+          "git_object": "73973b52a0fda47e58dba01ecb34438df27bf197",
+          "git_mode": "100644",
+          "sha256": "06a13569980b1eed423fcc09cea9f08d724500be15c24b61e1a38a6ab287de68"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/optimism",
+      "repository_url": "https://github.com/celo-org/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/legacy/IAddressManager.sol",
+      "path_kind": "file",
+      "commit": "39e96786cefc75bec597b229f339262fc6ec72f6",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/legacy/IAddressManager.sol",
+          "git_object": "e925fac5847f96257bf8b5c28c9e55f0a4142513",
+          "git_mode": "100644",
+          "sha256": "5f5f230777dd3511abf5aca49e10d9ed7d4d4373f802395041c869b5265385f1"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/optimism",
+      "repository_url": "https://github.com/celo-org/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/universal/IOwnable.sol",
+      "path_kind": "file",
+      "commit": "39e96786cefc75bec597b229f339262fc6ec72f6",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/universal/IOwnable.sol",
+          "git_object": "b6f48de59b28ddf3ce0fa0fef4ccdad9ba44d221",
+          "git_mode": "100644",
+          "sha256": "92defc25cc4def07682383d297ae43c74ec3f5b234a82ad4669dc5d011c618c7"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/optimism",
+      "repository_url": "https://github.com/celo-org/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/universal/IProxyAdmin.sol",
+      "path_kind": "file",
+      "commit": "39e96786cefc75bec597b229f339262fc6ec72f6",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/universal/IProxyAdmin.sol",
+          "git_object": "09688257b925c3359dbfb16dbf0c4ad88ab20205",
+          "git_mode": "100644",
+          "sha256": "01cc4040f26335f33d7748b2cb7b983bd5f55829a3d060d81039fe25414c8249"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/optimism",
+      "repository_url": "https://github.com/celo-org/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/universal/ISemver.sol",
+      "path_kind": "file",
+      "commit": "39e96786cefc75bec597b229f339262fc6ec72f6",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/universal/ISemver.sol",
+          "git_object": "22a5ddebdaf180987d07338e51c8f6b9adfa339b",
+          "git_mode": "100644",
+          "sha256": "f99418bb0e92ae42b2148222cde9332c19656a48b5077e6d226598b7b728f122"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/optimism",
+      "repository_url": "https://github.com/celo-org/optimism",
       "source_path": "packages/contracts-bedrock/src/celo/CeloSuperchainConfig.sol",
       "path_kind": "file",
       "commit": "39e96786cefc75bec597b229f339262fc6ec72f6",
@@ -13209,6 +14514,21 @@
           "git_object": "a292d236c11e786aa959ce672d4cd20bc08fdd4c",
           "git_mode": "100644",
           "sha256": "4ca145ffca45209b84073fdbb5f1398ec48705edafee13c70e5f940db8170390"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/optimism",
+      "repository_url": "https://github.com/celo-org/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Storage.sol",
+      "path_kind": "file",
+      "commit": "39e96786cefc75bec597b229f339262fc6ec72f6",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Storage.sol",
+          "git_object": "93aa260f9b7a34aa6785f0d2531df217d9b8fb26",
+          "git_mode": "100644",
+          "sha256": "4b1bee93de73daa76d5f8cdf8963066330f54b2958964d7861fe4fdff09b37ba"
         }
       ]
     },
@@ -14619,6 +15939,516 @@
           "git_object": "ebba7ff9b510ff11a1dc2df1031727791f659f19",
           "git_mode": "100644",
           "sha256": "85c7f8234cfa356ea9d03f7fd0efb89906e152440a7c4b8da9592b1b32001b15"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/Account.sol",
+      "path_kind": "file",
+      "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+      "files": [
+        {
+          "path": "contracts/Account.sol",
+          "git_object": "ba03f2d609530ee04fb19b61b938a4158800bb1a",
+          "git_mode": "100644",
+          "sha256": "0f0b7bc138c0cb4950fd5bc6b68c78783422e751dfd4dc17bd088a7f60655e91"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/DefaultStrategy.sol",
+      "path_kind": "file",
+      "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+      "files": [
+        {
+          "path": "contracts/DefaultStrategy.sol",
+          "git_object": "90ce3d54a2657ba17b884a75f29a8ecd702cfb71",
+          "git_mode": "100644",
+          "sha256": "12f2b4ae96e117ca13a03031a5c189d94908107d60821b734a38e5157b45eb64"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/GroupHealth.sol",
+      "path_kind": "file",
+      "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+      "files": [
+        {
+          "path": "contracts/GroupHealth.sol",
+          "git_object": "9fa04b4a1491a812df540354ae92ae63893e4d14",
+          "git_mode": "100644",
+          "sha256": "13753084e1ca5e83a515bac3061143e33df9d1e42f5ef2f74ccf191a5cb0c77e"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/Managed.sol",
+      "path_kind": "file",
+      "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+      "files": [
+        {
+          "path": "contracts/Managed.sol",
+          "git_object": "a04d1e4e76b703370fd97c4ec17aff62ae647c89",
+          "git_mode": "100644",
+          "sha256": "1f88686cd52c19944578117b422e1ad42a7b998827f8fd6c7dc078aa44aaaf32"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/Manager.sol",
+      "path_kind": "file",
+      "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+      "files": [
+        {
+          "path": "contracts/Manager.sol",
+          "git_object": "88e0ff79c0e3e791a6a38618f2a2d7d0cbfb776f",
+          "git_mode": "100644",
+          "sha256": "2cf3eab3ca6f67a8cd14af218761d2b9275a0972b98776d3c8afb0ba244dd1fc"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/SpecificGroupStrategy.sol",
+      "path_kind": "file",
+      "commit": "9c85724899f1f0185d9d57bbd8e602e1b6a7f710",
+      "files": [
+        {
+          "path": "contracts/SpecificGroupStrategy.sol",
+          "git_object": "91d271c1fcc57f62381f9d3ea59f870dfaf2da3e",
+          "git_mode": "100644",
+          "sha256": "283e9931e5a12b232f9b4ac85bf3fe5339c22c0baea382b916768901413119ee"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/Account.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/Account.sol",
+          "git_object": "5d0ef724f6fa5ce125156afdf6de001fee95a58b",
+          "git_mode": "100644",
+          "sha256": "7ff8dc4b188aff60348fe3b9f318b468ad1b507329581773d6580c9106a10473"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/DefaultStrategy.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/DefaultStrategy.sol",
+          "git_object": "b94df70f4e2930e3f9c81db53c1d4465c4f06728",
+          "git_mode": "100644",
+          "sha256": "c5a4de12822f9c2e0383337da5c7d4a658ae62827c4397936ee2cd8087df7515"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/GroupHealth.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/GroupHealth.sol",
+          "git_object": "ab60365559d3c9c4ae4aaf753dc7523c34cd67c5",
+          "git_mode": "100644",
+          "sha256": "ecdbf429f2c651595acc85936cdc88abf8cd4a282dd359835cd5c295fdf5dba8"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/Managed.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/Managed.sol",
+          "git_object": "36d890fcd89db7ac0994e2274fa85e1d93e929d5",
+          "git_mode": "100644",
+          "sha256": "ed886e92765f8dde396d0230744e6f0616805ca0e357b08f1c0a24d60d812645"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/Manager.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/Manager.sol",
+          "git_object": "2f71903711e6eb92dfab9d818b02931519e88b3f",
+          "git_mode": "100644",
+          "sha256": "6de8dbfabd5d549dda5e93abd7b37fd9ce1a9560d91e4159131f8b6146b39810"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/Pausable.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/Pausable.sol",
+          "git_object": "212cb2c5d5ad0c68e96c9d7f5313adf929e93178",
+          "git_mode": "100644",
+          "sha256": "7582d5d7f05d400cc7826f952182c56fa44c386321a24206581180f014b32cb9"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/SpecificGroupStrategy.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/SpecificGroupStrategy.sol",
+          "git_object": "580ddaa400713f4f0ad4d514324a169911598af6",
+          "git_mode": "100644",
+          "sha256": "5e0fadb53094590b3a19be0391288a65a11064d53e21ce44657240ed4f6096fc"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/common/Errors.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/common/Errors.sol",
+          "git_object": "e5735bffe8238a35c3d8cb309d7ebe858bb56e5e",
+          "git_mode": "100644",
+          "sha256": "14d806ec2e8453bd4a3026f6c70dc284ff018d7a5ef65afd627b50528f83ad93"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/common/UUPSOwnableUpgradeable.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/common/UUPSOwnableUpgradeable.sol",
+          "git_object": "6523254abfc3fd6b453ab732ae87c4ba21b19e8d",
+          "git_mode": "100644",
+          "sha256": "948c6d525f43481c9100a67d044526b6fa12a37ccb82efc52d9cdae3db0e2fbc"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/common/UsingRegistryUpgradeable.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/common/UsingRegistryUpgradeable.sol",
+          "git_object": "2d1b5a58b97d388c664857aa4fdda6273fe48de8",
+          "git_mode": "100644",
+          "sha256": "87610a50f9a2ee3c88cc2781db0ecd15df82a4788dcc2d84e40b474653ea7f7d"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/common/linkedlists/AddressSortedLinkedList.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/common/linkedlists/AddressSortedLinkedList.sol",
+          "git_object": "1f13ee75458147f3da647332e2e20ee20f4b776f",
+          "git_mode": "100644",
+          "sha256": "51f8029451abaf461b51a148f869b19aaeb42c1ef565a191deadb06b7be17824"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/common/linkedlists/LinkedList.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/common/linkedlists/LinkedList.sol",
+          "git_object": "5783c48ca66ea498a80aabe25bcb865e5bb77eee",
+          "git_mode": "100644",
+          "sha256": "ba90e2a22fcd89024604dbed55f201af3a6ca622c92821964e8966b36afa78df"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/common/linkedlists/SortedLinkedList.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/common/linkedlists/SortedLinkedList.sol",
+          "git_object": "e859bd2fb0d1c0e9d31db81d77a7b93d81425058",
+          "git_mode": "100644",
+          "sha256": "cb6639a7a66ccec1f8ddea5c3377579956b896b81b80a51c5592ec15409c346a"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IAccount.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IAccount.sol",
+          "git_object": "314132547c81956e793f09d805a13793df433fc0",
+          "git_mode": "100644",
+          "sha256": "453586031cb9d1c5cd5ee7d73facd9511c7e2d83a1444493b8dc0b21439588bf"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IAccounts.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IAccounts.sol",
+          "git_object": "e4ca00ef731a131ef96991771a445f15bfbab71a",
+          "git_mode": "100644",
+          "sha256": "f886b593468ec5effe1c91c2b7ea865b8da3c1a48eebca8e440ad639e5d4d880"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IDefaultStrategy.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IDefaultStrategy.sol",
+          "git_object": "dc6bc02e9c0c48c1130bfe74590e0f995e625c1e",
+          "git_mode": "100644",
+          "sha256": "4638f447429682d4a74fc5ce0e363fff47f01c617775087458d8dfaa541f3248"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IElection.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IElection.sol",
+          "git_object": "416af67fd007662ae2c7280376d024ce6479e2c1",
+          "git_mode": "100644",
+          "sha256": "8cbedad46e98e71ae1a7890af3d3cf74c60863448c76575da536656987de9038"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IGoldToken.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IGoldToken.sol",
+          "git_object": "e1c310a99b10a21ae5b1a58cf6eb23509ce41428",
+          "git_mode": "100644",
+          "sha256": "d3744f4a76e4b68c38bd72f1e9313646f5a950c34d2571b661b694b1520c4462"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IGovernance.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IGovernance.sol",
+          "git_object": "27cc1b29d3573b32ac3956cfc2e3934afd3f0f01",
+          "git_mode": "100644",
+          "sha256": "cb2e94e1ced861a09ae147987420bff8d038d4fd8c801aaa74443c84bb0f6de3"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IGroupHealth.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IGroupHealth.sol",
+          "git_object": "9bfbef4be3aea0cc9a007e33283538fc16e47d53",
+          "git_mode": "100644",
+          "sha256": "a4614209fd0d43d41ad419f23e5fc2bb7c010f01e6b1508628a31a1959c02a9f"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/ILockedGold.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/ILockedGold.sol",
+          "git_object": "f43f3cbd857d5b7de592e08167b439a0bfcac222",
+          "git_mode": "100644",
+          "sha256": "f859714ad51180ba156bc9a69e7ddabc2be0491dc52cac3b146fc5d41e1a2892"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IManager.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IManager.sol",
+          "git_object": "c83c395c8dfcf56dfb2f8249efac3f5598db5194",
+          "git_mode": "100644",
+          "sha256": "539cd9aa38481f4572d7f758b8ac3ed14124ea55e93dbde06b3e63e07805d14e"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IPausable.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IPausable.sol",
+          "git_object": "caa62bcc6ac0da62ec740b2c745ebb8b3715e217",
+          "git_mode": "100644",
+          "sha256": "42dfd2c45ec47a55041df4284bb5a46e0509ae7f95889431f1e8dc6cf80fb9b7"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IRegistry.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IRegistry.sol",
+          "git_object": "4d14bb397962444c62b559f03fc70392ba83fe5f",
+          "git_mode": "100644",
+          "sha256": "9686bbf8cfedffc6c7780bd0b7a405ae8cee44fc56c14a602c9cb4ce9bd55516"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/ISpecificGroupStrategy.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/ISpecificGroupStrategy.sol",
+          "git_object": "8d9ea0ca99ed07a7d6f34efd06e21a5fb0d88211",
+          "git_mode": "100644",
+          "sha256": "f48dc506e03a3121988009a493a134aca789756d2f8daf47f3b16abd9e570462"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IStakedCelo.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IStakedCelo.sol",
+          "git_object": "e07e8d9472b5d7660452607945b2bb71b64e3f3f",
+          "git_mode": "100644",
+          "sha256": "fab0ab69c5a95789f601b10f62a9ecd1da91eb570a1ee8bfdf99764f4e134603"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IValidators.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IValidators.sol",
+          "git_object": "ebba7ff9b510ff11a1dc2df1031727791f659f19",
+          "git_mode": "100644",
+          "sha256": "85c7f8234cfa356ea9d03f7fd0efb89906e152440a7c4b8da9592b1b32001b15"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/interfaces/IVote.sol",
+      "path_kind": "file",
+      "commit": "a3c350a23ed3aade246a2bb0a93ec53a7607a5be",
+      "files": [
+        {
+          "path": "contracts/interfaces/IVote.sol",
+          "git_object": "a5eacea0c13771782c34a28d4f3c5941cbf3f945",
+          "git_mode": "100644",
+          "sha256": "1f658ac3309db4090fc44f35b2fca06ff663bebfa88e9200872bfada6c4c49ae"
         }
       ]
     },
@@ -16046,5 +17876,2501 @@
       "commit": "9a74c5e5784d93ad3128aeb858deaeab510ed130",
       "reason": "commit could not be fetched"
     }
-  ]
+  ],
+  "imports": {
+    "celo-org/celo-monorepo": {
+      "1452cccf55a506454f6fec72d268b78121c027cd": {
+        "packages/protocol/contracts/common/Initializable.sol": [],
+        "packages/protocol/contracts/common/Proxy.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/utils/Address.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/Address.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/UsingRegistryV2.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "./interfaces/IAccounts.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol"
+          },
+          {
+            "import": "./interfaces/IFeeCurrencyWhitelist.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol"
+          },
+          {
+            "import": "./interfaces/IFreezer.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFreezer.sol"
+          },
+          {
+            "import": "./interfaces/IRegistry.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IRegistry.sol"
+          },
+          {
+            "import": "../governance/interfaces/IElection.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IElection.sol"
+          },
+          {
+            "import": "../governance/interfaces/IGovernance.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol"
+          },
+          {
+            "import": "../governance/interfaces/ILockedGold.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol"
+          },
+          {
+            "import": "../governance/interfaces/IValidators.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol"
+          },
+          {
+            "import": "../identity/interfaces/IRandom.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol"
+          },
+          {
+            "import": "../identity/interfaces/IAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol"
+          },
+          {
+            "import": "../identity/interfaces/IFederatedAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol"
+          },
+          {
+            "import": "../stability/interfaces/IExchange.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IExchange.sol"
+          },
+          {
+            "import": "../stability/interfaces/IReserve.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IReserve.sol"
+          },
+          {
+            "import": "../stability/interfaces/ISortedOracles.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol"
+          },
+          {
+            "import": "../stability/interfaces/IStableToken.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/interfaces/IAccounts.sol": [],
+        "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFreezer.sol": [],
+        "packages/protocol/contracts/common/interfaces/IRegistry.sol": [],
+        "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IElection.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IGovernance.sol": [],
+        "packages/protocol/contracts/governance/interfaces/ILockedGold.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IValidators.sol": [],
+        "packages/protocol/contracts/identity/OdisPayments.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/SafeERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/SafeERC20.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "./interfaces/IOdisPayments.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IOdisPayments.sol"
+          },
+          {
+            "import": "../common/interfaces/ICeloVersionedContract.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/UsingRegistryV2.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistryV2.sol"
+          },
+          {
+            "import": "../common/libraries/ReentrancyGuard.sol",
+            "path": "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/interfaces/IAttestations.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IOdisPayments.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IRandom.sol": [],
+        "packages/protocol/contracts/identity/proxies/OdisPaymentsProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/stability/interfaces/IExchange.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IReserve.sol": [],
+        "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IStableToken.sol": []
+      },
+      "4bf959b1fde04aa953ffdb54d17c9b915e08bada": {
+        "packages/protocol/contracts/common/Initializable.sol": [],
+        "packages/protocol/contracts/common/Proxy.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/utils/Address.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/Address.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/UsingRegistryV2.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "./interfaces/IAccounts.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol"
+          },
+          {
+            "import": "./interfaces/IFeeCurrencyWhitelist.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol"
+          },
+          {
+            "import": "./interfaces/IFreezer.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFreezer.sol"
+          },
+          {
+            "import": "./interfaces/IRegistry.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IRegistry.sol"
+          },
+          {
+            "import": "../governance/interfaces/IElection.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IElection.sol"
+          },
+          {
+            "import": "../governance/interfaces/IGovernance.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol"
+          },
+          {
+            "import": "../governance/interfaces/ILockedGold.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol"
+          },
+          {
+            "import": "../governance/interfaces/IValidators.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol"
+          },
+          {
+            "import": "../identity/interfaces/IRandom.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol"
+          },
+          {
+            "import": "../identity/interfaces/IAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol"
+          },
+          {
+            "import": "../identity/interfaces/IFederatedAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol"
+          },
+          {
+            "import": "../stability/interfaces/IExchange.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IExchange.sol"
+          },
+          {
+            "import": "../stability/interfaces/IReserve.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IReserve.sol"
+          },
+          {
+            "import": "../stability/interfaces/ISortedOracles.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol"
+          },
+          {
+            "import": "../stability/interfaces/IStableToken.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/interfaces/IAccounts.sol": [],
+        "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFreezer.sol": [],
+        "packages/protocol/contracts/common/interfaces/IRegistry.sol": [],
+        "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IElection.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IGovernance.sol": [],
+        "packages/protocol/contracts/governance/interfaces/ILockedGold.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IValidators.sol": [],
+        "packages/protocol/contracts/identity/OdisPayments.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/SafeERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/SafeERC20.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "./interfaces/IOdisPayments.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IOdisPayments.sol"
+          },
+          {
+            "import": "../common/interfaces/ICeloVersionedContract.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/UsingRegistryV2.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistryV2.sol"
+          },
+          {
+            "import": "../common/libraries/ReentrancyGuard.sol",
+            "path": "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/interfaces/IAttestations.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IOdisPayments.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IRandom.sol": [],
+        "packages/protocol/contracts/identity/proxies/OdisPaymentsProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/stability/interfaces/IExchange.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IReserve.sol": [],
+        "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IStableToken.sol": []
+      },
+      "7be22605e172ca536c028e408b147aab83202e4a": {
+        "packages/protocol/contracts/Migrations.sol": [],
+        "packages/protocol/contracts/baklava/Freezable.sol": [],
+        "packages/protocol/contracts/common/Accounts.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol"
+          },
+          {
+            "import": "./interfaces/IAccounts.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/Signatures.sol",
+            "path": "packages/protocol/contracts/common/Signatures.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/ExtractFunctionSignature.sol": [],
+        "packages/protocol/contracts/common/FeeCurrencyWhitelist.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "./interfaces/IFeeCurrencyWhitelist.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/FixidityLib.sol": [],
+        "packages/protocol/contracts/common/FractionUtil.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/GasPriceMinimum.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "./Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "./UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          },
+          {
+            "import": "./FixidityLib.sol",
+            "path": "packages/protocol/contracts/common/FixidityLib.sol"
+          },
+          {
+            "import": "../stability/interfaces/ISortedOracles.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/GoldToken.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "./Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "./interfaces/IERC20Token.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IERC20Token.sol"
+          },
+          {
+            "import": "./interfaces/ICeloToken.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloToken.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/Initializable.sol": [],
+        "packages/protocol/contracts/common/MultiSig.sol": [
+          {
+            "import": "./Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "./libraries/AddressesHelper.sol",
+            "path": "packages/protocol/contracts/common/libraries/AddressesHelper.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/Proxy.sol": [
+          {
+            "import": "./libraries/AddressesHelper.sol",
+            "path": "packages/protocol/contracts/common/libraries/AddressesHelper.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/Registry.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "./interfaces/IRegistry.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IRegistry.sol"
+          },
+          {
+            "import": "./Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/SafeCast.sol": [],
+        "packages/protocol/contracts/common/SafeCastTest.sol": [
+          {
+            "import": "./SafeCast.sol",
+            "path": "packages/protocol/contracts/common/SafeCast.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/Signatures.sol": [],
+        "packages/protocol/contracts/common/UsingPrecompiles.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/UsingRegistry.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "./interfaces/IERC20Token.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IERC20Token.sol"
+          },
+          {
+            "import": "./interfaces/IRegistry.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IRegistry.sol"
+          },
+          {
+            "import": "./interfaces/IAccounts.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol"
+          },
+          {
+            "import": "./interfaces/IFeeCurrencyWhitelist.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol"
+          },
+          {
+            "import": "../governance/interfaces/IElection.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IElection.sol"
+          },
+          {
+            "import": "../governance/interfaces/IGovernance.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol"
+          },
+          {
+            "import": "../governance/interfaces/ILockedGold.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol"
+          },
+          {
+            "import": "../governance/interfaces/IValidators.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol"
+          },
+          {
+            "import": "../identity/interfaces/IRandom.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol"
+          },
+          {
+            "import": "../identity/interfaces/IAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol"
+          },
+          {
+            "import": "../stability/interfaces/IExchange.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IExchange.sol"
+          },
+          {
+            "import": "../stability/interfaces/IReserve.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IReserve.sol"
+          },
+          {
+            "import": "../stability/interfaces/ISortedOracles.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol"
+          },
+          {
+            "import": "../stability/interfaces/IStableToken.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/interfaces/IAccounts.sol": [],
+        "packages/protocol/contracts/common/interfaces/ICeloToken.sol": [],
+        "packages/protocol/contracts/common/interfaces/IERC20Token.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol": [],
+        "packages/protocol/contracts/common/interfaces/IRegistry.sol": [],
+        "packages/protocol/contracts/common/interfaces/IValidators.sol": [],
+        "packages/protocol/contracts/common/libraries/AddressesHelper.sol": [],
+        "packages/protocol/contracts/common/linkedlists/AddressLinkedList.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "./LinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/LinkedList.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/linkedlists/AddressSortedLinkedList.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/Math.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/Math.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "./AddressLinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/AddressLinkedList.sol"
+          },
+          {
+            "import": "./SortedLinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/SortedLinkedList.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/linkedlists/AddressSortedLinkedListWithMedian.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "./AddressLinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/AddressLinkedList.sol"
+          },
+          {
+            "import": "./SortedLinkedListWithMedian.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/SortedLinkedListWithMedian.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/linkedlists/IntegerSortedLinkedList.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "./LinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/LinkedList.sol"
+          },
+          {
+            "import": "./SortedLinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/SortedLinkedList.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/linkedlists/LinkedList.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/linkedlists/SortedLinkedList.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "./LinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/LinkedList.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/linkedlists/SortedLinkedListWithMedian.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "./LinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/LinkedList.sol"
+          },
+          {
+            "import": "./SortedLinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/SortedLinkedList.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/proxies/AccountsProxy.sol": [
+          {
+            "import": "../Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/proxies/FeeCurrencyWhitelistProxy.sol": [
+          {
+            "import": "../Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/proxies/GasPriceMinimumProxy.sol": [
+          {
+            "import": "../Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/proxies/GoldTokenProxy.sol": [
+          {
+            "import": "../Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/proxies/MultiSigProxy.sol": [
+          {
+            "import": "../Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/proxies/RegistryProxy.sol": [
+          {
+            "import": "../Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/BlockchainParameters.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/DoubleSigningSlasher.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "./SlasherUtil.sol",
+            "path": "packages/protocol/contracts/governance/SlasherUtil.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/DowntimeSlasher.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "./SlasherUtil.sol",
+            "path": "packages/protocol/contracts/governance/SlasherUtil.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/Election.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/Math.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/Math.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol"
+          },
+          {
+            "import": "./interfaces/IElection.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IElection.sol"
+          },
+          {
+            "import": "./interfaces/IValidators.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/FixidityLib.sol",
+            "path": "packages/protocol/contracts/common/FixidityLib.sol"
+          },
+          {
+            "import": "../common/linkedlists/AddressSortedLinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/AddressSortedLinkedList.sol"
+          },
+          {
+            "import": "../common/UsingPrecompiles.sol",
+            "path": "packages/protocol/contracts/common/UsingPrecompiles.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/EpochRewards.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "../baklava/Freezable.sol",
+            "path": "packages/protocol/contracts/baklava/Freezable.sol"
+          },
+          {
+            "import": "../common/FixidityLib.sol",
+            "path": "packages/protocol/contracts/common/FixidityLib.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          },
+          {
+            "import": "../common/UsingPrecompiles.sol",
+            "path": "packages/protocol/contracts/common/UsingPrecompiles.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/Governance.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/Math.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/Math.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "./interfaces/IGovernance.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol"
+          },
+          {
+            "import": "./Proposals.sol",
+            "path": "packages/protocol/contracts/governance/Proposals.sol"
+          },
+          {
+            "import": "../common/ExtractFunctionSignature.sol",
+            "path": "packages/protocol/contracts/common/ExtractFunctionSignature.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/FixidityLib.sol",
+            "path": "packages/protocol/contracts/common/FixidityLib.sol"
+          },
+          {
+            "import": "../common/linkedlists/IntegerSortedLinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/IntegerSortedLinkedList.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          },
+          {
+            "import": "../common/UsingPrecompiles.sol",
+            "path": "packages/protocol/contracts/common/UsingPrecompiles.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/GovernanceSlasher.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/LockedGold.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/Math.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/Math.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "./interfaces/ILockedGold.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/Signatures.sol",
+            "path": "packages/protocol/contracts/common/Signatures.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/Proposals.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "solidity-bytes-utils/contracts/BytesLib.sol",
+            "skipped": "not in the repository: packages/protocol/solidity-bytes-utils/contracts/BytesLib.sol"
+          },
+          {
+            "import": "../common/FixidityLib.sol",
+            "path": "packages/protocol/contracts/common/FixidityLib.sol"
+          },
+          {
+            "import": "../common/libraries/AddressesHelper.sol",
+            "path": "packages/protocol/contracts/common/libraries/AddressesHelper.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/SlasherUtil.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          },
+          {
+            "import": "../common/UsingPrecompiles.sol",
+            "path": "packages/protocol/contracts/common/UsingPrecompiles.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/Validators.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/Math.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/Math.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol"
+          },
+          {
+            "import": "solidity-bytes-utils/contracts/BytesLib.sol",
+            "skipped": "not in the repository: packages/protocol/solidity-bytes-utils/contracts/BytesLib.sol"
+          },
+          {
+            "import": "./interfaces/IValidators.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol"
+          },
+          {
+            "import": "../identity/interfaces/IRandom.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/FixidityLib.sol",
+            "path": "packages/protocol/contracts/common/FixidityLib.sol"
+          },
+          {
+            "import": "../common/linkedlists/AddressLinkedList.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/AddressLinkedList.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          },
+          {
+            "import": "../common/UsingPrecompiles.sol",
+            "path": "packages/protocol/contracts/common/UsingPrecompiles.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/interfaces/IElection.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IGovernance.sol": [],
+        "packages/protocol/contracts/governance/interfaces/ILockedGold.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IValidators.sol": [],
+        "packages/protocol/contracts/governance/proxies/BlockchainParametersProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/proxies/DoubleSigningSlasherProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/proxies/DowntimeSlasherProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/proxies/ElectionProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/proxies/EpochRewardsProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/proxies/GovernanceProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/proxies/GovernanceSlasherProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/proxies/LockedGoldProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/governance/proxies/ValidatorsProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/Attestations.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "./interfaces/IAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol"
+          },
+          {
+            "import": "./interfaces/IRandom.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol"
+          },
+          {
+            "import": "../common/interfaces/IERC20Token.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IERC20Token.sol"
+          },
+          {
+            "import": "../common/interfaces/IAccounts.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol"
+          },
+          {
+            "import": "../governance/interfaces/IValidators.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          },
+          {
+            "import": "../common/Signatures.sol",
+            "path": "packages/protocol/contracts/common/Signatures.sol"
+          },
+          {
+            "import": "../common/SafeCast.sol",
+            "path": "packages/protocol/contracts/common/SafeCast.sol"
+          },
+          {
+            "import": "../common/UsingPrecompiles.sol",
+            "path": "packages/protocol/contracts/common/UsingPrecompiles.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/Escrow.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/ERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/ERC20.sol"
+          },
+          {
+            "import": "./interfaces/IAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol"
+          },
+          {
+            "import": "./interfaces/IEscrow.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IEscrow.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          },
+          {
+            "import": "../common/Signatures.sol",
+            "path": "packages/protocol/contracts/common/Signatures.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/Random.sol": [
+          {
+            "import": "./interfaces/IRandom.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/interfaces/IAttestations.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IEscrow.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IRandom.sol": [],
+        "packages/protocol/contracts/identity/proxies/AttestationsProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/proxies/EscrowProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/proxies/RandomProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/stability/Exchange.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "./interfaces/IExchange.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IExchange.sol"
+          },
+          {
+            "import": "./interfaces/ISortedOracles.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol"
+          },
+          {
+            "import": "./interfaces/IReserve.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IReserve.sol"
+          },
+          {
+            "import": "./interfaces/IStableToken.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol"
+          },
+          {
+            "import": "../common/FractionUtil.sol",
+            "path": "packages/protocol/contracts/common/FractionUtil.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/FixidityLib.sol",
+            "path": "packages/protocol/contracts/common/FixidityLib.sol"
+          },
+          {
+            "import": "../baklava/Freezable.sol",
+            "path": "packages/protocol/contracts/baklava/Freezable.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          }
+        ],
+        "packages/protocol/contracts/stability/Reserve.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "./interfaces/IReserve.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IReserve.sol"
+          },
+          {
+            "import": "./interfaces/ISortedOracles.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol"
+          },
+          {
+            "import": "./interfaces/IStableToken.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol"
+          },
+          {
+            "import": "../common/FixidityLib.sol",
+            "path": "packages/protocol/contracts/common/FixidityLib.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          }
+        ],
+        "packages/protocol/contracts/stability/SortedOracles.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "./interfaces/ISortedOracles.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/linkedlists/AddressSortedLinkedListWithMedian.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/AddressSortedLinkedListWithMedian.sol"
+          },
+          {
+            "import": "../common/linkedlists/SortedLinkedListWithMedian.sol",
+            "path": "packages/protocol/contracts/common/linkedlists/SortedLinkedListWithMedian.sol"
+          }
+        ],
+        "packages/protocol/contracts/stability/StableToken.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "./interfaces/IStableToken.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol"
+          },
+          {
+            "import": "../common/interfaces/IERC20Token.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IERC20Token.sol"
+          },
+          {
+            "import": "../common/interfaces/ICeloToken.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloToken.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/FixidityLib.sol",
+            "path": "packages/protocol/contracts/common/FixidityLib.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistry.sol"
+          },
+          {
+            "import": "../common/UsingPrecompiles.sol",
+            "path": "packages/protocol/contracts/common/UsingPrecompiles.sol"
+          }
+        ],
+        "packages/protocol/contracts/stability/interfaces/IExchange.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IReserve.sol": [],
+        "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IStableToken.sol": [],
+        "packages/protocol/contracts/stability/proxies/ExchangeProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/stability/proxies/ReserveProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/stability/proxies/SortedOraclesProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ],
+        "packages/protocol/contracts/stability/proxies/StableTokenProxy.sol": [
+          {
+            "import": "../../common/Proxy.sol",
+            "path": "packages/protocol/contracts/common/Proxy.sol"
+          }
+        ]
+      },
+      "89591e1274adbdabc2c0acc6fd584e0d8c839957": {
+        "packages/protocol/contracts-0.8/common/CeloUnreleasedTreasury.sol": [
+          {
+            "import": "@openzeppelin/contracts8/security/ReentrancyGuard.sol",
+            "path": "packages/protocol/lib/openzeppelin-contracts8/contracts/security/ReentrancyGuard.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts8/utils/math/Math.sol",
+            "path": "packages/protocol/lib/openzeppelin-contracts8/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "./UsingRegistry.sol",
+            "path": "packages/protocol/contracts-0.8/common/UsingRegistry.sol"
+          },
+          {
+            "import": "../../contracts/common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "./interfaces/ICeloUnreleasedTreasuryInitializer.sol",
+            "path": "packages/protocol/contracts-0.8/common/interfaces/ICeloUnreleasedTreasuryInitializer.sol"
+          }
+        ],
+        "packages/protocol/contracts-0.8/common/EpochManager.sol": [
+          {
+            "import": "@openzeppelin/contracts8/token/ERC20/IERC20.sol",
+            "path": "packages/protocol/lib/openzeppelin-contracts8/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts8/security/ReentrancyGuard.sol",
+            "path": "packages/protocol/lib/openzeppelin-contracts8/contracts/security/ReentrancyGuard.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts8/access/Ownable.sol",
+            "path": "packages/protocol/lib/openzeppelin-contracts8/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "./interfaces/IOracle.sol",
+            "path": "packages/protocol/contracts-0.8/common/interfaces/IOracle.sol"
+          },
+          {
+            "import": "../common/UsingRegistry.sol",
+            "path": "packages/protocol/contracts-0.8/common/UsingRegistry.sol"
+          },
+          {
+            "import": "../../contracts/common/FixidityLib.sol",
+            "path": "packages/protocol/contracts/common/FixidityLib.sol"
+          },
+          {
+            "import": "../../contracts/common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../../contracts/common/interfaces/IEpochManager.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IEpochManager.sol"
+          },
+          {
+            "import": "../../contracts/common/interfaces/ICeloVersionedContract.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol"
+          },
+          {
+            "import": "./interfaces/IEpochManagerInitializer.sol",
+            "path": "packages/protocol/contracts-0.8/common/interfaces/IEpochManagerInitializer.sol"
+          }
+        ],
+        "packages/protocol/contracts-0.8/common/UsingRegistry.sol": [
+          {
+            "import": "@openzeppelin/contracts8/access/Ownable.sol",
+            "path": "packages/protocol/lib/openzeppelin-contracts8/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts8/token/ERC20/IERC20.sol",
+            "path": "packages/protocol/lib/openzeppelin-contracts8/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "../../contracts/common/interfaces/IRegistry.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IRegistry.sol"
+          },
+          {
+            "import": "../../contracts/common/interfaces/IAccounts.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol"
+          },
+          {
+            "import": "../../contracts/common/interfaces/IEpochManager.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IEpochManager.sol"
+          },
+          {
+            "import": "../../contracts/common/interfaces/IFreezer.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFreezer.sol"
+          },
+          {
+            "import": "../../contracts/common/interfaces/ICeloUnreleasedTreasury.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloUnreleasedTreasury.sol"
+          },
+          {
+            "import": "../../contracts/common/interfaces/IFeeCurrencyWhitelist.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol"
+          },
+          {
+            "import": "../../contracts/common/interfaces/IFeeHandlerSeller.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFeeHandlerSeller.sol"
+          },
+          {
+            "import": "../../contracts/common/interfaces/IEpochManager.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IEpochManager.sol"
+          },
+          {
+            "import": "../../contracts/governance/interfaces/IGovernance.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol"
+          },
+          {
+            "import": "../../contracts/governance/interfaces/ILockedGold.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol"
+          },
+          {
+            "import": "../../contracts/governance/interfaces/ILockedCelo.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/ILockedCelo.sol"
+          },
+          {
+            "import": "../../contracts/governance/interfaces/IValidators.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol"
+          },
+          {
+            "import": "../../contracts/governance/interfaces/IElection.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IElection.sol"
+          },
+          {
+            "import": "../../contracts/governance/interfaces/IEpochRewards.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IEpochRewards.sol"
+          },
+          {
+            "import": "../../contracts/stability/interfaces/ISortedOracles.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol"
+          },
+          {
+            "import": "./interfaces/IScoreReader.sol",
+            "path": "packages/protocol/contracts-0.8/common/interfaces/IScoreReader.sol"
+          }
+        ],
+        "packages/protocol/contracts-0.8/common/interfaces/ICeloUnreleasedTreasuryInitializer.sol": [],
+        "packages/protocol/contracts-0.8/common/interfaces/IEpochManagerInitializer.sol": [],
+        "packages/protocol/contracts-0.8/common/interfaces/IOracle.sol": [],
+        "packages/protocol/contracts-0.8/common/interfaces/IScoreReader.sol": [],
+        "packages/protocol/contracts/common/FixidityLib.sol": [],
+        "packages/protocol/contracts/common/Initializable.sol": [],
+        "packages/protocol/contracts/common/interfaces/IAccounts.sol": [],
+        "packages/protocol/contracts/common/interfaces/ICeloUnreleasedTreasury.sol": [],
+        "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol": [],
+        "packages/protocol/contracts/common/interfaces/IEpochManager.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFeeHandlerSeller.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFreezer.sol": [],
+        "packages/protocol/contracts/common/interfaces/IRegistry.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IElection.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IEpochRewards.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IGovernance.sol": [],
+        "packages/protocol/contracts/governance/interfaces/ILockedCelo.sol": [],
+        "packages/protocol/contracts/governance/interfaces/ILockedGold.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IValidators.sol": [],
+        "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol": [],
+        "packages/protocol/lib/openzeppelin-contracts8/contracts/access/Ownable.sol": [
+          {
+            "import": "../utils/Context.sol",
+            "path": "packages/protocol/lib/openzeppelin-contracts8/contracts/utils/Context.sol"
+          }
+        ],
+        "packages/protocol/lib/openzeppelin-contracts8/contracts/security/ReentrancyGuard.sol": [],
+        "packages/protocol/lib/openzeppelin-contracts8/contracts/token/ERC20/IERC20.sol": [],
+        "packages/protocol/lib/openzeppelin-contracts8/contracts/utils/Context.sol": [],
+        "packages/protocol/lib/openzeppelin-contracts8/contracts/utils/math/Math.sol": []
+      },
+      "c1bd057484c4601436eb35c563d431f80d5f94b6": {
+        "packages/protocol/contracts/common/Initializable.sol": [],
+        "packages/protocol/contracts/common/Signatures.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/cryptography/ECDSA.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/UsingPrecompiles.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "../common/interfaces/ICeloVersionedContract.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/UsingRegistryV2.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "./interfaces/IAccounts.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol"
+          },
+          {
+            "import": "./interfaces/IFeeCurrencyWhitelist.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol"
+          },
+          {
+            "import": "./interfaces/IFreezer.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFreezer.sol"
+          },
+          {
+            "import": "./interfaces/IRegistry.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IRegistry.sol"
+          },
+          {
+            "import": "../governance/interfaces/IElection.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IElection.sol"
+          },
+          {
+            "import": "../governance/interfaces/IGovernance.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol"
+          },
+          {
+            "import": "../governance/interfaces/ILockedGold.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol"
+          },
+          {
+            "import": "../governance/interfaces/IValidators.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol"
+          },
+          {
+            "import": "../identity/interfaces/IRandom.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol"
+          },
+          {
+            "import": "../identity/interfaces/IAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol"
+          },
+          {
+            "import": "../identity/interfaces/IFederatedAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol"
+          },
+          {
+            "import": "../stability/interfaces/IExchange.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IExchange.sol"
+          },
+          {
+            "import": "../stability/interfaces/IReserve.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IReserve.sol"
+          },
+          {
+            "import": "../stability/interfaces/ISortedOracles.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol"
+          },
+          {
+            "import": "../stability/interfaces/IStableToken.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/UsingRegistryV2BackwardsCompatible.sol": [
+          {
+            "import": "./UsingRegistryV2.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistryV2.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/interfaces/IAccounts.sol": [],
+        "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFreezer.sol": [],
+        "packages/protocol/contracts/common/interfaces/IRegistry.sol": [],
+        "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IElection.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IGovernance.sol": [],
+        "packages/protocol/contracts/governance/interfaces/ILockedGold.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IValidators.sol": [],
+        "packages/protocol/contracts/identity/Escrow.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/ERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/ERC20.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/SafeERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/SafeERC20.sol"
+          },
+          {
+            "import": "./interfaces/IAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol"
+          },
+          {
+            "import": "./interfaces/IFederatedAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol"
+          },
+          {
+            "import": "./interfaces/IEscrow.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IEscrow.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/interfaces/ICeloVersionedContract.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol"
+          },
+          {
+            "import": "../common/UsingRegistryV2BackwardsCompatible.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistryV2BackwardsCompatible.sol"
+          },
+          {
+            "import": "../common/Signatures.sol",
+            "path": "packages/protocol/contracts/common/Signatures.sol"
+          },
+          {
+            "import": "../common/libraries/ReentrancyGuard.sol",
+            "path": "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/FederatedAttestations.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/utils/SafeCast.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/SafeCast.sol"
+          },
+          {
+            "import": "./interfaces/IFederatedAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol"
+          },
+          {
+            "import": "../common/interfaces/IAccounts.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol"
+          },
+          {
+            "import": "../common/interfaces/ICeloVersionedContract.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/UsingRegistryV2.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistryV2.sol"
+          },
+          {
+            "import": "../common/Signatures.sol",
+            "path": "packages/protocol/contracts/common/Signatures.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/interfaces/IAttestations.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IEscrow.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IRandom.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IExchange.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IReserve.sol": [],
+        "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IStableToken.sol": []
+      },
+      "d3322f46d877db11ee705f22e7fb103085d10301": {
+        "packages/protocol/contracts/common/Initializable.sol": [],
+        "packages/protocol/contracts/common/Signatures.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/cryptography/ECDSA.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/UsingPrecompiles.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "../common/interfaces/ICeloVersionedContract.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/UsingRegistryV2.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "./interfaces/IAccounts.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol"
+          },
+          {
+            "import": "./interfaces/IFeeCurrencyWhitelist.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol"
+          },
+          {
+            "import": "./interfaces/IFreezer.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IFreezer.sol"
+          },
+          {
+            "import": "./interfaces/IRegistry.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IRegistry.sol"
+          },
+          {
+            "import": "../governance/interfaces/IElection.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IElection.sol"
+          },
+          {
+            "import": "../governance/interfaces/IGovernance.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IGovernance.sol"
+          },
+          {
+            "import": "../governance/interfaces/ILockedGold.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/ILockedGold.sol"
+          },
+          {
+            "import": "../governance/interfaces/IValidators.sol",
+            "path": "packages/protocol/contracts/governance/interfaces/IValidators.sol"
+          },
+          {
+            "import": "../identity/interfaces/IRandom.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IRandom.sol"
+          },
+          {
+            "import": "../identity/interfaces/IAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol"
+          },
+          {
+            "import": "../identity/interfaces/IFederatedAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol"
+          },
+          {
+            "import": "../stability/interfaces/IExchange.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IExchange.sol"
+          },
+          {
+            "import": "../stability/interfaces/IReserve.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IReserve.sol"
+          },
+          {
+            "import": "../stability/interfaces/ISortedOracles.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol"
+          },
+          {
+            "import": "../stability/interfaces/IStableToken.sol",
+            "path": "packages/protocol/contracts/stability/interfaces/IStableToken.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/UsingRegistryV2BackwardsCompatible.sol": [
+          {
+            "import": "./UsingRegistryV2.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistryV2.sol"
+          }
+        ],
+        "packages/protocol/contracts/common/interfaces/IAccounts.sol": [],
+        "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFeeCurrencyWhitelist.sol": [],
+        "packages/protocol/contracts/common/interfaces/IFreezer.sol": [],
+        "packages/protocol/contracts/common/interfaces/IRegistry.sol": [],
+        "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IElection.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IGovernance.sol": [],
+        "packages/protocol/contracts/governance/interfaces/ILockedGold.sol": [],
+        "packages/protocol/contracts/governance/interfaces/IValidators.sol": [],
+        "packages/protocol/contracts/identity/Escrow.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/ERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/ERC20.sol"
+          },
+          {
+            "import": "./interfaces/IAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IAttestations.sol"
+          },
+          {
+            "import": "./interfaces/IFederatedAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol"
+          },
+          {
+            "import": "./interfaces/IEscrow.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IEscrow.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/interfaces/ICeloVersionedContract.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol"
+          },
+          {
+            "import": "../common/UsingRegistryV2BackwardsCompatible.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistryV2BackwardsCompatible.sol"
+          },
+          {
+            "import": "../common/Signatures.sol",
+            "path": "packages/protocol/contracts/common/Signatures.sol"
+          },
+          {
+            "import": "../common/libraries/ReentrancyGuard.sol",
+            "path": "packages/protocol/contracts/common/libraries/ReentrancyGuard.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/FederatedAttestations.sol": [
+          {
+            "import": "openzeppelin-solidity/contracts/math/SafeMath.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/math/SafeMath.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/ownership/Ownable.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/ownership/Ownable.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "openzeppelin-solidity/contracts/utils/SafeCast.sol",
+            "skipped": "not in the repository: packages/protocol/openzeppelin-solidity/contracts/utils/SafeCast.sol"
+          },
+          {
+            "import": "./interfaces/IFederatedAttestations.sol",
+            "path": "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol"
+          },
+          {
+            "import": "../common/interfaces/IAccounts.sol",
+            "path": "packages/protocol/contracts/common/interfaces/IAccounts.sol"
+          },
+          {
+            "import": "../common/interfaces/ICeloVersionedContract.sol",
+            "path": "packages/protocol/contracts/common/interfaces/ICeloVersionedContract.sol"
+          },
+          {
+            "import": "../common/Initializable.sol",
+            "path": "packages/protocol/contracts/common/Initializable.sol"
+          },
+          {
+            "import": "../common/UsingRegistryV2.sol",
+            "path": "packages/protocol/contracts/common/UsingRegistryV2.sol"
+          },
+          {
+            "import": "../common/Signatures.sol",
+            "path": "packages/protocol/contracts/common/Signatures.sol"
+          }
+        ],
+        "packages/protocol/contracts/identity/interfaces/IAttestations.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IEscrow.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IFederatedAttestations.sol": [],
+        "packages/protocol/contracts/identity/interfaces/IRandom.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IExchange.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IReserve.sol": [],
+        "packages/protocol/contracts/stability/interfaces/ISortedOracles.sol": [],
+        "packages/protocol/contracts/stability/interfaces/IStableToken.sol": []
+      }
+    },
+    "celo-org/optimism": {
+      "39e96786cefc75bec597b229f339262fc6ec72f6": {
+        "packages/contracts-bedrock/interfaces/L1/IProxyAdminOwnedBase.sol": [
+          {
+            "import": "interfaces/universal/IProxyAdmin.sol",
+            "path": "packages/contracts-bedrock/interfaces/universal/IProxyAdmin.sol"
+          }
+        ],
+        "packages/contracts-bedrock/interfaces/L1/ISuperchainConfig.sol": [
+          {
+            "import": "interfaces/L1/IProxyAdminOwnedBase.sol",
+            "path": "packages/contracts-bedrock/interfaces/L1/IProxyAdminOwnedBase.sol"
+          }
+        ],
+        "packages/contracts-bedrock/interfaces/legacy/IAddressManager.sol": [
+          {
+            "import": "interfaces/universal/IOwnable.sol",
+            "path": "packages/contracts-bedrock/interfaces/universal/IOwnable.sol"
+          }
+        ],
+        "packages/contracts-bedrock/interfaces/universal/IOwnable.sol": [],
+        "packages/contracts-bedrock/interfaces/universal/IProxyAdmin.sol": [
+          {
+            "import": "interfaces/legacy/IAddressManager.sol",
+            "path": "packages/contracts-bedrock/interfaces/legacy/IAddressManager.sol"
+          }
+        ],
+        "packages/contracts-bedrock/interfaces/universal/ISemver.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol": [
+          {
+            "import": "../../utils/Address.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          }
+        ],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol": [],
+        "packages/contracts-bedrock/src/celo/CeloSuperchainConfig.sol": [
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "interfaces/universal/ISemver.sol",
+            "path": "packages/contracts-bedrock/interfaces/universal/ISemver.sol"
+          },
+          {
+            "import": "interfaces/L1/ISuperchainConfig.sol",
+            "path": "packages/contracts-bedrock/interfaces/L1/ISuperchainConfig.sol"
+          },
+          {
+            "import": "src/libraries/Storage.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Storage.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Storage.sol": []
+      },
+      "55317e34b608cb39ff52c63026f174bb748a7e7e": {
+        "packages/contracts-bedrock/interfaces/L1/ICeloSuperchainConfig.sol": []
+      },
+      "8d76b55c7fdb88f723291f83adee3af8d1206235": {
+        "packages/contracts-bedrock/interfaces/L1/ICeloSuperchainConfig.sol": []
+      }
+    },
+    "celo-org/staked-celo": {
+      "a3c350a23ed3aade246a2bb0a93ec53a7607a5be": {
+        "contracts/Account.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "./Managed.sol",
+            "path": "contracts/Managed.sol"
+          },
+          {
+            "import": "./common/UUPSOwnableUpgradeable.sol",
+            "path": "contracts/common/UUPSOwnableUpgradeable.sol"
+          },
+          {
+            "import": "./common/UsingRegistryUpgradeable.sol",
+            "path": "contracts/common/UsingRegistryUpgradeable.sol"
+          },
+          {
+            "import": "./interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "./Pausable.sol",
+            "path": "contracts/Pausable.sol"
+          }
+        ],
+        "contracts/DefaultStrategy.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/structs/EnumerableSet.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/structs/EnumerableSet.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "./common/UUPSOwnableUpgradeable.sol",
+            "path": "contracts/common/UUPSOwnableUpgradeable.sol"
+          },
+          {
+            "import": "./common/linkedlists/AddressSortedLinkedList.sol",
+            "path": "contracts/common/linkedlists/AddressSortedLinkedList.sol"
+          },
+          {
+            "import": "./interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "./interfaces/IGroupHealth.sol",
+            "path": "contracts/interfaces/IGroupHealth.sol"
+          },
+          {
+            "import": "./interfaces/IManager.sol",
+            "path": "contracts/interfaces/IManager.sol"
+          },
+          {
+            "import": "./interfaces/ISpecificGroupStrategy.sol",
+            "path": "contracts/interfaces/ISpecificGroupStrategy.sol"
+          },
+          {
+            "import": "./Managed.sol",
+            "path": "contracts/Managed.sol"
+          },
+          {
+            "import": "./Pausable.sol",
+            "path": "contracts/Pausable.sol"
+          },
+          {
+            "import": "./common/Errors.sol",
+            "path": "contracts/common/Errors.sol"
+          }
+        ],
+        "contracts/GroupHealth.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/structs/EnumerableSet.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/structs/EnumerableSet.sol"
+          },
+          {
+            "import": "./common/UsingRegistryUpgradeable.sol",
+            "path": "contracts/common/UsingRegistryUpgradeable.sol"
+          },
+          {
+            "import": "./common/UUPSOwnableUpgradeable.sol",
+            "path": "contracts/common/UUPSOwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Pausable.sol",
+            "path": "contracts/Pausable.sol"
+          }
+        ],
+        "contracts/Managed.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "./common/Errors.sol",
+            "path": "contracts/common/Errors.sol"
+          }
+        ],
+        "contracts/Manager.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/structs/EnumerableSet.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/structs/EnumerableSet.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "./common/UsingRegistryUpgradeable.sol",
+            "path": "contracts/common/UsingRegistryUpgradeable.sol"
+          },
+          {
+            "import": "./common/UUPSOwnableUpgradeable.sol",
+            "path": "contracts/common/UUPSOwnableUpgradeable.sol"
+          },
+          {
+            "import": "./interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "./interfaces/IStakedCelo.sol",
+            "path": "contracts/interfaces/IStakedCelo.sol"
+          },
+          {
+            "import": "./interfaces/IVote.sol",
+            "path": "contracts/interfaces/IVote.sol"
+          },
+          {
+            "import": "./interfaces/IGroupHealth.sol",
+            "path": "contracts/interfaces/IGroupHealth.sol"
+          },
+          {
+            "import": "./interfaces/ISpecificGroupStrategy.sol",
+            "path": "contracts/interfaces/ISpecificGroupStrategy.sol"
+          },
+          {
+            "import": "./interfaces/IDefaultStrategy.sol",
+            "path": "contracts/interfaces/IDefaultStrategy.sol"
+          },
+          {
+            "import": "./Pausable.sol",
+            "path": "contracts/Pausable.sol"
+          },
+          {
+            "import": "./common/Errors.sol",
+            "path": "contracts/common/Errors.sol"
+          }
+        ],
+        "contracts/Pausable.sol": [
+          {
+            "import": "./interfaces/IPausable.sol",
+            "path": "contracts/interfaces/IPausable.sol"
+          },
+          {
+            "import": "./common/Errors.sol",
+            "path": "contracts/common/Errors.sol"
+          }
+        ],
+        "contracts/SpecificGroupStrategy.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/structs/EnumerableSet.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/structs/EnumerableSet.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "./common/UUPSOwnableUpgradeable.sol",
+            "path": "contracts/common/UUPSOwnableUpgradeable.sol"
+          },
+          {
+            "import": "./interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "./interfaces/IGroupHealth.sol",
+            "path": "contracts/interfaces/IGroupHealth.sol"
+          },
+          {
+            "import": "./interfaces/IManager.sol",
+            "path": "contracts/interfaces/IManager.sol"
+          },
+          {
+            "import": "./interfaces/IDefaultStrategy.sol",
+            "path": "contracts/interfaces/IDefaultStrategy.sol"
+          },
+          {
+            "import": "./Managed.sol",
+            "path": "contracts/Managed.sol"
+          },
+          {
+            "import": "./Pausable.sol",
+            "path": "contracts/Pausable.sol"
+          },
+          {
+            "import": "./common/Errors.sol",
+            "path": "contracts/common/Errors.sol"
+          }
+        ],
+        "contracts/common/Errors.sol": [],
+        "contracts/common/UUPSOwnableUpgradeable.sol": [
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          }
+        ],
+        "contracts/common/UsingRegistryUpgradeable.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "../interfaces/IAccounts.sol",
+            "path": "contracts/interfaces/IAccounts.sol"
+          },
+          {
+            "import": "../interfaces/IElection.sol",
+            "path": "contracts/interfaces/IElection.sol"
+          },
+          {
+            "import": "../interfaces/IGoldToken.sol",
+            "path": "contracts/interfaces/IGoldToken.sol"
+          },
+          {
+            "import": "../interfaces/ILockedGold.sol",
+            "path": "contracts/interfaces/ILockedGold.sol"
+          },
+          {
+            "import": "../interfaces/IRegistry.sol",
+            "path": "contracts/interfaces/IRegistry.sol"
+          },
+          {
+            "import": "../interfaces/IGovernance.sol",
+            "path": "contracts/interfaces/IGovernance.sol"
+          },
+          {
+            "import": "../interfaces/IValidators.sol",
+            "path": "contracts/interfaces/IValidators.sol"
+          }
+        ],
+        "contracts/common/linkedlists/AddressSortedLinkedList.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "./SortedLinkedList.sol",
+            "path": "contracts/common/linkedlists/SortedLinkedList.sol"
+          }
+        ],
+        "contracts/common/linkedlists/LinkedList.sol": [],
+        "contracts/common/linkedlists/SortedLinkedList.sol": [
+          {
+            "import": "./LinkedList.sol",
+            "path": "contracts/common/linkedlists/LinkedList.sol"
+          }
+        ],
+        "contracts/interfaces/IAccount.sol": [],
+        "contracts/interfaces/IAccounts.sol": [],
+        "contracts/interfaces/IDefaultStrategy.sol": [],
+        "contracts/interfaces/IElection.sol": [],
+        "contracts/interfaces/IGoldToken.sol": [],
+        "contracts/interfaces/IGovernance.sol": [],
+        "contracts/interfaces/IGroupHealth.sol": [],
+        "contracts/interfaces/ILockedGold.sol": [],
+        "contracts/interfaces/IManager.sol": [],
+        "contracts/interfaces/IPausable.sol": [],
+        "contracts/interfaces/IRegistry.sol": [],
+        "contracts/interfaces/ISpecificGroupStrategy.sol": [],
+        "contracts/interfaces/IStakedCelo.sol": [],
+        "contracts/interfaces/IValidators.sol": [],
+        "contracts/interfaces/IVote.sol": []
+      }
+    }
+  },
+  "trees": {
+    "celo-org/celo-monorepo": {
+      "1452cccf55a506454f6fec72d268b78121c027cd": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "celo",
+          "packages/attestation-proxy": "@celo/attestation-proxy",
+          "packages/attestation-service": "@celo/attestation-service",
+          "packages/azure": "celo-azure-build",
+          "packages/celotool": "@celo/celotool",
+          "packages/cli": "@celo/celocli",
+          "packages/dev-utils": "@celo/dev-utils",
+          "packages/env-tests": "@celo/env-tests",
+          "packages/flake-tracker": "@celo/flake-tracker",
+          "packages/metadata-crawler": "@celo/metadata-crawler",
+          "packages/phone-number-privacy/combiner": "@celo/phone-number-privacy-combiner",
+          "packages/phone-number-privacy/common": "@celo/phone-number-privacy-common",
+          "packages/phone-number-privacy/monitor": "@celo/phone-number-privacy-monitor",
+          "packages/phone-number-privacy/signer": "@celo/phone-number-privacy-signer",
+          "packages/protocol": "@celo/protocol",
+          "packages/sdk/base": "@celo/base",
+          "packages/sdk/connect": "@celo/connect",
+          "packages/sdk/contractkit": "@celo/contractkit",
+          "packages/sdk/cryptographic-utils": "@celo/cryptographic-utils",
+          "packages/sdk/dappkit": "@celo/dappkit",
+          "packages/sdk/encrypted-backup": "@celo/encrypted-backup",
+          "packages/sdk/explorer": "@celo/explorer",
+          "packages/sdk/governance": "@celo/governance",
+          "packages/sdk/identity": "@celo/identity",
+          "packages/sdk/keystores": "@celo/keystores",
+          "packages/sdk/network-utils": "@celo/network-utils",
+          "packages/sdk/phone-utils": "@celo/phone-utils",
+          "packages/sdk/transactions-uri": "@celo/transactions-uri",
+          "packages/sdk/utils": "@celo/utils",
+          "packages/sdk/wallets/wallet-base": "@celo/wallet-base",
+          "packages/sdk/wallets/wallet-hsm": "@celo/wallet-hsm",
+          "packages/sdk/wallets/wallet-hsm-aws": "@celo/wallet-hsm-aws",
+          "packages/sdk/wallets/wallet-hsm-azure": "@celo/wallet-hsm-azure",
+          "packages/sdk/wallets/wallet-ledger": "@celo/wallet-ledger",
+          "packages/sdk/wallets/wallet-local": "@celo/wallet-local",
+          "packages/sdk/wallets/wallet-remote": "@celo/wallet-remote",
+          "packages/sdk/wallets/wallet-rpc": "@celo/wallet-rpc",
+          "packages/typescript": "@celo/typescript"
+        }
+      },
+      "4bf959b1fde04aa953ffdb54d17c9b915e08bada": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "celo",
+          "packages/attestation-proxy": "@celo/attestation-proxy",
+          "packages/attestation-service": "@celo/attestation-service",
+          "packages/azure": "celo-azure-build",
+          "packages/celotool": "@celo/celotool",
+          "packages/cli": "@celo/celocli",
+          "packages/dev-utils": "@celo/dev-utils",
+          "packages/env-tests": "@celo/env-tests",
+          "packages/flake-tracker": "@celo/flake-tracker",
+          "packages/metadata-crawler": "@celo/metadata-crawler",
+          "packages/phone-number-privacy/combiner": "@celo/phone-number-privacy-combiner",
+          "packages/phone-number-privacy/common": "@celo/phone-number-privacy-common",
+          "packages/phone-number-privacy/monitor": "@celo/phone-number-privacy-monitor",
+          "packages/phone-number-privacy/signer": "@celo/phone-number-privacy-signer",
+          "packages/protocol": "@celo/protocol",
+          "packages/sdk/base": "@celo/base",
+          "packages/sdk/connect": "@celo/connect",
+          "packages/sdk/contractkit": "@celo/contractkit",
+          "packages/sdk/cryptographic-utils": "@celo/cryptographic-utils",
+          "packages/sdk/dappkit": "@celo/dappkit",
+          "packages/sdk/encrypted-backup": "@celo/encrypted-backup",
+          "packages/sdk/explorer": "@celo/explorer",
+          "packages/sdk/governance": "@celo/governance",
+          "packages/sdk/identity": "@celo/identity",
+          "packages/sdk/keystores": "@celo/keystores",
+          "packages/sdk/network-utils": "@celo/network-utils",
+          "packages/sdk/phone-utils": "@celo/phone-utils",
+          "packages/sdk/transactions-uri": "@celo/transactions-uri",
+          "packages/sdk/utils": "@celo/utils",
+          "packages/sdk/wallets/wallet-base": "@celo/wallet-base",
+          "packages/sdk/wallets/wallet-hsm": "@celo/wallet-hsm",
+          "packages/sdk/wallets/wallet-hsm-aws": "@celo/wallet-hsm-aws",
+          "packages/sdk/wallets/wallet-hsm-azure": "@celo/wallet-hsm-azure",
+          "packages/sdk/wallets/wallet-ledger": "@celo/wallet-ledger",
+          "packages/sdk/wallets/wallet-local": "@celo/wallet-local",
+          "packages/sdk/wallets/wallet-remote": "@celo/wallet-remote",
+          "packages/sdk/wallets/wallet-rpc": "@celo/wallet-rpc",
+          "packages/typescript": "@celo/typescript"
+        }
+      },
+      "7be22605e172ca536c028e408b147aab83202e4a": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "celo",
+          "packages/attestation-service": "@celo/attestation-service",
+          "packages/blockchain-api": "@celo/blockchain-api",
+          "packages/celotool": "@celo/celotool",
+          "packages/cli": "@celo/celocli",
+          "packages/contractkit": "@celo/contractkit",
+          "packages/dappkit": "@celo/dappkit",
+          "packages/dev-utils": "@celo/dev-utils",
+          "packages/docs": "docs",
+          "packages/faucet": "celo-faucet-app",
+          "packages/leaderboard": "@celo/leaderboard",
+          "packages/mobile": "@celo/mobile",
+          "packages/mobile/e2e/mocks/react-native-clock-sync": "react-native-clock-sync",
+          "packages/mobile/locales": "locales",
+          "packages/mobile/src": "src",
+          "packages/mobile/test": "test",
+          "packages/notification-service": "@celo/notification-service",
+          "packages/protocol": "@celo/protocol",
+          "packages/react-components": "@celo/react-components",
+          "packages/transaction-metrics-exporter": "@celo/transaction-metrics-exporter",
+          "packages/typescript": "@celo/typescript",
+          "packages/utils": "@celo/utils",
+          "packages/verification-pool-api": "@celo/verification-pool-api",
+          "packages/verifier": "@celo/verifier",
+          "packages/verifier/assets": "assets",
+          "packages/verifier/locales": "locales",
+          "packages/verifier/src": "src",
+          "packages/walletkit": "@celo/walletkit",
+          "packages/web": "@celo/web"
+        }
+      },
+      "89591e1274adbdabc2c0acc6fd584e0d8c839957": {
+        "mounts": {
+          "packages/protocol/lib/openzeppelin-contracts8": {
+            "repository": "OpenZeppelin/openzeppelin-contracts",
+            "commit": "b53c43242fc9c0e435b66178c3847c4a1b417cc1"
+          }
+        },
+        "vendored": [],
+        "packages": {
+          "": "celo",
+          "packages/celotool": "@celo/celotool",
+          "packages/env-tests": "@celo/env-tests",
+          "packages/metadata-crawler": "@celo/metadata-crawler",
+          "packages/protocol": "@celo/protocol",
+          "packages/protocol/abis": "@celo/abis",
+          "packages/protocol/contracts": "@celo/contracts"
+        }
+      },
+      "c1bd057484c4601436eb35c563d431f80d5f94b6": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "celo",
+          "packages/attestation-proxy": "@celo/attestation-proxy",
+          "packages/attestation-service": "@celo/attestation-service",
+          "packages/azure": "celo-azure-build",
+          "packages/celotool": "@celo/celotool",
+          "packages/cli": "@celo/celocli",
+          "packages/dev-utils": "@celo/dev-utils",
+          "packages/env-tests": "@celo/env-tests",
+          "packages/flake-tracker": "@celo/flake-tracker",
+          "packages/metadata-crawler": "@celo/metadata-crawler",
+          "packages/phone-number-privacy/combiner": "@celo/phone-number-privacy-combiner",
+          "packages/phone-number-privacy/common": "@celo/phone-number-privacy-common",
+          "packages/phone-number-privacy/monitor": "@celo/phone-number-privacy-monitor",
+          "packages/phone-number-privacy/signer": "@celo/phone-number-privacy-signer",
+          "packages/protocol": "@celo/protocol",
+          "packages/sdk/base": "@celo/base",
+          "packages/sdk/connect": "@celo/connect",
+          "packages/sdk/contractkit": "@celo/contractkit",
+          "packages/sdk/cryptographic-utils": "@celo/cryptographic-utils",
+          "packages/sdk/dappkit": "@celo/dappkit",
+          "packages/sdk/encrypted-backup": "@celo/encrypted-backup",
+          "packages/sdk/explorer": "@celo/explorer",
+          "packages/sdk/governance": "@celo/governance",
+          "packages/sdk/identity": "@celo/identity",
+          "packages/sdk/keystores": "@celo/keystores",
+          "packages/sdk/network-utils": "@celo/network-utils",
+          "packages/sdk/phone-utils": "@celo/phone-utils",
+          "packages/sdk/transactions-uri": "@celo/transactions-uri",
+          "packages/sdk/utils": "@celo/utils",
+          "packages/sdk/wallets/wallet-base": "@celo/wallet-base",
+          "packages/sdk/wallets/wallet-hsm": "@celo/wallet-hsm",
+          "packages/sdk/wallets/wallet-hsm-aws": "@celo/wallet-hsm-aws",
+          "packages/sdk/wallets/wallet-hsm-azure": "@celo/wallet-hsm-azure",
+          "packages/sdk/wallets/wallet-ledger": "@celo/wallet-ledger",
+          "packages/sdk/wallets/wallet-local": "@celo/wallet-local",
+          "packages/sdk/wallets/wallet-remote": "@celo/wallet-remote",
+          "packages/sdk/wallets/wallet-rpc": "@celo/wallet-rpc",
+          "packages/typescript": "@celo/typescript"
+        }
+      },
+      "d3322f46d877db11ee705f22e7fb103085d10301": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "celo",
+          "packages/attestation-proxy": "@celo/attestation-proxy",
+          "packages/attestation-service": "@celo/attestation-service",
+          "packages/azure": "celo-azure-build",
+          "packages/celotool": "@celo/celotool",
+          "packages/cli": "@celo/celocli",
+          "packages/dev-utils": "@celo/dev-utils",
+          "packages/env-tests": "@celo/env-tests",
+          "packages/flake-tracker": "@celo/flake-tracker",
+          "packages/metadata-crawler": "@celo/metadata-crawler",
+          "packages/phone-number-privacy/combiner": "@celo/phone-number-privacy-combiner",
+          "packages/phone-number-privacy/common": "@celo/phone-number-privacy-common",
+          "packages/phone-number-privacy/monitor": "@celo/phone-number-privacy-monitor",
+          "packages/phone-number-privacy/signer": "@celo/phone-number-privacy-signer",
+          "packages/protocol": "@celo/protocol",
+          "packages/sdk/base": "@celo/base",
+          "packages/sdk/connect": "@celo/connect",
+          "packages/sdk/contractkit": "@celo/contractkit",
+          "packages/sdk/cryptographic-utils": "@celo/cryptographic-utils",
+          "packages/sdk/dappkit": "@celo/dappkit",
+          "packages/sdk/encrypted-backup": "@celo/encrypted-backup",
+          "packages/sdk/explorer": "@celo/explorer",
+          "packages/sdk/governance": "@celo/governance",
+          "packages/sdk/identity": "@celo/identity",
+          "packages/sdk/keystores": "@celo/keystores",
+          "packages/sdk/network-utils": "@celo/network-utils",
+          "packages/sdk/phone-utils": "@celo/phone-utils",
+          "packages/sdk/transactions-uri": "@celo/transactions-uri",
+          "packages/sdk/utils": "@celo/utils",
+          "packages/sdk/wallets/wallet-base": "@celo/wallet-base",
+          "packages/sdk/wallets/wallet-hsm": "@celo/wallet-hsm",
+          "packages/sdk/wallets/wallet-hsm-aws": "@celo/wallet-hsm-aws",
+          "packages/sdk/wallets/wallet-hsm-azure": "@celo/wallet-hsm-azure",
+          "packages/sdk/wallets/wallet-ledger": "@celo/wallet-ledger",
+          "packages/sdk/wallets/wallet-local": "@celo/wallet-local",
+          "packages/sdk/wallets/wallet-remote": "@celo/wallet-remote",
+          "packages/sdk/wallets/wallet-rpc": "@celo/wallet-rpc",
+          "packages/typescript": "@celo/typescript"
+        }
+      }
+    },
+    "celo-org/optimism": {
+      "39e96786cefc75bec597b229f339262fc6ec72f6": {
+        "mounts": {
+          "packages/contracts-bedrock/lib/openzeppelin-contracts": {
+            "repository": "OpenZeppelin/openzeppelin-contracts",
+            "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d"
+          }
+        },
+        "vendored": [],
+        "packages": {}
+      },
+      "55317e34b608cb39ff52c63026f174bb748a7e7e": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {}
+      },
+      "8d76b55c7fdb88f723291f83adee3af8d1206235": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {}
+      }
+    },
+    "celo-org/staked-celo": {
+      "a3c350a23ed3aade246a2bb0a93ec53a7607a5be": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "staked-celo"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "OpenZeppelin/openzeppelin-contracts": {
+      "url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "commits": {
+        "b53c43242fc9c0e435b66178c3847c4a1b417cc1": 1641930742,
+        "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d": 1660157337
+      }
+    }
+  }
 }

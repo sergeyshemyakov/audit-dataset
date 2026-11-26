@@ -5,6 +5,7 @@ import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
+
 import {IProxyAdminOwnedBase} from "interfaces/universal/IProxyAdminOwnedBase.sol";
 import {GameType, Hash, Proposal} from "src/dispute/lib/Types.sol";
 

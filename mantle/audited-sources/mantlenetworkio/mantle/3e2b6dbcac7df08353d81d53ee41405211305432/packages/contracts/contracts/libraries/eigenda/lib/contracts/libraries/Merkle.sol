@@ -9,8 +9,8 @@ pragma solidity ^0.8.9;
  */
 library Merkle {
     /**
-     * @notice this function checks whether the given @param leaf is actually a member (leaf) of the 
-     *          merkle tree with @param rootHash being the Merkle root or not.   
+     * @notice this function checks whether the given @param leaf is actually a member (leaf) of the
+     *          merkle tree with @param rootHash being the Merkle root or not.
      *  @param leaf is the element whose membership in the merkle tree is being checked,
      *  @param index is the leaf index
      *  @param rootHash is the Merkle root of the Merkle tree,
@@ -49,7 +49,7 @@ library Merkle {
             /**
              * check whether the association with the parent is of the format:
              *
-             *             computedHash of Parent                    computedHash of Parent        
+             *             computedHash of Parent                    computedHash of Parent
              *                                      *
              *   *                or                *   *
              *       *                              *       *

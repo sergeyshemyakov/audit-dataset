@@ -507,6 +507,567 @@
           }
         }
       ]
+    },
+    {
+      "id": "trailofbits-compound-v2-2019-04",
+      "report_file": "irrelevant/trail-of-bits-compound-v2-security-assessment-2019-04.md",
+      "title": "Compound v2 Security Assessment",
+      "description": "Trail of Bits assessment of the Compound v2 smart contracts (CToken, Comptroller, Unitroller upgrade mechanism) at release v2.1-Beta1 and commits 4c93c93 and b7475c1 of the money-market repository. That repository is private and the commits are not reachable in the public compound-protocol repository.",
+      "isRelevant": false,
+      "auditor": "Trail of Bits",
+      "report_date": "2019-04-08",
+      "repositories": [
+        {
+          "id": "compound-finance/money-market",
+          "url": "https://github.com/compound-finance/money-market"
+        }
+      ],
+      "scopes": []
+    },
+    {
+      "id": "trailofbits-compound-protocol-2019-08",
+      "report_file": "trail-of-bits-compound-protocol-security-assessment-2019-08.md",
+      "title": "Compound Protocol Security Assessment",
+      "description": "Trail of Bits assessment of all smart contracts, tests and off-chain code of the compound-protocol repository at commit f385d71, with a status review of the findings of its earlier Compound assessments. One new High finding (26) is reported and the earlier High findings 18 and 22 are reported as still not addressed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Trail of Bits",
+      "report_date": "2019-08-16",
+      "repositories": [
+        {
+          "id": "compound-finance/compound-protocol",
+          "url": "https://github.com/compound-finance/compound-protocol"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "compound-finance/compound-protocol",
+          "paths": {
+            "contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/tree/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "18",
+                    "22",
+                    "Compound-TOB-026"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "openzeppelin-compound-governor-bravo-signature-voting-2023-09",
+      "report_file": "openzeppelin-compound-governor-bravo-signature-voting-2023-09.md",
+      "title": "Governor Bravo Signature Voting Audit",
+      "description": "OpenZeppelin audit of the new and changed functions of GovernorBravoDelegate (proposeInternal, propose, proposeBySig, castVoteWithReasonBySig) at commit c965703 of compound-governance, with no critical or high severity findings. The fix of note N-01 was reviewed at commit bae4447.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "OpenZeppelin",
+      "report_date": "2023-09-08",
+      "repositories": [
+        {
+          "id": "compound-finance/compound-governance",
+          "url": "https://github.com/compound-finance/compound-governance"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "compound-finance/compound-governance",
+          "paths": {
+            "contracts/GovernorBravoDelegate.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c96570375f6696baa576f760642d55ab28aa7340",
+                    "timestamp": "2023-08-07T16:32:58Z",
+                    "url": "https://github.com/compound-finance/compound-governance/blob/c96570375f6696baa576f760642d55ab28aa7340/contracts/GovernorBravoDelegate.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bae4447931ebb070fe8a342bc9b10f34437c4cbe",
+                    "timestamp": "2023-09-07T00:44:56Z",
+                    "url": "https://github.com/compound-finance/compound-governance/blob/bae4447931ebb070fe8a342bc9b10f34437c4cbe/contracts/GovernorBravoDelegate.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "abdk-compound-quark-2024-04",
+      "report_file": "abdk-compound-quark-2024-04.md",
+      "title": "Quark",
+      "description": "ABDK Consulting audit of the Compound Quark wallet contracts (CodeJar, QuarkWallet, QuarkStateManager, the wallet proxy and factory, BatchExecutor, the core scripts and the terminal scripts) at commit d67860f, with a review of the code with fixes at commit b2ab0d6. Three major issues were found: CVF-4 and CVF-6 are fixed, CVF-9 was not changed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "ABDK Consulting",
+      "report_date": "2024-04-09",
+      "repositories": [
+        {
+          "id": "compound-finance/quark",
+          "url": "https://github.com/compound-finance/quark"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "compound-finance/quark",
+          "paths": {
+            "codejar/src/CodeJar.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/codejar/src/CodeJar.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "codejar/src/CodeJarStub.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/codejar/src/CodeJarStub.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "quark-core/src/QuarkScript.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/quark-core/src/QuarkScript.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "quark-core/src/QuarkStateManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/quark-core/src/QuarkStateManager.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-6"
+                  ]
+                }
+              ]
+            },
+            "quark-core/src/QuarkWallet.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/quark-core/src/QuarkWallet.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-9"
+                  ]
+                }
+              ]
+            },
+            "quark-core/src/periphery/BatchExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/quark-core/src/periphery/BatchExecutor.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-4"
+                  ]
+                }
+              ]
+            },
+            "quark-core-scripts/src/lib/UniswapFactoryAddress.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/quark-core-scripts/src/lib/UniswapFactoryAddress.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "quark-core-scripts/src/Ethcall.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/quark-core-scripts/src/Ethcall.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "quark-core-scripts/src/Multicall.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/quark-core-scripts/src/Multicall.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "quark-core-scripts/src/UniswapFlashLoan.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/quark-core-scripts/src/UniswapFlashLoan.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "quark-core-scripts/src/UniswapFlashSwapExactOut.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/quark-core-scripts/src/UniswapFlashSwapExactOut.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "quark-proxy/src/QuarkWalletProxyFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/quark-proxy/src/QuarkWalletProxyFactory.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "quark-proxy/src/QuarkMinimalProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/quark-proxy/src/QuarkMinimalProxy.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "terminal-scripts/src/interfaces/IComet.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/terminal-scripts/src/interfaces/IComet.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "terminal-scripts/src/interfaces/ICometRewards.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/terminal-scripts/src/interfaces/ICometRewards.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "terminal-scripts/src/TerminalScript.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+                    "timestamp": "2023-12-22T19:10:07Z",
+                    "url": "https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/terminal-scripts/src/TerminalScript.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/codejar/src/CodeJar.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/codejar/src/CodeJar.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/quark-core/src/QuarkScript.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/quark-core/src/QuarkScript.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/quark-core/src/QuarkStateManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/quark-core/src/QuarkStateManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/quark-core/src/QuarkWallet.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/quark-core/src/QuarkWallet.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CVF-9"
+                  ]
+                }
+              ]
+            },
+            "src/quark-core/src/periphery/BatchExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/quark-core/src/periphery/BatchExecutor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/quark-core-scripts/src/lib/UniswapFactoryAddress.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/quark-core-scripts/src/lib/UniswapFactoryAddress.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/quark-core-scripts/src/Ethcall.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/quark-core-scripts/src/Ethcall.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/quark-core-scripts/src/Multicall.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/quark-core-scripts/src/Multicall.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/quark-core-scripts/src/UniswapFlashLoan.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/quark-core-scripts/src/UniswapFlashLoan.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/quark-core-scripts/src/UniswapFlashSwapExactOut.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/quark-core-scripts/src/UniswapFlashSwapExactOut.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/quark-proxy/src/QuarkWalletProxyFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/quark-proxy/src/QuarkWalletProxyFactory.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/quark-proxy/src/QuarkMinimalProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+                    "timestamp": "2024-03-15T20:36:15Z",
+                    "url": "https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/quark-proxy/src/QuarkMinimalProxy.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

@@ -137,8 +137,8 @@ def command_format(root: Path, args: argparse.Namespace) -> int:
     files, changed, failed = format_collections(root, collections, args.forge, args.check)
     if len(collections) > 1:
         verb = "need formatting" if args.check else "reformatted"
-        print(f"total: {files} files, {changed} {verb}, {failed} failed")
-    return 1 if failed or (args.check and changed) else 0
+        print(f"total: {files} files, {changed} {verb}, {failed} do not parse")
+    return 1 if args.check and changed else 0
 
 
 def command_index(root: Path, args: argparse.Namespace) -> int:

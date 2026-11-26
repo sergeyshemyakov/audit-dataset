@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0
 pragma solidity ^0.8.30;
 
-import { IAcceptShnarfData } from "./interfaces/IAcceptShnarfData.sol";
-import { ShnarfDataAcceptorBase } from "./ShnarfDataAcceptorBase.sol";
+import {ShnarfDataAcceptorBase} from "./ShnarfDataAcceptorBase.sol";
+import {IAcceptShnarfData} from "./interfaces/IAcceptShnarfData.sol";
 
 /**
  * @title Contract to manage cross-chain messaging on L1, L2 data submission, and rollup proof verification.
@@ -10,20 +10,21 @@ import { ShnarfDataAcceptorBase } from "./ShnarfDataAcceptorBase.sol";
  * @custom:security-contact security-report@linea.build
  */
 abstract contract ShnarfDataAcceptor is IAcceptShnarfData, ShnarfDataAcceptorBase {
-  /**
-   * @notice Accepts and stores that a shnarf exists.
-   * @dev OPERATOR_ROLE is required to execute.
-   * @param _parentShnarf The parent shnarf.
-   * @param _shnarf The shnarf to indicate exists.
-   * @param _finalStateRootHash The final state root hash in the data.
-   */
-  function acceptShnarfData(
-    bytes32 _parentShnarf,
-    bytes32 _shnarf,
-    bytes32 _finalStateRootHash
-  ) external virtual whenTypeAndGeneralNotPaused(PauseType.STATE_DATA_SUBMISSION) onlyRole(OPERATOR_ROLE) {
-    require(_shnarf != 0x0, ShnarfSubmissionIsZeroHash());
-    require(_finalStateRootHash != 0x0, FinalStateRootHashIsZeroHash());
-    _acceptShnarfData(_parentShnarf, _shnarf, _finalStateRootHash);
-  }
+    /**
+     * @notice Accepts and stores that a shnarf exists.
+     * @dev OPERATOR_ROLE is required to execute.
+     * @param _parentShnarf The parent shnarf.
+     * @param _shnarf The shnarf to indicate exists.
+     * @param _finalStateRootHash The final state root hash in the data.
+     */
+    function acceptShnarfData(bytes32 _parentShnarf, bytes32 _shnarf, bytes32 _finalStateRootHash)
+        external
+        virtual
+        whenTypeAndGeneralNotPaused(PauseType.STATE_DATA_SUBMISSION)
+        onlyRole(OPERATOR_ROLE)
+    {
+        require(_shnarf != 0x0, ShnarfSubmissionIsZeroHash());
+        require(_finalStateRootHash != 0x0, FinalStateRootHashIsZeroHash());
+        _acceptShnarfData(_parentShnarf, _shnarf, _finalStateRootHash);
+    }
 }

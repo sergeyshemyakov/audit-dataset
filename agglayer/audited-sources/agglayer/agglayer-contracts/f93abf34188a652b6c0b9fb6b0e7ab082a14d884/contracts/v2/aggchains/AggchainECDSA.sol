@@ -63,15 +63,7 @@ contract AggchainECDSA is AggchainBase {
         IPolygonZkEVMBridgeV2 _bridgeAddress,
         PolygonRollupManager _rollupManager,
         IAggLayerGateway _aggLayerGateway
-    )
-        AggchainBase(
-            _globalExitRootManager,
-            _pol,
-            _bridgeAddress,
-            _rollupManager,
-            _aggLayerGateway
-        )
-    {}
+    ) AggchainBase(_globalExitRootManager, _pol, _bridgeAddress, _rollupManager, _aggLayerGateway) {}
 
     ////////////////////////////////////////////////////////////
     //              Functions: initialization                 //
@@ -84,9 +76,12 @@ contract AggchainECDSA is AggchainBase {
      *                  Second initialization can happen if a chain is upgraded from a PolygonPessimisticConsensus
      * @dev The reinitializer(2) is set to support the upgrade from PolygonPessimisticConsensus to AggchainECDSA, where PolygonPessimisticConsensus is already initialized
      */
-    function initialize(
-        bytes memory initializeBytesAggchain
-    ) external onlyAggchainManager getInitializedVersion reinitializer(2) {
+    function initialize(bytes memory initializeBytesAggchain)
+        external
+        onlyAggchainManager
+        getInitializedVersion
+        reinitializer(2)
+    {
         // If initializer version is 0, it means that the chain is being initialized for the first time, so the contract has just been deployed, is not an upgrade
         if (_initializerVersion == 0) {
             // custom parsing of the initializeBytesAggchain
@@ -103,19 +98,8 @@ contract AggchainECDSA is AggchainBase {
                 string memory _trustedSequencerURL,
                 string memory _networkName
             ) = abi.decode(
-                    initializeBytesAggchain,
-                    (
-                        bool,
-                        bytes32,
-                        bytes2,
-                        address,
-                        address,
-                        address,
-                        address,
-                        string,
-                        string
-                    )
-                );
+                initializeBytesAggchain, (bool, bytes32, bytes2, address, address, address, address, string, string)
+            );
             // Set aggchainBase variables
             _initializeAggchainBaseAndConsensusBase(
                 _admin,
@@ -137,17 +121,10 @@ contract AggchainECDSA is AggchainBase {
                 bytes32 _initOwnedAggchainVKey,
                 bytes2 _initAggchainVKeyVersion,
                 address _vKeyManager
-            ) = abi.decode(
-                    initializeBytesAggchain,
-                    (bool, bytes32, bytes2, address)
-                );
+            ) = abi.decode(initializeBytesAggchain, (bool, bytes32, bytes2, address));
             // Set aggchainBase variables
             _initializeAggchainBase(
-                _useDefaultGateway,
-                _initOwnedAggchainVKey,
-                _initAggchainVKeyVersion,
-                _vKeyManager,
-                AGGCHAIN_TYPE
+                _useDefaultGateway, _initOwnedAggchainVKey, _initAggchainVKeyVersion, _vKeyManager, AGGCHAIN_TYPE
             );
         } else {
             // This case should never happen because reinitializer is 2 so initializer version is 0 or 1, but it's here to avoid any possible future issue if the reinitializer version is increased
@@ -170,28 +147,17 @@ contract AggchainECDSA is AggchainBase {
      * @return aggchainHash resulting aggchain hash
      */
     /// @inheritdoc IAggchainBase
-    function getAggchainHash(
-        bytes memory aggchainData
-    ) external view returns (bytes32) {
+    function getAggchainHash(bytes memory aggchainData) external view returns (bytes32) {
         // The second param is the new state root used at onVerifyPessimistic callback but now only aggchainVKeySelector is required
-        (bytes2 aggchainVKeyVersion, ) = abi.decode(
-            aggchainData,
-            (bytes2, bytes32)
-        );
+        (bytes2 aggchainVKeyVersion,) = abi.decode(aggchainData, (bytes2, bytes32));
 
-        bytes4 aggchainVKeySelector = getAggchainVKeySelector(
-            aggchainVKeyVersion,
-            AGGCHAIN_TYPE
-        );
+        bytes4 aggchainVKeySelector = getAggchainVKeySelector(aggchainVKeyVersion, AGGCHAIN_TYPE);
 
-        return
-            keccak256(
-                abi.encodePacked(
-                    CONSENSUS_TYPE,
-                    getAggchainVKey(aggchainVKeySelector),
-                    keccak256(abi.encodePacked(trustedSequencer))
-                )
-            );
+        return keccak256(
+            abi.encodePacked(
+                CONSENSUS_TYPE, getAggchainVKey(aggchainVKeySelector), keccak256(abi.encodePacked(trustedSequencer))
+            )
+        );
     }
 
     ////////////////////////////////////////////////////////////
@@ -199,9 +165,7 @@ contract AggchainECDSA is AggchainBase {
     ////////////////////////////////////////////////////////////
 
     /// @inheritdoc IAggchainBase
-    function onVerifyPessimistic(
-        bytes calldata aggchainData
-    ) external onlyRollupManager {
+    function onVerifyPessimistic(bytes calldata aggchainData) external onlyRollupManager {
         (, bytes32 newStateRoot) = abi.decode(aggchainData, (bytes2, bytes32));
 
         // Emit event

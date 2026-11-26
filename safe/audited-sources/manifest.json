@@ -73,7 +73,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "ecc3938adaee3f7f13f93712f45bb0045368d28b",
           "git_mode": "100644",
-          "sha256": "dd90f9dbe78dac3194e764a044fbcc2ee51663a50d9e48b3655f5053ba73a55d"
+          "sha256": "6b80a4c8f65f21f03f8e137c043812f35c118f326f6fdc2e874758d84293dba5"
         }
       ]
     },
@@ -4045,7 +4045,7 @@
           "path": "contracts/interfaces/IModuleManager.sol",
           "git_object": "a28b9bde695c11973d6789469e00a355dc696ebd",
           "git_mode": "100644",
-          "sha256": "a2033fca628536e9393ecc48a3cfe5c6ecd8bf04eed3f72d553d538ea115206d"
+          "sha256": "b2a6a66ddbbda21ed2203bab2f008233e7f49ecaaa2904fe9a5b88eb79d0ffc2"
         }
       ]
     },

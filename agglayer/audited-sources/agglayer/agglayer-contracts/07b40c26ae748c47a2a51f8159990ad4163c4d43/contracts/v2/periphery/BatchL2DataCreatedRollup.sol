@@ -9,13 +9,10 @@ contract BatchL2DataCreatedRollup {
     uint8 public constant INITIALIZE_TX_BRIDGE_LIST_LEN_LEN = 0xf9;
     bytes public constant INITIALIZE_TX_BRIDGE_PARAMS = hex"80808401c9c38094";
     uint16 public constant INITIALIZE_TX_CONSTANT_BYTES = 32;
-    bytes public constant INITIALIZE_TX_BRIDGE_PARAMS_AFTER_BRIDGE_ADDRESS =
-        hex"80b9";
+    bytes public constant INITIALIZE_TX_BRIDGE_PARAMS_AFTER_BRIDGE_ADDRESS = hex"80b9";
     uint16 public constant INITIALIZE_TX_CONSTANT_BYTES_EMPTY_METADATA = 31;
     uint8 public constant INITIALIZE_TX_DATA_LEN_EMPTY_METADATA = 228;
-    bytes
-        public constant INITIALIZE_TX_BRIDGE_PARAMS_AFTER_BRIDGE_ADDRESS_EMPTY_METADATA =
-        hex"80b8";
+    bytes public constant INITIALIZE_TX_BRIDGE_PARAMS_AFTER_BRIDGE_ADDRESS_EMPTY_METADATA = hex"80b8";
 
     uint8 public constant SIGNATURE_INITIALIZE_TX_V = 27;
     bytes32 public constant SIGNATURE_INITIALIZE_TX_R =
@@ -23,11 +20,8 @@ contract BatchL2DataCreatedRollup {
     bytes32 public constant SIGNATURE_INITIALIZE_TX_S =
         0x000000000000000000000000000000000000000000000000000000005ca1ab1e;
     bytes1 public constant INITIALIZE_TX_EFFECTIVE_PERCENTAGE = 0xFF;
-    IBasePolygonZkEVMGlobalExitRoot
-        public constant GLOBAL_EXIT_ROOT_MANAGER_L2 =
-        IBasePolygonZkEVMGlobalExitRoot(
-            0xa40D5f56745a118D0906a34E69aeC8C0Db1cB8fA
-        );
+    IBasePolygonZkEVMGlobalExitRoot public constant GLOBAL_EXIT_ROOT_MANAGER_L2 =
+        IBasePolygonZkEVMGlobalExitRoot(0xa40D5f56745a118D0906a34E69aeC8C0Db1cB8fA);
 
     /**
      * @notice Generate Initialize transaction for hte bridge on L2
@@ -62,8 +56,7 @@ contract BatchL2DataCreatedRollup {
         if (_gasTokenMetadata.length == 0) {
             bytesToSign = abi.encodePacked(
                 INITIALIZE_TX_BRIDGE_LIST_LEN_LEN,
-                initializeBrigeDataLen +
-                    INITIALIZE_TX_CONSTANT_BYTES_EMPTY_METADATA, // do not support more than 2 bytes of length, intended to revert on overflow
+                initializeBrigeDataLen + INITIALIZE_TX_CONSTANT_BYTES_EMPTY_METADATA, // do not support more than 2 bytes of length, intended to revert on overflow
                 INITIALIZE_TX_BRIDGE_PARAMS,
                 bridgeAddress,
                 INITIALIZE_TX_BRIDGE_PARAMS_AFTER_BRIDGE_ADDRESS_EMPTY_METADATA,
@@ -85,10 +78,7 @@ contract BatchL2DataCreatedRollup {
         // Sanity check that the ecrecover will work
         // Should never happen that giving a valid signature, ecrecover "breaks"
         address signer = ecrecover(
-            keccak256(bytesToSign),
-            SIGNATURE_INITIALIZE_TX_V,
-            SIGNATURE_INITIALIZE_TX_R,
-            SIGNATURE_INITIALIZE_TX_S
+            keccak256(bytesToSign), SIGNATURE_INITIALIZE_TX_V, SIGNATURE_INITIALIZE_TX_R, SIGNATURE_INITIALIZE_TX_S
         );
 
         bytes memory transaction = abi.encodePacked(

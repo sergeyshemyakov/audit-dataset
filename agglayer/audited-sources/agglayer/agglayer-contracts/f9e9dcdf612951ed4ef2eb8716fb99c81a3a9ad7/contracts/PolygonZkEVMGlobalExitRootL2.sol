@@ -36,10 +36,7 @@ contract PolygonZkEVMGlobalExitRootL2 {
      * @param newRoot new exit tree root
      */
     function updateExitRoot(bytes32 newRoot) external {
-        require(
-            msg.sender == bridgeAddress,
-            "PolygonZkEVMGlobalExitRootL2::updateExitRoot: Only PolygonZkEVMBridge"
-        );
+        require(msg.sender == bridgeAddress, "PolygonZkEVMGlobalExitRootL2::updateExitRoot: Only PolygonZkEVMBridge");
         lastRollupExitRoot = newRoot;
     }
 }

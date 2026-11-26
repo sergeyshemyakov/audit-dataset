@@ -1,0 +1,186 @@
+// SPDX-License-Identifier: MIT
+// OpenZeppelin Uniswap Hooks (last updated v0.1.0) (src/fee/BaseDynamicAfterFee.sol)
+
+pragma solidity ^0.8.24;
+
+import {BaseHook} from "src/base/BaseHook.sol";
+
+import {IPoolManager} from "v4-core/src/interfaces/IPoolManager.sol";
+import {Hooks} from "v4-core/src/libraries/Hooks.sol";
+
+import {SafeCast} from "v4-core/src/libraries/SafeCast.sol";
+import {BalanceDelta} from "v4-core/src/types/BalanceDelta.sol";
+import {BeforeSwapDelta, BeforeSwapDeltaLibrary} from "v4-core/src/types/BeforeSwapDelta.sol";
+import {Currency} from "v4-core/src/types/Currency.sol";
+import {PoolId} from "v4-core/src/types/PoolId.sol";
+import {PoolKey} from "v4-core/src/types/PoolKey.sol";
+
+/**
+ * @dev Base implementation for dynamic fees applied after swaps.
+ *
+ * In order to use this hook, the inheriting contract must define the {_getTargetOutput} and
+ * {_afterSwapHandler} functions. The {_getTargetOutput} function returns the target output to
+ * apply to the swap depending on the given apply flag. The {_afterSwapHandler} function is called
+ * after the target output is applied to the swap and currency amount is received.
+ *
+ * WARNING: This is experimental software and is provided on an "as is" and "as available" basis. We do
+ * not give any warranties and will not be liable for any losses incurred through any use of this code
+ * base.
+ *
+ * _Available since v0.1.0_
+ */
+abstract contract BaseDynamicAfterFee is BaseHook {
+    using SafeCast for uint256;
+
+    mapping(PoolId => uint256) private _targetOutput;
+
+    bool private _applyTargetOutput;
+
+    /**
+     * @dev Target delta exceeds swap amount.
+     */
+    error TargetDeltaExceeds();
+
+    /**
+     * @dev Set the `PoolManager` address.
+     */
+    constructor(IPoolManager _poolManager) BaseHook(_poolManager) {}
+
+    /**
+     * @dev Sets the target output and apply flag to be used in the `afterSwap` hook.
+     *
+     * NOTE: The target output is reset to 0 in the `afterSwap` hook regardless of the apply flag.
+     */
+    function _beforeSwap(
+        address sender,
+        PoolKey calldata key,
+        IPoolManager.SwapParams calldata params,
+        bytes calldata hookData
+    ) internal virtual override returns (bytes4, BeforeSwapDelta, uint24) {
+        // Get the target output and apply flag
+        (uint256 targetOutput, bool applyTargetOutput) = _getTargetOutput(sender, key, params, hookData);
+
+        // Set the target output and apply flag, overriding any previous values.
+        _applyTargetOutput = applyTargetOutput;
+        _targetOutput[key.toId()] = targetOutput;
+
+        return (this.beforeSwap.selector, BeforeSwapDeltaLibrary.ZERO_DELTA, 0);
+    }
+
+    /**
+     * @dev Apply the target output to the unspecified currency of the swap using fees.
+     *
+     * NOTE: The target output is reset to 0, both when the apply flag is set to `false`
+     * and when set to `true`.
+     */
+    function _afterSwap(
+        address,
+        PoolKey calldata key,
+        IPoolManager.SwapParams calldata params,
+        BalanceDelta delta,
+        bytes calldata
+    ) internal virtual override returns (bytes4, int128) {
+        PoolId poolId = key.toId();
+        uint256 targetOutput = _targetOutput[poolId];
+
+        // Reset storage target output to 0 and use one stored in memory
+        _targetOutput[poolId] = 0;
+
+        // Skip if target output is not active
+        if (!_applyTargetOutput) {
+            return (this.afterSwap.selector, 0);
+        }
+
+        // Fee defined in the unspecified currency of the swap
+        (Currency unspecified, int128 unspecifiedAmount) = (params.amountSpecified < 0 == params.zeroForOne)
+            ? (key.currency1, delta.amount1())
+            : (key.currency0, delta.amount0());
+
+        // If fee is on output, get the absolute output amount
+        if (unspecifiedAmount < 0) {
+            unspecifiedAmount = -unspecifiedAmount;
+        }
+
+        // Revert if the target delta exceeds the swap amount
+        if (targetOutput > uint128(unspecifiedAmount)) {
+            revert TargetDeltaExceeds();
+        }
+
+        // Calculate the fee amount, which is the difference between the swap amount and the target output
+        uint256 feeAmount = uint128(unspecifiedAmount) - targetOutput;
+
+        // Take fee and call handler
+        poolManager.take(unspecified, address(this), feeAmount);
+        _afterSwapHandler(key, params, delta, targetOutput, feeAmount);
+
+        return (this.afterSwap.selector, feeAmount.toInt128());
+    }
+
+    /**
+     * @dev Return the target output to be enforced by the `afterSwap` hook using fees.
+     *
+     * IMPORTANT: The swap will revert if the target output exceeds the output unspecified amount from the swap.
+     * In order to consume all of the output from the swap, set the target output to equal the output unspecified
+     * amount and set the apply flag to `true`.
+     *
+     * @return targetOutput The target output, defined in the unspecified currency of the swap.
+     * @return applyTargetOutput The apply flag, which can be set to `false` to skip applying the target output.
+     */
+    function _getTargetOutput(
+        address sender,
+        PoolKey calldata key,
+        IPoolManager.SwapParams calldata params,
+        bytes calldata hookData
+    ) internal virtual returns (uint256 targetOutput, bool applyTargetOutput);
+
+    /**
+     * @dev Handler called after applying the target output to a swap and receiving the currency amount.
+     *
+     * @param key The pool key.
+     * @param params The swap parameters.
+     * @param delta The balance delta from the swap.
+     * @param targetOutput The target output, defined in the unspecified currency of the swap.
+     * @param feeAmount The amount of the unspecified currency taken from the swap.
+     */
+    function _afterSwapHandler(
+        PoolKey calldata key,
+        IPoolManager.SwapParams calldata params,
+        BalanceDelta delta,
+        uint256 targetOutput,
+        uint256 feeAmount
+    ) internal virtual;
+
+    /**
+     * @dev Get the target output for a pool.
+     *
+     * @param poolId The pool ID.
+     * @return targetOutput The current target output for the pool.
+     */
+    function _getTargetOutput(PoolId poolId) internal view virtual returns (uint256) {
+        return _targetOutput[poolId];
+    }
+
+    /**
+     * @dev Set the hook permissions, specifically {beforeSwap}, {afterSwap} and {afterSwapReturnDelta}.
+     *
+     * @return permissions The hook permissions.
+     */
+    function getHookPermissions() public pure virtual override returns (Hooks.Permissions memory permissions) {
+        return Hooks.Permissions({
+            beforeInitialize: false,
+            afterInitialize: false,
+            beforeAddLiquidity: false,
+            afterAddLiquidity: false,
+            beforeRemoveLiquidity: false,
+            afterRemoveLiquidity: false,
+            beforeSwap: true,
+            afterSwap: true,
+            beforeDonate: false,
+            afterDonate: false,
+            beforeSwapReturnDelta: false,
+            afterSwapReturnDelta: true,
+            afterAddLiquidityReturnDelta: false,
+            afterRemoveLiquidityReturnDelta: false
+        });
+    }
+}

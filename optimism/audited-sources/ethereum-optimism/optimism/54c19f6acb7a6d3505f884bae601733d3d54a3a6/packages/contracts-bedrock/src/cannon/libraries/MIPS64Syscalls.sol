@@ -2,6 +2,7 @@
 pragma solidity ^0.8.0;
 
 // Libraries
+
 import {IPreimageOracle} from "interfaces/cannon/IPreimageOracle.sol";
 import {PreimageKeyLib} from "src/cannon/PreimageKeyLib.sol";
 import {MIPS64Arch as arch} from "src/cannon/libraries/MIPS64Arch.sol";

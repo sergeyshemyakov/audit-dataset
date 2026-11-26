@@ -84,3 +84,56 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/Arr00-Blurr/compound-protocol/blob/ac040f9f462bfc80c4b5817c062267e34285b087/contracts/Governance/GovernorBravoDelegator.sol"><code>ac040f9f462bfc80c4b5817c062267e34285b087</code></a> | February 23, 2021 | <code>contracts/Governance/GovernorBravoDelegator.sol</code><br><code>contracts/Governance/GovernorBravoDelegate.sol</code> |
 | <a href="https://github.com/Arr00-Blurr/compound-protocol/blob/bd807558a01f74ade300366b4e96b6c9ce6dd3cc/contracts/Governance/GovernorBravoDelegate.sol"><code>bd807558a01f74ade300366b4e96b6c9ce6dd3cc</code></a> | February 23, 2021 | <code>contracts/Governance/GovernorBravoDelegate.sol</code> |
 | <a href="https://github.com/Arr00-Blurr/compound-protocol/blob/149849ddc9528b5675ab5937a2abd4f0b8995e68/contracts/Governance/GovernorBravoDelegate.sol"><code>149849ddc9528b5675ab5937a2abd4f0b8995e68</code></a> | February 23, 2021 | <code>contracts/Governance/GovernorBravoDelegate.sol</code> |
+
+## Compound Protocol Security Assessment
+
+- Report: [trail-of-bits-compound-protocol-security-assessment-2019-08.md](<reports/trail-of-bits-compound-protocol-security-assessment-2019-08.md>)
+- Auditor: Trail of Bits
+- Date: 2019-08-16
+- Description: Trail of Bits assessment of all smart contracts, tests and off-chain code of the compound-protocol repository at commit f385d71, with a status review of the findings of its earlier Compound assessments. One new High finding (26) is reported and the earlier High findings 18 and 22 are reported as still not addressed.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/compound-finance/compound-protocol"><code>compound-finance/compound-protocol</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/compound-finance/compound-protocol/tree/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts"><code>f385d71983ae5c5799faae9b2dfea43e5cf75262</code></a> | August 5, 2019 | <code>contracts</code> (recursive directory) |
+
+## Governor Bravo Signature Voting Audit
+
+- Report: [openzeppelin-compound-governor-bravo-signature-voting-2023-09.md](<reports/openzeppelin-compound-governor-bravo-signature-voting-2023-09.md>)
+- Auditor: OpenZeppelin
+- Date: 2023-09-08
+- Description: OpenZeppelin audit of the new and changed functions of GovernorBravoDelegate (proposeInternal, propose, proposeBySig, castVoteWithReasonBySig) at commit c965703 of compound-governance, with no critical or high severity findings. The fix of note N-01 was reviewed at commit bae4447.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/compound-finance/compound-governance"><code>compound-finance/compound-governance</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/compound-finance/compound-governance/blob/c96570375f6696baa576f760642d55ab28aa7340/contracts/GovernorBravoDelegate.sol"><code>c96570375f6696baa576f760642d55ab28aa7340</code></a> | August 7, 2023 | <code>contracts/GovernorBravoDelegate.sol</code> |
+| <a href="https://github.com/compound-finance/compound-governance/blob/bae4447931ebb070fe8a342bc9b10f34437c4cbe/contracts/GovernorBravoDelegate.sol"><code>bae4447931ebb070fe8a342bc9b10f34437c4cbe</code></a> | September 7, 2023 | <code>contracts/GovernorBravoDelegate.sol</code> |
+
+## Quark
+
+- Report: [abdk-compound-quark-2024-04.md](<reports/abdk-compound-quark-2024-04.md>)
+- Auditor: ABDK Consulting
+- Date: 2024-04-09
+- Description: ABDK Consulting audit of the Compound Quark wallet contracts (CodeJar, QuarkWallet, QuarkStateManager, the wallet proxy and factory, BatchExecutor, the core scripts and the terminal scripts) at commit d67860f, with a review of the code with fixes at commit b2ab0d6. Three major issues were found: CVF-4 and CVF-6 are fixed, CVF-9 was not changed.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/compound-finance/quark"><code>compound-finance/quark</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/codejar/src/CodeJar.sol"><code>d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d</code></a> | December 22, 2023 | <code>codejar/src/CodeJar.sol</code><br><code>codejar/src/CodeJarStub.sol</code><br><code>quark-core/src/QuarkScript.sol</code><br><code>quark-core/src/QuarkStateManager.sol</code><br><code>quark-core/src/QuarkWallet.sol</code><br><code>quark-core/src/periphery/BatchExecutor.sol</code><br><code>quark-core-scripts/src/lib/UniswapFactoryAddress.sol</code><br><code>quark-core-scripts/src/Ethcall.sol</code><br><code>quark-core-scripts/src/Multicall.sol</code><br><code>quark-core-scripts/src/UniswapFlashLoan.sol</code><br><code>quark-core-scripts/src/UniswapFlashSwapExactOut.sol</code><br><code>quark-proxy/src/QuarkWalletProxyFactory.sol</code><br><code>quark-proxy/src/QuarkMinimalProxy.sol</code><br><code>terminal-scripts/src/interfaces/IComet.sol</code><br><code>terminal-scripts/src/interfaces/ICometRewards.sol</code><br><code>terminal-scripts/src/TerminalScript.sol</code> |
+| <a href="https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/codejar/src/CodeJar.sol"><code>b2ab0d61425331f3a1c17e53cbb6875437f791c5</code></a> | March 15, 2024 | <code>src/codejar/src/CodeJar.sol</code><br><code>src/quark-core/src/QuarkScript.sol</code><br><code>src/quark-core/src/QuarkStateManager.sol</code><br><code>src/quark-core/src/QuarkWallet.sol</code><br><code>src/quark-core/src/periphery/BatchExecutor.sol</code><br><code>src/quark-core-scripts/src/lib/UniswapFactoryAddress.sol</code><br><code>src/quark-core-scripts/src/Ethcall.sol</code><br><code>src/quark-core-scripts/src/Multicall.sol</code><br><code>src/quark-core-scripts/src/UniswapFlashLoan.sol</code><br><code>src/quark-core-scripts/src/UniswapFlashSwapExactOut.sol</code><br><code>src/quark-proxy/src/QuarkWalletProxyFactory.sol</code><br><code>src/quark-proxy/src/QuarkMinimalProxy.sol</code> |
+
+## Irrelevant reports
+
+### Compound v2 Security Assessment
+
+- Report: [irrelevant/trail-of-bits-compound-v2-security-assessment-2019-04.md](<reports/irrelevant/trail-of-bits-compound-v2-security-assessment-2019-04.md>)
+- Auditor: Trail of Bits
+- Date: 2019-04-08
+- Description: Trail of Bits assessment of the Compound v2 smart contracts (CToken, Comptroller, Unitroller upgrade mechanism) at release v2.1-Beta1 and commits 4c93c93 and b7475c1 of the money-market repository. That repository is private and the commits are not reachable in the public compound-protocol repository.

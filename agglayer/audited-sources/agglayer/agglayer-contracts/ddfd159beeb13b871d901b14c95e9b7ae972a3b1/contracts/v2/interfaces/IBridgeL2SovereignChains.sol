@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0
 
 pragma solidity ^0.8.20;
+
 import "../../interfaces/IBasePolygonZkEVMGlobalExitRoot.sol";
 import "./IPolygonZkEVMBridgeV2.sol";
 
@@ -65,7 +66,6 @@ interface IBridgeL2SovereignChains is IPolygonZkEVMBridgeV2 {
      * @dev Thrown when trying to set a custom wrapper for weth on a gas token network
      */
     error WETHRemappingNotSupportedOnGasTokenNetworks();
-
 
     function initialize(
         uint32 _networkID,

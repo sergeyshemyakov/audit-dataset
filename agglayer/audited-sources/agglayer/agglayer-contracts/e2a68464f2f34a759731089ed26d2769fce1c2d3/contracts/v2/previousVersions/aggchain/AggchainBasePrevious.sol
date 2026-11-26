@@ -1,21 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0
 pragma solidity 0.8.28;
 
-import "@openzeppelin/contracts-upgradeable4/proxy/utils/Initializable.sol";
+import "../../interfaces/IVersion.sol";
 import "../../lib/PolygonConsensusBase.sol";
 import "./IAggLayerGatewayPrevious.sol";
 import "./IAggchainBasePrevious.sol";
-import "../../interfaces/IVersion.sol";
+import "@openzeppelin/contracts-upgradeable4/proxy/utils/Initializable.sol";
 
 /**
  * @title AggchainBase
  * @notice Base contract for aggchain implementations. This contract is imported by other aggchain implementations to reuse the common logic.
  */
-abstract contract AggchainBasePrevious is
-    PolygonConsensusBase,
-    IAggchainBasePrevious,
-    IVersion
-{
+abstract contract AggchainBasePrevious is PolygonConsensusBase, IAggchainBasePrevious, IVersion {
     ////////////////////////////////////////////////////////////
     //                  Constants & Immutables                //
     ////////////////////////////////////////////////////////////
@@ -52,8 +48,7 @@ abstract contract AggchainBasePrevious is
     //                       Mappings                         //
     ////////////////////////////////////////////////////////////
     // AggchainVKeys mapping
-    mapping(bytes4 aggchainVKeySelector => bytes32 ownedAggchainVKey)
-        public ownedAggchainVKeys;
+    mapping(bytes4 aggchainVKeySelector => bytes32 ownedAggchainVKey) public ownedAggchainVKeys;
 
     /**
      * @dev This empty reserved space is put in place to allow future versions to add new
@@ -98,21 +93,12 @@ abstract contract AggchainBasePrevious is
         IPolygonZkEVMBridgeV2 _bridgeAddress,
         PolygonRollupManager _rollupManager,
         IAggLayerGatewayPrevious _aggLayerGateway
-    )
-        PolygonConsensusBase(
-            _globalExitRootManager,
-            _pol,
-            _bridgeAddress,
-            _rollupManager
-        )
-    {
+    ) PolygonConsensusBase(_globalExitRootManager, _pol, _bridgeAddress, _rollupManager) {
         // Check if the gateway address is valid
         if (
-            address(_aggLayerGateway) == address(0) ||
-            address(_globalExitRootManager) == address(0) ||
-            address(_pol) == address(0) ||
-            address(_bridgeAddress) == address(0) ||
-            address(_rollupManager) == address(0)
+            address(_aggLayerGateway) == address(0) || address(_globalExitRootManager) == address(0)
+                || address(_pol) == address(0) || address(_bridgeAddress) == address(0)
+                || address(_rollupManager) == address(0)
         ) {
             revert InvalidZeroAddress();
         }
@@ -125,9 +111,7 @@ abstract contract AggchainBasePrevious is
 
     /// @notice Sets the aggchain manager.
     /// @param newAggchainManager The address of the new aggchain manager.
-    function initAggchainManager(
-        address newAggchainManager
-    ) external onlyRollupManager {
+    function initAggchainManager(address newAggchainManager) external onlyRollupManager {
         if (newAggchainManager == address(0)) {
             revert AggchainManagerCannotBeZero();
         }
@@ -161,22 +145,12 @@ abstract contract AggchainBasePrevious is
         bytes4 _initAggchainVKeySelector,
         address _vKeyManager
     ) internal onlyInitializing {
-        if (
-            address(_admin) == address(0) ||
-            address(sequencer) == address(0) ||
-            address(_vKeyManager) == address(0)
-        ) {
+        if (address(_admin) == address(0) || address(sequencer) == address(0) || address(_vKeyManager) == address(0)) {
             revert InvalidZeroAddress();
         }
 
         // Initialize PolygonConsensusBase
-        _initializePolygonConsensusBase(
-            _admin,
-            sequencer,
-            _gasTokenAddress,
-            sequencerURL,
-            _networkName
-        );
+        _initializePolygonConsensusBase(_admin, sequencer, _gasTokenAddress, sequencerURL, _networkName);
 
         useDefaultGateway = _useDefaultGateway;
 
@@ -228,9 +202,7 @@ abstract contract AggchainBasePrevious is
     /// @notice Starts the aggchainManager role transfer
     ///         This is a two step process, the pending aggchainManager must accept to finalize the process
     /// @param newAggchainManager Address of the new aggchainManager
-    function transferAggchainManagerRole(
-        address newAggchainManager
-    ) external onlyAggchainManager {
+    function transferAggchainManagerRole(address newAggchainManager) external onlyAggchainManager {
         if (newAggchainManager == address(0)) {
             revert InvalidZeroAddress();
         }
@@ -262,9 +234,7 @@ abstract contract AggchainBasePrevious is
      * This is a two step process, the pending vKeyManager must accepted to finalize the process
      * @param newVKeyManager Address of the new pending admin
      */
-    function transferVKeyManagerRole(
-        address newVKeyManager
-    ) external onlyVKeyManager {
+    function transferVKeyManagerRole(address newVKeyManager) external onlyVKeyManager {
         pendingVKeyManager = newVKeyManager;
 
         emit TransferVKeyManagerRole(vKeyManager, newVKeyManager);
@@ -318,10 +288,7 @@ abstract contract AggchainBasePrevious is
      * @param aggchainVKeySelector The selector for the verification key query. This selector identifies the aggchain key
      * @param newAggchainVKey The new aggchain verification key to be added.
      */
-    function addOwnedAggchainVKey(
-        bytes4 aggchainVKeySelector,
-        bytes32 newAggchainVKey
-    ) external onlyVKeyManager {
+    function addOwnedAggchainVKey(bytes4 aggchainVKeySelector, bytes32 newAggchainVKey) external onlyVKeyManager {
         if (newAggchainVKey == bytes32(0)) {
             revert ZeroValueAggchainVKey();
         }
@@ -340,10 +307,10 @@ abstract contract AggchainBasePrevious is
      * @param aggchainVKeySelector The selector for the verification key query. This selector identifies the aggchain key
      * @param updatedAggchainVKey The updated aggchain verification key value.
      */
-    function updateOwnedAggchainVKey(
-        bytes4 aggchainVKeySelector,
-        bytes32 updatedAggchainVKey
-    ) external onlyVKeyManager {
+    function updateOwnedAggchainVKey(bytes4 aggchainVKeySelector, bytes32 updatedAggchainVKey)
+        external
+        onlyVKeyManager
+    {
         // Check already added
         if (ownedAggchainVKeys[aggchainVKeySelector] == bytes32(0)) {
             revert OwnedAggchainVKeyNotFound();
@@ -352,11 +319,7 @@ abstract contract AggchainBasePrevious is
         bytes32 previousAggchainVKey = ownedAggchainVKeys[aggchainVKeySelector];
         ownedAggchainVKeys[aggchainVKeySelector] = updatedAggchainVKey;
 
-        emit UpdateAggchainVKey(
-            aggchainVKeySelector,
-            previousAggchainVKey,
-            updatedAggchainVKey
-        );
+        emit UpdateAggchainVKey(aggchainVKeySelector, previousAggchainVKey, updatedAggchainVKey);
     }
 
     //////////////////////////
@@ -367,9 +330,7 @@ abstract contract AggchainBasePrevious is
      * @notice returns the current aggchain verification key. If the flag `useDefaultGateway` is set to true, the gateway verification key is returned, else, the custom chain verification key is returned.
      * @param aggchainVKeySelector The selector for the verification key query. This selector identifies the aggchain type + sp1 verifier version
      */
-    function getAggchainVKey(
-        bytes4 aggchainVKeySelector
-    ) public view returns (bytes32 aggchainVKey) {
+    function getAggchainVKey(bytes4 aggchainVKeySelector) public view returns (bytes32 aggchainVKey) {
         if (useDefaultGateway == false) {
             aggchainVKey = ownedAggchainVKeys[aggchainVKeySelector];
 
@@ -378,9 +339,7 @@ abstract contract AggchainBasePrevious is
             }
         } else {
             // Retrieve aggchain key from AggLayerGateway
-            aggchainVKey = aggLayerGateway.getDefaultAggchainVKey(
-                aggchainVKeySelector
-            );
+            aggchainVKey = aggLayerGateway.getDefaultAggchainVKey(aggchainVKeySelector);
         }
     }
 
@@ -393,10 +352,7 @@ abstract contract AggchainBasePrevious is
      * [  aggchainVKeyVersion   |  AGGCHAIN_TYPE ]
      * [        2 bytes         |    2 bytes     ]
      */
-    function getAggchainVKeySelector(
-        bytes2 aggchainVKeyVersion,
-        bytes2 aggchainType
-    ) public pure returns (bytes4) {
+    function getAggchainVKeySelector(bytes2 aggchainVKeyVersion, bytes2 aggchainType) public pure returns (bytes4) {
         return bytes4(aggchainVKeyVersion) | (bytes4(aggchainType) >> 16);
     }
 
@@ -407,9 +363,7 @@ abstract contract AggchainBasePrevious is
      * [  aggchainVKeyVersion   |  AGGCHAIN_TYPE ]
      * [        2 bytes         |    2 bytes     ]
      */
-    function getAggchainTypeFromSelector(
-        bytes4 aggchainVKeySelector
-    ) public pure returns (bytes2) {
+    function getAggchainTypeFromSelector(bytes4 aggchainVKeySelector) public pure returns (bytes2) {
         return bytes2(aggchainVKeySelector << 16);
     }
 
@@ -420,9 +374,7 @@ abstract contract AggchainBasePrevious is
      * [  aggchainVKeyVersion   |  AGGCHAIN_TYPE ]
      * [        2 bytes         |    2 bytes     ]
      */
-    function getAggchainVKeyVersionFromSelector(
-        bytes4 aggchainVKeySelector
-    ) public pure returns (bytes2) {
+    function getAggchainVKeyVersionFromSelector(bytes4 aggchainVKeySelector) public pure returns (bytes2) {
         return bytes2(aggchainVKeySelector);
     }
 }

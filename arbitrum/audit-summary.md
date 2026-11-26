@@ -3,7 +3,7 @@
 Generated from [audit-summary.json](audit-summary.json). Do not edit manually.
 Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless marked zk, cairo or other.
 
-## Arbitrum Smart Contracts (ConsenSys Diligence, November 2021)
+## Arbitrum Smart Contracts (November 2021)
 
 - Report: [2021_11_05_consensys_diligence_security_audit_core_contracts_token_bridge.md](<reports/2021_11_05_consensys_diligence_security_audit_core_contracts_token_bridge.md>)
 - Auditor: ConsenSys Diligence
@@ -16,7 +16,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/arbitrum-classic/commit/d730bc40932c24e239577d16b1737455ab75ee26"><code>d730bc40932c24e239577d16b1737455ab75ee26</code></a> | October 3, 2021 | <code>packages/arb-bridge-eth/contracts/bridge/Bridge.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/BridgeUtils.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/Inbox.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/interfaces/IBridge.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/interfaces/IInbox.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/interfaces/IMessageProvider.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/interfaces/IOutbox.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/interfaces/ISequencerInbox.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/Messages.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/Old_Outbox/OldOutbox.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/Old_Outbox/OutboxEntry.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/Outbox.sol</code><br><code>packages/arb-bridge-eth/contracts/bridge/SequencerInbox.sol</code><br><code>packages/arb-bridge-eth/contracts/challenge/Challenge.sol</code><br><code>packages/arb-bridge-eth/contracts/challenge/ChallengeFactory.sol</code><br><code>packages/arb-bridge-eth/contracts/challenge/ChallengeLib.sol</code><br><code>packages/arb-bridge-eth/contracts/challenge/IChallenge.sol</code><br><code>packages/arb-bridge-eth/contracts/challenge/IChallengeFactory.sol</code><br><code>packages/arb-bridge-eth/contracts/interfaces/IERC20.sol</code><br><code>packages/arb-bridge-eth/contracts/interfaces/IERC721.sol</code><br><code>packages/arb-bridge-eth/contracts/libraries/AddressAliasHelper.sol</code><br><code>packages/arb-bridge-eth/contracts/libraries/BytesLib.sol</code><br><code>packages/arb-bridge-eth/contracts/libraries/Cloneable.sol</code><br><code>packages/arb-bridge-eth/contracts/libraries/DebugPrint.sol</code><br><code>packages/arb-bridge-eth/contracts/libraries/ICloneable.sol</code><br><code>packages/arb-bridge-eth/contracts/libraries/MerkleLib.sol</code><br><code>packages/arb-bridge-eth/contracts/libraries/Precompiles.sol</code><br><code>packages/arb-bridge-eth/contracts/libraries/ProxyUtil.sol</code><br><code>packages/arb-bridge-eth/contracts/libraries/Whitelist.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/BridgeCreator.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/facets/IRollupFacets.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/facets/RollupAdmin.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/facets/RollupUser.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/INode.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/INodeFactory.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/IRollupCore.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/Node.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/NodeFactory.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/Rollup.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/RollupCore.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/RollupCreator.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/RollupEventBridge.sol</code><br><code>packages/arb-bridge-eth/contracts/rollup/RollupLib.sol</code><br><code>packages/arb-bridge-eth/contracts/validator/GasRefunder.sol</code><br><code>packages/arb-bridge-eth/contracts/validator/IGasRefunder.sol</code><br><code>packages/arb-bridge-eth/contracts/validator/Validator.sol</code><br><code>packages/arb-bridge-eth/contracts/validator/ValidatorUtils.sol</code><br><code>packages/arb-bridge-eth/contracts/validator/ValidatorWalletCreator.sol</code><br><code>packages/arb-bridge-peripherals/contracts/rpc-utils/NodeInterface.sol</code><br><code>packages/arb-bridge-peripherals/contracts/rpc-utils/RetryableTicketCreator.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/arbitrum/gateway/L2ArbitrumGateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/arbitrum/gateway/L2CustomGateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/arbitrum/gateway/L2ERC20Gateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/arbitrum/gateway/L2GatewayRouter.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/arbitrum/gateway/L2WethGateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/arbitrum/IArbToken.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/arbitrum/L2ArbitrumMessenger.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/arbitrum/StandardArbERC20.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/ethereum/gateway/L1ArbitrumExtendedGateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/ethereum/gateway/L1ArbitrumGateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/ethereum/gateway/L1CustomGateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/ethereum/gateway/L1ERC20Gateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/ethereum/gateway/L1GatewayRouter.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/ethereum/gateway/L1WethGateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/ethereum/ICustomToken.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/ethereum/L1ArbitrumMessenger.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/aeERC20.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/aeWETH.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/BytesParser.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/ClonableBeaconProxy.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/gateway/GatewayMessageHandler.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/gateway/GatewayRouter.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/gateway/ICustomGateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/gateway/ITokenGateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/gateway/TokenGateway.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/ITransferAndCall.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/IWETH9.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/L2GatewayToken.sol</code><br><code>packages/arb-bridge-peripherals/contracts/tokenbridge/libraries/TransferAndCallToken.sol</code><br><code>packages/arb-bridge-eth/contracts/arch</code> (recursive directory) (explicitly not audited) |
 
-## Offchain Nitro Security Assessment (Trail of Bits, first Nitro review, 2022)
+## Offchain Nitro Security Assessment (first Nitro review, 2022)
 
 - Report: [2022_03_14_trail_of_bits_security_audit_nitro_1_of_2.md](<reports/2022_03_14_trail_of_bits_security_audit_nitro_1_of_2.md>)
 - Auditor: Trail of Bits
@@ -32,7 +32,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/nitro/commit/d8ab8da84c40f6ef65d5fbf1eb240fec400202b0"><code>d8ab8da84c40f6ef65d5fbf1eb240fec400202b0</code></a> | February 15, 2022 | <code>arbos</code> (recursive directory) (other)<br><code>arbnode</code> (recursive directory) (other)<br><code>arbstate</code> (recursive directory) (other)<br><code>blsSignatures</code> (recursive directory) (other) (explicitly not audited)<br><code>broadcastclient</code> (recursive directory) (other) (explicitly not audited)<br><code>cmd</code> (recursive directory) (other) (explicitly not audited)<br><code>reproducible-wasm</code> (recursive directory) (other) (explicitly not audited)<br><code>statetransfer</code> (recursive directory) (other) (explicitly not audited)<br><code>system_tests</code> (recursive directory) (other) (explicitly not audited)<br><code>util</code> (recursive directory) (other) (explicitly not audited)<br><code>validator</code> (recursive directory) (other) (explicitly not audited)<br><code>wavmio</code> (recursive directory) (other) (explicitly not audited)<br><code>wsbroadcastserver</code> (recursive directory) (other) (explicitly not audited) |
 | <a href="https://github.com/OffchainLabs/nitro/commit/77a0422b8ccb8c4406cbccc4c2336d3362f0113f"><code>77a0422b8ccb8c4406cbccc4c2336d3362f0113f</code></a> | February 23, 2022 | <code>solgen</code> (recursive directory) |
 
-## Arbitrum Nitro Smart Contracts (ConsenSys Diligence, June 2022)
+## Arbitrum Nitro Smart Contracts (June 2022)
 
 - Report: [2022_06_24_consensys_diligence_security_audit_nitro_contracts.md](<reports/2022_06_24_consensys_diligence_security_audit_nitro_contracts.md>)
 - Auditor: ConsenSys Diligence
@@ -46,7 +46,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/nitro/commit/ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0"><code>ae5c3ba600e6bd41b0e3a5090179f5f63cae6bb0</code></a> | April 22, 2022 | <code>contracts/src/bridge</code> (recursive directory)<br><code>contracts/src/rollup</code> (recursive directory)<br><code>contracts/src/challenge</code> (recursive directory)<br><code>contracts/src/osp</code> (recursive directory)<br><code>contracts/src/state</code> (recursive directory)<br><code>contracts/src/libraries</code> (recursive directory)<br><code>contracts/src/mocks</code> (recursive directory) (explicitly not audited)<br><code>contracts/src/test-helpers</code> (recursive directory) (explicitly not audited)<br><code>contracts/src/node-interface</code> (recursive directory) (explicitly not audited)<br><code>contracts/src/precompiles</code> (recursive directory) (explicitly not audited) |
 | <a href="https://github.com/OffchainLabs/nitro/commit/2f2fb30d49568003a114110a45bc1cbcd3addc52"><code>2f2fb30d49568003a114110a45bc1cbcd3addc52</code></a> | May 2, 2022 | <code>contracts/src/libraries</code> (recursive directory) |
 
-## Arbitrum Nitro Security Assessment (Trail of Bits, second Nitro review, 2022)
+## Arbitrum Nitro Security Assessment (second Nitro review, 2022)
 
 - Report: [2022_10_22_trail_of_bits_security_audit_nitro_2_of_2.md](<reports/2022_10_22_trail_of_bits_security_audit_nitro_2_of_2.md>)
 - Auditor: Trail of Bits
@@ -66,7 +66,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/arbitrum-classic/commit/9b0b581a97c15daa51fe6b3587c216dedc99d406"><code>9b0b581a97c15daa51fe6b3587c216dedc99d406</code></a> | August 2, 2022 | <code>packages/arb-bridge-eth/contracts/bridge/NitroMigrator.sol</code> |
 
-## Arbitrum Governance Security Assessment (Trail of Bits, governance and token bridge, 2022)
+## Arbitrum Governance Security Assessment (governance and token bridge, 2022)
 
 - Report: [2023_06_23_trail_of_bits_security_audit_governance_report_governance_token_bridge.md](<reports/2023_06_23_trail_of_bits_security_audit_governance_report_governance_token_bridge.md>)
 - Auditor: Trail of Bits
@@ -87,7 +87,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/token-bridge-contracts/commit/b30dfcda019a5756061638677dae9b28384c7275"><code>b30dfcda019a5756061638677dae9b28384c7275</code></a> | November 13, 2022 | <code>contracts/tokenbridge/arbitrum</code> (recursive directory)<br><code>contracts/tokenbridge/ethereum</code> (recursive directory)<br><code>contracts/tokenbridge/libraries</code> (recursive directory) |
 
-## Offchain Labs AIP 1.1 and 1.2 Security Assessment Summary Report (Trail of Bits, May 2023)
+## Offchain Labs AIP 1.1 and 1.2 Security Assessment Summary Report (May 2023)
 
 - Report: [2023_05_02_trail_of_bits_aips_1.1_and_1.2.md](<reports/2023_05_02_trail_of_bits_aips_1.1_and_1.2.md>)
 - Auditor: Trail of Bits
@@ -102,7 +102,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/07d3e88c71c3fde922721837f947cef2868e6d67"><code>07d3e88c71c3fde922721837f947cef2868e6d67</code></a> | April 20, 2023 | <code>src/gov-action-contracts/address-registries/L2AddressRegistry.sol</code><br><code>src/gov-action-contracts/AIPs/AIP1Point2Action.sol</code> |
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/9fd2c0b05ad09e8a87523b4acc14bf86d1167f76"><code>9fd2c0b05ad09e8a87523b4acc14bf86d1167f76</code></a> | May 3, 2023 | <code>src/ArbitrumFoundationVestingWallet.sol</code> |
 
-## Arbitrum Chains Challenge Protocol v2 Security Assessment (Trail of Bits, 2023)
+## Arbitrum Chains Challenge Protocol v2 Security Assessment (2023)
 
 - Report: [2023-8-offchain-challenge-protocol-V2-securityreview.md](<reports/2023-8-offchain-challenge-protocol-V2-securityreview.md>)
 - Auditor: Trail of Bits
@@ -117,7 +117,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/bold/commit/0735b4d08ef0ad8fcdc085bdc9f7f3e2adacde00"><code>0735b4d08ef0ad8fcdc085bdc9f7f3e2adacde00</code></a> | June 13, 2023 | <code>contracts/src/rollup</code> (recursive directory) |
 | <a href="https://github.com/OffchainLabs/bold/commit/e422f9cbd5986dd05ecccbcaaa6d5ddb0a3d3973"><code>e422f9cbd5986dd05ecccbcaaa6d5ddb0a3d3973</code></a> | June 27, 2023 | <code>contracts/src/rollup</code> (recursive directory) |
 
-## Offchain Labs Security Council Elections Security Assessment Summary Report (Trail of Bits, August 2023)
+## Offchain Labs Security Council Elections Security Assessment Summary Report (August 2023)
 
 - Report: [2023_08_09_trail_of_bits_security_council_elections.md](<reports/2023_08_09_trail_of_bits_security_council_elections.md>)
 - Auditor: Trail of Bits
@@ -132,7 +132,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/27e66586af4e56d9ced3d7f06c3bbeb2bb2e89ce"><code>27e66586af4e56d9ced3d7f06c3bbeb2bb2e89ce</code></a> | July 24, 2023 | <code>src/security-council-mgmt</code> (recursive directory) |
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/f34fac19f4ca3b8813111ecce2a688a30d3a0e7f"><code>f34fac19f4ca3b8813111ecce2a688a30d3a0e7f</code></a> | July 27, 2023 | <code>src/security-council-mgmt</code> (recursive directory) |
 
-## Offchain Labs Governance Actions Security Assessment Summary Report (Trail of Bits, August 2023)
+## Offchain Labs Governance Actions Security Assessment Summary Report (August 2023)
 
 - Report: [2023_08_21_trail_of_bits_governance_actions_summary_report.md](<reports/2023_08_21_trail_of_bits_governance_actions_summary_report.md>)
 - Auditor: Trail of Bits
@@ -153,7 +153,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/2ba206505edd15ad1e177392c454e89479959ca5"><code>2ba206505edd15ad1e177392c454e89479959ca5</code></a> | June 22, 2023 | <code>src</code> (recursive directory) |
 
-## Arbitrum Security Council Election System (Code4rena, August 2023)
+## Arbitrum Security Council Election System (August 2023)
 
 - Report: [2023_09_20_code4rena_security_council_election_system.md](<reports/2023_09_20_code4rena_security_council_election_system.md>)
 - Auditor: Code4rena
@@ -167,7 +167,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/c18de53820c505fc459f766c1b224810eaeaabc5"><code>c18de53820c505fc459f766c1b224810eaeaabc5</code></a> | August 1, 2023 | <code>src/security-council-mgmt/SecurityCouncilManager.sol</code><br><code>src/security-council-mgmt/governors/SecurityCouncilNomineeElectionGovernor.sol</code><br><code>src/security-council-mgmt/governors/modules/SecurityCouncilNomineeElectionGovernorCountingUpgradeable.sol</code><br><code>src/security-council-mgmt/governors/modules/SecurityCouncilNomineeElectionGovernorTiming.sol</code><br><code>src/security-council-mgmt/governors/SecurityCouncilMemberElectionGovernor.sol</code><br><code>src/security-council-mgmt/governors/modules/SecurityCouncilMemberElectionGovernorCountingUpgradeable.sol</code><br><code>src/security-council-mgmt/governors/SecurityCouncilMemberRemovalGovernor.sol</code><br><code>src/security-council-mgmt/governors/modules/ArbitrumGovernorVotesQuorumFractionUpgradeable.sol</code><br><code>src/security-council-mgmt/governors/modules/ElectionGovernor.sol</code><br><code>src/UpgradeExecRouteBuilder.sol</code><br><code>src/security-council-mgmt/SecurityCouncilMemberSyncAction.sol</code><br><code>src/security-council-mgmt/SecurityCouncilMgmtUtils.sol</code><br><code>src/security-council-mgmt/Common.sol</code><br><code>src/security-council-mgmt/factories/L2SecurityCouncilMgmtFactory.sol</code><br><code>src/gov-action-contracts/AIPs/SecurityCouncilMgmt/GovernanceChainSCMgmtActivationAction.sol</code><br><code>src/gov-action-contracts/AIPs/SecurityCouncilMgmt/L1SCMgmtActivationAction.sol</code><br><code>src/gov-action-contracts/AIPs/SecurityCouncilMgmt/NonGovernanceChainSCMgmtActivationAction.sol</code><br><code>src/gov-action-contracts/AIPs/SecurityCouncilMgmt/SecurityCouncilMgmtUpgradeLib.sol</code><br><code>src/gov-action-contracts/execution-record/KeyValueStore.sol</code><br><code>src/gov-action-contracts/execution-record/ActionExecutionRecord.sol</code> |
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/40c7d528a35dd5e23883fd9d997c32e3ff34db79"><code>40c7d528a35dd5e23883fd9d997c32e3ff34db79</code></a> | August 14, 2023 | <code>src/security-council-mgmt/governors/SecurityCouncilNomineeElectionGovernor.sol</code> (explicitly not audited)<br><code>src/security-council-mgmt/governors/SecurityCouncilMemberElectionGovernor.sol</code> (explicitly not audited)<br><code>src/security-council-mgmt/governors/modules/ElectionGovernor.sol</code> (explicitly not audited) |
 
-## Offchain Labs Security Council Elections Upgrade and Sequencer Settings Review (Trail of Bits, January 2024)
+## Offchain Labs Security Council Elections Upgrade and Sequencer Settings Review (January 2024)
 
 - Report: [2024-01-offchainarbitrum-securityreview.md](<reports/2024-01-offchainarbitrum-securityreview.md>)
 - Auditor: Trail of Bits
@@ -181,7 +181,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/5be7268ebb1d4553775f1407969486442aa31c62"><code>5be7268ebb1d4553775f1407969486442aa31c62</code></a> | December 29, 2023 | <code>src/gov-action-contracts/AIPs/NomineeGovernorV2UpgradeAction.sol</code><br><code>src/security-council-mgmt/governors/SecurityCouncilNomineeElectionGovernor.sol</code> |
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/242bc721cdacaee5affb008e3e1300c6143ba89e"><code>242bc721cdacaee5affb008e3e1300c6143ba89e</code></a> | January 2, 2024 | <code>src/gov-action-contracts/AIPs/SetSeqMaxTimeVariation/AIPSetSequencerInboxMaxTimeVariationArbOneAction.sol</code><br><code>src/gov-action-contracts/AIPs/SetSeqMaxTimeVariation/AIPSetSequencerInboxMaxTimeVariationNovaAction.sol</code><br><code>src/gov-action-contracts/sequencer/SetSequencerInboxMaxTimeVariationAction.sol</code> |
 
-## Offchain Labs ArbOS 20 Security Assessment Summary Report (Trail of Bits, February 2024)
+## Offchain Labs ArbOS 20 Security Assessment Summary Report (February 2024)
 
 - Report: [2024-02-offchainlabsarbos-securityreview.md](<reports/2024-02-offchainlabsarbos-securityreview.md>)
 - Auditor: Trail of Bits
@@ -207,7 +207,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/50027863bb14f20b39686329a2d1d7c40df9f10b"><code>50027863bb14f20b39686329a2d1d7c40df9f10b</code></a> | January 25, 2024 | <code>src/gov-action-contracts/AIPs/AIP4844/AIP4844Action.sol</code><br><code>src/gov-action-contracts/AIPs/AIP4844/SetArbOS20VersionAction.sol</code><br><code>src/gov-action-contracts/AIPs/AIP4844/SetBatchPosterManager.sol</code> |
 
-## Offchain Labs L1-L3 Teleporter Security Assessment Summary Report (Trail of Bits, March 2024)
+## Offchain Labs L1-L3 Teleporter Security Assessment Summary Report (March 2024)
 
 - Report: [2024-04-offchain-l1-l3-teleporter-securityreview.md](<reports/2024-04-offchain-l1-l3-teleporter-securityreview.md>)
 - Auditor: Trail of Bits
@@ -220,7 +220,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/l1-l3-teleport-contracts/commit/6a764526843965ace519c6e066fc8d90e9d43fbe"><code>6a764526843965ace519c6e066fc8d90e9d43fbe</code></a> | February 9, 2024 | <code>contracts</code> (recursive directory) |
 
-## Code Assessment of the Fund Distribution Smart Contracts (ChainSecurity, March 2024)
+## Code Assessment of the Fund Distribution Smart Contracts (March 2024)
 
 - Report: [2024_03_20_chainsecurity_offchain_fund_distribution_nova_fee_router.md](<reports/2024_03_20_chainsecurity_offchain_fund_distribution_nova_fee_router.md>)
 - Auditor: ChainSecurity
@@ -234,7 +234,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/fund-distribution-contracts/commit/5d945cf8d2d100928117e1b523257ebd7146fef1"><code>5d945cf8d2d100928117e1b523257ebd7146fef1</code></a> | March 1, 2024 | <code>src/FeeRouter/ChildToParentRewardRouter.sol</code><br><code>src/FeeRouter/DistributionInterval.sol</code><br><code>src/FeeRouter/ParentToChildRewardRouter.sol</code> |
 | <a href="https://github.com/OffchainLabs/fund-distribution-contracts/commit/61f4f60384e2ecba8250287dfb2778ce30bd82b0"><code>61f4f60384e2ecba8250287dfb2778ce30bd82b0</code></a> | March 19, 2024 | <code>src/FeeRouter/ChildToParentRewardRouter.sol</code><br><code>src/FeeRouter/DistributionInterval.sol</code><br><code>src/FeeRouter/ParentToChildRewardRouter.sol</code> |
 
-## Offchain Labs BOLD Challenge Protocol Updates Security Assessment Summary Report (Trail of Bits, April 2024)
+## Offchain Labs BOLD Challenge Protocol Updates Security Assessment Summary Report (April 2024)
 
 - Report: [2024-04-offchainbold-securityreview.md](<reports/2024-04-offchainbold-securityreview.md>)
 - Auditor: Trail of Bits
@@ -253,7 +253,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/7ed6725230c18cb8056bade423643bd5714b0a86"><code>7ed6725230c18cb8056bade423643bd5714b0a86</code></a> | May 6, 2024 | <code>src/bridge/AbsInbox.sol</code><br><code>src/bridge/DelayBuffer.sol</code><br><code>src/bridge/DelayBufferTypes.sol</code><br><code>src/bridge/IInboxBase.sol</code><br><code>src/bridge/ISequencerInbox.sol</code><br><code>src/bridge/Messages.sol</code><br><code>src/bridge/SequencerInbox.sol</code><br><code>src/libraries/Error.sol</code><br><code>src/rollup/BridgeCreator.sol</code><br><code>src/rollup/Config.sol</code><br><code>src/rollup/RollupCreator.sol</code> |
 
-## Arbitrum Stylus Security Assessment (Trail of Bits, 2024)
+## Arbitrum Stylus Security Assessment (2024)
 
 - Report: [2024-05-offchain-arbitrumstylus-securityreview.md](<reports/2024-05-offchain-arbitrumstylus-securityreview.md>)
 - Auditor: Trail of Bits
@@ -285,7 +285,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/go-ethereum/compare/27113b8c17690a445e8d66b5988d5e34b42a574f...991e082187b708436123cd46cef846e6cb08d8a2"><code>27113b8c17690a445e8d66b5988d5e34b42a574f…991e082187b708436123cd46cef846e6cb08d8a2</code></a> (commit range) | September 14, 2023 – October 16, 2023 | <code>core/vm</code> (recursive directory) (other) |
 
-## Arbitrum BoLD Findings and Analysis Report (Code4rena, May 2024)
+## Arbitrum BoLD Findings and Analysis Report (May 2024)
 
 - Report: [2024_06_17_code4rena_security_audit_bold.md](<reports/2024_06_17_code4rena_security_audit_bold.md>)
 - Auditor: Code4rena
@@ -305,7 +305,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/bold/commit/c50a27e9943e5e6fe074e2d88ac553ed219c5b13"><code>c50a27e9943e5e6fe074e2d88ac553ed219c5b13</code></a> | June 3, 2024 | <code>contracts/src/rollup/RollupAdminLogic.sol</code> (explicitly not audited) |
 | <a href="https://github.com/OffchainLabs/bold/commit/50cf6de1697def69e8b78bdff219fc80661d358d"><code>50cf6de1697def69e8b78bdff219fc80661d358d</code></a> | June 4, 2024 | <code>contracts/src/challengeV2/libraries/EdgeChallengeManagerLib.sol</code> (explicitly not audited) |
 
-## Offchain Labs ArbOS 30 Nitro Upgrade Security Assessment (Trail of Bits, May 2024)
+## Offchain Labs ArbOS 30 Nitro Upgrade Security Assessment (May 2024)
 
 - Report: [2024-04-offchain-arbos-30-nitro-upgrade-securityreview.md](<reports/2024-04-offchain-arbos-30-nitro-upgrade-securityreview.md>)
 - Auditor: Trail of Bits
@@ -344,7 +344,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/09ff1db5fee0023eef2935bd236518f338cdd09c"><code>09ff1db5fee0023eef2935bd236518f338cdd09c</code></a> | April 30, 2024 | <code>src/challenge/ChallengeManager.sol</code><br><code>src/challenge/IChallengeManager.sol</code> |
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/de1852c9a825cfed87aae581db318637a2b8fb8c"><code>de1852c9a825cfed87aae581db318637a2b8fb8c</code></a> | July 3, 2024 | <code>src/rollup/AbsRollupEventInbox.sol</code><br><code>src/rollup/ERC20RollupEventInbox.sol</code><br><code>src/rollup/RollupEventInbox.sol</code> |
 
-## Offchain Labs ArbOS 31 Stylus and BoLD Pull Requests Review (Trail of Bits, June 2024)
+## Offchain Labs ArbOS 31 Stylus and BoLD Pull Requests Review (June 2024)
 
 - Report: [2024-04-offchain-arbos-31-securityreview.md](<reports/2024-04-offchain-arbos-31-securityreview.md>)
 - Auditor: Trail of Bits
@@ -365,7 +365,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/5cf93d20ebffade9ba6de90b998e4b181bcf58ac"><code>5cf93d20ebffade9ba6de90b998e4b181bcf58ac</code></a> | July 3, 2024 | <code>src/rollup/IRollupLogic.sol</code><br><code>src/rollup/RollupAdminLogic.sol</code><br><code>src/rollup/RollupCore.sol</code><br><code>src/rollup/RollupUserLogic.sol</code> |
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/e586d8e1fe146aaf2daced8aa88be582552d7456"><code>e586d8e1fe146aaf2daced8aa88be582552d7456</code></a> | July 29, 2024 | <code>src/rollup/IRollupLogic.sol</code><br><code>src/rollup/RollupUserLogic.sol</code> |
 
-## Offchain Labs Arbitrum Token Bridge Creator Security Assessment Summary Report (Trail of Bits, December 2023)
+## Offchain Labs Arbitrum Token Bridge Creator Security Assessment Summary Report (December 2023)
 
 - Report: [2024-07-offchain-labs-arbitrum-token-bridge-creator-securityreview.md](<reports/2024-07-offchain-labs-arbitrum-token-bridge-creator-securityreview.md>)
 - Auditor: Trail of Bits
@@ -384,7 +384,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | _None recorded_ | — | _None recorded_ |
 
-## Offchain Labs Custom Fee Token Security Assessment Summary Report (Trail of Bits, 2023)
+## Offchain Labs Custom Fee Token Security Assessment Summary Report (2023)
 
 - Report: [2024-08-offchain-labs-custom-fee-token-securityreview.md](<reports/2024-08-offchain-labs-custom-fee-token-securityreview.md>)
 - Auditor: Trail of Bits
@@ -404,7 +404,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/token-bridge-contracts/commit/6396a178e001da2b86509bb21c775488530fd541"><code>6396a178e001da2b86509bb21c775488530fd541</code></a> | September 7, 2023 | <code>contracts/rpc-utils/NodeInterface.sol</code><br><code>contracts/rpc-utils/RetryableTicketCreator.sol</code><br><code>contracts/tokenbridge/arbitrum/L2ArbitrumMessenger.sol</code><br><code>contracts/tokenbridge/arbitrum/StandardArbERC20.sol</code><br><code>contracts/tokenbridge/arbitrum/gateway/L2ArbitrumGateway.sol</code><br><code>contracts/tokenbridge/arbitrum/gateway/L2CustomGateway.sol</code><br><code>contracts/tokenbridge/arbitrum/gateway/L2ERC20Gateway.sol</code><br><code>contracts/tokenbridge/arbitrum/gateway/L2GatewayRouter.sol</code><br><code>contracts/tokenbridge/arbitrum/gateway/L2ReverseCustomGateway.sol</code><br><code>contracts/tokenbridge/arbitrum/gateway/L2WethGateway.sol</code><br><code>contracts/tokenbridge/ethereum/ICustomToken.sol</code><br><code>contracts/tokenbridge/ethereum/L1ArbitrumMessenger.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1ArbitrumExtendedGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1ArbitrumGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1CustomGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1ERC20Gateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1ForceOnlyReverseCustomGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1GatewayRouter.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1ReverseCustomGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1WethGateway.sol</code><br><code>contracts/tokenbridge/libraries/AddressAliasHelper.sol</code><br><code>contracts/tokenbridge/libraries/BytesLib.sol</code><br><code>contracts/tokenbridge/libraries/BytesParser.sol</code><br><code>contracts/tokenbridge/libraries/ClonableBeaconProxy.sol</code><br><code>contracts/tokenbridge/libraries/Cloneable.sol</code><br><code>contracts/tokenbridge/libraries/ERC165.sol</code><br><code>contracts/tokenbridge/libraries/ERC20Upgradeable.sol</code><br><code>contracts/tokenbridge/libraries/ITransferAndCall.sol</code><br><code>contracts/tokenbridge/libraries/L2CustomGatewayToken.sol</code><br><code>contracts/tokenbridge/libraries/L2GatewayToken.sol</code><br><code>contracts/tokenbridge/libraries/ProxyUtil.sol</code><br><code>contracts/tokenbridge/libraries/TransferAndCallToken.sol</code><br><code>contracts/tokenbridge/libraries/Whitelist.sol</code><br><code>contracts/tokenbridge/libraries/aeERC20.sol</code><br><code>contracts/tokenbridge/libraries/aeWETH.sol</code><br><code>contracts/tokenbridge/libraries/draft-ERC20PermitUpgradeable.sol</code><br><code>contracts/tokenbridge/libraries/gateway/GatewayMessageHandler.sol</code><br><code>contracts/tokenbridge/libraries/gateway/GatewayRouter.sol</code><br><code>contracts/tokenbridge/libraries/gateway/IGatewayRouter.sol</code><br><code>contracts/tokenbridge/libraries/gateway/TokenGateway.sol</code> |
 | <a href="https://github.com/OffchainLabs/token-bridge-contracts/commit/9503d3c0ce2d724648602af02e8275c2e2b5959d"><code>9503d3c0ce2d724648602af02e8275c2e2b5959d</code></a> | September 12, 2023 | <code>contracts/tokenbridge/arbitrum/L2AtomicTokenBridgeFactory.sol</code><br><code>contracts/tokenbridge/ethereum/L1ArbitrumMessenger.sol</code><br><code>contracts/tokenbridge/ethereum/L1AtomicTokenBridgeCreator.sol</code><br><code>contracts/tokenbridge/ethereum/L1TokenBridgeRetryableSender.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1ArbitrumGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1CustomGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1ERC20Gateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1GatewayRouter.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1OrbitCustomGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1OrbitERC20Gateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1OrbitGatewayRouter.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1OrbitReverseCustomGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1WethGateway.sol</code><br><code>contracts/tokenbridge/libraries/ERC20Upgradeable.sol</code><br><code>contracts/tokenbridge/libraries/IERC20Bridge.sol</code> |
 
-## Offchain Labs BoLD and DAC Rewards Updates Security Assessment (Trail of Bits, June 2024)
+## Offchain Labs BoLD and DAC Rewards Updates Security Assessment (June 2024)
 
 - Report: [2024-06-offchain-labs-bold-dac-rewards-updates-securityreview.md](<reports/2024-06-offchain-labs-bold-dac-rewards-updates-securityreview.md>)
 - Auditor: Trail of Bits
@@ -423,7 +423,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/fund-distribution-contracts/commit/b390734d934e6d8b05b78e5ef38739c4b8e668b6"><code>b390734d934e6d8b05b78e5ef38739c4b8e668b6</code></a> | April 2, 2024 | <code>src/FeeRouter</code> (recursive directory) |
 
-## Offchain Labs Bridged USDC Custom Gateway Security Assessment Summary Report (Trail of Bits, August 2024)
+## Offchain Labs Bridged USDC Custom Gateway Security Assessment Summary Report (August 2024)
 
 - Report: [2024-08-offchainlabs-usdc-custom-gateway-securityreview.md](<reports/2024-08-offchainlabs-usdc-custom-gateway-securityreview.md>)
 - Auditor: Trail of Bits
@@ -442,7 +442,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/163d7fa771ce2f7cf383ac43eaf11b23b23eb6d2"><code>163d7fa771ce2f7cf383ac43eaf11b23b23eb6d2</code></a> | July 12, 2024 | <code>src/gov-action-contracts/arbos-upgrade/UpgradeArbOSVersionAtTimestampAction.sol</code> |
 
-## Offchain Labs Timeboost Auction Contracts Security Assessment (Trail of Bits, August 2024)
+## Offchain Labs Timeboost Auction Contracts Security Assessment (August 2024)
 
 - Report: [2024-08-offchainlabs-timeboost-auction-contracts-securityreview.md](<reports/2024-08-offchainlabs-timeboost-auction-contracts-securityreview.md>)
 - Auditor: Trail of Bits
@@ -462,7 +462,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | _None recorded_ | — | _None recorded_ |
 
-## Offchain Labs Nitro Contracts with BoLD Security Assessment Summary Report (Trail of Bits, October 2024)
+## Offchain Labs Nitro Contracts with BoLD Security Assessment Summary Report (October 2024)
 
 - Report: [2024-10-30-Offchain-NitroContractswithBoLD-securityreview.md](<reports/2024-10-30-Offchain-NitroContractswithBoLD-securityreview.md>)
 - Auditor: Trail of Bits
@@ -475,7 +475,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/acb2fd2703b8bda7c1dc15090d4b09052db4766f"><code>acb2fd2703b8bda7c1dc15090d4b09052db4766f</code></a> | October 9, 2024 | <code>src</code> (recursive directory) |
 
-## Offchain Labs BoLD Fixes Security Assessment Summary Report (Trail of Bits, December 2024)
+## Offchain Labs BoLD Fixes Security Assessment Summary Report (December 2024)
 
 - Report: [2024-12-offchain-boldfixes-securityreview.md](<reports/2024-12-offchain-boldfixes-securityreview.md>)
 - Auditor: Trail of Bits
@@ -495,7 +495,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/81109885247715dc8a792aaab46a26cb7ca03bf9"><code>81109885247715dc8a792aaab46a26cb7ca03bf9</code></a> | December 10, 2024 | <code>src/rollup/BridgeCreator.sol</code> |
 | <a href="https://github.com/OffchainLabs/nitro-contracts/pull/325"><code>#325</code></a> (unresolved pull request) | — | <code>src/bridge/SequencerInbox.sol</code> |
 
-## Offchain Labs Custom Fee Token Exchange Rate Summary Report (Trail of Bits, March 2025)
+## Offchain Labs Custom Fee Token Exchange Rate Summary Report (March 2025)
 
 - Report: [2025-03-offchain-custom-fee-token-exchange-rate-securityreview.md](<reports/2025-03-offchain-custom-fee-token-exchange-rate-securityreview.md>)
 - Auditor: Trail of Bits
@@ -508,7 +508,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/c4ee8b8b0bb4ffe1b93069988f29f836a1ea1f0b"><code>c4ee8b8b0bb4ffe1b93069988f29f836a1ea1f0b</code></a> | February 11, 2025 | <code>src/bridge/ISequencerInbox.sol</code><br><code>src/bridge/SequencerInbox.sol</code><br><code>src/libraries/Error.sol</code><br><code>src/rollup/BridgeCreator.sol</code><br><code>src/rollup/ERC20RollupEventInbox.sol</code><br><code>src/rollup/RollupAdminLogic.sol</code><br><code>src/rollup/RollupCreator.sol</code><br><code>src/stylus/StylusDeployer.sol</code> |
 
-## Offchain Labs Security Council Rotation Summary Report (Trail of Bits, March 2025)
+## Offchain Labs Security Council Rotation Summary Report (March 2025)
 
 - Report: [2025-03-offchain-security-council-rotation-securityreview.md](<reports/2025-03-offchain-security-council-rotation-securityreview.md>)
 - Auditor: Trail of Bits
@@ -521,7 +521,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/57f495c1e8546675f7596ae28431961fd0f84c95"><code>57f495c1e8546675f7596ae28431961fd0f84c95</code></a> | February 13, 2025 | <code>src/security-council-mgmt/SecurityCouncilManager.sol</code><br><code>src/security-council-mgmt/governors/modules/SecurityCouncilNomineeElectionGovernorCountingUpgradeable.sol</code><br><code>src/security-council-mgmt/interfaces/ISecurityCouncilManager.sol</code><br><code>src/security-council-mgmt/interfaces/ISecurityCouncilNomineeElectionGovernor.sol</code> |
 
-## Offchain Labs Geth 14.4 Summary Report (Trail of Bits, March 2025)
+## Offchain Labs Geth 14.4 Summary Report (March 2025)
 
 - Report: [irrelevant/2025-03-offchain-geth-14.4-securityreview.md](<reports/irrelevant/2025-03-offchain-geth-14.4-securityreview.md>)
 - Auditor: Trail of Bits
@@ -540,7 +540,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | _None recorded_ | — | _None recorded_ |
 
-## Offchain Labs Custom Fee ERC-20 Bridge Upgrade and EIP-7702 Fixes Summary Report (Trail of Bits, March 2025)
+## Offchain Labs Custom Fee ERC-20 Bridge Upgrade and EIP-7702 Fixes Summary Report (March 2025)
 
 - Report: [2025-03-offchain-custom-fee-erc20-bridge-securityreview.md](<reports/2025-03-offchain-custom-fee-erc20-bridge-securityreview.md>)
 - Auditor: Trail of Bits
@@ -561,7 +561,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/arbitrum-chain-actions/commit/d7a8f01c3fddd0c684d38a0df8eb3db4dd02ef3e"><code>d7a8f01c3fddd0c684d38a0df8eb3db4dd02ef3e</code></a> | January 17, 2025 | <code>contracts/parent-chain/contract-upgrades/NitroContracts2Point1Point2UpgradeAction.sol</code> |
 | <a href="https://github.com/OffchainLabs/arbitrum-chain-actions/commit/f4f878e101e54170080532ad3ba6e70dab56a2b9"><code>f4f878e101e54170080532ad3ba6e70dab56a2b9</code></a> | January 28, 2025 | <code>contracts/parent-chain/contract-upgrades/NitroContracts2Point1Point3UpgradeAction.sol</code> |
 
-## Offchain Labs Reward Distributor Fixes Summary Report (Trail of Bits, April 2025)
+## Offchain Labs Reward Distributor Fixes Summary Report (April 2025)
 
 - Report: [2025-04-offchainlabs-reward-distributor-fixes-securityreview.md](<reports/2025-04-offchainlabs-reward-distributor-fixes-securityreview.md>)
 - Auditor: Trail of Bits
@@ -574,7 +574,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/fund-distribution-contracts/commit/fafc2512f2754221a789fa9e22120c2f37b91575"><code>fafc2512f2754221a789fa9e22120c2f37b91575</code></a> | March 21, 2025 | <code>src/RewardDistributor.sol</code> |
 
-## Offchain Labs ArbOS 40 Nitro Security Assessment Summary Report (Trail of Bits, May 2025)
+## Offchain Labs ArbOS 40 Nitro Security Assessment Summary Report (May 2025)
 
 - Report: [irrelevant/2025-05-offchainlabs-arbos40nitro-securityreview.md](<reports/irrelevant/2025-05-offchainlabs-arbos40nitro-securityreview.md>)
 - Auditor: Trail of Bits
@@ -601,7 +601,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | _None recorded_ | — | _None recorded_ |
 
-## Arbitrum Block Hash Pusher Security Assessment Summary Report (Trail of Bits, June 2025)
+## Arbitrum Block Hash Pusher Security Assessment Summary Report (June 2025)
 
 - Report: [2025-06-offchain-arbitrum-block-hash-pusher-securityreview.md](<reports/2025-06-offchain-arbitrum-block-hash-pusher-securityreview.md>)
 - Auditor: Trail of Bits
@@ -615,7 +615,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/block-hash-pusher/commit/f7c2973a59b513729f54b03b42e3a9029085b61f"><code>f7c2973a59b513729f54b03b42e3a9029085b61f</code></a> | May 6, 2025 | <code>contracts</code> (recursive directory) |
 | <a href="https://github.com/OffchainLabs/block-hash-pusher/commit/697ace304f720f90fb4730891635c49cd8327827"><code>697ace304f720f90fb4730891635c49cd8327827</code></a> | May 13, 2025 | <code>contracts</code> (recursive directory) |
 
-## Arbitrum Mint/Burn Precompile and ERC20MigrationOutbox Security Assessment Summary Report (Trail of Bits, June 2025)
+## Arbitrum Mint/Burn Precompile and ERC20MigrationOutbox Security Assessment Summary Report (June 2025)
 
 - Report: [2025-06-offchain-arbitrum-mint-burn-precompile-securityreview.md](<reports/2025-06-offchain-arbitrum-mint-burn-precompile-securityreview.md>)
 - Auditor: Trail of Bits
@@ -644,7 +644,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/go-ethereum/commit/c517c5ecfb37a822cc56c736ae93b2d75cdc4d80"><code>c517c5ecfb37a822cc56c736ae93b2d75cdc4d80</code></a> | May 14, 2025 | <code>core/genesis.go</code> (other)<br><code>core/state/statedb.go</code> (other)<br><code>core/state/statedb_hooked.go</code> (other)<br><code>core/tracing/gen_balance_change_reason_stringer.go</code> (other)<br><code>core/tracing/hooks.go</code> (other)<br><code>core/types/arbitrum_signer.go</code> (other)<br><code>core/vm/interface.go</code> (other)<br><code>params/config.go</code> (other)<br><code>params/config_arbitrum.go</code> (other) |
 
-## Offchain Labs Upgrade Executor Summary Report (Trail of Bits, July 2025)
+## Offchain Labs Upgrade Executor Summary Report (July 2025)
 
 - Report: [2025-07-offchain-upgrade-executor-securityreview.md](<reports/2025-07-offchain-upgrade-executor-securityreview.md>)
 - Auditor: Trail of Bits
@@ -657,7 +657,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/upgrade-executor/commit/eaa9d607464abb8683a3fe526acbf6d877f924e0"><code>eaa9d607464abb8683a3fe526acbf6d877f924e0</code></a> | October 17, 2024 | <code>src/UpgradeExecutor.sol</code> |
 
-## Offchain Labs Security Council Update Code Review Summary Report with Fix Review (Trail of Bits, September 2025)
+## Offchain Labs Security Council Update Code Review Summary Report with Fix Review (September 2025)
 
 - Report: [2025_09_15_trail_of_bits_security_council_update_code_review_summary_report_with_fix_review.md](<reports/2025_09_15_trail_of_bits_security_council_update_code_review_summary_report_with_fix_review.md>)
 - Auditor: Trail of Bits
@@ -671,7 +671,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/d89b171429e3c4e6c1b7e5ef559a93aef5d35d8a"><code>d89b171429e3c4e6c1b7e5ef559a93aef5d35d8a</code></a> | August 14, 2025 | <code>src/security-council-mgmt</code> (recursive directory) |
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/3e4b387dba94f6f3c7d6ae8b30f631fe0e5f3c4f"><code>3e4b387dba94f6f3c7d6ae8b30f631fe0e5f3c4f</code></a> | July 21, 2026 | <code>src/security-council-mgmt</code> (recursive directory) |
 
-## Arbitrum Governor Cancel Upgrade Review (Offbeat Security, October 2025)
+## Arbitrum Governor Cancel Upgrade Review (October 2025)
 
 - Report: [2025_10_19_offbeat_security_governor_cancel_upgrade_review.md](<reports/2025_10_19_offbeat_security_governor_cancel_upgrade_review.md>)
 - Auditor: Offbeat Security
@@ -684,7 +684,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/ScopeLift/arbitrum-governance/commit/df184f2cfb903cf2c3b72a12ce36e2b949cb3489"><code>df184f2cfb903cf2c3b72a12ce36e2b949cb3489</code></a> | October 10, 2025 | <code>src/L2ArbitrumGovernorV2.sol</code><br><code>src/gov-action-contracts/gov-upgrade-contracts/upgrade-proxy/MultiProxyUpgradeAction.sol</code><br><code>scripts/forge-scripts/DeployConstants.sol</code><br><code>scripts/forge-scripts/DeployImplementation.s.sol</code><br><code>scripts/forge-scripts/DeployMultiProxyUpgradeAction.s.sol</code><br><code>scripts/forge-scripts/SubmitUpgradeProposalScript.s.sol</code><br><code>scripts/forge-scripts/utils/EncodeL2ArbSysProposal.sol</code> |
 
-## Arbitrum ArbOS 50 and 51 Security Assessment Summary Report (Trail of Bits, 2025)
+## Arbitrum ArbOS 50 and 51 Security Assessment Summary Report (2025)
 
 - Report: [2025-12-offchain-arbos50-and-51-securityreview.md](<reports/2025-12-offchain-arbos50-and-51-securityreview.md>)
 - Auditor: Trail of Bits
@@ -722,7 +722,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/32adeba02be1a85975ee410ac783e2bfdafcdcb5"><code>32adeba02be1a85975ee410ac783e2bfdafcdcb5</code></a> | November 12, 2025 | <code>src/gov-action-contracts/AIPs/ArbOS50/ArbOS50SettingsAction.sol</code> |
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/4f05a6cd6b5b1795a3701d49a966e1213961010b"><code>4f05a6cd6b5b1795a3701d49a966e1213961010b</code></a> | November 13, 2025 | <code>src/gov-action-contracts/AIPs/ArbOS50/ArbOS50SettingsAction.sol</code> |
 
-## Offchain Labs Nitro External DA Security Assessment Summary Report (Trail of Bits, December 2025)
+## Offchain Labs Nitro External DA Security Assessment Summary Report (December 2025)
 
 - Report: [2026-01-offchain-nitro-external-da-securityreview.md](<reports/2026-01-offchain-nitro-external-da-securityreview.md>)
 - Auditor: Trail of Bits
@@ -746,7 +746,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/940373b68d0e9cffa006eb9e6d0b4376138d531c"><code>940373b68d0e9cffa006eb9e6d0b4376138d531c</code></a> | December 5, 2025 | <code>src/osp</code> (recursive directory) |
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/ae9b093a3fd7e8864dd14c60a5ff49e3ecfa84b6"><code>ae9b093a3fd7e8864dd14c60a5ff49e3ecfa84b6</code></a> | January 7, 2026 | <code>src/osp</code> (recursive directory) |
 
-## Offchain Labs Arbitrum Quorum Changes Security Assessment Summary Report (Trail of Bits, February 2026)
+## Offchain Labs Arbitrum Quorum Changes Security Assessment Summary Report (February 2026)
 
 - Report: [2026-02-offchain-arbitrum-quorum-changes-securityreview.md](<reports/2026-02-offchain-arbitrum-quorum-changes-securityreview.md>)
 - Auditor: Trail of Bits
@@ -762,7 +762,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/1ee03ed990a1b3c06e6b4e91503c4d245bb42a8f"><code>1ee03ed990a1b3c06e6b4e91503c4d245bb42a8f</code></a> | January 26, 2026 | <code>src/L2ArbitrumGovernor.sol</code><br><code>src/L2ArbitrumToken.sol</code><br><code>src/gov-action-contracts/AIPs/ActivateDvpQuorumAction.sol</code> |
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/69cd418c1f34f955abbc1cec3c5a01dde220d7f5"><code>69cd418c1f34f955abbc1cec3c5a01dde220d7f5</code></a> | February 17, 2026 | <code>src/L2ArbitrumGovernor.sol</code><br><code>src/L2ArbitrumToken.sol</code><br><code>src/gov-action-contracts/AIPs/ActivateDvpQuorumAction.sol</code> |
 
-## Offchain Labs Stylus SDK Security Assessment (Trail of Bits, 2025)
+## Offchain Labs Stylus SDK Security Assessment (2025)
 
 - Report: [2026-04-offchain-stylus-sdk-securityreview.md](<reports/2026-04-offchain-stylus-sdk-securityreview.md>)
 - Auditor: Trail of Bits
@@ -787,7 +787,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | _None recorded_ | — | _None recorded_ |
 
-## Offchain Labs Reward Distributor Fixes Extended Summary Report (Trail of Bits, June 2026)
+## Offchain Labs Reward Distributor Fixes Extended Summary Report (June 2026)
 
 - Report: [2026.06-offchainlabs-rewarddistributorfixes-securityreview.md](<reports/2026.06-offchainlabs-rewarddistributorfixes-securityreview.md>)
 - Auditor: Trail of Bits
@@ -806,7 +806,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | _None recorded_ | — | _None recorded_ |
 
-## Arbitrum ArbOS 60 and 61 Security Assessment (Trail of Bits, 2026)
+## Arbitrum ArbOS 60 and 61 Security Assessment (2026)
 
 - Report: [2026-07-offchainlabs-arbitrumarbos6061-securityreview.md](<reports/2026-07-offchainlabs-arbitrumarbos6061-securityreview.md>)
 - Auditor: Trail of Bits
@@ -851,7 +851,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/ArbitrumFoundation/governance/commit/730faa2ecd0c551f21b5f9d522f360247a2589f4"><code>730faa2ecd0c551f21b5f9d522f360247a2589f4</code></a> | July 7, 2026 | <code>src/gov-action-contracts/AIPs/ArbOS61/ArbOS61SettingsAction.sol</code> |
 
-## Offchain Labs Sequencer Feed Ticketing Summary Report (Trail of Bits, July 2026)
+## Offchain Labs Sequencer Feed Ticketing Summary Report (July 2026)
 
 - Report: [2026-07-offchainlabs-sequencerfeedticketing-securityreview.md](<reports/2026-07-offchainlabs-sequencerfeedticketing-securityreview.md>)
 - Auditor: Trail of Bits
@@ -864,7 +864,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/feed-ticket-contracts/commit/9d04eb0be29733b9f302a56976a0f3148f10866e"><code>9d04eb0be29733b9f302a56976a0f3148f10866e</code></a> | June 17, 2026 | <code>src</code> (recursive directory) |
 
-## Offchain Labs Yield-Bearing Bridge Security Assessment Summary Report (Trail of Bits, 2026)
+## Offchain Labs Yield-Bearing Bridge Security Assessment Summary Report (2026)
 
 - Report: [2026-08-offchain-yield-bearing-bridge-securityreview.md](<reports/2026-08-offchain-yield-bearing-bridge-securityreview.md>)
 - Auditor: Trail of Bits
@@ -878,7 +878,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/OffchainLabs/token-bridge-contracts/commit/cdbd23820e0d746e1b505cc8a4463d282a5f36d3"><code>cdbd23820e0d746e1b505cc8a4463d282a5f36d3</code></a> | April 28, 2026 | <code>contracts/tokenbridge/ethereum/gateway/AbsYbbERC20Gateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/AbsYbbGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/IYbbGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1OrbitYbbCustomGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1OrbitYbbERC20Gateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1YbbCustomGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1YbbERC20Gateway.sol</code><br><code>contracts/tokenbridge/libraries/vault/IMasterVault.sol</code><br><code>contracts/tokenbridge/libraries/vault/IMasterVaultFactory.sol</code><br><code>contracts/tokenbridge/libraries/vault/MasterVault.sol</code><br><code>contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol</code><br><code>contracts/tokenbridge/libraries/vault/MasterVaultRoles.sol</code><br><code>test-foundry/L1OrbitYbbCustomGateway.t.sol</code><br><code>test-foundry/L1OrbitYbbERC20Gateway.t.sol</code><br><code>test-foundry/L1YbbERC20Gateway.t.sol</code><br><code>test-foundry/YbbDoubleInit.t.sol</code><br><code>test-foundry/libraries/vault/MasterVaultAttack.t.sol</code><br><code>test-foundry/libraries/vault/MasterVaultCore.t.sol</code><br><code>test-foundry/libraries/vault/MasterVaultDepositRedeem.t.sol</code><br><code>test-foundry/libraries/vault/MasterVaultFactory.t.sol</code><br><code>test-foundry/libraries/vault/MasterVaultFirstDeposit.t.sol</code><br><code>test-foundry/libraries/vault/invariant/MasterVaultHandler.sol</code><br><code>test-foundry/libraries/vault/invariant/MasterVaultInvariant.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultAccessControl.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultDefaultSubVault.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultFees.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultInit.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultPause.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultRebalance.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultRebalanceCooldown.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultRedeem.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultRoles.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultSetSubVault.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultSetters.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario01.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario02.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario03.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario04.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario05.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario06.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario07.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario08.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario09.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario10.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario11.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenarioCore.t.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1ArbitrumGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1OrbitERC20Gateway.sol</code> |
 | <a href="https://github.com/OffchainLabs/token-bridge-contracts/commit/6813a97a66c54c16a3d1a5692b45569ffae5fa22"><code>6813a97a66c54c16a3d1a5692b45569ffae5fa22</code></a> | June 26, 2026 | <code>contracts/tokenbridge/ethereum/gateway/AbsYbbERC20Gateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/AbsYbbGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/IYbbGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1OrbitYbbCustomGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1OrbitYbbERC20Gateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1YbbCustomGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1YbbERC20Gateway.sol</code><br><code>contracts/tokenbridge/libraries/vault/IMasterVault.sol</code><br><code>contracts/tokenbridge/libraries/vault/IMasterVaultFactory.sol</code><br><code>contracts/tokenbridge/libraries/vault/MasterVault.sol</code><br><code>contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol</code><br><code>contracts/tokenbridge/libraries/vault/MasterVaultRoles.sol</code><br><code>test-foundry/L1OrbitYbbCustomGateway.t.sol</code><br><code>test-foundry/L1OrbitYbbERC20Gateway.t.sol</code><br><code>test-foundry/L1YbbERC20Gateway.t.sol</code><br><code>test-foundry/YbbDoubleInit.t.sol</code><br><code>test-foundry/libraries/vault/MasterVaultAttack.t.sol</code><br><code>test-foundry/libraries/vault/MasterVaultCore.t.sol</code><br><code>test-foundry/libraries/vault/MasterVaultDepositRedeem.t.sol</code><br><code>test-foundry/libraries/vault/MasterVaultFactory.t.sol</code><br><code>test-foundry/libraries/vault/MasterVaultFirstDeposit.t.sol</code><br><code>test-foundry/libraries/vault/invariant/MasterVaultHandler.sol</code><br><code>test-foundry/libraries/vault/invariant/MasterVaultInvariant.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultAccessControl.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultDefaultSubVault.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultFees.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultInit.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultPause.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultRebalance.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultRebalanceCooldown.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultRedeem.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultRoles.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultSetSubVault.t.sol</code><br><code>test-foundry/libraries/vault/mutation/MasterVaultSetters.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario01.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario02.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario03.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario04.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario05.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario06.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario07.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario08.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario09.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario10.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenario11.t.sol</code><br><code>test-foundry/libraries/vault/scenarios/MasterVaultScenarioCore.t.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1ArbitrumGateway.sol</code><br><code>contracts/tokenbridge/ethereum/gateway/L1OrbitERC20Gateway.sol</code> |
 
-## Offchain Labs TipCollectionToggler Summary Report (Trail of Bits, August 2026)
+## Offchain Labs TipCollectionToggler Summary Report (August 2026)
 
 - Report: [2026-08-offchainlabs-tipcollectiontoggler-securityreview.md](<reports/2026-08-offchainlabs-tipcollectiontoggler-securityreview.md>)
 - Auditor: Trail of Bits
@@ -893,121 +893,142 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 
 ## Irrelevant reports
 
-### Code Assessment of the Security Council AIP Smart Contracts (ChainSecurity, March 2024)
+### Code Assessment of the Security Council AIP Smart Contracts (March 2024)
 
 - Report: [irrelevant/2024_03_18_chainsecurity_security_council_aip.md](<reports/irrelevant/2024_03_18_chainsecurity_security_council_aip.md>)
 - Auditor: ChainSecurity
 - Date: 2024-03-18
 - Description: ChainSecurity assessment of the governance action contracts raising the non-emergency Security Council threshold from 7 to 9 and the constitution update library (AIPIncreaseNonEmergencySCThresholdAction, ConstitutionActionLib, SetSCThresholdAndUpdateConstitutionAction). Irrelevant one-time governance action code; only one Informational typo finding was reported.
 
-### Offchain Labs Orbit Actions Security Assessment (Trail of Bits, August 2024)
+### Offchain Labs Orbit Actions Security Assessment (August 2024)
 
 - Report: [irrelevant/2024-08-offchainlabs-orbit-actions-securityreview.md](<reports/irrelevant/2024-08-offchainlabs-orbit-actions-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2024-08-29
 - Description: Trail of Bits review of Orbit chain upgrade and fast-confirmation enablement actions (orbit-actions PRs #16, #19, #20), governance actions for permissioned fast confirmation and an eight-day timelock delay (governance PRs #305, #306), and the anyTrustFastConfirmer migration action (nitro-contracts PR #233). Irrelevant one-time upgrade action code; one Medium and one Informational finding were reported.
 
-### Stylus Rust SDK Audit (OpenZeppelin, 2024)
+### Stylus Rust SDK Audit (2024)
 
 - Report: [irrelevant/2024_09_05_open_zeppelin_security_audit_stylus_rust_sdk.md](<reports/irrelevant/2024_09_05_open_zeppelin_security_audit_stylus_rust_sdk.md>)
 - Auditor: OpenZeppelin
 - Date: 2024-09-05
 - Description: OpenZeppelin audit of the OffchainLabs/stylus-sdk-rs repository at commit 62bd831, covering the procedural macros, core modules (abi, call, deploy, storage, hostio), mini allocator and examples used by developers writing Stylus contracts. Classified irrelevant because the SDK is a developer library compiled into user programs rather than Arbitrum protocol or prover logic; two Critical and two High findings were reported.
 
-### Offchain Labs RegisterAndSetArbCustomGateway Governance Action Review (Trail of Bits, 2024)
+### Offchain Labs RegisterAndSetArbCustomGateway Governance Action Review (2024)
 
 - Report: [irrelevant/2024-08-offchainlabs-register-and-set-arb-custom-gateway-action-governance-action-securityreview.md](<reports/irrelevant/2024-08-offchainlabs-register-and-set-arb-custom-gateway-action-governance-action-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2024-09-26
 - Description: Trail of Bits review of the RegisterAndSetArbCustomGateway governance action (governance PR #308) migrating the RARI token to a custom gateway. Irrelevant one-time governance action code; no findings were reported.
 
-### Offchain Labs Office Hours Governance Action Review (Trail of Bits, 2024)
+### Offchain Labs Office Hours Governance Action Review (2024)
 
 - Report: [irrelevant/2024-08-offchainlabs-office-hours-governance-action-securityreview.md](<reports/irrelevant/2024-08-offchainlabs-office-hours-governance-action-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2024-10-01
 - Description: Trail of Bits review of the Office Hours governance action (governance PR #311) that executes a batch of actions only during certain hours of the day, focused on timezone and time edge cases. Irrelevant one-time governance action code; no findings were reported.
 
-### Contracts for Stylus Audit (OpenZeppelin, October 2024)
+### Contracts for Stylus Audit (October 2024)
 
 - Report: [irrelevant/2024_10_17_openzeppelin_contracts_for_stylus_v0.1.0_audit.md](<reports/irrelevant/2024_10_17_openzeppelin_contracts_for_stylus_v0.1.0_audit.md>)
 - Auditor: OpenZeppelin
 - Date: 2024-10-17
 - Description: OpenZeppelin audit of its own OpenZeppelin/rust-contracts-stylus library (v0.1.0, commit 42c859f) providing ERC-20, ERC-721 and utility modules for Stylus developers. Classified irrelevant because it is an external contract library rather than Arbitrum protocol logic; one Medium and six Low findings were reported.
 
-### Stylus Emergency Fixes Review (Trail of Bits, September 2024)
+### Stylus Emergency Fixes Review (September 2024)
 
 - Report: [irrelevant/2024-10-offchain-stylus-emergency-fixes-securityreview.md](<reports/irrelevant/2024-10-offchain-stylus-emergency-fixes-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2024-10-23
 - Description: Trail of Bits review of fixes for high-severity Stylus issues found after deployment (nitro-private consensus-v31 to minimal-consensus-v32) and of the ArbOS 32 and Stylus emergency governance actions in governance-private. Irrelevant because both repositories are private and inaccessible; one High finding (TOB-STYLUS-FIX-1) was reported.
 
-### Offchain Labs BoLD Optimized History Commitment Security Assessment Summary Report (Trail of Bits, October 2024)
+### Offchain Labs BoLD Optimized History Commitment Security Assessment Summary Report (October 2024)
 
 - Report: [irrelevant/2024-10-offchain-bold-optimized-history-commit-securityreview.md](<reports/irrelevant/2024-10-offchain-bold-optimized-history-commit-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2024-11-08
 - Description: One-week Trail of Bits review of the optimized history commitment computation (Go code in bold PRs #681 and #691) used by BoLD validators off-chain, including differential testing against the unoptimized implementation. Classified irrelevant because the scope is limited to off-chain validator software; one Medium floating-point finding was reported.
 
-### Offchain Labs Disable Gateway Action Summary Report (Trail of Bits, March 2025)
+### Offchain Labs Disable Gateway Action Summary Report (March 2025)
 
 - Report: [irrelevant/2025-03-offchain-disablegateway-action-securityreview.md](<reports/irrelevant/2025-03-offchain-disablegateway-action-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2025-03-12
 - Description: Two engineer-day Trail of Bits review of the governance action disabling the USDT standard gateway for deposits in preparation for USDT0 (governance PR #334 at 873c0e9). Irrelevant one-time governance action code; no findings were reported.
 
-### Offchain Labs Sequencer Liveness Summary Report (Trail of Bits, March 2025)
+### Offchain Labs Sequencer Liveness Summary Report (March 2025)
 
 - Report: [irrelevant/2025-03-offchain-sequencer-liveness-securityreview.md](<reports/irrelevant/2025-03-offchain-sequencer-liveness-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2025-03-31
 - Description: Three engineer-week Trail of Bits review of the core Arbitrum Sequencer code (transaction validation and feeding loop) at commit fcb4018 of a private audit repository, focused on correctness and liveness. Irrelevant off-chain node software; one Low denial-of-service finding was reported.
 
-### Offchain Labs SetCoreGovernorQuorumAction Summary Report (Trail of Bits, June 2025)
+### Offchain Labs SetCoreGovernorQuorumAction Summary Report (June 2025)
 
 - Report: [irrelevant/2025-06-offchain-setcoregovernorquorumaction-securityreview.md](<reports/irrelevant/2025-06-offchain-setcoregovernorquorumaction-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2025-06-16
 - Description: Six engineer-day Trail of Bits manual review of the SetCoreGovernorQuorumAction and SetConstitutionHashAction governance proposals (governance PRs #341 and #346). Irrelevant one-time governance action code; no findings were reported.
 
-### Stylus Contracts Library v0.2.0 Audit (OpenZeppelin, June 2025)
+### Stylus Contracts Library v0.2.0 Audit (June 2025)
 
 - Report: [irrelevant/2025_06_17_openzeppelin_stylus_contracts_library_v0.2.0_audit.md](<reports/irrelevant/2025_06_17_openzeppelin_stylus_contracts_library_v0.2.0_audit.md>)
 - Auditor: OpenZeppelin
 - Date: 2025-06-17
 - Description: OpenZeppelin audit of its rust-contracts-stylus library (crypto library at a67ab70 and 2350766, contracts library at 5ed33dd). Classified irrelevant because it is an external Stylus contract library rather than Arbitrum protocol logic; one High, two Medium and nine Low findings were reported.
 
-### Stylus Contracts Library v0.3.0 Audit (OpenZeppelin, September 2025)
+### Stylus Contracts Library v0.3.0 Audit (September 2025)
 
 - Report: [irrelevant/2025_09_08_openzeppelin_stylus_contracts_library_v0.3.0_audit.md](<reports/irrelevant/2025_09_08_openzeppelin_stylus_contracts_library_v0.3.0_audit.md>)
 - Auditor: OpenZeppelin
 - Date: 2025-09-08
 - Description: OpenZeppelin audit of the rust-contracts-stylus library changes at commit 231d4f1 (v0.3.0). Classified irrelevant because it is an external Stylus contract library rather than Arbitrum protocol logic; one High, four Medium and five Low findings were reported and resolved.
 
-### Arbitrum Chains Genesis File Generator Summary Report (Trail of Bits, December 2025)
+### Arbitrum Chains Genesis File Generator Summary Report (December 2025)
 
 - Report: [irrelevant/2025-12-offchain-arbitrum-chains-genesis-generator-securityreview.md](<reports/irrelevant/2025-12-offchain-arbitrum-chains-genesis-generator-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2025-12-01
 - Description: Eight engineer-day Trail of Bits review of the genesis file generator tool that lets Arbitrum chains start with a predefined state (commit 59f69a9). Irrelevant off-chain tooling; one Undetermined finding was reported.
 
-### Stylus SDK v0.10 Audit (OpenZeppelin, December 2025)
+### Stylus SDK v0.10 Audit (December 2025)
 
 - Report: [irrelevant/2025_12_10_open_zeppelin_stylus_sdk_v0_10_audit.md](<reports/irrelevant/2025_12_10_open_zeppelin_stylus_sdk_v0_10_audit.md>)
 - Auditor: OpenZeppelin
 - Date: 2025-12-10
 - Description: OpenZeppelin audit of the OffchainLabs/stylus-sdk-rs library at commit 4003c3f (v0.10-rc.1), covering the SDK, cargo-stylus tooling, verification and reproducible builds. Classified irrelevant because the SDK is a developer library compiled into user programs; one Critical, three High, nineteen Medium and seventeen Low findings were reported.
 
-### Arbitrum Stylus SDK Pull Request #370 Audit (OpenZeppelin, December 2025)
+### Arbitrum Stylus SDK Pull Request #370 Audit (December 2025)
 
 - Report: [irrelevant/2025_12_19_open_zeppelin_stylus_sdk_pull_request_370_audit.md](<reports/irrelevant/2025_12_19_open_zeppelin_stylus_sdk_pull_request_370_audit.md>)
 - Auditor: OpenZeppelin
 - Date: 2025-12-19
 - Description: OpenZeppelin audit of the changes in stylus-sdk-rs pull request #370 at commit 8e2202c. Classified irrelevant because the SDK is a developer library compiled into user programs; one High and one Low finding were reported.
 
-### Offchain Labs 3.2.0 Upgrade Action Contract Summary Report (Trail of Bits, July 2026)
+### Offchain Labs 3.2.0 Upgrade Action Contract Summary Report (July 2026)
 
 - Report: [irrelevant/2026-07-offchainlabs-3.2.0-upgradeactioncontract-securityreview.md](<reports/irrelevant/2026-07-offchainlabs-3.2.0-upgradeactioncontract-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2026-07-31
 - Description: Four engineer-day Trail of Bits review of the arbitrum-chain-actions contract upgrading a rollup from nitro-contracts v3.1.0 to v3.2.0 (commit fdab5b8), checking correct proxy upgrades and expected addresses. Irrelevant one-time upgrade action code; no findings were reported.
+
+### Offchain Labs OSP Soundness Guard Summary Report (September 2026)
+
+- Report: [irrelevant/trail-of-bits-arbitrum-osp-soundness-guard-2026-09.md](<reports/irrelevant/trail-of-bits-arbitrum-osp-soundness-guard-2026-09.md>)
+- Auditor: Trail of Bits
+- Date: 2026-09-15
+- Description: Eight engineer-day Trail of Bits review of the BoLD OSP Soundness Guard contract and its PauseExecutor, a circuit breaker that pauses the challenge protocol when two rival length-one SmallStep edges can both be one-step-proven, at commit 12204ae of the private nitro-contracts-private repository. Irrelevant because the repository is private and inaccessible; two Informational findings were reported.
+
+### Offchain Labs Glamsterdam Gas Parameters Summary Report (October 2026)
+
+- Report: [irrelevant/trail-of-bits-arbitrum-glamsterdam-gas-parameters-2026-10.md](<reports/irrelevant/trail-of-bits-arbitrum-glamsterdam-gas-parameters-2026-10.md>)
+- Auditor: Trail of Bits
+- Date: 2026-10-19
+- Description: Four engineer-day Trail of Bits review of the governance actions (fork gate and gas parameter update action) and the generated proposal payload that update the ArbOS gas parameters on Arbitrum One and Nova for the Ethereum Glamsterdam upgrade, at governance commit 0b5d893. Irrelevant one-time governance action code; no findings were reported.
+
+### Offchain Labs Stylus Permissioned Deployer Summary Report (November 2026)
+
+- Report: [irrelevant/trail-of-bits-arbitrum-stylus-permissioned-deployer-2026-11.md](<reports/irrelevant/trail-of-bits-arbitrum-stylus-permissioned-deployer-2026-11.md>)
+- Auditor: Trail of Bits
+- Date: 2026-11-06
+- Description: Three engineer-day Trail of Bits review of the StylusPermissionedDeployer, ActivationGasSetter and InstallStylusPermissionedDeployerAction contracts, which make Stylus program activation permissioned on Arbitrum One, Nova and Sepolia, at commit 3c31811 of the private nitro-contracts-private repository. Irrelevant because the repository is private and inaccessible; one Informational finding was reported.

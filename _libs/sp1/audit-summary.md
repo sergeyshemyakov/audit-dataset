@@ -60,7 +60,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/succinctlabs/sp1-contracts/commit/73c2a8df0c816bf743e9d960e7b14b8e37635578"><code>73c2a8df0c816bf743e9d960e7b14b8e37635578</code></a> | July 4, 2024 | <code>contracts/src</code> (recursive directory) |
 
-## Succinct sp1 Competition (Cantina)
+## Succinct sp1 Competition
 
 - Report: [sp1__audits__cantina.md](<reports/sp1__audits__cantina.md>)
 - Auditor: Cantina
@@ -138,7 +138,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/succinctlabs/sp1-tee/commit/004d414d968b51b271f21453de60278d9defd3f0"><code>004d414d968b51b271f21453de60278d9defd3f0</code></a> | March 27, 2025 | <code>contracts/src/SignersMap.sol</code> |
 | <a href="https://github.com/succinctlabs/sp1-tee/commit/efb02b3d50aac244a8e45544e28fe2b3cc90f105"><code>efb02b3d50aac244a8e45544e28fe2b3cc90f105</code></a> | March 27, 2025 | <code>contracts/src/SimpleOwnable.sol</code> |
 
-## Succinct - Smart Contract Security Assessment (Code4rena, SP1 Hypercube)
+## Succinct - Smart Contract Security Assessment (SP1 Hypercube)
 
 - Report: [sp1__audits__code4rena.md](<reports/sp1__audits__code4rena.md>)
 - Auditor: Code4rena
@@ -210,3 +210,41 @@ _Commit dates unavailable: 27 revision(s) have no timestamp._
 | <a href="https://github.com/succinctlabs/slop/commit/5b99a974763aaa3dab4ea7b8b0f2c5f70dfb00f8"><code>5b99a974763aaa3dab4ea7b8b0f2c5f70dfb00f8</code></a> | — | <code>crates/multilinear/src</code> (recursive directory) (zk)<br><code>crates/merkle-tree/src/tcs.rs</code> (zk) |
 | <a href="https://github.com/succinctlabs/slop/commit/e6613003dc5371fb3c6328da7985cd7a28688754"><code>e6613003dc5371fb3c6328da7985cd7a28688754</code></a> | — | <code>crates/multilinear/src</code> (recursive directory) (zk) |
 | <a href="https://github.com/succinctlabs/slop/commit/3a2b8341fa3e1f058936a69da260c93d20f900da"><code>3a2b8341fa3e1f058936a69da260c93d20f900da</code></a> | — | <code>crates/alloc/src/buffer.rs</code> (zk) |
+
+## SP1 Call Contract Auditing Report
+
+- Report: [veridise-succinct-sp1-call-contract-2025-07.md](<reports/veridise-succinct-sp1-call-contract-2025-07.md>)
+- Auditor: Veridise
+- Date: 2025-07-02
+- Description: Veridise security assessment of the SP1 Contract Call library at commit 6ccad76: the client-executor crate that proves off-chain EVM contract calls, block anchors and logs inside the SP1 zkVM, the ContractCall.sol library that validates the committed public values on-chain, and the Uniswap example guest and contract. It reports two High issues in the client executor (forgeable log absence and anchor consistency checks skipped outside call execution), all issues being fixed at per-finding commits.
+- Code the report does not list: excluded by the report
+
+### Repository: <a href="https://github.com/succinctlabs/sp1-contract-call"><code>succinctlabs/sp1-contract-call</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/6ccad760ca2475566b1991503ea59a5edd24d8ba"><code>6ccad760ca2475566b1991503ea59a5edd24d8ba</code></a> | June 23, 2025 | <code>crates/client-executor/src/anchor.rs</code> (zk)<br><code>crates/client-executor/src/errors.rs</code> (zk)<br><code>crates/client-executor/src/io.rs</code> (zk)<br><code>crates/client-executor/src/lib.rs</code> (zk)<br><code>contracts/src/ContractCall.sol</code><br><code>examples/uniswap/client/src/main.rs</code> (zk)<br><code>examples/uniswap/contracts/src/UniswapCall.sol</code> |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/10fcc99a5796aa91f545573ae7524187a8317d62"><code>10fcc99a5796aa91f545573ae7524187a8317d62</code></a> | June 28, 2025 | <code>crates/client-executor/src/anchor.rs</code> (zk) |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/f9ad661ea17e52d0e7c910ebf2282461155c4d3a"><code>f9ad661ea17e52d0e7c910ebf2282461155c4d3a</code></a> | June 28, 2025 | <code>crates/client-executor/src/anchor.rs</code> (zk) |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/8e217896704d4823c28ba901fcac3dfcb69c69eb"><code>8e217896704d4823c28ba901fcac3dfcb69c69eb</code></a> | June 28, 2025 | <code>crates/client-executor/src/anchor.rs</code> (zk) |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/2c3d21d1475482adde43e44b426738a0e1786469"><code>2c3d21d1475482adde43e44b426738a0e1786469</code></a> | June 28, 2025 | <code>crates/client-executor/src/io.rs</code> (zk) |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/0984bb900801b9b8c697e842324fea7ff0e41e54"><code>0984bb900801b9b8c697e842324fea7ff0e41e54</code></a> | June 28, 2025 | <code>crates/client-executor/src/lib.rs</code> (zk) |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/4046754242c66a86499bfc640567a0083b4b1d52"><code>4046754242c66a86499bfc640567a0083b4b1d52</code></a> | June 28, 2025 | <code>crates/client-executor/src/lib.rs</code> (zk) |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/9e2bcb1d50d220ca706cc88abd9df6e0873685f3"><code>9e2bcb1d50d220ca706cc88abd9df6e0873685f3</code></a> | June 28, 2025 | <code>contracts/src/ContractCall.sol</code> |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/804a19abda917febab3d825867f4a762614f534e"><code>804a19abda917febab3d825867f4a762614f534e</code></a> | June 29, 2025 | <code>crates/client-executor/src/lib.rs</code> (zk) |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/d163238d8608b8f7172d2d3695973c206219c457"><code>d163238d8608b8f7172d2d3695973c206219c457</code></a> | June 30, 2025 | <code>crates/client-executor/src/lib.rs</code> (zk) |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/a78ba0a9401d7cce77b24d0692c1ae5d0a80fcca"><code>a78ba0a9401d7cce77b24d0692c1ae5d0a80fcca</code></a> | June 30, 2025 | <code>crates/client-executor/src/lib.rs</code> (zk)<br><code>contracts/src/ContractCall.sol</code> |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/0774a16c62ef8abb03ecf538399ee80edec45e4a"><code>0774a16c62ef8abb03ecf538399ee80edec45e4a</code></a> | June 30, 2025 | <code>crates/client-executor/src/lib.rs</code> (zk) |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/a336a64761be07c7b8bc8f9d42be4078dbd5e23d"><code>a336a64761be07c7b8bc8f9d42be4078dbd5e23d</code></a> | June 30, 2025 | <code>contracts/src/ContractCall.sol</code> |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/7253bba2135f6f4f26f219da5ab2f1e5f4d7b306"><code>7253bba2135f6f4f26f219da5ab2f1e5f4d7b306</code></a> | June 30, 2025 | <code>examples/uniswap/contracts/src/UniswapCall.sol</code> |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/915568939070ba9c8734610d693dd7427556cb2d"><code>915568939070ba9c8734610d693dd7427556cb2d</code></a> | July 1, 2025 | <code>crates/client-executor/src/anchor.rs</code> (zk) |
+| <a href="https://github.com/succinctlabs/sp1-contract-call/commit/6c99b614c897913aaef4d649b278a81f63df6429"><code>6c99b614c897913aaef4d649b278a81f63df6429</code></a> | July 1, 2025 | <code>crates/client-executor/src/lib.rs</code> (zk) |
+
+## Irrelevant reports
+
+### Succinct Labs Telepathy Auditing Report
+
+- Report: [irrelevant/veridise-succinct-telepathy-2023-03.md](<reports/irrelevant/veridise-succinct-telepathy-2023-03.md>)
+- Auditor: Veridise
+- Date: 2023-03-11
+- Description: Veridise audit of the circom circuits of Telepathy, Succinct Labs&#x27; Ethereum sync-committee light-client interoperability protocol, including the circom-pairing circuits it uses, at commit f61894e of the private succinctlabs/telepathy repository. Telepathy is a separate product from SP1 and the audited revision and fix commits are not publicly accessible.

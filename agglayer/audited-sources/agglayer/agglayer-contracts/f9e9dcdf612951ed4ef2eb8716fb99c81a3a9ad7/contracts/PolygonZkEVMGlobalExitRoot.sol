@@ -8,10 +8,7 @@ import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 /**
  * Contract responsible for managing the exit roots across multiple networks
  */
-contract PolygonZkEVMGlobalExitRoot is
-    IPolygonZkEVMGlobalExitRoot,
-    Initializable
-{
+contract PolygonZkEVMGlobalExitRoot is IPolygonZkEVMGlobalExitRoot, Initializable {
     // Rollup exit root, this will be updated every time a batch is verified
     bytes32 public lastRollupExitRoot;
 
@@ -30,19 +27,13 @@ contract PolygonZkEVMGlobalExitRoot is
     /**
      * @dev Emitted when the the global exit root is updated
      */
-    event UpdateGlobalExitRoot(
-        bytes32 indexed mainnetExitRoot,
-        bytes32 indexed rollupExitRoot
-    );
+    event UpdateGlobalExitRoot(bytes32 indexed mainnetExitRoot, bytes32 indexed rollupExitRoot);
 
     /**
      * @param _rollupAddress Rollup contract address
      * @param _bridgeAddress PolygonZkEVMBridge contract address
      */
-    function initialize(
-        address _rollupAddress,
-        address _bridgeAddress
-    ) public initializer {
+    function initialize(address _rollupAddress, address _bridgeAddress) public initializer {
         rollupAddress = _rollupAddress;
         bridgeAddress = _bridgeAddress;
     }
@@ -59,7 +50,7 @@ contract PolygonZkEVMGlobalExitRoot is
 
         // Store storage variables into temporal variables since will be used multiple times
         bytes32 cacheLastRollupExitRoot = lastRollupExitRoot;
-	    bytes32 cacheLastMainnetExitRoot = lastMainnetExitRoot;
+        bytes32 cacheLastMainnetExitRoot = lastMainnetExitRoot;
 
         if (msg.sender == rollupAddress) {
             lastRollupExitRoot = newRoot;
@@ -70,9 +61,7 @@ contract PolygonZkEVMGlobalExitRoot is
             cacheLastMainnetExitRoot = newRoot;
         }
 
-        bytes32 newGlobalExitRoot = keccak256(
-            abi.encodePacked(cacheLastMainnetExitRoot, cacheLastRollupExitRoot)
-        );
+        bytes32 newGlobalExitRoot = keccak256(abi.encodePacked(cacheLastMainnetExitRoot, cacheLastRollupExitRoot));
 
         // If it already exists, do not modify the timestamp
         if (globalExitRootMap[newGlobalExitRoot] == 0) {
@@ -85,9 +74,6 @@ contract PolygonZkEVMGlobalExitRoot is
      * @notice Return last global exit root
      */
     function getLastGlobalExitRoot() public view returns (bytes32) {
-        return
-            keccak256(
-                abi.encodePacked(lastMainnetExitRoot, lastRollupExitRoot)
-            );
+        return keccak256(abi.encodePacked(lastMainnetExitRoot, lastRollupExitRoot));
     }
 }

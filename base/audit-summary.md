@@ -209,6 +209,30 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/base/contracts/commit/f7d447e2fe146a095677a123cbf8763c6e9c9546"><code>f7d447e2fe146a095677a123cbf8763c6e9c9546</code></a> | August 27, 2026 | <code>src/L1/ProtocolVersions.sol</code> |
 | <a href="https://github.com/base/contracts/commit/6f078c3b6ce51773c8fe1584b22b7c295cbbbdb8"><code>6f078c3b6ce51773c8fe1584b22b7c295cbbbdb8</code></a> | September 11, 2026 | <code>src/L1/ProtocolVersions.sol</code> |
 
+## Coinbase: 200ms Blocks Security Review
+
+- Report: [cantina-base-200ms-blocks-2026-10.md](<reports/cantina-base-200ms-blocks-2026-10.md>)
+- Auditor: Cantina
+- Date: 2026-10-01
+- Description: Cantina Managed review (September 22-25, 2026) of the Denim 200ms block time change: the BaseTime L2 predeploy and the AggregateVerifier fast-block timestamp mapping in base/contracts, and the related derivation, gossip, execution and RPC Rust code in the base/base node. Three low and twelve informational findings were reported, with fixes verified through follow-up PRs.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/base/base"><code>base/base</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"><code>4878643243b8e444e1210cc8b2bfd9ef4ad9b66d</code></a> | September 21, 2026 | <code>crates/common/chains/src/upgrade.rs</code> (other)<br><code>crates/common/evm/src/base_time.rs</code> (other)<br><code>crates/common/evm/src/executor/block_executor.rs</code> (other)<br><code>crates/common/evm2/src/base_time.rs</code> (other)<br><code>crates/common/evm2/src/executor.rs</code> (other)<br><code>crates/common/evm2/src/transition.rs</code> (other)<br><code>crates/common/genesis/src/rollup.rs</code> (other)<br><code>crates/consensus/derive/src/attributes/stateful.rs</code> (other)<br><code>crates/consensus/gossip/src/block_validity.rs</code> (other)<br><code>crates/consensus/protocol/src/base_time.rs</code> (other)<br><code>crates/consensus/protocol/src/batch/span.rs</code> (other)<br><code>crates/execution/consensus/src/validation/mod.rs</code> (other)<br><code>crates/execution/rpc/src/eth/base_time.rs</code> (other) |
+| <a href="https://github.com/base/base/commit/d9aeb37a6e52889f625a3ba4fa9aae547cfacbd5"><code>d9aeb37a6e52889f625a3ba4fa9aae547cfacbd5</code></a> | September 23, 2026 | <code>crates/consensus/gossip/src/block_validity.rs</code> (other) |
+| <a href="https://github.com/base/base/commit/004af71ffcb1bf18aa5f445689b02441daa9700e"><code>004af71ffcb1bf18aa5f445689b02441daa9700e</code></a> | September 24, 2026 | <code>crates/consensus/derive/src/attributes/stateful.rs</code> (other) |
+| <a href="https://github.com/base/base/commit/74a922c3210fad1bbe9512bb87f85e196b1a8c31"><code>74a922c3210fad1bbe9512bb87f85e196b1a8c31</code></a> | September 25, 2026 | <code>crates/execution/rpc/src/eth/base_time.rs</code> (other) |
+| <a href="https://github.com/base/base/commit/f01fdfe367f5ed25f6f1aa941210bf16057cd059"><code>f01fdfe367f5ed25f6f1aa941210bf16057cd059</code></a> | September 26, 2026 | <code>crates/common/genesis/src/rollup.rs</code> (other)<br><code>crates/consensus/protocol/src/base_time.rs</code> (other)<br><code>crates/execution/consensus/src/validation/mod.rs</code> (other) |
+
+### Repository: <a href="https://github.com/base/contracts"><code>base/contracts</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/base/contracts/commit/26902ae0f9a0805719aa5a83ea11e034b64e4f01"><code>26902ae0f9a0805719aa5a83ea11e034b64e4f01</code></a> | September 21, 2026 | <code>src/L1/proofs/AggregateVerifier.sol</code><br><code>src/L2/BaseTime.sol</code> |
+
 ## Irrelevant reports
 
 ### Solidity Review of secp256r1
@@ -238,3 +262,17 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Cantina
 - Date: 2026-08-14
 - Description: Cantina review of the Rust precompile sources (crypto, B20 factory, policy registry and activation precompiles) in the base/base node repository at commit 6ee3da63. The scope is limited to node software (execution client precompile implementation).
+
+### Coinbase: B20 V3 Security Review
+
+- Report: [irrelevant/cantina-base-b20-v3-2026-10.md](<reports/irrelevant/cantina-base-b20-v3-2026-10.md>)
+- Auditor: Cantina
+- Date: 2026-10-02
+- Description: Cantina Managed review (September 28 - October 1, 2026) of the Denim (V3) B-20 Asset, Stablecoin and Policy Registry Rust precompiles and their fork/version routing in the base/base node repository at commit f0a94cbf. The scope is limited to node software (execution client precompile implementation).
+
+### Coinbase: Precompiles Diff Security Review
+
+- Report: [irrelevant/cantina-base-precompiles-diff-2026-09.md](<reports/irrelevant/cantina-base-precompiles-diff-2026-09.md>)
+- Auditor: Cantina
+- Date: 2026-09-10
+- Description: Cantina Managed review (August 17 - September 2, 2026) of the Rust precompile sources (B20 asset, stablecoin and factory, policy registry, activation, nonce and transaction-context precompiles) in the base/base node repository at commit ceebc29e. The scope is limited to node software (execution client precompile implementation).

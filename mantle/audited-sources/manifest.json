@@ -6680,6 +6680,36 @@
     {
       "repository": "mantle-xyz/mantle-v2",
       "repository_url": "https://github.com/mantle-xyz/mantle-v2",
+      "source_path": "packages/contracts-bedrock/src/L2/L2CrossDomainMessenger.sol",
+      "path_kind": "file",
+      "commit": "d34de734101af0b4252ddb77987267586c7f8352",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/L2/L2CrossDomainMessenger.sol",
+          "git_object": "105e77f82e8bd8139488061caccb4551a227cfc0",
+          "git_mode": "100644",
+          "sha256": "6aaa9bb8a784d675ba4c9273288762f41650c4fd88f6db5e9bba6eccab4e3b17"
+        }
+      ]
+    },
+    {
+      "repository": "mantle-xyz/mantle-v2",
+      "repository_url": "https://github.com/mantle-xyz/mantle-v2",
+      "source_path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol",
+      "path_kind": "file",
+      "commit": "d34de734101af0b4252ddb77987267586c7f8352",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol",
+          "git_object": "44749191377d90dc427397e2e759a6b3979501e3",
+          "git_mode": "100644",
+          "sha256": "14ceb2e8aaec55ce20d97efc12cb66ea78e8a4ad0bda202596f28d40910c8406"
+        }
+      ]
+    },
+    {
+      "repository": "mantle-xyz/mantle-v2",
+      "repository_url": "https://github.com/mantle-xyz/mantle-v2",
       "source_path": "packages/contracts-bedrock/contracts/L1",
       "path_kind": "directory_recursive",
       "commit": "d548f297d4f1aaf55e6a21b42e73e0a1c1415f41",
@@ -9571,7 +9601,7 @@
           "path": "packages/contracts/contracts/libraries/eigenda/lib/contracts/libraries/Merkle.sol",
           "git_object": "c7815423fe5f11bf933f6039086013f9f6aef41c",
           "git_mode": "100644",
-          "sha256": "bce23a5b05f4b0ecc97aed4bcddbe90e491b61b76c2322c8fe6a878ec1215a32"
+          "sha256": "a1a93d0c9589c02eefc41118514d420b7cd5df80a930f6c2bd1cada4732a80a5"
         },
         {
           "path": "packages/contracts/contracts/libraries/eigenda/lib/contracts/middleware/BLSPublicKeyCompendium.sol",
@@ -9631,7 +9661,7 @@
           "path": "packages/contracts/contracts/libraries/eigenda/lib/contracts/middleware/DataLayr/DataLayrServiceManagerStorage.sol",
           "git_object": "f91cf562a46fa1212c61ea02584e9f1456186f09",
           "git_mode": "100644",
-          "sha256": "3e2e9f7917d87912ad7f405d05fe1c31860445763bfffb466c5e8d4791ae03f5"
+          "sha256": "d57ec9c9ae0a961dcaa96f9f50a8fc30276cf6e5f59a27a5de094d83d5f040fc"
         },
         {
           "path": "packages/contracts/contracts/libraries/eigenda/lib/contracts/middleware/EphemeralKeyRegistry.sol",
@@ -10900,7 +10930,7 @@
           "path": "packages/contracts/contracts/libraries/eigenda/lib/contracts/libraries/Merkle.sol",
           "git_object": "c7815423fe5f11bf933f6039086013f9f6aef41c",
           "git_mode": "100644",
-          "sha256": "bce23a5b05f4b0ecc97aed4bcddbe90e491b61b76c2322c8fe6a878ec1215a32"
+          "sha256": "a1a93d0c9589c02eefc41118514d420b7cd5df80a930f6c2bd1cada4732a80a5"
         },
         {
           "path": "packages/contracts/contracts/libraries/eigenda/lib/contracts/middleware/BLSPublicKeyCompendium.sol",
@@ -10960,7 +10990,7 @@
           "path": "packages/contracts/contracts/libraries/eigenda/lib/contracts/middleware/DataLayr/DataLayrServiceManagerStorage.sol",
           "git_object": "f91cf562a46fa1212c61ea02584e9f1456186f09",
           "git_mode": "100644",
-          "sha256": "3e2e9f7917d87912ad7f405d05fe1c31860445763bfffb466c5e8d4791ae03f5"
+          "sha256": "d57ec9c9ae0a961dcaa96f9f50a8fc30276cf6e5f59a27a5de094d83d5f040fc"
         },
         {
           "path": "packages/contracts/contracts/libraries/eigenda/lib/contracts/middleware/EphemeralKeyRegistry.sol",
@@ -17061,6 +17091,27 @@
       "source_path": "packages/contracts-bedrock/contracts/libraries/Types.sol",
       "revision_kind": "commit_range",
       "revision": "https://github.com/mantle-xyz/mantle-v2/compare/bb0ff7002520ee936101c4c263ac02a66e7e3c96...e29d360904db5e5ec81888885f7b7250f8255895",
+      "reason": "revision is not a commit"
+    },
+    {
+      "repository": "mantle-xyz/mantle-v2",
+      "source_path": "packages/contracts-bedrock/src/L1/L1CrossDomainMessenger.sol",
+      "revision_kind": "commit_range",
+      "revision": "https://github.com/mantle-xyz/mantle-v2/compare/2a3541c9ef0a641bb853e561e15135afb38aa2e3...8df5df7b871e2a3b8f297221cb860852f343893e",
+      "reason": "revision is not a commit"
+    },
+    {
+      "repository": "mantle-xyz/mantle-v2",
+      "source_path": "packages/contracts-bedrock/src/L2/L2CrossDomainMessenger.sol",
+      "revision_kind": "commit_range",
+      "revision": "https://github.com/mantle-xyz/mantle-v2/compare/2a3541c9ef0a641bb853e561e15135afb38aa2e3...8df5df7b871e2a3b8f297221cb860852f343893e",
+      "reason": "revision is not a commit"
+    },
+    {
+      "repository": "mantle-xyz/mantle-v2",
+      "source_path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol",
+      "revision_kind": "commit_range",
+      "revision": "https://github.com/mantle-xyz/mantle-v2/compare/2a3541c9ef0a641bb853e561e15135afb38aa2e3...8df5df7b871e2a3b8f297221cb860852f343893e",
       "reason": "revision is not a commit"
     },
     {

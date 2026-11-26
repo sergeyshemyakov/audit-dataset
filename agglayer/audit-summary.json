@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "agglayer",
   "reports": [
     {
@@ -7856,6 +7856,114 @@
         }
       ],
       "scopes": []
+    },
+    {
+      "id": "sigmaprime-polygon-pol-token-2023-09",
+      "report_file": "sigma-prime-polygon-pol-token-2023-09.md",
+      "title": "Polygon POL Token Smart Contract Security Assessment (v2.0)",
+      "description": "Sigma Prime time-boxed review of the POL token contracts (DefaultInflationManager, Polygon and PolygonMigration) in the pol-token (formerly indicia) repository at commit 1ea91a1, with retesting at 01b5f3e. Only four Informational issues were raised; OpenZeppelin libraries and dependencies were out of scope.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded",
+      "auditor": "Sigma Prime",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "0xPolygon/pol-token",
+          "url": "https://github.com/0xPolygon/pol-token"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "0xPolygon/pol-token",
+          "paths": {
+            "src/DefaultInflationManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1ea91a1f47a5d40906c9cad033bdee01b9a297f1",
+                    "timestamp": "2023-09-04T20:29:32Z",
+                    "url": "https://github.com/0xPolygon/pol-token/blob/1ea91a1f47a5d40906c9cad033bdee01b9a297f1/src/DefaultInflationManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/Polygon.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1ea91a1f47a5d40906c9cad033bdee01b9a297f1",
+                    "timestamp": "2023-09-04T20:29:32Z",
+                    "url": "https://github.com/0xPolygon/pol-token/blob/1ea91a1f47a5d40906c9cad033bdee01b9a297f1/src/Polygon.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/PolygonMigration.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1ea91a1f47a5d40906c9cad033bdee01b9a297f1",
+                    "timestamp": "2023-09-04T20:29:32Z",
+                    "url": "https://github.com/0xPolygon/pol-token/blob/1ea91a1f47a5d40906c9cad033bdee01b9a297f1/src/PolygonMigration.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "01b5f3e0a5f7b9eb7af742aa8dd9ada2b6ec00cd",
+                    "timestamp": "2023-09-18T08:20:31Z",
+                    "url": "https://github.com/0xPolygon/pol-token/blob/01b5f3e0a5f7b9eb7af742aa8dd9ada2b6ec00cd/src/PolygonMigration.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/DefaultEmissionManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "01b5f3e0a5f7b9eb7af742aa8dd9ada2b6ec00cd",
+                    "timestamp": "2023-09-18T08:20:31Z",
+                    "url": "https://github.com/0xPolygon/pol-token/blob/01b5f3e0a5f7b9eb7af742aa8dd9ada2b6ec00cd/src/DefaultEmissionManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/PolygonEcosystemToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "01b5f3e0a5f7b9eb7af742aa8dd9ada2b6ec00cd",
+                    "timestamp": "2023-09-18T08:20:31Z",
+                    "url": "https://github.com/0xPolygon/pol-token/blob/01b5f3e0a5f7b9eb7af742aa8dd9ada2b6ec00cd/src/PolygonEcosystemToken.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

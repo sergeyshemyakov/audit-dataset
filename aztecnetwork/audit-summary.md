@@ -467,6 +467,21 @@ _Commit dates unavailable: 1 revision(s) have no timestamp._
 | <a href="https://github.com/AztecProtocol/aztec-packages/blob/249bfdc76053f41455e048f182605a871f970cce/barretenberg/cpp/src/barretenberg/stdlib/primitives/logic/logic.cpp"><code>249bfdc76053f41455e048f182605a871f970cce</code></a> | April 3, 2026 | <code>barretenberg/cpp/src/barretenberg/stdlib/primitives/logic/logic.cpp</code> (zk) |
 | <a href="https://github.com/AztecProtocol/aztec-packages/blob/a4837fef0294826c391125686cce671199d055f6/barretenberg/cpp/src/barretenberg/dsl/acir_format/logic_constraint.cpp"><code>a4837fef0294826c391125686cce671199d055f6</code></a> | April 6, 2026 | <code>barretenberg/cpp/src/barretenberg/dsl/acir_format/logic_constraint.cpp</code> (zk) |
 
+## Staker Implementation and TGE Payload Security Review
+
+- Report: [cantina-aztec-staker-implementation-and-tge-payload-2026-01.md](<reports/cantina-aztec-staker-implementation-and-tge-payload-2026-01.md>)
+- Auditor: Cantina
+- Date: 2026-01-22
+- Description: Cantina Managed review (Jan 15-16, 2026) of the ATP staker implementations (ATPNonWithdrawableStaker, ATPWithdrawableStaker, ATPWithdrawableAndClaimableStakerV2) and the TGEPayload governance payload in AztecProtocol/ignition-contracts at commit 3d54af02. The review found two informational issues, both fixed in commit 448103a2.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/AztecProtocol/ignition-contracts"><code>AztecProtocol/ignition-contracts</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/AztecProtocol/ignition-contracts/blob/3d54af02ffc746738cc59fafbe34eb1107fd8b6e/src/staking/ATPNonWithdrawableStaker.sol"><code>3d54af02ffc746738cc59fafbe34eb1107fd8b6e</code></a> | January 15, 2026 | <code>src/staking/ATPNonWithdrawableStaker.sol</code><br><code>src/staking/ATPWithdrawableStaker.sol</code><br><code>src/tge/ATPWithdrawableAndClaimableStakerV2.sol</code><br><code>src/tge/TGEPayload.sol</code> |
+| <a href="https://github.com/AztecProtocol/ignition-contracts/commit/448103a2aa2ed3b79e49344dd3734915fccdf218"><code>448103a2aa2ed3b79e49344dd3734915fccdf218</code></a> | January 20, 2026 | <code>src/staking/ATPNonWithdrawableStaker.sol</code> |
+
 ## Irrelevant reports
 
 ### AZTEC Security Assessment (Trusted Setup Protocol)

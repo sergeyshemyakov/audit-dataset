@@ -24,7 +24,8 @@ interface ILiquidityController is ISemver {
     function minters(address) external view returns (bool);
     function gasPayingTokenName() external view returns (string memory);
     function gasPayingTokenSymbol() external view returns (string memory);
-    function initialize(address _owner, string memory _gasPayingTokenName, string memory _gasPayingTokenSymbol) external;
+    function initialize(address _owner, string memory _gasPayingTokenName, string memory _gasPayingTokenSymbol)
+        external;
 
     function __constructor__() external;
 }

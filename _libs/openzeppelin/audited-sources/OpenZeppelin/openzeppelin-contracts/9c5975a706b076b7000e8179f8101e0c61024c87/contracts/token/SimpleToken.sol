@@ -1,8 +1,6 @@
 pragma solidity ^0.4.8;
 
-
 import "./StandardToken.sol";
-
 
 /*
  * SimpleToken
@@ -12,15 +10,13 @@ import "./StandardToken.sol";
  * as they wish using `transfer` and other `StandardToken` functions.
  */
 contract SimpleToken is StandardToken {
+    string public name = "SimpleToken";
+    string public symbol = "SIM";
+    uint256 public decimals = 18;
+    uint256 public INITIAL_SUPPLY = 10000;
 
-  string public name = "SimpleToken";
-  string public symbol = "SIM";
-  uint public decimals = 18;
-  uint public INITIAL_SUPPLY = 10000;
-  
-  function SimpleToken() {
-    totalSupply = INITIAL_SUPPLY;
-    balances[msg.sender] = INITIAL_SUPPLY;
-  }
-
+    function SimpleToken() {
+        totalSupply = INITIAL_SUPPLY;
+        balances[msg.sender] = INITIAL_SUPPLY;
+    }
 }

@@ -5916,6 +5916,98 @@
         }
       ],
       "scopes": []
+    },
+    {
+      "id": "cantina-staker-implementation-tge-payload-2026-01-22",
+      "report_file": "cantina-aztec-staker-implementation-and-tge-payload-2026-01.md",
+      "title": "Staker Implementation and TGE Payload Security Review",
+      "description": "Cantina Managed review (Jan 15-16, 2026) of the ATP staker implementations (ATPNonWithdrawableStaker, ATPWithdrawableStaker, ATPWithdrawableAndClaimableStakerV2) and the TGEPayload governance payload in AztecProtocol/ignition-contracts at commit 3d54af02. The review found two informational issues, both fixed in commit 448103a2.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Cantina",
+      "report_date": "2026-01-22",
+      "repositories": [
+        {
+          "id": "AztecProtocol/ignition-contracts",
+          "url": "https://github.com/AztecProtocol/ignition-contracts"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "AztecProtocol/ignition-contracts",
+          "paths": {
+            "src/staking/ATPNonWithdrawableStaker.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3d54af02ffc746738cc59fafbe34eb1107fd8b6e",
+                    "timestamp": "2026-01-15T11:13:52Z",
+                    "url": "https://github.com/AztecProtocol/ignition-contracts/blob/3d54af02ffc746738cc59fafbe34eb1107fd8b6e/src/staking/ATPNonWithdrawableStaker.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "448103a2aa2ed3b79e49344dd3734915fccdf218",
+                    "timestamp": "2026-01-20T16:03:25Z",
+                    "url": "https://github.com/AztecProtocol/ignition-contracts/commit/448103a2aa2ed3b79e49344dd3734915fccdf218"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/staking/ATPWithdrawableStaker.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3d54af02ffc746738cc59fafbe34eb1107fd8b6e",
+                    "timestamp": "2026-01-15T11:13:52Z",
+                    "url": "https://github.com/AztecProtocol/ignition-contracts/blob/3d54af02ffc746738cc59fafbe34eb1107fd8b6e/src/staking/ATPWithdrawableStaker.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/tge/ATPWithdrawableAndClaimableStakerV2.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3d54af02ffc746738cc59fafbe34eb1107fd8b6e",
+                    "timestamp": "2026-01-15T11:13:52Z",
+                    "url": "https://github.com/AztecProtocol/ignition-contracts/blob/3d54af02ffc746738cc59fafbe34eb1107fd8b6e/src/tge/ATPWithdrawableAndClaimableStakerV2.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/tge/TGEPayload.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3d54af02ffc746738cc59fafbe34eb1107fd8b6e",
+                    "timestamp": "2026-01-15T11:13:52Z",
+                    "url": "https://github.com/AztecProtocol/ignition-contracts/blob/3d54af02ffc746738cc59fafbe34eb1107fd8b6e/src/tge/TGEPayload.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

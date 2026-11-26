@@ -2,13 +2,13 @@
 
 pragma solidity ^0.8.20;
 
-import {IAccessManager} from "./IAccessManager.sol";
-import {IAccessManaged} from "./IAccessManaged.sol";
 import {Address} from "../../utils/Address.sol";
 import {Context} from "../../utils/Context.sol";
 import {Multicall} from "../../utils/Multicall.sol";
 import {Math} from "../../utils/math/Math.sol";
 import {Time} from "../../utils/types/Time.sol";
+import {IAccessManaged} from "./IAccessManaged.sol";
+import {IAccessManager} from "./IAccessManager.sol";
 
 /**
  * @dev AccessManager is a central contract to store the permissions of a system.
@@ -130,11 +130,12 @@ contract AccessManager is Context, Multicall, IAccessManager {
      * is backward compatible. Some contracts may thus ignore the second return argument. In that case they will fail
      * to identify the indirect workflow, and will consider calls that require a delay to be forbidden.
      */
-    function canCall(
-        address caller,
-        address target,
-        bytes4 selector
-    ) public view virtual returns (bool immediate, uint32 delay) {
+    function canCall(address caller, address target, bytes4 selector)
+        public
+        view
+        virtual
+        returns (bool immediate, uint32 delay)
+    {
         if (isTargetClosed(target)) {
             return (false, 0);
         } else if (caller == address(this)) {
@@ -224,10 +225,12 @@ contract AccessManager is Context, Multicall, IAccessManager {
      * [2] Pending execution delay for the account.
      * [3] Timestamp at which the pending execution delay will become active. 0 means no delay update is scheduled.
      */
-    function getAccess(
-        uint64 roleId,
-        address account
-    ) public view virtual returns (uint48 since, uint32 currentDelay, uint32 pendingDelay, uint48 effect) {
+    function getAccess(uint64 roleId, address account)
+        public
+        view
+        virtual
+        returns (uint48 since, uint32 currentDelay, uint32 pendingDelay, uint48 effect)
+    {
         Access storage access = _roles[roleId].members[account];
 
         since = access.since;
@@ -240,14 +243,16 @@ contract AccessManager is Context, Multicall, IAccessManager {
      * @dev Check if a given account currently had the permission level corresponding to a given role. Note that this
      * permission might be associated with a delay. {getAccess} can provide more details.
      */
-    function hasRole(
-        uint64 roleId,
-        address account
-    ) public view virtual returns (bool isMember, uint32 executionDelay) {
+    function hasRole(uint64 roleId, address account)
+        public
+        view
+        virtual
+        returns (bool isMember, uint32 executionDelay)
+    {
         if (roleId == PUBLIC_ROLE) {
             return (true, 0);
         } else {
-            (uint48 hasRoleSince, uint32 currentDelay, , ) = getAccess(roleId, account);
+            (uint48 hasRoleSince, uint32 currentDelay,,) = getAccess(roleId, account);
             return (hasRoleSince != 0 && hasRoleSince <= Time.timestamp(), currentDelay);
         }
     }
@@ -363,12 +368,11 @@ contract AccessManager is Context, Multicall, IAccessManager {
      *
      * Emits a {RoleGranted} event.
      */
-    function _grantRole(
-        uint64 roleId,
-        address account,
-        uint32 grantDelay,
-        uint32 executionDelay
-    ) internal virtual returns (bool) {
+    function _grantRole(uint64 roleId, address account, uint32 grantDelay, uint32 executionDelay)
+        internal
+        virtual
+        returns (bool)
+    {
         if (roleId == PUBLIC_ROLE) {
             revert AccessManagerLockedRole(roleId);
         }
@@ -382,10 +386,8 @@ contract AccessManager is Context, Multicall, IAccessManager {
         } else {
             // No setback here. Value can be reset by doing revoke + grant, effectively allowing the admin to perform
             // any change to the execution delay within the duration of the role admin delay.
-            (_roles[roleId].members[account].delay, since) = _roles[roleId].members[account].delay.withUpdate(
-                executionDelay,
-                0
-            );
+            (_roles[roleId].members[account].delay, since) =
+                _roles[roleId].members[account].delay.withUpdate(executionDelay, 0);
         }
 
         emit RoleGranted(roleId, account, executionDelay, since, newMember);
@@ -469,11 +471,11 @@ contract AccessManager is Context, Multicall, IAccessManager {
      *
      * Emits a {TargetFunctionRoleUpdated} event per selector.
      */
-    function setTargetFunctionRole(
-        address target,
-        bytes4[] calldata selectors,
-        uint64 roleId
-    ) public virtual onlyAuthorized {
+    function setTargetFunctionRole(address target, bytes4[] calldata selectors, uint64 roleId)
+        public
+        virtual
+        onlyAuthorized
+    {
         for (uint256 i = 0; i < selectors.length; ++i) {
             _setTargetFunctionRole(target, selectors[i], roleId);
         }
@@ -574,11 +576,11 @@ contract AccessManager is Context, Multicall, IAccessManager {
      * this is necessary, a random byte can be appended to `data` to act as a salt that will be ignored by the target
      * contract if it is using standard Solidity ABI encoding.
      */
-    function schedule(
-        address target,
-        bytes calldata data,
-        uint48 when
-    ) public virtual returns (bytes32 operationId, uint32 nonce) {
+    function schedule(address target, bytes calldata data, uint48 when)
+        public
+        virtual
+        returns (bytes32 operationId, uint32 nonce)
+    {
         address caller = _msgSender();
 
         // Fetch restrictions that apply to the caller on the targeted function
@@ -725,8 +727,8 @@ contract AccessManager is Context, Multicall, IAccessManager {
             revert AccessManagerNotScheduled(operationId);
         } else if (caller != msgsender) {
             // calls can only be canceled by the account that scheduled them, a global admin, or by a guardian of the required role.
-            (bool isAdmin, ) = hasRole(ADMIN_ROLE, msgsender);
-            (bool isGuardian, ) = hasRole(getRoleGuardian(getTargetFunctionRole(target, selector)), msgsender);
+            (bool isAdmin,) = hasRole(ADMIN_ROLE, msgsender);
+            (bool isGuardian,) = hasRole(getRoleGuardian(getTargetFunctionRole(target, selector)), msgsender);
             if (!isAdmin && !isGuardian) {
                 revert AccessManagerUnauthorizedCancel(msgsender, caller, target, selector);
             }
@@ -774,7 +776,7 @@ contract AccessManager is Context, Multicall, IAccessManager {
         (bool immediate, uint32 delay) = _canCallSelf(caller, _msgData());
         if (!immediate) {
             if (delay == 0) {
-                (, uint64 requiredRole, ) = _getAdminRestrictions(_msgData());
+                (, uint64 requiredRole,) = _getAdminRestrictions(_msgData());
                 revert AccessManagerUnauthorizedAccount(caller, requiredRole);
             } else {
                 _consumeScheduledOp(hashOperation(caller, address(this), _msgData()));
@@ -790,9 +792,11 @@ contract AccessManager is Context, Multicall, IAccessManager {
      * - uint64: which role is this operation restricted to
      * - uint32: minimum delay to enforce for that operation (on top of the admin's execution delay)
      */
-    function _getAdminRestrictions(
-        bytes calldata data
-    ) private view returns (bool restricted, uint64 roleAdminId, uint32 executionDelay) {
+    function _getAdminRestrictions(bytes calldata data)
+        private
+        view
+        returns (bool restricted, uint64 roleAdminId, uint32 executionDelay)
+    {
         if (data.length < 4) {
             return (false, 0, 0);
         }
@@ -801,20 +805,17 @@ contract AccessManager is Context, Multicall, IAccessManager {
 
         // Restricted to ADMIN with no delay beside any execution delay the caller may have
         if (
-            selector == this.labelRole.selector ||
-            selector == this.setRoleAdmin.selector ||
-            selector == this.setRoleGuardian.selector ||
-            selector == this.setGrantDelay.selector ||
-            selector == this.setTargetAdminDelay.selector
+            selector == this.labelRole.selector || selector == this.setRoleAdmin.selector
+                || selector == this.setRoleGuardian.selector || selector == this.setGrantDelay.selector
+                || selector == this.setTargetAdminDelay.selector
         ) {
             return (true, ADMIN_ROLE, 0);
         }
 
         // Restricted to ADMIN with the admin delay corresponding to the target
         if (
-            selector == this.updateAuthority.selector ||
-            selector == this.setTargetClosed.selector ||
-            selector == this.setTargetFunctionRole.selector
+            selector == this.updateAuthority.selector || selector == this.setTargetClosed.selector
+                || selector == this.setTargetFunctionRole.selector
         ) {
             // First argument is a target.
             address target = abi.decode(data[0x04:0x24], (address));
@@ -843,11 +844,11 @@ contract AccessManager is Context, Multicall, IAccessManager {
      * If immediate is true, the delay can be disregarded and the operation can be immediately executed.
      * If immediate is false, the operation can be executed if and only if delay is greater than 0.
      */
-    function _canCallExtended(
-        address caller,
-        address target,
-        bytes calldata data
-    ) private view returns (bool immediate, uint32 delay) {
+    function _canCallExtended(address caller, address target, bytes calldata data)
+        private
+        view
+        returns (bool immediate, uint32 delay)
+    {
         if (target == address(this)) {
             return _canCallSelf(caller, data);
         } else {

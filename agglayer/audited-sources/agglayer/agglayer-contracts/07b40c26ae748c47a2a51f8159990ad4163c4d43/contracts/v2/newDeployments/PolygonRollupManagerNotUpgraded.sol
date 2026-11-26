@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0
 pragma solidity 0.8.28;
+
 import "../PolygonRollupManager.sol";
 
 /**
@@ -16,21 +17,12 @@ contract PolygonRollupManagerNotUpgraded is PolygonRollupManager {
         IERC20Upgradeable _pol,
         IPolygonZkEVMBridge _bridgeAddress,
         IAggLayerGateway _aggLayerGateway
-    )
-        PolygonRollupManager(
-            _globalExitRootManager,
-            _pol,
-            _bridgeAddress,
-            _aggLayerGateway
-        )
-    {}
+    ) PolygonRollupManager(_globalExitRootManager, _pol, _bridgeAddress, _aggLayerGateway) {}
 
-    function initialize(
-        address trustedAggregator,
-        address admin,
-        address timelock,
-        address emergencyCouncil
-    ) external reinitializer(4) {
+    function initialize(address trustedAggregator, address admin, address timelock, address emergencyCouncil)
+        external
+        reinitializer(4)
+    {
         // Constant deployment variables
         _batchFee = 0.1 ether; // 0.1 Matic
 

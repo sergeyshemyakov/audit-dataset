@@ -15,11 +15,7 @@ interface IAggchainBaseEventsPrevious {
      * @param previousAggchainVKey The previous aggchain verification key.
      * @param newAggchainVKey The new new aggchain verification key.
      */
-    event UpdateAggchainVKey(
-        bytes4 selector,
-        bytes32 previousAggchainVKey,
-        bytes32 newAggchainVKey
-    );
+    event UpdateAggchainVKey(bytes4 selector, bytes32 previousAggchainVKey, bytes32 newAggchainVKey);
     /**
      * @notice Emitted when the admin set the flag useDefaultGateway to true.
      */
@@ -35,10 +31,7 @@ interface IAggchainBaseEventsPrevious {
      * @param currentVKeyManager The current vKeyManager.
      * @param newPendingVKeyManager The new pending vKeyManager.
      */
-    event TransferVKeyManagerRole(
-        address currentVKeyManager,
-        address newPendingVKeyManager
-    );
+    event TransferVKeyManagerRole(address currentVKeyManager, address newPendingVKeyManager);
 
     /**
      * @notice Emitted when the pending vKeyManager accepts the vKeyManager role.
@@ -50,18 +43,12 @@ interface IAggchainBaseEventsPrevious {
     /// @dev Emitted when the aggchainManager starts the two-step transfer role setting a new pending newAggchainManager
     /// @param currentAggchainManager The current pending aggchainManager
     /// @param newPendingAggchainManager The new pending aggchainManager
-    event TransferAggchainManagerRole(
-        address currentAggchainManager,
-        address newPendingAggchainManager
-    );
+    event TransferAggchainManagerRole(address currentAggchainManager, address newPendingAggchainManager);
 
     /// @notice Emitted when the pending aggchainManager accepts the aggchainManager role
     /// @param oldAggchainManager The old aggchainManager
     /// @param newAggchainManager The new aggchainManager
-    event AcceptAggchainManagerRole(
-        address oldAggchainManager,
-        address newAggchainManager
-    );
+    event AcceptAggchainManagerRole(address oldAggchainManager, address newAggchainManager);
 }
 
 interface IAggchainBaseErrorsPrevious {
@@ -103,18 +90,13 @@ interface IAggchainBaseErrorsPrevious {
  * @title IAggchainBase
  * @notice Shared interface for native aggchain implementations.
  */
-interface IAggchainBasePrevious is
-    IAggchainBaseErrorsPrevious,
-    IAggchainBaseEventsPrevious
-{
+interface IAggchainBasePrevious is IAggchainBaseErrorsPrevious, IAggchainBaseEventsPrevious {
     /**
      * @notice Gets aggchain hash.
      * @dev Each chain should properly manage its own aggchain hash.
      * @param aggchainData Custom chain data to build the consensus hash.
      */
-    function getAggchainHash(
-        bytes calldata aggchainData
-    ) external view returns (bytes32);
+    function getAggchainHash(bytes calldata aggchainData) external view returns (bytes32);
 
     /**
      * @notice Callback from the PolygonRollupManager to update the chain's state.

@@ -1,7 +1,112 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "collection": "_libs/sp1",
   "sources": [
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "repository_url": "https://github.com/succinctlabs/sp1-contract-call",
+      "source_path": "contracts/src/ContractCall.sol",
+      "path_kind": "file",
+      "commit": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+      "files": [
+        {
+          "path": "contracts/src/ContractCall.sol",
+          "git_object": "05373b932853fe4cab3a311d088b16c9ffc18ce2",
+          "git_mode": "100644",
+          "sha256": "89475cd7a50f715592fb4d00bbdc4b726275baf4a4dc49b3930581515de4396a"
+        }
+      ]
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "repository_url": "https://github.com/succinctlabs/sp1-contract-call",
+      "source_path": "examples/uniswap/contracts/src/UniswapCall.sol",
+      "path_kind": "file",
+      "commit": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+      "files": [
+        {
+          "path": "examples/uniswap/contracts/src/UniswapCall.sol",
+          "git_object": "528ebd2eb3cf7a4b5d90e73441a14b247c28d883",
+          "git_mode": "100644",
+          "sha256": "bb83397085ca78fd51969f9c783b744d1edaf316035aacfb4941d8f0f4daaed7"
+        }
+      ]
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "repository_url": "https://github.com/succinctlabs/sp1-contract-call",
+      "source_path": "examples/uniswap/contracts/src/UniswapCall.sol",
+      "path_kind": "file",
+      "commit": "7253bba2135f6f4f26f219da5ab2f1e5f4d7b306",
+      "files": [
+        {
+          "path": "examples/uniswap/contracts/src/UniswapCall.sol",
+          "git_object": "9a18dac53a553099fdd7b9bfb6db6442d60a1c4d",
+          "git_mode": "100644",
+          "sha256": "44ae167b28af4b5a69731a6541591e19f34f7fc7f386e59f25d542296704336b"
+        }
+      ]
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "repository_url": "https://github.com/succinctlabs/sp1-contract-call",
+      "source_path": "contracts/src/ContractCall.sol",
+      "path_kind": "file",
+      "commit": "9e2bcb1d50d220ca706cc88abd9df6e0873685f3",
+      "files": [
+        {
+          "path": "contracts/src/ContractCall.sol",
+          "git_object": "da7620411840e35bebc1318d9138dc339b662e3a",
+          "git_mode": "100644",
+          "sha256": "05d947afb403e39426fea1457c7a12a1d39fd8b1b5088c1e80b78bf52d4d8d52"
+        }
+      ]
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "repository_url": "https://github.com/succinctlabs/sp1-contract-call",
+      "source_path": "contracts/src/ContractCall.sol",
+      "path_kind": "file",
+      "commit": "a336a64761be07c7b8bc8f9d42be4078dbd5e23d",
+      "files": [
+        {
+          "path": "contracts/src/ContractCall.sol",
+          "git_object": "b5f40f0ff29819f87f8a983db2dcdde52436d9dd",
+          "git_mode": "100644",
+          "sha256": "254311bbc8c7796daaa4bc1b458453b6794747a44ac3441203e7ba4cc606d2fd"
+        }
+      ]
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "repository_url": "https://github.com/succinctlabs/sp1-contract-call",
+      "source_path": "contracts/src/ContractCall.sol",
+      "path_kind": "file",
+      "commit": "a78ba0a9401d7cce77b24d0692c1ae5d0a80fcca",
+      "files": [
+        {
+          "path": "contracts/src/ContractCall.sol",
+          "git_object": "38e29805033a5882d745cd370a7244bb6bb59fca",
+          "git_mode": "100644",
+          "sha256": "6c744c07ffab82a0651517a3186e5cc5b83be6eb3ba3089a420645ecc719b24c"
+        }
+      ]
+    },
+    {
+      "repository": "succinctlabs/sp1-contracts",
+      "repository_url": "https://github.com/succinctlabs/sp1-contracts",
+      "source_path": "contracts/src/ISP1Verifier.sol",
+      "path_kind": "file",
+      "commit": "1bc0109f368c14352c5b7582630396b64a58a274",
+      "files": [
+        {
+          "path": "contracts/src/ISP1Verifier.sol",
+          "git_object": "21eb13d62dc395e8ef498693db79e8f2210810b3",
+          "git_mode": "100644",
+          "sha256": "5f91ed54d88e95b30227a0fe47fcb893a25d3323afa032588407f2e528e4c0e4"
+        }
+      ]
+    },
     {
       "repository": "succinctlabs/sp1-contracts",
       "repository_url": "https://github.com/succinctlabs/sp1-contracts",
@@ -3260,7 +3365,168 @@
       "revision_kind": "commit",
       "revision": "353904f13ff3dcbdb169d3c9e130d1c823f167c9",
       "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/anchor.rs",
+      "revision_kind": "commit",
+      "revision": "10fcc99a5796aa91f545573ae7524187a8317d62",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/anchor.rs",
+      "revision_kind": "commit",
+      "revision": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/anchor.rs",
+      "revision_kind": "commit",
+      "revision": "8e217896704d4823c28ba901fcac3dfcb69c69eb",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/anchor.rs",
+      "revision_kind": "commit",
+      "revision": "915568939070ba9c8734610d693dd7427556cb2d",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/anchor.rs",
+      "revision_kind": "commit",
+      "revision": "f9ad661ea17e52d0e7c910ebf2282461155c4d3a",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/errors.rs",
+      "revision_kind": "commit",
+      "revision": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/io.rs",
+      "revision_kind": "commit",
+      "revision": "2c3d21d1475482adde43e44b426738a0e1786469",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/io.rs",
+      "revision_kind": "commit",
+      "revision": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/lib.rs",
+      "revision_kind": "commit",
+      "revision": "0774a16c62ef8abb03ecf538399ee80edec45e4a",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/lib.rs",
+      "revision_kind": "commit",
+      "revision": "0984bb900801b9b8c697e842324fea7ff0e41e54",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/lib.rs",
+      "revision_kind": "commit",
+      "revision": "4046754242c66a86499bfc640567a0083b4b1d52",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/lib.rs",
+      "revision_kind": "commit",
+      "revision": "6c99b614c897913aaef4d649b278a81f63df6429",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/lib.rs",
+      "revision_kind": "commit",
+      "revision": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/lib.rs",
+      "revision_kind": "commit",
+      "revision": "804a19abda917febab3d825867f4a762614f534e",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/lib.rs",
+      "revision_kind": "commit",
+      "revision": "a78ba0a9401d7cce77b24d0692c1ae5d0a80fcca",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "crates/client-executor/src/lib.rs",
+      "revision_kind": "commit",
+      "revision": "d163238d8608b8f7172d2d3695973c206219c457",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "succinctlabs/sp1-contract-call",
+      "source_path": "examples/uniswap/client/src/main.rs",
+      "revision_kind": "commit",
+      "revision": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+      "reason": "path kind zk is not fetched"
     }
   ],
-  "unavailable": []
+  "unavailable": [],
+  "imports": {
+    "succinctlabs/sp1-contract-call": {
+      "6ccad760ca2475566b1991503ea59a5edd24d8ba": {
+        "contracts/src/ContractCall.sol": [],
+        "examples/uniswap/contracts/lib/sp1-contracts/contracts/src/ISP1Verifier.sol": [],
+        "examples/uniswap/contracts/src/UniswapCall.sol": [
+          {
+            "import": "@sp1-contracts/ISP1Verifier.sol",
+            "path": "examples/uniswap/contracts/lib/sp1-contracts/contracts/src/ISP1Verifier.sol"
+          },
+          {
+            "import": "@sp1-contract-call/ContractCall.sol",
+            "path": "contracts/src/ContractCall.sol"
+          }
+        ]
+      }
+    }
+  },
+  "trees": {
+    "succinctlabs/sp1-contract-call": {
+      "6ccad760ca2475566b1991503ea59a5edd24d8ba": {
+        "mounts": {
+          "examples/uniswap/contracts/lib/sp1-contracts": {
+            "repository": "succinctlabs/sp1-contracts",
+            "commit": "1bc0109f368c14352c5b7582630396b64a58a274"
+          }
+        },
+        "vendored": [],
+        "packages": {
+          "book": "book"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "succinctlabs/sp1-contracts": {
+      "url": "https://github.com/succinctlabs/sp1-contracts",
+      "commits": {
+        "1bc0109f368c14352c5b7582630396b64a58a274": 1747814198
+      }
+    }
+  }
 }

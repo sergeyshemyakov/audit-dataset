@@ -372,6 +372,21 @@ _Commit dates unavailable: 16 revision(s) have no timestamp._
 | <a href="https://github.com/agglayer/agglayer-contracts/releases/tag/v12.1.0-rc.3"><code>e2a68464f2f34a759731089ed26d2769fce1c2d3</code></a> (tag <code>v12.1.0-rc.3</code>) | September 5, 2025 | <code>contracts/v2/aggchains/AggchainECDSAMultisig.sol</code><br><code>contracts/v2/interfaces/IAggOracleCommittee.sol</code><br><code>contracts/v2/interfaces/IAggchainSigners.sol</code><br><code>contracts/v2/interfaces/IVersion.sol</code><br><code>contracts/v2/lib/BridgeLib.sol</code><br><code>contracts/v2/previousVersions/10.1.0/IBridgeL2SovereignChainsV1010.sol</code><br><code>contracts/v2/previousVersions/10.1.0/IPolygonZkEVMBridgeV2V1010.sol</code><br><code>contracts/v2/previousVersions/10.1.0/PolygonZkEVMBridgeV2V1010.sol</code><br><code>contracts/v2/previousVersions/aggchain/AggchainBasePrevious.sol</code><br><code>contracts/v2/previousVersions/aggchain/AggchainFEPPrevious.sol</code><br><code>contracts/v2/previousVersions/aggchain/AgglayerGatewayPrevious.sol</code><br><code>contracts/v2/previousVersions/aggchain/IAggLayerGatewayPrevious.sol</code><br><code>contracts/v2/previousVersions/aggchain/IAggchainBasePrevious.sol</code><br><code>contracts/v2/sovereignChains/AggOracleCommittee.sol</code><br><code>tools/deployOutpostChain/deployOutpostChain.ts</code> (other) |
 | <a href="https://github.com/agglayer/agglayer-contracts/releases/tag/v12.1.0-rc.4"><code>26c2d38fcd30e1afc289c3927a816873e809ca6b</code></a> (tag <code>v12.1.0-rc.4</code>) | September 24, 2025 | <code>tools/deployOutpostChain/deployOutpostChain.ts</code> (other)<br><code>contracts/AgglayerBridge.sol</code><br><code>contracts/AgglayerGateway.sol</code><br><code>contracts/lib/BridgeLib.sol</code> |
 
+## Polygon POL Token Smart Contract Security Assessment (v2.0)
+
+- Report: [sigma-prime-polygon-pol-token-2023-09.md](<reports/sigma-prime-polygon-pol-token-2023-09.md>)
+- Auditor: Sigma Prime
+- Description: Sigma Prime time-boxed review of the POL token contracts (DefaultInflationManager, Polygon and PolygonMigration) in the pol-token (formerly indicia) repository at commit 1ea91a1, with retesting at 01b5f3e. Only four Informational issues were raised; OpenZeppelin libraries and dependencies were out of scope.
+- Code the report does not list: not mentioned by the report
+- Third-party dependencies: the report says they were not reviewed
+
+### Repository: <a href="https://github.com/0xPolygon/pol-token"><code>0xPolygon/pol-token</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/0xPolygon/pol-token/blob/1ea91a1f47a5d40906c9cad033bdee01b9a297f1/src/DefaultInflationManager.sol"><code>1ea91a1f47a5d40906c9cad033bdee01b9a297f1</code></a> | September 4, 2023 | <code>src/DefaultInflationManager.sol</code><br><code>src/Polygon.sol</code><br><code>src/PolygonMigration.sol</code> |
+| <a href="https://github.com/0xPolygon/pol-token/blob/01b5f3e0a5f7b9eb7af742aa8dd9ada2b6ec00cd/src/PolygonMigration.sol"><code>01b5f3e0a5f7b9eb7af742aa8dd9ada2b6ec00cd</code></a> | September 18, 2023 | <code>src/PolygonMigration.sol</code><br><code>src/DefaultEmissionManager.sol</code><br><code>src/PolygonEcosystemToken.sol</code> |
+
 ## Irrelevant reports
 
 ### Agglayer Exit Tool Security Assessment Report (v2.1)

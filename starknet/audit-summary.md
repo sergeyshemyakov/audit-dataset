@@ -294,6 +294,157 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 | --- | --- | --- |
 | <a href="https://github.com/starkware-libs/starkware-starknet-utils/commit/142ba4fd8525368690969f623c682e33230ce866"><code>142ba4fd8525368690969f623c682e33230ce866</code></a> | April 28, 2025 | <code>packages/utils/src/components/replaceability/errors.cairo</code> (cairo)<br><code>packages/utils/src/components/replaceability/interface.cairo</code> (cairo)<br><code>packages/utils/src/components/replaceability/replaceability.cairo</code> (cairo)<br><code>packages/utils/src/components/roles/errors.cairo</code> (cairo)<br><code>packages/utils/src/components/roles/interface.cairo</code> (cairo)<br><code>packages/utils/src/components/roles/roles.cairo</code> (cairo)<br><code>packages/utils/src/interfaces/identity.cairo</code> (cairo)<br><code>packages/utils/src/iterable_map.cairo</code> (cairo)<br><code>packages/utils/src/trace/errors.cairo</code> (cairo)<br><code>packages/utils/src/trace/trace.cairo</code> (cairo)<br><code>packages/utils/src/types/time/errors.cairo</code> (cairo)<br><code>packages/utils/src/types/time/time.cairo</code> (cairo) |
 
+## Starknet Privacy Contracts Audit
+
+- Report: [openzeppelin-starknet-privacy-contracts-2026-05.md](<reports/openzeppelin-starknet-privacy-contracts-2026-05.md>)
+- Auditor: OpenZeppelin
+- Date: 2026-05-29
+- Description: OpenZeppelin audit of the Starknet Privacy Pool Cairo contract (UTXO-based private ERC-20 transfers for the STRK20 privacy standard) in packages/privacy/src of starknet-privacy at commit c5e2fb5. No critical or high severity issues were reported; two Medium, five Low and four Note findings, with fixes referenced by pull request and commit.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/starkware-libs/starknet-privacy"><code>starkware-libs/starknet-privacy</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/starkware-libs/starknet-privacy/commit/c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba"><code>c5e2fb53812d5a5f2d2dd605fc0bd3ecf28d82ba</code></a> | March 19, 2026 | <code>packages/privacy/src/actions.cairo</code> (cairo)<br><code>packages/privacy/src/errors.cairo</code> (cairo)<br><code>packages/privacy/src/events.cairo</code> (cairo)<br><code>packages/privacy/src/hashes.cairo</code> (cairo)<br><code>packages/privacy/src/interface.cairo</code> (cairo)<br><code>packages/privacy/src/lib.cairo</code> (cairo)<br><code>packages/privacy/src/objects.cairo</code> (cairo)<br><code>packages/privacy/src/privacy.cairo</code> (cairo)<br><code>packages/privacy/src/utils.cairo</code> (cairo) |
+| <a href="https://github.com/starkware-libs/starknet-privacy/commit/e205062dddb63ae2f15591da94403c3e78c2cee7"><code>e205062dddb63ae2f15591da94403c3e78c2cee7</code></a> | April 19, 2026 | <code>packages/privacy/src/actions.cairo</code> (cairo)<br><code>packages/privacy/src/privacy.cairo</code> (cairo) |
+| <a href="https://github.com/starkware-libs/starknet-privacy/commit/b70e518b75e8ddbf484febc35f6c4effdce85ede"><code>b70e518b75e8ddbf484febc35f6c4effdce85ede</code></a> | April 19, 2026 | <code>packages/privacy/src/errors.cairo</code> (cairo)<br><code>packages/privacy/src/utils.cairo</code> (cairo) |
+| <a href="https://github.com/starkware-libs/starknet-privacy/commit/0b17527b22c5260bcb0ad8002dea3965577efb01"><code>0b17527b22c5260bcb0ad8002dea3965577efb01</code></a> | April 19, 2026 | <code>packages/privacy/src/interface.cairo</code> (cairo) |
+| <a href="https://github.com/starkware-libs/starknet-privacy/commit/539f9e1f3ef8f42e139a80ef4915e41262f40d82"><code>539f9e1f3ef8f42e139a80ef4915e41262f40d82</code></a> | April 30, 2026 | <code>packages/privacy/src/errors.cairo</code> (cairo)<br><code>packages/privacy/src/privacy.cairo</code> (cairo) |
+
+## StarkEx v3.0 Smart Contract Audit
+
+- Report: [peckshield-starkware-starkex-v3.0-2021-07.md](<reports/peckshield-starkware-starkex-v3.0-2021-07.md>)
+- Auditor: PeckShield
+- Date: 2021-07-02
+- Description: PeckShield audit of the StarkEx v3.0 Solidity contracts (code reorganization and on-chain vaults) in starkex-contracts at commit 17e6dd3, with fixes checked in at e42fede. Two Low findings were reported and fixed.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/starkware-libs/starkex-contracts"><code>starkware-libs/starkex-contracts</code></a>
+
+_Commit dates unavailable: 1 revision(s) have no timestamp._
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/starkware-libs/starkex-contracts/commit/e42fedeb2d6a262edc7ed5086e4cecddc2df087e"><code>e42fedeb2d6a262edc7ed5086e4cecddc2df087e</code></a> | June 14, 2021 | <code>common-contracts</code> (recursive directory)<br><code>evm-verifier</code> (recursive directory)<br><code>scalable-dex</code> (recursive directory) |
+| <a href="https://github.com/starkware-libs/starkex-contracts/commit/17e6dd3"><code>17e6dd3</code></a> | — | <code>common-contracts</code> (recursive directory)<br><code>evm-verifier</code> (recursive directory)<br><code>scalable-dex</code> (recursive directory) |
+
+## StarkEx v4.0 Smart Contract Audit
+
+- Report: [peckshield-starkware-starkex-v4.0-2021-11.md](<reports/peckshield-starkware-starkex-v4.0-2021-11.md>)
+- Auditor: PeckShield
+- Date: 2021-11-08
+- Description: PeckShield audit of the StarkEx v4.0 Solidity contracts (non-custodial user registration and code reorganization) at commit f03bbd0 of the private starkex2.0-contracts repository, with the post-fix commit 0efa9ce, which is published in starkex-contracts as StarkEx v4.0. One Informational finding was reported and resolved.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/starkware-libs/starkex-contracts"><code>starkware-libs/starkex-contracts</code></a>
+
+_Commit dates unavailable: 1 revision(s) have no timestamp._
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/starkware-libs/starkex-contracts/commit/0efa9ce324b04226de5dcd7a0139b109bca8f074"><code>0efa9ce324b04226de5dcd7a0139b109bca8f074</code></a> | October 14, 2021 | <code>common-contracts</code> (recursive directory)<br><code>evm-verifier</code> (recursive directory)<br><code>scalable-dex</code> (recursive directory) |
+| <a href="https://github.com/starkware-libs/starkex-contracts/commit/f03bbd0"><code>f03bbd0</code></a> | — | <code>common-contracts</code> (recursive directory)<br><code>evm-verifier</code> (recursive directory)<br><code>scalable-dex</code> (recursive directory) |
+
+### Repository: <a href="https://github.com/starkware-libs/starkex2.0-contracts"><code>starkware-libs/starkex2.0-contracts</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| _None recorded_ | — | _None recorded_ |
+
+## StarkEx v4.5 Smart Contract Audit
+
+- Report: [peckshield-starkware-starkex-v4.5-2022-05.md](<reports/peckshield-starkware-starkex-v4.5-2022-05.md>)
+- Auditor: PeckShield
+- Date: 2022-05-15
+- Description: PeckShield audit of the StarkEx v4.5 Solidity contracts at commits 1ab2620 and 90dd00d of the private starkex2.0-contracts repository, with the post-fix commit f4ed79b, which is published in starkex-contracts as StarkEx v4.5. Three low-impact coding-practice findings were reported and resolved or confirmed.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/starkware-libs/starkex-contracts"><code>starkware-libs/starkex-contracts</code></a>
+
+_Commit dates unavailable: 3 revision(s) have no timestamp._
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/starkware-libs/starkex-contracts/commit/f4ed79bb04b56d587618c24312e87d81e4efc56b"><code>f4ed79bb04b56d587618c24312e87d81e4efc56b</code></a> | May 16, 2022 | <code>common-contracts</code> (recursive directory)<br><code>evm-verifier</code> (recursive directory)<br><code>scalable-dex</code> (recursive directory) |
+| <a href="https://github.com/starkware-libs/starkex-contracts/commit/1ab2620"><code>1ab2620</code></a> | — | <code>common-contracts</code> (recursive directory)<br><code>evm-verifier</code> (recursive directory)<br><code>scalable-dex</code> (recursive directory) |
+| <a href="https://github.com/starkware-libs/starkex-contracts/commit/90dd00d"><code>90dd00d</code></a> | — | <code>common-contracts</code> (recursive directory)<br><code>evm-verifier</code> (recursive directory)<br><code>scalable-dex</code> (recursive directory) |
+| <a href="https://github.com/starkware-libs/starkex-contracts/commit/f91c804"><code>f91c804</code></a> | — | <code>scalable-dex</code> (recursive directory) |
+
+### Repository: <a href="https://github.com/starkware-libs/starkex2.0-contracts"><code>starkware-libs/starkex2.0-contracts</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| _None recorded_ | — | _None recorded_ |
+
+## StarkPerpetual v1.0 Smart Contract Audit
+
+- Report: [peckshield-starkware-starkperpetual-v1.0-2021-02.md](<reports/peckshield-starkware-starkperpetual-v1.0-2021-02.md>)
+- Auditor: PeckShield
+- Date: 2021-02-21
+- Description: PeckShield audit of the StarkPerpetual v1.0 Solidity contracts (the perpetual sub-directory and surrounding contracts, excluding the cryptographic proof verifier and its assembly) at commit 2a60039 of the private starkex2.0-contracts repository, with the post-fix commit b2cc6f9, which is published in starkex-contracts as StarkPerpetual v1.0. One Medium, three Low and three Informational findings were reported and fixed.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/starkware-libs/starkex-contracts"><code>starkware-libs/starkex-contracts</code></a>
+
+_Commit dates unavailable: 1 revision(s) have no timestamp._
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/starkware-libs/starkex-contracts/commit/b2cc6f961b85478781b7d517d793638084f6c66a"><code>b2cc6f961b85478781b7d517d793638084f6c66a</code></a> | February 21, 2021 | <code>scalable-dex/contracts/src/perpetual</code> (recursive directory) |
+| <a href="https://github.com/starkware-libs/starkex-contracts/commit/2a60039"><code>2a60039</code></a> | — | <code>scalable-dex/contracts/src/perpetual</code> (recursive directory) |
+
+### Repository: <a href="https://github.com/starkware-libs/starkex2.0-contracts"><code>starkware-libs/starkex2.0-contracts</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| _None recorded_ | — | _None recorded_ |
+
+## StarkWare Perpetual Cairo Audit
+
+- Report: [abdk-starkware-perpetual-cairo-2022-02.md](<reports/abdk-starkware-perpetual-cairo-2022-02.md>)
+- Auditor: ABDK Consulting
+- Date: 2022-02-28
+- Description: ABDK Consulting audit of the StarkPerpetual Cairo program (exchange and perpetual definitions, orders, positions, transactions, batch execution) and the Cairo common library files it uses in stark-perpetual at commit 9327c64, with the fixes reviewed at 0bf87e5. Three Critical and three Major issues were found and are marked fixed.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/starkware-libs/stark-perpetual"><code>starkware-libs/stark-perpetual</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/starkware-libs/stark-perpetual/commit/9327c640e59bd15764833505560478d33aa6a8b1"><code>9327c640e59bd15764833505560478d33aa6a8b1</code></a> | July 25, 2021 | <code>src/services/exchange/cairo/definitions/constants.cairo</code> (cairo)<br><code>src/services/exchange/cairo/order.cairo</code> (cairo)<br><code>src/services/exchange/cairo/signature_message_hashes.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/constants.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/general_config.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/general_config_hash.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/objects.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/perpetual_error_code.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/oracle/oracle_price.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/order/limit_order.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/order/order.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/order/validate_limit_order.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/data_availability.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/forced.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/program_input.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/program_output.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/add_asset.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/check_smaller_holdings.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/funding.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/hash.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/position.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/serialize_change.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/status.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/update_position.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/validate_state_transition.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/state/state.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/batch_config.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/conditional_transfer.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/deleverage.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/deposit.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/execute_limit_order.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/forced_trade.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/forced_withdrawal.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/funding_tick.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/liquidate.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/oracle_prices_tick.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/trade.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/transaction.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/transfer.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/withdrawal.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/execute_batch_utils.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/execute_batch.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/main.cairo</code> (cairo)<br><code>src/starkware/cairo/common/alloc.cairo</code> (cairo)<br><code>src/starkware/cairo/common/cairo_builtins.cairo</code> (cairo)<br><code>src/starkware/cairo/common/dict_access.cairo</code> (cairo)<br><code>src/starkware/cairo/common/dict.cairo</code> (cairo)<br><code>src/starkware/cairo/common/find_element.cairo</code> (cairo)<br><code>src/starkware/cairo/common/hash_chain.cairo</code> (cairo)<br><code>src/starkware/cairo/common/hash_state.cairo</code> (cairo)<br><code>src/starkware/cairo/common/hash.cairo</code> (cairo)<br><code>src/starkware/cairo/common/invoke.cairo</code> (cairo)<br><code>src/starkware/cairo/common/math_cmp.cairo</code> (cairo)<br><code>src/starkware/cairo/common/math.cairo</code> (cairo)<br><code>src/starkware/cairo/common/memcpy.cairo</code> (cairo)<br><code>src/starkware/cairo/common/merkle_multi_update.cairo</code> (cairo)<br><code>src/starkware/cairo/common/merkle_update.cairo</code> (cairo)<br><code>src/starkware/cairo/common/registers.cairo</code> (cairo)<br><code>src/starkware/cairo/common/serialize.cairo</code> (cairo)<br><code>src/starkware/cairo/common/signature.cairo</code> (cairo)<br><code>src/starkware/cairo/common/small_merkle_tree.cairo</code> (cairo)<br><code>src/starkware/cairo/common/squash_dict.cairo</code> (cairo) |
+| <a href="https://github.com/starkware-libs/stark-perpetual/commit/0bf87e5c34bd9171482e45ebe037b52933a21689"><code>0bf87e5c34bd9171482e45ebe037b52933a21689</code></a> | February 9, 2022 | <code>src/services/exchange/cairo/definitions/constants.cairo</code> (cairo)<br><code>src/services/exchange/cairo/order.cairo</code> (cairo)<br><code>src/services/exchange/cairo/signature_message_hashes.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/constants.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/general_config.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/general_config_hash.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/objects.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/perpetual_error_code.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/oracle/oracle_price.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/order/limit_order.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/order/order.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/order/validate_limit_order.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/data_availability.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/forced.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/program_input.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/program_output.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/add_asset.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/check_smaller_holdings.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/funding.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/hash.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/position.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/serialize_change.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/status.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/update_position.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/validate_state_transition.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/state/state.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/batch_config.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/conditional_transfer.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/deleverage.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/deposit.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/execute_limit_order.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/forced_trade.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/forced_withdrawal.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/funding_tick.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/liquidate.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/oracle_prices_tick.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/trade.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/transaction.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/transfer.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/withdrawal.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/execute_batch_utils.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/execute_batch.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/main.cairo</code> (cairo)<br><code>src/starkware/cairo/common/alloc.cairo</code> (cairo)<br><code>src/starkware/cairo/common/cairo_builtins.cairo</code> (cairo)<br><code>src/starkware/cairo/common/dict_access.cairo</code> (cairo)<br><code>src/starkware/cairo/common/dict.cairo</code> (cairo)<br><code>src/starkware/cairo/common/find_element.cairo</code> (cairo)<br><code>src/starkware/cairo/common/hash_chain.cairo</code> (cairo)<br><code>src/starkware/cairo/common/hash_state.cairo</code> (cairo)<br><code>src/starkware/cairo/common/hash.cairo</code> (cairo)<br><code>src/starkware/cairo/common/invoke.cairo</code> (cairo)<br><code>src/starkware/cairo/common/math_cmp.cairo</code> (cairo)<br><code>src/starkware/cairo/common/math.cairo</code> (cairo)<br><code>src/starkware/cairo/common/memcpy.cairo</code> (cairo)<br><code>src/starkware/cairo/common/merkle_multi_update.cairo</code> (cairo)<br><code>src/starkware/cairo/common/merkle_update.cairo</code> (cairo)<br><code>src/starkware/cairo/common/registers.cairo</code> (cairo)<br><code>src/starkware/cairo/common/serialize.cairo</code> (cairo)<br><code>src/starkware/cairo/common/signature.cairo</code> (cairo)<br><code>src/starkware/cairo/common/small_merkle_tree.cairo</code> (cairo)<br><code>src/starkware/cairo/common/squash_dict.cairo</code> (cairo) |
+
+## StarkWare Perpetual V3.1 Cairo Code Audit
+
+- Report: [abdk-starkware-perpetual-v3.1-2023-11.md](<reports/abdk-starkware-perpetual-v3.1-2023-11.md>)
+- Auditor: ABDK Consulting
+- Date: 2023-11-07
+- Description: ABDK Consulting audit of StarkPerpetual v3.1, limited to the diff between commits d1edb22 and eaa2846 of stark-perpetual in the listed Cairo files, with fixes provided in e6189aa. One Major issue was found and is marked fixed.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/starkware-libs/stark-perpetual"><code>starkware-libs/stark-perpetual</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/starkware-libs/stark-perpetual/compare/d1edb2203440b54e71458b10bf0bb646d8597caf...eaa284683deec190407fece98b96546d10f6ad67"><code>d1edb2203440b54e71458b10bf0bb646d8597caf…eaa284683deec190407fece98b96546d10f6ad67</code></a> (commit range) | March 24, 2022 – March 15, 2023 | <code>src/services/exchange/cairo/definitions/constants.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/general_config_hash.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/general_config.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/perpetual_error_code.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/oracle/oracle_price.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/order/order.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/data_availability.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/program_output.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/add_asset.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/update_position.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/deleverage.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/funding_tick.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/liquidate.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/withdrawal.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/main.cairo</code> (cairo) |
+| <a href="https://github.com/starkware-libs/stark-perpetual/commit/e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"><code>e6189aa6aad3e9d9a2f3b61474e7e284e73153f5</code></a> | July 25, 2023 | <code>src/services/exchange/cairo/definitions/constants.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/order/order.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/data_availability.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/withdrawal.cairo</code> (cairo) |
+
+## StarkWare Perpetual V3.2 Cairo Code Audit
+
+- Report: [abdk-starkware-perpetual-v3.2-2023-11.md](<reports/abdk-starkware-perpetual-v3.2-2023-11.md>)
+- Auditor: ABDK Consulting
+- Date: 2023-11-07
+- Description: ABDK Consulting audit of StarkPerpetual v3.2, limited to the diff between commits eaa2846 and e6189aa of stark-perpetual in the listed Cairo files, with fixes provided in 3eb3a26. Two Major issues were found and are marked fixed.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/starkware-libs/stark-perpetual"><code>starkware-libs/stark-perpetual</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/starkware-libs/stark-perpetual/compare/eaa284683deec190407fece98b96546d10f6ad67...e6189aa6aad3e9d9a2f3b61474e7e284e73153f5"><code>eaa284683deec190407fece98b96546d10f6ad67…e6189aa6aad3e9d9a2f3b61474e7e284e73153f5</code></a> (commit range) | March 15, 2023 – July 25, 2023 | <code>src/services/exchange/cairo/definitions/constants.cairo</code> (cairo)<br><code>src/services/exchange/cairo/signature_message_hashes.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/constants.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/general_config_hash.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/general_config.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/order/order.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/data_availability.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/output/forced.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/position/status.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/transactions/withdrawal.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/execute_batch_utils.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/execute_batch.cairo</code> (cairo) |
+| <a href="https://github.com/starkware-libs/stark-perpetual/commit/3eb3a26366f412cf8d0643f65e33d8b2eb5904fc"><code>3eb3a26366f412cf8d0643f65e33d8b2eb5904fc</code></a> | October 9, 2023 | <code>src/services/exchange/cairo/signature_message_hashes.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/definitions/general_config.cairo</code> (cairo)<br><code>src/services/perpetual/cairo/execute_batch_utils.cairo</code> (cairo) |
+
 ## Irrelevant reports
 
 ### Nethermind StarkGate Security Review (Draft)

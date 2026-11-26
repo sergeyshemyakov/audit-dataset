@@ -9,7 +9,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Hashlock Pty Ltd
 - Date: 2026-03-31
 - Description: Third Hashlock manual security audit of the CeloSuperchainConfig.sol contract in celo-org/optimism, which implements Celo&#x27;s two-tier (local plus upstream SuperchainConfig) pause mechanism. Covers the initial audited commit and a fix-review commit; only one Gas and one QA finding were reported, both resolved.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/optimism"><code>celo-org/optimism</code></a>
 
@@ -24,7 +24,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Hashlock Pty Ltd
 - Date: 2026-02-28
 - Description: Second Hashlock review of Celo&#x27;s custom-gas-token (CGT) modifications to the OP Stack contracts in celo-org/optimism, scoped as the diffs op-deployer/v0.4.7...celo-contracts/v4.1.0 and op-deployer/v0.5.2...celo-contracts/v5.0.0 across L1 portal/bridge/messenger/SystemConfig/OPContractsManager contracts, L2 bridge/messenger/L1Block/ETHLiquidity/WETH contracts, and related interfaces and libraries. The report prints the commits 2c50c87 (the first Celo commit of the v4.1.0 branch) and c138180 (the upstream base of the v5.0.0 branch), neither of which holds the audited Celo changes; the audited revisions are the heads of the two branches before the audit, 55317e3 (v4.1.0) and 8d76b55 (v5.0.0), and the fix of the one Medium finding (ETHLockbox misaccounting in OptimismPortal2 with CGT withdrawals, resolved) is f62faa2 / d804482 &quot;Audit fix: CGT vs Lockbox&quot;, which changes OptimismPortal2.sol and SystemConfig.sol. Four QA and one gas finding were also reported; no High/Critical findings.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/optimism"><code>celo-org/optimism</code></a>
 
@@ -41,7 +41,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Nethermind Security
 - Date: 2025-07-25
 - Description: Nethermind security review of the changes in the Celo core-contracts/13 release relative to core-contracts/12, covering 21 Solidity files in the celo-monorepo (governance, election, validators, epoch management, CELO token and related interfaces). Fixes were verified at final commit 89fa8f26; no Critical/High/Medium findings were reported.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -56,7 +56,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Nethermind Security
 - Date: 2025-07-01
 - Description: Nethermind security review of the Celo fork of Optimism op-contracts v2.0.0 and v3.0.0, covering only the diffs that re-introduce the Custom Gas Token (CELO as native gas token) feature. The review found no issues of any severity.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/optimism"><code>celo-org/optimism</code></a>
 
@@ -71,7 +71,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Trail of Bits
 - Date: 2024-12-19
 - Description: Trail of Bits reviewed cLabs&#x27; Celo L2 (an OP Stack fork) at celo-monorepo 89591e1 plus PR #11261, op-geth c6d7b55, and optimism 50977c3, covering token duality, alternative fee currencies, the release/core-contracts/11-to-12 smart contract diff with a comprehensive review of EpochManager and CeloUnreleasedTreasury, the L1-to-L2 data migration tooling, and alt-DA batcher support. The report found no High findings (2 Medium) and includes a December 2024 fix review of seven PRs resolving eight of ten issues.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -105,7 +105,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Immunefi (audit competition)
 - Date: 2024-12-06
 - Description: Summary of the Immunefi audit competition (13 Nov - 6 Dec 2024) on Celo&#x27;s smart contracts (staking and multisig architecture, 5,253 nSLOC) plus selected celo-org/optimism Go tooling, which yielded 3 critical, 3 high, 1 low/medium and 1 insight reports. Only the top three reports are detailed, targeting LockedGold.sol and EpochManager.sol in celo-monorepo and check-derivation/main.go in celo-org/optimism.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/optimism"><code>celo-org/optimism</code></a>
 
@@ -125,7 +125,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Hexens
 - Date: 2024-04-01
 - Description: Hexens reviewed the smart contract changes introduced by several pull requests to the celo-org/staked-celo repository (accounting fixes and new pausability functionality), scoped at tree commit 32c0e187 of the repository. Fixes were verified at commit c3b7fef0; one High finding (double voting via inconsistent proposal expiration in Vote.sol) was identified and fixed.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/staked-celo"><code>celo-org/staked-celo</code></a>
 
@@ -140,7 +140,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Trail of Bits
 - Date: 2024-02-21
 - Description: Trail of Bits reviewed the differential changes (PR diffs) of Core Contracts Release 11 in celo-monorepo, focusing on the SortedOracles equivalent-tokens upgrade and the new FeeCurrencyAdapter, plus smaller changes to GasPriceMinimum, Governance and LockedGold. A fix review of the remediation PRs was performed on February 21, 2024.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -165,7 +165,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Hexens
 - Date: 2023-07-14
 - Description: Hexens reviewed the cLabs celo-monorepo pull requests bundled for Contract Release 10 (issue #10375), chiefly the Governance/LockedGold vote-delegation changes, the Ultra Green Celo FeeHandler contracts and the GasPriceMinimum basefee update, plus a January 2026 review of the PR #11617 delegation fix. The audit reported 8 Critical and 2 High findings, all fixed or acknowledged and validated by Hexens.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -191,7 +191,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Verilog Solutions
 - Date: 2023-03-27
 - Description: Verilog Solutions reviewed nine pull requests (#72, #74, #75, #80, #82, #88, #93, #97, #120) to the celo-org/staked-celo liquid staking contracts, covering validator deprecation and health checks, governance voting for stCELO holders, storage compatibility, support for more than 10 validator groups, and default/specific group voting strategies. The engagement was a PR-diff review; no High or Medium findings were reported (one Low and five Informational, all resolved in PRs #119 and #122).
-- Imports of fully audited files: not audited
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/celo-org/staked-celo"><code>celo-org/staked-celo</code></a>
 
@@ -213,7 +213,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Verilog Solutions
 - Date: 2023-03-09
 - Description: Verilog Solutions reviewed 11 pull requests to the Celo core protocol contracts in celo-monorepo, covering governance voting changes, election voting for more than 10 groups, ReleaseGold withdrawals, CELO token burn, read-only Attestations, fee burning and proxy/deployer housekeeping. The audit is a diff-based review of the PR changes; no High findings were reported and the two Medium findings were resolved in follow-up PRs.
-- Imports of fully audited files: not audited
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -243,7 +243,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Verilog Solutions
 - Date: 2022-09-20
 - Description: Verilog Solutions audited the OdisPayments contract, its interface and proxy introduced in celo-monorepo PR #9740, which lets users pay cUSD for ODIS quota. The review found no High findings, one acknowledged Medium (locked funds) and one Informational issue resolved via a follow-up commit.
-- Imports of fully audited files: not audited
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -258,7 +258,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Hacken OÜ
 - Date: 2022-07-29
 - Description: Hacken reviewed the Celo ASv2 federated attestation and escrow contracts (FederatedAttestations, Escrow) together with their common helper contracts in celo-monorepo packages/protocol, with an initial review at commit d3322f4 and a second review of fixes at commit c1bd057. One High finding (Escrow withdrawals after expiry) was reported and fixed; remaining issues were Medium/Low.
-- Imports of fully audited files: not audited
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -273,7 +273,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: OpenZeppelin
 - Date: 2022-06-16
 - Description: OpenZeppelin reviewed all changes to production Solidity files in celo-monorepo PRs 9041, 8993 and 8334, covering the new cREAL (Brazilian Real) stable token contracts, validator payment delegation in Accounts/Validators, and Exchange initialization without a stable token address. No critical or high severity issues were found; one Medium issue was fixed in PR 9283.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -294,7 +294,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: OpenZeppelin
 - Date: 2022-06-16
 - Description: OpenZeppelin reviewed the production Solidity changes in celo-monorepo PRs #9252 (Exchange.setSpread bounds check), #9367 (Reserve.addToken oracle check removal) and #9369 (LockedGold.getPendingWithdrawal), which together with Part I form Celo&#x27;s Release 7. Only Low and informational issues were found; fixes were verified in follow-up PRs.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -312,7 +312,8 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: FTI Consulting
 - Date: 2022-05-04
 - Description: Static analysis and manual review of the Staked Celo smart contracts (contracts directory) on master plus two unmerged branches (rebasing wrapper token and voting limit), delivered April 21, 2022. A reassessment of master after the branches were merged was delivered May 4, 2022 and re-checked the status of the original findings.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
+- Third-party dependencies: the report says they were not reviewed
 
 ### Repository: <a href="https://github.com/celo-org/staked-celo"><code>celo-org/staked-celo</code></a>
 
@@ -331,7 +332,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2022-02-23
 - Description: Diff audit by OpenZeppelin of the changes in pull requests #8300, #8349, #8360, #8475, #8750, #8751, #8831 and #8854 to Celo&#x27;s core protocol contracts and upgrade deployment scripts planned for Core Contracts Release 6. No critical or high severity issues were found; four low-severity findings were reported and fixed.
-- Imports of fully audited files: not audited
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -362,7 +363,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2021-08-27
 - Description: Diff audit of the Celo core contract changes introduced in celo-monorepo pull requests #8129 (GrandaMento stability mechanism and supporting Reserve/StableToken/Registry changes), #7837 (UsingRegistryV2) and #8060 (Validators bugfix). Only production Solidity files within those PR diffs were in scope.
-- Imports of fully audited files: not audited
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -379,7 +380,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2021-05-24
 - Description: OpenZeppelin reviewed the diff of Celo core contracts between tags celo-core-contracts-v4.post-audit and celo-core-contracts-v5.pre-audit, covering generalized signer authorizations, InitializableV2, proxy clone factory, identity proxies, and cGLD-to-CELO renames. Fixes were verified at tag celo-core-contracts-v5.post-audit.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -407,7 +408,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2021-02-05
 - Description: OpenZeppelin&#x27;s multi-phase audit of the Celo core smart contracts in celo-monorepo/packages/protocol/contracts: a full review for mainnet (phases 1-2, Jan-Mar 2020) followed by diff audits of Releases 1-3 (2020-2021), including release/verification scripts in packages/protocol/scripts and lib. Node software, VM implementation, oracles, tests and mock contracts were out of scope.
-- Imports of fully audited files: not audited
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -517,7 +518,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Report: [Certora - Celo Governance Formal Verification.md](<reports/Certora - Celo Governance Formal Verification.md>)
 - Auditor: Certora
 - Description: Certora Prover formal verification of cLabs-provided invariants for Celo governance contracts (BondedDeposits/Accounts/LockedGold, Election, ReleaseGold, linked-list libraries) plus ERC20-spec checks of StableToken, integrated into CI across two phases. Three High-severity bugs were found and fixed before release; the report lists only the latest monitored commits per phase.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
 
@@ -525,6 +526,21 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 | --- | --- | --- |
 | <a href="https://github.com/celo-org/celo-monorepo/blob/9d2ec0d9399a6959565062f57efa037d03fd4fbc"><code>9d2ec0d9399a6959565062f57efa037d03fd4fbc</code></a> | July 30, 2019 | <code>packages/protocol/contracts/governance/AddressLinkedList.sol</code><br><code>packages/protocol/contracts/governance/AddressSortedLinkedList.sol</code><br><code>packages/protocol/contracts/governance/BondedDeposits.sol</code><br><code>packages/protocol/contracts/governance/IntegerSortedLinkedList.sol</code><br><code>packages/protocol/contracts/governance/LinkedList.sol</code><br><code>packages/protocol/contracts/governance/SortedLinkedList.sol</code> |
 | <a href="https://github.com/celo-org/celo-monorepo/blob/a46ce55ebd3867fa69290bf3be040846d433525d"><code>a46ce55ebd3867fa69290bf3be040846d433525d</code></a> | April 19, 2020 | <code>packages/protocol/contracts/common/Accounts.sol</code><br><code>packages/protocol/contracts/common/FixidityLib.sol</code><br><code>packages/protocol/contracts/common/linkedlists/AddressLinkedList.sol</code><br><code>packages/protocol/contracts/common/linkedlists/AddressSortedLinkedList.sol</code><br><code>packages/protocol/contracts/common/linkedlists/IntegerSortedLinkedList.sol</code><br><code>packages/protocol/contracts/common/linkedlists/LinkedList.sol</code><br><code>packages/protocol/contracts/common/linkedlists/SortedLinkedList.sol</code><br><code>packages/protocol/contracts/governance/Election.sol</code><br><code>packages/protocol/contracts/governance/LockedGold.sol</code><br><code>packages/protocol/contracts/governance/ReleaseGold.sol</code><br><code>packages/protocol/contracts/stability/StableToken.sol</code> |
+
+## Celo Smart Contract Audit Report (Staked CELO)
+
+- Report: [hashlock-celo-staked-celo.md](<reports/hashlock-celo-staked-celo.md>)
+- Auditor: Hashlock Pty Ltd
+- Date: 2025-10-31
+- Description: Hashlock manual security audit (October 2025) of seven Staked CELO contracts (Account, DefaultStrategy, GroupHealth, Managed, Manager, Pausable, SpecificGroupStrategy) at commit a3c350a, with a fix review at commit 9c85724. One Medium, three Low, one Gas and four QA findings were reported, all resolved or acknowledged; no High findings.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/celo-org/staked-celo"><code>celo-org/staked-celo</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/celo-org/staked-celo/blob/a3c350a23ed3aade246a2bb0a93ec53a7607a5be/contracts/Account.sol"><code>a3c350a23ed3aade246a2bb0a93ec53a7607a5be</code></a> | November 6, 2024 | <code>contracts/Account.sol</code><br><code>contracts/DefaultStrategy.sol</code><br><code>contracts/GroupHealth.sol</code><br><code>contracts/Managed.sol</code><br><code>contracts/Manager.sol</code><br><code>contracts/Pausable.sol</code><br><code>contracts/SpecificGroupStrategy.sol</code> |
+| <a href="https://github.com/celo-org/staked-celo/blob/9c85724899f1f0185d9d57bbd8e602e1b6a7f710/contracts/Account.sol"><code>9c85724899f1f0185d9d57bbd8e602e1b6a7f710</code></a> | December 15, 2025 | <code>contracts/Account.sol</code><br><code>contracts/DefaultStrategy.sol</code><br><code>contracts/GroupHealth.sol</code><br><code>contracts/Managed.sol</code><br><code>contracts/Manager.sol</code><br><code>contracts/SpecificGroupStrategy.sol</code> |
 
 ## Irrelevant reports
 

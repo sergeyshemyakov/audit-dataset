@@ -4,8 +4,9 @@ pragma solidity ^0.8.13;
 
 import "../AccessControl.sol";
 import "../AccessControlDefaultAdminRules.sol";
-import "./IAuthority.sol";
+
 import "./AccessManaged.sol";
+import "./IAuthority.sol";
 
 interface IAccessManager is IAuthority, IAccessControlDefaultAdminRules {
     enum AccessMode {
@@ -96,10 +97,9 @@ contract AccessManager is IAccessManager, AccessControlDefaultAdminRules {
     /**
      * @dev Initializes an AccessManager with initial default admin and transfer delay.
      */
-    constructor(
-        uint48 initialDefaultAdminDelay,
-        address initialDefaultAdmin
-    ) AccessControlDefaultAdminRules(initialDefaultAdminDelay, initialDefaultAdmin) {
+    constructor(uint48 initialDefaultAdminDelay, address initialDefaultAdmin)
+        AccessControlDefaultAdminRules(initialDefaultAdminDelay, initialDefaultAdmin)
+    {
         _createGroup(_GROUP_PUBLIC, "public");
     }
 
@@ -195,12 +195,11 @@ contract AccessManager is IAccessManager, AccessControlDefaultAdminRules {
      * @dev Changes whether a group is allowed to call a function of a contract, according to the `allowed` argument.
      * The caller must be the default admin.
      */
-    function setFunctionAllowedGroup(
-        address target,
-        bytes4[] calldata selectors,
-        uint8 group,
-        bool allowed
-    ) public virtual onlyRole(DEFAULT_ADMIN_ROLE) {
+    function setFunctionAllowedGroup(address target, bytes4[] calldata selectors, uint8 group, bool allowed)
+        public
+        virtual
+        onlyRole(DEFAULT_ADMIN_ROLE)
+    {
         for (uint256 i = 0; i < selectors.length; i++) {
             bytes4 selector = selectors[i];
             _allowedGroups[target][selector] = _withUpdatedGroup(_allowedGroups[target][selector], group, allowed);
@@ -242,10 +241,11 @@ contract AccessManager is IAccessManager, AccessControlDefaultAdminRules {
     /**
      * @dev Transfers a target contract onto a new authority. The caller must be the default admin.
      */
-    function transferContractAuthority(
-        address target,
-        address newAuthority
-    ) public virtual onlyRole(DEFAULT_ADMIN_ROLE) {
+    function transferContractAuthority(address target, address newAuthority)
+        public
+        virtual
+        onlyRole(DEFAULT_ADMIN_ROLE)
+    {
         AccessManaged(target).setAuthority(IAuthority(newAuthority));
     }
 

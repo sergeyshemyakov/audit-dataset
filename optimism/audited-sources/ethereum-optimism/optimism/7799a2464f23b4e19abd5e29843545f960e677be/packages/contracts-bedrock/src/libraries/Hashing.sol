@@ -2,6 +2,7 @@
 pragma solidity ^0.8.0;
 
 // Libraries
+
 import {Encoding} from "src/libraries/Encoding.sol";
 import {Types} from "src/libraries/Types.sol";
 

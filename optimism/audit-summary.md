@@ -989,6 +989,21 @@ _Commit dates unavailable: 1 revision(s) have no timestamp._
 | <a href="https://github.com/ethereum-optimism/optimism/commit/ef695a353f8fd71ad03220a7b9e20f05d5c1715f"><code>ef695a353f8fd71ad03220a7b9e20f05d5c1715f</code></a> | August 13, 2026 | <code>packages/contracts-bedrock/src/L1/OPContractsManagerStandardValidator.sol</code><br><code>packages/contracts-bedrock/src/L1/opcm/StandardValidatorUtils.sol</code> |
 | <a href="https://github.com/ethereum-optimism/optimism/commit/44eb9547baef1331df04b826a15ca0e05ddedc1f"><code>44eb9547baef1331df04b826a15ca0e05ddedc1f</code></a> | August 13, 2026 | <code>packages/contracts-bedrock/src/dispute/SuperPermissionedDisputeGame.sol</code> |
 
+## Optimism Upgrade 21 Security Review
+
+- Report: [cantina-optimism-upgrade-21-2026-11.md](<reports/cantina-optimism-upgrade-21-2026-11.md>)
+- Auditor: Cantina
+- Date: 2026-11-16
+- Description: Cantina Managed review of the Upgrade 21 L1 contract changes at commit 8fdb2775, covering OptimismPortal2, ETHLockbox, the cross-domain messengers, SystemConfig, SuperchainConfig, AnchorStateRegistry, DelayedWETH, OPContractsManagerV2 with its migrator, validators and utilities, and related interfaces. The review found 19 Low and 15 Informational issues and no Critical, High or Medium findings; two Informational fixes were made.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/ethereum-optimism/optimism"><code>ethereum-optimism/optimism</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/ethereum-optimism/optimism/commit/8fdb2775612f23a7d51bde6c1f4961faf7e0dd7b"><code>8fdb2775612f23a7d51bde6c1f4961faf7e0dd7b</code></a> | October 13, 2026 | <code>packages/contracts-bedrock/interfaces/dispute/IAnchorStateRegistry.sol</code><br><code>packages/contracts-bedrock/interfaces/dispute/IDelayedWETH.sol</code><br><code>packages/contracts-bedrock/interfaces/L1/IETHLockbox.sol</code><br><code>packages/contracts-bedrock/interfaces/L1/IL1CrossDomainMessenger.sol</code><br><code>packages/contracts-bedrock/interfaces/L1/IOptimismPortal2.sol</code><br><code>packages/contracts-bedrock/interfaces/L1/ISuperchainConfig.sol</code><br><code>packages/contracts-bedrock/interfaces/L1/opcm/IOPContractsManagerMigrationValidator.sol</code><br><code>packages/contracts-bedrock/interfaces/L1/opcm/IOPContractsManagerMigrator.sol</code><br><code>packages/contracts-bedrock/interfaces/L1/opcm/IOPContractsManagerUtils.sol</code><br><code>packages/contracts-bedrock/interfaces/L1/opcm/IOPContractsManagerV2.sol</code><br><code>packages/contracts-bedrock/interfaces/universal/ICrossDomainMessenger.sol</code><br><code>packages/contracts-bedrock/src/dispute/AnchorStateRegistry.sol</code><br><code>packages/contracts-bedrock/src/dispute/DelayedWETH.sol</code><br><code>packages/contracts-bedrock/src/dispute/lib/Types.sol</code><br><code>packages/contracts-bedrock/src/L1/ETHLockbox.sol</code><br><code>packages/contracts-bedrock/src/L1/L1CrossDomainMessenger.sol</code><br><code>packages/contracts-bedrock/src/L1/OPContractsManagerStandardValidator.sol</code><br><code>packages/contracts-bedrock/src/L1/OptimismPortal2.sol</code><br><code>packages/contracts-bedrock/src/L1/SuperchainConfig.sol</code><br><code>packages/contracts-bedrock/src/L1/SystemConfig.sol</code><br><code>packages/contracts-bedrock/src/L1/opcm/OPContractsManagerMigrationValidator.sol</code><br><code>packages/contracts-bedrock/src/L1/opcm/OPContractsManagerMigrator.sol</code><br><code>packages/contracts-bedrock/src/L1/opcm/OPContractsManagerUtils.sol</code><br><code>packages/contracts-bedrock/src/L1/opcm/OPContractsManagerUtilsCaller.sol</code><br><code>packages/contracts-bedrock/src/L1/opcm/OPContractsManagerV2.sol</code><br><code>packages/contracts-bedrock/src/L1/opcm/StandardValidatorUtils.sol</code><br><code>packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol</code> |
+| <a href="https://github.com/ethereum-optimism/optimism/commit/378ee24c9ca2e850fdf58154dd80a907877e98df"><code>378ee24c9ca2e850fdf58154dd80a907877e98df</code></a> | October 28, 2026 | <code>packages/contracts-bedrock/src/L1/OptimismPortal2.sol</code> |
+
 ## Irrelevant reports
 
 ### Optimism Bedrock Security Assessment Report

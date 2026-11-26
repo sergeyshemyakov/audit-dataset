@@ -2,24 +2,21 @@
 
 pragma solidity 0.8.15;
 
-import "./lib/DepositContract.sol";
-import "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol";
-import "./lib/TokenWrapped.sol";
-import "./interfaces/IPolygonZkEVMGlobalExitRoot.sol";
 import "./interfaces/IBridgeMessageReceiver.sol";
 import "./interfaces/IPolygonZkEVMBridge.sol";
-import "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
+import "./interfaces/IPolygonZkEVMGlobalExitRoot.sol";
+import "./lib/DepositContract.sol";
+
 import "./lib/EmergencyManager.sol";
+import "./lib/TokenWrapped.sol";
+import "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
+import "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol";
 
 /**
  * PolygonZkEVMBridge that will be deployed on both networks Ethereum and Polygon zkEVM
  * Contract responsible to manage the token interactions with other networks
  */
-contract PolygonZkEVMBridge is
-    DepositContract,
-    EmergencyManager,
-    IPolygonZkEVMBridge
-{
+contract PolygonZkEVMBridge is DepositContract, EmergencyManager, IPolygonZkEVMBridge {
     using SafeERC20Upgradeable for IERC20Upgradeable;
 
     // Wrapped Token information struct
@@ -77,10 +74,7 @@ contract PolygonZkEVMBridge is
     }
 
     modifier onlyPolygonZkEVM() {
-        require(
-            polygonZkEVMaddress == msg.sender,
-            "PolygonZkEVM::onlyPolygonZkEVM: only PolygonZkEVM contract"
-        );
+        require(polygonZkEVMaddress == msg.sender, "PolygonZkEVM::onlyPolygonZkEVM: only PolygonZkEVM contract");
         _;
     }
 
@@ -102,21 +96,14 @@ contract PolygonZkEVMBridge is
      * @dev Emitted when a claim is done from another network
      */
     event ClaimEvent(
-        uint32 index,
-        uint32 originNetwork,
-        address originAddress,
-        address destinationAddress,
-        uint256 amount
+        uint32 index, uint32 originNetwork, address originAddress, address destinationAddress, uint256 amount
     );
 
     /**
      * @dev Emitted when a new wrapped token is created
      */
     event NewWrappedToken(
-        uint32 originNetwork,
-        address originTokenAddress,
-        address wrappedTokenAddress,
-        bytes metadata
+        uint32 originNetwork, address originTokenAddress, address wrappedTokenAddress, bytes metadata
     );
 
     /**
@@ -134,10 +121,7 @@ contract PolygonZkEVMBridge is
         uint256 amount,
         bytes calldata permitData
     ) public payable virtual ifNotEmergencyState {
-        require(
-            destinationNetwork != networkID,
-            "PolygonZkEVMBridge::bridgeAsset: Destination cannot be itself"
-        );
+        require(destinationNetwork != networkID, "PolygonZkEVMBridge::bridgeAsset: Destination cannot be itself");
 
         address originTokenAddress;
         uint32 originNetwork;
@@ -145,10 +129,7 @@ contract PolygonZkEVMBridge is
 
         if (token == address(0)) {
             // Ether transfer
-            require(
-                msg.value == amount,
-                "PolygonZkEVMBridge::bridgeAsset: Amount does not match message.value"
-            );
+            require(msg.value == amount, "PolygonZkEVMBridge::bridgeAsset: Amount does not match message.value");
 
             // Ether is treated as ether from mainnet
             originNetwork = MAINNET_NETWORK_ID;
@@ -169,11 +150,7 @@ contract PolygonZkEVMBridge is
                     _permit(token, amount, permitData);
                 }
                 // The token is from this network.
-                IERC20Upgradeable(token).safeTransferFrom(
-                    msg.sender,
-                    address(this),
-                    amount
-                );
+                IERC20Upgradeable(token).safeTransferFrom(msg.sender, address(this), amount);
 
                 originTokenAddress = token;
                 originNetwork = networkID;
@@ -220,15 +197,12 @@ contract PolygonZkEVMBridge is
      * @param destinationAddress Address destination
      * @param metadata Message metadata
      */
-    function bridgeMessage(
-        uint32 destinationNetwork,
-        address destinationAddress,
-        bytes calldata metadata
-    ) external payable ifNotEmergencyState {
-        require(
-            destinationNetwork != networkID,
-            "PolygonZkEVMBridge::bridgeMessage: Destination cannot be itself"
-        );
+    function bridgeMessage(uint32 destinationNetwork, address destinationAddress, bytes calldata metadata)
+        external
+        payable
+        ifNotEmergencyState
+    {
+        require(destinationNetwork != networkID, "PolygonZkEVMBridge::bridgeMessage: Destination cannot be itself");
 
         emit BridgeEvent(
             LEAF_TYPE_MESSAGE,
@@ -301,60 +275,37 @@ contract PolygonZkEVMBridge is
         if (originTokenAddress == address(0)) {
             // Transfer ether
             /* solhint-disable avoid-low-level-calls */
-            (bool success, ) = destinationAddress.call{value: amount}(
-                new bytes(0)
-            );
-            require(
-                success,
-                "PolygonZkEVMBridge::claimAsset: Ether transfer failed"
-            );
+            (bool success,) = destinationAddress.call{value: amount}(new bytes(0));
+            require(success, "PolygonZkEVMBridge::claimAsset: Ether transfer failed");
         } else {
             // Transfer tokens
             if (originNetwork == networkID) {
                 // The token is an ERC20 from this network
-                IERC20Upgradeable(originTokenAddress).safeTransfer(
-                    destinationAddress,
-                    amount
-                );
+                IERC20Upgradeable(originTokenAddress).safeTransfer(destinationAddress, amount);
             } else {
                 // The tokens is not from this network
                 // Create a wrapper for the token if not exist yet
-                bytes32 tokenInfoHash = keccak256(
-                    abi.encodePacked(originNetwork, originTokenAddress)
-                );
+                bytes32 tokenInfoHash = keccak256(abi.encodePacked(originNetwork, originTokenAddress));
                 address wrappedToken = tokenInfoToWrappedToken[tokenInfoHash];
 
                 if (wrappedToken == address(0)) {
                     // Get ERC20 metadata
-                    (
-                        string memory name,
-                        string memory symbol,
-                        uint8 decimals
-                    ) = abi.decode(metadata, (string, string, uint8));
+                    (string memory name, string memory symbol, uint8 decimals) =
+                        abi.decode(metadata, (string, string, uint8));
 
                     // Create a new wrapped erc20 using create2
-                    TokenWrapped newWrappedToken = (new TokenWrapped){
-                        salt: tokenInfoHash
-                    }(name, symbol, decimals);
+                    TokenWrapped newWrappedToken = (new TokenWrapped){salt: tokenInfoHash}(name, symbol, decimals);
 
                     // Mint tokens for the destination address
                     newWrappedToken.mint(destinationAddress, amount);
 
                     // Create mappings
-                    tokenInfoToWrappedToken[tokenInfoHash] = address(
-                        newWrappedToken
-                    );
+                    tokenInfoToWrappedToken[tokenInfoHash] = address(newWrappedToken);
 
-                    wrappedTokenToTokenInfo[
-                        address(newWrappedToken)
-                    ] = TokenInformation(originNetwork, originTokenAddress);
+                    wrappedTokenToTokenInfo[address(newWrappedToken)] =
+                        TokenInformation(originNetwork, originTokenAddress);
 
-                    emit NewWrappedToken(
-                        originNetwork,
-                        originTokenAddress,
-                        address(newWrappedToken),
-                        metadata
-                    );
+                    emit NewWrappedToken(originNetwork, originTokenAddress, address(newWrappedToken), metadata);
                 } else {
                     // Use the existing wrapped erc20
                     TokenWrapped(wrappedToken).mint(destinationAddress, amount);
@@ -362,13 +313,7 @@ contract PolygonZkEVMBridge is
             }
         }
 
-        emit ClaimEvent(
-            index,
-            originNetwork,
-            originTokenAddress,
-            destinationAddress,
-            amount
-        );
+        emit ClaimEvent(index, originNetwork, originTokenAddress, destinationAddress, amount);
     }
 
     /**
@@ -414,21 +359,12 @@ contract PolygonZkEVMBridge is
         // Execute message
         // Transfer ether
         /* solhint-disable avoid-low-level-calls */
-        (bool success, ) = destinationAddress.call{value: amount}(
-            abi.encodeCall(
-                IBridgeMessageReceiver.onMessageReceived,
-                (originAddress, originNetwork, metadata)
-            )
+        (bool success,) = destinationAddress.call{value: amount}(
+            abi.encodeCall(IBridgeMessageReceiver.onMessageReceived, (originAddress, originNetwork, metadata))
         );
         require(success, "PolygonZkEVMBridge::claimMessage: Message failed");
 
-        emit ClaimEvent(
-            index,
-            originNetwork,
-            originAddress,
-            destinationAddress,
-            amount
-        );
+        emit ClaimEvent(index, originNetwork, originAddress, destinationAddress, amount);
     }
 
     /**
@@ -449,21 +385,14 @@ contract PolygonZkEVMBridge is
         string calldata symbol,
         uint8 decimals
     ) external view returns (address) {
-        bytes32 salt = keccak256(
-            abi.encodePacked(originNetwork, originTokenAddress)
-        );
+        bytes32 salt = keccak256(abi.encodePacked(originNetwork, originTokenAddress));
 
         bytes32 hashCreate2 = keccak256(
             abi.encodePacked(
                 bytes1(0xff),
                 address(this),
                 salt,
-                keccak256(
-                    abi.encodePacked(
-                        type(TokenWrapped).creationCode,
-                        abi.encode(name, symbol, decimals)
-                    )
-                )
+                keccak256(abi.encodePacked(type(TokenWrapped).creationCode, abi.encode(name, symbol, decimals)))
             )
         );
 
@@ -476,19 +405,13 @@ contract PolygonZkEVMBridge is
      * @param originNetwork Origin network
      * @param originTokenAddress Origin token address, 0 address is reserved for ether
      */
-    function getTokenWrappedAddress(
-        uint32 originNetwork,
-        address originTokenAddress
-    ) external view returns (address) {
-        return
-            tokenInfoToWrappedToken[
-                keccak256(abi.encodePacked(originNetwork, originTokenAddress))
-            ];
+    function getTokenWrappedAddress(uint32 originNetwork, address originTokenAddress) external view returns (address) {
+        return tokenInfoToWrappedToken[keccak256(abi.encodePacked(originNetwork, originTokenAddress))];
     }
 
     /**
      * @notice Function to activate the emergency state
-     " Only can be called by the Polygon ZK-EVM in extreme situations
+     *  " Only can be called by the Polygon ZK-EVM in extreme situations
      */
     function activateEmergencyState() external onlyPolygonZkEVM {
         _activateEmergencyState();
@@ -496,7 +419,7 @@ contract PolygonZkEVMBridge is
 
     /**
      * @notice Function to deactivate the emergency state
-     " Only can be called by the Polygon ZK-EVM
+     *  " Only can be called by the Polygon ZK-EVM
      */
     function deactivateEmergencyState() external onlyPolygonZkEVM {
         _deactivateEmergencyState();
@@ -530,24 +453,16 @@ contract PolygonZkEVMBridge is
         uint8 leafType
     ) internal {
         // Set and check nullifier
-       _setAndCheckClaimed(index);
+        _setAndCheckClaimed(index);
 
         // Check timestamp where the global exit root was set
-        uint256 timestampGlobalExitRoot = globalExitRootManager
-            .globalExitRootMap(
-                keccak256(abi.encodePacked(mainnetExitRoot, rollupExitRoot))
-            );
+        uint256 timestampGlobalExitRoot =
+            globalExitRootManager.globalExitRootMap(keccak256(abi.encodePacked(mainnetExitRoot, rollupExitRoot)));
 
-        require(
-            timestampGlobalExitRoot != 0,
-            "PolygonZkEVMBridge::_verifyLeaf: GlobalExitRoot invalid"
-        );
+        require(timestampGlobalExitRoot != 0, "PolygonZkEVMBridge::_verifyLeaf: GlobalExitRoot invalid");
 
         // Destination network must be networkID
-        require(
-            destinationNetwork == networkID,
-            "PolygonZkEVMBridge::_verifyLeaf: Destination network does not match"
-        );
+        require(destinationNetwork == networkID, "PolygonZkEVMBridge::_verifyLeaf: Destination network does not match");
 
         bytes32 claimRoot;
         if (networkID == MAINNET_NETWORK_ID) {
@@ -594,7 +509,7 @@ contract PolygonZkEVMBridge is
         (uint256 wordPos, uint256 bitPos) = _bitmapPositions(index);
         uint256 mask = 1 << bitPos;
         uint256 flipped = claimedBitMap[wordPos] ^= mask;
-        require (flipped & mask != 0,"PolygonZkEVMBridge::_setAndCheckClaimed: Already claimed");
+        require(flipped & mask != 0, "PolygonZkEVMBridge::_setAndCheckClaimed: Already claimed");
     }
 
     /**
@@ -608,71 +523,26 @@ contract PolygonZkEVMBridge is
 
     /**
      * @notice Function to call token permit method of extended ERC20
-     + @param token ERC20 token address
+     *  + @param token ERC20 token address
      * @param amount Quantity that is expected to be allowed
      * @param permitData Raw data of the call `permit` of the token
      */
-    function _permit(
-        address token,
-        uint256 amount,
-        bytes calldata permitData
-    ) internal {
+    function _permit(address token, uint256 amount, bytes calldata permitData) internal {
         bytes4 sig = bytes4(permitData[:4]);
         if (sig == _PERMIT_SIGNATURE) {
-            (
-                address owner,
-                address spender,
-                uint256 value,
-                uint256 deadline,
-                uint8 v,
-                bytes32 r,
-                bytes32 s
-            ) = abi.decode(
-                    permitData[4:],
-                    (
-                        address,
-                        address,
-                        uint256,
-                        uint256,
-                        uint8,
-                        bytes32,
-                        bytes32
-                    )
-                );
-            require(
-                owner == msg.sender,
-                "PolygonZkEVMBridge::_permit: Permit owner must be the sender"
-            );
-            require(
-                spender == address(this),
-                "PolygonZkEVMBridge::_permit: Spender must be 'this'"
-            );
-            require(
-                value == amount,
-                "PolygonZkEVMBridge::_permit: Permit amount does not match"
-            );
+            (address owner, address spender, uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) =
+                abi.decode(permitData[4:], (address, address, uint256, uint256, uint8, bytes32, bytes32));
+            require(owner == msg.sender, "PolygonZkEVMBridge::_permit: Permit owner must be the sender");
+            require(spender == address(this), "PolygonZkEVMBridge::_permit: Spender must be 'this'");
+            require(value == amount, "PolygonZkEVMBridge::_permit: Permit amount does not match");
 
             // we call without checking the result, in case it fails and he doesn't have enough balance
             // the following transferFrom should be fail. This prevents DoS attacks from using a signature
             // before the smartcontract call
             /* solhint-disable avoid-low-level-calls */
-            address(token).call(
-                abi.encodeWithSelector(
-                    _PERMIT_SIGNATURE,
-                    owner,
-                    spender,
-                    value,
-                    deadline,
-                    v,
-                    r,
-                    s
-                )
-            );
+            address(token).call(abi.encodeWithSelector(_PERMIT_SIGNATURE, owner, spender, value, deadline, v, r, s));
         } else {
-            require(
-                sig == _PERMIT_SIGNATURE_DAI,
-                "PolygonZkEVMBridge::_permit: Not valid call"
-            );
+            require(sig == _PERMIT_SIGNATURE_DAI, "PolygonZkEVMBridge::_permit: Not valid call");
 
             (
                 address holder,
@@ -683,44 +553,16 @@ contract PolygonZkEVMBridge is
                 uint8 v,
                 bytes32 r,
                 bytes32 s
-            ) = abi.decode(
-                    permitData[4:],
-                    (
-                        address,
-                        address,
-                        uint256,
-                        uint256,
-                        bool,
-                        uint8,
-                        bytes32,
-                        bytes32
-                    )
-                );
-            require(
-                holder == msg.sender,
-                "PolygonZkEVMBridge::_permit: Permit owner must be the sender"
-            );
-            require(
-                spender == address(this),
-                "PolygonZkEVMBridge::_permit: Spender must be 'this'"
-            );
+            ) = abi.decode(permitData[4:], (address, address, uint256, uint256, bool, uint8, bytes32, bytes32));
+            require(holder == msg.sender, "PolygonZkEVMBridge::_permit: Permit owner must be the sender");
+            require(spender == address(this), "PolygonZkEVMBridge::_permit: Spender must be 'this'");
 
             // we call without checking the result, in case it fails and he doesn't have enough balance
             // the following transferFrom should be fail. This prevents DoS attacks from using a signature
             // before the smartcontract call
             /* solhint-disable avoid-low-level-calls */
             address(token).call(
-                abi.encodeWithSelector(
-                    _PERMIT_SIGNATURE_DAI,
-                    holder,
-                    spender,
-                    nonce,
-                    expiry,
-                    allowed,
-                    v,
-                    r,
-                    s
-                )
+                abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s)
             );
         }
     }

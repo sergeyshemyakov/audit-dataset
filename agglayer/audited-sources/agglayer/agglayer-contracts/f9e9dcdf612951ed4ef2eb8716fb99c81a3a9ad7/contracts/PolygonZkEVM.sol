@@ -1,14 +1,15 @@
 // SPDX-License-Identifier: AGPL-3.0
 pragma solidity 0.8.15;
 
-import "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol";
-import "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol";
-import "./interfaces/IVerifierRollup.sol";
-import "./interfaces/IPolygonZkEVMGlobalExitRoot.sol";
-import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
-import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import "./interfaces/IPolygonZkEVMBridge.sol";
+import "./interfaces/IPolygonZkEVMGlobalExitRoot.sol";
+import "./interfaces/IVerifierRollup.sol";
+
 import "./lib/EmergencyManager.sol";
+import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
+import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
+import "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol";
+import "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol";
 
 /**
  * Contract responsible for managing the states and the updates of L2 network.
@@ -102,8 +103,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
     }
 
     // Modulus zkSNARK
-    uint256 internal constant _RFIELD =
-        21888242871839275222246405745257275088548364400416034343698204186575808495617;
+    uint256 internal constant _RFIELD = 21888242871839275222246405745257275088548364400416034343698204186575808495617;
 
     // Max transactions bytes that can be added in a single batch
     // Max keccaks circuit = (2**23 / 155286) * 44 = 2376
@@ -223,12 +223,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
     /**
      * @dev Emitted when a batch is forced
      */
-    event ForceBatch(
-        uint64 indexed forceBatchNum,
-        bytes32 lastGlobalExitRoot,
-        address sequencer,
-        bytes transactions
-    );
+    event ForceBatch(uint64 indexed forceBatchNum, bytes32 lastGlobalExitRoot, address sequencer, bytes transactions);
 
     /**
      * @dev Emitted when forced batches are sequenced by not the trusted sequencer
@@ -238,29 +233,17 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
     /**
      * @dev Emitted when a aggregator verifies batches
      */
-    event VerifyBatches(
-        uint64 indexed numBatch,
-        bytes32 stateRoot,
-        address indexed aggregator
-    );
+    event VerifyBatches(uint64 indexed numBatch, bytes32 stateRoot, address indexed aggregator);
 
     /**
      * @dev Emitted when the trusted aggregator verifies batches
      */
-    event TrustedVerifyBatches(
-        uint64 indexed numBatch,
-        bytes32 stateRoot,
-        address indexed aggregator
-    );
+    event TrustedVerifyBatches(uint64 indexed numBatch, bytes32 stateRoot, address indexed aggregator);
 
     /**
      * @dev Emitted when pending state is consolidated
      */
-    event ConsolidatePendingState(
-        uint64 indexed numBatch,
-        bytes32 stateRoot,
-        uint64 indexed pendingStateNum
-    );
+    event ConsolidatePendingState(uint64 indexed numBatch, bytes32 stateRoot, uint64 indexed pendingStateNum);
 
     /**
      * @dev Emitted when the admin update the trusted sequencer address
@@ -310,19 +293,12 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
     /**
      * @dev Emitted when is proved a different state given the same batches
      */
-    event ProveNonDeterministicPendingState(
-        bytes32 storedStateRoot,
-        bytes32 provedStateRoot
-    );
+    event ProveNonDeterministicPendingState(bytes32 storedStateRoot, bytes32 provedStateRoot);
 
     /**
      * @dev Emitted when the trusted aggregator overrides pending state
      */
-    event OverridePendingState(
-        uint64 indexed numBatch,
-        bytes32 stateRoot,
-        address indexed aggregator
-    );
+    event OverridePendingState(uint64 indexed numBatch, bytes32 stateRoot, address indexed aggregator);
 
     /**
      * @param _globalExitRootManager Global exit root manager address
@@ -352,7 +328,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         trustedSequencer = initializePackedParameters.trustedSequencer;
         trustedAggregator = initializePackedParameters.trustedAggregator;
         batchNumToStateRoot[0] = genesisRoot;
-   
+
         chainID = initializePackedParameters.chainID;
         forceBatchAllowed = initializePackedParameters.forceBatchAllowed;
         trustedSequencerURL = _trustedSequencerURL;
@@ -386,26 +362,17 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
     }
 
     modifier onlyTrustedSequencer() {
-        require(
-            trustedSequencer == msg.sender,
-            "PolygonZkEVM::onlyTrustedSequencer: Only trusted sequencer"
-        );
+        require(trustedSequencer == msg.sender, "PolygonZkEVM::onlyTrustedSequencer: Only trusted sequencer");
         _;
     }
 
     modifier onlyTrustedAggregator() {
-        require(
-            trustedAggregator == msg.sender,
-            "PolygonZkEVM::onlyTrustedAggregator: Only trusted aggregator"
-        );
+        require(trustedAggregator == msg.sender, "PolygonZkEVM::onlyTrustedAggregator: Only trusted aggregator");
         _;
     }
 
     modifier isForceBatchAllowed() {
-        require(
-            forceBatchAllowed == true,
-            "PolygonZkEVM::isForceBatchAllowed: Only if force batch is available"
-        );
+        require(forceBatchAllowed == true, "PolygonZkEVM::isForceBatchAllowed: Only if force batch is available");
         _;
     }
 
@@ -417,26 +384,17 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
      * @notice Allows a sequencer to send multiple batches
      * @param batches Struct array which the necessary data to append new batces ot the sequence
      */
-    function sequenceBatches(
-        BatchData[] calldata batches
-    ) external ifNotEmergencyState onlyTrustedSequencer {
+    function sequenceBatches(BatchData[] calldata batches) external ifNotEmergencyState onlyTrustedSequencer {
         uint256 batchesNum = batches.length;
-        require(
-            batchesNum > 0,
-            "PolygonZkEVM::sequenceBatches: At least must sequence 1 batch"
-        );
+        require(batchesNum > 0, "PolygonZkEVM::sequenceBatches: At least must sequence 1 batch");
 
-        require(
-            batchesNum < MAX_VERIFY_BATCHES,
-            "PolygonZkEVM::sequenceBatches: Cannot sequence that many batches"
-        );
+        require(batchesNum < MAX_VERIFY_BATCHES, "PolygonZkEVM::sequenceBatches: Cannot sequence that many batches");
 
         // Store storage variables in memory, to save gas, because will be overrided multiple times
         uint64 currentTimestamp = lastTimestamp;
         uint64 currentBatchSequenced = lastBatchSequenced;
         uint64 currentLastForceBatchSequenced = lastForceBatchSequenced;
-        bytes32 currentAccInputHash = sequencedBatches[currentBatchSequenced]
-            .accInputHash;
+        bytes32 currentAccInputHash = sequencedBatches[currentBatchSequenced].accInputHash;
 
         // Store in a temporal variable, for avoid access again the storage slot
         uint64 orgLastForceBatchSequenced = currentLastForceBatchSequenced;
@@ -455,15 +413,12 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
                 // Check forced data matches
                 bytes32 hashedForcedBatchData = keccak256(
                     abi.encodePacked(
-                        currentTransactionsHash,
-                        currentBatch.globalExitRoot,
-                        currentBatch.minForcedTimestamp
+                        currentTransactionsHash, currentBatch.globalExitRoot, currentBatch.minForcedTimestamp
                     )
                 );
 
                 require(
-                    hashedForcedBatchData ==
-                        forcedBatches[currentLastForceBatchSequenced],
+                    hashedForcedBatchData == forcedBatches[currentLastForceBatchSequenced],
                     "PolygonZkEVM::sequenceBatches: Forced batches data must match"
                 );
 
@@ -478,25 +433,20 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
             } else {
                 // Check global exit root exist, and proper batch length, this checks are already done in the forceBatches call
                 require(
-                    currentBatch.globalExitRoot == bytes32(0) ||
-                        globalExitRootManager.globalExitRootMap(
-                            currentBatch.globalExitRoot
-                        ) !=
-                        0,
+                    currentBatch.globalExitRoot == bytes32(0)
+                        || globalExitRootManager.globalExitRootMap(currentBatch.globalExitRoot) != 0,
                     "PolygonZkEVM::sequenceBatches: Global exit root must exist"
                 );
 
                 require(
-                    currentBatch.transactions.length <
-                        MAX_TRANSACTIONS_BYTE_LENGTH,
+                    currentBatch.transactions.length < MAX_TRANSACTIONS_BYTE_LENGTH,
                     "PolygonZkEVM::sequenceBatches: Transactions bytes overflow"
                 );
             }
 
             // Check Batch timestamps are correct
             require(
-                currentBatch.timestamp >= currentTimestamp &&
-                    currentBatch.timestamp <= block.timestamp,
+                currentBatch.timestamp >= currentTimestamp && currentBatch.timestamp <= block.timestamp,
                 "PolygonZkEVM::sequenceBatches: Timestamp must be inside range"
             );
 
@@ -520,8 +470,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
 
         // Sanity check, should be unreachable
         require(
-            currentLastForceBatchSequenced <= lastForceBatch,
-            "PolygonZkEVM::sequenceBatches: Force batches overflow"
+            currentLastForceBatchSequenced <= lastForceBatch, "PolygonZkEVM::sequenceBatches: Force batches overflow"
         );
 
         uint256 nonForcedBatchesSequenced = batchesNum - (currentLastForceBatchSequenced - orgLastForceBatchSequenced);
@@ -537,15 +486,12 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         lastTimestamp = currentTimestamp;
         lastBatchSequenced = currentBatchSequenced;
 
-        if (currentLastForceBatchSequenced != orgLastForceBatchSequenced)  
+        if (currentLastForceBatchSequenced != orgLastForceBatchSequenced) {
             lastForceBatchSequenced = currentLastForceBatchSequenced;
+        }
 
         // Pay collateral for every batch submitted
-        matic.safeTransferFrom(
-            msg.sender,
-            address(this),
-            getCurrentBatchFee() * nonForcedBatchesSequenced
-        );
+        matic.safeTransferFrom(msg.sender, address(this), getCurrentBatchFee() * nonForcedBatchesSequenced);
 
         // Consolidate pending state if possible
         _tryConsolidatePendingState();
@@ -576,9 +522,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         // Check if the trusted aggregator timeout expired,
         // Note that the sequencedBatches struct must exists for this finalNewBatch, if not newAccInputHash will be 0
         require(
-            sequencedBatches[finalNewBatch].sequencedTimestamp +
-                trustedAggregatorTimeout <=
-                block.timestamp,
+            sequencedBatches[finalNewBatch].sequencedTimestamp + trustedAggregatorTimeout <= block.timestamp,
             "PolygonZkEVM::verifyBatches: Trusted aggregator timeout not expired"
         );
 
@@ -588,14 +532,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         );
 
         _verifyBatches(
-            pendingStateNum,
-            initNumBatch,
-            finalNewBatch,
-            newLocalExitRoot,
-            newStateRoot,
-            proofA,
-            proofB,
-            proofC
+            pendingStateNum, initNumBatch, finalNewBatch, newLocalExitRoot, newStateRoot, proofA, proofB, proofC
         );
 
         // Update batch fees
@@ -653,14 +590,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         uint256[2] calldata proofC
     ) external onlyTrustedAggregator {
         _verifyBatches(
-            pendingStateNum,
-            initNumBatch,
-            finalNewBatch,
-            newLocalExitRoot,
-            newStateRoot,
-            proofA,
-            proofB,
-            proofC
+            pendingStateNum, initNumBatch, finalNewBatch, newLocalExitRoot, newStateRoot, proofA, proofB, proofC
         );
 
         // Consolidate state
@@ -712,9 +642,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
             );
 
             // Check choosen pending state
-            PendingState storage currentPendingState = pendingStateTransitions[
-                pendingStateNum
-            ];
+            PendingState storage currentPendingState = pendingStateTransitions[pendingStateNum];
 
             // Get oldStateRoot from pending batch
             oldStateRoot = currentPendingState.stateRoot;
@@ -727,10 +655,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         } else {
             // Use consolidated state
             oldStateRoot = batchNumToStateRoot[initNumBatch];
-            require(
-                oldStateRoot != bytes32(0),
-                "PolygonZkEVM::_verifyBatches: initNumBatch state root does not exist"
-            );
+            require(oldStateRoot != bytes32(0), "PolygonZkEVM::_verifyBatches: initNumBatch state root does not exist");
 
             // Check initNumBatch is inside the range, sanity check
             require(
@@ -746,13 +671,8 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         );
 
         // Get snark bytes
-        bytes memory snarkHashBytes = getInputSnarkBytes(
-            initNumBatch,
-            finalNewBatch,
-            newLocalExitRoot,
-            oldStateRoot,
-            newStateRoot
-        );
+        bytes memory snarkHashBytes =
+            getInputSnarkBytes(initNumBatch, finalNewBatch, newLocalExitRoot, oldStateRoot, newStateRoot);
 
         // Calulate the snark input
         uint256 inputSnark = uint256(sha256(snarkHashBytes)) % _RFIELD;
@@ -764,11 +684,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         );
 
         // Get MATIC reward
-        matic.safeTransfer(
-            msg.sender,
-            calculateRewardPerBatch() *
-                (finalNewBatch - currentLastVerifiedBatch)
-        );
+        matic.safeTransfer(msg.sender, calculateRewardPerBatch() * (finalNewBatch - currentLastVerifiedBatch));
     }
 
     /**
@@ -782,9 +698,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
             uint64 nextPendingState = lastPendingStateConsolidated + 1;
             if (isPendingStateConsolidable(nextPendingState)) {
                 // Check middle pending state ( binary search of 1 step)
-                uint64 middlePendingState = nextPendingState +
-                    (lastPendingState - nextPendingState) /
-                    2;
+                uint64 middlePendingState = nextPendingState + (lastPendingState - nextPendingState) / 2;
 
                 // Try to consolidate it, and if not, consolidate the nextPendingState
                 if (isPendingStateConsolidable(middlePendingState)) {
@@ -823,21 +737,17 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         // - not consolidated
         // - exist ( has been added)
         require(
-            pendingStateNum != 0 &&
-                pendingStateNum > lastPendingStateConsolidated &&
-                pendingStateNum <= lastPendingState,
+            pendingStateNum != 0 && pendingStateNum > lastPendingStateConsolidated
+                && pendingStateNum <= lastPendingState,
             "PolygonZkEVM::_consolidatePendingState: pendingStateNum invalid"
         );
 
-        PendingState storage currentPendingState = pendingStateTransitions[
-            pendingStateNum
-        ];
+        PendingState storage currentPendingState = pendingStateTransitions[pendingStateNum];
 
         // Update state
         uint64 newLastVerifiedBatch = currentPendingState.lastVerifiedBatch;
         lastVerifiedBatch = newLastVerifiedBatch;
-        batchNumToStateRoot[newLastVerifiedBatch] = currentPendingState
-            .stateRoot;
+        batchNumToStateRoot[newLastVerifiedBatch] = currentPendingState.stateRoot;
 
         // Update pending state
         lastPendingStateConsolidated = pendingStateNum;
@@ -845,11 +755,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         // Interact with globalExitRootManager
         globalExitRootManager.updateExitRoot(currentPendingState.exitRoot);
 
-        emit ConsolidatePendingState(
-            newLastVerifiedBatch,
-            currentPendingState.stateRoot,
-            pendingStateNum
-        );
+        emit ConsolidatePendingState(newLastVerifiedBatch, currentPendingState.stateRoot, pendingStateNum);
     }
 
     /**
@@ -862,32 +768,22 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         uint64 currentBatch = newLastVerifiedBatch;
 
         uint256 totalBatchesAboveTarget;
-        uint256 newBatchesVerified = newLastVerifiedBatch -
-            currentLastVerifiedBatch;
+        uint256 newBatchesVerified = newLastVerifiedBatch - currentLastVerifiedBatch;
 
         while (currentBatch != currentLastVerifiedBatch) {
             // Load sequenced batchdata
-            SequencedBatchData
-                storage currentSequencedBatchData = sequencedBatches[
-                    currentBatch
-                ];
+            SequencedBatchData storage currentSequencedBatchData = sequencedBatches[currentBatch];
 
             // Check if timestamp is above or below the VERIFY_BATCH_TIME_TARGET
-            if (
-                block.timestamp - currentSequencedBatchData.sequencedTimestamp >
-                veryBatchTimeTarget
-            ) {
-                totalBatchesAboveTarget +=
-                    currentBatch -
-                    currentSequencedBatchData.previousLastBatchSequenced;
+            if (block.timestamp - currentSequencedBatchData.sequencedTimestamp > veryBatchTimeTarget) {
+                totalBatchesAboveTarget += currentBatch - currentSequencedBatchData.previousLastBatchSequenced;
             }
 
             // update currentLastVerifiedBatch
             currentBatch = currentSequencedBatchData.previousLastBatchSequenced;
         }
 
-        uint256 totalBatchesBelowTarget = newBatchesVerified -
-            totalBatchesAboveTarget;
+        uint256 totalBatchesBelowTarget = newBatchesVerified - totalBatchesAboveTarget;
 
         // Assume that batch fee will be max 128 bits, therefore:
         // multiplierBatchFee --> (< 10 bits)
@@ -896,30 +792,20 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         // (< 128 bits) * (< 128 bits) = < 256 bits
         if (totalBatchesBelowTarget < totalBatchesAboveTarget) {
             // There are more batches above target, fee is multiplied
-            uint256 diffBatches = totalBatchesAboveTarget -
-                totalBatchesBelowTarget;
+            uint256 diffBatches = totalBatchesAboveTarget - totalBatchesBelowTarget;
 
-            diffBatches = diffBatches > MAX_BATCH_MULTIPLIER
-                ? MAX_BATCH_MULTIPLIER
-                : diffBatches;
+            diffBatches = diffBatches > MAX_BATCH_MULTIPLIER ? MAX_BATCH_MULTIPLIER : diffBatches;
 
             // For every multiplierBatchFee multiplication we must shift 3 zeroes since we have 3 decimals
-            batchFee =
-                (batchFee * (uint256(multiplierBatchFee) ** diffBatches)) /
-                (10 ** (diffBatches * 3));
+            batchFee = (batchFee * (uint256(multiplierBatchFee) ** diffBatches)) / (10 ** (diffBatches * 3));
         } else {
             // There are more batches below target, fee is divided
-            uint256 diffBatches = totalBatchesBelowTarget -
-                totalBatchesAboveTarget;
+            uint256 diffBatches = totalBatchesBelowTarget - totalBatchesAboveTarget;
 
-            diffBatches = diffBatches > MAX_BATCH_MULTIPLIER
-                ? MAX_BATCH_MULTIPLIER
-                : diffBatches;
+            diffBatches = diffBatches > MAX_BATCH_MULTIPLIER ? MAX_BATCH_MULTIPLIER : diffBatches;
 
             // For every multiplierBatchFee multiplication we must shift 3 zeroes since we have 3 decimals
-            uint256 accDivisor = (batchFee *
-                (uint256(multiplierBatchFee) ** diffBatches)) /
-                (10 ** (diffBatches * 3));
+            uint256 accDivisor = (batchFee * (uint256(multiplierBatchFee) ** diffBatches)) / (10 ** (diffBatches * 3));
 
             // multiplyFactor = multiplierBatchFee ** diffBatches / 10 ** (diffBatches * 3)
             // accDivisor = batchFee * multiplyFactor
@@ -941,51 +827,37 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
      * @param transactions L2 ethereum transactions EIP-155 or pre-EIP-155 with signature:
      * @param maticAmount Max amount of MATIC tokens that the sender is willing to pay
      */
-    function forceBatch(
-        bytes calldata transactions,
-        uint256 maticAmount
-    ) external ifNotEmergencyState isForceBatchAllowed {
+    function forceBatch(bytes calldata transactions, uint256 maticAmount)
+        external
+        ifNotEmergencyState
+        isForceBatchAllowed
+    {
         // Calculate matic collateral
         uint256 maticFee = getCurrentBatchFee();
 
-        require(
-            maticFee <= maticAmount,
-            "PolygonZkEVM::forceBatch: Not enough matic"
-        );
+        require(maticFee <= maticAmount, "PolygonZkEVM::forceBatch: Not enough matic");
 
         require(
-            transactions.length < MAX_TRANSACTIONS_BYTE_LENGTH,
-            "PolygonZkEVM::forceBatch: Transactions bytes overflow"
+            transactions.length < MAX_TRANSACTIONS_BYTE_LENGTH, "PolygonZkEVM::forceBatch: Transactions bytes overflow"
         );
 
         matic.safeTransferFrom(msg.sender, address(this), maticFee);
 
         // Get globalExitRoot global exit root
-        bytes32 lastGlobalExitRoot = globalExitRootManager
-            .getLastGlobalExitRoot();
+        bytes32 lastGlobalExitRoot = globalExitRootManager.getLastGlobalExitRoot();
 
         // Update forcedBatches mapping
         lastForceBatch++;
 
-        forcedBatches[lastForceBatch] = keccak256(
-            abi.encodePacked(
-                keccak256(transactions),
-                lastGlobalExitRoot,
-                uint64(block.timestamp)
-            )
-        );
+        forcedBatches[lastForceBatch] =
+            keccak256(abi.encodePacked(keccak256(transactions), lastGlobalExitRoot, uint64(block.timestamp)));
 
         // In order to avoid synch attacks, if the msg.sender is not the origin
         // Add the transaction bytes in the event
         if (msg.sender == tx.origin) {
             emit ForceBatch(lastForceBatch, lastGlobalExitRoot, msg.sender, "");
         } else {
-            emit ForceBatch(
-                lastForceBatch,
-                lastGlobalExitRoot,
-                msg.sender,
-                transactions
-            );
+            emit ForceBatch(lastForceBatch, lastGlobalExitRoot, msg.sender, transactions);
         }
     }
 
@@ -993,20 +865,16 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
      * @notice Allows anyone to sequence forced Batches if the trusted sequencer do not have done it in the timeout period
      * @param batches Struct array which the necessary data to append new batces ot the sequence
      */
-    function sequenceForceBatches(
-        ForcedBatchData[] calldata batches
-    ) external ifNotEmergencyState isForceBatchAllowed {
+    function sequenceForceBatches(ForcedBatchData[] calldata batches)
+        external
+        ifNotEmergencyState
+        isForceBatchAllowed
+    {
         uint256 batchesNum = batches.length;
 
-        require(
-            batchesNum > 0,
-            "PolygonZkEVM::sequenceForceBatches: Must force at least 1 batch"
-        );
+        require(batchesNum > 0, "PolygonZkEVM::sequenceForceBatches: Must force at least 1 batch");
 
-        require(
-            batchesNum < MAX_VERIFY_BATCHES,
-            "PolygonZkEVM::sequenceForceBatches: Cannot verify that many batches"
-        );
+        require(batchesNum < MAX_VERIFY_BATCHES, "PolygonZkEVM::sequenceForceBatches: Cannot verify that many batches");
 
         require(
             uint256(lastForceBatchSequenced) + batchesNum <= uint256(lastForceBatch),
@@ -1016,8 +884,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         // Store storage variables in memory, to save gas, because will be overrided multiple times
         uint64 currentBatchSequenced = lastBatchSequenced;
         uint64 currentLastForceBatchSequenced = lastForceBatchSequenced;
-        bytes32 currentAccInputHash = sequencedBatches[currentBatchSequenced]
-            .accInputHash;
+        bytes32 currentAccInputHash = sequencedBatches[currentBatchSequenced].accInputHash;
 
         // Sequence force batches
         for (uint256 i = 0; i < batchesNum; i++) {
@@ -1030,16 +897,11 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
 
             // Check forced data matches
             bytes32 hashedForcedBatchData = keccak256(
-                abi.encodePacked(
-                    currentTransactionsHash,
-                    currentBatch.globalExitRoot,
-                    currentBatch.minForcedTimestamp
-                )
+                abi.encodePacked(currentTransactionsHash, currentBatch.globalExitRoot, currentBatch.minForcedTimestamp)
             );
 
             require(
-                hashedForcedBatchData ==
-                    forcedBatches[currentLastForceBatchSequenced],
+                hashedForcedBatchData == forcedBatches[currentLastForceBatchSequenced],
                 "PolygonZkEVM::sequenceForceBatches: Forced batches data must match"
             );
 
@@ -1049,8 +911,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
             if (i == (batchesNum - 1)) {
                 // The last batch will have the most restrictive timestamp
                 require(
-                    currentBatch.minForcedTimestamp + FORCE_BATCH_TIMEOUT <=
-                        block.timestamp,
+                    currentBatch.minForcedTimestamp + FORCE_BATCH_TIMEOUT <= block.timestamp,
                     "PolygonZkEVM::sequenceForceBatches: Forced batch is not in timeout period"
                 );
             }
@@ -1111,9 +972,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
      * @notice Allow the admin to set the trusted sequencer URL
      * @param newTrustedSequencerURL URL of trusted sequencer
      */
-    function setTrustedSequencerURL(
-        string memory newTrustedSequencerURL
-    ) external onlyAdmin {
+    function setTrustedSequencerURL(string memory newTrustedSequencerURL) external onlyAdmin {
         trustedSequencerURL = newTrustedSequencerURL;
 
         emit SetTrustedSequencerURL(newTrustedSequencerURL);
@@ -1124,9 +983,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
      * If address 0 is set, everyone is free to aggregate
      * @param newTrustedAggregator Address of the new trusted aggregator
      */
-    function setTrustedAggregator(
-        address newTrustedAggregator
-    ) external onlyAdmin {
+    function setTrustedAggregator(address newTrustedAggregator) external onlyAdmin {
         trustedAggregator = newTrustedAggregator;
 
         emit SetTrustedAggregator(newTrustedAggregator);
@@ -1137,9 +994,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
      * The timeout can only be lowered, except if emergency state is active
      * @param newTrustedAggregatorTimeout Trusted aggreagator timeout
      */
-    function setTrustedAggregatorTimeout(
-        uint64 newTrustedAggregatorTimeout
-    ) external onlyAdmin {
+    function setTrustedAggregatorTimeout(uint64 newTrustedAggregatorTimeout) external onlyAdmin {
         require(
             newTrustedAggregatorTimeout <= HALT_AGGREGATION_TIMEOUT,
             "PolygonZkEVM::setTrustedAggregatorTimeout: Exceed max halt aggregation timeout"
@@ -1160,9 +1015,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
      * The timeout can only be lowered, except if emergency state is active
      * @param newPendingStateTimeout Trusted aggreagator timeout
      */
-    function setPendingStateTimeout(
-        uint64 newPendingStateTimeout
-    ) external onlyAdmin {
+    function setPendingStateTimeout(uint64 newPendingStateTimeout) external onlyAdmin {
         require(
             newPendingStateTimeout <= HALT_AGGREGATION_TIMEOUT,
             "PolygonZkEVM::setPendingStateTimeout: Exceed max halt aggregation timeout"
@@ -1182,9 +1035,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
      * @notice Allow the admin to set a new multiplier batch fee
      * @param newMultiplierBatchFee multiplier bathc fee
      */
-    function setMultiplierBatchFee(
-        uint16 newMultiplierBatchFee
-    ) external onlyAdmin {
+    function setMultiplierBatchFee(uint16 newMultiplierBatchFee) external onlyAdmin {
         require(
             newMultiplierBatchFee >= 1000 && newMultiplierBatchFee < 1024,
             "PolygonZkEVM::setMultiplierBatchFee: newMultiplierBatchFee incorrect range"
@@ -1198,9 +1049,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
      * @notice Allow the admin to set a new verify batch time target
      * @param newVeryBatchTimeTarget Verify batch time target
      */
-    function setVeryBatchTimeTarget(
-        uint64 newVeryBatchTimeTarget
-    ) external onlyAdmin {
+    function setVeryBatchTimeTarget(uint64 newVeryBatchTimeTarget) external onlyAdmin {
         veryBatchTimeTarget = newVeryBatchTimeTarget;
         emit SetVeryBatchTimeTarget(newVeryBatchTimeTarget);
     }
@@ -1308,10 +1157,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
             proofC
         );
 
-        emit ProveNonDeterministicPendingState(
-            batchNumToStateRoot[finalNewBatch],
-            newStateRoot
-        );
+        emit ProveNonDeterministicPendingState(batchNumToStateRoot[finalNewBatch], newStateRoot);
 
         // Activate emergency state
         _activateEmergencyState();
@@ -1352,9 +1198,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
             );
 
             // Check choosen pending state
-            PendingState storage initPendingState = pendingStateTransitions[
-                initPendingStateNum
-            ];
+            PendingState storage initPendingState = pendingStateTransitions[initPendingStateNum];
 
             // Get oldStateRoot from init pending state
             oldStateRoot = initPendingState.stateRoot;
@@ -1384,27 +1228,20 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         // - bigger than the initPendingstate
         // - not consolidated
         require(
-            finalPendingStateNum <= lastPendingState &&
-                finalPendingStateNum > initPendingStateNum &&
-                finalPendingStateNum > lastPendingStateConsolidated,
+            finalPendingStateNum <= lastPendingState && finalPendingStateNum > initPendingStateNum
+                && finalPendingStateNum > lastPendingStateConsolidated,
             "PolygonZkEVM::_proveDistinctPendingState: finalPendingStateNum incorrect"
         );
 
         // Check final num batch
         require(
-            finalNewBatch ==
-                pendingStateTransitions[finalPendingStateNum].lastVerifiedBatch,
+            finalNewBatch == pendingStateTransitions[finalPendingStateNum].lastVerifiedBatch,
             "PolygonZkEVM::_proveDistinctPendingState: finalNewBatch must be equal than currentLastVerifiedBatch"
         );
 
         // Get snark bytes
-        bytes memory snarkHashBytes = getInputSnarkBytes(
-            initNumBatch,
-            finalNewBatch,
-            newLocalExitRoot,
-            oldStateRoot,
-            newStateRoot
-        );
+        bytes memory snarkHashBytes =
+            getInputSnarkBytes(initNumBatch, finalNewBatch, newLocalExitRoot, oldStateRoot, newStateRoot);
 
         // Calulate the snark input
         uint256 inputSnark = uint256(sha256(snarkHashBytes)) % _RFIELD;
@@ -1416,8 +1253,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
         );
 
         require(
-            pendingStateTransitions[finalPendingStateNum].stateRoot !=
-                newStateRoot,
+            pendingStateTransitions[finalPendingStateNum].stateRoot != newStateRoot,
             "PolygonZkEVM::_proveDistinctPendingState: Stored root must be different than new state root"
         );
     }
@@ -1440,16 +1276,13 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
 
             // Check that the batch has been sequenced and this was the end of a sequence
             require(
-                sequencedBatchNum <= lastBatchSequenced &&
-                    sequencedBatches[sequencedBatchNum].sequencedTimestamp != 0,
+                sequencedBatchNum <= lastBatchSequenced && sequencedBatches[sequencedBatchNum].sequencedTimestamp != 0,
                 "PolygonZkEVM::activateEmergencyState: Batch not sequenced or not end of sequence"
             );
 
             // Check that has been passed HALT_AGGREGATION_TIMEOUT since it was sequenced
             require(
-                sequencedBatches[sequencedBatchNum].sequencedTimestamp +
-                    HALT_AGGREGATION_TIMEOUT <=
-                    block.timestamp,
+                sequencedBatches[sequencedBatchNum].sequencedTimestamp + HALT_AGGREGATION_TIMEOUT <= block.timestamp,
                 "PolygonZkEVM::activateEmergencyState: Aggregation halt timeout is not expired"
             );
         }
@@ -1504,12 +1337,8 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
      * @notice Returns a boolean that indicates if the pendingStateNum is or not consolidable
      * Note that his function do not check if the pending state currently exist, or if it's consolidated already
      */
-    function isPendingStateConsolidable(
-        uint64 pendingStateNum
-    ) public view returns (bool) {
-        return (pendingStateTransitions[pendingStateNum].timestamp +
-            pendingStateTimeout <=
-            block.timestamp);
+    function isPendingStateConsolidable(uint64 pendingStateNum) public view returns (bool) {
+        return (pendingStateTransitions[pendingStateNum].timestamp + pendingStateTimeout <= block.timestamp);
     }
 
     /**
@@ -1520,9 +1349,8 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
 
         // Total Sequenced Batches = forcedBatches to be sequenced (total forced Batches - sequenced Batches) + sequencedBatches
         // Total Batches to be verified = Total Sequenced Batches - verified Batches
-        uint256 totalBatchesToVerify = ((lastForceBatch -
-            lastForceBatchSequenced) + lastBatchSequenced) -
-            getLastVerifiedBatch();
+        uint256 totalBatchesToVerify =
+            ((lastForceBatch - lastForceBatchSequenced) + lastBatchSequenced) - getLastVerifiedBatch();
 
         return currentBalance / totalBatchesToVerify;
     }
@@ -1551,22 +1379,18 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
             "PolygonZkEVM::getInputSnarkBytes: oldAccInputHash does not exist"
         );
 
-        require(
-            newAccInputHash != bytes32(0),
-            "PolygonZkEVM::getInputSnarkBytes: newAccInputHash does not exist"
-        );
+        require(newAccInputHash != bytes32(0), "PolygonZkEVM::getInputSnarkBytes: newAccInputHash does not exist");
 
-        return
-            abi.encodePacked(
-                msg.sender,
-                oldStateRoot,
-                oldAccInputHash,
-                initNumBatch,
-                chainID,
-                newStateRoot,
-                newAccInputHash,
-                newLocalExitRoot,
-                finalNewBatch
-            );
+        return abi.encodePacked(
+            msg.sender,
+            oldStateRoot,
+            oldAccInputHash,
+            initNumBatch,
+            chainID,
+            newStateRoot,
+            newAccInputHash,
+            newLocalExitRoot,
+            finalNewBatch
+        );
     }
 }

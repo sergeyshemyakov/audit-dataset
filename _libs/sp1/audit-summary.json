@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "SP1",
   "reports": [
     {
@@ -512,7 +512,7 @@
     {
       "id": "cantina-sp1-competition-2024",
       "report_file": "sp1__audits__cantina.md",
-      "title": "Succinct sp1 Competition (Cantina)",
+      "title": "Succinct sp1 Competition",
       "description": "Cantina-hosted public audit competition (Jun 3-23, 2024) on the SP1 zkVM core STARK circuits (AIR constraints for ALU, CPU, memory, bytes, lookup, field operations and precompile chips) plus the core/recursion STARK verifier at commit 10495837 of succinctlabs/sp1. The report lists 0 Critical, 0 High and 6 Medium findings (the Medium ones were judged by Succinct as undesired behaviour rather than security vulnerabilities).",
       "isRelevant": true,
       "auditor": "Cantina",
@@ -2049,7 +2049,7 @@
     {
       "id": "code4rena-sp1-hypercube-2025",
       "report_file": "sp1__audits__code4rena.md",
-      "title": "Succinct - Smart Contract Security Assessment (Code4rena, SP1 Hypercube)",
+      "title": "Succinct - Smart Contract Security Assessment (SP1 Hypercube)",
       "description": "Code4rena competitive audit (Sep 15 - Oct 15, 2025) of the Succinct SP1 Hypercube prover stack: 242 in-scope Rust and Go files (core executor/machine, recursion circuits and machine, gnark-ffi Go circuits, prover) pulled from succinctlabs/sp1-wip at commit 0283d21f. It reported 1 High (unbound limb range check in the gnark KoalaBear circuit) and 7 Medium findings plus QA reports.",
       "isRelevant": true,
       "auditor": "Code4rena",
@@ -11008,6 +11008,304 @@
           }
         }
       ]
+    },
+    {
+      "id": "veridise-sp1-call-contract-2025",
+      "report_file": "veridise-succinct-sp1-call-contract-2025-07.md",
+      "title": "SP1 Call Contract Auditing Report",
+      "description": "Veridise security assessment of the SP1 Contract Call library at commit 6ccad76: the client-executor crate that proves off-chain EVM contract calls, block anchors and logs inside the SP1 zkVM, the ContractCall.sol library that validates the committed public values on-chain, and the Uniswap example guest and contract. It reports two High issues in the client executor (forgeable log absence and anchor consistency checks skipped outside call execution), all issues being fixed at per-finding commits.",
+      "isRelevant": true,
+      "unlisted": "excluded",
+      "auditor": "Veridise",
+      "report_date": "2025-07-02",
+      "repositories": [
+        {
+          "id": "succinctlabs/sp1-contract-call",
+          "url": "https://github.com/succinctlabs/sp1-contract-call"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "succinctlabs/sp1-contract-call",
+          "paths": {
+            "crates/client-executor/src/anchor.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+                    "timestamp": "2025-06-23T07:03:30Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/6ccad760ca2475566b1991503ea59a5edd24d8ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "10fcc99a5796aa91f545573ae7524187a8317d62",
+                    "timestamp": "2025-06-28T14:56:19Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/10fcc99a5796aa91f545573ae7524187a8317d62"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f9ad661ea17e52d0e7c910ebf2282461155c4d3a",
+                    "timestamp": "2025-06-28T15:36:53Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/f9ad661ea17e52d0e7c910ebf2282461155c4d3a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e217896704d4823c28ba901fcac3dfcb69c69eb",
+                    "timestamp": "2025-06-28T16:00:38Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/8e217896704d4823c28ba901fcac3dfcb69c69eb"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "915568939070ba9c8734610d693dd7427556cb2d",
+                    "timestamp": "2025-07-01T07:42:51Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/915568939070ba9c8734610d693dd7427556cb2d"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/client-executor/src/errors.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+                    "timestamp": "2025-06-23T07:03:30Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/6ccad760ca2475566b1991503ea59a5edd24d8ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/client-executor/src/io.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+                    "timestamp": "2025-06-23T07:03:30Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/6ccad760ca2475566b1991503ea59a5edd24d8ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2c3d21d1475482adde43e44b426738a0e1786469",
+                    "timestamp": "2025-06-28T15:09:05Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/2c3d21d1475482adde43e44b426738a0e1786469"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/client-executor/src/lib.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+                    "timestamp": "2025-06-23T07:03:30Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/6ccad760ca2475566b1991503ea59a5edd24d8ba"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "V-SP1CC-VUL-001",
+                    "V-SP1CC-VUL-002"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0984bb900801b9b8c697e842324fea7ff0e41e54",
+                    "timestamp": "2025-06-28T14:47:42Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/0984bb900801b9b8c697e842324fea7ff0e41e54"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "V-SP1CC-VUL-002"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4046754242c66a86499bfc640567a0083b4b1d52",
+                    "timestamp": "2025-06-28T16:31:44Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/4046754242c66a86499bfc640567a0083b4b1d52"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "V-SP1CC-VUL-002"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "804a19abda917febab3d825867f4a762614f534e",
+                    "timestamp": "2025-06-29T14:13:43Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/804a19abda917febab3d825867f4a762614f534e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d163238d8608b8f7172d2d3695973c206219c457",
+                    "timestamp": "2025-06-30T07:17:26Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/d163238d8608b8f7172d2d3695973c206219c457"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a78ba0a9401d7cce77b24d0692c1ae5d0a80fcca",
+                    "timestamp": "2025-06-30T07:35:28Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/a78ba0a9401d7cce77b24d0692c1ae5d0a80fcca"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0774a16c62ef8abb03ecf538399ee80edec45e4a",
+                    "timestamp": "2025-06-30T11:59:21Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/0774a16c62ef8abb03ecf538399ee80edec45e4a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6c99b614c897913aaef4d649b278a81f63df6429",
+                    "timestamp": "2025-07-01T07:23:01Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/6c99b614c897913aaef4d649b278a81f63df6429"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/src/ContractCall.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+                    "timestamp": "2025-06-23T07:03:30Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/6ccad760ca2475566b1991503ea59a5edd24d8ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9e2bcb1d50d220ca706cc88abd9df6e0873685f3",
+                    "timestamp": "2025-06-28T15:31:20Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/9e2bcb1d50d220ca706cc88abd9df6e0873685f3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a78ba0a9401d7cce77b24d0692c1ae5d0a80fcca",
+                    "timestamp": "2025-06-30T07:35:28Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/a78ba0a9401d7cce77b24d0692c1ae5d0a80fcca"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a336a64761be07c7b8bc8f9d42be4078dbd5e23d",
+                    "timestamp": "2025-06-30T12:19:28Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/a336a64761be07c7b8bc8f9d42be4078dbd5e23d"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "examples/uniswap/client/src/main.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+                    "timestamp": "2025-06-23T07:03:30Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/6ccad760ca2475566b1991503ea59a5edd24d8ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "examples/uniswap/contracts/src/UniswapCall.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6ccad760ca2475566b1991503ea59a5edd24d8ba",
+                    "timestamp": "2025-06-23T07:03:30Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/6ccad760ca2475566b1991503ea59a5edd24d8ba"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7253bba2135f6f4f26f219da5ab2f1e5f4d7b306",
+                    "timestamp": "2025-06-30T12:21:25Z",
+                    "url": "https://github.com/succinctlabs/sp1-contract-call/commit/7253bba2135f6f4f26f219da5ab2f1e5f4d7b306"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "veridise-telepathy-circuits-2023",
+      "report_file": "irrelevant/veridise-succinct-telepathy-2023-03.md",
+      "title": "Succinct Labs Telepathy Auditing Report",
+      "description": "Veridise audit of the circom circuits of Telepathy, Succinct Labs' Ethereum sync-committee light-client interoperability protocol, including the circom-pairing circuits it uses, at commit f61894e of the private succinctlabs/telepathy repository. Telepathy is a separate product from SP1 and the audited revision and fix commits are not publicly accessible.",
+      "isRelevant": false,
+      "auditor": "Veridise",
+      "report_date": "2023-03-11",
+      "repositories": [
+        {
+          "id": "succinctlabs/telepathy",
+          "url": "https://github.com/succinctlabs/telepathy"
+        }
+      ],
+      "scopes": []
     }
   ]
 }

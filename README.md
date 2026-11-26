@@ -24,7 +24,7 @@ The full rules are in `skills/audit-extract/SKILL.md` and `skills/double-check-e
 - `audit-index.json` and `audit-objects.json.zst`: the export, the dataset's public interface, described in [export.md](export.md).
 - `foundry.toml`: the formatting configuration applied to every stored Solidity file.
 - `audit_dataset/`: the pipeline code.
-- `skills/`: instructions for the extraction agents.
+- `skills/`: instructions for the agents that find and extract audits.
 
 ## Pipeline
 
@@ -40,6 +40,8 @@ Requirements: Python 3.14, git, Foundry's `forge`, the authenticated GitHub CLI 
    - `repositories`: rebuilds `repositories.json`.
    - `export`: regenerates the export from all collections.
 4. Commit the collection together with the regenerated export.
+
+To look for newly published audits, run an agent with the `check-new-audits` skill. It checks the pages listed in `skills/check-new-audits/sources.json`, adds the reports you approve, and performs the steps above for them.
 
 `python3 -m audit_dataset --help` lists every command. `export --check` verifies that the committed export is up to date.
 

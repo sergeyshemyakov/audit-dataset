@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0
 pragma solidity 0.8.15;
+
 import "../PolygonZkEVMBridge.sol";
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 
@@ -52,16 +53,7 @@ contract PolygonZkEVMBridgeMock is PolygonZkEVMBridge, OwnableUpgradeable {
         uint256 amount,
         bytes calldata permitData
     ) public payable override {
-        require(
-            msg.value <= maxEtherBridge,
-            "PolygonZkEVMBridge::bridgeAsset: Cannot bridge more than maxEtherBridge"
-        );
-        super.bridgeAsset(
-            token,
-            destinationNetwork,
-            destinationAddress,
-            amount,
-            permitData
-        );
+        require(msg.value <= maxEtherBridge, "PolygonZkEVMBridge::bridgeAsset: Cannot bridge more than maxEtherBridge");
+        super.bridgeAsset(token, destinationNetwork, destinationAddress, amount, permitData);
     }
 }

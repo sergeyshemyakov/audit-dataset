@@ -9,18 +9,20 @@ import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
  * @title iOVM_StateTransitioner
  */
 interface iOVM_StateTransitioner {
-    /**********************************
+    /**
+     *
      * Public Functions: State Access *
-     **********************************/
-
+     *
+     */
     function getPreStateRoot() external view returns (bytes32 _preStateRoot);
     function getPostStateRoot() external view returns (bytes32 _postStateRoot);
     function isComplete() external view returns (bool _complete);
 
-    /***********************************
+    /**
+     *
      * Public Functions: Pre-Execution *
-     ***********************************/
-
+     *
+     */
     function proveContractState(
         address _ovmContractAddress,
         address _ethContractAddress,
@@ -37,16 +39,18 @@ interface iOVM_StateTransitioner {
         bytes calldata _storageTrieWitness
     ) external;
 
-    /*******************************
+    /**
+     *
      * Public Functions: Execution *
-     *******************************/
-
+     *
+     */
     function applyTransaction(Lib_OVMCodec.Transaction calldata _transaction) external;
 
-    /************************************
+    /**
+     *
      * Public Functions: Post-Execution *
-     ************************************/
-
+     *
+     */
     function commitContractState(address _ovmContractAddress, bytes calldata _stateTrieWitness) external;
 
     function commitStorageSlot(
@@ -56,9 +60,10 @@ interface iOVM_StateTransitioner {
         bytes calldata _storageTrieWitness
     ) external;
 
-    /**********************************
+    /**
+     *
      * Public Functions: Finalization *
-     **********************************/
-
+     *
+     */
     function completeTransition() external;
 }

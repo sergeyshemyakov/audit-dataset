@@ -7481,6 +7481,49 @@
       "report_date": "2022-03-18",
       "repositories": [],
       "scopes": []
+    },
+    {
+      "id": "quantstamp-axie-infinity-axs-token-2020-10",
+      "report_file": "irrelevant/quantstamp-axie-infinity-axs-token-2020-10.md",
+      "title": "Axie Infinity AXS Token Security Assessment",
+      "description": "Quantstamp reviewed the AXS ERC20 token contract of Axie Infinity (AXS.sol with its cloned ERC20 and SafeMath libraries) at commit 5df14c0 of axieinfinity/axs-smart-contracts, reporting only informational issues. The repository is not publicly accessible, so the audited sources cannot be retrieved.",
+      "isRelevant": false,
+      "auditor": "Quantstamp",
+      "report_date": "2020-10-24",
+      "repositories": [
+        {
+          "id": "axieinfinity/axs-smart-contracts",
+          "url": "https://github.com/axieinfinity/axs-smart-contracts"
+        }
+      ],
+      "scopes": []
+    },
+    {
+      "id": "openzeppelin-axie-infinity-staking",
+      "report_file": "irrelevant/openzeppelin-axie-infinity-staking.md",
+      "title": "Axie Infinity Staking Contracts Audit",
+      "description": "OpenZeppelin audited the ERC20 staking manager and staking pool contracts of Axie Infinity's AXS staking feature at commit 20945771 of axieinfinity/dapps-smart-contracts, reporting one high severity issue that was fixed. The report states that the repository is private, and it is still not publicly accessible.",
+      "isRelevant": false,
+      "auditor": "OpenZeppelin",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "axieinfinity/dapps-smart-contracts",
+          "url": "https://github.com/axieinfinity/dapps-smart-contracts"
+        }
+      ],
+      "scopes": []
+    },
+    {
+      "id": "verichains-ronin-mavis-launchpad-2024-06",
+      "report_file": "irrelevant/verichains-ronin-mavis-launchpad-2024-06.md",
+      "title": "Security Audit - Mavis Launchpad Contracts (Public Report, Version 1.0)",
+      "description": "Verichains audited the Mavis Launchpad NFT sale contracts (MavisLaunchpad, stage logic contracts and SwapForwarder) from a source archive supplied privately by the Ronin team and identified only by file hashes. No accessible repository or revision is given for this application-layer launchpad code, and no vulnerabilities were reported.",
+      "isRelevant": false,
+      "auditor": "Verichains Lab",
+      "report_date": "2024-06-03",
+      "repositories": [],
+      "scopes": []
     }
   ]
 }

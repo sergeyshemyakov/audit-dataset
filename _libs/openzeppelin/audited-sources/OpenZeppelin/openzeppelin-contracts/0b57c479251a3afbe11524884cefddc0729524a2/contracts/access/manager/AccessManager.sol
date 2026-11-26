@@ -2,13 +2,13 @@
 
 pragma solidity ^0.8.20;
 
-import {IAccessManager} from "./IAccessManager.sol";
-import {IAccessManaged} from "./IAccessManaged.sol";
 import {Address} from "../../utils/Address.sol";
 import {Context} from "../../utils/Context.sol";
 import {Multicall} from "../../utils/Multicall.sol";
 import {Math} from "../../utils/math/Math.sol";
 import {Time} from "../../utils/types/Time.sol";
+import {IAccessManaged} from "./IAccessManaged.sol";
+import {IAccessManager} from "./IAccessManager.sol";
 
 /**
  * @dev AccessManager is a central contract to store the permissions of a system.
@@ -234,7 +234,7 @@ contract AccessManager is Context, Multicall, IAccessManager {
         if (groupId == PUBLIC_GROUP) {
             return (true, 0);
         } else {
-            (uint48 inGroupSince, uint32 currentDelay, , ) = getAccess(groupId, account);
+            (uint48 inGroupSince, uint32 currentDelay,,) = getAccess(groupId, account);
             return (inGroupSince != 0 && inGroupSince <= Time.timestamp(), currentDelay);
         }
     }
@@ -350,12 +350,11 @@ contract AccessManager is Context, Multicall, IAccessManager {
      *
      * Emits a {GroupGranted} event
      */
-    function _grantGroup(
-        uint64 groupId,
-        address account,
-        uint32 grantDelay,
-        uint32 executionDelay
-    ) internal virtual returns (bool) {
+    function _grantGroup(uint64 groupId, address account, uint32 grantDelay, uint32 executionDelay)
+        internal
+        virtual
+        returns (bool)
+    {
         if (groupId == PUBLIC_GROUP) {
             revert AccessManagerLockedGroup(groupId);
         }
@@ -367,10 +366,8 @@ contract AccessManager is Context, Multicall, IAccessManager {
         if (inGroup) {
             // No setback here. Value can be reset by doing revoke + grant, effectively allowing the admin to perform
             // any change to the execution delay within the duration of the group admin delay.
-            (_groups[groupId].members[account].delay, since) = _groups[groupId].members[account].delay.withUpdate(
-                executionDelay,
-                0
-            );
+            (_groups[groupId].members[account].delay, since) =
+                _groups[groupId].members[account].delay.withUpdate(executionDelay, 0);
         } else {
             since = Time.timestamp() + grantDelay;
             _groups[groupId].members[account] = Access({since: since, delay: executionDelay.toDelay()});
@@ -458,11 +455,11 @@ contract AccessManager is Context, Multicall, IAccessManager {
      *
      * Emits a {FunctionAllowedGroupUpdated} event per selector
      */
-    function setTargetFunctionGroup(
-        address target,
-        bytes4[] calldata selectors,
-        uint64 groupId
-    ) public virtual onlyAuthorized {
+    function setTargetFunctionGroup(address target, bytes4[] calldata selectors, uint64 groupId)
+        public
+        virtual
+        onlyAuthorized
+    {
         for (uint256 i = 0; i < selectors.length; ++i) {
             _setTargetFunctionGroup(target, selectors[i], groupId);
         }
@@ -559,11 +556,11 @@ contract AccessManager is Context, Multicall, IAccessManager {
      *
      * Emits a {OperationScheduled} event.
      */
-    function schedule(
-        address target,
-        bytes calldata data,
-        uint48 when
-    ) public virtual returns (bytes32 operationId, uint32 nonce) {
+    function schedule(address target, bytes calldata data, uint48 when)
+        public
+        virtual
+        returns (bytes32 operationId, uint32 nonce)
+    {
         address caller = _msgSender();
 
         // Fetch restrictions that apply to the caller on the targeted function
@@ -703,8 +700,8 @@ contract AccessManager is Context, Multicall, IAccessManager {
             revert AccessManagerNotScheduled(operationId);
         } else if (caller != msgsender) {
             // calls can only be canceled by the account that scheduled them, a global admin, or by a guardian of the required group.
-            (bool isAdmin, ) = hasGroup(ADMIN_GROUP, msgsender);
-            (bool isGuardian, ) = hasGroup(getGroupGuardian(getTargetFunctionGroup(target, selector)), msgsender);
+            (bool isAdmin,) = hasGroup(ADMIN_GROUP, msgsender);
+            (bool isGuardian,) = hasGroup(getGroupGuardian(getTargetFunctionGroup(target, selector)), msgsender);
             if (!isAdmin && !isGuardian) {
                 revert AccessManagerUnauthorizedCancel(msgsender, caller, target, selector);
             }
@@ -752,7 +749,7 @@ contract AccessManager is Context, Multicall, IAccessManager {
         (bool immediate, uint32 delay) = _canCallExtended(caller, address(this), _msgData());
         if (!immediate) {
             if (delay == 0) {
-                (, uint64 requiredGroup, ) = _getAdminRestrictions(_msgData());
+                (, uint64 requiredGroup,) = _getAdminRestrictions(_msgData());
                 revert AccessManagerUnauthorizedAccount(caller, requiredGroup);
             } else {
                 _consumeScheduledOp(_hashOperation(caller, address(this), _msgData()));
@@ -777,20 +774,17 @@ contract AccessManager is Context, Multicall, IAccessManager {
 
         // Restricted to ADMIN with no delay beside any execution delay the caller may have
         if (
-            selector == this.labelGroup.selector ||
-            selector == this.setGroupAdmin.selector ||
-            selector == this.setGroupGuardian.selector ||
-            selector == this.setGrantDelay.selector ||
-            selector == this.setTargetAdminDelay.selector
+            selector == this.labelGroup.selector || selector == this.setGroupAdmin.selector
+                || selector == this.setGroupGuardian.selector || selector == this.setGrantDelay.selector
+                || selector == this.setTargetAdminDelay.selector
         ) {
             return (true, ADMIN_GROUP, 0);
         }
 
         // Restricted to ADMIN with the admin delay corresponding to the target
         if (
-            selector == this.updateAuthority.selector ||
-            selector == this.setTargetClosed.selector ||
-            selector == this.setTargetFunctionGroup.selector
+            selector == this.updateAuthority.selector || selector == this.setTargetClosed.selector
+                || selector == this.setTargetFunctionGroup.selector
         ) {
             // First argument is a target.
             address target = abi.decode(data[0x04:0x24], (address));
@@ -813,7 +807,11 @@ contract AccessManager is Context, Multicall, IAccessManager {
     /**
      * @dev An extended version of {canCall} for internal use that considers restrictions for admin functions.
      */
-    function _canCallExtended(address caller, address target, bytes calldata data) private view returns (bool, uint32) {
+    function _canCallExtended(address caller, address target, bytes calldata data)
+        private
+        view
+        returns (bool, uint32)
+    {
         if (target == address(this)) {
             (bool enabled, uint64 groupId, uint32 operationDelay) = _getAdminRestrictions(data);
             if (!enabled) {

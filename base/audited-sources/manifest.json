@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "collection": "base",
   "sources": [
     {
@@ -134,6 +134,336 @@
           "git_object": "ba61a30c547a2dc2e7da9b023f3aff047431ad3b",
           "git_mode": "100644",
           "sha256": "c0f7edac740cb2634204c04cd80ff20c0cfec563993327960a7c1713deb3ca2a"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/L1/IProtocolVersions.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/L1/IProtocolVersions.sol",
+          "git_object": "a3ac2bfe3dbe5086525432fdc243b3a53bcedebe",
+          "git_mode": "100644",
+          "sha256": "ba6d4fd4c27f787a1a696b279d06d73ae1e680c3e5da92a8fa4e96ce97022590"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/L1/IProxyAdminOwnedBase.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/L1/IProxyAdminOwnedBase.sol",
+          "git_object": "a2281f32c6d88dbe099ff67ff9a3300fbcbd7815",
+          "git_mode": "100644",
+          "sha256": "5e96fb328689a151d2b4996e4e19133fe26d96c6c7154aaa2eeebd3c282a2521"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/L1/IResourceMetering.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/L1/IResourceMetering.sol",
+          "git_object": "1c5a5174b33303149664fcea58c740c5ed00209a",
+          "git_mode": "100644",
+          "sha256": "33d1370dfac9bedcbe7920e413553605204498aa0fd6260c9a4e2d1426f4695c"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/L1/ISystemConfig.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/L1/ISystemConfig.sol",
+          "git_object": "b1c90e0116e4e2ff9b2e73b23af354c7c2d90209",
+          "git_mode": "100644",
+          "sha256": "bbe84ef7dab6d63efeb4b714d1098f6e9150f11e8772d1cec9dc69dd50a50212"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/L1/proofs/IAnchorStateRegistry.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/L1/proofs/IAnchorStateRegistry.sol",
+          "git_object": "3283a8f13cb4728ea330b58c0af1e828771fb875",
+          "git_mode": "100644",
+          "sha256": "1ff781ea29d68f1599fe9018799e34b71e38d5f50f93c1dcc10b025fb387a262"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/L1/proofs/IDelayedWETH.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/L1/proofs/IDelayedWETH.sol",
+          "git_object": "dcf3d51c3d3f3fca330fb2b73a3b85baeff51de2",
+          "git_mode": "100644",
+          "sha256": "71dd982dd460d2f18cd76dd8bc0dc61e3d49b0a7ceffa09c6f126ad5fbc0dfb6"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/L1/proofs/IDisputeGame.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/L1/proofs/IDisputeGame.sol",
+          "git_object": "be8c0980b5be242814578371dcda133877f82348",
+          "git_mode": "100644",
+          "sha256": "37db839703a7dd3050722e68573e87da9cc1bdc84e754ef16973bfacb9a39993"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/L1/proofs/IDisputeGameFactory.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/L1/proofs/IDisputeGameFactory.sol",
+          "git_object": "aa845c0cd209e6901ad0a16497a50514856007a0",
+          "git_mode": "100644",
+          "sha256": "7688ce25d6036bb7df229242afe2bc04c1af35a6494e6d94199ade8fe2bd68a8"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/L1/proofs/IInitializable.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/L1/proofs/IInitializable.sol",
+          "git_object": "c66ec9f8291e0e49a1ba6cf038d94552751ac7d0",
+          "git_mode": "100644",
+          "sha256": "0d19fb1d995fc4f9b12991b2faff33be330a5b2b014c4b208e9a9a6bc81bbbbc"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/L1/proofs/IVerifier.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/L1/proofs/IVerifier.sol",
+          "git_object": "14510de9f420ddd54079fa0a0581f5d0315341f3",
+          "git_mode": "100644",
+          "sha256": "58db3dc2093b0ad1e2359429cbc2da6605c362e804b7524bb557f7d942579534"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/L2/IBaseTime.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/L2/IBaseTime.sol",
+          "git_object": "6a8d18a74c9f95f217c4b593d069f58397bbd087",
+          "git_mode": "100644",
+          "sha256": "9de5cb88da813bb8beb88684387a56e5c3ef76f23fa86582f4f45de8a0e1d895"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/legacy/IAddressManager.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/legacy/IAddressManager.sol",
+          "git_object": "e925fac5847f96257bf8b5c28c9e55f0a4142513",
+          "git_mode": "100644",
+          "sha256": "5f5f230777dd3511abf5aca49e10d9ed7d4d4373f802395041c869b5265385f1"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/universal/IOwnable.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/universal/IOwnable.sol",
+          "git_object": "b6f48de59b28ddf3ce0fa0fef4ccdad9ba44d221",
+          "git_mode": "100644",
+          "sha256": "92defc25cc4def07682383d297ae43c74ec3f5b234a82ad4669dc5d011c618c7"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/universal/IProxyAdmin.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/universal/IProxyAdmin.sol",
+          "git_object": "09688257b925c3359dbfb16dbf0c4ad88ab20205",
+          "git_mode": "100644",
+          "sha256": "01cc4040f26335f33d7748b2cb7b983bd5f55829a3d060d81039fe25414c8249"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/universal/IReinitializableBase.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/universal/IReinitializableBase.sol",
+          "git_object": "d6d096a743bbe412d77c95b2fac73505db50586c",
+          "git_mode": "100644",
+          "sha256": "f0cba9cf3d6a10047dc99daeeb8da902d29cb74d44e89dd1b573c9d4e42c4094"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "interfaces/universal/ISemver.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "interfaces/universal/ISemver.sol",
+          "git_object": "22a5ddebdaf180987d07338e51c8f6b9adfa339b",
+          "git_mode": "100644",
+          "sha256": "f99418bb0e92ae42b2148222cde9332c19656a48b5077e6d226598b7b728f122"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "src/L1/proofs/AggregateVerifier.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "src/L1/proofs/AggregateVerifier.sol",
+          "git_object": "5c59ea364a54daa6b9582bf8d9d32c1d7fac2014",
+          "git_mode": "100644",
+          "sha256": "3c15f81b41dd888de3513ed424a37f81c8725fe8441cc3ec33f3b9a6d31b3460"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "src/L2/BaseTime.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "src/L2/BaseTime.sol",
+          "git_object": "74f2eefa329ae8c1e18110d5661a36f570dc3dd6",
+          "git_mode": "100644",
+          "sha256": "63252888ce23ed6d551abb3d2e1b6fa3dc98210db11cc0ed560668f8e3f037f5"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "src/libraries/Constants.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "src/libraries/Constants.sol",
+          "git_object": "50ad716697486e11a6d802db9a5b9f53e7991a99",
+          "git_mode": "100644",
+          "sha256": "873448bae3dec32f0c1d2537e67e80593405cd985839034de583d6e2cd1fecb7"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "src/libraries/bridge/Errors.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "src/libraries/bridge/Errors.sol",
+          "git_object": "c305a724115f08c9b7ec5a0149592e68411bf80b",
+          "git_mode": "100644",
+          "sha256": "a9e83ffef15a75e40d8290b3521dcf94391314a0520a953688e22126b8ecbe0b"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "src/libraries/bridge/LibUDT.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "src/libraries/bridge/LibUDT.sol",
+          "git_object": "db962e0ed5b2a71a4574b939d4d3b099756976db",
+          "git_mode": "100644",
+          "sha256": "ed9efc942e0b85fc1534c2e8af06c5a62e30e50614c5eee5c940cd81d97bb0c2"
+        }
+      ]
+    },
+    {
+      "repository": "base/contracts",
+      "repository_url": "https://github.com/base/contracts",
+      "source_path": "src/libraries/bridge/Types.sol",
+      "path_kind": "file",
+      "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+      "files": [
+        {
+          "path": "src/libraries/bridge/Types.sol",
+          "git_object": "bf978b8ffd847b5271507967e3d031f715d64bda",
+          "git_mode": "100644",
+          "sha256": "9a664ce1ab9341864d3c334f911fd6425edbe101b3c6fc082588ca7933e44175"
         }
       ]
     },
@@ -1853,6 +2183,139 @@
   ],
   "skipped": [
     {
+      "repository": "base/base",
+      "source_path": "crates/common/chains/src/upgrade.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/common/evm/src/base_time.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/common/evm/src/executor/block_executor.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/common/evm2/src/base_time.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/common/evm2/src/executor.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/common/evm2/src/transition.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/common/genesis/src/rollup.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/common/genesis/src/rollup.rs",
+      "revision_kind": "commit",
+      "revision": "f01fdfe367f5ed25f6f1aa941210bf16057cd059",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/consensus/derive/src/attributes/stateful.rs",
+      "revision_kind": "commit",
+      "revision": "004af71ffcb1bf18aa5f445689b02441daa9700e",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/consensus/derive/src/attributes/stateful.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/consensus/gossip/src/block_validity.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/consensus/gossip/src/block_validity.rs",
+      "revision_kind": "commit",
+      "revision": "d9aeb37a6e52889f625a3ba4fa9aae547cfacbd5",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/consensus/protocol/src/base_time.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/consensus/protocol/src/base_time.rs",
+      "revision_kind": "commit",
+      "revision": "f01fdfe367f5ed25f6f1aa941210bf16057cd059",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/consensus/protocol/src/batch/span.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/execution/consensus/src/validation/mod.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/execution/consensus/src/validation/mod.rs",
+      "revision_kind": "commit",
+      "revision": "f01fdfe367f5ed25f6f1aa941210bf16057cd059",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/execution/rpc/src/eth/base_time.rs",
+      "revision_kind": "commit",
+      "revision": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "base/base",
+      "source_path": "crates/execution/rpc/src/eth/base_time.rs",
+      "revision_kind": "commit",
+      "revision": "74a922c3210fad1bbe9512bb87f85e196b1a8c31",
+      "reason": "path kind other is not fetched"
+    },
+    {
       "repository": "base/op-enclave",
       "source_path": "op-batcher",
       "revision_kind": "commit",
@@ -1930,5 +2393,230 @@
       "reason": "path kind other is not fetched"
     }
   ],
-  "unavailable": []
+  "unavailable": [],
+  "imports": {
+    "base/contracts": {
+      "26902ae0f9a0805719aa5a83ea11e034b64e4f01": {
+        "interfaces/L1/IProtocolVersions.sol": [
+          {
+            "import": "interfaces/universal/ISemver.sol",
+            "path": "interfaces/universal/ISemver.sol"
+          },
+          {
+            "import": "interfaces/L1/IProxyAdminOwnedBase.sol",
+            "path": "interfaces/L1/IProxyAdminOwnedBase.sol"
+          },
+          {
+            "import": "interfaces/universal/IReinitializableBase.sol",
+            "path": "interfaces/universal/IReinitializableBase.sol"
+          }
+        ],
+        "interfaces/L1/IProxyAdminOwnedBase.sol": [
+          {
+            "import": "interfaces/universal/IProxyAdmin.sol",
+            "path": "interfaces/universal/IProxyAdmin.sol"
+          }
+        ],
+        "interfaces/L1/IResourceMetering.sol": [],
+        "interfaces/L1/ISystemConfig.sol": [
+          {
+            "import": "interfaces/L1/IResourceMetering.sol",
+            "path": "interfaces/L1/IResourceMetering.sol"
+          },
+          {
+            "import": "interfaces/L1/IProxyAdminOwnedBase.sol",
+            "path": "interfaces/L1/IProxyAdminOwnedBase.sol"
+          }
+        ],
+        "interfaces/L1/proofs/IAnchorStateRegistry.sol": [
+          {
+            "import": "interfaces/L1/proofs/IDisputeGame.sol",
+            "path": "interfaces/L1/proofs/IDisputeGame.sol"
+          },
+          {
+            "import": "interfaces/L1/proofs/IDisputeGameFactory.sol",
+            "path": "interfaces/L1/proofs/IDisputeGameFactory.sol"
+          },
+          {
+            "import": "interfaces/L1/ISystemConfig.sol",
+            "path": "interfaces/L1/ISystemConfig.sol"
+          },
+          {
+            "import": "src/libraries/bridge/Types.sol",
+            "path": "src/libraries/bridge/Types.sol"
+          },
+          {
+            "import": "interfaces/L1/IProxyAdminOwnedBase.sol",
+            "path": "interfaces/L1/IProxyAdminOwnedBase.sol"
+          }
+        ],
+        "interfaces/L1/proofs/IDelayedWETH.sol": [
+          {
+            "import": "interfaces/L1/ISystemConfig.sol",
+            "path": "interfaces/L1/ISystemConfig.sol"
+          },
+          {
+            "import": "interfaces/L1/IProxyAdminOwnedBase.sol",
+            "path": "interfaces/L1/IProxyAdminOwnedBase.sol"
+          }
+        ],
+        "interfaces/L1/proofs/IDisputeGame.sol": [
+          {
+            "import": "interfaces/L1/proofs/IInitializable.sol",
+            "path": "interfaces/L1/proofs/IInitializable.sol"
+          },
+          {
+            "import": "./IAnchorStateRegistry.sol",
+            "path": "interfaces/L1/proofs/IAnchorStateRegistry.sol"
+          },
+          {
+            "import": "src/libraries/bridge/Types.sol",
+            "path": "src/libraries/bridge/Types.sol"
+          },
+          {
+            "import": "src/libraries/bridge/LibUDT.sol",
+            "path": "src/libraries/bridge/LibUDT.sol"
+          }
+        ],
+        "interfaces/L1/proofs/IDisputeGameFactory.sol": [
+          {
+            "import": "interfaces/L1/proofs/IDisputeGame.sol",
+            "path": "interfaces/L1/proofs/IDisputeGame.sol"
+          },
+          {
+            "import": "src/libraries/bridge/Types.sol",
+            "path": "src/libraries/bridge/Types.sol"
+          },
+          {
+            "import": "src/libraries/bridge/LibUDT.sol",
+            "path": "src/libraries/bridge/LibUDT.sol"
+          },
+          {
+            "import": "interfaces/L1/IProxyAdminOwnedBase.sol",
+            "path": "interfaces/L1/IProxyAdminOwnedBase.sol"
+          },
+          {
+            "import": "interfaces/universal/IReinitializableBase.sol",
+            "path": "interfaces/universal/IReinitializableBase.sol"
+          }
+        ],
+        "interfaces/L1/proofs/IInitializable.sol": [],
+        "interfaces/L1/proofs/IVerifier.sol": [],
+        "interfaces/L2/IBaseTime.sol": [
+          {
+            "import": "interfaces/universal/ISemver.sol",
+            "path": "interfaces/universal/ISemver.sol"
+          }
+        ],
+        "interfaces/legacy/IAddressManager.sol": [
+          {
+            "import": "interfaces/universal/IOwnable.sol",
+            "path": "interfaces/universal/IOwnable.sol"
+          }
+        ],
+        "interfaces/universal/IOwnable.sol": [],
+        "interfaces/universal/IProxyAdmin.sol": [
+          {
+            "import": "interfaces/legacy/IAddressManager.sol",
+            "path": "interfaces/legacy/IAddressManager.sol"
+          }
+        ],
+        "interfaces/universal/IReinitializableBase.sol": [],
+        "interfaces/universal/ISemver.sol": [],
+        "src/L1/proofs/AggregateVerifier.sol": [
+          {
+            "import": "src/libraries/bridge/Errors.sol",
+            "path": "src/libraries/bridge/Errors.sol"
+          },
+          {
+            "import": "interfaces/L1/proofs/IDelayedWETH.sol",
+            "path": "interfaces/L1/proofs/IDelayedWETH.sol"
+          },
+          {
+            "import": "interfaces/L1/proofs/IDisputeGame.sol",
+            "path": "interfaces/L1/proofs/IDisputeGame.sol"
+          },
+          {
+            "import": "interfaces/L1/proofs/IDisputeGameFactory.sol",
+            "path": "interfaces/L1/proofs/IDisputeGameFactory.sol"
+          },
+          {
+            "import": "interfaces/L1/proofs/IAnchorStateRegistry.sol",
+            "path": "interfaces/L1/proofs/IAnchorStateRegistry.sol"
+          },
+          {
+            "import": "src/libraries/bridge/Types.sol",
+            "path": "src/libraries/bridge/Types.sol"
+          },
+          {
+            "import": "src/libraries/bridge/LibUDT.sol",
+            "path": "src/libraries/bridge/LibUDT.sol"
+          },
+          {
+            "import": "lib/solady/src/utils/Clone.sol",
+            "skipped": "not in the repository: lib/solady/src/utils/Clone.sol"
+          },
+          {
+            "import": "lib/solady/src/utils/FixedPointMathLib.sol",
+            "skipped": "not in the repository: lib/solady/src/utils/FixedPointMathLib.sol"
+          },
+          {
+            "import": "lib/solady/src/utils/ReentrancyGuard.sol",
+            "skipped": "not in the repository: lib/solady/src/utils/ReentrancyGuard.sol"
+          },
+          {
+            "import": "interfaces/L1/proofs/IVerifier.sol",
+            "path": "interfaces/L1/proofs/IVerifier.sol"
+          },
+          {
+            "import": "interfaces/universal/ISemver.sol",
+            "path": "interfaces/universal/ISemver.sol"
+          },
+          {
+            "import": "interfaces/L1/IProtocolVersions.sol",
+            "path": "interfaces/L1/IProtocolVersions.sol"
+          }
+        ],
+        "src/L2/BaseTime.sol": [
+          {
+            "import": "src/libraries/Constants.sol",
+            "path": "src/libraries/Constants.sol"
+          },
+          {
+            "import": "interfaces/L2/IBaseTime.sol",
+            "path": "interfaces/L2/IBaseTime.sol"
+          }
+        ],
+        "src/libraries/Constants.sol": [
+          {
+            "import": "interfaces/L1/IResourceMetering.sol",
+            "path": "interfaces/L1/IResourceMetering.sol"
+          }
+        ],
+        "src/libraries/bridge/Errors.sol": [
+          {
+            "import": "src/libraries/bridge/LibUDT.sol",
+            "path": "src/libraries/bridge/LibUDT.sol"
+          }
+        ],
+        "src/libraries/bridge/LibUDT.sol": [],
+        "src/libraries/bridge/Types.sol": [
+          {
+            "import": "src/libraries/bridge/LibUDT.sol",
+            "path": "src/libraries/bridge/LibUDT.sol"
+          }
+        ]
+      }
+    }
+  },
+  "trees": {
+    "base/contracts": {
+      "26902ae0f9a0805719aa5a83ea11e034b64e4f01": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {}
+      }
+    }
+  },
+  "dependencies": {}
 }

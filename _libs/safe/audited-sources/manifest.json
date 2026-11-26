@@ -766,7 +766,7 @@
           "path": "packages/evm/contracts/test/MockDecoder.sol",
           "git_object": "08dc1983f43e0dbd6aafb994bc1b51d33fccde62",
           "git_mode": "100644",
-          "sha256": "e48c60ea1899be7aded5fe724458178baebfcb4a9e8877148ab847a2ea892f25"
+          "sha256": "011acc3e4f49ef087349bafc126e77e06b9b491fd2b1b18f1ef62eb4518c62f0"
         },
         {
           "path": "packages/evm/contracts/test/MockScopeConfig.sol",
@@ -1066,7 +1066,7 @@
           "path": "packages/evm/contracts/test/MockDecoder.sol",
           "git_object": "08dc1983f43e0dbd6aafb994bc1b51d33fccde62",
           "git_mode": "100644",
-          "sha256": "e48c60ea1899be7aded5fe724458178baebfcb4a9e8877148ab847a2ea892f25"
+          "sha256": "011acc3e4f49ef087349bafc126e77e06b9b491fd2b1b18f1ef62eb4518c62f0"
         },
         {
           "path": "packages/evm/contracts/test/MockERC721.sol",
@@ -1492,7 +1492,7 @@
           "path": "packages/evm/contracts/test/MockDecoder.sol",
           "git_object": "08dc1983f43e0dbd6aafb994bc1b51d33fccde62",
           "git_mode": "100644",
-          "sha256": "e48c60ea1899be7aded5fe724458178baebfcb4a9e8877148ab847a2ea892f25"
+          "sha256": "011acc3e4f49ef087349bafc126e77e06b9b491fd2b1b18f1ef62eb4518c62f0"
         },
         {
           "path": "packages/evm/contracts/test/MockIntegrity.sol",
@@ -1663,7 +1663,7 @@
           "path": "packages/evm/contracts/test/MockDecoder.sol",
           "git_object": "08dc1983f43e0dbd6aafb994bc1b51d33fccde62",
           "git_mode": "100644",
-          "sha256": "e48c60ea1899be7aded5fe724458178baebfcb4a9e8877148ab847a2ea892f25"
+          "sha256": "011acc3e4f49ef087349bafc126e77e06b9b491fd2b1b18f1ef62eb4518c62f0"
         },
         {
           "path": "packages/evm/contracts/test/MockERC721.sol",
@@ -1847,6 +1847,2148 @@
           "git_object": "e777c16aeaecb80f4c4273b661a430c5a3a85f55",
           "git_mode": "100644",
           "sha256": "87ebd5b366b76c6d81ac5778a9e6233b92f5ededbc0643d14e4f0c93de13c9bb"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac-module-bridge",
+      "repository_url": "https://github.com/gnosis/zodiac-module-bridge",
+      "source_path": "contracts/AMBModule.sol",
+      "path_kind": "file",
+      "commit": "397f05763ac10aacce726ac28b315cea89633ac6",
+      "files": [
+        {
+          "path": "contracts/AMBModule.sol",
+          "git_object": "5ff0dc165913ca40b90466c51cf3af6827517bbb",
+          "git_mode": "100644",
+          "sha256": "c461fdd6fd44ba73bee0cf9e2397b78e58d230f03bcf6b25f8073e04cff40e53"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac-module-bridge",
+      "repository_url": "https://github.com/gnosis/zodiac-module-bridge",
+      "source_path": "contracts/AMBModule.sol",
+      "path_kind": "file",
+      "commit": "52948975e26e71b0672ed9460ce3f1beff40e33c",
+      "files": [
+        {
+          "path": "contracts/AMBModule.sol",
+          "git_object": "65a5e830185ac1f9a925b689db3e04147ee227bc",
+          "git_mode": "100644",
+          "sha256": "bd056354f62ec27650fe55910b3ada62d6fb8719ac90388623f4044786b859c3"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac-module-oz-governor",
+      "repository_url": "https://github.com/gnosis/zodiac-module-oz-governor",
+      "source_path": "contracts",
+      "path_kind": "directory_recursive",
+      "commit": "e8281f03779427cd1716e078b712f42473f36e7c",
+      "files": [
+        {
+          "path": "contracts/ERC20Votes.sol",
+          "git_object": "6d4122345eede5ce26f6d507b54ef6fdd4ad17b9",
+          "git_mode": "100644",
+          "sha256": "b034989feb6fb0e512e2cdf0eb6237ceada6fecf4486af7183b66385df14810b"
+        },
+        {
+          "path": "contracts/ERC721Votes.sol",
+          "git_object": "d077bcdabb8a83b855b70c43a33b671f609b2825",
+          "git_mode": "100644",
+          "sha256": "2cde1c118ab3974c4ee22ba1c247c94a283443d0f20a131b7dd149305df5ca81"
+        },
+        {
+          "path": "contracts/MultisendEncoder.sol",
+          "git_object": "580625d9aacdde49680a65143d3179d82cd234db",
+          "git_mode": "100644",
+          "sha256": "49a23634bda6f7354644745fbc331db26b550f80b7bfe27dfa699d9785b57ec0"
+        },
+        {
+          "path": "contracts/OZGovernorModule.sol",
+          "git_object": "bed2215246fd804b131c769a0b5aed8b683b9b3c",
+          "git_mode": "100644",
+          "sha256": "4a64b096c8aa1f568fa35d3f99ee77518df8a1dcc3adc5b23f4068ab1861a143"
+        },
+        {
+          "path": "contracts/test/TestAvatar.sol",
+          "git_object": "ef19f77309327d0521397ade38c8235d19603431",
+          "git_mode": "100644",
+          "sha256": "581de674a63f362eff7ec5bc18d8dc37091ca84bb8a723e29eaf0903b350dbd7"
+        },
+        {
+          "path": "contracts/test/TestFactory.sol",
+          "git_object": "796b5b55ede55bd43b0d545775aff615ef573fbf",
+          "git_mode": "100644",
+          "sha256": "b96f0ff328e6455447714fa92752fdf99b386e2fdfd494f445cd29d49c789b84"
+        },
+        {
+          "path": "contracts/test/TestMultisendEncoder.sol",
+          "git_object": "8a337cefdaec9b89453041e2e75df181bc6d3577",
+          "git_mode": "100644",
+          "sha256": "8cd56852c07adf0c16e5e2d848a98247c9f6191a2c12a5137edfe129026fe2ff"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac-module-oz-governor",
+      "repository_url": "https://github.com/gnosis/zodiac-module-oz-governor",
+      "source_path": "contracts",
+      "path_kind": "directory_recursive",
+      "commit": "e997d8b8678362d671f47d84052c84d5d7b533d8",
+      "files": [
+        {
+          "path": "contracts/ERC20Votes.sol",
+          "git_object": "2eb919ab95072ca79126b1b8e62f848eb92d7991",
+          "git_mode": "100644",
+          "sha256": "91d2215c35cc4472cfb81a2e031cfa88544cfd7303b256c16984ead3a09a815a"
+        },
+        {
+          "path": "contracts/ERC721Votes.sol",
+          "git_object": "3a2d68055f41c0307c6790724be6dc703b5689d6",
+          "git_mode": "100644",
+          "sha256": "833c02a9eea8a8fe040fd73485a9e89aed2001e94829a4ef3dc570a36b7541f6"
+        },
+        {
+          "path": "contracts/MultisendEncoder.sol",
+          "git_object": "02f316a3f11f785a3929b77277109ea16688f2c6",
+          "git_mode": "100644",
+          "sha256": "b9a6d8f5be494d3d29ca628832004b0f99aea3a882da64e308e16535e8a8f4a6"
+        },
+        {
+          "path": "contracts/OZGovernorModule.sol",
+          "git_object": "b2286707c046105caf37a845f31db4cad4dd361c",
+          "git_mode": "100644",
+          "sha256": "8e959ae75ae7fb4e692bc8225ffbc8c2b0b2aa63dc5bcafe7dc8093a0f9640b9"
+        },
+        {
+          "path": "contracts/test/TestAvatar.sol",
+          "git_object": "ef19f77309327d0521397ade38c8235d19603431",
+          "git_mode": "100644",
+          "sha256": "581de674a63f362eff7ec5bc18d8dc37091ca84bb8a723e29eaf0903b350dbd7"
+        },
+        {
+          "path": "contracts/test/TestFactory.sol",
+          "git_object": "796b5b55ede55bd43b0d545775aff615ef573fbf",
+          "git_mode": "100644",
+          "sha256": "b96f0ff328e6455447714fa92752fdf99b386e2fdfd494f445cd29d49c789b84"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac-module-reality",
+      "repository_url": "https://github.com/gnosis/zodiac-module-reality",
+      "source_path": "contracts/RealityModule.sol",
+      "path_kind": "file",
+      "commit": "54976497fe79b7133532b76402bbffdd8156db21",
+      "files": [
+        {
+          "path": "contracts/RealityModule.sol",
+          "git_object": "0cdfe1dc1c58fdccea8d240093f5f2bf604ecc48",
+          "git_mode": "100644",
+          "sha256": "bd4478fdbdfd229ffb5df3845441919ed23f097ed9d2abbdff371bfd8418be6d"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac-module-reality",
+      "repository_url": "https://github.com/gnosis/zodiac-module-reality",
+      "source_path": "contracts/RealityModuleERC20.sol",
+      "path_kind": "file",
+      "commit": "54976497fe79b7133532b76402bbffdd8156db21",
+      "files": [
+        {
+          "path": "contracts/RealityModuleERC20.sol",
+          "git_object": "ca638c77443d31a05358f270ca09629ea638bafe",
+          "git_mode": "100644",
+          "sha256": "48745ed4a95fdcb873d58ccd4095df9780a0f04a6e4f0ce3def9862b9a9e4c55"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac-module-reality",
+      "repository_url": "https://github.com/gnosis/zodiac-module-reality",
+      "source_path": "contracts/RealityModuleETH.sol",
+      "path_kind": "file",
+      "commit": "54976497fe79b7133532b76402bbffdd8156db21",
+      "files": [
+        {
+          "path": "contracts/RealityModuleETH.sol",
+          "git_object": "75c2fd411e5ccb046e353bb794beed812f98c8db",
+          "git_mode": "100644",
+          "sha256": "a7c18ac49f33cfe072ab163f0a6d83e145c9b6d2f52d702f1a9db71fadfa0364"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac-module-reality",
+      "repository_url": "https://github.com/gnosis/zodiac-module-reality",
+      "source_path": "contracts/RealityModule.sol",
+      "path_kind": "file",
+      "commit": "9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8",
+      "files": [
+        {
+          "path": "contracts/RealityModule.sol",
+          "git_object": "dbf9ad72f7974bd7722bd7a4969d2fd7e1d9177f",
+          "git_mode": "100644",
+          "sha256": "aa32483ae13558031de567e0f4ec17eb68f3e3af821a8d797b0ce77902aee9fe"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac-module-reality",
+      "repository_url": "https://github.com/gnosis/zodiac-module-reality",
+      "source_path": "contracts/RealityModuleERC20.sol",
+      "path_kind": "file",
+      "commit": "9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8",
+      "files": [
+        {
+          "path": "contracts/RealityModuleERC20.sol",
+          "git_object": "cff325baf490200dafd34bdada5ca8a0c0af1543",
+          "git_mode": "100644",
+          "sha256": "2d746d937f6951bae3de4f10fa7f1c7823d9d7a69ceda44d8ad567424c37850a"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac-module-reality",
+      "repository_url": "https://github.com/gnosis/zodiac-module-reality",
+      "source_path": "contracts/RealityModuleETH.sol",
+      "path_kind": "file",
+      "commit": "9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8",
+      "files": [
+        {
+          "path": "contracts/RealityModuleETH.sol",
+          "git_object": "7877aad68dc4fde4b284dae3acc0504ac42f7660",
+          "git_mode": "100644",
+          "sha256": "9414f67c76b92d525e072bc23d4f97d8d7821acfa79c085754554c768c9a34b6"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac-module-reality",
+      "repository_url": "https://github.com/gnosis/zodiac-module-reality",
+      "source_path": "contracts/interfaces/RealitioV3.sol",
+      "path_kind": "file",
+      "commit": "9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8",
+      "files": [
+        {
+          "path": "contracts/interfaces/RealitioV3.sol",
+          "git_object": "f19593c2d2f20183d0a4ff1aa32154f8c5f95289",
+          "git_mode": "100644",
+          "sha256": "33d2d45c63ced460f6dfd58cdd629075e35637b65f7c51d7c7e59d8addf47602"
+        }
+      ]
+    },
+    {
+      "repository": "gnosisguild/zodiac-core",
+      "repository_url": "https://github.com/gnosisguild/zodiac-core",
+      "source_path": "contracts",
+      "path_kind": "directory_recursive",
+      "commit": "11708aca2f75a29a0a8a40be6aa8e8b925e8c9ad",
+      "files": [
+        {
+          "path": "contracts/core/GuardableModifier.sol",
+          "git_object": "ed8433339e3a4b54266bd70878fdcbb11e71f694",
+          "git_mode": "100644",
+          "sha256": "c017948cb98bcdd5365fd5eb5c3bf5c50afab56cc81f93aff6d946323dc58081"
+        },
+        {
+          "path": "contracts/core/GuardableModule.sol",
+          "git_object": "aba72b387ec2b3f9cbbcca709cac42633be54487",
+          "git_mode": "100644",
+          "sha256": "282961dad577a05dd805325861d52e45d52f4196c6e14dc14994e665570ed562"
+        },
+        {
+          "path": "contracts/core/Modifier.sol",
+          "git_object": "fc1d67b76d58078db5ba24c2654fa25b2a575912",
+          "git_mode": "100644",
+          "sha256": "62195fdb0ee8c3d273df892ddc4443996f9422780373124d10c8bf96923a313c"
+        },
+        {
+          "path": "contracts/core/Module.sol",
+          "git_object": "425e50aaab48d81c2c1740ecdea35f93e909b0db",
+          "git_mode": "100644",
+          "sha256": "83691747088f51f437af50de4f4c5d9203e72baac9219904d6a17aa8e8e4994c"
+        },
+        {
+          "path": "contracts/core/Operation.sol",
+          "git_object": "b30001530cc18fb226b41b476c609dfeed3421f9",
+          "git_mode": "100644",
+          "sha256": "0d7900e14f0d0b5d04387fdf3b2b46ac52f78c0fe2f352cdad69021a143c279a"
+        },
+        {
+          "path": "contracts/factory/FactoryFriendly.sol",
+          "git_object": "3f1fa77fe6d85a60a07edc6600b7415b93e6ee58",
+          "git_mode": "100644",
+          "sha256": "ef63383c0dfc48a734453bc5c0e18ce1e4e29fd1340e3acdfad9670fb69169cc"
+        },
+        {
+          "path": "contracts/factory/Initializable.sol",
+          "git_object": "93c5e0569dc81e426ef7acf116c8718fe370ac5e",
+          "git_mode": "100644",
+          "sha256": "12d0ed3483feae4b82786390d54b1abd74af2600b59462aa2a6d16253ea24127"
+        },
+        {
+          "path": "contracts/factory/ModuleProxyFactory.sol",
+          "git_object": "419b940e3d71817a22425f6af0a4865e8af08b93",
+          "git_mode": "100644",
+          "sha256": "173b3d7e2dd6e8a3c0949271b77515bc142a139bc8afc0c34585cb5c6f65a75b"
+        },
+        {
+          "path": "contracts/factory/Ownable.sol",
+          "git_object": "fa6a483527b2c37a716d0da5252433b7750c5b41",
+          "git_mode": "100644",
+          "sha256": "7ce8f502e279035ac61f8feaac3863d6b70d792f8e5664aba573f8a94f6dfa26"
+        },
+        {
+          "path": "contracts/factory/SingletonFactory.sol",
+          "git_object": "acbc5a3a8152e03db4364f54ea2147e0c49bbd05",
+          "git_mode": "100644",
+          "sha256": "8c88b5baed429dda29ec7240da21f82d6a70ac214c9af1dd14661ef01a9fa650"
+        },
+        {
+          "path": "contracts/guard/BaseGuard.sol",
+          "git_object": "40af22b86f9d64b4811358a9ad2c992e6fb84f91",
+          "git_mode": "100644",
+          "sha256": "14bad18793063c8791c5f3ace60f544b7220fd9b06855d78593c61296b921756"
+        },
+        {
+          "path": "contracts/guard/Guardable.sol",
+          "git_object": "51d81cd361e1117497a4160e54356bfcd31e62dc",
+          "git_mode": "100644",
+          "sha256": "a1dba4c6993b0d04a117cd19b723ffac6e4891b4bfce6396a6e67d1740d6cff7"
+        },
+        {
+          "path": "contracts/interfaces/IAvatar.sol",
+          "git_object": "07682ad51722820bfa5d9647c44351a5b3326d05",
+          "git_mode": "100644",
+          "sha256": "1f6de3528942a92f8fb1a4fe425d7e559f7f388fa82bc90765eda8f5bfa33b0d"
+        },
+        {
+          "path": "contracts/interfaces/IERC165.sol",
+          "git_object": "f46ff51a187e24b782836261e026ae7230eb7c02",
+          "git_mode": "100644",
+          "sha256": "b3439d9c47a95c0b8e91623308d822537bd2ef3606a6f321d6a2731b4040da6a"
+        },
+        {
+          "path": "contracts/interfaces/IGuard.sol",
+          "git_object": "aeabedc40c508ed9b1336627d9dd2a0190e1804f",
+          "git_mode": "100644",
+          "sha256": "9ec461a5ef63fa58878e624ba7ab43d96f734dda602d448e11675272ec5474ad"
+        },
+        {
+          "path": "contracts/signature/ExecutionTracker.sol",
+          "git_object": "2d3119a9d2e67ead1901ec5a7ef026697fb05ea5",
+          "git_mode": "100644",
+          "sha256": "5c99e536b0fb633400949f00f29e65dab1f3d9297bfa14ff6cff75a36260b56a"
+        },
+        {
+          "path": "contracts/signature/IERC1271.sol",
+          "git_object": "214a71a7d230f8b81eae306b5dd435ff0e8934ef",
+          "git_mode": "100644",
+          "sha256": "9cb34cb8bdf393a54adb2bd90c704b19b192c9b925450121d4b85dca3d212b74"
+        },
+        {
+          "path": "contracts/signature/SignatureChecker.sol",
+          "git_object": "e33535b26965fa3ce2c532cbd625fc9e78df02ae",
+          "git_mode": "100644",
+          "sha256": "5057286aeb4d6b7dd720f8e6ac2ea4d429ca5ac134f21cde609889db06a1b8f9"
+        },
+        {
+          "path": "contracts/test/TestAvatar.sol",
+          "git_object": "21b6260c55e18708d177f7ba2d99ecbf45b47524",
+          "git_mode": "100644",
+          "sha256": "38b27ff7d8af3d267c47b5a166ce9c79729ead8ff2fb50a4f9183b7a9cfcec11"
+        },
+        {
+          "path": "contracts/test/TestGuard.sol",
+          "git_object": "8ff2ea0cfd1dd397a0d7a3e6444c8c27675e4ace",
+          "git_mode": "100644",
+          "sha256": "1ad614b1c21c104330157cf7804bbed5e0f1ef3ee6fa638d1f57c5cdaedb8921"
+        },
+        {
+          "path": "contracts/test/TestGuardableModifier.sol",
+          "git_object": "d067dbd383ff761ccf6d414e6a5f2ec0ff5799b9",
+          "git_mode": "100644",
+          "sha256": "dcea663048b9f91dc328dfd2999b1b2a2442d48f526351ecf56872d5eaf8dae6"
+        },
+        {
+          "path": "contracts/test/TestModifier.sol",
+          "git_object": "97de0fd43ca451c14a3594624f3bf278458d6d02",
+          "git_mode": "100644",
+          "sha256": "de1778fa1ba03b6d653aeac60eab09db568eda7867a3b06ad2af0eca287d80ee"
+        },
+        {
+          "path": "contracts/test/TestModule.sol",
+          "git_object": "9c5ac340b23fb7241b2dc6df87c9401d0ec51c3e",
+          "git_mode": "100644",
+          "sha256": "a2eb9f83c0d8bbebaa9373f33852ed326005fc3ee6214a0d2a6409766e9ed338"
+        },
+        {
+          "path": "contracts/test/TestSignature.sol",
+          "git_object": "c7be472f7b7b0f0d2fb3615c5aede9c5eb2d2fbc",
+          "git_mode": "100644",
+          "sha256": "c3065aaf040b0776b809647212e452c2311b9286075fe1a98423816bbc8be0ff"
+        }
+      ]
+    },
+    {
+      "repository": "gnosisguild/zodiac-core",
+      "repository_url": "https://github.com/gnosisguild/zodiac-core",
+      "source_path": "contracts",
+      "path_kind": "directory_recursive",
+      "commit": "adeb727ced3479913056fb21f113163e0344e800",
+      "files": [
+        {
+          "path": "contracts/core/GuardableModifier.sol",
+          "git_object": "dd559c004c28772db829e1fd56d48e4a693afee5",
+          "git_mode": "100644",
+          "sha256": "2bdf9d723ac51fe168e8444cdbfae8b169683c0fa9498c08f3804b6e0ae0a3b5"
+        },
+        {
+          "path": "contracts/core/GuardableModule.sol",
+          "git_object": "895733be68ee0b73220f65814b0a47696b31bfa1",
+          "git_mode": "100644",
+          "sha256": "6d757621101bd6bf6672ff3520cc4ab7ef473d9f14e31565eafedd1bfcd10058"
+        },
+        {
+          "path": "contracts/core/Modifier.sol",
+          "git_object": "fc1d67b76d58078db5ba24c2654fa25b2a575912",
+          "git_mode": "100644",
+          "sha256": "62195fdb0ee8c3d273df892ddc4443996f9422780373124d10c8bf96923a313c"
+        },
+        {
+          "path": "contracts/core/Module.sol",
+          "git_object": "425e50aaab48d81c2c1740ecdea35f93e909b0db",
+          "git_mode": "100644",
+          "sha256": "83691747088f51f437af50de4f4c5d9203e72baac9219904d6a17aa8e8e4994c"
+        },
+        {
+          "path": "contracts/core/Operation.sol",
+          "git_object": "b30001530cc18fb226b41b476c609dfeed3421f9",
+          "git_mode": "100644",
+          "sha256": "0d7900e14f0d0b5d04387fdf3b2b46ac52f78c0fe2f352cdad69021a143c279a"
+        },
+        {
+          "path": "contracts/factory/FactoryFriendly.sol",
+          "git_object": "3f1fa77fe6d85a60a07edc6600b7415b93e6ee58",
+          "git_mode": "100644",
+          "sha256": "ef63383c0dfc48a734453bc5c0e18ce1e4e29fd1340e3acdfad9670fb69169cc"
+        },
+        {
+          "path": "contracts/factory/Initializable.sol",
+          "git_object": "93c5e0569dc81e426ef7acf116c8718fe370ac5e",
+          "git_mode": "100644",
+          "sha256": "12d0ed3483feae4b82786390d54b1abd74af2600b59462aa2a6d16253ea24127"
+        },
+        {
+          "path": "contracts/factory/ModuleProxyFactory.sol",
+          "git_object": "419b940e3d71817a22425f6af0a4865e8af08b93",
+          "git_mode": "100644",
+          "sha256": "173b3d7e2dd6e8a3c0949271b77515bc142a139bc8afc0c34585cb5c6f65a75b"
+        },
+        {
+          "path": "contracts/factory/Ownable.sol",
+          "git_object": "fa6a483527b2c37a716d0da5252433b7750c5b41",
+          "git_mode": "100644",
+          "sha256": "7ce8f502e279035ac61f8feaac3863d6b70d792f8e5664aba573f8a94f6dfa26"
+        },
+        {
+          "path": "contracts/factory/SingletonFactory.sol",
+          "git_object": "acbc5a3a8152e03db4364f54ea2147e0c49bbd05",
+          "git_mode": "100644",
+          "sha256": "8c88b5baed429dda29ec7240da21f82d6a70ac214c9af1dd14661ef01a9fa650"
+        },
+        {
+          "path": "contracts/guard/BaseGuard.sol",
+          "git_object": "a59a50ee0d55cb33bacf0e8dd645685c47d1f1e9",
+          "git_mode": "100644",
+          "sha256": "fd1ac89a556eab28455b84cd279cbb603b896047cf5843de0a2b7de6f8397adf"
+        },
+        {
+          "path": "contracts/guard/Guardable.sol",
+          "git_object": "eb490966e254980b948df7a8009c6abefa3d20a8",
+          "git_mode": "100644",
+          "sha256": "987932d4fe739c2f6f31f4db7d756ece241da686a1bc1dee2fc7042ba56c6ff8"
+        },
+        {
+          "path": "contracts/interfaces/IAvatar.sol",
+          "git_object": "07682ad51722820bfa5d9647c44351a5b3326d05",
+          "git_mode": "100644",
+          "sha256": "1f6de3528942a92f8fb1a4fe425d7e559f7f388fa82bc90765eda8f5bfa33b0d"
+        },
+        {
+          "path": "contracts/interfaces/IERC165.sol",
+          "git_object": "f46ff51a187e24b782836261e026ae7230eb7c02",
+          "git_mode": "100644",
+          "sha256": "b3439d9c47a95c0b8e91623308d822537bd2ef3606a6f321d6a2731b4040da6a"
+        },
+        {
+          "path": "contracts/interfaces/IGuard.sol",
+          "git_object": "27fa435bd005ae9c8603611fababcf0eeec3aae2",
+          "git_mode": "100644",
+          "sha256": "3c091353c75b88cbb5fa139628c9352853fb5af24e835789255759bde4674921"
+        },
+        {
+          "path": "contracts/signature/ExecutionTracker.sol",
+          "git_object": "2d3119a9d2e67ead1901ec5a7ef026697fb05ea5",
+          "git_mode": "100644",
+          "sha256": "5c99e536b0fb633400949f00f29e65dab1f3d9297bfa14ff6cff75a36260b56a"
+        },
+        {
+          "path": "contracts/signature/IERC1271.sol",
+          "git_object": "214a71a7d230f8b81eae306b5dd435ff0e8934ef",
+          "git_mode": "100644",
+          "sha256": "9cb34cb8bdf393a54adb2bd90c704b19b192c9b925450121d4b85dca3d212b74"
+        },
+        {
+          "path": "contracts/signature/SignatureChecker.sol",
+          "git_object": "f8f1ff6c7d777a3a9f8831707f07a6b2deabd105",
+          "git_mode": "100644",
+          "sha256": "2a34a93c5f9adaa9b4c6b98fb4866486cc2796a9022e31346fb9da5f30b506b8"
+        },
+        {
+          "path": "contracts/test/TestAvatar.sol",
+          "git_object": "21b6260c55e18708d177f7ba2d99ecbf45b47524",
+          "git_mode": "100644",
+          "sha256": "38b27ff7d8af3d267c47b5a166ce9c79729ead8ff2fb50a4f9183b7a9cfcec11"
+        },
+        {
+          "path": "contracts/test/TestGuard.sol",
+          "git_object": "1f03cee0151f4c87d87993384a5efb7d922ecab2",
+          "git_mode": "100644",
+          "sha256": "f5c8cbf0fe08e550a8ef5025e795012cb69286f2ea48537c7f676ab44b115a62"
+        },
+        {
+          "path": "contracts/test/TestGuardableModifier.sol",
+          "git_object": "d067dbd383ff761ccf6d414e6a5f2ec0ff5799b9",
+          "git_mode": "100644",
+          "sha256": "dcea663048b9f91dc328dfd2999b1b2a2442d48f526351ecf56872d5eaf8dae6"
+        },
+        {
+          "path": "contracts/test/TestModifier.sol",
+          "git_object": "97de0fd43ca451c14a3594624f3bf278458d6d02",
+          "git_mode": "100644",
+          "sha256": "de1778fa1ba03b6d653aeac60eab09db568eda7867a3b06ad2af0eca287d80ee"
+        },
+        {
+          "path": "contracts/test/TestModule.sol",
+          "git_object": "9c5ac340b23fb7241b2dc6df87c9401d0ec51c3e",
+          "git_mode": "100644",
+          "sha256": "a2eb9f83c0d8bbebaa9373f33852ed326005fc3ee6214a0d2a6409766e9ed338"
+        },
+        {
+          "path": "contracts/test/TestSignature.sol",
+          "git_object": "c7be472f7b7b0f0d2fb3615c5aede9c5eb2d2fbc",
+          "git_mode": "100644",
+          "sha256": "c3065aaf040b0776b809647212e452c2311b9286075fe1a98423816bbc8be0ff"
+        }
+      ]
+    },
+    {
+      "repository": "gnosisguild/zodiac-modifier-roles",
+      "repository_url": "https://github.com/gnosisguild/zodiac-modifier-roles",
+      "source_path": "packages/evm/contracts",
+      "path_kind": "directory_recursive",
+      "commit": "172723b165d482c5565e413e9927604b0dc168b6",
+      "files": [
+        {
+          "path": "packages/evm/contracts/Roles.sol",
+          "git_object": "9c297abdf26d5065d3d2592015b27c3dbbf20426",
+          "git_mode": "100644",
+          "sha256": "43763c04b8d0c9dcb61b9bcf2b99279d4b38abe16cf43af8c637157ca993ad16"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
+          "git_object": "f14e5b1e7591e943acafae8368da07a14c345836",
+          "git_mode": "100644",
+          "sha256": "1da8185c19d566d5c00809629acec7990b1d0320c47b5536faab2319d614cd81"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/ReentrancyChecker.sol",
+          "git_object": "f9d1b9a73f8ab8577d4b5c8a39d937469b3a5adf",
+          "git_mode": "100644",
+          "sha256": "3b9bc64a89ac49f7eb656a86ce1a33437723004ffd62b14b1ee612ff27338e0f"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestAvatar.sol",
+          "git_object": "ee473baa6cacaad010d0682743049917f1e60ad0",
+          "git_mode": "100644",
+          "sha256": "9fd44229ba9c523b3401258ecdc0e0bab106c94420cb5754ec737e2a12c3410c"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestContract.sol",
+          "git_object": "23c7b3e38d43966bb60ee4c1afac43d8b21f1da8",
+          "git_mode": "100644",
+          "sha256": "3af73ba464755e3c453594375a577aea35ed6315c8434fe424ee960360dc6aeb"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestCustomChecker.sol",
+          "git_object": "cbdf13961ac4bab00d35a92da7848ce2ce9a93c5",
+          "git_mode": "100644",
+          "sha256": "5ce7c4d37b52ea581b911e8589e88013e412896583c9a75e6d4b73f12f0fff74"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestFactory.sol",
+          "git_object": "960f1b201f52b16cf5d3d62294d36a8c3e204123",
+          "git_mode": "100644",
+          "sha256": "d5198fdcf321880a9b4f39bfb3c003deddc1295d4e95c84b5a4a1b6fc9ad15e3"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockEIP712Encoder.sol",
+          "git_object": "3624d821fd75affb073a73b54e1da322fdc482b7",
+          "git_mode": "100644",
+          "sha256": "971fa6d7d556c6bfda7a12f8e7258c24fd00fc5d17fae5ea48f00a24e0ff805f"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockERC721.sol",
+          "git_object": "d8899d6225adb48c7a64ccf666072fe4ab6c8a01",
+          "git_mode": "100644",
+          "sha256": "8bb3c773fbe922eb7455d5bd48b50e6af13ab7109f98500f98b5772e7570faee"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockLocator.sol",
+          "git_object": "021dc024ecd4b65315dbe20c6c2d55245df2d22c",
+          "git_mode": "100644",
+          "sha256": "71a61185f3ce210cc2ebcf137d3cb608f8f4ac67e9f5160b52fa6f5f6aecec11"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockPackerUnpacker.sol",
+          "git_object": "1f2981d75398a903dea61d677f93f933aa877b11",
+          "git_mode": "100644",
+          "sha256": "328eeca6901cee80171d0744c4072a2529ad0e1c6f58a8c1fea4f3345dbde701"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockPricing.sol",
+          "git_object": "68398aab0d04c37aefc0001378f776d0effd88b4",
+          "git_mode": "100644",
+          "sha256": "d49489e5773beab6a4c424b55fe7802e00a246b1e42291e2030025767a1e836d"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockTypeTree.sol",
+          "git_object": "1d31f2c8e55ff2f8720464e67ea94a4948d82547",
+          "git_mode": "100644",
+          "sha256": "5ca93403361f7a44833011b162e4735ff5b87d7baa83cf521247f31b4ff47495"
+        },
+        {
+          "path": "packages/evm/contracts/common/AbiLocation.sol",
+          "git_object": "3dcbb59b2e453091347a18c25b84e24334a5894c",
+          "git_mode": "100644",
+          "sha256": "2751973cadcdf1c7ec9d4aab54cb9bcfe257b8217e51e94fe3510e40db81a8a6"
+        },
+        {
+          "path": "packages/evm/contracts/common/AllowanceLoader.sol",
+          "git_object": "ac89abab870c02dbb95b2b65e65be54ad7388f94",
+          "git_mode": "100644",
+          "sha256": "3bf02d7202893dfb0dd4d2f86c87c69f4177ddeed1bb69f21a141dfd6716ade2"
+        },
+        {
+          "path": "packages/evm/contracts/common/ConsumptionList.sol",
+          "git_object": "a3cd6808e9e743a173bde1b34cc0ddecabfc6962",
+          "git_mode": "100644",
+          "sha256": "a8043fa998f8388595e072cd3bda2fd0a255deb3786c63ef4eef6807c1b3a7f9"
+        },
+        {
+          "path": "packages/evm/contracts/common/ImmutableStorage.sol",
+          "git_object": "3b5ebb822ea3d6cb1cae7099b82e5b1dde39eb5d",
+          "git_mode": "100644",
+          "sha256": "591e42716540659d090288df568d585ff187e63fb3e4ab46b5405ebc5b64b4e8"
+        },
+        {
+          "path": "packages/evm/contracts/common/PriceConversion.sol",
+          "git_object": "2db722a9707d9d4e6d5811b1de823ca65847cd95",
+          "git_mode": "100644",
+          "sha256": "4df49750df6a4c5093055eab3df95f929e06d71e0ab9f9707b356a2429ab98dc"
+        },
+        {
+          "path": "packages/evm/contracts/core/Authorization.sol",
+          "git_object": "e6684a10b2e2820718d9c9d60d1a302a39457b7d",
+          "git_mode": "100644",
+          "sha256": "55ab741947890ce092cc667d0954507c3bb4f88dc4c5d5993a1630e4958d1189"
+        },
+        {
+          "path": "packages/evm/contracts/core/Membership.sol",
+          "git_object": "d88be3b32edcb928181916656a9bf8a450fa5dcb",
+          "git_mode": "100644",
+          "sha256": "f8de7cef5d54378deda02d1f16695b1f6c5ef8ba60481e4025abca3207563bf5"
+        },
+        {
+          "path": "packages/evm/contracts/core/Settlement.sol",
+          "git_object": "171f9a9fbb6d4fa02aa5f3cb03e375507489825c",
+          "git_mode": "100644",
+          "sha256": "43f7f4b9eb43f884192e9fe0c7f68cb0bc62fec533d271c7a36909148b8ab255"
+        },
+        {
+          "path": "packages/evm/contracts/core/Setup.sol",
+          "git_object": "2307042abc153af19ccaae99c6d0c85ae5907ecb",
+          "git_mode": "100644",
+          "sha256": "9efc0e9d72c2c5d4cb857f5e0e38ad4f7365ce3e58db6f74531d6a80dcc920ec"
+        },
+        {
+          "path": "packages/evm/contracts/core/Storage.sol",
+          "git_object": "3e1ff34cb92626cfbeef53c48a90f7d69346b779",
+          "git_mode": "100644",
+          "sha256": "74ef6aac1cbfeb87203fbf652f08a12c7f99c1c0d2f4a5abbba6deb5093a4204"
+        },
+        {
+          "path": "packages/evm/contracts/core/StorageSlots.sol",
+          "git_object": "b6e3f3e5b879b259aca0f4d44621ce9c49c6171f",
+          "git_mode": "100644",
+          "sha256": "a1cbb30ce2bfe7827e46ebeff22587da28862b2d347921506071c2724da5670f"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/BitmaskChecker.sol",
+          "git_object": "9d18e1daaa37e1ce6d2a774a375614dcc0d721c0",
+          "git_mode": "100644",
+          "sha256": "10649dc46863829633716c74430ac677ce3b8f71735d86c7264a6b17c3b1735b"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol",
+          "git_object": "762e2a3c216f056e55a5911af061dd96ca18098d",
+          "git_mode": "100644",
+          "sha256": "78efa416ad4c75d3dcd47d76857228b5ae10643a4f2e426dda08d49832bec9e9"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol",
+          "git_object": "da6d6b7bc63abd52cb09686c3c1d53bced0db563",
+          "git_mode": "100644",
+          "sha256": "d459e5d20a9ab16fdb65849148523a1b11a302d07e84a237603f1c7bf1f96165"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/WithinAllowanceChecker.sol",
+          "git_object": "2fd140d9a08b0f24f23ca7c31e95c534e30fed8d",
+          "git_mode": "100644",
+          "sha256": "b6389471f9ad1e1b3e1e8c9d87208cb1bc49015fc7c340ccdb6414d78a3e4925"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/WithinRatioChecker.sol",
+          "git_object": "513de87e418337a6c604382732ace426808ed37f",
+          "git_mode": "100644",
+          "sha256": "0bb9d0e8250e94a634ddf5ee38aa3b0bffa97ddf0fc0952f07cf20e33adb372e"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionLoader.sol",
+          "git_object": "c24c66c57aeb16f2aeaff3771acbee1c10af1e04",
+          "git_mode": "100644",
+          "sha256": "99f6bb14f6c198b44ea80e47a0728a189921daa200850bcc1a6627d49df28e31"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionPacker.sol",
+          "git_object": "41cf5dc84e98bd8d8f660ddc2f0ff00e14a201ca",
+          "git_mode": "100644",
+          "sha256": "74bea338bbc870958ddaa0c3d390bf5a19fd6d113c6c8a5888d6c2ca1cfd8e45"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionStorer.sol",
+          "git_object": "b4fc927944f9674d8e8f1b59095e15fc68f60832",
+          "git_mode": "100644",
+          "sha256": "01c764c59967a29233319bf76aab4dea0679f3fa99b5eb5607db8599b66c9dbc"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionUnpacker.sol",
+          "git_object": "154cf6a840898c763333df671b3d10a0afd4b3ac",
+          "git_mode": "100644",
+          "sha256": "f2a989dfde37984647a0701eb21b029021812261cef6acb46fd4f1bd4dc816d6"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/Integrity.sol",
+          "git_object": "66c12e20524e32ab6f31079d2378fa8eef3696c8",
+          "git_mode": "100644",
+          "sha256": "171b7e4391140e8c5ba93f0e6f02bef9ebee1f4d718c9462933e9ad88e8c4556"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/Topology.sol",
+          "git_object": "7f85ef568eb57bb16bec74f1745bdb20dace064e",
+          "git_mode": "100644",
+          "sha256": "0625ab1bd559bce1e13f65d02ebbc58148a0607c94124740b21c0c33b776c173"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/TypeTree.sol",
+          "git_object": "22211cda1aa2d51bf1837b8d09d593736474ad4a",
+          "git_mode": "100644",
+          "sha256": "28a358e97199d19712b8e458acef662b6501223527660f68d7bbe07f4f8b0c42"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/AvatarIsOwnerOfERC721.sol",
+          "git_object": "2e3edf3159208948a725adfceb025be23ab1c4f0",
+          "git_mode": "100644",
+          "sha256": "4460645f66e0d9892dfeb3a816fff06b9cfa070f0ee9ce694de37a9a06041c81"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol",
+          "git_object": "63bf18f5cba424abfc6665b980ba88ecff803dc2",
+          "git_mode": "100644",
+          "sha256": "daee8841541fdb208179e5e4218b3f1ab802f3a9b72ce95a49acf1c9bd642485"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/IPricing.sol",
+          "git_object": "b9e1d214d245a174b5ddf4cc05e9dbd642f354c9",
+          "git_mode": "100644",
+          "sha256": "b94c7c9e50b2fa3289441043531eaf35cd11d4d79bdac52bc6b26cbb29f6d6a6"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/ITransactionUnwrapper.sol",
+          "git_object": "9fcf1e70ccf6915c76d38a811cc22c5f3bb315db",
+          "git_mode": "100644",
+          "sha256": "7f4dd6e158505775fd1952c87ec12a13e97f5c525ef91c099ef8a761fd6ff8cd"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/SafeStorage.sol",
+          "git_object": "aed0104fc4ee31a083861ea21a7e4d2f02725c29",
+          "git_mode": "100644",
+          "sha256": "e73bbd1bfa27d952f2d6fa02135d2fc29fd1b42f3f940ec89ffda68180b57eb2"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/signing/EIP712Encoder.sol",
+          "git_object": "5e599e9e16f8ef77f0c47683361ff317879d532e",
+          "git_mode": "100644",
+          "sha256": "e15ad06cab222c9ffc6a7dc82ca547b708cf1281da0e62b75cc76349f6dd3903"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/signing/SignTypedMessageLib.sol",
+          "git_object": "32c241192882a7a2e13a7b5683e831afd00073f6",
+          "git_mode": "100644",
+          "sha256": "bf81baa11e0d32a69a170f7c91e3e1f14d76bd3453a789940e8dceeefd85b21d"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/unwrappers/MultiSendUnwrapper.sol",
+          "git_object": "8f5903d78106badaa3deef93841065d21e0fef63",
+          "git_mode": "100644",
+          "sha256": "5fec851f8f650037a26459a9e3c40f276d85a78d303cd5ffee6fc611020229a1"
+        },
+        {
+          "path": "packages/evm/contracts/types/Allowance.sol",
+          "git_object": "cd0cda838d134ed6953cc53972024d0a18e3a1f9",
+          "git_mode": "100644",
+          "sha256": "bee6bf27fa05b41dc8ffdc7a88ae913157adf9c9d4bdb0d0258bd5e692b2b5be"
+        },
+        {
+          "path": "packages/evm/contracts/types/Authorization.sol",
+          "git_object": "8851814baea97a3ef03babdd79db5167238f1b76",
+          "git_mode": "100644",
+          "sha256": "57641643add93499d54d9514d0a80ad037661e8c69f6643079e75739d0fdd81c"
+        },
+        {
+          "path": "packages/evm/contracts/types/Condition.sol",
+          "git_object": "af40c3c34554986ccfc2630806781ae7aefe372d",
+          "git_mode": "100644",
+          "sha256": "d415a0c41ef623b9cc9740a42f6bf7001d86d76374bfa7b8738ef031aeab9fb3"
+        },
+        {
+          "path": "packages/evm/contracts/types/Operator.sol",
+          "git_object": "c6de89006562adf425cb8ce2a07352a1181894d7",
+          "git_mode": "100644",
+          "sha256": "97149b79d667bb58d54c7457dfdccd82ebb5feec335418faf608467cfb02addb"
+        },
+        {
+          "path": "packages/evm/contracts/types/Permission.sol",
+          "git_object": "3a16e9ba9e1c45fcaf536a0b14112e041439d0b7",
+          "git_mode": "100644",
+          "sha256": "adba8ce062937992b00647170f610d7d8d75dae4fd5772921706e5e6859eb0b6"
+        },
+        {
+          "path": "packages/evm/contracts/types/RolesError.sol",
+          "git_object": "1a7633f887e820a95c773c86d5f1f578de1f9d2a",
+          "git_mode": "100644",
+          "sha256": "f3aee569afa36f0380d82f268dbf0c6195c2302918c7ebc85a7cebff2cca32d3"
+        },
+        {
+          "path": "packages/evm/contracts/types/RolesEvent.sol",
+          "git_object": "8bda9b0eec26d2324eff7d6e21811e86b7c2db16",
+          "git_mode": "100644",
+          "sha256": "adc2987390e9a994d3b19d882b145a9c8b8eeb7539db44ce050c31ff9ca8dadf"
+        },
+        {
+          "path": "packages/evm/contracts/types/Types.sol",
+          "git_object": "e5ac3c383bd39f23b046dc397b93b9f22f578efd",
+          "git_mode": "100644",
+          "sha256": "fabd3b28c79d455b60b0e5a2a4cd6eeee1a3090c7abf00cbc860419c78464cd6"
+        }
+      ]
+    },
+    {
+      "repository": "gnosisguild/zodiac-modifier-roles",
+      "repository_url": "https://github.com/gnosisguild/zodiac-modifier-roles",
+      "source_path": "packages/evm/contracts",
+      "path_kind": "directory_recursive",
+      "commit": "3c6f49d92128db20794774974f15b6c3b27dacf3",
+      "files": [
+        {
+          "path": "packages/evm/contracts/Roles.sol",
+          "git_object": "3902d328d67ca56854d9c5e76a0115beec7af704",
+          "git_mode": "100644",
+          "sha256": "4227330351a0cd10aa6430de67512b2d6db974c7718a834caedcbedd676f67e4"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
+          "git_object": "f14e5b1e7591e943acafae8368da07a14c345836",
+          "git_mode": "100644",
+          "sha256": "1da8185c19d566d5c00809629acec7990b1d0320c47b5536faab2319d614cd81"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/ReentrancyChecker.sol",
+          "git_object": "f9d1b9a73f8ab8577d4b5c8a39d937469b3a5adf",
+          "git_mode": "100644",
+          "sha256": "3b9bc64a89ac49f7eb656a86ce1a33437723004ffd62b14b1ee612ff27338e0f"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestAvatar.sol",
+          "git_object": "ee473baa6cacaad010d0682743049917f1e60ad0",
+          "git_mode": "100644",
+          "sha256": "9fd44229ba9c523b3401258ecdc0e0bab106c94420cb5754ec737e2a12c3410c"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestContract.sol",
+          "git_object": "23c7b3e38d43966bb60ee4c1afac43d8b21f1da8",
+          "git_mode": "100644",
+          "sha256": "3af73ba464755e3c453594375a577aea35ed6315c8434fe424ee960360dc6aeb"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestCustomChecker.sol",
+          "git_object": "cbdf13961ac4bab00d35a92da7848ce2ce9a93c5",
+          "git_mode": "100644",
+          "sha256": "5ce7c4d37b52ea581b911e8589e88013e412896583c9a75e6d4b73f12f0fff74"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestFactory.sol",
+          "git_object": "960f1b201f52b16cf5d3d62294d36a8c3e204123",
+          "git_mode": "100644",
+          "sha256": "d5198fdcf321880a9b4f39bfb3c003deddc1295d4e95c84b5a4a1b6fc9ad15e3"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockEIP712Encoder.sol",
+          "git_object": "3624d821fd75affb073a73b54e1da322fdc482b7",
+          "git_mode": "100644",
+          "sha256": "971fa6d7d556c6bfda7a12f8e7258c24fd00fc5d17fae5ea48f00a24e0ff805f"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockERC721.sol",
+          "git_object": "b10a6c5e9ffd1eb981ab3c2e4b831abea211b986",
+          "git_mode": "100644",
+          "sha256": "cb24f6536822a7cabff285c5ae57428b087ea1e11280c0119fa74765b5a7a198"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockLocator.sol",
+          "git_object": "021dc024ecd4b65315dbe20c6c2d55245df2d22c",
+          "git_mode": "100644",
+          "sha256": "71a61185f3ce210cc2ebcf137d3cb608f8f4ac67e9f5160b52fa6f5f6aecec11"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockPackerUnpacker.sol",
+          "git_object": "1f2981d75398a903dea61d677f93f933aa877b11",
+          "git_mode": "100644",
+          "sha256": "328eeca6901cee80171d0744c4072a2529ad0e1c6f58a8c1fea4f3345dbde701"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockPricing.sol",
+          "git_object": "68398aab0d04c37aefc0001378f776d0effd88b4",
+          "git_mode": "100644",
+          "sha256": "d49489e5773beab6a4c424b55fe7802e00a246b1e42291e2030025767a1e836d"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockTypeTree.sol",
+          "git_object": "1d31f2c8e55ff2f8720464e67ea94a4948d82547",
+          "git_mode": "100644",
+          "sha256": "5ca93403361f7a44833011b162e4735ff5b87d7baa83cf521247f31b4ff47495"
+        },
+        {
+          "path": "packages/evm/contracts/common/AbiLocation.sol",
+          "git_object": "3dcbb59b2e453091347a18c25b84e24334a5894c",
+          "git_mode": "100644",
+          "sha256": "2751973cadcdf1c7ec9d4aab54cb9bcfe257b8217e51e94fe3510e40db81a8a6"
+        },
+        {
+          "path": "packages/evm/contracts/common/AllowanceLoader.sol",
+          "git_object": "d3110fcf31207c4bcd633bb67b57739c2cff3a9a",
+          "git_mode": "100644",
+          "sha256": "632a4011127d64c0f666931c49ceb5f5a748c2303f07941c32d3f03166f07d9c"
+        },
+        {
+          "path": "packages/evm/contracts/common/ConsumptionList.sol",
+          "git_object": "a3cd6808e9e743a173bde1b34cc0ddecabfc6962",
+          "git_mode": "100644",
+          "sha256": "a8043fa998f8388595e072cd3bda2fd0a255deb3786c63ef4eef6807c1b3a7f9"
+        },
+        {
+          "path": "packages/evm/contracts/common/ImmutableStorage.sol",
+          "git_object": "3b5ebb822ea3d6cb1cae7099b82e5b1dde39eb5d",
+          "git_mode": "100644",
+          "sha256": "591e42716540659d090288df568d585ff187e63fb3e4ab46b5405ebc5b64b4e8"
+        },
+        {
+          "path": "packages/evm/contracts/common/PriceConversion.sol",
+          "git_object": "2db722a9707d9d4e6d5811b1de823ca65847cd95",
+          "git_mode": "100644",
+          "sha256": "4df49750df6a4c5093055eab3df95f929e06d71e0ab9f9707b356a2429ab98dc"
+        },
+        {
+          "path": "packages/evm/contracts/core/Authorization.sol",
+          "git_object": "e6684a10b2e2820718d9c9d60d1a302a39457b7d",
+          "git_mode": "100644",
+          "sha256": "55ab741947890ce092cc667d0954507c3bb4f88dc4c5d5993a1630e4958d1189"
+        },
+        {
+          "path": "packages/evm/contracts/core/Membership.sol",
+          "git_object": "c3d6c5f65a75b0a402516c3347bbc74eb94f9c2d",
+          "git_mode": "100644",
+          "sha256": "1c32cc4ee224d02b5a13f394cf7e02b722b0cbb07c7d501fc13e3026f3233a08"
+        },
+        {
+          "path": "packages/evm/contracts/core/Settlement.sol",
+          "git_object": "171f9a9fbb6d4fa02aa5f3cb03e375507489825c",
+          "git_mode": "100644",
+          "sha256": "43f7f4b9eb43f884192e9fe0c7f68cb0bc62fec533d271c7a36909148b8ab255"
+        },
+        {
+          "path": "packages/evm/contracts/core/Setup.sol",
+          "git_object": "2307042abc153af19ccaae99c6d0c85ae5907ecb",
+          "git_mode": "100644",
+          "sha256": "9efc0e9d72c2c5d4cb857f5e0e38ad4f7365ce3e58db6f74531d6a80dcc920ec"
+        },
+        {
+          "path": "packages/evm/contracts/core/Storage.sol",
+          "git_object": "3e1ff34cb92626cfbeef53c48a90f7d69346b779",
+          "git_mode": "100644",
+          "sha256": "74ef6aac1cbfeb87203fbf652f08a12c7f99c1c0d2f4a5abbba6deb5093a4204"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/BitmaskChecker.sol",
+          "git_object": "467c959b86365970a452649a3660c9b5874735a0",
+          "git_mode": "100644",
+          "sha256": "ad9dc5831899f50bc05731ef70752de0f4c3ce73c76a44dea33f3ffba416c0e2"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol",
+          "git_object": "cb1a33af256f239c8ffb3070bd266e93b45dc57c",
+          "git_mode": "100644",
+          "sha256": "15c1eca6c75b9fa6f2991d6d9055611ad0fb7b38df853930cc08259ae5e8e997"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol",
+          "git_object": "da6d6b7bc63abd52cb09686c3c1d53bced0db563",
+          "git_mode": "100644",
+          "sha256": "d459e5d20a9ab16fdb65849148523a1b11a302d07e84a237603f1c7bf1f96165"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/WithinAllowanceChecker.sol",
+          "git_object": "2fd140d9a08b0f24f23ca7c31e95c534e30fed8d",
+          "git_mode": "100644",
+          "sha256": "b6389471f9ad1e1b3e1e8c9d87208cb1bc49015fc7c340ccdb6414d78a3e4925"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/WithinRatioChecker.sol",
+          "git_object": "513de87e418337a6c604382732ace426808ed37f",
+          "git_mode": "100644",
+          "sha256": "0bb9d0e8250e94a634ddf5ee38aa3b0bffa97ddf0fc0952f07cf20e33adb372e"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionLoader.sol",
+          "git_object": "c24c66c57aeb16f2aeaff3771acbee1c10af1e04",
+          "git_mode": "100644",
+          "sha256": "99f6bb14f6c198b44ea80e47a0728a189921daa200850bcc1a6627d49df28e31"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionPacker.sol",
+          "git_object": "41cf5dc84e98bd8d8f660ddc2f0ff00e14a201ca",
+          "git_mode": "100644",
+          "sha256": "74bea338bbc870958ddaa0c3d390bf5a19fd6d113c6c8a5888d6c2ca1cfd8e45"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionStorer.sol",
+          "git_object": "b4fc927944f9674d8e8f1b59095e15fc68f60832",
+          "git_mode": "100644",
+          "sha256": "01c764c59967a29233319bf76aab4dea0679f3fa99b5eb5607db8599b66c9dbc"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionUnpacker.sol",
+          "git_object": "51621fee4a6c2f501ac1f367acf95c6056268862",
+          "git_mode": "100644",
+          "sha256": "ad27e5832ace9ad126cb6b9caace135456bd297d35ab540a6f4e154f03e63517"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/Integrity.sol",
+          "git_object": "2427a929cc1c8da30c26538a076286f15c34de46",
+          "git_mode": "100644",
+          "sha256": "91ad1839efd8a2917ddf83a6e2b69c8b98e0bb178a8fd0d5ceac5c542358829c"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/Topology.sol",
+          "git_object": "79585a24d51fa8f3ff508718d7763cc03fec90e8",
+          "git_mode": "100644",
+          "sha256": "ae4725396668ef9ff1196ac98e6a273beed298f8befde502dd394461ccaf1cd1"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/TypeTree.sol",
+          "git_object": "22211cda1aa2d51bf1837b8d09d593736474ad4a",
+          "git_mode": "100644",
+          "sha256": "28a358e97199d19712b8e458acef662b6501223527660f68d7bbe07f4f8b0c42"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/AvatarIsOwnerOfERC721.sol",
+          "git_object": "dcc27fe3d6d52019cc1b0fb9e7a6bb45885e65cf",
+          "git_mode": "100644",
+          "sha256": "43bacedb50f71385617b490d8abb21ac23f8caeb927c4006f5bc29b914bd2abb"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol",
+          "git_object": "63bf18f5cba424abfc6665b980ba88ecff803dc2",
+          "git_mode": "100644",
+          "sha256": "daee8841541fdb208179e5e4218b3f1ab802f3a9b72ce95a49acf1c9bd642485"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/IPricing.sol",
+          "git_object": "b9e1d214d245a174b5ddf4cc05e9dbd642f354c9",
+          "git_mode": "100644",
+          "sha256": "b94c7c9e50b2fa3289441043531eaf35cd11d4d79bdac52bc6b26cbb29f6d6a6"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/ITransactionUnwrapper.sol",
+          "git_object": "9fcf1e70ccf6915c76d38a811cc22c5f3bb315db",
+          "git_mode": "100644",
+          "sha256": "7f4dd6e158505775fd1952c87ec12a13e97f5c525ef91c099ef8a761fd6ff8cd"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/SafeStorage.sol",
+          "git_object": "aed0104fc4ee31a083861ea21a7e4d2f02725c29",
+          "git_mode": "100644",
+          "sha256": "e73bbd1bfa27d952f2d6fa02135d2fc29fd1b42f3f940ec89ffda68180b57eb2"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/signing/EIP712Encoder.sol",
+          "git_object": "5e599e9e16f8ef77f0c47683361ff317879d532e",
+          "git_mode": "100644",
+          "sha256": "e15ad06cab222c9ffc6a7dc82ca547b708cf1281da0e62b75cc76349f6dd3903"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/signing/SignTypedMessageLib.sol",
+          "git_object": "6068917008f0f621521297385d9a4458e1840b40",
+          "git_mode": "100644",
+          "sha256": "36558414ec2b796815b68e34568a5a74375333279a38839717a2e837096ce9bf"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/unwrappers/MultiSendUnwrapper.sol",
+          "git_object": "8f5903d78106badaa3deef93841065d21e0fef63",
+          "git_mode": "100644",
+          "sha256": "5fec851f8f650037a26459a9e3c40f276d85a78d303cd5ffee6fc611020229a1"
+        },
+        {
+          "path": "packages/evm/contracts/types/Allowance.sol",
+          "git_object": "cd0cda838d134ed6953cc53972024d0a18e3a1f9",
+          "git_mode": "100644",
+          "sha256": "bee6bf27fa05b41dc8ffdc7a88ae913157adf9c9d4bdb0d0258bd5e692b2b5be"
+        },
+        {
+          "path": "packages/evm/contracts/types/Authorization.sol",
+          "git_object": "8851814baea97a3ef03babdd79db5167238f1b76",
+          "git_mode": "100644",
+          "sha256": "57641643add93499d54d9514d0a80ad037661e8c69f6643079e75739d0fdd81c"
+        },
+        {
+          "path": "packages/evm/contracts/types/Condition.sol",
+          "git_object": "af40c3c34554986ccfc2630806781ae7aefe372d",
+          "git_mode": "100644",
+          "sha256": "d415a0c41ef623b9cc9740a42f6bf7001d86d76374bfa7b8738ef031aeab9fb3"
+        },
+        {
+          "path": "packages/evm/contracts/types/Operator.sol",
+          "git_object": "c6de89006562adf425cb8ce2a07352a1181894d7",
+          "git_mode": "100644",
+          "sha256": "97149b79d667bb58d54c7457dfdccd82ebb5feec335418faf608467cfb02addb"
+        },
+        {
+          "path": "packages/evm/contracts/types/Permission.sol",
+          "git_object": "3a16e9ba9e1c45fcaf536a0b14112e041439d0b7",
+          "git_mode": "100644",
+          "sha256": "adba8ce062937992b00647170f610d7d8d75dae4fd5772921706e5e6859eb0b6"
+        },
+        {
+          "path": "packages/evm/contracts/types/RolesError.sol",
+          "git_object": "1a7633f887e820a95c773c86d5f1f578de1f9d2a",
+          "git_mode": "100644",
+          "sha256": "f3aee569afa36f0380d82f268dbf0c6195c2302918c7ebc85a7cebff2cca32d3"
+        },
+        {
+          "path": "packages/evm/contracts/types/RolesEvent.sol",
+          "git_object": "8bda9b0eec26d2324eff7d6e21811e86b7c2db16",
+          "git_mode": "100644",
+          "sha256": "adc2987390e9a994d3b19d882b145a9c8b8eeb7539db44ce050c31ff9ca8dadf"
+        },
+        {
+          "path": "packages/evm/contracts/types/Types.sol",
+          "git_object": "e5ac3c383bd39f23b046dc397b93b9f22f578efd",
+          "git_mode": "100644",
+          "sha256": "fabd3b28c79d455b60b0e5a2a4cd6eeee1a3090c7abf00cbc860419c78464cd6"
+        }
+      ]
+    },
+    {
+      "repository": "gnosisguild/zodiac-modifier-roles",
+      "repository_url": "https://github.com/gnosisguild/zodiac-modifier-roles",
+      "source_path": "packages/evm/contracts",
+      "path_kind": "directory_recursive",
+      "commit": "81a09dfb83e1910422ab5854e88aa3dd1a9d3185",
+      "files": [
+        {
+          "path": "packages/evm/contracts/Roles.sol",
+          "git_object": "16951fd30b1af344a3dce1dd28bd924537a534d6",
+          "git_mode": "100644",
+          "sha256": "e6f312086fd71483a470edaf7fb610ce61a8dbe97b17b286d2a60cc05ac5efea"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
+          "git_object": "f14e5b1e7591e943acafae8368da07a14c345836",
+          "git_mode": "100644",
+          "sha256": "1da8185c19d566d5c00809629acec7990b1d0320c47b5536faab2319d614cd81"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/ReentrancyChecker.sol",
+          "git_object": "f9d1b9a73f8ab8577d4b5c8a39d937469b3a5adf",
+          "git_mode": "100644",
+          "sha256": "3b9bc64a89ac49f7eb656a86ce1a33437723004ffd62b14b1ee612ff27338e0f"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestAvatar.sol",
+          "git_object": "ee473baa6cacaad010d0682743049917f1e60ad0",
+          "git_mode": "100644",
+          "sha256": "9fd44229ba9c523b3401258ecdc0e0bab106c94420cb5754ec737e2a12c3410c"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestContract.sol",
+          "git_object": "23c7b3e38d43966bb60ee4c1afac43d8b21f1da8",
+          "git_mode": "100644",
+          "sha256": "3af73ba464755e3c453594375a577aea35ed6315c8434fe424ee960360dc6aeb"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestCustomChecker.sol",
+          "git_object": "5b2b95047e5574fa5156d4755edc0744b8b72aa4",
+          "git_mode": "100644",
+          "sha256": "ebba56b298b45cae9ddbc4b222047da269ff75b529630e20de5e296bcd849a3d"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestFactory.sol",
+          "git_object": "960f1b201f52b16cf5d3d62294d36a8c3e204123",
+          "git_mode": "100644",
+          "sha256": "d5198fdcf321880a9b4f39bfb3c003deddc1295d4e95c84b5a4a1b6fc9ad15e3"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockConditionEvaluator.sol",
+          "git_object": "092ebc16ca591bd8802d484ffbe161042916c7b1",
+          "git_mode": "100644",
+          "sha256": "d5711bfb2619d4f6df2d8572f7997e5370a4db35d2aa2ab0e3d2764de16098c8"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockEIP712Encoder.sol",
+          "git_object": "3624d821fd75affb073a73b54e1da322fdc482b7",
+          "git_mode": "100644",
+          "sha256": "971fa6d7d556c6bfda7a12f8e7258c24fd00fc5d17fae5ea48f00a24e0ff805f"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockERC721.sol",
+          "git_object": "d8899d6225adb48c7a64ccf666072fe4ab6c8a01",
+          "git_mode": "100644",
+          "sha256": "8bb3c773fbe922eb7455d5bd48b50e6af13ab7109f98500f98b5772e7570faee"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockLocator.sol",
+          "git_object": "021dc024ecd4b65315dbe20c6c2d55245df2d22c",
+          "git_mode": "100644",
+          "sha256": "71a61185f3ce210cc2ebcf137d3cb608f8f4ac67e9f5160b52fa6f5f6aecec11"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockPackerUnpacker.sol",
+          "git_object": "1f2981d75398a903dea61d677f93f933aa877b11",
+          "git_mode": "100644",
+          "sha256": "328eeca6901cee80171d0744c4072a2529ad0e1c6f58a8c1fea4f3345dbde701"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockPricing.sol",
+          "git_object": "68398aab0d04c37aefc0001378f776d0effd88b4",
+          "git_mode": "100644",
+          "sha256": "d49489e5773beab6a4c424b55fe7802e00a246b1e42291e2030025767a1e836d"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockTypeTree.sol",
+          "git_object": "1d31f2c8e55ff2f8720464e67ea94a4948d82547",
+          "git_mode": "100644",
+          "sha256": "5ca93403361f7a44833011b162e4735ff5b87d7baa83cf521247f31b4ff47495"
+        },
+        {
+          "path": "packages/evm/contracts/common/AbiLocation.sol",
+          "git_object": "3dcbb59b2e453091347a18c25b84e24334a5894c",
+          "git_mode": "100644",
+          "sha256": "2751973cadcdf1c7ec9d4aab54cb9bcfe257b8217e51e94fe3510e40db81a8a6"
+        },
+        {
+          "path": "packages/evm/contracts/common/AllowanceConsumer.sol",
+          "git_object": "a2c1930c5081f6d22fb556b8983cc7471a394401",
+          "git_mode": "100644",
+          "sha256": "3ee6aed0fade4843556cb8f72a0e20effb078c286d7ef68d1bfcf1222064e451"
+        },
+        {
+          "path": "packages/evm/contracts/common/ImmutableStorage.sol",
+          "git_object": "3b5ebb822ea3d6cb1cae7099b82e5b1dde39eb5d",
+          "git_mode": "100644",
+          "sha256": "591e42716540659d090288df568d585ff187e63fb3e4ab46b5405ebc5b64b4e8"
+        },
+        {
+          "path": "packages/evm/contracts/common/PriceLoader.sol",
+          "git_object": "6bee1a85b1efeb5cbf2c51520abfcd41673ead4c",
+          "git_mode": "100644",
+          "sha256": "806caee41765bfb86443ec159107dc18ec444f5cf50df04d48ab93d88450f140"
+        },
+        {
+          "path": "packages/evm/contracts/core/Authorization.sol",
+          "git_object": "7c976c7248be612fffab3a111c372dfe92d56d73",
+          "git_mode": "100644",
+          "sha256": "d00802505c30c01cda9a38d0aa899486faf7cd01f995c08ded5a9309c2232882"
+        },
+        {
+          "path": "packages/evm/contracts/core/Membership.sol",
+          "git_object": "d88be3b32edcb928181916656a9bf8a450fa5dcb",
+          "git_mode": "100644",
+          "sha256": "f8de7cef5d54378deda02d1f16695b1f6c5ef8ba60481e4025abca3207563bf5"
+        },
+        {
+          "path": "packages/evm/contracts/core/RoleTx.sol",
+          "git_object": "2546a15cd853c100b7c71a9c228410baeb5f764b",
+          "git_mode": "100644",
+          "sha256": "c4287a3d2ffa50adf2d6a8c33cc0083791d570fa6da9848f63588a64d37e713d"
+        },
+        {
+          "path": "packages/evm/contracts/core/Settlement.sol",
+          "git_object": "171f9a9fbb6d4fa02aa5f3cb03e375507489825c",
+          "git_mode": "100644",
+          "sha256": "43f7f4b9eb43f884192e9fe0c7f68cb0bc62fec533d271c7a36909148b8ab255"
+        },
+        {
+          "path": "packages/evm/contracts/core/Setup.sol",
+          "git_object": "7954fdf5b2ce2628cb171f237fb3364d21ca0aa9",
+          "git_mode": "100644",
+          "sha256": "bf1b69c6f3e0bbe7891f71f919229228d798b805651824b0e31fc01ef3dd5258"
+        },
+        {
+          "path": "packages/evm/contracts/core/Storage.sol",
+          "git_object": "3e1ff34cb92626cfbeef53c48a90f7d69346b779",
+          "git_mode": "100644",
+          "sha256": "74ef6aac1cbfeb87203fbf652f08a12c7f99c1c0d2f4a5abbba6deb5093a4204"
+        },
+        {
+          "path": "packages/evm/contracts/core/StorageSlots.sol",
+          "git_object": "b6e3f3e5b879b259aca0f4d44621ce9c49c6171f",
+          "git_mode": "100644",
+          "sha256": "a1cbb30ce2bfe7827e46ebeff22587da28862b2d347921506071c2724da5670f"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/BitmaskChecker.sol",
+          "git_object": "e9fa9413b5a99923a5dbcd992566a082e02562eb",
+          "git_mode": "100644",
+          "sha256": "56f3c5e9325b902f42349ca586af1a81fe86083a1bbc628276f90c8a9846a114"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol",
+          "git_object": "b301445589ca115d0dc98bbe6df1bf1e7f69576a",
+          "git_mode": "100644",
+          "sha256": "33da48254c3afe261080557946fedafd3321a9851b28ed6c724460f0f930f47f"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol",
+          "git_object": "0a9da6cbee93ea895dd59d9371ceafb54fa51f64",
+          "git_mode": "100644",
+          "sha256": "bd3a829d8b5b60600a355471f6a31e0bb670936875ea987aa7b38897619cd01b"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/WithinAllowanceChecker.sol",
+          "git_object": "1944fe3fa2bac6a6ca79095167e45f97d1ea3fe3",
+          "git_mode": "100644",
+          "sha256": "7767b55d4451bb36cb910ac4ab6eb3994d3f4bbac40368cb1f9c68dba8b6b67d"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/WithinRatioChecker.sol",
+          "git_object": "9229c32011574e804430ba07eca0e2eef5b91a6e",
+          "git_mode": "100644",
+          "sha256": "138dfb0ef37e1cfcb497f5f5716892917dabf0b3b74b34113e8d221540ebf8c2"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionLoader.sol",
+          "git_object": "c24c66c57aeb16f2aeaff3771acbee1c10af1e04",
+          "git_mode": "100644",
+          "sha256": "99f6bb14f6c198b44ea80e47a0728a189921daa200850bcc1a6627d49df28e31"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionPacker.sol",
+          "git_object": "41cf5dc84e98bd8d8f660ddc2f0ff00e14a201ca",
+          "git_mode": "100644",
+          "sha256": "74bea338bbc870958ddaa0c3d390bf5a19fd6d113c6c8a5888d6c2ca1cfd8e45"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionStorer.sol",
+          "git_object": "1fe9744f879bb5f6a96e41074376a09229ac1113",
+          "git_mode": "100644",
+          "sha256": "4249175572783e2b72f6718f78218f3463173b512c50e7fbd205683d60a4d1aa"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionUnpacker.sol",
+          "git_object": "154cf6a840898c763333df671b3d10a0afd4b3ac",
+          "git_mode": "100644",
+          "sha256": "f2a989dfde37984647a0701eb21b029021812261cef6acb46fd4f1bd4dc816d6"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/Integrity.sol",
+          "git_object": "f874c945599e46ba5c3cf5db39b8de1be969acb5",
+          "git_mode": "100644",
+          "sha256": "d477878d6540ccf38a70deba9632a809a7e0f1df72da925eeca76c09d8725b14"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/Topology.sol",
+          "git_object": "7f85ef568eb57bb16bec74f1745bdb20dace064e",
+          "git_mode": "100644",
+          "sha256": "0625ab1bd559bce1e13f65d02ebbc58148a0607c94124740b21c0c33b776c173"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/TypeTree.sol",
+          "git_object": "22211cda1aa2d51bf1837b8d09d593736474ad4a",
+          "git_mode": "100644",
+          "sha256": "28a358e97199d19712b8e458acef662b6501223527660f68d7bbe07f4f8b0c42"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/AvatarIsOwnerOfERC721.sol",
+          "git_object": "a2582cb5f9db90aa7f63e33aa3ceb9177445f24e",
+          "git_mode": "100644",
+          "sha256": "b4a4b67f154ef1466a702d56aa3dd731a0b7df5ffa4349240de77c894c85e520"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol",
+          "git_object": "d77f2851814bb0757ead52a1b658d4598dd85c6e",
+          "git_mode": "100644",
+          "sha256": "aaa4710bacd8a9de3dd66acdd189afb62fe9547b86dd7c077a6835fb9adf5ba2"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/IPricing.sol",
+          "git_object": "b9e1d214d245a174b5ddf4cc05e9dbd642f354c9",
+          "git_mode": "100644",
+          "sha256": "b94c7c9e50b2fa3289441043531eaf35cd11d4d79bdac52bc6b26cbb29f6d6a6"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/ITransactionUnwrapper.sol",
+          "git_object": "9fcf1e70ccf6915c76d38a811cc22c5f3bb315db",
+          "git_mode": "100644",
+          "sha256": "7f4dd6e158505775fd1952c87ec12a13e97f5c525ef91c099ef8a761fd6ff8cd"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/SafeStorage.sol",
+          "git_object": "aed0104fc4ee31a083861ea21a7e4d2f02725c29",
+          "git_mode": "100644",
+          "sha256": "e73bbd1bfa27d952f2d6fa02135d2fc29fd1b42f3f940ec89ffda68180b57eb2"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/signing/EIP712Encoder.sol",
+          "git_object": "5e599e9e16f8ef77f0c47683361ff317879d532e",
+          "git_mode": "100644",
+          "sha256": "e15ad06cab222c9ffc6a7dc82ca547b708cf1281da0e62b75cc76349f6dd3903"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/signing/SignTypedMessageLib.sol",
+          "git_object": "32c241192882a7a2e13a7b5683e831afd00073f6",
+          "git_mode": "100644",
+          "sha256": "bf81baa11e0d32a69a170f7c91e3e1f14d76bd3453a789940e8dceeefd85b21d"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/unwrappers/MultiSendUnwrapper.sol",
+          "git_object": "8f5903d78106badaa3deef93841065d21e0fef63",
+          "git_mode": "100644",
+          "sha256": "5fec851f8f650037a26459a9e3c40f276d85a78d303cd5ffee6fc611020229a1"
+        },
+        {
+          "path": "packages/evm/contracts/types/Allowance.sol",
+          "git_object": "cd0cda838d134ed6953cc53972024d0a18e3a1f9",
+          "git_mode": "100644",
+          "sha256": "bee6bf27fa05b41dc8ffdc7a88ae913157adf9c9d4bdb0d0258bd5e692b2b5be"
+        },
+        {
+          "path": "packages/evm/contracts/types/Authorization.sol",
+          "git_object": "bf72b8575de29760ed5967d0382050fe81568f63",
+          "git_mode": "100644",
+          "sha256": "0c3d8f01b8436d724dfbd0daeecde8c7f81017bbcab85957475f16cec8f900ce"
+        },
+        {
+          "path": "packages/evm/contracts/types/Condition.sol",
+          "git_object": "af40c3c34554986ccfc2630806781ae7aefe372d",
+          "git_mode": "100644",
+          "sha256": "d415a0c41ef623b9cc9740a42f6bf7001d86d76374bfa7b8738ef031aeab9fb3"
+        },
+        {
+          "path": "packages/evm/contracts/types/Operator.sol",
+          "git_object": "ee1f17139d7d8748a063634d11dd13802aecea8a",
+          "git_mode": "100644",
+          "sha256": "474fe33d62c5a3bf7940c4bd0680a67967ed21455427d56df70859de401086c8"
+        },
+        {
+          "path": "packages/evm/contracts/types/Permission.sol",
+          "git_object": "3a16e9ba9e1c45fcaf536a0b14112e041439d0b7",
+          "git_mode": "100644",
+          "sha256": "adba8ce062937992b00647170f610d7d8d75dae4fd5772921706e5e6859eb0b6"
+        },
+        {
+          "path": "packages/evm/contracts/types/RolesError.sol",
+          "git_object": "8163d71445f306907537f92b0082f1ef5e50f46e",
+          "git_mode": "100644",
+          "sha256": "3fed8a03297afc20f60c45b7583e161fa6ef0e736427bf09e8f81b7f73c453c1"
+        },
+        {
+          "path": "packages/evm/contracts/types/RolesEvent.sol",
+          "git_object": "8bda9b0eec26d2324eff7d6e21811e86b7c2db16",
+          "git_mode": "100644",
+          "sha256": "adc2987390e9a994d3b19d882b145a9c8b8eeb7539db44ce050c31ff9ca8dadf"
+        },
+        {
+          "path": "packages/evm/contracts/types/Types.sol",
+          "git_object": "e5ac3c383bd39f23b046dc397b93b9f22f578efd",
+          "git_mode": "100644",
+          "sha256": "fabd3b28c79d455b60b0e5a2a4cd6eeee1a3090c7abf00cbc860419c78464cd6"
+        }
+      ]
+    },
+    {
+      "repository": "gnosisguild/zodiac-modifier-roles",
+      "repository_url": "https://github.com/gnosisguild/zodiac-modifier-roles",
+      "source_path": "packages/evm/contracts",
+      "path_kind": "directory_recursive",
+      "commit": "a28ac04242b9cf56e8353cf8fa88cb26d9d346ed",
+      "files": [
+        {
+          "path": "packages/evm/contracts/Roles.sol",
+          "git_object": "3902d328d67ca56854d9c5e76a0115beec7af704",
+          "git_mode": "100644",
+          "sha256": "4227330351a0cd10aa6430de67512b2d6db974c7718a834caedcbedd676f67e4"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
+          "git_object": "f14e5b1e7591e943acafae8368da07a14c345836",
+          "git_mode": "100644",
+          "sha256": "1da8185c19d566d5c00809629acec7990b1d0320c47b5536faab2319d614cd81"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/ReentrancyChecker.sol",
+          "git_object": "f9d1b9a73f8ab8577d4b5c8a39d937469b3a5adf",
+          "git_mode": "100644",
+          "sha256": "3b9bc64a89ac49f7eb656a86ce1a33437723004ffd62b14b1ee612ff27338e0f"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestAvatar.sol",
+          "git_object": "ee473baa6cacaad010d0682743049917f1e60ad0",
+          "git_mode": "100644",
+          "sha256": "9fd44229ba9c523b3401258ecdc0e0bab106c94420cb5754ec737e2a12c3410c"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestContract.sol",
+          "git_object": "23c7b3e38d43966bb60ee4c1afac43d8b21f1da8",
+          "git_mode": "100644",
+          "sha256": "3af73ba464755e3c453594375a577aea35ed6315c8434fe424ee960360dc6aeb"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestCustomChecker.sol",
+          "git_object": "cbdf13961ac4bab00d35a92da7848ce2ce9a93c5",
+          "git_mode": "100644",
+          "sha256": "5ce7c4d37b52ea581b911e8589e88013e412896583c9a75e6d4b73f12f0fff74"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestFactory.sol",
+          "git_object": "960f1b201f52b16cf5d3d62294d36a8c3e204123",
+          "git_mode": "100644",
+          "sha256": "d5198fdcf321880a9b4f39bfb3c003deddc1295d4e95c84b5a4a1b6fc9ad15e3"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockEIP712Encoder.sol",
+          "git_object": "3624d821fd75affb073a73b54e1da322fdc482b7",
+          "git_mode": "100644",
+          "sha256": "971fa6d7d556c6bfda7a12f8e7258c24fd00fc5d17fae5ea48f00a24e0ff805f"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockERC721.sol",
+          "git_object": "b10a6c5e9ffd1eb981ab3c2e4b831abea211b986",
+          "git_mode": "100644",
+          "sha256": "cb24f6536822a7cabff285c5ae57428b087ea1e11280c0119fa74765b5a7a198"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockLocator.sol",
+          "git_object": "021dc024ecd4b65315dbe20c6c2d55245df2d22c",
+          "git_mode": "100644",
+          "sha256": "71a61185f3ce210cc2ebcf137d3cb608f8f4ac67e9f5160b52fa6f5f6aecec11"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockPackerUnpacker.sol",
+          "git_object": "1f2981d75398a903dea61d677f93f933aa877b11",
+          "git_mode": "100644",
+          "sha256": "328eeca6901cee80171d0744c4072a2529ad0e1c6f58a8c1fea4f3345dbde701"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockPricing.sol",
+          "git_object": "68398aab0d04c37aefc0001378f776d0effd88b4",
+          "git_mode": "100644",
+          "sha256": "d49489e5773beab6a4c424b55fe7802e00a246b1e42291e2030025767a1e836d"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockTypeTree.sol",
+          "git_object": "1d31f2c8e55ff2f8720464e67ea94a4948d82547",
+          "git_mode": "100644",
+          "sha256": "5ca93403361f7a44833011b162e4735ff5b87d7baa83cf521247f31b4ff47495"
+        },
+        {
+          "path": "packages/evm/contracts/common/AbiLocation.sol",
+          "git_object": "3dcbb59b2e453091347a18c25b84e24334a5894c",
+          "git_mode": "100644",
+          "sha256": "2751973cadcdf1c7ec9d4aab54cb9bcfe257b8217e51e94fe3510e40db81a8a6"
+        },
+        {
+          "path": "packages/evm/contracts/common/AllowanceLoader.sol",
+          "git_object": "d3110fcf31207c4bcd633bb67b57739c2cff3a9a",
+          "git_mode": "100644",
+          "sha256": "632a4011127d64c0f666931c49ceb5f5a748c2303f07941c32d3f03166f07d9c"
+        },
+        {
+          "path": "packages/evm/contracts/common/ConsumptionList.sol",
+          "git_object": "a3cd6808e9e743a173bde1b34cc0ddecabfc6962",
+          "git_mode": "100644",
+          "sha256": "a8043fa998f8388595e072cd3bda2fd0a255deb3786c63ef4eef6807c1b3a7f9"
+        },
+        {
+          "path": "packages/evm/contracts/common/ImmutableStorage.sol",
+          "git_object": "3b5ebb822ea3d6cb1cae7099b82e5b1dde39eb5d",
+          "git_mode": "100644",
+          "sha256": "591e42716540659d090288df568d585ff187e63fb3e4ab46b5405ebc5b64b4e8"
+        },
+        {
+          "path": "packages/evm/contracts/common/PriceConversion.sol",
+          "git_object": "2db722a9707d9d4e6d5811b1de823ca65847cd95",
+          "git_mode": "100644",
+          "sha256": "4df49750df6a4c5093055eab3df95f929e06d71e0ab9f9707b356a2429ab98dc"
+        },
+        {
+          "path": "packages/evm/contracts/core/Authorization.sol",
+          "git_object": "e6684a10b2e2820718d9c9d60d1a302a39457b7d",
+          "git_mode": "100644",
+          "sha256": "55ab741947890ce092cc667d0954507c3bb4f88dc4c5d5993a1630e4958d1189"
+        },
+        {
+          "path": "packages/evm/contracts/core/Membership.sol",
+          "git_object": "c3d6c5f65a75b0a402516c3347bbc74eb94f9c2d",
+          "git_mode": "100644",
+          "sha256": "1c32cc4ee224d02b5a13f394cf7e02b722b0cbb07c7d501fc13e3026f3233a08"
+        },
+        {
+          "path": "packages/evm/contracts/core/Settlement.sol",
+          "git_object": "171f9a9fbb6d4fa02aa5f3cb03e375507489825c",
+          "git_mode": "100644",
+          "sha256": "43f7f4b9eb43f884192e9fe0c7f68cb0bc62fec533d271c7a36909148b8ab255"
+        },
+        {
+          "path": "packages/evm/contracts/core/Setup.sol",
+          "git_object": "2307042abc153af19ccaae99c6d0c85ae5907ecb",
+          "git_mode": "100644",
+          "sha256": "9efc0e9d72c2c5d4cb857f5e0e38ad4f7365ce3e58db6f74531d6a80dcc920ec"
+        },
+        {
+          "path": "packages/evm/contracts/core/Storage.sol",
+          "git_object": "3e1ff34cb92626cfbeef53c48a90f7d69346b779",
+          "git_mode": "100644",
+          "sha256": "74ef6aac1cbfeb87203fbf652f08a12c7f99c1c0d2f4a5abbba6deb5093a4204"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/BitmaskChecker.sol",
+          "git_object": "a590731d7cd6e574a6127782951a00faf25dba76",
+          "git_mode": "100644",
+          "sha256": "aa6061879d7426df78c9081c70246cef5d091f72c9b04c086ee393c984c2806d"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol",
+          "git_object": "cb1a33af256f239c8ffb3070bd266e93b45dc57c",
+          "git_mode": "100644",
+          "sha256": "15c1eca6c75b9fa6f2991d6d9055611ad0fb7b38df853930cc08259ae5e8e997"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol",
+          "git_object": "da6d6b7bc63abd52cb09686c3c1d53bced0db563",
+          "git_mode": "100644",
+          "sha256": "d459e5d20a9ab16fdb65849148523a1b11a302d07e84a237603f1c7bf1f96165"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/WithinAllowanceChecker.sol",
+          "git_object": "2fd140d9a08b0f24f23ca7c31e95c534e30fed8d",
+          "git_mode": "100644",
+          "sha256": "b6389471f9ad1e1b3e1e8c9d87208cb1bc49015fc7c340ccdb6414d78a3e4925"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/WithinRatioChecker.sol",
+          "git_object": "513de87e418337a6c604382732ace426808ed37f",
+          "git_mode": "100644",
+          "sha256": "0bb9d0e8250e94a634ddf5ee38aa3b0bffa97ddf0fc0952f07cf20e33adb372e"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionLoader.sol",
+          "git_object": "c24c66c57aeb16f2aeaff3771acbee1c10af1e04",
+          "git_mode": "100644",
+          "sha256": "99f6bb14f6c198b44ea80e47a0728a189921daa200850bcc1a6627d49df28e31"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionPacker.sol",
+          "git_object": "41cf5dc84e98bd8d8f660ddc2f0ff00e14a201ca",
+          "git_mode": "100644",
+          "sha256": "74bea338bbc870958ddaa0c3d390bf5a19fd6d113c6c8a5888d6c2ca1cfd8e45"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionStorer.sol",
+          "git_object": "b4fc927944f9674d8e8f1b59095e15fc68f60832",
+          "git_mode": "100644",
+          "sha256": "01c764c59967a29233319bf76aab4dea0679f3fa99b5eb5607db8599b66c9dbc"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionUnpacker.sol",
+          "git_object": "51621fee4a6c2f501ac1f367acf95c6056268862",
+          "git_mode": "100644",
+          "sha256": "ad27e5832ace9ad126cb6b9caace135456bd297d35ab540a6f4e154f03e63517"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/Integrity.sol",
+          "git_object": "66c12e20524e32ab6f31079d2378fa8eef3696c8",
+          "git_mode": "100644",
+          "sha256": "171b7e4391140e8c5ba93f0e6f02bef9ebee1f4d718c9462933e9ad88e8c4556"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/Topology.sol",
+          "git_object": "7f85ef568eb57bb16bec74f1745bdb20dace064e",
+          "git_mode": "100644",
+          "sha256": "0625ab1bd559bce1e13f65d02ebbc58148a0607c94124740b21c0c33b776c173"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/TypeTree.sol",
+          "git_object": "22211cda1aa2d51bf1837b8d09d593736474ad4a",
+          "git_mode": "100644",
+          "sha256": "28a358e97199d19712b8e458acef662b6501223527660f68d7bbe07f4f8b0c42"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/AvatarIsOwnerOfERC721.sol",
+          "git_object": "dcc27fe3d6d52019cc1b0fb9e7a6bb45885e65cf",
+          "git_mode": "100644",
+          "sha256": "43bacedb50f71385617b490d8abb21ac23f8caeb927c4006f5bc29b914bd2abb"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol",
+          "git_object": "63bf18f5cba424abfc6665b980ba88ecff803dc2",
+          "git_mode": "100644",
+          "sha256": "daee8841541fdb208179e5e4218b3f1ab802f3a9b72ce95a49acf1c9bd642485"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/IPricing.sol",
+          "git_object": "b9e1d214d245a174b5ddf4cc05e9dbd642f354c9",
+          "git_mode": "100644",
+          "sha256": "b94c7c9e50b2fa3289441043531eaf35cd11d4d79bdac52bc6b26cbb29f6d6a6"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/ITransactionUnwrapper.sol",
+          "git_object": "9fcf1e70ccf6915c76d38a811cc22c5f3bb315db",
+          "git_mode": "100644",
+          "sha256": "7f4dd6e158505775fd1952c87ec12a13e97f5c525ef91c099ef8a761fd6ff8cd"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/SafeStorage.sol",
+          "git_object": "aed0104fc4ee31a083861ea21a7e4d2f02725c29",
+          "git_mode": "100644",
+          "sha256": "e73bbd1bfa27d952f2d6fa02135d2fc29fd1b42f3f940ec89ffda68180b57eb2"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/signing/EIP712Encoder.sol",
+          "git_object": "5e599e9e16f8ef77f0c47683361ff317879d532e",
+          "git_mode": "100644",
+          "sha256": "e15ad06cab222c9ffc6a7dc82ca547b708cf1281da0e62b75cc76349f6dd3903"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/signing/SignTypedMessageLib.sol",
+          "git_object": "6068917008f0f621521297385d9a4458e1840b40",
+          "git_mode": "100644",
+          "sha256": "36558414ec2b796815b68e34568a5a74375333279a38839717a2e837096ce9bf"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/unwrappers/MultiSendUnwrapper.sol",
+          "git_object": "8f5903d78106badaa3deef93841065d21e0fef63",
+          "git_mode": "100644",
+          "sha256": "5fec851f8f650037a26459a9e3c40f276d85a78d303cd5ffee6fc611020229a1"
+        },
+        {
+          "path": "packages/evm/contracts/types/Allowance.sol",
+          "git_object": "cd0cda838d134ed6953cc53972024d0a18e3a1f9",
+          "git_mode": "100644",
+          "sha256": "bee6bf27fa05b41dc8ffdc7a88ae913157adf9c9d4bdb0d0258bd5e692b2b5be"
+        },
+        {
+          "path": "packages/evm/contracts/types/Authorization.sol",
+          "git_object": "8851814baea97a3ef03babdd79db5167238f1b76",
+          "git_mode": "100644",
+          "sha256": "57641643add93499d54d9514d0a80ad037661e8c69f6643079e75739d0fdd81c"
+        },
+        {
+          "path": "packages/evm/contracts/types/Condition.sol",
+          "git_object": "af40c3c34554986ccfc2630806781ae7aefe372d",
+          "git_mode": "100644",
+          "sha256": "d415a0c41ef623b9cc9740a42f6bf7001d86d76374bfa7b8738ef031aeab9fb3"
+        },
+        {
+          "path": "packages/evm/contracts/types/Operator.sol",
+          "git_object": "c6de89006562adf425cb8ce2a07352a1181894d7",
+          "git_mode": "100644",
+          "sha256": "97149b79d667bb58d54c7457dfdccd82ebb5feec335418faf608467cfb02addb"
+        },
+        {
+          "path": "packages/evm/contracts/types/Permission.sol",
+          "git_object": "3a16e9ba9e1c45fcaf536a0b14112e041439d0b7",
+          "git_mode": "100644",
+          "sha256": "adba8ce062937992b00647170f610d7d8d75dae4fd5772921706e5e6859eb0b6"
+        },
+        {
+          "path": "packages/evm/contracts/types/RolesError.sol",
+          "git_object": "1a7633f887e820a95c773c86d5f1f578de1f9d2a",
+          "git_mode": "100644",
+          "sha256": "f3aee569afa36f0380d82f268dbf0c6195c2302918c7ebc85a7cebff2cca32d3"
+        },
+        {
+          "path": "packages/evm/contracts/types/RolesEvent.sol",
+          "git_object": "8bda9b0eec26d2324eff7d6e21811e86b7c2db16",
+          "git_mode": "100644",
+          "sha256": "adc2987390e9a994d3b19d882b145a9c8b8eeb7539db44ce050c31ff9ca8dadf"
+        },
+        {
+          "path": "packages/evm/contracts/types/Types.sol",
+          "git_object": "e5ac3c383bd39f23b046dc397b93b9f22f578efd",
+          "git_mode": "100644",
+          "sha256": "fabd3b28c79d455b60b0e5a2a4cd6eeee1a3090c7abf00cbc860419c78464cd6"
+        }
+      ]
+    },
+    {
+      "repository": "gnosisguild/zodiac-modifier-roles",
+      "repository_url": "https://github.com/gnosisguild/zodiac-modifier-roles",
+      "source_path": "packages/evm/contracts",
+      "path_kind": "directory_recursive",
+      "commit": "d50a1b2b5b3caf499027b4f1e49fd64e5135c513",
+      "files": [
+        {
+          "path": "packages/evm/contracts/Roles.sol",
+          "git_object": "16951fd30b1af344a3dce1dd28bd924537a534d6",
+          "git_mode": "100644",
+          "sha256": "e6f312086fd71483a470edaf7fb610ce61a8dbe97b17b286d2a60cc05ac5efea"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
+          "git_object": "f14e5b1e7591e943acafae8368da07a14c345836",
+          "git_mode": "100644",
+          "sha256": "1da8185c19d566d5c00809629acec7990b1d0320c47b5536faab2319d614cd81"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/ReentrancyChecker.sol",
+          "git_object": "f9d1b9a73f8ab8577d4b5c8a39d937469b3a5adf",
+          "git_mode": "100644",
+          "sha256": "3b9bc64a89ac49f7eb656a86ce1a33437723004ffd62b14b1ee612ff27338e0f"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestAvatar.sol",
+          "git_object": "ee473baa6cacaad010d0682743049917f1e60ad0",
+          "git_mode": "100644",
+          "sha256": "9fd44229ba9c523b3401258ecdc0e0bab106c94420cb5754ec737e2a12c3410c"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestContract.sol",
+          "git_object": "23c7b3e38d43966bb60ee4c1afac43d8b21f1da8",
+          "git_mode": "100644",
+          "sha256": "3af73ba464755e3c453594375a577aea35ed6315c8434fe424ee960360dc6aeb"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestCustomChecker.sol",
+          "git_object": "5b2b95047e5574fa5156d4755edc0744b8b72aa4",
+          "git_mode": "100644",
+          "sha256": "ebba56b298b45cae9ddbc4b222047da269ff75b529630e20de5e296bcd849a3d"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/fixtures/TestFactory.sol",
+          "git_object": "960f1b201f52b16cf5d3d62294d36a8c3e204123",
+          "git_mode": "100644",
+          "sha256": "d5198fdcf321880a9b4f39bfb3c003deddc1295d4e95c84b5a4a1b6fc9ad15e3"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockConditionEvaluator.sol",
+          "git_object": "092ebc16ca591bd8802d484ffbe161042916c7b1",
+          "git_mode": "100644",
+          "sha256": "d5711bfb2619d4f6df2d8572f7997e5370a4db35d2aa2ab0e3d2764de16098c8"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockEIP712Encoder.sol",
+          "git_object": "3624d821fd75affb073a73b54e1da322fdc482b7",
+          "git_mode": "100644",
+          "sha256": "971fa6d7d556c6bfda7a12f8e7258c24fd00fc5d17fae5ea48f00a24e0ff805f"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockERC721.sol",
+          "git_object": "d8899d6225adb48c7a64ccf666072fe4ab6c8a01",
+          "git_mode": "100644",
+          "sha256": "8bb3c773fbe922eb7455d5bd48b50e6af13ab7109f98500f98b5772e7570faee"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockLocator.sol",
+          "git_object": "021dc024ecd4b65315dbe20c6c2d55245df2d22c",
+          "git_mode": "100644",
+          "sha256": "71a61185f3ce210cc2ebcf137d3cb608f8f4ac67e9f5160b52fa6f5f6aecec11"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockPackerUnpacker.sol",
+          "git_object": "1f2981d75398a903dea61d677f93f933aa877b11",
+          "git_mode": "100644",
+          "sha256": "328eeca6901cee80171d0744c4072a2529ad0e1c6f58a8c1fea4f3345dbde701"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockPricing.sol",
+          "git_object": "68398aab0d04c37aefc0001378f776d0effd88b4",
+          "git_mode": "100644",
+          "sha256": "d49489e5773beab6a4c424b55fe7802e00a246b1e42291e2030025767a1e836d"
+        },
+        {
+          "path": "packages/evm/contracts/__test__/mocks/MockTypeTree.sol",
+          "git_object": "1d31f2c8e55ff2f8720464e67ea94a4948d82547",
+          "git_mode": "100644",
+          "sha256": "5ca93403361f7a44833011b162e4735ff5b87d7baa83cf521247f31b4ff47495"
+        },
+        {
+          "path": "packages/evm/contracts/common/AbiLocation.sol",
+          "git_object": "3dcbb59b2e453091347a18c25b84e24334a5894c",
+          "git_mode": "100644",
+          "sha256": "2751973cadcdf1c7ec9d4aab54cb9bcfe257b8217e51e94fe3510e40db81a8a6"
+        },
+        {
+          "path": "packages/evm/contracts/common/AllowanceConsumer.sol",
+          "git_object": "a2c1930c5081f6d22fb556b8983cc7471a394401",
+          "git_mode": "100644",
+          "sha256": "3ee6aed0fade4843556cb8f72a0e20effb078c286d7ef68d1bfcf1222064e451"
+        },
+        {
+          "path": "packages/evm/contracts/common/ImmutableStorage.sol",
+          "git_object": "3b5ebb822ea3d6cb1cae7099b82e5b1dde39eb5d",
+          "git_mode": "100644",
+          "sha256": "591e42716540659d090288df568d585ff187e63fb3e4ab46b5405ebc5b64b4e8"
+        },
+        {
+          "path": "packages/evm/contracts/common/PriceLoader.sol",
+          "git_object": "6bee1a85b1efeb5cbf2c51520abfcd41673ead4c",
+          "git_mode": "100644",
+          "sha256": "806caee41765bfb86443ec159107dc18ec444f5cf50df04d48ab93d88450f140"
+        },
+        {
+          "path": "packages/evm/contracts/core/Authorization.sol",
+          "git_object": "7c976c7248be612fffab3a111c372dfe92d56d73",
+          "git_mode": "100644",
+          "sha256": "d00802505c30c01cda9a38d0aa899486faf7cd01f995c08ded5a9309c2232882"
+        },
+        {
+          "path": "packages/evm/contracts/core/Membership.sol",
+          "git_object": "d88be3b32edcb928181916656a9bf8a450fa5dcb",
+          "git_mode": "100644",
+          "sha256": "f8de7cef5d54378deda02d1f16695b1f6c5ef8ba60481e4025abca3207563bf5"
+        },
+        {
+          "path": "packages/evm/contracts/core/RoleTx.sol",
+          "git_object": "2546a15cd853c100b7c71a9c228410baeb5f764b",
+          "git_mode": "100644",
+          "sha256": "c4287a3d2ffa50adf2d6a8c33cc0083791d570fa6da9848f63588a64d37e713d"
+        },
+        {
+          "path": "packages/evm/contracts/core/Settlement.sol",
+          "git_object": "171f9a9fbb6d4fa02aa5f3cb03e375507489825c",
+          "git_mode": "100644",
+          "sha256": "43f7f4b9eb43f884192e9fe0c7f68cb0bc62fec533d271c7a36909148b8ab255"
+        },
+        {
+          "path": "packages/evm/contracts/core/Setup.sol",
+          "git_object": "7954fdf5b2ce2628cb171f237fb3364d21ca0aa9",
+          "git_mode": "100644",
+          "sha256": "bf1b69c6f3e0bbe7891f71f919229228d798b805651824b0e31fc01ef3dd5258"
+        },
+        {
+          "path": "packages/evm/contracts/core/Storage.sol",
+          "git_object": "3e1ff34cb92626cfbeef53c48a90f7d69346b779",
+          "git_mode": "100644",
+          "sha256": "74ef6aac1cbfeb87203fbf652f08a12c7f99c1c0d2f4a5abbba6deb5093a4204"
+        },
+        {
+          "path": "packages/evm/contracts/core/StorageSlots.sol",
+          "git_object": "b6e3f3e5b879b259aca0f4d44621ce9c49c6171f",
+          "git_mode": "100644",
+          "sha256": "a1cbb30ce2bfe7827e46ebeff22587da28862b2d347921506071c2724da5670f"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/BitmaskChecker.sol",
+          "git_object": "e9fa9413b5a99923a5dbcd992566a082e02562eb",
+          "git_mode": "100644",
+          "sha256": "56f3c5e9325b902f42349ca586af1a81fe86083a1bbc628276f90c8a9846a114"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol",
+          "git_object": "b301445589ca115d0dc98bbe6df1bf1e7f69576a",
+          "git_mode": "100644",
+          "sha256": "33da48254c3afe261080557946fedafd3321a9851b28ed6c724460f0f930f47f"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol",
+          "git_object": "0a9da6cbee93ea895dd59d9371ceafb54fa51f64",
+          "git_mode": "100644",
+          "sha256": "bd3a829d8b5b60600a355471f6a31e0bb670936875ea987aa7b38897619cd01b"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/WithinAllowanceChecker.sol",
+          "git_object": "1944fe3fa2bac6a6ca79095167e45f97d1ea3fe3",
+          "git_mode": "100644",
+          "sha256": "7767b55d4451bb36cb910ac4ab6eb3994d3f4bbac40368cb1f9c68dba8b6b67d"
+        },
+        {
+          "path": "packages/evm/contracts/core/evaluate/WithinRatioChecker.sol",
+          "git_object": "9229c32011574e804430ba07eca0e2eef5b91a6e",
+          "git_mode": "100644",
+          "sha256": "138dfb0ef37e1cfcb497f5f5716892917dabf0b3b74b34113e8d221540ebf8c2"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionLoader.sol",
+          "git_object": "c24c66c57aeb16f2aeaff3771acbee1c10af1e04",
+          "git_mode": "100644",
+          "sha256": "99f6bb14f6c198b44ea80e47a0728a189921daa200850bcc1a6627d49df28e31"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionPacker.sol",
+          "git_object": "41cf5dc84e98bd8d8f660ddc2f0ff00e14a201ca",
+          "git_mode": "100644",
+          "sha256": "74bea338bbc870958ddaa0c3d390bf5a19fd6d113c6c8a5888d6c2ca1cfd8e45"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionStorer.sol",
+          "git_object": "1fe9744f879bb5f6a96e41074376a09229ac1113",
+          "git_mode": "100644",
+          "sha256": "4249175572783e2b72f6718f78218f3463173b512c50e7fbd205683d60a4d1aa"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/ConditionUnpacker.sol",
+          "git_object": "154cf6a840898c763333df671b3d10a0afd4b3ac",
+          "git_mode": "100644",
+          "sha256": "f2a989dfde37984647a0701eb21b029021812261cef6acb46fd4f1bd4dc816d6"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/Integrity.sol",
+          "git_object": "f874c945599e46ba5c3cf5db39b8de1be969acb5",
+          "git_mode": "100644",
+          "sha256": "d477878d6540ccf38a70deba9632a809a7e0f1df72da925eeca76c09d8725b14"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/Topology.sol",
+          "git_object": "7f85ef568eb57bb16bec74f1745bdb20dace064e",
+          "git_mode": "100644",
+          "sha256": "0625ab1bd559bce1e13f65d02ebbc58148a0607c94124740b21c0c33b776c173"
+        },
+        {
+          "path": "packages/evm/contracts/core/serialize/TypeTree.sol",
+          "git_object": "22211cda1aa2d51bf1837b8d09d593736474ad4a",
+          "git_mode": "100644",
+          "sha256": "28a358e97199d19712b8e458acef662b6501223527660f68d7bbe07f4f8b0c42"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/AvatarIsOwnerOfERC721.sol",
+          "git_object": "a2582cb5f9db90aa7f63e33aa3ceb9177445f24e",
+          "git_mode": "100644",
+          "sha256": "b4a4b67f154ef1466a702d56aa3dd731a0b7df5ffa4349240de77c894c85e520"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol",
+          "git_object": "d77f2851814bb0757ead52a1b658d4598dd85c6e",
+          "git_mode": "100644",
+          "sha256": "aaa4710bacd8a9de3dd66acdd189afb62fe9547b86dd7c077a6835fb9adf5ba2"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/IPricing.sol",
+          "git_object": "b9e1d214d245a174b5ddf4cc05e9dbd642f354c9",
+          "git_mode": "100644",
+          "sha256": "b94c7c9e50b2fa3289441043531eaf35cd11d4d79bdac52bc6b26cbb29f6d6a6"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/ITransactionUnwrapper.sol",
+          "git_object": "9fcf1e70ccf6915c76d38a811cc22c5f3bb315db",
+          "git_mode": "100644",
+          "sha256": "7f4dd6e158505775fd1952c87ec12a13e97f5c525ef91c099ef8a761fd6ff8cd"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/interfaces/SafeStorage.sol",
+          "git_object": "aed0104fc4ee31a083861ea21a7e4d2f02725c29",
+          "git_mode": "100644",
+          "sha256": "e73bbd1bfa27d952f2d6fa02135d2fc29fd1b42f3f940ec89ffda68180b57eb2"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/signing/EIP712Encoder.sol",
+          "git_object": "5e599e9e16f8ef77f0c47683361ff317879d532e",
+          "git_mode": "100644",
+          "sha256": "e15ad06cab222c9ffc6a7dc82ca547b708cf1281da0e62b75cc76349f6dd3903"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/signing/SignTypedMessageLib.sol",
+          "git_object": "32c241192882a7a2e13a7b5683e831afd00073f6",
+          "git_mode": "100644",
+          "sha256": "bf81baa11e0d32a69a170f7c91e3e1f14d76bd3453a789940e8dceeefd85b21d"
+        },
+        {
+          "path": "packages/evm/contracts/periphery/unwrappers/MultiSendUnwrapper.sol",
+          "git_object": "8f5903d78106badaa3deef93841065d21e0fef63",
+          "git_mode": "100644",
+          "sha256": "5fec851f8f650037a26459a9e3c40f276d85a78d303cd5ffee6fc611020229a1"
+        },
+        {
+          "path": "packages/evm/contracts/types/Allowance.sol",
+          "git_object": "cd0cda838d134ed6953cc53972024d0a18e3a1f9",
+          "git_mode": "100644",
+          "sha256": "bee6bf27fa05b41dc8ffdc7a88ae913157adf9c9d4bdb0d0258bd5e692b2b5be"
+        },
+        {
+          "path": "packages/evm/contracts/types/Authorization.sol",
+          "git_object": "bf72b8575de29760ed5967d0382050fe81568f63",
+          "git_mode": "100644",
+          "sha256": "0c3d8f01b8436d724dfbd0daeecde8c7f81017bbcab85957475f16cec8f900ce"
+        },
+        {
+          "path": "packages/evm/contracts/types/Condition.sol",
+          "git_object": "af40c3c34554986ccfc2630806781ae7aefe372d",
+          "git_mode": "100644",
+          "sha256": "d415a0c41ef623b9cc9740a42f6bf7001d86d76374bfa7b8738ef031aeab9fb3"
+        },
+        {
+          "path": "packages/evm/contracts/types/Operator.sol",
+          "git_object": "ee1f17139d7d8748a063634d11dd13802aecea8a",
+          "git_mode": "100644",
+          "sha256": "474fe33d62c5a3bf7940c4bd0680a67967ed21455427d56df70859de401086c8"
+        },
+        {
+          "path": "packages/evm/contracts/types/Permission.sol",
+          "git_object": "3a16e9ba9e1c45fcaf536a0b14112e041439d0b7",
+          "git_mode": "100644",
+          "sha256": "adba8ce062937992b00647170f610d7d8d75dae4fd5772921706e5e6859eb0b6"
+        },
+        {
+          "path": "packages/evm/contracts/types/RolesError.sol",
+          "git_object": "8163d71445f306907537f92b0082f1ef5e50f46e",
+          "git_mode": "100644",
+          "sha256": "3fed8a03297afc20f60c45b7583e161fa6ef0e736427bf09e8f81b7f73c453c1"
+        },
+        {
+          "path": "packages/evm/contracts/types/RolesEvent.sol",
+          "git_object": "8bda9b0eec26d2324eff7d6e21811e86b7c2db16",
+          "git_mode": "100644",
+          "sha256": "adc2987390e9a994d3b19d882b145a9c8b8eeb7539db44ce050c31ff9ca8dadf"
+        },
+        {
+          "path": "packages/evm/contracts/types/Types.sol",
+          "git_object": "e5ac3c383bd39f23b046dc397b93b9f22f578efd",
+          "git_mode": "100644",
+          "sha256": "fabd3b28c79d455b60b0e5a2a4cd6eeee1a3090c7abf00cbc860419c78464cd6"
         }
       ]
     },
@@ -3586,7 +5728,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "ecc3938adaee3f7f13f93712f45bb0045368d28b",
           "git_mode": "100644",
-          "sha256": "dd90f9dbe78dac3194e764a044fbcc2ee51663a50d9e48b3655f5053ba73a55d"
+          "sha256": "6b80a4c8f65f21f03f8e137c043812f35c118f326f6fdc2e874758d84293dba5"
         }
       ]
     },
@@ -7558,7 +9700,7 @@
           "path": "contracts/interfaces/IModuleManager.sol",
           "git_object": "a28b9bde695c11973d6789469e00a355dc696ebd",
           "git_mode": "100644",
-          "sha256": "a2033fca628536e9393ecc48a3cfe5c6ecd8bf04eed3f72d553d538ea115206d"
+          "sha256": "b2a6a66ddbbda21ed2203bab2f008233e7f49ecaaa2904fe9a5b88eb79d0ffc2"
         }
       ]
     },
@@ -9815,6 +11957,724 @@
   ],
   "unavailable": [],
   "imports": {
+    "gnosis/zodiac-module-bridge": {
+      "397f05763ac10aacce726ac28b315cea89633ac6": {
+        "contracts/AMBModule.sol": [
+          {
+            "import": "@gnosis/zodiac/contracts/core/Module.sol",
+            "skipped": "not in the repository: @gnosis/zodiac/contracts/core/Module.sol"
+          }
+        ]
+      }
+    },
+    "gnosis/zodiac-module-oz-governor": {
+      "e997d8b8678362d671f47d84052c84d5d7b533d8": {
+        "contracts/ERC20Votes.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20VotesUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20VotesUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          }
+        ],
+        "contracts/ERC721Votes.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC721/ERC721Upgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/token/ERC721/ERC721Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC721/extensions/ERC721EnumerableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/token/ERC721/extensions/ERC721EnumerableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC721/extensions/ERC721BurnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/token/ERC721/extensions/ERC721BurnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/cryptography/draft-EIP712Upgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/utils/cryptography/draft-EIP712Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC721/extensions/draft-ERC721VotesUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/token/ERC721/extensions/draft-ERC721VotesUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/CountersUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/utils/CountersUpgradeable.sol"
+          }
+        ],
+        "contracts/MultisendEncoder.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/libraries/MultiSend.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/libraries/MultiSend.sol"
+          }
+        ],
+        "contracts/OZGovernorModule.sol": [
+          {
+            "import": "@gnosis.pm/zodiac/contracts/factory/FactoryFriendly.sol",
+            "skipped": "not in the repository: @gnosis.pm/zodiac/contracts/factory/FactoryFriendly.sol"
+          },
+          {
+            "import": "@gnosis.pm/zodiac/contracts/interfaces/IAvatar.sol",
+            "skipped": "not in the repository: @gnosis.pm/zodiac/contracts/interfaces/IAvatar.sol"
+          },
+          {
+            "import": "./MultisendEncoder.sol",
+            "path": "contracts/MultisendEncoder.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/governance/GovernorUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/governance/GovernorUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorSettingsUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/governance/extensions/GovernorSettingsUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorCountingSimpleUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/governance/extensions/GovernorCountingSimpleUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol"
+          }
+        ]
+      }
+    },
+    "gnosis/zodiac-module-reality": {
+      "9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8": {
+        "contracts/RealityModule.sol": [
+          {
+            "import": "@gnosis/zodiac/contracts/core/Module.sol",
+            "skipped": "not in the repository: @gnosis/zodiac/contracts/core/Module.sol"
+          },
+          {
+            "import": "./interfaces/RealitioV3.sol",
+            "path": "contracts/interfaces/RealitioV3.sol"
+          }
+        ],
+        "contracts/RealityModuleERC20.sol": [
+          {
+            "import": "./RealityModule.sol",
+            "path": "contracts/RealityModule.sol"
+          },
+          {
+            "import": "./interfaces/RealitioV3.sol",
+            "path": "contracts/interfaces/RealitioV3.sol"
+          }
+        ],
+        "contracts/RealityModuleETH.sol": [
+          {
+            "import": "./RealityModule.sol",
+            "path": "contracts/RealityModule.sol"
+          },
+          {
+            "import": "./interfaces/RealitioV3.sol",
+            "path": "contracts/interfaces/RealitioV3.sol"
+          }
+        ],
+        "contracts/interfaces/RealitioV3.sol": []
+      }
+    },
+    "gnosisguild/zodiac-core": {
+      "11708aca2f75a29a0a8a40be6aa8e8b925e8c9ad": {
+        "contracts/core/GuardableModifier.sol": [
+          {
+            "import": "../guard/Guardable.sol",
+            "path": "contracts/guard/Guardable.sol"
+          },
+          {
+            "import": "../interfaces/IAvatar.sol",
+            "path": "contracts/interfaces/IAvatar.sol"
+          },
+          {
+            "import": "../interfaces/IGuard.sol",
+            "path": "contracts/interfaces/IGuard.sol"
+          },
+          {
+            "import": "./Modifier.sol",
+            "path": "contracts/core/Modifier.sol"
+          },
+          {
+            "import": "./Module.sol",
+            "path": "contracts/core/Module.sol"
+          },
+          {
+            "import": "./Operation.sol",
+            "path": "contracts/core/Operation.sol"
+          }
+        ],
+        "contracts/core/GuardableModule.sol": [
+          {
+            "import": "../interfaces/IGuard.sol",
+            "path": "contracts/interfaces/IGuard.sol"
+          },
+          {
+            "import": "../guard/Guardable.sol",
+            "path": "contracts/guard/Guardable.sol"
+          },
+          {
+            "import": "./Module.sol",
+            "path": "contracts/core/Module.sol"
+          },
+          {
+            "import": "../interfaces/IAvatar.sol",
+            "path": "contracts/interfaces/IAvatar.sol"
+          },
+          {
+            "import": "./Operation.sol",
+            "path": "contracts/core/Operation.sol"
+          }
+        ],
+        "contracts/core/Modifier.sol": [
+          {
+            "import": "../signature/ExecutionTracker.sol",
+            "path": "contracts/signature/ExecutionTracker.sol"
+          },
+          {
+            "import": "../interfaces/IAvatar.sol",
+            "path": "contracts/interfaces/IAvatar.sol"
+          },
+          {
+            "import": "./Module.sol",
+            "path": "contracts/core/Module.sol"
+          },
+          {
+            "import": "../signature/SignatureChecker.sol",
+            "path": "contracts/signature/SignatureChecker.sol"
+          },
+          {
+            "import": "./Operation.sol",
+            "path": "contracts/core/Operation.sol"
+          }
+        ],
+        "contracts/core/Module.sol": [
+          {
+            "import": "../factory/FactoryFriendly.sol",
+            "path": "contracts/factory/FactoryFriendly.sol"
+          },
+          {
+            "import": "../factory/Ownable.sol",
+            "path": "contracts/factory/Ownable.sol"
+          },
+          {
+            "import": "../interfaces/IAvatar.sol",
+            "path": "contracts/interfaces/IAvatar.sol"
+          },
+          {
+            "import": "./Operation.sol",
+            "path": "contracts/core/Operation.sol"
+          }
+        ],
+        "contracts/core/Operation.sol": [],
+        "contracts/factory/FactoryFriendly.sol": [
+          {
+            "import": "./Initializable.sol",
+            "path": "contracts/factory/Initializable.sol"
+          }
+        ],
+        "contracts/factory/Initializable.sol": [],
+        "contracts/factory/ModuleProxyFactory.sol": [],
+        "contracts/factory/Ownable.sol": [],
+        "contracts/factory/SingletonFactory.sol": [],
+        "contracts/guard/BaseGuard.sol": [
+          {
+            "import": "../interfaces/IERC165.sol",
+            "path": "contracts/interfaces/IERC165.sol"
+          },
+          {
+            "import": "../interfaces/IGuard.sol",
+            "path": "contracts/interfaces/IGuard.sol"
+          },
+          {
+            "import": "../core/Operation.sol",
+            "path": "contracts/core/Operation.sol"
+          }
+        ],
+        "contracts/guard/Guardable.sol": [
+          {
+            "import": "../factory/Ownable.sol",
+            "path": "contracts/factory/Ownable.sol"
+          },
+          {
+            "import": "../guard/BaseGuard.sol",
+            "path": "contracts/guard/BaseGuard.sol"
+          },
+          {
+            "import": "../interfaces/IGuard.sol",
+            "path": "contracts/interfaces/IGuard.sol"
+          }
+        ],
+        "contracts/interfaces/IAvatar.sol": [
+          {
+            "import": "../core/Operation.sol",
+            "path": "contracts/core/Operation.sol"
+          }
+        ],
+        "contracts/interfaces/IERC165.sol": [],
+        "contracts/interfaces/IGuard.sol": [
+          {
+            "import": "../core/Operation.sol",
+            "path": "contracts/core/Operation.sol"
+          }
+        ],
+        "contracts/signature/ExecutionTracker.sol": [],
+        "contracts/signature/IERC1271.sol": [],
+        "contracts/signature/SignatureChecker.sol": [
+          {
+            "import": "./IERC1271.sol",
+            "path": "contracts/signature/IERC1271.sol"
+          }
+        ]
+      }
+    },
+    "gnosisguild/zodiac-modifier-roles": {
+      "3c6f49d92128db20794774974f15b6c3b27dacf3": {
+        "packages/evm/contracts/Roles.sol": [
+          {
+            "import": "./core/Authorization.sol",
+            "path": "packages/evm/contracts/core/Authorization.sol"
+          },
+          {
+            "import": "./core/Membership.sol",
+            "path": "packages/evm/contracts/core/Membership.sol"
+          },
+          {
+            "import": "./core/Settlement.sol",
+            "path": "packages/evm/contracts/core/Settlement.sol"
+          },
+          {
+            "import": "./core/Setup.sol",
+            "path": "packages/evm/contracts/core/Setup.sol"
+          }
+        ],
+        "packages/evm/contracts/__test__/fixtures/MultiSend.sol": [],
+        "packages/evm/contracts/__test__/fixtures/ReentrancyChecker.sol": [
+          {
+            "import": "../../Roles.sol",
+            "path": "packages/evm/contracts/Roles.sol"
+          },
+          {
+            "import": "../../types/RolesError.sol",
+            "path": "packages/evm/contracts/types/RolesError.sol"
+          }
+        ],
+        "packages/evm/contracts/__test__/fixtures/TestAvatar.sol": [],
+        "packages/evm/contracts/__test__/fixtures/TestContract.sol": [],
+        "packages/evm/contracts/__test__/fixtures/TestCustomChecker.sol": [
+          {
+            "import": "../../periphery/interfaces/ICustomCondition.sol",
+            "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol"
+          }
+        ],
+        "packages/evm/contracts/__test__/fixtures/TestFactory.sol": [
+          {
+            "import": "@gnosis-guild/zodiac-core/contracts/factory/ModuleProxyFactory.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis-guild/zodiac-core/contracts/factory/ModuleProxyFactory.sol"
+          }
+        ],
+        "packages/evm/contracts/common/AbiLocation.sol": [
+          {
+            "import": "../types/Condition.sol",
+            "path": "packages/evm/contracts/types/Condition.sol"
+          },
+          {
+            "import": "../types/Operator.sol",
+            "path": "packages/evm/contracts/types/Operator.sol"
+          }
+        ],
+        "packages/evm/contracts/common/AllowanceLoader.sol": [
+          {
+            "import": "../types/Allowance.sol",
+            "path": "packages/evm/contracts/types/Allowance.sol"
+          }
+        ],
+        "packages/evm/contracts/common/ConsumptionList.sol": [
+          {
+            "import": "../types/Allowance.sol",
+            "path": "packages/evm/contracts/types/Allowance.sol"
+          }
+        ],
+        "packages/evm/contracts/common/ImmutableStorage.sol": [],
+        "packages/evm/contracts/common/PriceConversion.sol": [
+          {
+            "import": "../periphery/interfaces/IPricing.sol",
+            "path": "packages/evm/contracts/periphery/interfaces/IPricing.sol"
+          },
+          {
+            "import": "../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/core/Authorization.sol": [
+          {
+            "import": "./evaluate/ConditionEvaluator.sol",
+            "path": "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol"
+          },
+          {
+            "import": "./serialize/ConditionLoader.sol",
+            "path": "packages/evm/contracts/core/serialize/ConditionLoader.sol"
+          },
+          {
+            "import": "./Storage.sol",
+            "path": "packages/evm/contracts/core/Storage.sol"
+          },
+          {
+            "import": "../periphery/interfaces/ITransactionUnwrapper.sol",
+            "path": "packages/evm/contracts/periphery/interfaces/ITransactionUnwrapper.sol"
+          }
+        ],
+        "packages/evm/contracts/core/Membership.sol": [
+          {
+            "import": "./Storage.sol",
+            "path": "packages/evm/contracts/core/Storage.sol"
+          }
+        ],
+        "packages/evm/contracts/core/Settlement.sol": [
+          {
+            "import": "./Storage.sol",
+            "path": "packages/evm/contracts/core/Storage.sol"
+          },
+          {
+            "import": "../types/Allowance.sol",
+            "path": "packages/evm/contracts/types/Allowance.sol"
+          }
+        ],
+        "packages/evm/contracts/core/Setup.sol": [
+          {
+            "import": "../common/AllowanceLoader.sol",
+            "path": "packages/evm/contracts/common/AllowanceLoader.sol"
+          },
+          {
+            "import": "./serialize/ConditionStorer.sol",
+            "path": "packages/evm/contracts/core/serialize/ConditionStorer.sol"
+          },
+          {
+            "import": "./Storage.sol",
+            "path": "packages/evm/contracts/core/Storage.sol"
+          },
+          {
+            "import": "../types/Permission.sol",
+            "path": "packages/evm/contracts/types/Permission.sol"
+          }
+        ],
+        "packages/evm/contracts/core/Storage.sol": [
+          {
+            "import": "@gnosis-guild/zodiac-core/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis-guild/zodiac-core/contracts/core/Modifier.sol"
+          },
+          {
+            "import": "../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/core/evaluate/BitmaskChecker.sol": [
+          {
+            "import": "../../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol": [
+          {
+            "import": "./BitmaskChecker.sol",
+            "path": "packages/evm/contracts/core/evaluate/BitmaskChecker.sol"
+          },
+          {
+            "import": "./CustomConditionChecker.sol",
+            "path": "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol"
+          },
+          {
+            "import": "./WithinAllowanceChecker.sol",
+            "path": "packages/evm/contracts/core/evaluate/WithinAllowanceChecker.sol"
+          },
+          {
+            "import": "./WithinRatioChecker.sol",
+            "path": "packages/evm/contracts/core/evaluate/WithinRatioChecker.sol"
+          },
+          {
+            "import": "../../common/AbiLocation.sol",
+            "path": "packages/evm/contracts/common/AbiLocation.sol"
+          },
+          {
+            "import": "../../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol": [
+          {
+            "import": "../../periphery/interfaces/ICustomCondition.sol",
+            "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol"
+          },
+          {
+            "import": "../../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          },
+          {
+            "import": "../../common/AbiLocation.sol",
+            "path": "packages/evm/contracts/common/AbiLocation.sol"
+          }
+        ],
+        "packages/evm/contracts/core/evaluate/WithinAllowanceChecker.sol": [
+          {
+            "import": "../../common/AllowanceLoader.sol",
+            "path": "packages/evm/contracts/common/AllowanceLoader.sol"
+          },
+          {
+            "import": "../../common/ConsumptionList.sol",
+            "path": "packages/evm/contracts/common/ConsumptionList.sol"
+          },
+          {
+            "import": "../../common/PriceConversion.sol",
+            "path": "packages/evm/contracts/common/PriceConversion.sol"
+          },
+          {
+            "import": "../../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          },
+          {
+            "import": "../../types/Allowance.sol",
+            "path": "packages/evm/contracts/types/Allowance.sol"
+          }
+        ],
+        "packages/evm/contracts/core/evaluate/WithinRatioChecker.sol": [
+          {
+            "import": "../../common/PriceConversion.sol",
+            "path": "packages/evm/contracts/common/PriceConversion.sol"
+          },
+          {
+            "import": "../../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/core/serialize/ConditionLoader.sol": [
+          {
+            "import": "../../common/ImmutableStorage.sol",
+            "path": "packages/evm/contracts/common/ImmutableStorage.sol"
+          },
+          {
+            "import": "./ConditionUnpacker.sol",
+            "path": "packages/evm/contracts/core/serialize/ConditionUnpacker.sol"
+          },
+          {
+            "import": "../../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/core/serialize/ConditionPacker.sol": [
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/core/serialize/Topology.sol"
+          }
+        ],
+        "packages/evm/contracts/core/serialize/ConditionStorer.sol": [
+          {
+            "import": "../../common/ImmutableStorage.sol",
+            "path": "packages/evm/contracts/common/ImmutableStorage.sol"
+          },
+          {
+            "import": "./ConditionPacker.sol",
+            "path": "packages/evm/contracts/core/serialize/ConditionPacker.sol"
+          },
+          {
+            "import": "./Integrity.sol",
+            "path": "packages/evm/contracts/core/serialize/Integrity.sol"
+          },
+          {
+            "import": "../../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/core/serialize/ConditionUnpacker.sol": [
+          {
+            "import": "../../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/core/serialize/Integrity.sol": [
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/core/serialize/Topology.sol"
+          },
+          {
+            "import": "./TypeTree.sol",
+            "path": "packages/evm/contracts/core/serialize/TypeTree.sol"
+          },
+          {
+            "import": "../../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/core/serialize/Topology.sol": [
+          {
+            "import": "../../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/core/serialize/TypeTree.sol": [
+          {
+            "import": "../../types/Types.sol",
+            "path": "packages/evm/contracts/types/Types.sol"
+          },
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/core/serialize/Topology.sol"
+          }
+        ],
+        "packages/evm/contracts/periphery/AvatarIsOwnerOfERC721.sol": [
+          {
+            "import": "@openzeppelin/contracts/interfaces/IERC721.sol",
+            "skipped": "not in the repository: packages/evm/@openzeppelin/contracts/interfaces/IERC721.sol"
+          },
+          {
+            "import": "./interfaces/ICustomCondition.sol",
+            "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol"
+          }
+        ],
+        "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol": [
+          {
+            "import": "@gnosis-guild/zodiac-core/contracts/core/Operation.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis-guild/zodiac-core/contracts/core/Operation.sol"
+          }
+        ],
+        "packages/evm/contracts/periphery/interfaces/IPricing.sol": [],
+        "packages/evm/contracts/periphery/interfaces/ITransactionUnwrapper.sol": [
+          {
+            "import": "@gnosis-guild/zodiac-core/contracts/core/Operation.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis-guild/zodiac-core/contracts/core/Operation.sol"
+          }
+        ],
+        "packages/evm/contracts/periphery/interfaces/SafeStorage.sol": [],
+        "packages/evm/contracts/periphery/signing/EIP712Encoder.sol": [
+          {
+            "import": "../../types/Condition.sol",
+            "path": "packages/evm/contracts/types/Condition.sol"
+          }
+        ],
+        "packages/evm/contracts/periphery/signing/SignTypedMessageLib.sol": [
+          {
+            "import": "./EIP712Encoder.sol",
+            "path": "packages/evm/contracts/periphery/signing/EIP712Encoder.sol"
+          },
+          {
+            "import": "../interfaces/SafeStorage.sol",
+            "path": "packages/evm/contracts/periphery/interfaces/SafeStorage.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/Strings.sol",
+            "skipped": "not in the repository: packages/evm/@openzeppelin/contracts/utils/Strings.sol"
+          }
+        ],
+        "packages/evm/contracts/periphery/unwrappers/MultiSendUnwrapper.sol": [
+          {
+            "import": "../interfaces/ITransactionUnwrapper.sol",
+            "path": "packages/evm/contracts/periphery/interfaces/ITransactionUnwrapper.sol"
+          }
+        ],
+        "packages/evm/contracts/types/Allowance.sol": [],
+        "packages/evm/contracts/types/Authorization.sol": [
+          {
+            "import": "@gnosis-guild/zodiac-core/contracts/core/Operation.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis-guild/zodiac-core/contracts/core/Operation.sol"
+          },
+          {
+            "import": "./Allowance.sol",
+            "path": "packages/evm/contracts/types/Allowance.sol"
+          }
+        ],
+        "packages/evm/contracts/types/Condition.sol": [
+          {
+            "import": "./Operator.sol",
+            "path": "packages/evm/contracts/types/Operator.sol"
+          }
+        ],
+        "packages/evm/contracts/types/Operator.sol": [],
+        "packages/evm/contracts/types/Permission.sol": [],
+        "packages/evm/contracts/types/RolesError.sol": [
+          {
+            "import": "./Authorization.sol",
+            "path": "packages/evm/contracts/types/Authorization.sol"
+          }
+        ],
+        "packages/evm/contracts/types/RolesEvent.sol": [
+          {
+            "import": "./Permission.sol",
+            "path": "packages/evm/contracts/types/Permission.sol"
+          }
+        ],
+        "packages/evm/contracts/types/Types.sol": [
+          {
+            "import": "./Allowance.sol",
+            "path": "packages/evm/contracts/types/Allowance.sol"
+          },
+          {
+            "import": "./Authorization.sol",
+            "path": "packages/evm/contracts/types/Authorization.sol"
+          },
+          {
+            "import": "./Condition.sol",
+            "path": "packages/evm/contracts/types/Condition.sol"
+          },
+          {
+            "import": "./Operator.sol",
+            "path": "packages/evm/contracts/types/Operator.sol"
+          },
+          {
+            "import": "./Permission.sol",
+            "path": "packages/evm/contracts/types/Permission.sol"
+          },
+          {
+            "import": "./RolesError.sol",
+            "path": "packages/evm/contracts/types/RolesError.sol"
+          },
+          {
+            "import": "./RolesEvent.sol",
+            "path": "packages/evm/contracts/types/RolesEvent.sol"
+          }
+        ]
+      }
+    },
     "safe-fndn/safe-smart-account": {
       "07d4fc7b298a69226bfdfd260bed7d92557cfd26": {
         "contracts/Safe.sol": [
@@ -11978,6 +14838,57 @@
     }
   },
   "trees": {
+    "gnosis/zodiac-module-bridge": {
+      "397f05763ac10aacce726ac28b315cea89633ac6": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@zodiac/amb"
+        }
+      }
+    },
+    "gnosis/zodiac-module-oz-governor": {
+      "e997d8b8678362d671f47d84052c84d5d7b533d8": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "zodiac-mod-starter-kit"
+        }
+      }
+    },
+    "gnosis/zodiac-module-reality": {
+      "9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@zodiac/zodiac-module-reality"
+        }
+      }
+    },
+    "gnosisguild/zodiac-core": {
+      "11708aca2f75a29a0a8a40be6aa8e8b925e8c9ad": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@gnosis-guild/zodiac-core"
+        }
+      }
+    },
+    "gnosisguild/zodiac-modifier-roles": {
+      "3c6f49d92128db20794774974f15b6c3b27dacf3": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "zodiac-roles-monorepo",
+          "packages/app": "zodiac-roles-app",
+          "packages/deployments": "zodiac-roles-deployments",
+          "packages/docs": "zodiac-roles-docs",
+          "packages/evm": "@gnosis-guild/zodiac-core-modifier-roles",
+          "packages/integration-tests": "zodiac-roles-integration-tests",
+          "packages/sdk": "zodiac-roles-sdk"
+        }
+      }
+    },
     "safe-fndn/safe-smart-account": {
       "07d4fc7b298a69226bfdfd260bed7d92557cfd26": {
         "mounts": {},

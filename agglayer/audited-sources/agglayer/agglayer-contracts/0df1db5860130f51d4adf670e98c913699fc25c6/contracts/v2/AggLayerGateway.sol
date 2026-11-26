@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
-import {ISP1Verifier} from "./interfaces/ISP1Verifier.sol";
+
 import {IAggLayerGateway} from "./interfaces/IAggLayerGateway.sol";
+import {ISP1Verifier} from "./interfaces/ISP1Verifier.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import "@openzeppelin/contracts52/access/AccessControl.sol";
 
@@ -20,29 +21,24 @@ contract AggLayerGateway is Initializable, AccessControl, IAggLayerGateway {
     // Roles
     // Default admin role, can grant roles to addresses
     // @dev value: 0x131410eab1236cee2db19035b0e825c94e5ab705dffe23321dd53856da531617
-    bytes32 internal constant AGGCHAIN_DEFAULT_VKEY_ROLE =
-        keccak256("AGGCHAIN_DEFAULT_VKEY_ROLE");
+    bytes32 internal constant AGGCHAIN_DEFAULT_VKEY_ROLE = keccak256("AGGCHAIN_DEFAULT_VKEY_ROLE");
 
     // Can add a route to a pessimistic verification key.
     // @dev value 0x0fdc2a718b96bc741c7544001e3dd7c26730802c54781668fa78a120e622629b
-    bytes32 internal constant AL_ADD_PP_ROUTE_ROLE =
-        keccak256("AL_ADD_PP_ROUTE_ROLE");
+    bytes32 internal constant AL_ADD_PP_ROUTE_ROLE = keccak256("AL_ADD_PP_ROUTE_ROLE");
 
     // Can freeze a route to a pessimistic verification key.
     // @dev value 0xca75ae4228cde6195f9fa3dbde8dc352fb30aa63780717a378ccfc50274355dd
-    bytes32 internal constant AL_FREEZE_PP_ROUTE_ROLE =
-        keccak256("AL_FREEZE_PP_ROUTE_ROLE");
+    bytes32 internal constant AL_FREEZE_PP_ROUTE_ROLE = keccak256("AL_FREEZE_PP_ROUTE_ROLE");
 
     ////////////////////////////////////////////////////////////
     //                       Mappings                         //
     ////////////////////////////////////////////////////////////
     // Mapping with the default aggchain verification keys
-    mapping(bytes4 defaultAggchainSelector => bytes32 defaultAggchainVKey)
-        public defaultAggchainVKeys;
+    mapping(bytes4 defaultAggchainSelector => bytes32 defaultAggchainVKey) public defaultAggchainVKeys;
 
     // Mapping with the pessimistic verification key routes
-    mapping(bytes4 pessimisticVKeySelector => AggLayerVerifierRoute)
-        public pessimisticVKeyRoutes;
+    mapping(bytes4 pessimisticVKeySelector => AggLayerVerifierRoute) public pessimisticVKeyRoutes;
 
     /**
      * @dev This empty reserved space is put in place to allow future versions to add new
@@ -96,10 +92,7 @@ contract AggLayerGateway is Initializable, AccessControl, IAggLayerGateway {
      * proof[4:8]: 4 bytes selector SP1 verifier
      * proof[8:]: proof
      */
-    function verifyPessimisticProof(
-        bytes calldata publicValues,
-        bytes calldata proofBytes
-    ) external view {
+    function verifyPessimisticProof(bytes calldata publicValues, bytes calldata proofBytes) external view {
         bytes4 ppSelector = bytes4(proofBytes[:4]);
 
         AggLayerVerifierRoute memory route = pessimisticVKeyRoutes[ppSelector];
@@ -109,11 +102,7 @@ contract AggLayerGateway is Initializable, AccessControl, IAggLayerGateway {
             revert RouteIsFrozen(ppSelector);
         }
 
-        ISP1Verifier(route.verifier).verifyProof(
-            route.pessimisticVKey,
-            publicValues,
-            proofBytes[4:]
-        );
+        ISP1Verifier(route.verifier).verifyProof(route.pessimisticVKey, publicValues, proofBytes[4:]);
     }
 
     /**
@@ -122,11 +111,10 @@ contract AggLayerGateway is Initializable, AccessControl, IAggLayerGateway {
      * @param verifier The address of the verifier contract.
      * @param pessimisticVKey New pessimistic program verification key
      */
-    function addPessimisticVKeyRoute(
-        bytes4 pessimisticVKeySelector,
-        address verifier,
-        bytes32 pessimisticVKey
-    ) external onlyRole(AL_ADD_PP_ROUTE_ROLE) {
+    function addPessimisticVKeyRoute(bytes4 pessimisticVKeySelector, address verifier, bytes32 pessimisticVKey)
+        external
+        onlyRole(AL_ADD_PP_ROUTE_ROLE)
+    {
         if (pessimisticVKeySelector == bytes4(0)) {
             revert PPSelectorCannotBeZero();
         }
@@ -134,9 +122,7 @@ contract AggLayerGateway is Initializable, AccessControl, IAggLayerGateway {
             revert VKeyCannotBeZero();
         }
 
-        AggLayerVerifierRoute storage route = pessimisticVKeyRoutes[
-            pessimisticVKeySelector
-        ];
+        AggLayerVerifierRoute storage route = pessimisticVKeyRoutes[pessimisticVKeySelector];
         if (route.verifier != address(0)) {
             revert RouteAlreadyExists(pessimisticVKeySelector, route.verifier);
         }
@@ -150,12 +136,8 @@ contract AggLayerGateway is Initializable, AccessControl, IAggLayerGateway {
      * @notice Function to freeze a pessimistic verification key route
      * @param pessimisticVKeySelector The 4 bytes selector to freeze the pessimistic verification key route.
      */
-    function freezePessimisticVKeyRoute(
-        bytes4 pessimisticVKeySelector
-    ) external onlyRole(AL_FREEZE_PP_ROUTE_ROLE) {
-        AggLayerVerifierRoute storage route = pessimisticVKeyRoutes[
-            pessimisticVKeySelector
-        ];
+    function freezePessimisticVKeyRoute(bytes4 pessimisticVKeySelector) external onlyRole(AL_FREEZE_PP_ROUTE_ROLE) {
+        AggLayerVerifierRoute storage route = pessimisticVKeyRoutes[pessimisticVKeySelector];
         if (route.verifier == address(0)) {
             revert RouteNotFound(pessimisticVKeySelector);
         }
@@ -165,11 +147,7 @@ contract AggLayerGateway is Initializable, AccessControl, IAggLayerGateway {
 
         route.frozen = true;
 
-        emit RouteFrozen(
-            pessimisticVKeySelector,
-            route.verifier,
-            route.pessimisticVKey
-        );
+        emit RouteFrozen(pessimisticVKeySelector, route.verifier, route.pessimisticVKey);
     }
 
     ////////////////////////////////////////////////////////////
@@ -181,10 +159,10 @@ contract AggLayerGateway is Initializable, AccessControl, IAggLayerGateway {
      * @dev First 2 bytes of the selector  are the 'verification key identifier', the last 2 bytes are the aggchain type (ex: FEP, ECDSA)
      * @param newAggchainVKey New default aggchain verification key to be added
      */
-    function addDefaultAggchainVKey(
-        bytes4 defaultAggchainSelector,
-        bytes32 newAggchainVKey
-    ) external onlyRole(AGGCHAIN_DEFAULT_VKEY_ROLE) {
+    function addDefaultAggchainVKey(bytes4 defaultAggchainSelector, bytes32 newAggchainVKey)
+        external
+        onlyRole(AGGCHAIN_DEFAULT_VKEY_ROLE)
+    {
         // Check already exists
         if (defaultAggchainVKeys[defaultAggchainSelector] != bytes32(0)) {
             revert AggchainVKeyAlreadyExists();
@@ -204,10 +182,10 @@ contract AggLayerGateway is Initializable, AccessControl, IAggLayerGateway {
      * @param defaultAggchainSelector The 4 bytes selector to update the default aggchain verification keys.
      * @param newDefaultAggchainVKey Updated default aggchain verification key value
      */
-    function updateDefaultAggchainVKey(
-        bytes4 defaultAggchainSelector,
-        bytes32 newDefaultAggchainVKey
-    ) external onlyRole(AGGCHAIN_DEFAULT_VKEY_ROLE) {
+    function updateDefaultAggchainVKey(bytes4 defaultAggchainSelector, bytes32 newDefaultAggchainVKey)
+        external
+        onlyRole(AGGCHAIN_DEFAULT_VKEY_ROLE)
+    {
         // Check if the key exists
         if (defaultAggchainVKeys[defaultAggchainSelector] == bytes32(0)) {
             revert AggchainVKeyNotFound();
@@ -217,11 +195,7 @@ contract AggLayerGateway is Initializable, AccessControl, IAggLayerGateway {
         bytes32 previousVKey = defaultAggchainVKeys[defaultAggchainSelector];
         defaultAggchainVKeys[defaultAggchainSelector] = newDefaultAggchainVKey;
 
-        emit UpdateDefaultAggchainVKey(
-            defaultAggchainSelector,
-            previousVKey,
-            newDefaultAggchainVKey
-        );
+        emit UpdateDefaultAggchainVKey(defaultAggchainSelector, previousVKey, newDefaultAggchainVKey);
     }
 
     /**
@@ -229,9 +203,7 @@ contract AggLayerGateway is Initializable, AccessControl, IAggLayerGateway {
      * @param defaultAggchainSelector The default aggchain selector for the verification key.
      * @dev First 2 bytes are the aggchain type, the last 2 bytes are the 'verification key identifier'.
      */
-    function getDefaultAggchainVKey(
-        bytes4 defaultAggchainSelector
-    ) external view returns (bytes32) {
+    function getDefaultAggchainVKey(bytes4 defaultAggchainSelector) external view returns (bytes32) {
         if (defaultAggchainVKeys[defaultAggchainSelector] == bytes32(0)) {
             revert AggchainVKeyNotFound();
         }

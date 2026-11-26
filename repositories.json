@@ -16,6 +16,9 @@
       "url": "https://github.com/0xFacet/zk-fault-proofs",
       "fork_of": "succinctlabs/op-succinct"
     },
+    "0xPolygon/pol-token": {
+      "url": "https://github.com/0xPolygon/pol-token"
+    },
     "0xPolygon/zkevm-proverjs": {
       "url": "https://github.com/0xPolygon/zkevm-proverjs"
     },
@@ -24,6 +27,9 @@
     },
     "0xPolygon/zkevm-storage-rom": {
       "url": "https://github.com/0xPolygon/zkevm-storage-rom"
+    },
+    "0xSplits/splits-contracts-monorepo": {
+      "url": "https://github.com/0xSplits/splits-contracts-monorepo"
     },
     "0xbow-io/privacy-pools-core": {
       "url": "https://github.com/0xbow-io/privacy-pools-core"
@@ -63,8 +69,14 @@
     "AztecProtocol/barretenberg": {
       "url": "https://github.com/AztecProtocol/barretenberg"
     },
+    "AztecProtocol/ignition-contracts": {
+      "url": "https://github.com/AztecProtocol/ignition-contracts"
+    },
     "AztecProtocol/ignition-monorepo": {
       "url": "https://github.com/AztecProtocol/ignition-monorepo"
+    },
+    "AztecProtocol/l1-contracts": {
+      "url": "https://github.com/AztecProtocol/l1-contracts"
     },
     "AztecProtocol/rollup-encoder": {
       "url": "https://github.com/AztecProtocol/rollup-encoder"
@@ -90,6 +102,9 @@
     },
     "Consensys-Incorporated/gnark": {
       "url": "https://github.com/Consensys-Incorporated/gnark"
+    },
+    "Consensys-Incorporated/gnark-crypto": {
+      "url": "https://github.com/Consensys-Incorporated/gnark-crypto"
     },
     "Consensys/governance-crosschain-bridges": {
       "url": "https://github.com/Consensys/governance-crosschain-bridges",
@@ -173,6 +188,9 @@
     "OffchainLabs/nitro-contracts": {
       "url": "https://github.com/OffchainLabs/nitro-contracts"
     },
+    "OffchainLabs/nitro-contracts-private": {
+      "url": "https://github.com/OffchainLabs/nitro-contracts-private"
+    },
     "OffchainLabs/nitro-private": {
       "url": "https://github.com/OffchainLabs/nitro-private"
     },
@@ -198,6 +216,12 @@
     "OffchainLabs/wasmer": {
       "url": "https://github.com/OffchainLabs/wasmer"
     },
+    "OpenZeppelin/openzeppelin-community-contracts": {
+      "url": "https://github.com/OpenZeppelin/openzeppelin-community-contracts"
+    },
+    "OpenZeppelin/openzeppelin-confidential-contracts": {
+      "url": "https://github.com/OpenZeppelin/openzeppelin-confidential-contracts"
+    },
     "OpenZeppelin/openzeppelin-contracts": {
       "url": "https://github.com/OpenZeppelin/openzeppelin-contracts"
     },
@@ -206,6 +230,9 @@
     },
     "OpenZeppelin/rust-contracts-stylus": {
       "url": "https://github.com/OpenZeppelin/rust-contracts-stylus"
+    },
+    "OpenZeppelin/uniswap-hooks": {
+      "url": "https://github.com/OpenZeppelin/uniswap-hooks"
     },
     "ProofOfInnocence/privacy-pools-v1": {
       "url": "https://github.com/ProofOfInnocence/privacy-pools-v1"
@@ -240,11 +267,32 @@
     "ThomasPiellard/gnark-oz": {
       "url": "https://github.com/ThomasPiellard/gnark-oz"
     },
+    "Uniswap/UniswapX": {
+      "url": "https://github.com/Uniswap/UniswapX"
+    },
+    "Uniswap/continuous-clearing-auction": {
+      "url": "https://github.com/Uniswap/continuous-clearing-auction"
+    },
+    "Uniswap/liquidity-launcher": {
+      "url": "https://github.com/Uniswap/liquidity-launcher"
+    },
+    "Uniswap/merkle-distributor": {
+      "url": "https://github.com/Uniswap/merkle-distributor"
+    },
+    "Uniswap/permit2": {
+      "url": "https://github.com/Uniswap/permit2"
+    },
     "Uniswap/solidity-lib": {
       "url": "https://github.com/Uniswap/solidity-lib"
     },
     "Uniswap/unichain-contracts": {
       "url": "https://github.com/Uniswap/unichain-contracts"
+    },
+    "Uniswap/uniswapx-fork": {
+      "url": "https://github.com/Uniswap/uniswapx-fork"
+    },
+    "Uniswap/universal-router": {
+      "url": "https://github.com/Uniswap/universal-router"
     },
     "Uniswap/v2-core": {
       "url": "https://github.com/Uniswap/v2-core"
@@ -257,6 +305,12 @@
     },
     "Uniswap/v3-periphery": {
       "url": "https://github.com/Uniswap/v3-periphery"
+    },
+    "Uniswap/v4-core": {
+      "url": "https://github.com/Uniswap/v4-core"
+    },
+    "Uniswap/v4-periphery": {
+      "url": "https://github.com/Uniswap/v4-periphery"
     },
     "Vectorized/solady": {
       "url": "https://github.com/Vectorized/solady"
@@ -293,6 +347,12 @@
     },
     "aragon/taiko-contracts": {
       "url": "https://github.com/aragon/taiko-contracts"
+    },
+    "axieinfinity/axs-smart-contracts": {
+      "url": "https://github.com/axieinfinity/axs-smart-contracts"
+    },
+    "axieinfinity/dapps-smart-contracts": {
+      "url": "https://github.com/axieinfinity/dapps-smart-contracts"
     },
     "axieinfinity/ronin": {
       "url": "https://github.com/axieinfinity/ronin"
@@ -407,11 +467,23 @@
     "code-423n4/2025-09-succinct": {
       "url": "https://github.com/code-423n4/2025-09-succinct"
     },
+    "compound-finance/compound-governance": {
+      "url": "https://github.com/compound-finance/compound-governance"
+    },
     "compound-finance/compound-protocol": {
       "url": "https://github.com/compound-finance/compound-protocol"
     },
     "compound-finance/compound-protocol-alpha": {
       "url": "https://github.com/compound-finance/compound-protocol-alpha"
+    },
+    "compound-finance/money-market": {
+      "url": "https://github.com/compound-finance/money-market"
+    },
+    "compound-finance/quark": {
+      "url": "https://github.com/compound-finance/quark"
+    },
+    "crate-crypto/go-kzg-4844": {
+      "url": "https://github.com/crate-crypto/go-kzg-4844"
     },
     "dapphub/ds-test": {
       "url": "https://github.com/dapphub/ds-test"
@@ -468,6 +540,9 @@
     "ethereum/ERCs": {
       "url": "https://github.com/ethereum/ERCs"
     },
+    "ethereum/c-kzg-4844": {
+      "url": "https://github.com/ethereum/c-kzg-4844"
+    },
     "ethereum/go-ethereum": {
       "url": "https://github.com/ethereum/go-ethereum"
     },
@@ -500,6 +575,21 @@
     },
     "gnosis/zodiac-modifier-roles": {
       "url": "https://github.com/gnosis/zodiac-modifier-roles"
+    },
+    "gnosis/zodiac-module-bridge": {
+      "url": "https://github.com/gnosis/zodiac-module-bridge"
+    },
+    "gnosis/zodiac-module-oz-governor": {
+      "url": "https://github.com/gnosis/zodiac-module-oz-governor"
+    },
+    "gnosis/zodiac-module-reality": {
+      "url": "https://github.com/gnosis/zodiac-module-reality"
+    },
+    "gnosisguild/zodiac-core": {
+      "url": "https://github.com/gnosisguild/zodiac-core"
+    },
+    "gnosisguild/zodiac-modifier-roles": {
+      "url": "https://github.com/gnosisguild/zodiac-modifier-roles"
     },
     "hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac": {
       "url": "https://github.com/hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac",
@@ -545,6 +635,10 @@
     "mantle-xyz/op-succinct": {
       "url": "https://github.com/mantle-xyz/op-succinct",
       "fork_of": "succinctlabs/op-succinct"
+    },
+    "mantle-xyz/reth": {
+      "url": "https://github.com/mantle-xyz/reth",
+      "fork_of": "paradigmxyz/reth"
     },
     "mantle-xyz/revm": {
       "url": "https://github.com/mantle-xyz/revm",
@@ -640,6 +734,9 @@
     },
     "openintentsframework/oif-contracts": {
       "url": "https://github.com/openintentsframework/oif-contracts"
+    },
+    "paradigmxyz/reth": {
+      "url": "https://github.com/paradigmxyz/reth"
     },
     "paulmillr/scure-starknet": {
       "url": "https://github.com/paulmillr/scure-starknet"
@@ -752,6 +849,9 @@
     "starkware-libs/cairo-lang": {
       "url": "https://github.com/starkware-libs/cairo-lang"
     },
+    "starkware-libs/stark-perpetual": {
+      "url": "https://github.com/starkware-libs/stark-perpetual"
+    },
     "starkware-libs/starkex-contracts": {
       "url": "https://github.com/starkware-libs/starkex-contracts"
     },
@@ -760,6 +860,9 @@
     },
     "starkware-libs/starkgate-contracts-internal": {
       "url": "https://github.com/starkware-libs/starkgate-contracts-internal"
+    },
+    "starkware-libs/starknet-privacy": {
+      "url": "https://github.com/starkware-libs/starknet-privacy"
     },
     "starkware-libs/starknet-staking": {
       "url": "https://github.com/starkware-libs/starknet-staking"
@@ -782,11 +885,17 @@
     "succinctlabs/sp1": {
       "url": "https://github.com/succinctlabs/sp1"
     },
+    "succinctlabs/sp1-contract-call": {
+      "url": "https://github.com/succinctlabs/sp1-contract-call"
+    },
     "succinctlabs/sp1-contracts": {
       "url": "https://github.com/succinctlabs/sp1-contracts"
     },
     "succinctlabs/sp1-tee": {
       "url": "https://github.com/succinctlabs/sp1-tee"
+    },
+    "succinctlabs/telepathy": {
+      "url": "https://github.com/succinctlabs/telepathy"
     },
     "taikoxyz/taiko-mono": {
       "url": "https://github.com/taikoxyz/taiko-mono"

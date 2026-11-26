@@ -2,6 +2,7 @@
 pragma solidity ^0.8.0;
 
 import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal2.sol";
+
 import {IProxyAdminOwnedBase} from "interfaces/L1/IProxyAdminOwnedBase.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";

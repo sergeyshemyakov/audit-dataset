@@ -90,7 +90,8 @@ library RLPReader {
             // We don't need to check itemCount < out.length explicitly because Solidity already
             // handles this check on our behalf, we'd just be wasting gas.
             out[itemCount] = RLPItem({
-                length: itemLength + itemOffset, ptr: MemoryPointer.wrap(MemoryPointer.unwrap(_in.ptr) + offset)
+                length: itemLength + itemOffset,
+                ptr: MemoryPointer.wrap(MemoryPointer.unwrap(_in.ptr) + offset)
             });
 
             itemCount += 1;
@@ -295,15 +296,9 @@ library RLPReader {
         assembly {
             let dest := add(out, 32)
             let i := 0
-            for {} lt(i, _length) {
-                i := add(i, 32)
-            } {
-                mstore(add(dest, i), mload(add(src, i)))
-            }
+            for {} lt(i, _length) { i := add(i, 32) } { mstore(add(dest, i), mload(add(src, i))) }
 
-            if gt(i, _length) {
-                mstore(add(dest, _length), 0)
-            }
+            if gt(i, _length) { mstore(add(dest, _length), 0) }
         }
 
         return out;

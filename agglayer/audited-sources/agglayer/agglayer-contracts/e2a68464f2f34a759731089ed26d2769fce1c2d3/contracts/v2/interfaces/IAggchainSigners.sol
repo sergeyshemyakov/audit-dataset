@@ -39,11 +39,7 @@ interface IAggchainSigners {
      * @param newThreshold The new threshold value.
      * @param newAggchainMultisigHash The new hash of the aggchainMultisig configuration.
      */
-    event SignersAndThresholdUpdated(
-        address[] aggchainSigners,
-        uint256 newThreshold,
-        bytes32 newAggchainMultisigHash
-    );
+    event SignersAndThresholdUpdated(address[] aggchainSigners, uint256 newThreshold, bytes32 newAggchainMultisigHash);
 
     ////////////////////////////////////////////////////////////
     //                    View Functions                      //
@@ -90,8 +86,5 @@ interface IAggchainSigners {
      * @dev Returns both addresses and associated URLs/endpoints for each signer
      * @return signerInfos Array of SignerInfo structs containing complete signer details
      */
-    function getAggchainSignerInfos()
-        external
-        view
-        returns (SignerInfo[] memory);
+    function getAggchainSignerInfos() external view returns (SignerInfo[] memory);
 }

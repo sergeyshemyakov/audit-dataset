@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0
 
 pragma solidity ^0.8.20;
+
 import "../../interfaces/IBasePolygonZkEVMGlobalExitRoot.sol";
 
 interface IPolygonZkEVMBridgeV2 {
@@ -124,9 +125,7 @@ interface IPolygonZkEVMBridgeV2 {
      */
     error InvalidZeroProxyAdminOwner(address proxyAdmin);
 
-    function wrappedTokenToTokenInfo(
-        address destinationAddress
-    ) external view returns (uint32, address);
+    function wrappedTokenToTokenInfo(address destinationAddress) external view returns (uint32, address);
 
     function updateGlobalExitRoot() external;
 
@@ -195,14 +194,9 @@ interface IPolygonZkEVMBridgeV2 {
         bytes memory _gasTokenMetadata
     ) external;
 
-    function getTokenMetadata(
-        address token
-    ) external view returns (bytes memory);
+    function getTokenMetadata(address token) external view returns (bytes memory);
 
-    function getWrappedTokenBridgeImplementation()
-        external
-        view
-        returns (address);
+    function getWrappedTokenBridgeImplementation() external view returns (address);
 
     function getProxiedTokensManager() external view returns (address);
 }

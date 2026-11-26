@@ -8065,6 +8065,302 @@
           }
         }
       ]
+    },
+    {
+      "id": "come-du-crest-zodiac-roles-v3-2026-08",
+      "report_file": "come-du-crest-zodiac-roles-modifier-v3-2026-08.md",
+      "title": "Zodiac V3 Audit",
+      "description": "Audits all contracts of zodiac-core and of the Zodiac Roles Modifier v3 (contracts-v3), and reviews the subsequent fix commits up to the rebased and merged revision.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Côme du Crest",
+      "report_date": "2026-08-06",
+      "repositories": [
+        {
+          "id": "gnosisguild/zodiac-core",
+          "url": "https://github.com/gnosisguild/zodiac-core"
+        },
+        {
+          "id": "gnosisguild/zodiac-modifier-roles",
+          "url": "https://github.com/gnosisguild/zodiac-modifier-roles"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "gnosisguild/zodiac-core",
+          "paths": {
+            "contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "11708aca2f75a29a0a8a40be6aa8e8b925e8c9ad",
+                    "timestamp": "2026-02-27T13:18:29Z",
+                    "url": "https://github.com/gnosisguild/zodiac-core/commit/11708aca2f75a29a0a8a40be6aa8e8b925e8c9ad"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "adeb727ced3479913056fb21f113163e0344e800",
+                    "timestamp": "2026-03-05T10:11:57Z",
+                    "url": "https://github.com/gnosisguild/zodiac-core/commit/adeb727ced3479913056fb21f113163e0344e800"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "gnosisguild/zodiac-modifier-roles",
+          "paths": {
+            "packages/evm/contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c6f49d92128db20794774974f15b6c3b27dacf3",
+                    "timestamp": "2026-03-12T13:04:23Z",
+                    "url": "https://github.com/gnosisguild/zodiac-modifier-roles/commit/3c6f49d92128db20794774974f15b6c3b27dacf3"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a28ac04242b9cf56e8353cf8fa88cb26d9d346ed",
+                    "timestamp": "2026-04-23T11:49:29Z",
+                    "url": "https://github.com/gnosisguild/zodiac-modifier-roles/commit/a28ac04242b9cf56e8353cf8fa88cb26d9d346ed"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "172723b165d482c5565e413e9927604b0dc168b6",
+                    "timestamp": "2026-05-27T09:03:05Z",
+                    "url": "https://github.com/gnosisguild/zodiac-modifier-roles/commit/172723b165d482c5565e413e9927604b0dc168b6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "81a09dfb83e1910422ab5854e88aa3dd1a9d3185",
+                    "timestamp": "2026-07-20T13:41:27Z",
+                    "url": "https://github.com/gnosisguild/zodiac-modifier-roles/commit/81a09dfb83e1910422ab5854e88aa3dd1a9d3185"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d50a1b2b5b3caf499027b4f1e49fd64e5135c513",
+                    "timestamp": "2026-10-15T10:02:39Z",
+                    "url": "https://github.com/gnosisguild/zodiac-modifier-roles/commit/d50a1b2b5b3caf499027b4f1e49fd64e5135c513"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g0-zodiac-reality-module-2021-09",
+      "report_file": "g0-group-zodiac-reality-module-2021-09.md",
+      "title": "Zodiac Reality Module Security Review",
+      "description": "Reviews the three Reality Module contracts of the Zodiac Reality Module repository and names a later revision with no known issues.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "G0 Group",
+      "report_date": "2021-09-01",
+      "repositories": [
+        {
+          "id": "gnosis/zodiac-module-reality",
+          "url": "https://github.com/gnosis/zodiac-module-reality"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "gnosis/zodiac-module-reality",
+          "paths": {
+            "contracts/RealityModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8",
+                    "timestamp": "2021-09-03T20:27:20Z",
+                    "url": "https://github.com/gnosis/zodiac-module-reality/commit/9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54976497fe79b7133532b76402bbffdd8156db21",
+                    "timestamp": "2021-09-12T01:36:22Z",
+                    "url": "https://github.com/gnosis/zodiac-module-reality/commit/54976497fe79b7133532b76402bbffdd8156db21"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/RealityModuleERC20.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8",
+                    "timestamp": "2021-09-03T20:27:20Z",
+                    "url": "https://github.com/gnosis/zodiac-module-reality/commit/9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54976497fe79b7133532b76402bbffdd8156db21",
+                    "timestamp": "2021-09-12T01:36:22Z",
+                    "url": "https://github.com/gnosis/zodiac-module-reality/commit/54976497fe79b7133532b76402bbffdd8156db21"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/RealityModuleETH.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8",
+                    "timestamp": "2021-09-03T20:27:20Z",
+                    "url": "https://github.com/gnosis/zodiac-module-reality/commit/9d82b2e2072fa48e7df26bc03bf5d39dc2c4dbe8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54976497fe79b7133532b76402bbffdd8156db21",
+                    "timestamp": "2021-09-12T01:36:22Z",
+                    "url": "https://github.com/gnosis/zodiac-module-reality/commit/54976497fe79b7133532b76402bbffdd8156db21"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g0-zodiac-oz-governor-module-2022-11",
+      "report_file": "g0-group-zodiac-oz-governor-module-2022-11.md",
+      "title": "Zodiac OZ Governor Module Security Review",
+      "description": "Reviews all Solidity files in the contracts directory of the Zodiac OZ Governor Module and verifies the revision that fixes the reported issue.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "G0 Group",
+      "report_date": "2022-11-01",
+      "repositories": [
+        {
+          "id": "gnosis/zodiac-module-oz-governor",
+          "url": "https://github.com/gnosis/zodiac-module-oz-governor"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "gnosis/zodiac-module-oz-governor",
+          "paths": {
+            "contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e997d8b8678362d671f47d84052c84d5d7b533d8",
+                    "timestamp": "2022-11-04T19:55:56Z",
+                    "url": "https://github.com/gnosis/zodiac-module-oz-governor/commit/e997d8b8678362d671f47d84052c84d5d7b533d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e8281f03779427cd1716e078b712f42473f36e7c",
+                    "timestamp": "2022-11-15T15:07:13Z",
+                    "url": "https://github.com/gnosis/zodiac-module-oz-governor/commit/e8281f03779427cd1716e078b712f42473f36e7c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "g0-zodiac-amb-module-2021-09",
+      "report_file": "g0-group-zodiac-amb-module-2021-09.md",
+      "title": "Zodiac AMB Module Security Review",
+      "description": "Reviews AMBModule.sol of the Zodiac Bridge (AMB) Module and names a later revision with no known issues.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "G0 Group",
+      "report_date": "2021-09-01",
+      "repositories": [
+        {
+          "id": "gnosis/zodiac-module-bridge",
+          "url": "https://github.com/gnosis/zodiac-module-bridge"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "gnosis/zodiac-module-bridge",
+          "paths": {
+            "contracts/AMBModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "397f05763ac10aacce726ac28b315cea89633ac6",
+                    "timestamp": "2021-09-01T02:05:19Z",
+                    "url": "https://github.com/gnosis/zodiac-module-bridge/commit/397f05763ac10aacce726ac28b315cea89633ac6"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "52948975e26e71b0672ed9460ce3f1beff40e33c",
+                    "timestamp": "2021-09-09T22:46:53Z",
+                    "url": "https://github.com/gnosis/zodiac-module-bridge/commit/52948975e26e71b0672ed9460ce3f1beff40e33c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

@@ -86,7 +86,7 @@ contract MintManager is
     }
 
     /**
-     * Processes a mint request by deducting the specified amount from the sender's allowance and 
+     * Processes a mint request by deducting the specified amount from the sender's allowance and
      *   minting tokens, reverting if the allowance is insufficient.
      */
     function mintRequest(uint256 amount) external {
@@ -106,7 +106,7 @@ contract MintManager is
     }
 
     /**
-     * Sets the allowance for a specified account to a given amount, only callable by 
+     * Sets the allowance for a specified account to a given amount, only callable by
      *   the allowance governor.
      */
     function approve(address account, uint256 amount) external onlyAllowanceGovernor {

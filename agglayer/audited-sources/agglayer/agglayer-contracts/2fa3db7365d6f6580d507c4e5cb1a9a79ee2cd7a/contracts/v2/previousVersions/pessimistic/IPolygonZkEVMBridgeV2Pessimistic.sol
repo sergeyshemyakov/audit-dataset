@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0
 
 pragma solidity ^0.8.20;
+
 import "../../../interfaces/IBasePolygonZkEVMGlobalExitRoot.sol";
 
 interface IPolygonZkEVMBridgeV2Pessimistic {
@@ -89,9 +90,7 @@ interface IPolygonZkEVMBridgeV2Pessimistic {
      */
     error FailedTokenWrappedDeployment();
 
-    function wrappedTokenToTokenInfo(
-        address destinationAddress
-    ) external view returns (uint32, address);
+    function wrappedTokenToTokenInfo(address destinationAddress) external view returns (uint32, address);
 
     function updateGlobalExitRoot() external;
 
@@ -160,7 +159,5 @@ interface IPolygonZkEVMBridgeV2Pessimistic {
         bytes memory _gasTokenMetadata
     ) external;
 
-    function getTokenMetadata(
-        address token
-    ) external view returns (bytes memory);
+    function getTokenMetadata(address token) external view returns (bytes memory);
 }

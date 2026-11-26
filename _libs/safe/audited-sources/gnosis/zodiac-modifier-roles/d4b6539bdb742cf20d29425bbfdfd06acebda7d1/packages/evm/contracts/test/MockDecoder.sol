@@ -4,15 +4,24 @@ pragma solidity >=0.8.17 <0.9.0;
 import "../Decoder.sol";
 
 contract MockDecoder {
-    function inspect(bytes calldata data, IN1 calldata layout) public pure returns (PP1 memory) {
+    function inspect(
+        bytes calldata data,
+        IN1 calldata layout
+    ) public pure returns (PP1 memory) {
         return copyOut(Decoder.inspect(data, copyIn(layout)));
     }
 
-    function pluck(bytes calldata data, uint256 offset, uint256 size) public pure returns (bytes memory result) {
+    function pluck(
+        bytes calldata data,
+        uint256 offset,
+        uint256 size
+    ) public pure returns (bytes memory result) {
         return Decoder.pluck(data, offset, size);
     }
 
-    function copyIn(IN1 calldata input) private pure returns (Condition memory result) {
+    function copyIn(
+        IN1 calldata input
+    ) private pure returns (Condition memory result) {
         result.paramType = input.paramType;
         result.operator = input.operator;
         result.children = new Condition[](input.children.length);
@@ -21,7 +30,9 @@ contract MockDecoder {
         }
     }
 
-    function copyIn(IN2 calldata input) private pure returns (Condition memory result) {
+    function copyIn(
+        IN2 calldata input
+    ) private pure returns (Condition memory result) {
         result.paramType = input.paramType;
         result.operator = input.operator;
         result.children = new Condition[](input.children.length);
@@ -30,7 +41,9 @@ contract MockDecoder {
         }
     }
 
-    function copyIn(IN3 calldata input) private pure returns (Condition memory result) {
+    function copyIn(
+        IN3 calldata input
+    ) private pure returns (Condition memory result) {
         result.paramType = input.paramType;
         result.operator = input.operator;
         result.children = new Condition[](input.children.length);
@@ -39,7 +52,9 @@ contract MockDecoder {
         }
     }
 
-    function copyIn(IN4 calldata input) private pure returns (Condition memory result) {
+    function copyIn(
+        IN4 calldata input
+    ) private pure returns (Condition memory result) {
         result.paramType = input.paramType;
         result.operator = input.operator;
         result.children = new Condition[](input.children.length);
@@ -48,7 +63,9 @@ contract MockDecoder {
         }
     }
 
-    function copyIn(IN5 calldata input) private pure returns (Condition memory result) {
+    function copyIn(
+        IN5 calldata input
+    ) private pure returns (Condition memory result) {
         result.paramType = input.paramType;
         result.operator = input.operator;
         result.children = new Condition[](input.children.length);
@@ -57,7 +74,9 @@ contract MockDecoder {
         }
     }
 
-    function copyIn(IN6 calldata input) private pure returns (Condition memory result) {
+    function copyIn(
+        IN6 calldata input
+    ) private pure returns (Condition memory result) {
         result.paramType = input.paramType;
         result.operator = input.operator;
         result.children = new Condition[](input.children.length);
@@ -66,7 +85,9 @@ contract MockDecoder {
         }
     }
 
-    function copyIn(IN7 calldata input) private pure returns (Condition memory result) {
+    function copyIn(
+        IN7 calldata input
+    ) private pure returns (Condition memory result) {
         result.paramType = input.paramType;
         result.operator = input.operator;
         result.children = new Condition[](input.children.length);
@@ -75,7 +96,9 @@ contract MockDecoder {
         }
     }
 
-    function copyIn(IN8 calldata input) private pure returns (Condition memory result) {
+    function copyIn(
+        IN8 calldata input
+    ) private pure returns (Condition memory result) {
         result.paramType = input.paramType;
         result.operator = input.operator;
         result.children = new Condition[](input.children.length);
@@ -84,7 +107,9 @@ contract MockDecoder {
         }
     }
 
-    function copyIn(IN9 calldata input) private pure returns (Condition memory result) {
+    function copyIn(
+        IN9 calldata input
+    ) private pure returns (Condition memory result) {
         result.paramType = input.paramType;
         result.operator = input.operator;
         result.children = new Condition[](input.children.length);
@@ -93,12 +118,16 @@ contract MockDecoder {
         }
     }
 
-    function copyIn(IN10 calldata input) private pure returns (Condition memory result) {
+    function copyIn(
+        IN10 calldata input
+    ) private pure returns (Condition memory result) {
         result.paramType = input.paramType;
         result.operator = input.operator;
     }
 
-    function copyOut(ParameterPayload memory output) private pure returns (PP1 memory result) {
+    function copyOut(
+        ParameterPayload memory output
+    ) private pure returns (PP1 memory result) {
         result.location = output.location;
         result.size = output.size;
         result.children = new PP2[](output.children.length);
@@ -107,7 +136,9 @@ contract MockDecoder {
         }
     }
 
-    function copyOutTo2(ParameterPayload memory output) private pure returns (PP2 memory result) {
+    function copyOutTo2(
+        ParameterPayload memory output
+    ) private pure returns (PP2 memory result) {
         result.location = output.location;
         result.size = output.size;
         result.children = new PP3[](output.children.length);
@@ -116,7 +147,9 @@ contract MockDecoder {
         }
     }
 
-    function copyOutTo3(ParameterPayload memory output) private pure returns (PP3 memory result) {
+    function copyOutTo3(
+        ParameterPayload memory output
+    ) private pure returns (PP3 memory result) {
         result.location = output.location;
         result.size = output.size;
         result.children = new PP4[](output.children.length);
@@ -125,7 +158,9 @@ contract MockDecoder {
         }
     }
 
-    function copyOutTo4(ParameterPayload memory output) private pure returns (PP4 memory result) {
+    function copyOutTo4(
+        ParameterPayload memory output
+    ) private pure returns (PP4 memory result) {
         result.location = output.location;
         result.size = output.size;
         result.children = new PP5[](output.children.length);
@@ -134,7 +169,9 @@ contract MockDecoder {
         }
     }
 
-    function copyOutTo5(ParameterPayload memory output) private pure returns (PP5 memory result) {
+    function copyOutTo5(
+        ParameterPayload memory output
+    ) private pure returns (PP5 memory result) {
         result.location = output.location;
         result.size = output.size;
         result.children = new PP6[](output.children.length);
@@ -143,7 +180,9 @@ contract MockDecoder {
         }
     }
 
-    function copyOutTo6(ParameterPayload memory output) private pure returns (PP6 memory result) {
+    function copyOutTo6(
+        ParameterPayload memory output
+    ) private pure returns (PP6 memory result) {
         result.location = output.location;
         result.size = output.size;
         if (output.children.length > 0) {

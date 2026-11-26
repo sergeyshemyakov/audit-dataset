@@ -2,6 +2,7 @@
 pragma solidity 0.8.15;
 
 // Libraries
+
 import {Burn} from "src/libraries/Burn.sol";
 import {Encoding} from "src/libraries/Encoding.sol";
 import {Hashing} from "src/libraries/Hashing.sol";

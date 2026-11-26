@@ -123,6 +123,336 @@
       ]
     },
     {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/interfaces/IERC1271.sol",
+      "path_kind": "file",
+      "commit": "fd81a96f01cc42ef1c9a5399364968d0e07e9e90",
+      "files": [
+        {
+          "path": "contracts/interfaces/IERC1271.sol",
+          "git_object": "5ec44c721fc163739a1e1e2fef27a21a13e4e424",
+          "git_mode": "100644",
+          "sha256": "c981ecaf1c2ec77e3e47f146306d7e99c669b5e733b0adcfd3436c7f6a7a46b6"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/IERC20.sol",
+      "path_kind": "file",
+      "commit": "fd81a96f01cc42ef1c9a5399364968d0e07e9e90",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/IERC20.sol",
+          "git_object": "6d5b4e9f1968c2af847980b1bdbfd75511f26f22",
+          "git_mode": "100644",
+          "sha256": "7ebde70853ccafcf1876900dad458f46eb9444d591d39bfc58e952e2582f5587"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/extensions/IERC20Permit.sol",
+      "path_kind": "file",
+      "commit": "fd81a96f01cc42ef1c9a5399364968d0e07e9e90",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/extensions/IERC20Permit.sol",
+          "git_object": "0deb54b143b2b373794bdfff8cdfec011be9eef6",
+          "git_mode": "100644",
+          "sha256": "dc1032f4288cce7c370d74a175cd53470247344e790dd1442e88b0eabef69d24"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/utils/SafeERC20.sol",
+      "path_kind": "file",
+      "commit": "fd81a96f01cc42ef1c9a5399364968d0e07e9e90",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/utils/SafeERC20.sol",
+          "git_object": "d4bcd9888f2e570cc3624dc5ced2f640c48bebe6",
+          "git_mode": "100644",
+          "sha256": "f86675531c83773d771e3b7bed3306d2949c7bc1f9256eba705c5acdfbdb853c"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Address.sol",
+      "path_kind": "file",
+      "commit": "fd81a96f01cc42ef1c9a5399364968d0e07e9e90",
+      "files": [
+        {
+          "path": "contracts/utils/Address.sol",
+          "git_object": "0791a66a73d0deb3b04bbf4b983670877cdc5705",
+          "git_mode": "100644",
+          "sha256": "3c2747f3fb7b7528fbabee963afe84a2c352efbca70fa49e07648d81335c779a"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Strings.sol",
+      "path_kind": "file",
+      "commit": "fd81a96f01cc42ef1c9a5399364968d0e07e9e90",
+      "files": [
+        {
+          "path": "contracts/utils/Strings.sol",
+          "git_object": "657ebd6636b2c1f3c1e031baaf6bee1ddc4a39f8",
+          "git_mode": "100644",
+          "sha256": "b896e425b5aa73576507e336574cf1fa42aa3a84774ac566fed5f279c8289f14"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/cryptography/ECDSA.sol",
+      "path_kind": "file",
+      "commit": "fd81a96f01cc42ef1c9a5399364968d0e07e9e90",
+      "files": [
+        {
+          "path": "contracts/utils/cryptography/ECDSA.sol",
+          "git_object": "4326e5b66428db3508fab34d4501271f7190163b",
+          "git_mode": "100644",
+          "sha256": "394c7549f6405c8c9768d0d6e9cd4bc9fc9347026c81e8f6a4915e5ff01dad31"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/math/Math.sol",
+      "path_kind": "file",
+      "commit": "fd81a96f01cc42ef1c9a5399364968d0e07e9e90",
+      "files": [
+        {
+          "path": "contracts/utils/math/Math.sol",
+          "git_object": "551b1a5126b3b8095bb67449b33f550ccffafe41",
+          "git_mode": "100644",
+          "sha256": "92d651a0785644f960ca3f5dfc53e179a158ee0d19e42b2ae14889f00633b356"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/math/SignedMath.sol",
+      "path_kind": "file",
+      "commit": "fd81a96f01cc42ef1c9a5399364968d0e07e9e90",
+      "files": [
+        {
+          "path": "contracts/utils/math/SignedMath.sol",
+          "git_object": "3ea9f8bf02d5140d423dfd25e7d8baff78a08fcc",
+          "git_mode": "100644",
+          "sha256": "420a5a5d8d94611a04b39d6cf5f02492552ed4257ea82aba3c765b1ad52f77f6"
+        }
+      ]
+    },
+    {
+      "repository": "Uniswap/v3-core",
+      "repository_url": "https://github.com/Uniswap/v3-core",
+      "source_path": "contracts/interfaces/IUniswapV3Pool.sol",
+      "path_kind": "file",
+      "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+      "files": [
+        {
+          "path": "contracts/interfaces/IUniswapV3Pool.sol",
+          "git_object": "56df0500dfb7fbb6df832fe96a9d7e77fb143c7d",
+          "git_mode": "100644",
+          "sha256": "3ead573a8085ed5dfce516b318794f78a02b8baae4b59b709a2cd5d33d3c2def"
+        }
+      ]
+    },
+    {
+      "repository": "Uniswap/v3-core",
+      "repository_url": "https://github.com/Uniswap/v3-core",
+      "source_path": "contracts/interfaces/callback/IUniswapV3FlashCallback.sol",
+      "path_kind": "file",
+      "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+      "files": [
+        {
+          "path": "contracts/interfaces/callback/IUniswapV3FlashCallback.sol",
+          "git_object": "18e54c4e12cc471449b6e003bdee85360787ef5a",
+          "git_mode": "100644",
+          "sha256": "abec35f27ee0d1247eabd013883419a191be0493f80b27d6d6c8c80c350a9e27"
+        }
+      ]
+    },
+    {
+      "repository": "Uniswap/v3-core",
+      "repository_url": "https://github.com/Uniswap/v3-core",
+      "source_path": "contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+      "path_kind": "file",
+      "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+      "files": [
+        {
+          "path": "contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+          "git_object": "9f183b22a7016eae4d036db15077bc791cb8fb04",
+          "git_mode": "100644",
+          "sha256": "0f0073afabb367bb20da295c4a5987c88fb75f8655dcac530b2529cf50b7792c"
+        }
+      ]
+    },
+    {
+      "repository": "Uniswap/v3-core",
+      "repository_url": "https://github.com/Uniswap/v3-core",
+      "source_path": "contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+      "path_kind": "file",
+      "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+      "files": [
+        {
+          "path": "contracts/interfaces/pool/IUniswapV3PoolActions.sol",
+          "git_object": "44fb61c24aaf14e4a767ee6eece840e807b3c35b",
+          "git_mode": "100644",
+          "sha256": "4259e75892fe25343d24805f1bfdf2c9da3160fe7c9c5e80815467cb0b19c8c3"
+        }
+      ]
+    },
+    {
+      "repository": "Uniswap/v3-core",
+      "repository_url": "https://github.com/Uniswap/v3-core",
+      "source_path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+      "path_kind": "file",
+      "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+      "files": [
+        {
+          "path": "contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol",
+          "git_object": "eda3a0089de2e0ad257d9daebcf65619b63f2b44",
+          "git_mode": "100644",
+          "sha256": "c7703121bcd6bd9142dc339253da99e79b803288721b319b5d07e27c72e66f7c"
+        }
+      ]
+    },
+    {
+      "repository": "Uniswap/v3-core",
+      "repository_url": "https://github.com/Uniswap/v3-core",
+      "source_path": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+      "path_kind": "file",
+      "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+      "files": [
+        {
+          "path": "contracts/interfaces/pool/IUniswapV3PoolEvents.sol",
+          "git_object": "9d915dde934fc7a0430195f29bb2172c47783a3d",
+          "git_mode": "100644",
+          "sha256": "37ae8ba9690dd696e57068e36b399c06d00d3d53a71c9915456a7a2a24352073"
+        }
+      ]
+    },
+    {
+      "repository": "Uniswap/v3-core",
+      "repository_url": "https://github.com/Uniswap/v3-core",
+      "source_path": "contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+      "path_kind": "file",
+      "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+      "files": [
+        {
+          "path": "contracts/interfaces/pool/IUniswapV3PoolImmutables.sol",
+          "git_object": "c9beb151e3309f0d59664c400d3e41275bdf2e48",
+          "git_mode": "100644",
+          "sha256": "ac6332f7e174db7fa3852a6c5ae3da3bd013e72c2ff8fa1cf2ec37f6916e2951"
+        }
+      ]
+    },
+    {
+      "repository": "Uniswap/v3-core",
+      "repository_url": "https://github.com/Uniswap/v3-core",
+      "source_path": "contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+      "path_kind": "file",
+      "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+      "files": [
+        {
+          "path": "contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol",
+          "git_object": "2395ed321df4092acadd99b67530d7650fb3858c",
+          "git_mode": "100644",
+          "sha256": "6c0cd718e519517defe6f4219f7aecb8bc123c2b10b3331be4fae63e182a0877"
+        }
+      ]
+    },
+    {
+      "repository": "Uniswap/v3-core",
+      "repository_url": "https://github.com/Uniswap/v3-core",
+      "source_path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+      "path_kind": "file",
+      "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+      "files": [
+        {
+          "path": "contracts/interfaces/pool/IUniswapV3PoolState.sol",
+          "git_object": "620256c3118ccd3897f1b2ac82529dc93729a14b",
+          "git_mode": "100644",
+          "sha256": "d8d3937703d08d95f7f867a0f49c2aa73c3f3ef5508a54d431e829295f5175ea"
+        }
+      ]
+    },
+    {
+      "repository": "Uniswap/v3-core",
+      "repository_url": "https://github.com/Uniswap/v3-core",
+      "source_path": "contracts/libraries/SafeCast.sol",
+      "path_kind": "file",
+      "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899",
+      "files": [
+        {
+          "path": "contracts/libraries/SafeCast.sol",
+          "git_object": "a8ea22987877b615fcf3a557512b240eff1b77c7",
+          "git_mode": "100644",
+          "sha256": "1d95311126a26fbc8619a690213f67e89e591949754be15c68e19d23bf360f9f"
+        }
+      ]
+    },
+    {
+      "repository": "Uniswap/v3-periphery",
+      "repository_url": "https://github.com/Uniswap/v3-periphery",
+      "source_path": "contracts/interfaces/ISwapRouter.sol",
+      "path_kind": "file",
+      "commit": "80f26c86c57b8a5e4b913f42844d4c8bd274d058",
+      "files": [
+        {
+          "path": "contracts/interfaces/ISwapRouter.sol",
+          "git_object": "35806a2a41323d3cd5c24b4ba1251bb2aa5f72ff",
+          "git_mode": "100644",
+          "sha256": "c8fb6a6b6649626bce74ac72a9d686d3a2dab123bed908ef063cd545498ccb7b"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/compound-governance",
+      "repository_url": "https://github.com/compound-finance/compound-governance",
+      "source_path": "contracts/GovernorBravoDelegate.sol",
+      "path_kind": "file",
+      "commit": "bae4447931ebb070fe8a342bc9b10f34437c4cbe",
+      "files": [
+        {
+          "path": "contracts/GovernorBravoDelegate.sol",
+          "git_object": "33a6482eb6196c380d829ac8628eabd7a96680d9",
+          "git_mode": "100644",
+          "sha256": "17dd1c969d4e6d6a1207672b603dd38733fb4d48347eef170cd2bea70b95fa8c"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/compound-governance",
+      "repository_url": "https://github.com/compound-finance/compound-governance",
+      "source_path": "contracts/GovernorBravoDelegate.sol",
+      "path_kind": "file",
+      "commit": "c96570375f6696baa576f760642d55ab28aa7340",
+      "files": [
+        {
+          "path": "contracts/GovernorBravoDelegate.sol",
+          "git_object": "f83ca091b6019367ac2a9bd3bf006d82b22d360e",
+          "git_mode": "100644",
+          "sha256": "3f6f5a1326c931c49bf86d2f1e7f69a9fd7aec5c9ee63f5faec8ce90928ba1a7"
+        }
+      ]
+    },
+    {
       "repository": "compound-finance/compound-protocol",
       "repository_url": "https://github.com/compound-finance/compound-protocol",
       "source_path": "contracts/EIP20Interface.sol",
@@ -455,6 +785,135 @@
     {
       "repository": "compound-finance/compound-protocol",
       "repository_url": "https://github.com/compound-finance/compound-protocol",
+      "source_path": "contracts",
+      "path_kind": "directory_recursive",
+      "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+      "files": [
+        {
+          "path": "contracts/AnchorPriceOracle.sol",
+          "git_object": "f5625cb986dee237f986ed66711162f033e63e28",
+          "git_mode": "100644",
+          "sha256": "a66c2f7f94ade8ca91f0262449b752c16aab98f8994ddd5fda4f1664eb4b4485"
+        },
+        {
+          "path": "contracts/CErc20.sol",
+          "git_object": "b86ce526cfa126b638cc8927df500c6491e8ee3c",
+          "git_mode": "100644",
+          "sha256": "a13aaa675825553604b64918af9b1a74b4273a91602f032673aabb336b2698ee"
+        },
+        {
+          "path": "contracts/CEther.sol",
+          "git_object": "6f5cd09c3f4720b0f1fbf2eea784ebdf9b3beb5b",
+          "git_mode": "100644",
+          "sha256": "3a45e5a2d90ddd5a4d89de091eec6d8be9f29b608b6bbf3219bb5a6ce35a39c5"
+        },
+        {
+          "path": "contracts/CToken.sol",
+          "git_object": "df653280f128ac8c1f2599272e311455b3135a0f",
+          "git_mode": "100644",
+          "sha256": "a8a7610ff32a2b4250240800c4de4d7d7ae7a91f49b035b3c376fa42fdca10e5"
+        },
+        {
+          "path": "contracts/CarefulMath.sol",
+          "git_object": "1670342c1f6c7277ca5513c5ca2e90157eb306a4",
+          "git_mode": "100644",
+          "sha256": "25fe3a8cea4282d207c9524c7f70d2113c54d17851e8f794c4e37a3261c09eb5"
+        },
+        {
+          "path": "contracts/Comptroller.sol",
+          "git_object": "2991b77cfbafc7be78986b32af297794a17d2028",
+          "git_mode": "100644",
+          "sha256": "ec65d85be4e875ed229df1dc79dbe06467d0adb27db1a8ee6f59ba37ff76f44a"
+        },
+        {
+          "path": "contracts/ComptrollerInterface.sol",
+          "git_object": "255fb922b29d4e57e82a594f4eee3cbd5f92c08f",
+          "git_mode": "100644",
+          "sha256": "bea816c3b39b3c9d2b40f4854d4d95cc6d834fc02808ded3a1164321e3cb69df"
+        },
+        {
+          "path": "contracts/ComptrollerStorage.sol",
+          "git_object": "1218d3729c6aed5091a00cebe4bac3ccc85bd32b",
+          "git_mode": "100644",
+          "sha256": "cfca397faaee27fa9332bf9692786df4c867baee550b741a636e223ff2bc26af"
+        },
+        {
+          "path": "contracts/EIP20Interface.sol",
+          "git_object": "522e17b5f051dc9a7352c54d82b67ca3d699ef63",
+          "git_mode": "100644",
+          "sha256": "2ed135349b31429942a26fc4a7fca230deea1cc484c6934624a89181c4791f5a"
+        },
+        {
+          "path": "contracts/EIP20NonStandardInterface.sol",
+          "git_object": "1abbcb4c8e2ccd24281c3a2d444a549aac84c21b",
+          "git_mode": "100644",
+          "sha256": "4ae216c29187bc74f376dd2e9223b9ba7a13bcd0713f20964629d8791643df93"
+        },
+        {
+          "path": "contracts/ErrorReporter.sol",
+          "git_object": "17fb4bd7dd39519135560d7464ccecbf352f591e",
+          "git_mode": "100644",
+          "sha256": "6fcddaf06fbb86b4665df75c49f748ef6d048e14bb9772d8a738b9a0dcfeb4cf"
+        },
+        {
+          "path": "contracts/Exponential.sol",
+          "git_object": "4320ca01d3171e8abe848cc324c0034efe8a272c",
+          "git_mode": "100644",
+          "sha256": "2ebacdb4e63ac2a638989647d4dd02772b68e9e3966a248f5c6a5686b140ab3a"
+        },
+        {
+          "path": "contracts/InterestRateModel.sol",
+          "git_object": "8ab34b5861b6f8db8af16d992aa5f6e27bf6541b",
+          "git_mode": "100644",
+          "sha256": "d3f6f4b643beafc45d74c2f2c64292be9ba1bb4fa6c70f97173a725a1e96b0af"
+        },
+        {
+          "path": "contracts/Maximillion.sol",
+          "git_object": "cfca4b2aa986a150055a388aac29a461945deace",
+          "git_mode": "100644",
+          "sha256": "c91285226f9d05f559071570cd0b73fa34a0cb110494a57ef88f617ded2a2d92"
+        },
+        {
+          "path": "contracts/PriceOracle.sol",
+          "git_object": "6fbcb1ab432aa85f8199553027e0dc1dc2a5ae30",
+          "git_mode": "100644",
+          "sha256": "1806855ca712e98200739c3be33a177a3cfa3555b1c97d5ddab3e163783bb775"
+        },
+        {
+          "path": "contracts/PriceOracleProxy.sol",
+          "git_object": "eb180e0e202ee2a791160cf1065d054975ccdee4",
+          "git_mode": "100644",
+          "sha256": "e97dbd9e6a82b4846fc91e73b3d7cccb0fbbd46931ab4437716b3db77ec5c017"
+        },
+        {
+          "path": "contracts/ReentrancyGuard.sol",
+          "git_object": "6bf885d0f493861aed6aa287261bfbbaf08f4997",
+          "git_mode": "100644",
+          "sha256": "86a35c176c7a78ebcb5a5b17a2a964d8e810a91c8a9f4de0cc55d38ccb5a70a4"
+        },
+        {
+          "path": "contracts/SimplePriceOracle.sol",
+          "git_object": "ce36b5c111ef35c6c671c6d28b11589c120cfcd0",
+          "git_mode": "100644",
+          "sha256": "df5ddbec8a5292664c43c7c153c38b16a23eee35f8ad5765ca7629755a777903"
+        },
+        {
+          "path": "contracts/Unitroller.sol",
+          "git_object": "1bb0d7368a22e7aed16ae27aa18cc4d63fe08a54",
+          "git_mode": "100644",
+          "sha256": "e92e93c1c5c822fa20924f1c075618cd3f808c8c5960c949103c48af1496aa0d"
+        },
+        {
+          "path": "contracts/WhitePaperInterestRateModel.sol",
+          "git_object": "7a7c5b464628046ec1dd4ac0f2bc8ccc53de3f19",
+          "git_mode": "100644",
+          "sha256": "cac0b6366105f73e826541d1b9f1fd7c23aea5a3c2e2998c751706c282516b44"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/compound-protocol",
+      "repository_url": "https://github.com/compound-finance/compound-protocol",
       "source_path": "contracts/Governance/Comp.sol",
       "path_kind": "file",
       "commit": "f5976a8a1dcf4e14e435e5581bade8ef6b5d38ea",
@@ -526,6 +985,426 @@
           "sha256": "3ee5834d496cb0d84ee339fb6c3b9eb58013ad867685c291089e55dbb468c530"
         }
       ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/codejar/src/CodeJar.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/codejar/src/CodeJar.sol",
+          "git_object": "40f7f84dedd0363b5cdf3b6f2accb60519743723",
+          "git_mode": "100644",
+          "sha256": "75ae09c6f57e61f1ecf7e4c55b92e1ab174adfb6f3480ac848aaafee7182ac1b"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/quark-core-scripts/src/Ethcall.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/quark-core-scripts/src/Ethcall.sol",
+          "git_object": "77402537513232eba20a9e15c1090caefb8a0571",
+          "git_mode": "100644",
+          "sha256": "7f11e6ebf4ea32a9e845a68a56661c6319cac0001552d4e0c96a71544a9d6272"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/quark-core-scripts/src/Multicall.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/quark-core-scripts/src/Multicall.sol",
+          "git_object": "a81a2f7be71c980d2e203b65794217ed4e6fa148",
+          "git_mode": "100644",
+          "sha256": "af1fa4abeb7158163094c3b74e41e8617a6ae580166cb9677807b4ddd12a8dd6"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/quark-core-scripts/src/UniswapFlashLoan.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/quark-core-scripts/src/UniswapFlashLoan.sol",
+          "git_object": "5025d7a8f9334ee714a92b3c652e3dcec150cd4e",
+          "git_mode": "100644",
+          "sha256": "76b60c8ec79932c5282150dc0ab5bd769adc66e9cf50fc6ce00dab88c1bc5206"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/quark-core-scripts/src/UniswapFlashSwapExactOut.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/quark-core-scripts/src/UniswapFlashSwapExactOut.sol",
+          "git_object": "b65aaf7dfa8f02903c8828c7f93dc9aa37a9b18b",
+          "git_mode": "100644",
+          "sha256": "f94cd7bd8a4d4c5c21a4d7621deea11d54df37378b8429859479b94773f3d1cc"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/quark-core-scripts/src/lib/UniswapFactoryAddress.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/quark-core-scripts/src/lib/UniswapFactoryAddress.sol",
+          "git_object": "82d6b7b252769aac2b8dc8cd79beee36be18b38b",
+          "git_mode": "100644",
+          "sha256": "73d676875966713a8684f39ad76c4c3d01025f61001ad184a94c27ccd932fd5d"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/quark-core/src/QuarkScript.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/quark-core/src/QuarkScript.sol",
+          "git_object": "43ebaa87c6e5eda12b4fde22b84542c18169c810",
+          "git_mode": "100644",
+          "sha256": "0fa4b70f7e25ef888165681e30c2ccf8d13426cee957c6a56e787ea5418e19f1"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/quark-core/src/QuarkStateManager.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/quark-core/src/QuarkStateManager.sol",
+          "git_object": "2fe1ca91a2aa5e3c68c9f68e2104371e39351c2d",
+          "git_mode": "100644",
+          "sha256": "3a7c7379599a5c54da9a9d8d8938f3f8d4e3780e28cc737b6a225bbd4f197ef2"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/quark-core/src/QuarkWallet.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/quark-core/src/QuarkWallet.sol",
+          "git_object": "09637624de3711ac6f2648e72841ee40d3fc077f",
+          "git_mode": "100644",
+          "sha256": "684a2f9b4a81731a3a879f0f807d934003965ac1176fb1ec6cf1dfa3d90c546f"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/quark-core/src/periphery/BatchExecutor.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/quark-core/src/periphery/BatchExecutor.sol",
+          "git_object": "006bdf690de6517e80c3b537b434de9e9b128270",
+          "git_mode": "100644",
+          "sha256": "064c9ce99e32bae697353b69258c14b96e07b90eedf454f6d4611388bf2f09cc"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/quark-proxy/src/QuarkMinimalProxy.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/quark-proxy/src/QuarkMinimalProxy.sol",
+          "git_object": "eac7124d641faccbed35b877e13677e49f60d8f1",
+          "git_mode": "100644",
+          "sha256": "f2f1d6eb3dd11b333682d95de9eee80281f7a2314a1a40be2172aac1e706561f"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "src/quark-proxy/src/QuarkWalletProxyFactory.sol",
+      "path_kind": "file",
+      "commit": "b2ab0d61425331f3a1c17e53cbb6875437f791c5",
+      "files": [
+        {
+          "path": "src/quark-proxy/src/QuarkWalletProxyFactory.sol",
+          "git_object": "6237a31963a380ded8942c9dbcb4a132e26014ce",
+          "git_mode": "100644",
+          "sha256": "3cffd4e9f12c7bf2b53a5bcb51f3821eaae0b140bbec4e5814381a0140a6a04c"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "codejar/src/CodeJar.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "codejar/src/CodeJar.sol",
+          "git_object": "a6833e0d2a1a49941a2e26c5489eac0474bd95c4",
+          "git_mode": "100644",
+          "sha256": "52414c91b6c336bb64b2666e6add72a7f6cae5d5e60c85a952f217de7a3603b6"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "codejar/src/CodeJarStub.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "codejar/src/CodeJarStub.sol",
+          "git_object": "66e7c4e852d55a68554362784de56d97fa335e75",
+          "git_mode": "100644",
+          "sha256": "66734e234dfa0b4fd1b4b70c7bcd9fc0d7a8e80a29fb2ae5d770418dd2ba4280"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "quark-core-scripts/src/Ethcall.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "quark-core-scripts/src/Ethcall.sol",
+          "git_object": "77402537513232eba20a9e15c1090caefb8a0571",
+          "git_mode": "100644",
+          "sha256": "7f11e6ebf4ea32a9e845a68a56661c6319cac0001552d4e0c96a71544a9d6272"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "quark-core-scripts/src/Multicall.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "quark-core-scripts/src/Multicall.sol",
+          "git_object": "9444e339b54126cf70fd0c85ae0a4f0a1f9258fb",
+          "git_mode": "100644",
+          "sha256": "4502300eeffa6534d9a6a1201ef5665f6305b6b7357cdcd564658ffb3d59d55f"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "quark-core-scripts/src/UniswapFlashLoan.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "quark-core-scripts/src/UniswapFlashLoan.sol",
+          "git_object": "f89718ef2e298ce09d1da8a17faeacecf22403a8",
+          "git_mode": "100644",
+          "sha256": "2e89b4dd521e614102464f1e8339e3baa1e71bc7a14964cdd1bd8979676ac32a"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "quark-core-scripts/src/UniswapFlashSwapExactOut.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "quark-core-scripts/src/UniswapFlashSwapExactOut.sol",
+          "git_object": "b65aaf7dfa8f02903c8828c7f93dc9aa37a9b18b",
+          "git_mode": "100644",
+          "sha256": "f94cd7bd8a4d4c5c21a4d7621deea11d54df37378b8429859479b94773f3d1cc"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "quark-core-scripts/src/lib/UniswapFactoryAddress.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "quark-core-scripts/src/lib/UniswapFactoryAddress.sol",
+          "git_object": "82d6b7b252769aac2b8dc8cd79beee36be18b38b",
+          "git_mode": "100644",
+          "sha256": "73d676875966713a8684f39ad76c4c3d01025f61001ad184a94c27ccd932fd5d"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "quark-core/src/QuarkScript.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "quark-core/src/QuarkScript.sol",
+          "git_object": "6a75799a38dca619b849336d4b3f8649f08fee3d",
+          "git_mode": "100644",
+          "sha256": "de553450b5a513a64ea1fc790970b1b7de350f6e3394942bd82021d440f248cb"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "quark-core/src/QuarkStateManager.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "quark-core/src/QuarkStateManager.sol",
+          "git_object": "72fabe260ce5f46e83ba777a0e888b800059325f",
+          "git_mode": "100644",
+          "sha256": "528bbef8e4ad9ecd7e152682e257703c757b027f0b5b0d5bd450e3ebd61de797"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "quark-core/src/QuarkWallet.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "quark-core/src/QuarkWallet.sol",
+          "git_object": "bfda3f5a5bc8f7d5f9a9b48ab6d3675cd2ce00e8",
+          "git_mode": "100644",
+          "sha256": "fe8d98171eefb0f3f519c7cbf1123f645703f4f24e6f78dde6d20ccd2fbfa09c"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "quark-core/src/periphery/BatchExecutor.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "quark-core/src/periphery/BatchExecutor.sol",
+          "git_object": "941f0326c63711b93ac3494e549557eb3220bff3",
+          "git_mode": "100644",
+          "sha256": "86a65a94ed5dd0d411733b9d31e6f59228d8db2bc16f01264830df6551e60f95"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "quark-proxy/src/QuarkMinimalProxy.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "quark-proxy/src/QuarkMinimalProxy.sol",
+          "git_object": "43d84788d3e3f77f539ccfa448ededdfd6e1c94a",
+          "git_mode": "100644",
+          "sha256": "a1da405aff9a4b0a7ab3ab5daae5efd736d0b75964a1a3cea470a5c18ec35eef"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "quark-proxy/src/QuarkWalletProxyFactory.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "quark-proxy/src/QuarkWalletProxyFactory.sol",
+          "git_object": "0c8834cdb6b71f431137b28c743b3c5ab13dc938",
+          "git_mode": "100644",
+          "sha256": "3cffd4e9f12c7bf2b53a5bcb51f3821eaae0b140bbec4e5814381a0140a6a04c"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "terminal-scripts/src/TerminalScript.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "terminal-scripts/src/TerminalScript.sol",
+          "git_object": "9f09c2535d4ec44670bb45bde2289e40b25402dd",
+          "git_mode": "100644",
+          "sha256": "d896cde1e344aa5774603c4c0b94ce06f2d77382b69fad454a4a3aaa4a8b2d33"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "terminal-scripts/src/interfaces/IComet.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "terminal-scripts/src/interfaces/IComet.sol",
+          "git_object": "49e9bf86e201d095ef2fb9b5c51c0e25f97ac3a7",
+          "git_mode": "100644",
+          "sha256": "e23fcc62e4aa396c3c43137a6a3688675bf099d9998d7a55c0352af4efcd3ce8"
+        }
+      ]
+    },
+    {
+      "repository": "compound-finance/quark",
+      "repository_url": "https://github.com/compound-finance/quark",
+      "source_path": "terminal-scripts/src/interfaces/ICometRewards.sol",
+      "path_kind": "file",
+      "commit": "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d",
+      "files": [
+        {
+          "path": "terminal-scripts/src/interfaces/ICometRewards.sol",
+          "git_object": "68d770fe2696c902328cb0cce378264a04ad9e05",
+          "git_mode": "100644",
+          "sha256": "83a35b18604a858dacd8462b2fff7d07b14200e10a6ef2dea67de5cc4a9dfde4"
+        }
+      ]
     }
   ],
   "skipped": [],
@@ -577,6 +1456,173 @@
           }
         ]
       },
+      "f385d71983ae5c5799faae9b2dfea43e5cf75262": {
+        "contracts/AnchorPriceOracle.sol": [
+          {
+            "import": "./Exponential.sol",
+            "path": "contracts/Exponential.sol"
+          },
+          {
+            "import": "./ErrorReporter.sol",
+            "path": "contracts/ErrorReporter.sol"
+          }
+        ],
+        "contracts/CErc20.sol": [
+          {
+            "import": "./CToken.sol",
+            "path": "contracts/CToken.sol"
+          }
+        ],
+        "contracts/CEther.sol": [
+          {
+            "import": "./CToken.sol",
+            "path": "contracts/CToken.sol"
+          }
+        ],
+        "contracts/CToken.sol": [
+          {
+            "import": "./ComptrollerInterface.sol",
+            "path": "contracts/ComptrollerInterface.sol"
+          },
+          {
+            "import": "./ErrorReporter.sol",
+            "path": "contracts/ErrorReporter.sol"
+          },
+          {
+            "import": "./Exponential.sol",
+            "path": "contracts/Exponential.sol"
+          },
+          {
+            "import": "./EIP20Interface.sol",
+            "path": "contracts/EIP20Interface.sol"
+          },
+          {
+            "import": "./EIP20NonStandardInterface.sol",
+            "path": "contracts/EIP20NonStandardInterface.sol"
+          },
+          {
+            "import": "./ReentrancyGuard.sol",
+            "path": "contracts/ReentrancyGuard.sol"
+          },
+          {
+            "import": "./InterestRateModel.sol",
+            "path": "contracts/InterestRateModel.sol"
+          }
+        ],
+        "contracts/CarefulMath.sol": [],
+        "contracts/Comptroller.sol": [
+          {
+            "import": "./CToken.sol",
+            "path": "contracts/CToken.sol"
+          },
+          {
+            "import": "./ErrorReporter.sol",
+            "path": "contracts/ErrorReporter.sol"
+          },
+          {
+            "import": "./Exponential.sol",
+            "path": "contracts/Exponential.sol"
+          },
+          {
+            "import": "./PriceOracle.sol",
+            "path": "contracts/PriceOracle.sol"
+          },
+          {
+            "import": "./ComptrollerInterface.sol",
+            "path": "contracts/ComptrollerInterface.sol"
+          },
+          {
+            "import": "./ComptrollerStorage.sol",
+            "path": "contracts/ComptrollerStorage.sol"
+          },
+          {
+            "import": "./Unitroller.sol",
+            "path": "contracts/Unitroller.sol"
+          }
+        ],
+        "contracts/ComptrollerInterface.sol": [],
+        "contracts/ComptrollerStorage.sol": [
+          {
+            "import": "./CToken.sol",
+            "path": "contracts/CToken.sol"
+          },
+          {
+            "import": "./PriceOracle.sol",
+            "path": "contracts/PriceOracle.sol"
+          }
+        ],
+        "contracts/EIP20Interface.sol": [],
+        "contracts/EIP20NonStandardInterface.sol": [],
+        "contracts/ErrorReporter.sol": [],
+        "contracts/Exponential.sol": [
+          {
+            "import": "./CarefulMath.sol",
+            "path": "contracts/CarefulMath.sol"
+          }
+        ],
+        "contracts/InterestRateModel.sol": [],
+        "contracts/Maximillion.sol": [
+          {
+            "import": "./CEther.sol",
+            "path": "contracts/CEther.sol"
+          }
+        ],
+        "contracts/PriceOracle.sol": [
+          {
+            "import": "./CToken.sol",
+            "path": "contracts/CToken.sol"
+          }
+        ],
+        "contracts/PriceOracleProxy.sol": [
+          {
+            "import": "./CErc20.sol",
+            "path": "contracts/CErc20.sol"
+          },
+          {
+            "import": "./CToken.sol",
+            "path": "contracts/CToken.sol"
+          },
+          {
+            "import": "./PriceOracle.sol",
+            "path": "contracts/PriceOracle.sol"
+          },
+          {
+            "import": "./Comptroller.sol",
+            "path": "contracts/Comptroller.sol"
+          }
+        ],
+        "contracts/ReentrancyGuard.sol": [],
+        "contracts/SimplePriceOracle.sol": [
+          {
+            "import": "./PriceOracle.sol",
+            "path": "contracts/PriceOracle.sol"
+          },
+          {
+            "import": "./CErc20.sol",
+            "path": "contracts/CErc20.sol"
+          }
+        ],
+        "contracts/Unitroller.sol": [
+          {
+            "import": "./ErrorReporter.sol",
+            "path": "contracts/ErrorReporter.sol"
+          },
+          {
+            "import": "./ComptrollerStorage.sol",
+            "path": "contracts/ComptrollerStorage.sol"
+          }
+        ],
+        "contracts/WhitePaperInterestRateModel.sol": [
+          {
+            "import": "./Exponential.sol",
+            "path": "contracts/Exponential.sol"
+          },
+          {
+            "import": "./InterestRateModel.sol",
+            "path": "contracts/InterestRateModel.sol"
+          }
+        ]
+      },
       "f86c247f6f81e14f8e0fd78402653a0b8371266a": {
         "contracts/Governance/GovernorBravoDelegate.sol": [
           {
@@ -591,6 +1637,223 @@
           }
         ],
         "contracts/Governance/GovernorBravoInterfaces.sol": []
+      }
+    },
+    "compound-finance/quark": {
+      "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d": {
+        "codejar/src/CodeJar.sol": [
+          {
+            "import": "./CodeJarStub.sol",
+            "path": "codejar/src/CodeJarStub.sol"
+          }
+        ],
+        "codejar/src/CodeJarStub.sol": [],
+        "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol": [],
+        "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": [],
+        "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol": [],
+        "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol": [
+          {
+            "import": "../IERC20.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "../extensions/IERC20Permit.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol"
+          },
+          {
+            "import": "../../../utils/Address.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts/contracts/utils/Address.sol": [],
+        "lib/openzeppelin-contracts/contracts/utils/Strings.sol": [
+          {
+            "import": "./math/Math.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "./math/SignedMath.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol": [
+          {
+            "import": "../Strings.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/Strings.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts/contracts/utils/math/Math.sol": [],
+        "lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol": [],
+        "lib/v3-core/contracts/interfaces/IUniswapV3Pool.sol": [
+          {
+            "import": "./pool/IUniswapV3PoolImmutables.sol",
+            "path": "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolImmutables.sol"
+          },
+          {
+            "import": "./pool/IUniswapV3PoolState.sol",
+            "path": "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolState.sol"
+          },
+          {
+            "import": "./pool/IUniswapV3PoolDerivedState.sol",
+            "path": "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol"
+          },
+          {
+            "import": "./pool/IUniswapV3PoolActions.sol",
+            "path": "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolActions.sol"
+          },
+          {
+            "import": "./pool/IUniswapV3PoolOwnerActions.sol",
+            "path": "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol"
+          },
+          {
+            "import": "./pool/IUniswapV3PoolEvents.sol",
+            "path": "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolEvents.sol"
+          }
+        ],
+        "lib/v3-core/contracts/interfaces/callback/IUniswapV3FlashCallback.sol": [],
+        "lib/v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol": [],
+        "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolActions.sol": [],
+        "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolDerivedState.sol": [],
+        "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolEvents.sol": [],
+        "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolImmutables.sol": [],
+        "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolOwnerActions.sol": [],
+        "lib/v3-core/contracts/interfaces/pool/IUniswapV3PoolState.sol": [],
+        "lib/v3-core/contracts/libraries/SafeCast.sol": [],
+        "lib/v3-periphery/contracts/interfaces/ISwapRouter.sol": [
+          {
+            "import": "@uniswap/v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+            "path": "lib/v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol"
+          }
+        ],
+        "quark-core-scripts/src/Ethcall.sol": [],
+        "quark-core-scripts/src/Multicall.sol": [],
+        "quark-core-scripts/src/UniswapFlashLoan.sol": [
+          {
+            "import": "openzeppelin/token/ERC20/utils/SafeERC20.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "v3-core/contracts/interfaces/IUniswapV3Pool.sol",
+            "path": "lib/v3-core/contracts/interfaces/IUniswapV3Pool.sol"
+          },
+          {
+            "import": "v3-core/contracts/interfaces/callback/IUniswapV3FlashCallback.sol",
+            "path": "lib/v3-core/contracts/interfaces/callback/IUniswapV3FlashCallback.sol"
+          },
+          {
+            "import": "quark-core/src/QuarkScript.sol",
+            "path": "quark-core/src/QuarkScript.sol"
+          },
+          {
+            "import": "quark-core-scripts/src/vendor/uniswap_v3_periphery/PoolAddress.sol",
+            "skipped": "quark-core-scripts: invalid configuration: invalid remapping '../remappings-relative.txt'"
+          },
+          {
+            "import": "quark-core-scripts/src/lib/UniswapFactoryAddress.sol",
+            "skipped": "quark-core-scripts: invalid configuration: invalid remapping '../remappings-relative.txt'"
+          }
+        ],
+        "quark-core-scripts/src/UniswapFlashSwapExactOut.sol": [
+          {
+            "import": "openzeppelin/token/ERC20/utils/SafeERC20.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol",
+            "path": "lib/v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol"
+          },
+          {
+            "import": "v3-core/contracts/interfaces/IUniswapV3Pool.sol",
+            "path": "lib/v3-core/contracts/interfaces/IUniswapV3Pool.sol"
+          },
+          {
+            "import": "v3-core/contracts/libraries/SafeCast.sol",
+            "path": "lib/v3-core/contracts/libraries/SafeCast.sol"
+          },
+          {
+            "import": "quark-core/src/QuarkScript.sol",
+            "path": "quark-core/src/QuarkScript.sol"
+          },
+          {
+            "import": "quark-core-scripts/src/vendor/uniswap_v3_periphery/PoolAddress.sol",
+            "skipped": "quark-core-scripts: invalid configuration: invalid remapping '../remappings-relative.txt'"
+          },
+          {
+            "import": "quark-core-scripts/src/lib/UniswapFactoryAddress.sol",
+            "skipped": "quark-core-scripts: invalid configuration: invalid remapping '../remappings-relative.txt'"
+          }
+        ],
+        "quark-core-scripts/src/lib/UniswapFactoryAddress.sol": [],
+        "quark-core/src/QuarkScript.sol": [
+          {
+            "import": "quark-core/src/QuarkWallet.sol",
+            "path": "quark-core/src/QuarkWallet.sol"
+          }
+        ],
+        "quark-core/src/QuarkStateManager.sol": [],
+        "quark-core/src/QuarkWallet.sol": [
+          {
+            "import": "openzeppelin/utils/cryptography/ECDSA.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "openzeppelin/interfaces/IERC1271.sol",
+            "path": "lib/openzeppelin-contracts/contracts/interfaces/IERC1271.sol"
+          },
+          {
+            "import": "codejar/src/CodeJar.sol",
+            "path": "codejar/src/CodeJar.sol"
+          },
+          {
+            "import": "quark-core/src/QuarkStateManager.sol",
+            "path": "quark-core/src/QuarkStateManager.sol"
+          }
+        ],
+        "quark-core/src/periphery/BatchExecutor.sol": [
+          {
+            "import": "quark-core/src/QuarkWallet.sol",
+            "path": "quark-core/src/QuarkWallet.sol"
+          }
+        ],
+        "quark-proxy/src/QuarkMinimalProxy.sol": [],
+        "quark-proxy/src/QuarkWalletProxyFactory.sol": [
+          {
+            "import": "quark-core/src/QuarkWallet.sol",
+            "path": "quark-core/src/QuarkWallet.sol"
+          },
+          {
+            "import": "quark-proxy/src/QuarkMinimalProxy.sol",
+            "path": "quark-proxy/src/QuarkMinimalProxy.sol"
+          }
+        ],
+        "terminal-scripts/src/TerminalScript.sol": [
+          {
+            "import": "openzeppelin/token/ERC20/IERC20.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "openzeppelin/token/ERC20/utils/SafeERC20.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "v3-periphery/interfaces/ISwapRouter.sol",
+            "path": "lib/v3-periphery/contracts/interfaces/ISwapRouter.sol"
+          },
+          {
+            "import": "quark-core/src/QuarkScript.sol",
+            "path": "quark-core/src/QuarkScript.sol"
+          },
+          {
+            "import": "terminal-scripts/src/interfaces/IComet.sol",
+            "path": "terminal-scripts/src/interfaces/IComet.sol"
+          },
+          {
+            "import": "terminal-scripts/src/interfaces/ICometRewards.sol",
+            "path": "terminal-scripts/src/interfaces/ICometRewards.sol"
+          }
+        ],
+        "terminal-scripts/src/interfaces/IComet.sol": [],
+        "terminal-scripts/src/interfaces/ICometRewards.sol": []
       }
     }
   },
@@ -620,6 +1883,14 @@
           "scenario": "compound-money-market"
         }
       },
+      "f385d71983ae5c5799faae9b2dfea43e5cf75262": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "compound-money-market",
+          "scenario": "compound-money-market"
+        }
+      },
       "f86c247f6f81e14f8e0fd78402653a0b8371266a": {
         "mounts": {},
         "vendored": [],
@@ -628,7 +1899,48 @@
           "scenario": "compound-protocol-alpha"
         }
       }
+    },
+    "compound-finance/quark": {
+      "d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d": {
+        "mounts": {
+          "lib/openzeppelin-contracts": {
+            "repository": "OpenZeppelin/openzeppelin-contracts",
+            "commit": "fd81a96f01cc42ef1c9a5399364968d0e07e9e90"
+          },
+          "lib/v3-core": {
+            "repository": "Uniswap/v3-core",
+            "commit": "e3589b192d0be27e100cd0daaf6c97204fdb1899"
+          },
+          "lib/v3-periphery": {
+            "repository": "Uniswap/v3-periphery",
+            "commit": "80f26c86c57b8a5e4b913f42844d4c8bd274d058"
+          }
+        },
+        "vendored": [],
+        "packages": {
+          "": "quark"
+        }
+      }
     }
   },
-  "dependencies": {}
+  "dependencies": {
+    "OpenZeppelin/openzeppelin-contracts": {
+      "url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "commits": {
+        "fd81a96f01cc42ef1c9a5399364968d0e07e9e90": 1690578675
+      }
+    },
+    "Uniswap/v3-core": {
+      "url": "https://github.com/Uniswap/v3-core",
+      "commits": {
+        "e3589b192d0be27e100cd0daaf6c97204fdb1899": 1620146819
+      }
+    },
+    "Uniswap/v3-periphery": {
+      "url": "https://github.com/Uniswap/v3-periphery",
+      "commits": {
+        "80f26c86c57b8a5e4b913f42844d4c8bd274d058": 1636121826
+      }
+    }
+  }
 }

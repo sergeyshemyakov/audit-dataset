@@ -186,3 +186,23 @@ _Commit dates unavailable: 1 revision(s) have no timestamp._
 - Auditor: Verichains Lab
 - Date: 2022-03-18
 - Description: Verichains audited the Ronin Mobile Wallet application for Sky Mavis, covering key handling and transaction flows inside the mobile client. The entire scope is offchain wallet software.
+
+### Axie Infinity AXS Token Security Assessment
+
+- Report: [irrelevant/quantstamp-axie-infinity-axs-token-2020-10.md](<reports/irrelevant/quantstamp-axie-infinity-axs-token-2020-10.md>)
+- Auditor: Quantstamp
+- Date: 2020-10-24
+- Description: Quantstamp reviewed the AXS ERC20 token contract of Axie Infinity (AXS.sol with its cloned ERC20 and SafeMath libraries) at commit 5df14c0 of axieinfinity/axs-smart-contracts, reporting only informational issues. The repository is not publicly accessible, so the audited sources cannot be retrieved.
+
+### Axie Infinity Staking Contracts Audit
+
+- Report: [irrelevant/openzeppelin-axie-infinity-staking.md](<reports/irrelevant/openzeppelin-axie-infinity-staking.md>)
+- Auditor: OpenZeppelin
+- Description: OpenZeppelin audited the ERC20 staking manager and staking pool contracts of Axie Infinity&#x27;s AXS staking feature at commit 20945771 of axieinfinity/dapps-smart-contracts, reporting one high severity issue that was fixed. The report states that the repository is private, and it is still not publicly accessible.
+
+### Security Audit - Mavis Launchpad Contracts (Public Report, Version 1.0)
+
+- Report: [irrelevant/verichains-ronin-mavis-launchpad-2024-06.md](<reports/irrelevant/verichains-ronin-mavis-launchpad-2024-06.md>)
+- Auditor: Verichains Lab
+- Date: 2024-06-03
+- Description: Verichains audited the Mavis Launchpad NFT sale contracts (MavisLaunchpad, stage logic contracts and SwapForwarder) from a source archive supplied privately by the Ronin team and identified only by file hashes. No accessible repository or revision is given for this application-layer launchpad code, and no vulnerabilities were reported.

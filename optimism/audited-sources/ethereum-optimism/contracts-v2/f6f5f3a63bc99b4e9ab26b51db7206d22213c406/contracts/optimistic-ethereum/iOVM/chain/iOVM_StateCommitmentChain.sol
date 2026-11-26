@@ -9,9 +9,11 @@ import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
  * @title iOVM_StateCommitmentChain
  */
 interface iOVM_StateCommitmentChain {
-    /********************
+    /**
+     *
      * Public Functions *
-     ********************/
+     *
+     */
 
     /**
      * Retrieves the total number of elements submitted.

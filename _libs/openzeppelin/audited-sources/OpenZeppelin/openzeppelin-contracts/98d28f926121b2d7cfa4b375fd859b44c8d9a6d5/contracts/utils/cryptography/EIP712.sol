@@ -3,9 +3,9 @@
 
 pragma solidity ^0.8.20;
 
-import {MessageHashUtils} from "./MessageHashUtils.sol";
-import {ShortStrings, ShortString} from "../ShortStrings.sol";
 import {IERC5267} from "../../interfaces/IERC5267.sol";
+import {ShortString, ShortStrings} from "../ShortStrings.sol";
+import {MessageHashUtils} from "./MessageHashUtils.sol";
 
 /**
  * @dev https://eips.ethereum.org/EIPS/eip-712[EIP-712] is a standard for hashing and signing of typed structured data.

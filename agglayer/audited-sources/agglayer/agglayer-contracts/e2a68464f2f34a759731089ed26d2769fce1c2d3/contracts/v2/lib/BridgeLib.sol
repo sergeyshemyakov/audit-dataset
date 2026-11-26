@@ -33,9 +33,7 @@ contract BridgeLib {
      * returns 'NOT_VALID_ENCODING' as fallback value.
      * @param data returned data
      */
-    function _returnDataToString(
-        bytes memory data
-    ) internal pure returns (string memory) {
+    function _returnDataToString(bytes memory data) internal pure returns (string memory) {
         if (data.length >= 64) {
             return abi.decode(data, (string));
         } else if (data.length == 32) {
@@ -65,9 +63,7 @@ contract BridgeLib {
      * @param token The address of the ERC-20 token contract
      */
     function safeSymbol(address token) public view returns (string memory) {
-        (bool success, bytes memory data) = address(token).staticcall(
-            abi.encodeCall(IERC20Metadata.symbol, ())
-        );
+        (bool success, bytes memory data) = address(token).staticcall(abi.encodeCall(IERC20Metadata.symbol, ()));
         return success ? _returnDataToString(data) : "NO_SYMBOL";
     }
 
@@ -76,9 +72,7 @@ contract BridgeLib {
      * @param token The address of the ERC-20 token contract.
      */
     function safeName(address token) public view returns (string memory) {
-        (bool success, bytes memory data) = address(token).staticcall(
-            abi.encodeCall(IERC20Metadata.name, ())
-        );
+        (bool success, bytes memory data) = address(token).staticcall(abi.encodeCall(IERC20Metadata.name, ()));
         return success ? _returnDataToString(data) : "NO_NAME";
     }
 
@@ -88,9 +82,7 @@ contract BridgeLib {
      * @param token The address of the ERC-20 token contract
      */
     function safeDecimals(address token) public view returns (uint8) {
-        (bool success, bytes memory data) = address(token).staticcall(
-            abi.encodeCall(IERC20Metadata.decimals, ())
-        );
+        (bool success, bytes memory data) = address(token).staticcall(abi.encodeCall(IERC20Metadata.decimals, ()));
         return success && data.length == 32 ? abi.decode(data, (uint8)) : 18;
     }
 
@@ -98,11 +90,8 @@ contract BridgeLib {
      * @notice Returns the encoded token metadata
      * @param token Address of the token
      */
-    function getTokenMetadata(
-        address token
-    ) external view returns (bytes memory) {
-        return
-            abi.encode(safeName(token), safeSymbol(token), safeDecimals(token));
+    function getTokenMetadata(address token) external view returns (bytes memory) {
+        return abi.encode(safeName(token), safeSymbol(token), safeDecimals(token));
     }
 
     /**
@@ -122,26 +111,8 @@ contract BridgeLib {
         bytes4 sig = bytes4(permitData[:4]);
 
         if (sig == _PERMIT_SIGNATURE) {
-            (
-                address owner,
-                address spender,
-                uint256 value,
-                uint256 deadline,
-                uint8 v,
-                bytes32 r,
-                bytes32 s
-            ) = abi.decode(
-                    permitData[4:],
-                    (
-                        address,
-                        address,
-                        uint256,
-                        uint256,
-                        uint8,
-                        bytes32,
-                        bytes32
-                    )
-                );
+            (address owner, address spender, uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) =
+                abi.decode(permitData[4:], (address, address, uint256, uint256, uint8, bytes32, bytes32));
 
             if (owner != expectedOwner) {
                 revert NotValidOwner();
@@ -160,18 +131,8 @@ contract BridgeLib {
             // the following transferFrom should fail. This prevents DoS attacks from using a signature
             // before the smart contract call
             /* solhint-disable avoid-low-level-calls */
-            (bool callSuccess, ) = address(token).call(
-                abi.encodeWithSelector(
-                    _PERMIT_SIGNATURE,
-                    owner,
-                    spender,
-                    value,
-                    deadline,
-                    v,
-                    r,
-                    s
-                )
-            );
+            (bool callSuccess,) =
+                address(token).call(abi.encodeWithSelector(_PERMIT_SIGNATURE, owner, spender, value, deadline, v, r, s));
             return callSuccess;
         } else if (sig == _PERMIT_SIGNATURE_DAI) {
             (
@@ -183,19 +144,7 @@ contract BridgeLib {
                 uint8 v,
                 bytes32 r,
                 bytes32 s
-            ) = abi.decode(
-                    permitData[4:],
-                    (
-                        address,
-                        address,
-                        uint256,
-                        uint256,
-                        bool,
-                        uint8,
-                        bytes32,
-                        bytes32
-                    )
-                );
+            ) = abi.decode(permitData[4:], (address, address, uint256, uint256, bool, uint8, bytes32, bytes32));
 
             if (holder != expectedOwner) {
                 revert NotValidOwner();
@@ -208,18 +157,8 @@ contract BridgeLib {
             // the following transferFrom should fail. This prevents DoS attacks from using a signature
             // before the smart contract call
             /* solhint-disable avoid-low-level-calls */
-            (bool callSuccess, ) = address(token).call(
-                abi.encodeWithSelector(
-                    _PERMIT_SIGNATURE_DAI,
-                    holder,
-                    spender,
-                    nonce,
-                    expiry,
-                    allowed,
-                    v,
-                    r,
-                    s
-                )
+            (bool callSuccess,) = address(token).call(
+                abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s)
             );
             return callSuccess;
         } else {

@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "base",
   "reports": [
     {
@@ -1585,6 +1585,349 @@
       "isRelevant": false,
       "auditor": "Cantina",
       "report_date": "2026-08-14",
+      "repositories": [
+        {
+          "id": "base/base",
+          "url": "https://github.com/base/base"
+        }
+      ],
+      "scopes": []
+    },
+    {
+      "id": "cantina-base-200ms-blocks-2026-10",
+      "report_file": "cantina-base-200ms-blocks-2026-10.md",
+      "title": "Coinbase: 200ms Blocks Security Review",
+      "description": "Cantina Managed review (September 22-25, 2026) of the Denim 200ms block time change: the BaseTime L2 predeploy and the AggregateVerifier fast-block timestamp mapping in base/contracts, and the related derivation, gossip, execution and RPC Rust code in the base/base node. Three low and twelve informational findings were reported, with fixes verified through follow-up PRs.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Cantina",
+      "report_date": "2026-10-01",
+      "repositories": [
+        {
+          "id": "base/base",
+          "url": "https://github.com/base/base"
+        },
+        {
+          "id": "base/contracts",
+          "url": "https://github.com/base/contracts"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "base/base",
+          "paths": {
+            "crates/common/chains/src/upgrade.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/common/evm/src/base_time.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/common/evm/src/executor/block_executor.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/common/evm2/src/base_time.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/common/evm2/src/executor.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/common/evm2/src/transition.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/common/genesis/src/rollup.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f01fdfe367f5ed25f6f1aa941210bf16057cd059",
+                    "timestamp": "2026-09-26T00:24:52Z",
+                    "url": "https://github.com/base/base/commit/f01fdfe367f5ed25f6f1aa941210bf16057cd059"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/consensus/derive/src/attributes/stateful.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "004af71ffcb1bf18aa5f445689b02441daa9700e",
+                    "timestamp": "2026-09-24T01:10:34Z",
+                    "url": "https://github.com/base/base/commit/004af71ffcb1bf18aa5f445689b02441daa9700e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/consensus/gossip/src/block_validity.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d9aeb37a6e52889f625a3ba4fa9aae547cfacbd5",
+                    "timestamp": "2026-09-23T23:34:56Z",
+                    "url": "https://github.com/base/base/commit/d9aeb37a6e52889f625a3ba4fa9aae547cfacbd5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/consensus/protocol/src/base_time.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f01fdfe367f5ed25f6f1aa941210bf16057cd059",
+                    "timestamp": "2026-09-26T00:24:52Z",
+                    "url": "https://github.com/base/base/commit/f01fdfe367f5ed25f6f1aa941210bf16057cd059"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/consensus/protocol/src/batch/span.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/execution/consensus/src/validation/mod.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f01fdfe367f5ed25f6f1aa941210bf16057cd059",
+                    "timestamp": "2026-09-26T00:24:52Z",
+                    "url": "https://github.com/base/base/commit/f01fdfe367f5ed25f6f1aa941210bf16057cd059"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/execution/rpc/src/eth/base_time.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4878643243b8e444e1210cc8b2bfd9ef4ad9b66d",
+                    "timestamp": "2026-09-21T18:57:40Z",
+                    "url": "https://github.com/base/base/commit/4878643243b8e444e1210cc8b2bfd9ef4ad9b66d"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "74a922c3210fad1bbe9512bb87f85e196b1a8c31",
+                    "timestamp": "2026-09-25T18:52:18Z",
+                    "url": "https://github.com/base/base/commit/74a922c3210fad1bbe9512bb87f85e196b1a8c31"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "base/contracts",
+          "paths": {
+            "src/L1/proofs/AggregateVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+                    "timestamp": "2026-09-21T19:24:12Z",
+                    "url": "https://github.com/base/contracts/commit/26902ae0f9a0805719aa5a83ea11e034b64e4f01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/L2/BaseTime.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "26902ae0f9a0805719aa5a83ea11e034b64e4f01",
+                    "timestamp": "2026-09-21T19:24:12Z",
+                    "url": "https://github.com/base/contracts/commit/26902ae0f9a0805719aa5a83ea11e034b64e4f01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cantina-base-b20-v3-2026-10",
+      "report_file": "irrelevant/cantina-base-b20-v3-2026-10.md",
+      "title": "Coinbase: B20 V3 Security Review",
+      "description": "Cantina Managed review (September 28 - October 1, 2026) of the Denim (V3) B-20 Asset, Stablecoin and Policy Registry Rust precompiles and their fork/version routing in the base/base node repository at commit f0a94cbf. The scope is limited to node software (execution client precompile implementation).",
+      "isRelevant": false,
+      "auditor": "Cantina",
+      "report_date": "2026-10-02",
+      "repositories": [
+        {
+          "id": "base/base",
+          "url": "https://github.com/base/base"
+        }
+      ],
+      "scopes": []
+    },
+    {
+      "id": "cantina-base-precompiles-diff-2026-09",
+      "report_file": "irrelevant/cantina-base-precompiles-diff-2026-09.md",
+      "title": "Coinbase: Precompiles Diff Security Review",
+      "description": "Cantina Managed review (August 17 - September 2, 2026) of the Rust precompile sources (B20 asset, stablecoin and factory, policy registry, activation, nonce and transaction-context precompiles) in the base/base node repository at commit ceebc29e. The scope is limited to node software (execution client precompile implementation).",
+      "isRelevant": false,
+      "auditor": "Cantina",
+      "report_date": "2026-09-10",
       "repositories": [
         {
           "id": "base/base",

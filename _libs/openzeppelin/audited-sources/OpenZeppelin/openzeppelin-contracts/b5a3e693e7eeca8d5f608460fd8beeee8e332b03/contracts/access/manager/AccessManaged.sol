@@ -2,11 +2,11 @@
 
 pragma solidity ^0.8.20;
 
-import {IAuthority} from "./IAuthority.sol";
-import {AuthorityUtils} from "./AuthorityUtils.sol";
-import {IAccessManager} from "./IAccessManager.sol";
-import {IAccessManaged} from "./IAccessManaged.sol";
 import {Context} from "../../utils/Context.sol";
+import {AuthorityUtils} from "./AuthorityUtils.sol";
+import {IAccessManaged} from "./IAccessManaged.sol";
+import {IAccessManager} from "./IAccessManager.sol";
+import {IAuthority} from "./IAuthority.sol";
 
 /**
  * @dev This contract module makes available a {restricted} modifier. Functions decorated with this modifier will be
@@ -102,12 +102,7 @@ abstract contract AccessManaged is Context, IAccessManaged {
      * @dev Reverts if the caller is not allowed to call the function identified by a selector.
      */
     function _checkCanCall(address caller, bytes calldata data) internal virtual {
-        (bool allowed, uint32 delay) = AuthorityUtils.canCallWithDelay(
-            authority(),
-            caller,
-            address(this),
-            bytes4(data)
-        );
+        (bool allowed, uint32 delay) = AuthorityUtils.canCallWithDelay(authority(), caller, address(this), bytes4(data));
         if (!allowed) {
             if (delay > 0) {
                 _consumingSchedule = true;

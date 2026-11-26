@@ -600,6 +600,28 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/scroll-tech/usx-contracts/blob/bba7dcfc740f2dbf76e9021eeb1bcb316167c988/src"><code>bba7dcfc740f2dbf76e9021eeb1bcb316167c988</code></a> | March 10, 2026 | <code>src</code> (recursive directory) |
 | <a href="https://github.com/scroll-tech/usx-contracts/blob/27a4597ee0d1848dd18a840079e7bad091f7029b/src/cloak"><code>27a4597ee0d1848dd18a840079e7bad091f7029b</code></a> | March 20, 2026 | <code>src/cloak</code> (recursive directory) |
 
+## USX Smart Contract Security Assessment
+
+- Report: [zellic-scroll-usx-2025-10.md](<reports/zellic-scroll-usx-2025-10.md>)
+- Auditor: Zellic
+- Date: 2025-10-02
+- Description: Zellic assessment (September 25 to 29, 2025) of the USX stablecoin contracts in scroll-tech/usx-contracts: USX, StakedUSX, the TreasuryDiamond with its storage and two facets, and the AssetManager. Four Low and three Informational findings were reported, all fixed by Scroll in follow-up commits.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/scroll-tech/usx-contracts"><code>scroll-tech/usx-contracts</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/scroll-tech/usx-contracts/blob/a249fa0fc4a21d943e6e53cb656b2f9d42c2b715/src/facets/RewardDistributorFacet.sol"><code>a249fa0fc4a21d943e6e53cb656b2f9d42c2b715</code></a> | September 22, 2025 | <code>src/facets/RewardDistributorFacet.sol</code><br><code>src/facets/AssetManagerAllocatorFacet.sol</code><br><code>src/TreasuryStorage.sol</code><br><code>src/TreasuryDiamond.sol</code><br><code>src/StakedUSX.sol</code><br><code>src/USX.sol</code><br><code>src/asset-manager/AssetManager.sol</code> |
+| <a href="https://github.com/scroll-tech/usx-contracts/blob/5b7f9b9f041b31c265edfb08b06713619d8db4c7/src/TreasuryDiamond.sol"><code>5b7f9b9f041b31c265edfb08b06713619d8db4c7</code></a> | October 7, 2025 | <code>src/TreasuryDiamond.sol</code> |
+| <a href="https://github.com/scroll-tech/usx-contracts/blob/d8587d2c4c977e22120d2e520c820249f9ba47bf/src/StakedUSX.sol"><code>d8587d2c4c977e22120d2e520c820249f9ba47bf</code></a> | October 7, 2025 | <code>src/StakedUSX.sol</code><br><code>src/USX.sol</code> |
+| <a href="https://github.com/scroll-tech/usx-contracts/blob/e7afce3be39f4783cbc617961b4f070d9ffd9b92/src/facets/AssetManagerAllocatorFacet.sol"><code>e7afce3be39f4783cbc617961b4f070d9ffd9b92</code></a> | October 7, 2025 | <code>src/facets/AssetManagerAllocatorFacet.sol</code><br><code>src/USX.sol</code> |
+| <a href="https://github.com/scroll-tech/usx-contracts/blob/bb2ad497e0f7233afcb4be9464aa3510d3c53b80/src/StakedUSX.sol"><code>bb2ad497e0f7233afcb4be9464aa3510d3c53b80</code></a> | October 7, 2025 | <code>src/StakedUSX.sol</code> |
+| <a href="https://github.com/scroll-tech/usx-contracts/blob/0b8d34eca7da2fb587078c65fa52ef357dce3387/src/StakedUSX.sol"><code>0b8d34eca7da2fb587078c65fa52ef357dce3387</code></a> | October 7, 2025 | <code>src/StakedUSX.sol</code> |
+| <a href="https://github.com/scroll-tech/usx-contracts/blob/245487350cabfd2f3ad327e46f9cfec3848fce7f/src/StakedUSX.sol"><code>245487350cabfd2f3ad327e46f9cfec3848fce7f</code></a> | October 7, 2025 | <code>src/StakedUSX.sol</code> |
+| <a href="https://github.com/scroll-tech/usx-contracts/blob/a4cf34cf354b532716e19ad5608f404a5383f0c5/src/StakedUSX.sol"><code>a4cf34cf354b532716e19ad5608f404a5383f0c5</code></a> | October 7, 2025 | <code>src/StakedUSX.sol</code> |
+| <a href="https://github.com/scroll-tech/usx-contracts/blob/fe49fae0d1649a496ca91857cd5e3b310e7c70a6/src/asset-manager/AssetManager.sol"><code>fe49fae0d1649a496ca91857cd5e3b310e7c70a6</code></a> | October 7, 2025 | <code>src/asset-manager/AssetManager.sol</code> |
+
 ## Irrelevant reports
 
 ### Scroll l2geth Security Assessment

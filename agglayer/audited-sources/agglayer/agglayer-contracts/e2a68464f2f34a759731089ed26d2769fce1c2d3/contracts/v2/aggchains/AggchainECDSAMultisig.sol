@@ -66,15 +66,7 @@ contract AggchainECDSAMultisig is AggchainBase {
         IPolygonZkEVMBridgeV2 _bridgeAddress,
         PolygonRollupManager _rollupManager,
         IAggLayerGateway _aggLayerGateway
-    )
-        AggchainBase(
-            _globalExitRootManager,
-            _pol,
-            _bridgeAddress,
-            _rollupManager,
-            _aggLayerGateway
-        )
-    {}
+    ) AggchainBase(_globalExitRootManager, _pol, _bridgeAddress, _rollupManager, _aggLayerGateway) {}
 
     ////////////////////////////////////////////////////////////
     //              Functions: initialization                 //
@@ -143,12 +135,7 @@ contract AggchainECDSAMultisig is AggchainBase {
      *      It sets up the initial multisig configuration using the existing admin and trustedSequencer,
      *      Sets the threshold to 1, and adds the trustedSequencer as the only signer.
      */
-    function migrateFromLegacyConsensus()
-        external
-        onlyRollupManager
-        getInitializedVersion
-        reinitializer(2)
-    {
+    function migrateFromLegacyConsensus() external onlyRollupManager getInitializedVersion reinitializer(2) {
         if (_initializerVersion != 1) {
             revert InvalidInitializer();
         }
@@ -187,9 +174,7 @@ contract AggchainECDSAMultisig is AggchainBase {
      * @return aggchainParams Always returns bytes32(0) as parameters are included directly in hash
      * @inheritdoc AggchainBase
      */
-    function getVKeyAndAggchainParams(
-        bytes memory aggchainData
-    ) public pure override returns (bytes32, bytes32) {
+    function getVKeyAndAggchainParams(bytes memory aggchainData) public pure override returns (bytes32, bytes32) {
         if (aggchainData.length != 0) {
             revert InvalidAggchainDataLength();
         }
@@ -216,9 +201,7 @@ contract AggchainECDSAMultisig is AggchainBase {
      * @param aggchainData Must be empty for ECDSA implementation
      * @inheritdoc IAggchainBase
      */
-    function onVerifyPessimistic(
-        bytes calldata aggchainData
-    ) external onlyRollupManager {
+    function onVerifyPessimistic(bytes calldata aggchainData) external onlyRollupManager {
         if (aggchainData.length != 0) {
             revert InvalidAggchainDataLength();
         }
@@ -237,12 +220,7 @@ contract AggchainECDSAMultisig is AggchainBase {
      * @dev Overridden to prevent usage as ECDSA doesn't use verification keys
      * @custom:security Always reverts with FunctionNotSupported error
      */
-    function enableUseDefaultVkeysFlag()
-        external
-        view
-        override
-        onlyAggchainManager
-    {
+    function enableUseDefaultVkeysFlag() external view override onlyAggchainManager {
         revert FunctionNotSupported();
     }
 
@@ -251,12 +229,7 @@ contract AggchainECDSAMultisig is AggchainBase {
      * @dev Overridden to prevent usage as ECDSA doesn't use verification keys
      * @custom:security Always reverts with FunctionNotSupported error
      */
-    function disableUseDefaultVkeysFlag()
-        external
-        view
-        override
-        onlyAggchainManager
-    {
+    function disableUseDefaultVkeysFlag() external view override onlyAggchainManager {
         revert FunctionNotSupported();
     }
 
@@ -265,10 +238,7 @@ contract AggchainECDSAMultisig is AggchainBase {
      * @dev Overridden to prevent usage as ECDSA doesn't use verification keys
      * @custom:security Always reverts with FunctionNotSupported error
      */
-    function addOwnedAggchainVKey(
-        bytes4,
-        bytes32
-    ) external view override onlyAggchainManager {
+    function addOwnedAggchainVKey(bytes4, bytes32) external view override onlyAggchainManager {
         revert FunctionNotSupported();
     }
 
@@ -277,10 +247,7 @@ contract AggchainECDSAMultisig is AggchainBase {
      * @dev Overridden to prevent usage as ECDSA doesn't use verification keys
      * @custom:security Always reverts with FunctionNotSupported error
      */
-    function updateOwnedAggchainVKey(
-        bytes4,
-        bytes32
-    ) external view override onlyAggchainManager {
+    function updateOwnedAggchainVKey(bytes4, bytes32) external view override onlyAggchainManager {
         revert FunctionNotSupported();
     }
 
@@ -289,9 +256,7 @@ contract AggchainECDSAMultisig is AggchainBase {
      * @dev Overridden to return bytes32(0) since verification keys are not used in ECDSA multisig
      * @return aggchainVKey Always returns bytes32(0) as ECDSA doesn't use verification keys
      */
-    function getAggchainVKey(
-        bytes4
-    ) public pure override returns (bytes32 aggchainVKey) {
+    function getAggchainVKey(bytes4) public pure override returns (bytes32 aggchainVKey) {
         // ECDSA multisig doesn't use vkeys, always return zero
         return bytes32(0);
     }

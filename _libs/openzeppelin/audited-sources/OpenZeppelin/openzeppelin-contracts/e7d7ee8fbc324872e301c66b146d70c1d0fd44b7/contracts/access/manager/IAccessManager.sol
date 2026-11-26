@@ -2,20 +2,15 @@
 
 pragma solidity ^0.8.20;
 
-import {IAccessManaged} from "./IAccessManaged.sol";
 import {Time} from "../../utils/types/Time.sol";
+import {IAccessManaged} from "./IAccessManaged.sol";
 
 interface IAccessManager {
     /**
      * @dev A delayed operation was scheduled.
      */
     event OperationScheduled(
-        bytes32 indexed operationId,
-        uint32 indexed nonce,
-        uint48 schedule,
-        address caller,
-        address target,
-        bytes data
+        bytes32 indexed operationId, uint32 indexed nonce, uint48 schedule, address caller, address target, bytes data
     );
 
     /**
@@ -53,11 +48,10 @@ interface IAccessManager {
     error AccessManagerUnauthorizedCall(address caller, address target, bytes4 selector);
     error AccessManagerCannotCancel(address msgsender, address caller, address target, bytes4 selector);
 
-    function canCall(
-        address caller,
-        address target,
-        bytes4 selector
-    ) external view returns (bool allowed, uint32 delay);
+    function canCall(address caller, address target, bytes4 selector)
+        external
+        view
+        returns (bool allowed, uint32 delay);
 
     function expiration() external view returns (uint32);
 
