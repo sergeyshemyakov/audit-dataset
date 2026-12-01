@@ -7,7 +7,6 @@ import "@openzeppelin/contracts-upgradeable/governance/GovernorUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorCountingSimpleUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorPreventLateQuorumUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorSettingsUpgradeable.sol";
-
 import "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorTimelockControlUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesUpgradeable.sol";
@@ -213,10 +212,9 @@ contract L2ArbitrumGovernor is
         // in this case we should use getPastCirculatingSupply to ensure quorum of pre-existing proposals is unchanged
         // in the unlikely event that totalDvp is 0 for a block _after_ the dvp update, getPastCirculatingSupply will be used with a larger quorumNumerator,
         // resulting in a much higher calculated quorum. This is okay because quorum is clamped.
-        uint256 calculatedQuorum = (
-            (pastTotalDelegatedVotes == 0 ? getPastCirculatingSupply(blockNumber) : pastTotalDelegatedVotes)
-                * quorumNumerator(blockNumber)
-        ) / quorumDenominator();
+        uint256 calculatedQuorum =
+            ((pastTotalDelegatedVotes == 0 ? getPastCirculatingSupply(blockNumber) : pastTotalDelegatedVotes)
+                    * quorumNumerator(blockNumber)) / quorumDenominator();
 
         // clamp the calculated quorum between minimumQuorum and maximumQuorum
         if (calculatedQuorum < minimumQuorum) {

@@ -4,7 +4,6 @@ pragma solidity 0.8.15;
 import "./interfaces/IPolygonZkEVMBridge.sol";
 import "./interfaces/IPolygonZkEVMGlobalExitRoot.sol";
 import "./interfaces/IVerifierRollup.sol";
-
 import "./lib/EmergencyManager.sol";
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";

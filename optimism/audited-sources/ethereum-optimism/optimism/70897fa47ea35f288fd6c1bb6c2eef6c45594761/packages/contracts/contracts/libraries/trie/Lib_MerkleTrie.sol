@@ -2,7 +2,6 @@
 pragma solidity ^0.8.9;
 
 /* Library Imports */
-
 import {Lib_RLPReader} from "../rlp/Lib_RLPReader.sol";
 import {Lib_RLPWriter} from "../rlp/Lib_RLPWriter.sol";
 import {Lib_BytesUtils} from "../utils/Lib_BytesUtils.sol";
@@ -11,11 +10,10 @@ import {Lib_BytesUtils} from "../utils/Lib_BytesUtils.sol";
  * @title Lib_MerkleTrie
  */
 library Lib_MerkleTrie {
-    /**
-     *
+    /*******************
      * Data Structures *
-     *
-     */
+     *******************/
+
     enum NodeType {
         BranchNode,
         ExtensionNode,
@@ -27,11 +25,9 @@ library Lib_MerkleTrie {
         Lib_RLPReader.RLPItem[] decoded;
     }
 
-    /**
-     *
+    /**********************
      * Contract Constants *
-     *
-     */
+     **********************/
 
     // TREE_RADIX determines the number of elements per branch node.
     uint256 constant TREE_RADIX = 16;
@@ -55,11 +51,9 @@ library Lib_MerkleTrie {
     bytes constant RLP_NULL_BYTES = hex"80";
     bytes32 internal constant KECCAK256_RLP_NULL_BYTES = keccak256(RLP_NULL_BYTES);
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Verifies a proof that a given key/value pair is present in the
@@ -150,11 +144,9 @@ library Lib_MerkleTrie {
         return keccak256(_makeLeafNode(Lib_BytesUtils.toNibbles(_key), _value).encoded);
     }
 
-    /**
-     *
+    /*********************
      * Private Functions *
-     *
-     */
+     *********************/
 
     /**
      * @notice Walks through a proof using a provided key.
@@ -306,7 +298,7 @@ library Lib_MerkleTrie {
 
             if (
                 _getSharedNibbleLength(_getNodeKey(lastNode), Lib_BytesUtils.slice(Lib_BytesUtils.toNibbles(_key), l))
-                    == _getNodeKey(lastNode).length && keyRemainder.length == 0
+                        == _getNodeKey(lastNode).length && keyRemainder.length == 0
             ) {
                 matchLeaf = true;
             }

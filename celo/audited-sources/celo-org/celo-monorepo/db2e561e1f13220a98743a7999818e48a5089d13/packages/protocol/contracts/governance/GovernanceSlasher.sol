@@ -10,7 +10,6 @@ contract GovernanceSlasher is Ownable, Initializable, UsingRegistry {
     using SafeMath for uint256;
     // Maps a slashed address to the amount to be slashed.
     // Note that there is no reward paid when slashing via governance.
-
     mapping(address => uint256) slashed;
 
     event SlashingApproved(address indexed account, uint256 amount);

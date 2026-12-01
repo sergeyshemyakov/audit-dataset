@@ -27,8 +27,7 @@ contract RealityModuleETH is RealityModule {
 
     function askQuestion(string memory question, uint256 nonce) internal override returns (bytes32) {
         // Ask the question with a starting time of 0, so that it can be immediately answered
-        return RealitioV3ETH(address(oracle)).askQuestionWithMinBond(
-            template, question, questionArbitrator, questionTimeout, 0, nonce, minimumBond
-        );
+        return RealitioV3ETH(address(oracle))
+            .askQuestionWithMinBond(template, question, questionArbitrator, questionTimeout, 0, nonce, minimumBond);
     }
 }

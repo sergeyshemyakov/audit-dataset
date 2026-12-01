@@ -28,12 +28,18 @@ library CREATE3 {
     }
 
     function getDeployed(bytes32 salt) internal view returns (address) {
-        address proxy = keccak256(abi.encodePacked(bytes1(0xFF), address(this), salt, PROXY_BYTECODE_HASH))
-            // Prefix:
-            // Creator:
-            // Salt:
-            // Bytecode hash:
-            .fromLast20Bytes();
+        address proxy = keccak256(
+                abi.encodePacked(
+                    // Prefix:
+                    bytes1(0xFF),
+                    // Creator:
+                    address(this),
+                    // Salt:
+                    salt,
+                    // Bytecode hash:
+                    PROXY_BYTECODE_HASH
+                )
+            ).fromLast20Bytes();
 
         return keccak256(abi.encodePacked(hex"d694", proxy, hex"01")).fromLast20Bytes();
     }

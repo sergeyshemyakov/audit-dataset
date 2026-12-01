@@ -183,9 +183,12 @@ library LibArray {
             let dataElementLocation := add(data, 0x20)
 
             // Iterate until the bound is not met.
-            for { let end := add(dataElementLocation, mul(len, 0x20)) } lt(dataElementLocation, end) {
-                dataElementLocation := add(dataElementLocation, 0x20)
-            } { result := add(result, mload(dataElementLocation)) }
+            for { let end := add(dataElementLocation, mul(len, 0x20)) } lt(dataElementLocation, end) { dataElementLocation := add(
+                dataElementLocation,
+                0x20
+            ) } {
+                result := add(result, mload(dataElementLocation))
+            }
         }
     }
 

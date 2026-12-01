@@ -5,11 +5,10 @@ import "../../interfaces/IFactRegistry.sol";
 import "../../interfaces/MAcceptModifications.sol";
 import "../../interfaces/MFreezable.sol";
 import "../../libraries/LibConstants.sol";
-
 import "./PerpetualStorage.sol";
 
 /**
- * Escaping the exchange is the last resort for users that wish to withdraw their funds without
+ *   Escaping the exchange is the last resort for users that wish to withdraw their funds without
  *   relying on off-chain exchange services. The Escape functionality may only be invoked once the
  *   contract has become frozen. This will be as the result of an unserviced forcedAction request
  *   At that point, any escaper entity may perform an escape operation as follows:
@@ -26,10 +25,10 @@ abstract contract PerpetualEscapes is PerpetualStorage, MAcceptModifications, MF
     function initialize(address escapeVerifier) internal {
         escapeVerifierAddress = escapeVerifier;
     }
+
     /*
       Escape when the contract is frozen.
     */
-
     function escape(uint256 starkKey, uint256 vaultId, uint256 quantizedAmount) external onlyFrozen {
         require(!escapesUsed[vaultId], "ESCAPE_ALREADY_USED");
 

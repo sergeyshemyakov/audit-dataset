@@ -7,7 +7,6 @@ import {Contract} from "../utils/Contract.sol";
 import {WBTC} from "src/tokens/erc20/WBTC.sol";
 
 import {GlobalProposal} from "@ronin/contracts/libraries/GlobalProposal.sol";
-
 import "@ronin/script/contracts/MainchainBridgeManagerDeploy.s.sol";
 import "@ronin/script/contracts/MainchainWethUnwrapperDeploy.s.sol";
 import {IMainchainBridgeManager} from "script/interfaces/IMainchainBridgeManager.sol";
@@ -59,23 +58,24 @@ contract Migration__20240716_P1_4_DeployAllContract_Mainchain is Migration {
         param.mainchainBridgeManager.targets[1] = loadContract(Contract.MainchainPauseEnforcer.key());
 
         _newMainchainBridgeManager = IMainchainBridgeManager(
-            new MainchainBridgeManagerDeploy().overrideArgs(
-                abi.encodeCall(
-                    _newMainchainBridgeManager.initialize,
-                    (
-                        param.mainchainBridgeManager.num,
-                        param.mainchainBridgeManager.denom,
-                        param.mainchainBridgeManager.roninChainId,
-                        param.mainchainBridgeManager.bridgeContract,
-                        new address[](0),
-                        param.mainchainBridgeManager.bridgeOperators,
-                        param.mainchainBridgeManager.governors,
-                        param.mainchainBridgeManager.voteWeights,
-                        param.mainchainBridgeManager.targetOptions,
-                        param.mainchainBridgeManager.targets
+            new MainchainBridgeManagerDeploy()
+                .overrideArgs(
+                    abi.encodeCall(
+                        _newMainchainBridgeManager.initialize,
+                        (
+                            param.mainchainBridgeManager.num,
+                            param.mainchainBridgeManager.denom,
+                            param.mainchainBridgeManager.roninChainId,
+                            param.mainchainBridgeManager.bridgeContract,
+                            new address[](0),
+                            param.mainchainBridgeManager.bridgeOperators,
+                            param.mainchainBridgeManager.governors,
+                            param.mainchainBridgeManager.voteWeights,
+                            param.mainchainBridgeManager.targetOptions,
+                            param.mainchainBridgeManager.targets
+                        )
                     )
-                )
-            ).run()
+                ).run()
         );
     }
 

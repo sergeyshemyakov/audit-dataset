@@ -18,11 +18,9 @@ contract OVM_ECDSAContractAccount is iOVM_ECDSAContractAccount {
     address constant ETH_ERC20_ADDRESS = 0x4200000000000000000000000000000000000006;
     uint256 constant EXECUTION_VALIDATION_GAS_OVERHEAD = 25000; // TODO: should be the amount sufficient to cover the gas costs of all of the transactions up to and including the CALL/CREATE which forms the entrypoint of the transaction.
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Executes a signed transaction.
@@ -48,7 +46,8 @@ contract OVM_ECDSAContractAccount is iOVM_ECDSAContractAccount {
         // account abstraction even though the user isn't a contract.
         // Need to make sure that the transaction nonce is right and bump it if so.
         Lib_SafeExecutionManagerWrapper.safeREQUIRE(
-            Lib_ECDSAUtils.recover(_transaction, isEthSign, _v, _r, _s) == Lib_SafeExecutionManagerWrapper.safeADDRESS(),
+            Lib_ECDSAUtils.recover(_transaction, isEthSign, _v, _r, _s)
+                == Lib_SafeExecutionManagerWrapper.safeADDRESS(),
             "Signature provided for EOA transaction execution is invalid."
         );
 

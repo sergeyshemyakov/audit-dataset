@@ -27,11 +27,7 @@ abstract contract BridgeManagerCallbackRegister is IdentityGuard, IBridgeManager
     /**
      * @inheritdoc IBridgeManagerCallbackRegister
      */
-    function registerCallbacks(address[] calldata registers)
-        external
-        onlySelfCall
-        returns (bool[] memory registereds)
-    {
+    function registerCallbacks(address[] calldata registers) external onlySelfCall returns (bool[] memory registereds) {
         registereds = _registerCallbacks(registers);
     }
 

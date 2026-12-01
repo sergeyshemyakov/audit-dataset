@@ -102,7 +102,14 @@ contract QuarkStateManager {
     }
 
     /// @dev Locate a nonce at a (bucket, mask) bitset position in the nonces mapping
-    function getBucket(uint96 nonce) internal pure returns (uint256, /* bucket */ uint256 /* mask */ ) {
+    function getBucket(uint96 nonce)
+        internal
+        pure
+        returns (
+            uint256, /* bucket */
+            uint256 /* mask */
+        )
+    {
         uint256 bucket = nonce >> 8;
         uint256 setMask = 1 << (nonce & 0xff);
         return (bucket, setMask);

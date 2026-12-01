@@ -78,9 +78,10 @@ abstract contract VestingWalletConfidentialFactory {
      * @dev Predicts the deterministic address for a confidential vesting wallet.
      */
     function predictVestingWalletConfidential(bytes memory initArgs) public view virtual returns (address) {
-        return Clones.predictDeterministicAddress(
-            _vestingImplementation, _getCreate2VestingWalletConfidentialSalt(initArgs)
-        );
+        return
+            Clones.predictDeterministicAddress(
+                _vestingImplementation, _getCreate2VestingWalletConfidentialSalt(initArgs)
+            );
     }
 
     /// @dev Virtual function that must be implemented to validate the initArgs bytes.

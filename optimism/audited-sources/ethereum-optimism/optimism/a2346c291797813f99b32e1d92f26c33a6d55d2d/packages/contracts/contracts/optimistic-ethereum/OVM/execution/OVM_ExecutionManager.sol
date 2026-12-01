@@ -5,7 +5,6 @@ pragma experimental ABIEncoderV2;
 
 /* Library Imports */
 import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
-
 import {Lib_PredeployAddresses} from "../../libraries/constants/Lib_PredeployAddresses.sol";
 import {Lib_AddressResolver} from "../../libraries/resolver/Lib_AddressResolver.sol";
 import {Lib_Bytes32Utils} from "../../libraries/utils/Lib_Bytes32Utils.sol";
@@ -14,7 +13,6 @@ import {Lib_EthUtils} from "../../libraries/utils/Lib_EthUtils.sol";
 
 /* Interface Imports */
 import {iOVM_ExecutionManager} from "../../iOVM/execution/iOVM_ExecutionManager.sol";
-
 import {iOVM_SafetyChecker} from "../../iOVM/execution/iOVM_SafetyChecker.sol";
 import {iOVM_StateManager} from "../../iOVM/execution/iOVM_StateManager.sol";
 
@@ -40,19 +38,17 @@ import {Math} from "@openzeppelin/contracts/math/Math.sol";
  * Runtime target: EVM
  */
 contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
-    /**
-     *
+    /********************************
      * External Contract References *
-     *
-     */
+     ********************************/
+
     iOVM_SafetyChecker internal ovmSafetyChecker;
     iOVM_StateManager internal ovmStateManager;
 
-    /**
-     *
+    /*******************************
      * Execution Context Variables *
-     *
-     */
+     *******************************/
+
     GasMeterConfig internal gasMeterConfig;
     GlobalContext internal globalContext;
     TransactionContext internal transactionContext;
@@ -60,11 +56,10 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
     TransactionRecord internal transactionRecord;
     MessageRecord internal messageRecord;
 
-    /**
-     *
+    /**************************
      * Gas Metering Constants *
-     *
-     */
+     **************************/
+
     address constant GAS_METADATA_ADDRESS = 0x06a506A506a506A506a506a506A506A506A506A5;
     uint256 constant NUISANCE_GAS_SLOAD = 20000;
     uint256 constant NUISANCE_GAS_SSTORE = 20000;
@@ -72,28 +67,23 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
     uint256 constant NUISANCE_GAS_PER_CONTRACT_BYTE = 100;
     uint256 constant MIN_GAS_FOR_INVALID_STATE_ACCESS = 30000;
 
-    /**
-     *
+    /**************************
      * Native Value Constants *
-     *
-     */
+     **************************/
 
     // Public so we can access and make assertions in integration tests.
     uint256 public constant CALL_WITH_VALUE_INTRINSIC_GAS = 90000;
 
-    /**
-     *
+    /**************************
      * Default Context Values *
-     *
-     */
+     **************************/
+
     uint256 constant DEFAULT_UINT256 = 0xdefa017defa017defa017defa017defa017defa017defa017defa017defa017d;
     address constant DEFAULT_ADDRESS = 0xdEfa017defA017DeFA017DEfa017DeFA017DeFa0;
 
-    /**
-     *
+    /*************************************
      * Container Contract Address Prefix *
-     *
-     */
+     *************************************/
 
     /**
      * @dev The Execution Manager and State Manager each have this 30 byte prefix,
@@ -101,11 +91,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
      */
     address constant CONTAINER_CONTRACT_PREFIX = 0xDeadDeAddeAddEAddeadDEaDDEAdDeaDDeAD0000;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -119,11 +107,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         _resetContext();
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /**
      * Applies dynamically-sized refund to a transaction to account for the difference in execution
@@ -184,11 +170,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         _;
     }
 
-    /**
-     *
+    /************************************
      * Transaction Execution Entrypoint *
-     *
-     */
+     ************************************/
 
     /**
      * Starts the execution of a transaction via the OVM_ExecutionManager.
@@ -255,11 +239,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         return returndata;
     }
 
-    /**
-     *
+    /******************************
      * Opcodes: Execution Context *
-     *
-     */
+     ******************************/
 
     /**
      * @notice Overrides CALLER.
@@ -317,11 +299,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         return globalContext.ovmCHAINID;
     }
 
-    /**
-     *
+    /*********************************
      * Opcodes: L2 Execution Context *
-     *
-     */
+     *********************************/
 
     /**
      * @notice Specifies from which source (Sequencer or Queue) this transaction originated from.
@@ -339,11 +319,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         return transactionContext.ovmL1TXORIGIN;
     }
 
-    /**
-     *
+    /********************
      * Opcodes: Halting *
-     *
-     */
+     ********************/
 
     /**
      * @notice Overrides REVERT.
@@ -353,11 +331,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         _revertWithFlag(RevertFlag.INTENTIONAL_REVERT, _data);
     }
 
-    /**
-     *
+    /******************************
      * Opcodes: Contract Creation *
-     *
-     */
+     ******************************/
 
     /**
      * @notice Overrides CREATE.
@@ -412,11 +388,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         return _createContract(contractAddress, _bytecode, MessageType.ovmCREATE2);
     }
 
-    /**
-     *
+    /*******************************
      * Account Abstraction Opcodes *
-     *
-     */
+     ******************************/
 
     /**
      * Retrieves the nonce of the current ovmADDRESS.
@@ -503,11 +477,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         _setAccountNonce(eoa, 0);
     }
 
-    /**
-     *
+    /*********************************
      * Opcodes: Contract Interaction *
-     *
-     */
+     *********************************/
 
     /**
      * @notice Overrides CALL.
@@ -596,11 +568,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         return ovmCALL(_gasLimit, _address, 0, _calldata);
     }
 
-    /**
-     *
+    /************************************
      * Opcodes: Contract Storage Access *
-     *
-     */
+     ************************************/
 
     /**
      * @notice Overrides SLOAD.
@@ -626,11 +596,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         _putContractStorage(contractAddress, _key, _value);
     }
 
-    /**
-     *
+    /*********************************
      * Opcodes: Contract Code Access *
-     *
-     */
+     *********************************/
 
     /**
      * @notice Overrides EXTCODECOPY.
@@ -665,11 +633,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         return Lib_EthUtils.getCodeHash(_getAccountEthAddress(_contract));
     }
 
-    /**
-     *
+    /***************************************
      * Public Functions: ETH Value Opcodes *
-     *
-     */
+     ***************************************/
 
     /**
      * @notice Overrides BALANCE.
@@ -702,20 +668,17 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         return ovmBALANCE(ovmADDRESS());
     }
 
-    /**
-     *
+    /***************************************
      * Public Functions: Execution Context *
-     *
-     */
+     ***************************************/
+
     function getMaxTransactionGasLimit() external view override returns (uint256 _maxTransactionGasLimit) {
         return gasMeterConfig.maxTransactionGasLimit;
     }
 
-    /**
-     *
+    /********************************************
      * Public Functions: Deployment Whitelisting *
-     *
-     */
+     ********************************************/
 
     /**
      * Checks whether the given address is on the whitelist to ovmCREATE/ovmCREATE2,
@@ -737,11 +700,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         }
     }
 
-    /**
-     *
+    /********************************************
      * Internal Functions: Contract Interaction *
-     *
-     */
+     ********************************************/
 
     /**
      * Creates a new contract and associates it with some contract address.
@@ -928,8 +889,12 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         // Reverts at this point are completely OK, but we need to make a few updates based on the
         // information passed through the revert.
         if (success == false) {
-            (RevertFlag flag, uint256 nuisanceGasLeftPostRevert, uint256 ovmGasRefund, bytes memory returndataFromFlag)
-            = _decodeRevertData(returndata);
+            (
+                RevertFlag flag,
+                uint256 nuisanceGasLeftPostRevert,
+                uint256 ovmGasRefund,
+                bytes memory returndataFromFlag
+            ) = _decodeRevertData(returndata);
 
             // INVALID_STATE_ACCESS is the only flag that triggers an immediate abort of the
             // parent EVM message. This behavior is necessary because INVALID_STATE_ACCESS must
@@ -1044,11 +1009,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         _commitPendingAccount(_address, ethAddress, Lib_EthUtils.getCodeHash(ethAddress));
     }
 
-    /**
-     *
+    /******************************************
      * Internal Functions: Value Manipulation *
-     *
-     */
+     ******************************************/
 
     /**
      * Invokes an ovmCALL to OVM_ETH.transfer on behalf of the current ovmADDRESS, allowing us to
@@ -1071,11 +1034,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         return success;
     }
 
-    /**
-     *
+    /******************************************
      * Internal Functions: State Manipulation *
-     *
-     */
+     ******************************************/
 
     /**
      * Checks whether an account exists within the OVM_StateManager.
@@ -1307,11 +1268,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         }
     }
 
-    /**
-     *
+    /************************************
      * Internal Functions: Revert Logic *
-     *
-     */
+     ************************************/
 
     /**
      * Simple encoding for revert data.
@@ -1378,11 +1337,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         _revertWithFlag(_flag, bytes(""));
     }
 
-    /**
-     *
+    /******************************************
      * Internal Functions: Nuisance Gas Logic *
-     *
-     */
+     ******************************************/
 
     /**
      * Uses a certain amount of nuisance gas.
@@ -1399,11 +1356,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         messageRecord.nuisanceGasLeft -= _amount;
     }
 
-    /**
-     *
+    /************************************
      * Internal Functions: Gas Metering *
-     *
-     */
+     ************************************/
 
     /**
      * Checks whether a transaction needs to start a new epoch and does so if necessary.
@@ -1459,7 +1414,11 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
     function _isValidGasLimit(
         uint256 _gasLimit,
         Lib_OVMCodec.QueueOrigin // _queueOrigin
-    ) internal view returns (bool _valid) {
+    )
+        internal
+        view
+        returns (bool _valid)
+    {
         // Always have to be below the maximum gas limit.
         if (_gasLimit > gasMeterConfig.maxTransactionGasLimit) {
             return false;
@@ -1506,10 +1465,8 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
 
         _putGasMetadata(
             cumulativeGasKey,
-            (
-                _getGasMetadata(cumulativeGasKey) + gasMeterConfig.minTransactionGasLimit + _gasUsed
-                    - transactionRecord.ovmGasRefund
-            )
+            (_getGasMetadata(cumulativeGasKey) + gasMeterConfig.minTransactionGasLimit + _gasUsed
+                    - transactionRecord.ovmGasRefund)
         );
     }
 
@@ -1531,11 +1488,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         _putContractStorage(GAS_METADATA_ADDRESS, bytes32(uint256(_key)), bytes32(uint256(_value)));
     }
 
-    /**
-     *
+    /*****************************************
      * Internal Functions: Execution Context *
-     *
-     */
+     *****************************************/
 
     /**
      * Swaps over to a new message context.
@@ -1603,11 +1558,9 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
         ovmStateManager = iOVM_StateManager(address(0));
     }
 
-    /**
-     *
+    /******************************************
      * Internal Functions: Message Typechecks *
-     *
-     */
+     ******************************************/
 
     /**
      * Returns whether or not the given message type is a CREATE-type.
@@ -1624,17 +1577,13 @@ contract OVM_ExecutionManager is iOVM_ExecutionManager, Lib_AddressResolver {
      */
     function _isValueType(MessageType _messageType) internal pure returns (bool) {
         // ovmSTATICCALL and ovmDELEGATECALL types do not accept or transfer value.
-        return (
-            _messageType == MessageType.ovmCALL || _messageType == MessageType.ovmCREATE
-                || _messageType == MessageType.ovmCREATE2
-        );
+        return (_messageType == MessageType.ovmCALL || _messageType == MessageType.ovmCREATE
+                || _messageType == MessageType.ovmCREATE2);
     }
 
-    /**
-     *
+    /*****************************
      * L2-only Helper Functions *
-     *
-     */
+     *****************************/
 
     /**
      * Unreachable helper function for simulating eth_calls with an OVM message context.

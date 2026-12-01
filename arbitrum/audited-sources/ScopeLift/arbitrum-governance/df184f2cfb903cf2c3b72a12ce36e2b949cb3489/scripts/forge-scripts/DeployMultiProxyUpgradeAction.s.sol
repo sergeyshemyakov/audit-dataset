@@ -2,10 +2,10 @@
 pragma solidity 0.8.16;
 
 import {Script} from "forge-std/Script.sol";
-
 import {DeployConstants} from "scripts/forge-scripts/DeployConstants.sol";
-import {MultiProxyUpgradeAction} from
-    "src/gov-action-contracts/gov-upgrade-contracts/upgrade-proxy/MultiProxyUpgradeAction.sol";
+import {
+    MultiProxyUpgradeAction
+} from "src/gov-action-contracts/gov-upgrade-contracts/upgrade-proxy/MultiProxyUpgradeAction.sol";
 
 /// @title DeployMultiProxyUpgradeAction.
 /// @notice Script to deploy the `MultiProxyUpgradeAction` contract.

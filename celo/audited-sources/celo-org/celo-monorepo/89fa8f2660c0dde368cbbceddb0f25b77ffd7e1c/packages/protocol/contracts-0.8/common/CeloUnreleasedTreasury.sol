@@ -6,7 +6,6 @@ import "@openzeppelin/contracts8/utils/math/Math.sol";
 import "./UsingRegistry.sol";
 
 import "../../contracts/common/Initializable.sol";
-
 import "./interfaces/ICeloUnreleasedTreasuryInitializer.sol";
 import "./libraries/ReentrancyGuard08.sol";
 
@@ -16,12 +15,7 @@ import "./libraries/ReentrancyGuard08.sol";
  * to avoid miscalculating the epoch rewards and to prevent any malicious actor
  * from routing stolen fund through the epoch reward distribution.
  */
-contract CeloUnreleasedTreasury is
-    ICeloUnreleasedTreasuryInitializer,
-    UsingRegistry,
-    ReentrancyGuard08,
-    Initializable
-{
+contract CeloUnreleasedTreasury is ICeloUnreleasedTreasuryInitializer, UsingRegistry, ReentrancyGuard08, Initializable {
     bool internal hasAlreadyReleased;
 
     // Remaining epoch rewards to distribute.

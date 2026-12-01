@@ -87,9 +87,10 @@ contract L1OrbitERC20Gateway is L1ERC20Gateway {
             }
         }
 
-        return IERC20Inbox(_inbox).createRetryableTicket(
-            _to, _l2CallValue, _maxSubmissionCost, _refundTo, _user, _maxGas, _gasPriceBid, _totalFeeAmount, _data
-        );
+        return IERC20Inbox(_inbox)
+            .createRetryableTicket(
+                _to, _l2CallValue, _maxSubmissionCost, _refundTo, _user, _maxGas, _gasPriceBid, _totalFeeAmount, _data
+            );
     }
 
     /**

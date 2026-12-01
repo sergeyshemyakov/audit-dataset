@@ -2,7 +2,6 @@ pragma solidity 0.8.15;
 
 import {ResourceMetering} from "../L1/ResourceMetering.sol";
 import {Arithmetic} from "../libraries/Arithmetic.sol";
-
 import {Constants} from "../libraries/Constants.sol";
 import {StdUtils} from "forge-std/Test.sol";
 
@@ -192,7 +191,7 @@ contract EchidnaFuzzResourceMetering is ResourceMetering, StdUtils {
      *
      * After a block consumes less than the target gas, the base fee cannot be lowered more
      * than the maximum amount allowed. The max base fee change (per-block) is derived as
-     * follows: `prevBaseFee / BASE_FEE_MAX_CHANGE_DENOMINATOR`
+     *follows: `prevBaseFee / BASE_FEE_MAX_CHANGE_DENOMINATOR`
      */
     function echidna_never_exceed_max_decrease() public view returns (bool) {
         return !failedMaxLowerBaseFeePerBlock;

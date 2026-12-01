@@ -8,11 +8,9 @@ import {Lib_MerkleTrie} from "./Lib_MerkleTrie.sol";
  * @title Lib_SecureMerkleTrie
  */
 library Lib_SecureMerkleTrie {
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Verifies a proof that a given key/value pair is present in the
@@ -52,11 +50,9 @@ library Lib_SecureMerkleTrie {
         return Lib_MerkleTrie.get(key, _proof, _root);
     }
 
-    /**
-     *
+    /*********************
      * Private Functions *
-     *
-     */
+     *********************/
 
     /**
      * Computes the secure counterpart to a key.

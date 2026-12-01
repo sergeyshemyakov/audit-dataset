@@ -7,7 +7,6 @@ import "openzeppelin-solidity/contracts/utils/ReentrancyGuard.sol";
 
 import "../common/FixidityLib.sol";
 import "../common/Initializable.sol";
-
 import "../common/UsingPrecompiles.sol";
 import "../common/UsingRegistry.sol";
 import "../common/linkedlists/AddressSortedLinkedList.sol";
@@ -463,9 +462,8 @@ contract Election is IElection, Ownable, ReentrancyGuard, Initializable, UsingRe
         FixidityLib.Fraction memory score = FixidityLib.wrap(validators.calculateGroupEpochScore(uptimes));
         FixidityLib.Fraction memory slashingMultiplier =
             FixidityLib.wrap(validators.getValidatorGroupSlashingMultiplier(group));
-        return FixidityLib.newFixed(totalEpochRewards).multiply(votePortion).multiply(score).multiply(
-            slashingMultiplier
-        ).fromFixed();
+        return FixidityLib.newFixed(totalEpochRewards).multiply(votePortion).multiply(score)
+            .multiply(slashingMultiplier).fromFixed();
     }
 
     /**
@@ -830,9 +828,8 @@ contract Election is IElection, Ownable, ReentrancyGuard, Initializable, UsingRe
             address group = electionGroups[i];
             // Only consider groups with members left to be elected.
             if (numMembers[i] > numMembersElected[i]) {
-                FixidityLib.Fraction memory n = FixidityLib.newFixed(votes.total.eligible.getValue(group)).divide(
-                    FixidityLib.newFixed(numMembersElected[i].add(1))
-                );
+                FixidityLib.Fraction memory n = FixidityLib.newFixed(votes.total.eligible.getValue(group))
+                    .divide(FixidityLib.newFixed(numMembersElected[i].add(1)));
                 if (n.gt(maxN)) {
                     maxN = n;
                     groupIndex = i;
@@ -892,16 +889,17 @@ contract Election is IElection, Ownable, ReentrancyGuard, Initializable, UsingRe
         // Iterate in reverse order to hopefully optimize removing pending votes before active votes
         // And to attempt to preserve `account`'s earliest votes (assuming earliest = prefered)
         for (uint256 i = info.groups.length; i > 0; i = i.sub(1)) {
-            info.remainingValue = info.remainingValue.sub(
-                _decrementVotes(
-                    account,
-                    info.groups[i.sub(1)],
-                    info.remainingValue,
-                    lessers[i.sub(1)],
-                    greaters[i.sub(1)],
-                    indices[i.sub(1)]
-                )
-            );
+            info.remainingValue = info.remainingValue
+                .sub(
+                    _decrementVotes(
+                        account,
+                        info.groups[i.sub(1)],
+                        info.remainingValue,
+                        lessers[i.sub(1)],
+                        greaters[i.sub(1)],
+                        indices[i.sub(1)]
+                    )
+                );
             if (info.remainingValue == 0) {
                 break;
             }

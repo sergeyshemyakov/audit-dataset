@@ -3,10 +3,8 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
-
 import {Clone} from "@solady/utils/Clone.sol";
 import {FixedPointMathLib} from "@solady/utils/FixedPointMathLib.sol";
-
 import {
     AlreadyInitialized,
     AnchorRootNotFound,
@@ -63,11 +61,9 @@ import {Types} from "src/libraries/Types.sol";
 import {RLPReader} from "src/libraries/rlp/RLPReader.sol";
 
 // Interfaces
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IBigStepper, IPreimageOracle} from "interfaces/dispute/IBigStepper.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
-
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 
@@ -710,9 +706,7 @@ contract FaultDisputeGame is Clone, ISemver {
     ///         and showing that the committed L2 block number is incorrect relative to the claimed L2 block number.
     /// @param _outputRootProof The output root proof.
     /// @param _headerRLP The RLP-encoded L2 block header.
-    function challengeRootL2Block(Types.OutputRootProof calldata _outputRootProof, bytes calldata _headerRLP)
-        external
-    {
+    function challengeRootL2Block(Types.OutputRootProof calldata _outputRootProof, bytes calldata _headerRLP) external {
         // INVARIANT: Moves cannot be made unless the game is currently in progress.
         if (status != GameStatus.IN_PROGRESS) {
             revert GameNotInProgress();

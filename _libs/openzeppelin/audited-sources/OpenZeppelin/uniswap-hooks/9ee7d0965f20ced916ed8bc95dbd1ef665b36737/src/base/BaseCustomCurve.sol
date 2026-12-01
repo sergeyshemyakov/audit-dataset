@@ -4,13 +4,10 @@
 pragma solidity ^0.8.24;
 
 import {BaseCustomAccounting} from "src/base/BaseCustomAccounting.sol";
-
 import {CurrencySettler} from "src/lib/CurrencySettler.sol";
 import {IPoolManager} from "v4-core/src/interfaces/IPoolManager.sol";
 import {Hooks} from "v4-core/src/libraries/Hooks.sol";
-
 import {SafeCast} from "v4-core/src/libraries/SafeCast.sol";
-
 import {BalanceDelta, toBalanceDelta} from "v4-core/src/types/BalanceDelta.sol";
 import {BeforeSwapDelta, toBeforeSwapDelta} from "v4-core/src/types/BeforeSwapDelta.sol";
 import {Currency} from "v4-core/src/types/Currency.sol";
@@ -140,8 +137,9 @@ abstract contract BaseCustomCurve is BaseCustomAccounting {
      */
     function _modifyLiquidity(bytes memory params) internal virtual override returns (BalanceDelta delta) {
         (int128 amount0, int128 amount1) = abi.decode(params, (int128, int128));
-        delta =
-            abi.decode(poolManager.unlock(abi.encode(CallbackDataCustom(msg.sender, amount0, amount1))), (BalanceDelta));
+        delta = abi.decode(
+            poolManager.unlock(abi.encode(CallbackDataCustom(msg.sender, amount0, amount1))), (BalanceDelta)
+        );
     }
 
     /**

@@ -49,7 +49,9 @@ contract VerifierChannel is Prng {
             let counterPtr := add(channelPtr, 0x40)
 
             let endPtr := add(targetPtr, mul(nElements, 0x20))
-            for {} lt(targetPtr, endPtr) { targetPtr := add(targetPtr, 0x20) } {
+            for {} lt(targetPtr, endPtr) {
+                targetPtr := add(targetPtr, 0x20)
+            } {
                 // *targetPtr = getRandomFieldElement(getPrngPtr(channelPtr));
 
                 let fieldElement := BOUND

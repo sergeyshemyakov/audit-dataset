@@ -5,12 +5,10 @@ import "@openzeppelin/contracts8/access/Ownable.sol";
 import "@openzeppelin/contracts8/token/ERC20/IERC20.sol";
 
 import "../../contracts/common/CalledByVm.sol";
-
 import "../../contracts/common/FixidityLib.sol";
 import "../../contracts/common/Initializable.sol";
 import "../../contracts/common/interfaces/ICeloVersionedContract.sol";
 import "../../contracts/stability/interfaces/ISortedOracles.sol";
-
 import "./interfaces/IDecimals.sol";
 import "./interfaces/IFeeCurrency.sol";
 import "./interfaces/IFeeCurrencyAdapter.sol";

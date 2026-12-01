@@ -179,7 +179,9 @@ contract DowntimeSlasher is ICeloVersionedContract, SlasherUtil {
                 if (startBlocks[i].mod(epochSize) == 1) {
                     require(
                         getValidatorAccountFromSignerIndex(signerIndices[signerIndicesIndex], startBlocks[i].sub(1))
-                            == getValidatorAccountFromSignerIndex(signerIndices[signerIndicesIndex.add(1)], startBlocks[i]),
+                            == getValidatorAccountFromSignerIndex(
+                                signerIndices[signerIndicesIndex.add(1)], startBlocks[i]
+                            ),
                         "indices do not point to the same validator"
                     );
                     signerIndicesIndex = signerIndicesIndex.add(1);

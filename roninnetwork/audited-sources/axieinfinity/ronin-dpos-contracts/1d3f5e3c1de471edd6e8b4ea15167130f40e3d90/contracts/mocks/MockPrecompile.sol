@@ -14,7 +14,10 @@ contract MockPrecompile {
         return Sorting.sort(_validators, _weights);
     }
 
-    function validatingDoubleSignProof(bytes calldata, /*_header1*/ bytes calldata /*_header2*/ )
+    function validatingDoubleSignProof(
+        bytes calldata, /*_header1*/
+        bytes calldata /*_header2*/
+    )
         public
         pure
         returns (bool _validEvidence)

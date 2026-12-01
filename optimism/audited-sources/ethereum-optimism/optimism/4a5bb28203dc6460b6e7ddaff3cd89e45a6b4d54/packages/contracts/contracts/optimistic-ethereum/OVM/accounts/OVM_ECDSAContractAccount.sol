@@ -7,7 +7,6 @@ import {iOVM_ECDSAContractAccount} from "../../iOVM/accounts/iOVM_ECDSAContractA
 
 /* Library Imports */
 import {Lib_EIP155Tx} from "../../libraries/codec/Lib_EIP155Tx.sol";
-
 import {Lib_PredeployAddresses} from "../../libraries/constants/Lib_PredeployAddresses.sol";
 import {Lib_ExecutionManagerWrapper} from "../../libraries/wrappers/Lib_ExecutionManagerWrapper.sol";
 
@@ -27,28 +26,23 @@ import {SafeMath} from "@openzeppelin/contracts/math/SafeMath.sol";
  * Runtime target: OVM
  */
 contract OVM_ECDSAContractAccount is iOVM_ECDSAContractAccount {
-    /**
-     *
+    /*************
      * Libraries *
-     *
-     */
+     *************/
+
     using Lib_EIP155Tx for Lib_EIP155Tx.EIP155Tx;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     // TODO: should be the amount sufficient to cover the gas costs of all of the transactions up
     // to and including the CALL/CREATE which forms the entrypoint of the transaction.
     uint256 constant EXECUTION_VALIDATION_GAS_OVERHEAD = 25000;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Executes a signed transaction.
@@ -84,9 +78,11 @@ contract OVM_ECDSAContractAccount is iOVM_ECDSAContractAccount {
 
         // Transfer fee to relayer.
         require(
-            OVM_ETH(Lib_PredeployAddresses.OVM_ETH).transfer(
-                Lib_PredeployAddresses.SEQUENCER_FEE_WALLET, SafeMath.mul(transaction.gasLimit, transaction.gasPrice)
-            ),
+            OVM_ETH(Lib_PredeployAddresses.OVM_ETH)
+                .transfer(
+                    Lib_PredeployAddresses.SEQUENCER_FEE_WALLET,
+                    SafeMath.mul(transaction.gasLimit, transaction.gasPrice)
+                ),
             "Fee was not transferred to relayer."
         );
 

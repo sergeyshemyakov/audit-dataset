@@ -27,9 +27,5 @@ abstract contract MTokenAssetData {
 
     function calculateAssetIdWithTokenId(uint256 assetType, uint256 tokenId) public view virtual returns (uint256);
 
-    function calculateMintableAssetId(uint256 assetType, bytes memory mintingBlob)
-        public
-        pure
-        virtual
-        returns (uint256);
+    function calculateMintableAssetId(uint256 assetType, bytes memory mintingBlob) public pure virtual returns (uint256);
 }

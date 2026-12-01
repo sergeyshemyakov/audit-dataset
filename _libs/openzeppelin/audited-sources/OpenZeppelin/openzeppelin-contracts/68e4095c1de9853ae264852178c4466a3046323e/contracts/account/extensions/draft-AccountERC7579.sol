@@ -16,14 +16,11 @@ import {
     MODULE_TYPE_FALLBACK,
     MODULE_TYPE_VALIDATOR
 } from "../../interfaces/draft-IERC7579.sol";
-
 import {Bytes} from "../../utils/Bytes.sol";
-
 import {Calldata} from "../../utils/Calldata.sol";
 import {LowLevelCall} from "../../utils/LowLevelCall.sol";
 import {Packing} from "../../utils/Packing.sol";
 import {EnumerableSet} from "../../utils/structs/EnumerableSet.sol";
-
 import {Account} from "../Account.sol";
 
 /**
@@ -58,13 +55,7 @@ import {Account} from "../Account.sol";
  *
  * WARNING: Removing all validator modules will render the account inoperable, as no user operations can be validated thereafter.
  */
-abstract contract AccountERC7579 is
-    Account,
-    IERC1271,
-    IERC7579Execution,
-    IERC7579AccountConfig,
-    IERC7579ModuleConfig
-{
+abstract contract AccountERC7579 is Account, IERC1271, IERC7579Execution, IERC7579AccountConfig, IERC7579ModuleConfig {
     using Bytes for *;
     using ERC7579Utils for *;
     using EnumerableSet for *;
@@ -111,10 +102,10 @@ abstract contract AccountERC7579 is
      */
     function supportsExecutionMode(bytes32 encodedMode) public view virtual returns (bool) {
         (CallType callType, ExecType execType,,) = Mode.wrap(encodedMode).decodeMode();
-        return (
-            callType == ERC7579Utils.CALLTYPE_SINGLE || callType == ERC7579Utils.CALLTYPE_BATCH
-                || callType == ERC7579Utils.CALLTYPE_DELEGATECALL
-        ) && (execType == ERC7579Utils.EXECTYPE_DEFAULT || execType == ERC7579Utils.EXECTYPE_TRY);
+        return (callType == ERC7579Utils.CALLTYPE_SINGLE
+                || callType == ERC7579Utils.CALLTYPE_BATCH
+                || callType == ERC7579Utils.CALLTYPE_DELEGATECALL)
+            && (execType == ERC7579Utils.EXECTYPE_DEFAULT || execType == ERC7579Utils.EXECTYPE_TRY);
     }
 
     /**
@@ -163,8 +154,10 @@ abstract contract AccountERC7579 is
         if (moduleTypeId == MODULE_TYPE_EXECUTOR) {
             return _executors.contains(module);
         }
-        if (moduleTypeId == MODULE_TYPE_FALLBACK) {
+        if (
+            moduleTypeId == MODULE_TYPE_FALLBACK
             // ERC-7579 requires this function to return bool, never revert. Check length to avoid out-of-bounds access.
+        ) {
             return additionalContext.length > 3 && _fallbacks[bytes4(additionalContext[0:4])] == module;
         }
         return false;
@@ -432,7 +425,11 @@ abstract contract AccountERC7579 is
     }
 
     /// @dev By default, only use the modules for validation of userOp and signature. Disable raw signatures.
-    function _rawSignatureValidation(bytes32, /*hash*/ bytes calldata /*signature*/ )
+    function _rawSignatureValidation(
+        bytes32,
+        /*hash*/
+        bytes calldata /*signature*/
+    )
         internal
         view
         virtual

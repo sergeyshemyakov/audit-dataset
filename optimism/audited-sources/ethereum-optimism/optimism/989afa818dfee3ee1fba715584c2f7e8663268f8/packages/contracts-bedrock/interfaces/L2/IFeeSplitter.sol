@@ -6,7 +6,6 @@ import {ISemver} from "interfaces/universal/ISemver.sol";
 
 interface IFeeSplitter is ISemver {
     event Initialized(uint8 version);
-
     error FeeSplitter_ExceedsMaxFeeDisbursementTime();
     error FeeSplitter_SharesCalculatorCannotBeZero();
     error FeeSplitter_DisbursementIntervalNotReached();

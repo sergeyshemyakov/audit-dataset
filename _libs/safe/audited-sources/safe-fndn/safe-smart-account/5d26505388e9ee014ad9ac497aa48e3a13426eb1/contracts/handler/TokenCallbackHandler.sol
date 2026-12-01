@@ -71,11 +71,7 @@ contract TokenCallbackHandler is
      *      the address, the keccak256 hash of ERC777TokensSender (0x29ddb589b1fb5fc7cf394961c1adf5f8c6454761adf795e67fe149f658abe895) as the
      *      interface hash, and the address of the contract implementing the ERC777TokensSender as the implementer."
      */
-    function tokensReceived(address, address, address, uint256, bytes calldata, bytes calldata)
-        external
-        pure
-        override
-    {
+    function tokensReceived(address, address, address, uint256, bytes calldata, bytes calldata) external pure override {
         // We implement this for completeness, doesn't really have any value
     }
 

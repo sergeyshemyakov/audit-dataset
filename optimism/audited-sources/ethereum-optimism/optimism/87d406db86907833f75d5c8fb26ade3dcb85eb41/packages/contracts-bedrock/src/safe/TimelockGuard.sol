@@ -3,13 +3,11 @@ pragma solidity 0.8.15;
 
 // Safe
 import {Safe} from "safe-contracts/Safe.sol";
-
 import {BaseGuard} from "safe-contracts/base/GuardManager.sol";
 import {Enum} from "safe-contracts/common/Enum.sol";
 
 // Libraries
 import {EnumerableSet} from "@openzeppelin/contracts/utils/structs/EnumerableSet.sol";
-
 import {Constants} from "src/libraries/Constants.sol";
 import {SemverComp} from "src/libraries/SemverComp.sol";
 

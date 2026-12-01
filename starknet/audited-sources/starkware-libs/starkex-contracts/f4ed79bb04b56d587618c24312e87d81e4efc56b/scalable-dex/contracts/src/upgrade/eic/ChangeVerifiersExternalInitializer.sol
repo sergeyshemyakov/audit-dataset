@@ -13,7 +13,6 @@ import "../../libraries/LibConstants.sol";
 */
 contract ChangeVerifiersExternalInitializer is ExternalInitializer, MainStorage, LibConstants {
     using Addresses for address;
-
     uint256 constant ENTRY_NOT_FOUND = uint256(~0);
 
     /*

@@ -57,17 +57,18 @@ contract V3DexSwap is IV3DexSwap {
         require(_deadline >= block.timestamp, DeadlineInThePast());
         require(_minLineaOut > 0, ZeroMinLineaOutNotAllowed());
 
-        amountOut = ISwapRouterV3(ROUTER).exactInputSingle(
-            ISwapRouterV3.ExactInputSingleParams({
-                tokenIn: WETH_TOKEN,
-                tokenOut: LINEA_TOKEN,
-                tickSpacing: POOL_TICK_SPACING,
-                recipient: msg.sender,
-                deadline: _deadline,
-                amountIn: msg.value,
-                amountOutMinimum: _minLineaOut,
-                sqrtPriceLimitX96: _sqrtPriceLimitX96
-            })
-        );
+        amountOut = ISwapRouterV3(ROUTER)
+            .exactInputSingle(
+                ISwapRouterV3.ExactInputSingleParams({
+                    tokenIn: WETH_TOKEN,
+                    tokenOut: LINEA_TOKEN,
+                    tickSpacing: POOL_TICK_SPACING,
+                    recipient: msg.sender,
+                    deadline: _deadline,
+                    amountIn: msg.value,
+                    amountOutMinimum: _minLineaOut,
+                    sqrtPriceLimitX96: _sqrtPriceLimitX96
+                })
+            );
     }
 }

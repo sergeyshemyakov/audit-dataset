@@ -4,5 +4,6 @@ pragma solidity ^0.5.0;
 /// @author Richard Meissner - <richard@gnosis.pm>
 contract EtherPaymentFallback {
     /// @dev Fallback function accepts Ether transactions.
-    function() external payable {}
+    function() external payable;
+
 }

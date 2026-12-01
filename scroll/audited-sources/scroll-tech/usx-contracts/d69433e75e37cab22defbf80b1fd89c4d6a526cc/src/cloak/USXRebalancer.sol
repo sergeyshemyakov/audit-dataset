@@ -2,10 +2,10 @@
 
 pragma solidity 0.8.30;
 
-import {AccessControlEnumerableUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/access/extensions/AccessControlEnumerableUpgradeable.sol";
+import {
+    AccessControlEnumerableUpgradeable
+} from "@openzeppelin/contracts-upgradeable/access/extensions/AccessControlEnumerableUpgradeable.sol";
 import {ReentrancyGuardUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Address} from "@openzeppelin/contracts/utils/Address.sol";
@@ -23,17 +23,13 @@ contract USXRebalancer is AccessControlEnumerableUpgradeable, ReentrancyGuardUpg
     using EnumerableSet for EnumerableSet.AddressSet;
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when the insufficient USDC balance
     error ErrorInsufficientUSDCBalance();
@@ -47,11 +43,9 @@ contract USXRebalancer is AccessControlEnumerableUpgradeable, ReentrancyGuardUpg
     /// @dev Thrown when the insufficient USX amount
     error ErrorInsufficientUSXAmount();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The role required to rebalance the contract
     bytes32 public constant REBALANCE_ROLE = keccak256("REBALANCE_ROLE");
@@ -59,11 +53,9 @@ contract USXRebalancer is AccessControlEnumerableUpgradeable, ReentrancyGuardUpg
     /// @notice The gas limit for the deposit operation
     uint256 private constant GAS_LIMIT = 1000000;
 
-    /**
-     *
+    /***********************
      * Immutable Variables *
-     *
-     */
+     ***********************/
 
     /// @notice The address of the USDC token
     address public immutable USDC;
@@ -74,11 +66,9 @@ contract USXRebalancer is AccessControlEnumerableUpgradeable, ReentrancyGuardUpg
     /// @notice The address of the ERC20 gateway in scroll
     address public immutable erc20Gateway;
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @notice A struct representing an encrypted receiver
     /// @param receiver The encrypted receiver
@@ -88,11 +78,9 @@ contract USXRebalancer is AccessControlEnumerableUpgradeable, ReentrancyGuardUpg
         uint256 keyId;
     }
 
-    /**
-     *
+    /*********************
      * Storage Variables *
-     *
-     */
+     *********************/
 
     /// @notice The list of supported swap routers
     EnumerableSet.AddressSet private supportedSwapRouters;
@@ -100,11 +88,9 @@ contract USXRebalancer is AccessControlEnumerableUpgradeable, ReentrancyGuardUpg
     /// @notice Mapping from swap router to token spender
     mapping(address => address) private spenders;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @custom:oz-upgrades-unsafe-allow constructor
     /// @dev This constructor is used to initialize the immutable variables
@@ -134,11 +120,9 @@ contract USXRebalancer is AccessControlEnumerableUpgradeable, ReentrancyGuardUpg
     /// @notice Receive function for ETH
     receive() external payable {}
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice Returns the supported swap routers
     /// @return swapRouters The supported swap routers
@@ -149,11 +133,9 @@ contract USXRebalancer is AccessControlEnumerableUpgradeable, ReentrancyGuardUpg
         }
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Rebalances the contract by minting USX with USDC
     /// @param amountUSDC The amount of USDC to mint
@@ -209,11 +191,9 @@ contract USXRebalancer is AccessControlEnumerableUpgradeable, ReentrancyGuardUpg
         _transferUSX(usxAmount, usxReceiver);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Withdraws tokens from the contract
     /// @dev This function is used to withdraw fees or unexpected tokens from the contract.
@@ -244,11 +224,9 @@ contract USXRebalancer is AccessControlEnumerableUpgradeable, ReentrancyGuardUpg
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to transfer USX to the L1 ERC20 gateway validium
     /// @param amountUSX The amount of USX to transfer
@@ -256,8 +234,7 @@ contract USXRebalancer is AccessControlEnumerableUpgradeable, ReentrancyGuardUpg
     function _transferUSX(uint256 amountUSX, EncryptedReceiver memory usxReceiver) internal {
         // approve and deposit USX to the L1 ERC20 gateway validium
         IERC20(USX).forceApprove(erc20Gateway, amountUSX);
-        IL1ERC20GatewayValidium(erc20Gateway).depositERC20(
-            USX, usxReceiver.receiver, amountUSX, GAS_LIMIT, usxReceiver.keyId
-        );
+        IL1ERC20GatewayValidium(erc20Gateway)
+            .depositERC20(USX, usxReceiver.receiver, amountUSX, GAS_LIMIT, usxReceiver.keyId);
     }
 }

@@ -11,15 +11,12 @@ library CIP20Lib {
     uint8 private constant BLAKE2S_SELECTOR = 0x10;
 
     // BLAKE2S_DEFAULT_CONFIG = createBlake2sConfig(32, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0)
-    bytes32 private constant BLAKE2S_DEFAULT_CONFIG = 0x2000010100000000000000000000000000000000000000000000000000000000;
+    bytes32 private constant BLAKE2S_DEFAULT_CONFIG =
+        0x2000010100000000000000000000000000000000000000000000000000000000;
 
     // Accepts a fully formed input blob. This should include any config
     // options and the preimage, but not the selector.
-    function executeCIP20(bytes memory input, uint8 selector, uint256 output_len)
-        internal
-        view
-        returns (bytes memory)
-    {
+    function executeCIP20(bytes memory input, uint8 selector, uint256 output_len) internal view returns (bytes memory) {
         uint8 addr = CIP20_ADDRESS;
         bytes memory output = new bytes(output_len);
 
@@ -33,15 +30,14 @@ library CIP20Lib {
         assembly {
             mstore(input, selector) // selector
 
-            success :=
-                staticcall(
-                    sub(gas, 2000),
-                    addr,
-                    add(input, 0x1F), // location is shifted 1 byte for selector
-                    add(len, 0x01), // length w/ selector
-                    add(output, 0x20), // location
-                    mload(output) // length
-                )
+            success := staticcall(
+                sub(gas, 2000),
+                addr,
+                add(input, 0x1F), // location is shifted 1 byte for selector
+                add(len, 0x01), // length w/ selector
+                add(output, 0x20), // location
+                mload(output) // length
+            )
 
             // Restore the input array length prefix
             mstore(input, len)

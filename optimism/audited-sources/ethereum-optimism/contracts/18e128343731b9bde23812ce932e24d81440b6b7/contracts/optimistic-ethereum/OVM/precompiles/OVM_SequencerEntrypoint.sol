@@ -19,11 +19,9 @@ import {Lib_SafeExecutionManagerWrapper} from "../../libraries/wrappers/Lib_Safe
 contract OVM_SequencerEntrypoint {
     using Lib_EIP155Tx for Lib_EIP155Tx.EIP155Tx;
 
-    /**
-     *
+    /*********************
      * Fallback Function *
-     *
-     */
+     *********************/
 
     /**
      * Expects an RLP-encoded EIP155 transaction as input. See the EIP for a more detailed

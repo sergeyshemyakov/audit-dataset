@@ -149,6 +149,7 @@ contract DataLayrTests is DSTest, DataLayrTestHelper {
 
         // multiple scoped blocks helps fix 'stack too deep' errors
         {
+
             uint32 numberOfNonSigners = 2;
             uint32 dataStoreId = dlsm.taskNumber() - 1;
             data = abi.encodePacked(

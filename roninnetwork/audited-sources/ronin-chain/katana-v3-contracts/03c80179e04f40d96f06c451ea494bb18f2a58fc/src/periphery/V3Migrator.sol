@@ -11,12 +11,10 @@ import "./libraries/TransferHelper.sol";
 
 import "./base/Multicall.sol";
 import "./base/PeripheryImmutableState.sol";
-
 import "./base/PoolInitializer.sol";
 import "./base/SelfPermit.sol";
 import "./interfaces/IKatanaV2Pair.sol";
 import "./interfaces/IV3Migrator.sol";
-
 import "./interfaces/external/IWETH9.sol";
 
 /// @title Katana V3 Migrator
@@ -52,21 +50,22 @@ contract V3Migrator is IV3Migrator, PeripheryImmutableState, Multicall, SelfPerm
         TransferHelper.safeApprove(params.token1, nonfungiblePositionManager, amount1V2ToMigrate);
 
         // mint v3 position
-        (,, uint256 amount0V3, uint256 amount1V3) = INonfungiblePositionManager(nonfungiblePositionManager).mint(
-            INonfungiblePositionManager.MintParams({
-                token0: params.token0,
-                token1: params.token1,
-                fee: params.fee,
-                tickLower: params.tickLower,
-                tickUpper: params.tickUpper,
-                amount0Desired: amount0V2ToMigrate,
-                amount1Desired: amount1V2ToMigrate,
-                amount0Min: params.amount0Min,
-                amount1Min: params.amount1Min,
-                recipient: params.recipient,
-                deadline: params.deadline
-            })
-        );
+        (,, uint256 amount0V3, uint256 amount1V3) = INonfungiblePositionManager(nonfungiblePositionManager)
+            .mint(
+                INonfungiblePositionManager.MintParams({
+                    token0: params.token0,
+                    token1: params.token1,
+                    fee: params.fee,
+                    tickLower: params.tickLower,
+                    tickUpper: params.tickUpper,
+                    amount0Desired: amount0V2ToMigrate,
+                    amount1Desired: amount1V2ToMigrate,
+                    amount0Min: params.amount0Min,
+                    amount1Min: params.amount1Min,
+                    recipient: params.recipient,
+                    deadline: params.deadline
+                })
+            );
 
         // if necessary, clear allowance and refund dust
         if (amount0V3 < amount0V2) {
@@ -105,8 +104,7 @@ contract V3Migrator is IV3Migrator, PeripheryImmutableState, Multicall, SelfPerm
         returns (address pool)
     {
         AuthorizationLib.checkPair(governance, token0, token1);
-        return INonfungiblePositionManager(nonfungiblePositionManager).createAndInitializePoolIfNecessary(
-            token0, token1, fee, sqrtPriceX96
-        );
+        return INonfungiblePositionManager(nonfungiblePositionManager)
+            .createAndInitializePoolIfNecessary(token0, token1, fee, sqrtPriceX96);
     }
 }

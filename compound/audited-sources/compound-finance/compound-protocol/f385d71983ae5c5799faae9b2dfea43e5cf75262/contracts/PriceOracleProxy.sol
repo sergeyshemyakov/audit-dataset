@@ -2,7 +2,6 @@ pragma solidity ^0.5.8;
 
 import "./CErc20.sol";
 import "./CToken.sol";
-
 import "./Comptroller.sol";
 import "./PriceOracle.sol";
 

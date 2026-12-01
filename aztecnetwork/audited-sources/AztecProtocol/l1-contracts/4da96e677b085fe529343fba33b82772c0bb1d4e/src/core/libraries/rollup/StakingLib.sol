@@ -3,7 +3,6 @@
 pragma solidity >=0.8.27;
 
 import {IStakingCore} from "@aztec/core/interfaces/IStaking.sol";
-
 import {Errors} from "@aztec/core/libraries/Errors.sol";
 import {DepositArgs, StakingQueue, StakingQueueLib} from "@aztec/core/libraries/StakingQueue.sol";
 import {Epoch, TimeLib, Timestamp} from "@aztec/core/libraries/TimeLib.sol";
@@ -12,16 +11,13 @@ import {
     StakingQueueConfig,
     StakingQueueConfigLib
 } from "@aztec/core/libraries/compressed-data/StakingQueueConfig.sol";
-
 import {AttesterConfig, GSE, IGSECore} from "@aztec/governance/GSE.sol";
 import {Governance} from "@aztec/governance/Governance.sol";
 import {Proposal} from "@aztec/governance/interfaces/IGovernance.sol";
 import {ProposalLib} from "@aztec/governance/libraries/ProposalLib.sol";
 import {GovernanceProposer} from "@aztec/governance/proposer/GovernanceProposer.sol";
 import {G1Point, G2Point} from "@aztec/shared/libraries/BN254Lib.sol";
-import {
-    CompressedEpoch, CompressedTimeMath, CompressedTimestamp
-} from "@aztec/shared/libraries/CompressedTimeMath.sol";
+import {CompressedEpoch, CompressedTimeMath, CompressedTimestamp} from "@aztec/shared/libraries/CompressedTimeMath.sol";
 import {IERC20} from "@oz/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@oz/token/ERC20/utils/SafeERC20.sol";
 import {Math} from "@oz/utils/math/Math.sol";
@@ -309,9 +305,8 @@ library StakingLib {
         uint256 amount = store.gse.ACTIVATION_THRESHOLD();
 
         store.stakingAsset.safeTransferFrom(msg.sender, address(this), amount);
-        store.entryQueue.enqueue(
-            _attester, _withdrawer, _publicKeyInG1, _publicKeyInG2, _proofOfPossession, _moveWithLatestRollup
-        );
+        store.entryQueue
+            .enqueue(_attester, _withdrawer, _publicKeyInG1, _publicKeyInG2, _proofOfPossession, _moveWithLatestRollup);
         emit IStakingCore.ValidatorQueued(_attester, _withdrawer);
     }
 
@@ -369,17 +364,18 @@ library StakingLib {
         uint256 depositCount = 0;
         for (uint256 i = 0; i < numToDequeue; i++) {
             DepositArgs memory args = store.entryQueue.dequeue();
-            (bool success, bytes memory data) = address(store.gse).call(
-                abi.encodeWithSelector(
-                    IGSECore.deposit.selector,
-                    args.attester,
-                    args.withdrawer,
-                    args.publicKeyInG1,
-                    args.publicKeyInG2,
-                    args.proofOfPossession,
-                    args.moveWithLatestRollup
-                )
-            );
+            (bool success, bytes memory data) = address(store.gse)
+                .call(
+                    abi.encodeWithSelector(
+                        IGSECore.deposit.selector,
+                        args.attester,
+                        args.withdrawer,
+                        args.publicKeyInG1,
+                        args.publicKeyInG2,
+                        args.proofOfPossession,
+                        args.moveWithLatestRollup
+                    )
+                );
             if (success) {
                 depositCount++;
                 emit IStakingCore.Deposit(

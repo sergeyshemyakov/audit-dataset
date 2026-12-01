@@ -56,7 +56,7 @@ contract Reserve is IReserve, Ownable, Initializable, UsingRegistry, ReentrancyG
         _;
     }
 
-    function() external payable {} // solhint-disable no-empty-blocks
+    function() external payable; // solhint-disable no-empty-blocks
 
     /**
      * @notice Initializes critical variables.
@@ -258,8 +258,8 @@ contract Reserve is IReserve, Ownable, Initializable, UsingRegistry, ReentrancyG
     }
 
     /*
-    * Internal functions
-    */
+     * Internal functions
+     */
     /**
      * @notice Computes a tobin tax based on the reserve ratio.
      * @return The numerator of the tobin tax amount, where the denominator is 1000.

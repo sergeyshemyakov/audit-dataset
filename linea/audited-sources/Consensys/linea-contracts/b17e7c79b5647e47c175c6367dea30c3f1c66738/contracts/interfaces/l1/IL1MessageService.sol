@@ -6,6 +6,7 @@ pragma solidity 0.8.24;
  * @author ConsenSys Software Inc.
  * @custom:security-contact security-report@linea.build
  */
+
 interface IL1MessageService {
     /**
      * @param proof The proof array related to the claimed message.
@@ -39,7 +40,6 @@ interface IL1MessageService {
     /**
      * @dev Thrown when L2 merkle root does not exist.
      */
-
     error L2MerkleRootDoesNotExist();
 
     /**

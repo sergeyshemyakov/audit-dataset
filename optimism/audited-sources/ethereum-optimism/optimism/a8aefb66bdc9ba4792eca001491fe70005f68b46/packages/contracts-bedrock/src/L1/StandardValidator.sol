@@ -3,26 +3,21 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {LibString} from "@solady/utils/LibString.sol";
-
 import {Duration} from "src/dispute/lib/LibUDT.sol";
 import {Claim, GameType, GameTypes} from "src/dispute/lib/Types.sol";
-
 import {Hash} from "src/dispute/lib/Types.sol";
 import {Constants} from "src/libraries/Constants.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IL1CrossDomainMessenger} from "interfaces/L1/IL1CrossDomainMessenger.sol";
 import {IL1ERC721Bridge} from "interfaces/L1/IL1ERC721Bridge.sol";
 import {IL1StandardBridge} from "interfaces/L1/IL1StandardBridge.sol";
-
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IMIPS64} from "interfaces/cannon/IMIPS64.sol";
 import {IPreimageOracle} from "interfaces/cannon/IPreimageOracle.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
@@ -326,8 +321,9 @@ contract StandardValidator is ISemver {
     {
         IL1StandardBridge _bridge = IL1StandardBridge(payable(_sysCfg.l1StandardBridge()));
         _errors = internalRequire(LibString.eq(_bridge.version(), l1StandardBridgeVersion()), "L1SB-10", _errors);
-        _errors =
-            internalRequire(_admin.getProxyImplementation(address(_bridge)) == l1StandardBridgeImpl, "L1SB-20", _errors);
+        _errors = internalRequire(
+            _admin.getProxyImplementation(address(_bridge)) == l1StandardBridgeImpl, "L1SB-20", _errors
+        );
 
         IL1CrossDomainMessenger _messenger = IL1CrossDomainMessenger(_sysCfg.l1CrossDomainMessenger());
 
@@ -389,8 +385,9 @@ contract StandardValidator is ISemver {
     {
         IOptimismPortal2 _portal = IOptimismPortal2(payable(_sysCfg.optimismPortal()));
         _errors = internalRequire(LibString.eq(_portal.version(), optimismPortalVersion()), "PORTAL-10", _errors);
-        _errors =
-            internalRequire(_admin.getProxyImplementation(address(_portal)) == optimismPortalImpl, "PORTAL-20", _errors);
+        _errors = internalRequire(
+            _admin.getProxyImplementation(address(_portal)) == optimismPortalImpl, "PORTAL-20", _errors
+        );
 
         IDisputeGameFactory _dgf = IDisputeGameFactory(_sysCfg.disputeGameFactory());
         _errors = internalRequire(address(_portal.disputeGameFactory()) == address(_dgf), "PORTAL-30", _errors);

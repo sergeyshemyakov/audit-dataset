@@ -5,7 +5,7 @@ import "../interfaces/MOperator.sol";
 import "./MainStorage.sol";
 
 /**
- * The Operator of the contract is the entity entitled to submit state update requests
+ *   The Operator of the contract is the entity entitled to submit state update requests
  *   by calling :sol:func:`updateState`.
  *
  *   An Operator may be instantly appointed or removed by the contract Governor

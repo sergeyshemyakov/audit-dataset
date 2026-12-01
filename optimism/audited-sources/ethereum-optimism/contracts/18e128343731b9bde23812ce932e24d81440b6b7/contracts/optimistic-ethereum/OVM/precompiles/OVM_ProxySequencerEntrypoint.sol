@@ -14,20 +14,18 @@ import {Lib_SafeExecutionManagerWrapper} from "../../libraries/wrappers/Lib_Safe
  * Runtime target: OVM
  */
 contract OVM_ProxySequencerEntrypoint {
-    /**
-     *
+    /*********************
      * Fallback Function *
-     *
-     */
+     *********************/
+
     fallback() external {
         Lib_SafeExecutionManagerWrapper.safeDELEGATECALL(gasleft(), _getImplementation(), msg.data);
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
+
     function init(address _implementation, address _owner) external {
         Lib_SafeExecutionManagerWrapper.safeREQUIRE(
             _getOwner() == address(0), "ProxySequencerEntrypoint has already been inited"
@@ -44,11 +42,10 @@ contract OVM_ProxySequencerEntrypoint {
         _setImplementation(_implementation);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
+
     function _setImplementation(address _implementation) internal {
         Lib_SafeExecutionManagerWrapper.safeSSTORE(bytes32(uint256(0)), bytes32(uint256(uint160(_implementation))));
     }

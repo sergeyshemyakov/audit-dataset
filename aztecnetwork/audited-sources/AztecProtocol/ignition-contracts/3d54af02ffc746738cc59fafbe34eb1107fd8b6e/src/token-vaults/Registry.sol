@@ -213,9 +213,7 @@ contract Registry is Ownable2Step, IRegistry {
      */
     function getGlobalLockParams() external view override(IRegistry) returns (LockParams memory) {
         return LockParams({
-            startTime: unlockStartTime,
-            cliffDuration: UNLOCK_CLIFF_DURATION,
-            lockDuration: UNLOCK_LOCK_DURATION
+            startTime: unlockStartTime, cliffDuration: UNLOCK_CLIFF_DURATION, lockDuration: UNLOCK_LOCK_DURATION
         });
     }
 

@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 // Libraries
-
 import {JSONParserLib} from "solady/src/utils/JSONParserLib.sol";
 import {LibString} from "solady/src/utils/LibString.sol";
 

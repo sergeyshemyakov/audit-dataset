@@ -24,7 +24,9 @@ library FixedPointMathLib {
             z := mul(x, y)
 
             // Equivalent to require(x == 0 || (x * y) / x == y)
-            if iszero(or(iszero(x), eq(div(z, x), y))) { revert(0, 0) }
+            if iszero(or(iszero(x), eq(div(z, x), y))) {
+                revert(0, 0)
+            }
 
             // If baseUnit is zero this will return zero instead of reverting.
             z := div(z, baseUnit)
@@ -41,7 +43,9 @@ library FixedPointMathLib {
                 iszero(y),
                 // Equivalent to require(x == 0 || (x * baseUnit) / x == baseUnit)
                 iszero(or(iszero(x), eq(div(z, x), baseUnit)))
-            ) { revert(0, 0) }
+            ) {
+                revert(0, 0)
+            }
 
             // We ensure y is not zero above, so there is never division by zero here.
             z := div(z, y)
@@ -85,7 +89,9 @@ library FixedPointMathLib {
                 } {
                     // Revert immediately if x^2 would overflow.
                     // Equivalent to iszero(eq(div(xx, x), x))
-                    if shr(128, x) { revert(0, 0) }
+                    if shr(128, x) {
+                        revert(0, 0)
+                    }
 
                     // Store x squared.
                     let xx := mul(x, x)
@@ -94,7 +100,9 @@ library FixedPointMathLib {
                     let xxRound := add(xx, half)
 
                     // Revert xx + half overflowed.
-                    if lt(xxRound, xx) { revert(0, 0) }
+                    if lt(xxRound, xx) {
+                        revert(0, 0)
+                    }
 
                     // Set x to scaled xxRound.
                     x := div(xxRound, baseUnit)
@@ -105,13 +113,17 @@ library FixedPointMathLib {
                         let zx := mul(z, x)
 
                         // If x is non-zero and zx overflowed, revert.
-                        if and(iszero(iszero(x)), iszero(eq(div(zx, x), z))) { revert(0, 0) }
+                        if and(iszero(iszero(x)), iszero(eq(div(zx, x), z))) {
+                            revert(0, 0)
+                        }
 
                         // Round to the nearest number.
                         let zxRound := add(zx, half)
 
                         // Revert if zx + half overflowed.
-                        if lt(zxRound, zx) { revert(0, 0) }
+                        if lt(zxRound, zx) {
+                            revert(0, 0)
+                        }
 
                         // Return properly scaled zxRound.
                         z := div(zxRound, baseUnit)

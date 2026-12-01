@@ -25,7 +25,6 @@ import "../../libraries/ERC165.sol";
 import "../../libraries/gateway/GatewayRouter.sol";
 import {ArbitrumEnabledToken} from "../ICustomToken.sol";
 import "../L1ArbitrumMessenger.sol";
-
 import "./IL1ArbitrumGateway.sol";
 import "./IL1GatewayRouter.sol";
 

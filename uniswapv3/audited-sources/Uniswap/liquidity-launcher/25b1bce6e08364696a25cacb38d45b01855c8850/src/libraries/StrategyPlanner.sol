@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 import {BasePositionParams, FullRangeParams, OneSidedParams, TickBounds} from "../types/PositionTypes.sol";
-
 import {ActionsBuilder} from "./ActionsBuilder.sol";
 import {ParamsBuilder} from "./ParamsBuilder.sol";
 import {TickCalculations} from "./TickCalculations.sol";

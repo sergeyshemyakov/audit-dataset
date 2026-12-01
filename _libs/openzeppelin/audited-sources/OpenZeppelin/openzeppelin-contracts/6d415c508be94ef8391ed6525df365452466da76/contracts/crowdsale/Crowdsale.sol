@@ -73,9 +73,7 @@ contract Crowdsale is ReentrancyGuard {
      * of 2300, which is not enough to call buyTokens. Consider calling
      * buyTokens directly when purchasing tokens from a contract.
      */
-    function() external payable {
-        buyTokens(msg.sender);
-    }
+    function() external payable;
 
     /**
      * @return the token being sold.

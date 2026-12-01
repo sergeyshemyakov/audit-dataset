@@ -2,7 +2,6 @@
 pragma solidity ^0.8.19;
 
 import {IPoolManager} from "@uniswap/v4-core/src/interfaces/IPoolManager.sol";
-
 import {SafeCast} from "@uniswap/v4-core/src/libraries/SafeCast.sol";
 import {TickMath} from "@uniswap/v4-core/src/libraries/TickMath.sol";
 import {BalanceDelta} from "@uniswap/v4-core/src/types/BalanceDelta.sol";
@@ -16,7 +15,6 @@ import {Actions} from "./libraries/Actions.sol";
 import {BipsLibrary} from "./libraries/BipsLibrary.sol";
 import {CalldataDecoder} from "./libraries/CalldataDecoder.sol";
 import {PathKey, PathKeyLib} from "./libraries/PathKey.sol";
-
 import {SafeCastTemp} from "./libraries/SafeCast.sol";
 
 /// @title UniswapV4Router
@@ -88,8 +86,8 @@ abstract contract V4Router is IV4Router, BaseActionsRouter, DeltaResolver {
         uint128 amountIn =
             _mapInputAmount(params.amountIn, params.zeroForOne ? params.poolKey.currency0 : params.poolKey.currency1);
         uint128 amountOut = _swap(
-            params.poolKey, params.zeroForOne, int256(-int128(amountIn)), params.sqrtPriceLimitX96, params.hookData
-        ).toUint128();
+                params.poolKey, params.zeroForOne, int256(-int128(amountIn)), params.sqrtPriceLimitX96, params.hookData
+            ).toUint128();
         if (amountOut < params.amountOutMinimum) {
             revert V4TooLittleReceived();
         }
@@ -121,15 +119,14 @@ abstract contract V4Router is IV4Router, BaseActionsRouter, DeltaResolver {
     }
 
     function _swapExactOutputSingle(IV4Router.ExactOutputSingleParams calldata params) private {
-        uint128 amountIn = (
-            -_swap(
+        uint128 amountIn = (-_swap(
                 params.poolKey,
                 params.zeroForOne,
                 int256(int128(params.amountOut)),
                 params.sqrtPriceLimitX96,
                 params.hookData
-            )
-        ).toUint128();
+            ))
+        .toUint128();
         if (amountIn > params.amountInMaximum) {
             revert V4TooMuchRequested();
         }

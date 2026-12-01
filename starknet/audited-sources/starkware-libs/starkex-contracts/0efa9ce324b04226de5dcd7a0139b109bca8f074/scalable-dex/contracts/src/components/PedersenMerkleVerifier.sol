@@ -22,13 +22,13 @@ contract PedersenMerkleVerifier {
     }
 
     /**
-     * Verifies a merkle proof for a Merkle commitment.
+     *   Verifies a merkle proof for a Merkle commitment.
      *
      *   The Merkle commitment uses the Pedersen hash variation described next:
      *
-     *   - **Hash constants:** A sequence :math:`p_i` of 504 points on an elliptic curve and an additional :math:`ec_{shift}` point
-     *   - **Input:** A vector of 504 bits :math:`b_i`
-     *   - **Output:** The 252 bits x coordinate of :math:`(ec_{shift} + \sum_i b_i*p_i)`
+     **Hash constants:** A sequence :math:`p_i` of 504 points on an elliptic curve and an additional :math:`ec_{shift}` point
+     **Input:** A vector of 504 bits :math:`b_i`
+     **Output:** The 252 bits x coordinate of :math:`(ec_{shift} + \sum_i b_i*p_i)`
      *
      *   The following table describes the expected `merkleProof` format. Note that unlike a standard
      *   Merkle proof, the `merkleProof` contains both the nodes along the Merkle path and their
@@ -56,6 +56,7 @@ contract PedersenMerkleVerifier {
      *   nodeIdx = merkle_idx << hashchain_lengh and for every 0 <= i < hashchain_lengh.
      *   left_node_0 = hashchain_state_i
      *   right_node_i = leaf_values_i.
+     *
      */
     /*
       Implementation details:
@@ -163,7 +164,11 @@ contract PedersenMerkleVerifier {
                 )
 
             // for i = 0..N_TABLES-1, fill the i'th row in the table.
-            for { let i := 0 } lt(i, 63) { i := add(i, 1) } {
+            for {
+                let i := 0
+            } lt(i, 63) {
+                i := add(i, 1)
+            } {
                 if iszero(staticcall(gas(), sload(i), add(proof, i), rowSize, add(table, mul(i, rowSize)), rowSize)) {
                     returndatacopy(0, 0, returndatasize())
                     revert(0, returndatasize())
@@ -190,7 +195,11 @@ contract PedersenMerkleVerifier {
                 let aX := mload(ptr)
                 let aY := mload(add(ptr, 0x20))
 
-                for { ptr := add(ptr, rowSize) } lt(ptr, tableEnd) { ptr := add(ptr, rowSize) } {
+                for {
+                    ptr := add(ptr, rowSize)
+                } lt(ptr, tableEnd) {
+                    ptr := add(ptr, rowSize)
+                } {
                     let bX := mload(ptr)
                     let bY := mload(add(ptr, 0x20))
 
@@ -226,12 +235,11 @@ contract PedersenMerkleVerifier {
                     // aZ' = sD*xD.
                     aZ := mulmod(sD, xD, PRIME)
                     // aY' = sN*(bX * xD - xN) - bY*z = -bY * z + sN * (-xN + xD*bX).
-                    aY :=
-                        addmod(
-                            sub(PRIME, mulmod(bY, aZ, PRIME)),
-                            mulmod(sN, add(sub(PRIME, xN), mulmod(xD, bX, PRIME)), PRIME),
-                            PRIME
-                        )
+                    aY := addmod(
+                        sub(PRIME, mulmod(bY, aZ, PRIME)),
+                        mulmod(sN, add(sub(PRIME, xN), mulmod(xD, bX, PRIME)), PRIME),
+                        PRIME
+                    )
 
                     // As the value of the affine x coordinate is xN/xD and z=sD*xD,
                     // the projective x coordinate is xN*sD.
@@ -262,7 +270,9 @@ contract PedersenMerkleVerifier {
                 }
 
                 nodeSelectors := shr(1, nodeSelectors)
-                if and(nodeSelectors, 1) { expected_hash := other_node }
+                if and(nodeSelectors, 1) {
+                    expected_hash := other_node
+                }
 
                 // Make sure the result is consistent with the Merkle path.
                 // I.e (aX/aZ) == expected_hash,
@@ -272,9 +282,13 @@ contract PedersenMerkleVerifier {
                 // This is not strictly necessary because knowing how to trigger this condition
                 // implies knowing a non-trivial linear equation on the random points defining the
                 // hash function.
-                if iszero(aZ) { raise_error("aZ is zero.", 11) }
+                if iszero(aZ) {
+                    raise_error("aZ is zero.", 11)
+                }
 
-                if sub(aX, mulmod(expected_hash, aZ, PRIME)) { raise_error("Bad Merkle path.", 16) }
+                if sub(aX, mulmod(expected_hash, aZ, PRIME)) {
+                    raise_error("Bad Merkle path.", 16)
+                }
             }
         }
     }

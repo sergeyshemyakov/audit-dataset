@@ -11,11 +11,10 @@ import {Lib_BytesUtils} from "../utils/Lib_BytesUtils.sol";
  * @title Lib_OVMCodec
  */
 library Lib_OVMCodec {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
+
     bytes internal constant RLP_NULL_BYTES = hex"80";
     bytes internal constant NULL_BYTES = bytes("");
     bytes32 internal constant NULL_BYTES32 = bytes32("");
@@ -27,11 +26,10 @@ library Lib_OVMCodec {
     bytes32 internal constant RING_BUFFER_CTC_BATCHES = keccak256("RING_BUFFER_CTC_BATCHES");
     bytes32 internal constant RING_BUFFER_CTC_QUEUE = keccak256("RING_BUFFER_CTC_QUEUE");
 
-    /**
-     *
+    /*********
      * Enums *
-     *
-     */
+     *********/
+
     enum EOASignatureType {
         EIP155_TRANSACTON,
         ETH_SIGNED_MESSAGE
@@ -42,11 +40,10 @@ library Lib_OVMCodec {
         L1TOL2_QUEUE
     }
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct Account {
         uint256 nonce;
         uint256 balance;
@@ -110,11 +107,9 @@ library Lib_OVMCodec {
         uint256 chainId;
     }
 
-    /**
-     *
+    /*********************************************
      * Internal Functions: Encoding and Decoding *
-     *
-     */
+     *********************************************/
 
     /**
      * Decodes an EOA transaction (i.e., native Ethereum RLP encoding).

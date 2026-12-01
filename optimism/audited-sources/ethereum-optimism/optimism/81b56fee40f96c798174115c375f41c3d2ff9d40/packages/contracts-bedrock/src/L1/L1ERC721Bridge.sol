@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 import {IERC721} from "@openzeppelin/contracts/token/ERC721/IERC721.sol";
-
 import {SuperchainConfig} from "src/L1/SuperchainConfig.sol";
 import {L2ERC721Bridge} from "src/L2/L2ERC721Bridge.sol";
 import {Constants} from "src/libraries/Constants.sol";

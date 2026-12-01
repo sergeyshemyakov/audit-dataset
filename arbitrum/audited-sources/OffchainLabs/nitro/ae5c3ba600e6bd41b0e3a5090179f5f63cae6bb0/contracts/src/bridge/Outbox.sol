@@ -26,7 +26,6 @@ contract Outbox is DelegateCallAware, IOutbox {
     // Note, these variables are set and then wiped during a single transaction.
     // Therefore their values don't need to be maintained, and their slots will
     // be empty outside of transactions
-
     L2ToL1Context internal context;
     uint128 public constant OUTBOX_VERSION = 2;
 

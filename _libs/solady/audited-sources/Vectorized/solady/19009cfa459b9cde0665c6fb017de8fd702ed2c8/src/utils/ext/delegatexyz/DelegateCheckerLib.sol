@@ -200,11 +200,7 @@ library DelegateCheckerLib {
     ///     )
     /// ```
     /// Returns `type(uint256).max` if `checkDelegateForContract(to, from, contract_)` returns true.
-    function checkDelegateForERC20(address to, address from, address contract_)
-        internal
-        view
-        returns (uint256 amount)
-    {
+    function checkDelegateForERC20(address to, address from, address contract_) internal view returns (uint256 amount) {
         /// @solidity memory-safe-assembly
         assembly {
             let m := mload(0x40)

@@ -52,7 +52,14 @@ abstract contract ERC1155 is Context, ERC165, IERC1155, IERC1155MetadataURI, IER
      * Clients calling this function must replace the `\{id\}` substring with the
      * actual token type ID.
      */
-    function uri(uint256 /* id */ ) public view virtual returns (string memory) {
+    function uri(
+        uint256 /* id */
+    )
+        public
+        view
+        virtual
+        returns (string memory)
+    {
         return _uri;
     }
 

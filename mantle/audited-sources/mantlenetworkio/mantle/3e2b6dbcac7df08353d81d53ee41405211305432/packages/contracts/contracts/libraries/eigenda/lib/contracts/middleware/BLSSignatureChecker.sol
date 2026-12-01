@@ -2,7 +2,6 @@
 pragma solidity ^0.8.9;
 
 import "../interfaces/IBLSRegistry.sol";
-
 import "../libraries/BLS.sol";
 import "../libraries/BytesLib.sol";
 import "../libraries/DataStoreUtils.sol";
@@ -154,8 +153,10 @@ abstract contract BLSSignatureChecker is RepositoryAccess {
 
         // fetch the 4 byte stakesBlockNumber, the block number from which stakes are going to be read from
         assembly {
-            stakesBlockNumber :=
-                shr(BIT_SHIFT_stakesBlockNumber, calldataload(add(pointer, CALLDATA_OFFSET_stakesBlockNumber)))
+            stakesBlockNumber := shr(
+                BIT_SHIFT_stakesBlockNumber,
+                calldataload(add(pointer, CALLDATA_OFFSET_stakesBlockNumber))
+            )
         }
 
         // obtain registry contract for querying information on stake later
@@ -181,8 +182,10 @@ abstract contract BLSSignatureChecker is RepositoryAccess {
 
         assembly {
             //fetch the task number to avoid replay signing on same taskhash for different datastore
-            taskNumberToConfirm :=
-                shr(BIT_SHIFT_taskNumberToConfirm, calldataload(add(pointer, CALLDATA_OFFSET_taskNumberToConfirm)))
+            taskNumberToConfirm := shr(
+                BIT_SHIFT_taskNumberToConfirm,
+                calldataload(add(pointer, CALLDATA_OFFSET_taskNumberToConfirm))
+            )
             // get the 4 bytes immediately after the above, which represent the
             // number of operators that aren't present in the quorum
             // slither-disable-next-line write-after-write

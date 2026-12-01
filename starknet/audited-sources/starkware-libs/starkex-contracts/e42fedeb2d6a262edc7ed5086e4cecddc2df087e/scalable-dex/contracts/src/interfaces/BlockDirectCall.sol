@@ -22,8 +22,7 @@ abstract contract BlockDirectCall {
     }
 
     modifier notCalledDirectly() {
-        {
-            // Prevent too many local variables in stack.
+        { // Prevent too many local variables in stack.
             uint256 safeGuardValue;
             bytes32 slot = UNIQUE_SAFEGUARD_SLOT;
             assembly {

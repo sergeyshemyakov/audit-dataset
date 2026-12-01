@@ -6,7 +6,6 @@ import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 import "../baklava/Freezable.sol";
 import "../common/FixidityLib.sol";
 import "../common/Initializable.sol";
-
 import "../common/UsingPrecompiles.sol";
 import "../common/UsingRegistry.sol";
 
@@ -252,9 +251,8 @@ contract EpochRewards is Ownable, Initializable, UsingPrecompiles, UsingRegistry
         FixidityLib.Fraction memory remainingToTargetRatio =
             FixidityLib.newFixed(remainingSupply).divide(FixidityLib.newFixed(targetRemainingSupply));
         if (remainingToTargetRatio.gt(FixidityLib.fixed1())) {
-            FixidityLib.Fraction memory delta = remainingToTargetRatio.subtract(FixidityLib.fixed1()).multiply(
-                rewardsMultiplierParams.adjustmentFactors.underspend
-            );
+            FixidityLib.Fraction memory delta = remainingToTargetRatio.subtract(FixidityLib.fixed1())
+                .multiply(rewardsMultiplierParams.adjustmentFactors.underspend);
             FixidityLib.Fraction memory multiplier = FixidityLib.fixed1().add(delta);
             if (multiplier.lt(rewardsMultiplierParams.max)) {
                 return multiplier;
@@ -262,9 +260,8 @@ contract EpochRewards is Ownable, Initializable, UsingPrecompiles, UsingRegistry
                 return rewardsMultiplierParams.max;
             }
         } else if (remainingToTargetRatio.lt(FixidityLib.fixed1())) {
-            FixidityLib.Fraction memory delta = FixidityLib.fixed1().subtract(remainingToTargetRatio).multiply(
-                rewardsMultiplierParams.adjustmentFactors.overspend
-            );
+            FixidityLib.Fraction memory delta = FixidityLib.fixed1().subtract(remainingToTargetRatio)
+                .multiply(rewardsMultiplierParams.adjustmentFactors.overspend);
             if (delta.lt(FixidityLib.fixed1())) {
                 return FixidityLib.fixed1().subtract(delta);
             } else {

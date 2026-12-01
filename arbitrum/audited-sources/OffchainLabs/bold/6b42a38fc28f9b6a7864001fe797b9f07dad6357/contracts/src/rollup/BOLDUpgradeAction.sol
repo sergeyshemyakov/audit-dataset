@@ -471,14 +471,15 @@ contract BOLDUpgradeAction {
 
         delayBlocks = implDelayBlocks > delayBlocks ? implDelayBlocks : delayBlocks;
 
-        ISequencerInbox(SEQ_INBOX).setMaxTimeVariation(
-            ISequencerInbox.MaxTimeVariation({
-                delayBlocks: delayBlocks,
-                delaySeconds: delaySeconds,
-                futureBlocks: futureBlocks,
-                futureSeconds: futureSeconds
-            })
-        );
+        ISequencerInbox(SEQ_INBOX)
+            .setMaxTimeVariation(
+                ISequencerInbox.MaxTimeVariation({
+                    delayBlocks: delayBlocks,
+                    delaySeconds: delaySeconds,
+                    futureBlocks: futureBlocks,
+                    futureSeconds: futureSeconds
+                })
+            );
 
         // verify
         (uint256 _delayBlocks, uint256 _futureBlocks, uint256 _delaySeconds, uint256 _futureSeconds) =

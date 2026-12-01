@@ -1,5 +1,4 @@
 pragma solidity 0.4.19;
-
 import "../Extension.sol";
 
 /// @title Create and Add Extension - Allows to create and add a new extension in one transaction.

@@ -36,8 +36,8 @@ library Math256 {
     /// @notice Uses binary search to efficiently find the highest set bit. For non-zero values, this is equivalent to ceil(log2(x + 1)).
     function bitLength(uint256 x) internal pure returns (uint256 r) {
         if (x == 0) {
-            return 0;
-        } // special case
+            return 0; // special case
+        }
 
         if (x >= 1 << 128) {
             x >>= 128;

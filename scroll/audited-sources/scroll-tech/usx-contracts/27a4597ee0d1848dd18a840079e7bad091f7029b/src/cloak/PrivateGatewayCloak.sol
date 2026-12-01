@@ -2,8 +2,9 @@
 
 pragma solidity 0.8.30;
 
-import {AccessControlEnumerableUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/access/extensions/AccessControlEnumerableUpgradeable.sol";
+import {
+    AccessControlEnumerableUpgradeable
+} from "@openzeppelin/contracts-upgradeable/access/extensions/AccessControlEnumerableUpgradeable.sol";
 import {ReentrancyGuardUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -18,11 +19,9 @@ import {IScrollMessengerValidium} from "./IScrollMessengerValidium.sol";
 contract PrivateGatewayCloak is AccessControlEnumerableUpgradeable, ReentrancyGuardUpgradeable {
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when a deposit is confirmed
     /// @param nonce The nonce of the deposit
@@ -52,11 +51,9 @@ contract PrivateGatewayCloak is AccessControlEnumerableUpgradeable, ReentrancyGu
     /// @param newRebalancer The new rebalancer
     event RebalancerUpdated(address oldRebalancer, address newRebalancer);
 
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when the no USDC balance
     error ErrorNoUSDCBalance();
@@ -79,11 +76,9 @@ contract PrivateGatewayCloak is AccessControlEnumerableUpgradeable, ReentrancyGu
     /// @dev Thrown when the caller is not the counterpart gateway
     error ErrorCallerIsNotCounterpartGateway();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The role required to withdraw USX
     bytes32 public constant WITHDRAW_USX_ROLE = keccak256("WITHDRAW_USX_ROLE");
@@ -91,11 +86,9 @@ contract PrivateGatewayCloak is AccessControlEnumerableUpgradeable, ReentrancyGu
     /// @notice The role required to rebalance the contract
     bytes32 public constant REBALANCE_ROLE = keccak256("REBALANCE_ROLE");
 
-    /**
-     *
+    /***********************
      * Immutable Variables *
-     *
-     */
+     ***********************/
 
     /// @notice The address of the USDC token
     address public immutable USDC;
@@ -112,11 +105,9 @@ contract PrivateGatewayCloak is AccessControlEnumerableUpgradeable, ReentrancyGu
     /// @notice The address of the private gateway in scroll.
     address public immutable counterpart;
 
-    /**
-     *
+    /*********************
      * Storage Variables *
-     *
-     */
+     *********************/
 
     /// @notice Mapping from hash to confirmed deposits
     mapping(bytes32 => bool) public confirmedDeposits;
@@ -127,11 +118,9 @@ contract PrivateGatewayCloak is AccessControlEnumerableUpgradeable, ReentrancyGu
     /// @notice The address of the rebalancer in Scroll.
     address public rebalancer;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @custom:oz-upgrades-unsafe-allow constructor
     /// @dev This constructor is used to initialize the immutable variables
@@ -161,11 +150,9 @@ contract PrivateGatewayCloak is AccessControlEnumerableUpgradeable, ReentrancyGu
         _grantRole(DEFAULT_ADMIN_ROLE, initialAdmin);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Confirms a deposit
     /// @dev The caller must be the messenger and the counterpart gateway in scroll
@@ -246,11 +233,9 @@ contract PrivateGatewayCloak is AccessControlEnumerableUpgradeable, ReentrancyGu
         IL2ERC20GatewayValidium(erc20Gateway).withdrawERC20(USDC, rebalancer, usdcBalance, 0);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Updates the address of the rebalancer
     /// @param newRebalancer The address of the new rebalancer
@@ -269,11 +254,10 @@ contract PrivateGatewayCloak is AccessControlEnumerableUpgradeable, ReentrancyGu
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
+
     function _updateRebalancer(address newRebalancer) internal {
         address oldRebalancer = rebalancer;
         rebalancer = newRebalancer;

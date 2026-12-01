@@ -3,13 +3,11 @@ pragma solidity ^0.8.17;
 
 import {BridgeTrackingHelper} from "../../extensions/bridge-operator-governance/BridgeTrackingHelper.sol";
 import {HasContracts, IHasContracts} from "../../extensions/collections/HasContracts.sol";
-
 import {IBridgeManagerCallback, IERC165} from "../../interfaces/bridge/IBridgeManagerCallback.sol";
 import {IBridgeSlash} from "../../interfaces/bridge/IBridgeSlash.sol";
 import {IBridgeTracking} from "../../interfaces/bridge/IBridgeTracking.sol";
 import {IRoninValidatorSet} from "../../interfaces/validator/IRoninValidatorSet.sol";
 import {Math} from "../../libraries/Math.sol";
-
 import {ErrLengthMismatch} from "../../utils/CommonErrors.sol";
 import {ContractType} from "../../utils/ContractType.sol";
 import {IdentityGuard} from "../../utils/IdentityGuard.sol";

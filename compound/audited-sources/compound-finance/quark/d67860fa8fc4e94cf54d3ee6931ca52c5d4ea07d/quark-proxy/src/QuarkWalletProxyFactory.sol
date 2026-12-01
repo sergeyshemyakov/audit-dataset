@@ -155,8 +155,7 @@ contract QuarkWalletProxyFactory {
         view
         returns (address payable)
     {
-        return payable(
-            address(
+        return payable(address(
                 uint160(
                     uint256(
                         keccak256(
@@ -176,7 +175,6 @@ contract QuarkWalletProxyFactory {
                         )
                     )
                 )
-            )
-        );
+            ));
     }
 }

@@ -3,17 +3,11 @@
 pragma solidity ^0.8.9;
 
 import "../../extensions/collections/HasProxyAdmin.sol";
-
 import "../../extensions/collections/HasValidatorContract.sol";
 import "../../extensions/consumers/PercentageConsumer.sol";
 import "../../interfaces/slash-indicator/ISlashBridgeOperator.sol";
 
-abstract contract SlashBridgeOperator is
-    ISlashBridgeOperator,
-    HasProxyAdmin,
-    HasValidatorContract,
-    PercentageConsumer
-{
+abstract contract SlashBridgeOperator is ISlashBridgeOperator, HasProxyAdmin, HasValidatorContract, PercentageConsumer {
     /**
      * @dev The bridge operators will be deprecated reward if (s)he missed more than the ratio.
      * Values 0-10,000 map to 0%-100%.

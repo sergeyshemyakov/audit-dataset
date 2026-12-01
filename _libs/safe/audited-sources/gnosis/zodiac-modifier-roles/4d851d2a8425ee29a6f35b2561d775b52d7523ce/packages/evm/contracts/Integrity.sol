@@ -148,10 +148,9 @@ library Integrity {
 
         for (uint256 i = 0; i < length; ++i) {
             if (
-                (
-                    conditions[i].operator == Operator.EtherWithinAllowance
-                        || conditions[i].operator == Operator.CallWithinAllowance
-                ) && conditions[conditions[i].parent].paramType != ParameterType.Calldata
+                (conditions[i].operator == Operator.EtherWithinAllowance
+                        || conditions[i].operator == Operator.CallWithinAllowance)
+                    && conditions[conditions[i].parent].paramType != ParameterType.Calldata
             ) {
                 revert UnsuitableParent(i);
             }
@@ -165,10 +164,8 @@ library Integrity {
 
             if (condition.paramType == ParameterType.None) {
                 if (
-                    (
-                        condition.operator == Operator.EtherWithinAllowance
-                            || condition.operator == Operator.CallWithinAllowance
-                    ) && childBounds.length != 0
+                    (condition.operator == Operator.EtherWithinAllowance
+                            || condition.operator == Operator.CallWithinAllowance) && childBounds.length != 0
                 ) {
                     revert UnsuitableChildCount(i);
                 }
@@ -209,10 +206,8 @@ library Integrity {
         for (uint256 i = 0; i < conditions.length; i++) {
             ConditionFlat memory condition = conditions[i];
             if (
-                (
-                    (condition.operator >= Operator.And && condition.operator <= Operator.Nor)
-                        || condition.paramType == ParameterType.Array
-                ) && childrenBounds[i].length > 1
+                ((condition.operator >= Operator.And && condition.operator <= Operator.Nor)
+                        || condition.paramType == ParameterType.Array) && childrenBounds[i].length > 1
             ) {
                 _compatibleSiblingTypes(conditions, i, childrenBounds);
             }

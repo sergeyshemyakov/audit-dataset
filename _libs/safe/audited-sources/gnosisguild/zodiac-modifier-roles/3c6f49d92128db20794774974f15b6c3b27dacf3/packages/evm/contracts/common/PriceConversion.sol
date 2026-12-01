@@ -50,6 +50,7 @@ library PriceConversion {
      *  | Returns zero price    | (true, <32 bytes>)    | price == 0                    | PricingAdapterZeroPrice         |
      *
      */
+
     function _getPrice(address adapter, bytes memory params) private view returns (Status, uint256) {
         if (adapter == address(0)) {
             return (Status.Ok, ONE);

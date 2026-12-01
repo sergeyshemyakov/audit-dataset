@@ -7,14 +7,12 @@ import "src/core/interfaces/callback/IKatanaV3SwapCallback.sol";
 import "src/core/libraries/SafeCast.sol";
 import "src/core/libraries/TickBitmap.sol";
 import "src/core/libraries/TickMath.sol";
-
 import "src/periphery/libraries/CallbackValidation.sol";
 import "src/periphery/libraries/Path.sol";
 import "src/periphery/libraries/PoolAddress.sol";
 
 import "../base/PeripheryImmutableState.sol";
 import "../interfaces/IMixedRouteQuoterV1.sol";
-
 import "../libraries/KatanaV2Library.sol";
 import "../libraries/PoolTicksCounter.sol";
 
@@ -129,7 +127,8 @@ contract MixedRouteQuoterV1 is IMixedRouteQuoterV1, IKatanaV3SwapCallback, Perip
                 ? (zeroForOne ? TickMath.MIN_SQRT_RATIO + 1 : TickMath.MAX_SQRT_RATIO - 1)
                 : params.sqrtPriceLimitX96,
             abi.encodePacked(params.tokenIn, params.fee, params.tokenOut)
-        ) {} catch (bytes memory reason) {
+        ) {}
+        catch (bytes memory reason) {
             gasEstimate = gasBefore - gasleft();
             return handleV3Revert(reason, pool, gasEstimate);
         }
@@ -170,14 +169,14 @@ contract MixedRouteQuoterV1 is IMixedRouteQuoterV1, IKatanaV3SwapCallback, Perip
                 );
             } else {
                 /// the outputs of prior swaps become the inputs to subsequent ones
-                (uint256 _amountOut, uint160 _sqrtPriceX96After, uint32 _initializedTicksCrossed, uint256 _gasEstimate)
-                = quoteExactInputSingleV3(
+                (
+                    uint256 _amountOut,
+                    uint160 _sqrtPriceX96After,
+                    uint32 _initializedTicksCrossed,
+                    uint256 _gasEstimate
+                ) = quoteExactInputSingleV3(
                     QuoteExactInputSingleV3Params({
-                        tokenIn: tokenIn,
-                        tokenOut: tokenOut,
-                        fee: fee,
-                        amountIn: amountIn,
-                        sqrtPriceLimitX96: 0
+                        tokenIn: tokenIn, tokenOut: tokenOut, fee: fee, amountIn: amountIn, sqrtPriceLimitX96: 0
                     })
                 );
                 v3SqrtPriceX96AfterList[i] = _sqrtPriceX96After;

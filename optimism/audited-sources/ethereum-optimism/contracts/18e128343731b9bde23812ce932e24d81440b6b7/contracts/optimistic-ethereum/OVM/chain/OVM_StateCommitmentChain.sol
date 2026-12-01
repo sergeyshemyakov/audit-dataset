@@ -8,9 +8,7 @@ import {Lib_AddressResolver} from "../../libraries/resolver/Lib_AddressResolver.
 import {Lib_MerkleTree} from "../../libraries/utils/Lib_MerkleTree.sol";
 
 /* Interface Imports */
-
 import {iOVM_CanonicalTransactionChain} from "../../iOVM/chain/iOVM_CanonicalTransactionChain.sol";
-
 import {iOVM_ChainStorageContainer} from "../../iOVM/chain/iOVM_ChainStorageContainer.sol";
 import {iOVM_StateCommitmentChain} from "../../iOVM/chain/iOVM_StateCommitmentChain.sol";
 import {iOVM_BondManager} from "../../iOVM/verification/iOVM_BondManager.sol";
@@ -30,19 +28,16 @@ import "@openzeppelin/contracts/math/SafeMath.sol";
  * Runtime target: EVM
  */
 contract OVM_StateCommitmentChain is iOVM_StateCommitmentChain, Lib_AddressResolver {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
+
     uint256 public FRAUD_PROOF_WINDOW;
     uint256 public SEQUENCER_PUBLISH_WINDOW;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -54,11 +49,9 @@ contract OVM_StateCommitmentChain is iOVM_StateCommitmentChain, Lib_AddressResol
         SEQUENCER_PUBLISH_WINDOW = _sequencerPublishWindow;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Accesses the batch storage container.
@@ -172,11 +165,9 @@ contract OVM_StateCommitmentChain is iOVM_StateCommitmentChain, Lib_AddressResol
         return SafeMath.add(timestamp, FRAUD_PROOF_WINDOW) > block.timestamp;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Parses the batch context from the extra data.
@@ -191,8 +182,10 @@ contract OVM_StateCommitmentChain is iOVM_StateCommitmentChain, Lib_AddressResol
         assembly {
             extraData := shr(40, extraData)
             totalElements := and(extraData, 0x000000000000000000000000000000000000000000000000000000FFFFFFFFFF)
-            lastSequencerTimestamp :=
-                shr(40, and(extraData, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000))
+            lastSequencerTimestamp := shr(
+                40,
+                and(extraData, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000)
+            )
         }
 
         return (totalElements, lastSequencerTimestamp);
@@ -257,10 +250,13 @@ contract OVM_StateCommitmentChain is iOVM_StateCommitmentChain, Lib_AddressResol
             batchHeader.extraData
         );
 
-        batches().push(
-            Lib_OVMCodec.hashBatchHeader(batchHeader),
-            _makeBatchExtraData(uint40(batchHeader.prevTotalElements + batchHeader.batchSize), lastSequencerTimestamp)
-        );
+        batches()
+            .push(
+                Lib_OVMCodec.hashBatchHeader(batchHeader),
+                _makeBatchExtraData(
+                    uint40(batchHeader.prevTotalElements + batchHeader.batchSize), lastSequencerTimestamp
+                )
+            );
     }
 
     /**
@@ -272,9 +268,10 @@ contract OVM_StateCommitmentChain is iOVM_StateCommitmentChain, Lib_AddressResol
 
         require(_isValidBatchHeader(_batchHeader), "Invalid batch header.");
 
-        batches().deleteElementsAfterInclusive(
-            _batchHeader.batchIndex, _makeBatchExtraData(uint40(_batchHeader.prevTotalElements), 0)
-        );
+        batches()
+            .deleteElementsAfterInclusive(
+                _batchHeader.batchIndex, _makeBatchExtraData(uint40(_batchHeader.prevTotalElements), 0)
+            );
 
         emit StateBatchDeleted(_batchHeader.batchIndex, _batchHeader.batchRoot);
     }

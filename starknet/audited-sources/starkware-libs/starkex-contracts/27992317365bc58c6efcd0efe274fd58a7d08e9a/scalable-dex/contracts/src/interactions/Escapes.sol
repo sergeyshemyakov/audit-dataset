@@ -8,7 +8,7 @@ import "../interfaces/MStateRoot.sol";
 import "../libraries/LibConstants.sol";
 
 /**
- * Escaping the exchange is the last resort for users that wish to withdraw their funds without
+ *   Escaping the exchange is the last resort for users that wish to withdraw their funds without
  *   relying on off-chain exchange services. The Escape functionality may only be invoked once the
  *   contract has become frozen. This will be as the result of an unserviced full withdraw request
  *   (see :sol:mod:`FullWithdrawals`). At that point, any escaper entity may perform an escape
@@ -27,10 +27,10 @@ contract Escapes is MainStorage, MAcceptModifications, MFreezable, MStateRoot {
     function initialize(IFactRegistry escapeVerifier) internal {
         escapeVerifier_ = escapeVerifier;
     }
+
     /*
       Escape when the contract is frozen.
     */
-
     function escape(uint256 starkKey, uint256 vaultId, uint256 assetId, uint256 quantizedAmount) external onlyFrozen {
         require(!escapesUsed[vaultId], "ESCAPE_ALREADY_USED");
 

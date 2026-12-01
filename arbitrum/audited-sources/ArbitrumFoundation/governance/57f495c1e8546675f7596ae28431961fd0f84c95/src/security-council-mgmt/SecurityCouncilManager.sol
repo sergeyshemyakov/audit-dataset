@@ -2,17 +2,13 @@
 pragma solidity 0.8.16;
 
 import "../ArbitrumTimelock.sol";
-
 import "../L1ArbitrumTimelock.sol";
-
 import "../UpgradeExecRouteBuilder.sol";
 import "../UpgradeExecutor.sol";
-
 import "./Common.sol";
 import "./SecurityCouncilMemberSyncAction.sol";
 import "./SecurityCouncilMgmtUtils.sol";
 import "./interfaces/ISecurityCouncilManager.sol";
-
 import "./interfaces/ISecurityCouncilMemberElectionGovernor.sol";
 import "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/governance/IGovernorUpgradeable.sol";
@@ -303,9 +299,7 @@ contract SecurityCouncilManager is Initializable, AccessControlUpgradeable, ISec
     }
 
     /// @inheritdoc ISecurityCouncilManager
-    function rotateMember(address newMemberAddress, address memberElectionGovernor, bytes calldata signature)
-        external
-    {
+    function rotateMember(address newMemberAddress, address memberElectionGovernor, bytes calldata signature) external {
         uint256 lastRotatedTimestamp = lastRotated[msg.sender];
         if (lastRotatedTimestamp != 0 && block.timestamp < lastRotatedTimestamp + minRotationPeriod) {
             revert RotationTooSoon(msg.sender, lastRotatedTimestamp + minRotationPeriod);
@@ -340,9 +334,8 @@ contract SecurityCouncilManager is Initializable, AccessControlUpgradeable, ISec
             uint256 currentElectionIndex = electionCount - 1;
             (address[] memory targets, uint256[] memory values, bytes[] memory callDatas, string memory description) =
                 nomineeGovernor.getProposeArgs(currentElectionIndex);
-            uint256 proposalId = IGovernorUpgradeable(address(nomineeGovernor)).hashProposal(
-                targets, values, callDatas, keccak256(bytes(description))
-            );
+            uint256 proposalId = IGovernorUpgradeable(address(nomineeGovernor))
+                .hashProposal(targets, values, callDatas, keccak256(bytes(description)));
 
             // there can only be a clash with an incoming member if there is
             // a. an ongoing election
@@ -352,11 +345,9 @@ contract SecurityCouncilManager is Initializable, AccessControlUpgradeable, ISec
                 IGovernorUpgradeable(address(nomineeGovernor)).state(proposalId);
             if (
                 nomineePropState != IGovernorUpgradeable.ProposalState.Executed // the proposal is ongoing in nomination phase
-                    || (
-                        nomineePropState == IGovernorUpgradeable.ProposalState.Executed // the proposal has passed nomination phase but is still in member selection phase
-                            && IGovernorUpgradeable(memberElectionGovernor).state(proposalId)
-                                != IGovernorUpgradeable.ProposalState.Executed
-                    )
+                    || (nomineePropState == IGovernorUpgradeable.ProposalState.Executed // the proposal has passed nomination phase but is still in member selection phase
+                        && IGovernorUpgradeable(memberElectionGovernor).state(proposalId)
+                            != IGovernorUpgradeable.ProposalState.Executed)
             ) {
                 Cohort otherCohort = nomineeGovernor.otherCohort();
                 if (cohortIncludes(otherCohort, msg.sender)) {
@@ -440,10 +431,7 @@ contract SecurityCouncilManager is Initializable, AccessControlUpgradeable, ISec
     }
 
     /// @inheritdoc ISecurityCouncilManager
-    function addSecurityCouncil(SecurityCouncilData memory _securityCouncilData)
-        external
-        onlyRole(DEFAULT_ADMIN_ROLE)
-    {
+    function addSecurityCouncil(SecurityCouncilData memory _securityCouncilData) external onlyRole(DEFAULT_ADMIN_ROLE) {
         _addSecurityCouncil(_securityCouncilData);
     }
 
@@ -579,21 +567,22 @@ contract SecurityCouncilManager is Initializable, AccessControlUpgradeable, ISec
         updateNonce++;
         (address[] memory newMembers, address to, bytes memory data) = getScheduleUpdateInnerData(updateNonce);
 
-        ArbitrumTimelock(l2CoreGovTimelock).schedule({
-            target: to, // ArbSys address - this will trigger a call from L2->L1
-            value: 0,
-            // call to ArbSys.sendTxToL1; target the L1 timelock with the calldata previously constructed
-            data: data,
-            predecessor: bytes32(0),
-            // must be unique as the proposal hash is used for replay protection in the L2 timelock
-            // we cant be sure another proposal wont use this salt, and the same target + data
-            // but in that case the proposal will do what we want it to do anyway
-            // this can however block the execution of the election - so in this case the
-            // Security Council would need to unblock it by setting the election to executed state
-            // in the Member Election governor
-            salt: this.generateSalt(newMembers, updateNonce),
-            delay: ArbitrumTimelock(l2CoreGovTimelock).getMinDelay()
-        });
+        ArbitrumTimelock(l2CoreGovTimelock)
+            .schedule({
+                target: to, // ArbSys address - this will trigger a call from L2->L1
+                value: 0,
+                // call to ArbSys.sendTxToL1; target the L1 timelock with the calldata previously constructed
+                data: data,
+                predecessor: bytes32(0),
+                // must be unique as the proposal hash is used for replay protection in the L2 timelock
+                // we cant be sure another proposal wont use this salt, and the same target + data
+                // but in that case the proposal will do what we want it to do anyway
+                // this can however block the execution of the election - so in this case the
+                // Security Council would need to unblock it by setting the election to executed state
+                // in the Member Election governor
+                salt: this.generateSalt(newMembers, updateNonce),
+                delay: ArbitrumTimelock(l2CoreGovTimelock).getMinDelay()
+            });
     }
 
     /**

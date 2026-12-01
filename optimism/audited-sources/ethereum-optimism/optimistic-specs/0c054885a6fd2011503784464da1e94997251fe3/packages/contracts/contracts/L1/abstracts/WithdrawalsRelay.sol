@@ -13,11 +13,9 @@ import {WithdrawalVerifier} from "../../libraries/Lib_WithdrawalVerifier.sol";
  * withdrawals between L2 and L1.
  */
 abstract contract WithdrawalsRelay {
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @notice Error emitted when attempting to finalize a withdrawal too early.
     error NotYetFinal();
@@ -31,11 +29,9 @@ abstract contract WithdrawalsRelay {
     /// @notice Error emitted when a withdrawal has already been finalized.
     error WithdrawalAlreadyFinalized();
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when a withdrawal is finalized
     event WithdrawalFinalized(bytes32 indexed);
@@ -43,11 +39,9 @@ abstract contract WithdrawalsRelay {
     /// @notice Value used to reset the l2Sender, this is more efficient than setting it to zero.
     address internal constant DEFAULT_L2_SENDER = 0x000000000000000000000000000000000000dEaD;
 
-    /**
-     *
+    /**********************
      * Contract Variables *
-     *
-     */
+     **********************/
 
     /// @notice Minimum time that must elapse before a withdrawal can be finalized.
     uint256 public immutable FINALIZATION_PERIOD;
@@ -68,21 +62,18 @@ abstract contract WithdrawalsRelay {
      */
     mapping(bytes32 => bool) public finalizedWithdrawals;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(L2OutputOracle _l2Oracle, uint256 _finalizationPeriod) {
         L2_ORACLE = _l2Oracle;
         FINALIZATION_PERIOD = _finalizationPeriod;
     }
 
-    /**
-     *
+    /**********************
      * External Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Finalizes a withdrawal transaction.
@@ -130,8 +121,8 @@ abstract contract WithdrawalsRelay {
             WithdrawalVerifier._deriveWithdrawalHash(_nonce, _sender, _target, _value, _gasLimit, _data);
         if (
             WithdrawalVerifier._verifyWithdrawalInclusion(
-                withdrawalHash, _outputRootProof.withdrawerStorageRoot, _withdrawalProof
-            ) == false
+                    withdrawalHash, _outputRootProof.withdrawerStorageRoot, _withdrawalProof
+                ) == false
         ) {
             revert InvalidWithdrawalInclusionProof();
         }

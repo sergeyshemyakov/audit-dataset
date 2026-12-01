@@ -6,6 +6,7 @@ pragma solidity ^0.4.24;
  * TODO Remove this library once solidity supports passing a signature to ecrecover.
  * See https://github.com/ethereum/solidity/issues/864
  */
+
 library ECDSA {
     /**
      * @dev Recover signer address from a message by using their signature

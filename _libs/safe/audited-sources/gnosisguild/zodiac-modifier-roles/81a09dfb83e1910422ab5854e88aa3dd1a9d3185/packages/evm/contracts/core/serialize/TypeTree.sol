@@ -19,18 +19,11 @@ library TypeTree {
     /**
      * @notice Resolves type tree for condition at an index
      */
-    function resolve(
-        ConditionFlat[] memory conditions,
-        uint256 i
-    ) internal pure returns (Layout memory layout) {
-        bool isLogical = conditions[i].operator == Operator.And ||
-            conditions[i].operator == Operator.Or;
+    function resolve(ConditionFlat[] memory conditions, uint256 i) internal pure returns (Layout memory layout) {
+        bool isLogical = conditions[i].operator == Operator.And || conditions[i].operator == Operator.Or;
         bool isVariant = _isVariant(conditions, i);
 
-        (uint256 childStart, uint256 childCount) = Topology.childBounds(
-            conditions,
-            i
-        );
+        (uint256 childStart, uint256 childCount) = Topology.childBounds(conditions, i);
 
         if (isLogical && !isVariant) {
             /*
@@ -49,9 +42,7 @@ library TypeTree {
             return none;
         }
 
-        layout.encoding = conditions[i].paramType == Encoding.EtherValue
-            ? Encoding.None
-            : conditions[i].paramType;
+        layout.encoding = conditions[i].paramType == Encoding.EtherValue ? Encoding.None : conditions[i].paramType;
 
         /*
          * Extract leadingBytes for AbiEncoded from compValue, first 2 bytes
@@ -59,9 +50,7 @@ library TypeTree {
          */
         if (layout.encoding == Encoding.AbiEncoded) {
             bytes memory compValue = conditions[i].compValue;
-            layout.leadingBytes = compValue.length >= 2
-                ? uint16(bytes2(compValue))
-                : 4;
+            layout.leadingBytes = compValue.length >= 2 ? uint16(bytes2(compValue)) : 4;
         }
 
         bool isArray = conditions[i].paramType == Encoding.Array;
@@ -92,10 +81,7 @@ library TypeTree {
     /**
      * @notice Computes a unique hash for a type tree structure
      */
-    function hash(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) internal pure returns (bytes32) {
+    function hash(ConditionFlat[] memory conditions, uint256 index) internal pure returns (bytes32) {
         return hash(resolve(conditions, index));
     }
 
@@ -103,9 +89,7 @@ library TypeTree {
      * @notice Computes a unique hash for a Layout tree
      */
     function hash(Layout memory tree) internal pure returns (bytes32 result) {
-        Encoding encoding = tree.encoding == Encoding.EtherValue
-            ? Encoding.None
-            : tree.encoding;
+        Encoding encoding = tree.encoding == Encoding.EtherValue ? Encoding.None : tree.encoding;
 
         if (tree.children.length == 0) {
             return bytes32(uint256(encoding));
@@ -123,22 +107,21 @@ library TypeTree {
     /**
      * @notice Checks if a node is a variant. Ignores non structural subtrees
      */
-    function _isVariant(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure returns (bool) {
-        (uint256 childStart, uint256 childCount) = Topology.childBounds(
-            conditions,
-            index
-        );
+    function _isVariant(ConditionFlat[] memory conditions, uint256 index) private pure returns (bool) {
+        (uint256 childStart, uint256 childCount) = Topology.childBounds(conditions, index);
 
         bytes32 prevHash;
         for (uint256 i; i < childCount; ++i) {
             bytes32 nextHash = hash(conditions, childStart + i);
 
-            if (prevHash == 0) prevHash = nextHash;
-            if (nextHash == 0) continue;
-            else if (prevHash != nextHash) return true;
+            if (prevHash == 0) {
+                prevHash = nextHash;
+            }
+            if (nextHash == 0) {
+                continue;
+            } else if (prevHash != nextHash) {
+                return true;
+            }
         }
         return false;
     }

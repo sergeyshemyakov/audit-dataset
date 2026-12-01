@@ -1,7 +1,6 @@
 pragma solidity ^0.5.8;
 
 import "./CToken.sol";
-
 import "./ComptrollerInterface.sol";
 import "./ComptrollerStorage.sol";
 import "./ErrorReporter.sol";
@@ -93,9 +92,7 @@ contract Comptroller is ComptrollerV2Storage, ComptrollerInterface, ComptrollerE
         admin = msg.sender;
     }
 
-    /**
-     * Assets You Are In **
-     */
+    /*** Assets You Are In ***/
 
     /**
      * @notice Returns the assets an account has entered
@@ -232,9 +229,7 @@ contract Comptroller is ComptrollerV2Storage, ComptrollerInterface, ComptrollerE
         return uint256(Error.NO_ERROR);
     }
 
-    /**
-     * Policy Hooks **
-     */
+    /*** Policy Hooks ***/
 
     /**
      * @notice Checks if the account should be allowed to mint tokens in the given market
@@ -639,9 +634,7 @@ contract Comptroller is ComptrollerV2Storage, ComptrollerInterface, ComptrollerE
         }
     }
 
-    /**
-     * Liquidity/Liquidation Calculations **
-     */
+    /*** Liquidity/Liquidation Calculations ***/
 
     /**
      * @dev Local vars for avoiding stack-depth limits in calculating account liquidity.
@@ -832,9 +825,7 @@ contract Comptroller is ComptrollerV2Storage, ComptrollerInterface, ComptrollerE
         return (uint256(Error.NO_ERROR), seizeTokens);
     }
 
-    /**
-     * Admin Functions **
-     */
+    /*** Admin Functions ***/
 
     /**
      * @notice Sets a new price oracle for the comptroller

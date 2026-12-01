@@ -2,14 +2,11 @@
 pragma solidity ^0.8.0;
 
 import "../../extensions/GatewayV3.sol";
-
 import "../../extensions/MinimumWithdrawal.sol";
 import "../../extensions/collections/HasContracts.sol";
 import "../../interfaces/IERC20Mintable.sol";
 import "../../interfaces/IERC721Mintable.sol";
-
 import "../../interfaces/IRoninGatewayV3.sol";
-
 import "../../interfaces/bridge/IBridgeManager.sol";
 import "../../interfaces/bridge/IBridgeTracking.sol";
 import "../../interfaces/consumers/VoteStatusConsumer.sol";

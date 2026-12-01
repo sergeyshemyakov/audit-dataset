@@ -56,8 +56,7 @@ abstract contract CommonGovernanceProposal is CoreGovernance {
             uint256 _weight = _getWeight(_signer);
             if (_weight > 0) {
                 _hasValidVotes = true;
-                if (
-                    _castVote(
+                if (_castVote(
                         _proposal,
                         _supports[_i],
                         _minimumForVoteWeight,
@@ -65,8 +64,7 @@ abstract contract CommonGovernanceProposal is CoreGovernance {
                         _signer,
                         _sig,
                         _weight
-                    )
-                ) {
+                    )) {
                     return;
                 }
             }

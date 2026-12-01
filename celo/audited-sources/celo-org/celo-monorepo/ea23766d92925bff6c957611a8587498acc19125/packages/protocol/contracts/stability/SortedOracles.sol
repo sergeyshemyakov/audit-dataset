@@ -15,7 +15,6 @@ contract SortedOracles is ISortedOracles, Ownable, Initializable {
     using SafeMath for uint256;
     using AddressSortedLinkedListWithMedian for SortedLinkedListWithMedian.List;
     // All oracle rates are assumed to have a denominator of 2 ^ 64.
-
     uint256 public constant DENOMINATOR = 0x10000000000000000;
 
     // Maps a token address to a sorted list of report values.

@@ -12,11 +12,10 @@ import {iOVM_StateTransitioner} from "./iOVM_StateTransitioner.sol";
  * @title iOVM_FraudVerifier
  */
 interface iOVM_FraudVerifier {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event FraudProofInitialized(
         bytes32 _preStateRoot, uint256 _preStateRootIndex, bytes32 _transactionHash, address _who
     );
@@ -25,21 +24,19 @@ interface iOVM_FraudVerifier {
         bytes32 _preStateRoot, uint256 _preStateRootIndex, bytes32 _transactionHash, address _who
     );
 
-    /**
-     *
+    /***************************************
      * Public Functions: Transition Status *
-     *
-     */
+     ***************************************/
+
     function getStateTransitioner(bytes32 _preStateRoot, bytes32 _txHash)
         external
         view
         returns (iOVM_StateTransitioner _transitioner);
 
-    /**
-     *
+    /****************************************
      * Public Functions: Fraud Verification *
-     *
-     */
+     ****************************************/
+
     function initializeFraudVerification(
         bytes32 _preStateRoot,
         Lib_OVMCodec.ChainBatchHeader calldata _preStateRootBatchHeader,

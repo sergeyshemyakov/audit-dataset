@@ -5,7 +5,6 @@ import {Burn} from "../libraries/Burn.sol";
 import {Encoding} from "../libraries/Encoding.sol";
 import {Hashing} from "../libraries/Hashing.sol";
 import {Types} from "../libraries/Types.sol";
-
 import {Semver} from "../universal/Semver.sol";
 
 /**

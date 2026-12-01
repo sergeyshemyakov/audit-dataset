@@ -8,7 +8,6 @@ import "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol";
 
 import "./Assertion.sol";
-
 import "./IRollupCore.sol";
 import "./IRollupEventInbox.sol";
 import "./RollupLib.sol";
@@ -261,9 +260,7 @@ abstract contract RollupCore is IRollupCore, PausableUpgradeable {
         require(
             assertionHash
                 == RollupLib.assertionHash({
-                    parentAssertionHash: parentAssertionHash,
-                    afterState: confirmState,
-                    inboxAcc: inboxAcc
+                    parentAssertionHash: parentAssertionHash, afterState: confirmState, inboxAcc: inboxAcc
                 }),
             "CONFIRM_DATA"
         );
@@ -537,9 +534,7 @@ abstract contract RollupCore is IRollupCore, PausableUpgradeable {
         bytes32 parentAssertionHash = bytes32(0);
         bytes32 inboxAcc = bytes32(0);
         return RollupLib.assertionHash({
-            parentAssertionHash: parentAssertionHash,
-            afterState: emptyAssertionState,
-            inboxAcc: inboxAcc
+            parentAssertionHash: parentAssertionHash, afterState: emptyAssertionState, inboxAcc: inboxAcc
         });
     }
 

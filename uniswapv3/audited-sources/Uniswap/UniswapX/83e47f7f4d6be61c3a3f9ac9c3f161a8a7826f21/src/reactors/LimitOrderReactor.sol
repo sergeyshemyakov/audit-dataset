@@ -5,7 +5,6 @@ import {InputToken, OrderInfo, OutputToken, ResolvedOrder, SignedOrder} from "..
 import {LimitOrder, LimitOrderLib} from "../lib/LimitOrderLib.sol";
 import {Permit2Lib} from "../lib/Permit2Lib.sol";
 import {BaseReactor} from "./BaseReactor.sol";
-
 import {ISignatureTransfer} from "permit2/src/interfaces/ISignatureTransfer.sol";
 
 /// @notice Reactor for simple limit orders
@@ -36,13 +35,14 @@ contract LimitOrderReactor is BaseReactor {
 
     /// @inheritdoc BaseReactor
     function transferInputTokens(ResolvedOrder memory order, address to) internal override {
-        ISignatureTransfer(permit2).permitWitnessTransferFrom(
-            order.toPermit(),
-            order.transferDetails(to),
-            order.info.offerer,
-            order.hash,
-            LimitOrderLib.PERMIT2_ORDER_TYPE,
-            order.sig
-        );
+        ISignatureTransfer(permit2)
+            .permitWitnessTransferFrom(
+                order.toPermit(),
+                order.transferDetails(to),
+                order.info.offerer,
+                order.hash,
+                LimitOrderLib.PERMIT2_ORDER_TYPE,
+                order.sig
+            );
     }
 }

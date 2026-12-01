@@ -2,9 +2,7 @@
 pragma solidity ^0.8.0;
 
 // Interfaces
-
 import {IOPContractsManagerStandardValidator} from "interfaces/L1/IOPContractsManagerStandardValidator.sol";
-
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IStandardValidatorUtils} from "interfaces/L1/opcm/IStandardValidatorUtils.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";

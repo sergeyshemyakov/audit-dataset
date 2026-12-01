@@ -833,11 +833,7 @@ contract AccessManager is Context, Multicall, IAccessManager {
     /**
      * @dev An extended version of {canCall} for internal use that considers restrictions for admin functions.
      */
-    function _canCallExtended(address caller, address target, bytes calldata data)
-        private
-        view
-        returns (bool, uint32)
-    {
+    function _canCallExtended(address caller, address target, bytes calldata data) private view returns (bool, uint32) {
         if (target == address(this)) {
             (bool enabled, uint64 groupId, uint32 operationDelay) = _getAdminRestrictions(data);
             if (!enabled) {

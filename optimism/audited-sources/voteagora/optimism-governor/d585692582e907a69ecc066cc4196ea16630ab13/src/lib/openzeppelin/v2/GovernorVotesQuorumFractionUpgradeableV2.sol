@@ -4,7 +4,6 @@
 pragma solidity ^0.8.0;
 
 import "./GovernorVotesUpgradeableV2.sol";
-
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import "@openzeppelin/contracts-upgradeable/utils/CheckpointsUpgradeable.sol";
 

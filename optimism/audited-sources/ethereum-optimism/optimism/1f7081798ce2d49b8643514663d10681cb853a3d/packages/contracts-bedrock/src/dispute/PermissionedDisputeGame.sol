@@ -4,7 +4,6 @@ pragma solidity 0.8.15;
 import {FaultDisputeGame, IBigStepper, IFaultDisputeGame, IInitializable} from "src/dispute/FaultDisputeGame.sol";
 import {IAnchorStateRegistry} from "src/dispute/interfaces/IAnchorStateRegistry.sol";
 import {IDelayedWETH} from "src/dispute/interfaces/IDelayedWETH.sol";
-
 import "src/dispute/lib/Errors.sol";
 import "src/dispute/lib/Types.sol";
 

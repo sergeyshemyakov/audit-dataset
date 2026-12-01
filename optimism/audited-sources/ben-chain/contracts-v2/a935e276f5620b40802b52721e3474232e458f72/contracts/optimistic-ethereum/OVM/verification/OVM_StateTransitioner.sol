@@ -6,7 +6,6 @@ pragma experimental ABIEncoderV2;
 /* Library Imports */
 import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
 import {Lib_AddressResolver} from "../../libraries/resolver/Lib_AddressResolver.sol";
-
 import {Lib_RLPReader} from "../../libraries/rlp/Lib_RLPReader.sol";
 import {Lib_RLPWriter} from "../../libraries/rlp/Lib_RLPWriter.sol";
 import {Lib_SecureMerkleTrie} from "../../libraries/trie/Lib_SecureMerkleTrie.sol";
@@ -15,7 +14,6 @@ import {Lib_BytesUtils} from "../../libraries/utils/Lib_BytesUtils.sol";
 import {Lib_EthUtils} from "../../libraries/utils/Lib_EthUtils.sol";
 
 /* Interface Imports */
-
 import {iOVM_ExecutionManager} from "../../iOVM/execution/iOVM_ExecutionManager.sol";
 import {iOVM_StateManager} from "../../iOVM/execution/iOVM_StateManager.sol";
 import {iOVM_StateManagerFactory} from "../../iOVM/execution/iOVM_StateManagerFactory.sol";
@@ -40,50 +38,44 @@ import {Abs_FraudContributor} from "./Abs_FraudContributor.sol";
  * Runtime target: EVM
  */
 contract OVM_StateTransitioner is Lib_AddressResolver, Abs_FraudContributor, iOVM_StateTransitioner {
-    /**
-     *
+    /*******************
      * Data Structures *
-     *
-     */
+     *******************/
+
     enum TransitionPhase {
         PRE_EXECUTION,
         POST_EXECUTION,
         COMPLETE
     }
 
-    /**
-     *
+    /*******************************************
      * Contract Variables: Contract References *
-     *
-     */
+     *******************************************/
+
     iOVM_StateManager public ovmStateManager;
 
-    /**
-     *
+    /*******************************************
      * Contract Variables: Internal Accounting *
-     *
-     */
+     *******************************************/
+
     bytes32 internal preStateRoot;
     bytes32 internal postStateRoot;
     TransitionPhase public phase;
     uint256 internal stateTransitionIndex;
     bytes32 internal transactionHash;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
+
     bytes32 internal constant EMPTY_ACCOUNT_CODE_HASH =
         0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470;
     bytes32 internal constant EMPTY_ACCOUNT_STORAGE_ROOT =
         0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -105,11 +97,9 @@ contract OVM_StateTransitioner is Lib_AddressResolver, Abs_FraudContributor, iOV
         ovmStateManager = iOVM_StateManagerFactory(resolve("OVM_StateManagerFactory")).create(address(this));
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /**
      * Checks that a function is only run during a specific phase.
@@ -120,11 +110,9 @@ contract OVM_StateTransitioner is Lib_AddressResolver, Abs_FraudContributor, iOV
         _;
     }
 
-    /**
-     *
+    /**********************************
      * Public Functions: State Access *
-     *
-     */
+     **********************************/
 
     /**
      * Retrieves the state root before execution.
@@ -150,11 +138,9 @@ contract OVM_StateTransitioner is Lib_AddressResolver, Abs_FraudContributor, iOV
         return phase == TransitionPhase.COMPLETE;
     }
 
-    /**
-     *
+    /***********************************
      * Public Functions: Pre-Execution *
-     *
-     */
+     ***********************************/
 
     /**
      * Allows a user to prove the initial state of a contract.
@@ -174,10 +160,8 @@ contract OVM_StateTransitioner is Lib_AddressResolver, Abs_FraudContributor, iOV
     {
         // Exit quickly to avoid unnecessary work.
         require(
-            (
-                ovmStateManager.hasAccount(_ovmContractAddress) == false
-                    && ovmStateManager.hasEmptyAccount(_ovmContractAddress) == false
-            ),
+            (ovmStateManager.hasAccount(_ovmContractAddress) == false
+                    && ovmStateManager.hasEmptyAccount(_ovmContractAddress) == false),
             "Account state has already been proven."
         );
 
@@ -267,11 +251,9 @@ contract OVM_StateTransitioner is Lib_AddressResolver, Abs_FraudContributor, iOV
         ovmStateManager.putContractStorage(_ovmContractAddress, _key, value);
     }
 
-    /**
-     *
+    /*******************************
      * Public Functions: Execution *
-     *
-     */
+     *******************************/
 
     /**
      * Executes the state transition.
@@ -311,11 +293,9 @@ contract OVM_StateTransitioner is Lib_AddressResolver, Abs_FraudContributor, iOV
         phase = TransitionPhase.POST_EXECUTION;
     }
 
-    /**
-     *
+    /************************************
      * Public Functions: Post-Execution *
-     *
-     */
+     ************************************/
 
     /**
      * Allows a user to commit the final state of a contract.
@@ -384,11 +364,9 @@ contract OVM_StateTransitioner is Lib_AddressResolver, Abs_FraudContributor, iOV
         emit ContractStorageCommitted(_ovmContractAddress, _key);
     }
 
-    /**
-     *
+    /**********************************
      * Public Functions: Finalization *
-     *
-     */
+     **********************************/
 
     /**
      * Finalizes the transition process.

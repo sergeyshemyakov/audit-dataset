@@ -3,7 +3,6 @@ pragma solidity ^0.5.3;
 import "openzeppelin-solidity/contracts/math/SafeMath.sol";
 
 import "./Initializable.sol";
-
 import "./interfaces/ICeloToken.sol";
 import "./interfaces/IERC20Token.sol";
 

@@ -2,14 +2,12 @@
 pragma solidity ^0.8.20;
 
 import "../../interfaces/IPolygonZkEVMErrors.sol";
-
 import "../PolygonRollupManager.sol";
 import "../interfaces/IPolygonConsensusBase.sol";
 import "../interfaces/IPolygonRollupBase.sol";
 import "../interfaces/IPolygonZkEVMBridgeV2.sol";
 import "../interfaces/IPolygonZkEVMEtrogErrors.sol";
 import "../interfaces/IPolygonZkEVMGlobalExitRootV2.sol";
-
 import "./PolygonConstantsBase.sol";
 import "@openzeppelin/contracts-upgradeable4/proxy/utils/Initializable.sol";
 import "@openzeppelin/contracts-upgradeable4/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";

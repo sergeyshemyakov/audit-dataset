@@ -146,17 +146,17 @@ library RedBlackTreeLib {
         (uint256 nodes, uint256 cursor, uint256 key) = _find(tree, x);
         unchecked {
             if (cursor == uint256(0)) {
-                return result;
-            } // Nothing found -- empty tree.
+                return result; // Nothing found -- empty tree.
+            }
             if (key != uint256(0)) {
-                return _pack(nodes, key);
-            } // Exact match.
+                return _pack(nodes, key); // Exact match.
+            }
             bytes32 a = _pack(nodes, cursor);
             uint256 aValue = value(a);
             bytes32 b = x < aValue ? prev(a) : next(a);
             if (b == bytes32(0)) {
-                return a;
-            } // Only node found.
+                return a; // Only node found.
+            }
             uint256 bValue = value(b);
             uint256 aDist = x < aValue ? aValue - x : x - aValue;
             uint256 bDist = x < bValue ? bValue - x : x - bValue;
@@ -169,11 +169,11 @@ library RedBlackTreeLib {
     function nearestBefore(Tree storage tree, uint256 x) internal view returns (bytes32 result) {
         (uint256 nodes, uint256 cursor, uint256 key) = _find(tree, x);
         if (cursor == uint256(0)) {
-            return result;
-        } // Nothing found -- empty tree.
+            return result; // Nothing found -- empty tree.
+        }
         if (key != uint256(0)) {
-            return _pack(nodes, key);
-        } // Exact match.
+            return _pack(nodes, key); // Exact match.
+        }
         bytes32 a = _pack(nodes, cursor);
         return value(a) < x ? a : prev(a);
     }
@@ -183,11 +183,11 @@ library RedBlackTreeLib {
     function nearestAfter(Tree storage tree, uint256 x) internal view returns (bytes32 result) {
         (uint256 nodes, uint256 cursor, uint256 key) = _find(tree, x);
         if (cursor == uint256(0)) {
-            return result;
-        } // Nothing found -- empty tree.
+            return result; // Nothing found -- empty tree.
+        }
         if (key != uint256(0)) {
-            return _pack(nodes, key);
-        } // Exact match.
+            return _pack(nodes, key); // Exact match.
+        }
         bytes32 a = _pack(nodes, cursor);
         return value(a) > x ? a : next(a);
     }
@@ -704,8 +704,8 @@ library RedBlackTreeLib {
     /// @dev Finds `x` in `tree`. The `key` will be zero if `x` is not found.
     function _find(Tree storage tree, uint256 x) private view returns (uint256 nodes, uint256 cursor, uint256 key) {
         if (x == uint256(0)) {
-            _revert(0xc94f1877);
-        } // `ValueIsEmpty()`.
+            _revert(0xc94f1877); // `ValueIsEmpty()`.
+        }
         /// @solidity memory-safe-assembly
         assembly {
             mstore(0x20, tree.slot)
@@ -717,7 +717,9 @@ library RedBlackTreeLib {
                 cursor := probe
                 let nodePacked := sload(or(nodes, probe))
                 let nodeValue := shr(_BITPOS_PACKED_VALUE, nodePacked)
-                if iszero(nodeValue) { nodeValue := sload(or(or(nodes, probe), _BIT_FULL_VALUE_SLOT)) }
+                if iszero(nodeValue) {
+                    nodeValue := sload(or(or(nodes, probe), _BIT_FULL_VALUE_SLOT))
+                }
                 if eq(nodeValue, x) {
                     key := cursor
                     break

@@ -144,6 +144,7 @@ contract AaveLendingBridge is IAaveLendingBridge, IDefiBridge {
          * 4. Mint zkATokens equal to scaled amount
          * 5. Approve ROLLUP_PROCESSOR to pull funds
          */
+
         if (isEth) {
             WETH.deposit{value: amount}();
         }
@@ -186,6 +187,7 @@ contract AaveLendingBridge is IAaveLendingBridge, IDefiBridge {
          * 4. Approve underlying asset to be pulled by ROLLUP_PROCESSOR or transfer ETH
          * Exit may fail if insufficient liquidity is available in the Aave pool.
          */
+
         IAccountingToken(zkATokenAddress).burn(scaledAmount);
 
         ILendingPool pool = ILendingPool(ADDRESSES_PROVIDER.getLendingPool());
@@ -256,10 +258,8 @@ contract AaveLendingBridge is IAaveLendingBridge, IDefiBridge {
     ) internal view returns (bool, address, address, bool) {
         require(msg.sender == ROLLUP_PROCESSOR, Errors.INVALID_CALLER);
         require(
-            !(
-                inputAssetA.assetType == AztecTypes.AztecAssetType.ETH
-                    && outputAssetA.assetType == AztecTypes.AztecAssetType.ETH
-            ),
+            !(inputAssetA.assetType == AztecTypes.AztecAssetType.ETH
+                    && outputAssetA.assetType == AztecTypes.AztecAssetType.ETH),
             Errors.INPUT_ASSET_A_AND_OUTPUT_ASSET_A_IS_ETH
         );
         require(

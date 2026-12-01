@@ -9,7 +9,6 @@ import {
 } from "../extensions/sequential-governance/governance-relay/GlobalGovernanceRelay.sol";
 import {GovernanceRelay} from "../extensions/sequential-governance/governance-relay/GovernanceRelay.sol";
 import {Ballot} from "../libraries/Ballot.sol";
-
 import {GlobalProposal} from "../libraries/GlobalProposal.sol";
 import {Proposal} from "../libraries/Proposal.sol";
 import "../utils/CommonErrors.sol";
@@ -64,10 +63,7 @@ contract MainchainBridgeManager is BridgeManager, GovernanceRelay, GlobalGoverna
     ) external onlyGovernor {
         _requireExecutor(globalProposal.executor, msg.sender);
         _relayGlobalProposal({
-            globalProposal: globalProposal,
-            supports_: supports_,
-            signatures: signatures,
-            creator: msg.sender
+            globalProposal: globalProposal, supports_: supports_, signatures: signatures, creator: msg.sender
         });
     }
 

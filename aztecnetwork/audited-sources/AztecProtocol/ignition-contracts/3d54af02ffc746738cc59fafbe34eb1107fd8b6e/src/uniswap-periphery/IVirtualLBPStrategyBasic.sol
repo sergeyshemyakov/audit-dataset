@@ -1,7 +1,6 @@
 pragma solidity ^0.8.0;
 
 import {ILBPStrategyBasic} from "@launcher/interfaces/ILBPStrategyBasic.sol";
-
 import {IPoolManager} from "@v4c/interfaces/IPoolManager.sol";
 import {IPositionManager} from "@v4p/interfaces/IPositionManager.sol";
 

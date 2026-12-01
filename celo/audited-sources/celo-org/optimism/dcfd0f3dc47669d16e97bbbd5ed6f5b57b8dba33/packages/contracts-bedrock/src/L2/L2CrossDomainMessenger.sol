@@ -5,12 +5,10 @@ pragma solidity 0.8.15;
 import {CrossDomainMessenger} from "src/universal/CrossDomainMessenger.sol";
 
 // Libraries
-
 import {Predeploys} from "src/libraries/Predeploys.sol";
 import {AddressAliasHelper} from "src/vendor/AddressAliasHelper.sol";
 
 // Interfaces
-
 import {IL1Block} from "interfaces/L2/IL1Block.sol";
 import {IL2ToL1MessagePasser} from "interfaces/L2/IL2ToL1MessagePasser.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";

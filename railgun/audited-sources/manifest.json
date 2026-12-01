@@ -388,7 +388,7 @@
           "path": "contracts/logic/Snark.sol",
           "git_object": "a9a9ad9cb8031b62ce44dcb1905bfb8e31eb4c04",
           "git_mode": "100644",
-          "sha256": "037a688ac814c937d2d873898a0ba2bb127cff83117505c86cf255a1ebce3adf"
+          "sha256": "0b8334386fc23a32ba7a6abe4cff07159064086dc66a094a2c7f141e83a347bb"
         }
       ]
     },
@@ -793,7 +793,7 @@
           "path": "contracts/logic/Snark.sol",
           "git_object": "ea214121dd78bc5a9cfd7fb914c0bf425eb35a68",
           "git_mode": "100644",
-          "sha256": "f4e9e33e48c36d9746a35ce618c9f776344120ecfa45b231bba22f813992ce94"
+          "sha256": "1a05df9e7f3e97e30ffff6ff584ac7daa0ed4298520ed9c584ed12e3bc63abe6"
         }
       ]
     },

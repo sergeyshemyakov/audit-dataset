@@ -8,7 +8,11 @@ import "./components/Verifiers.sol";
 import "./interfaces/SubContractor.sol";
 
 contract AllVerifiers is SubContractor, MainGovernance, Freezable, ApprovalChain, AvailabilityVerifiers, Verifiers {
-    function initialize(bytes calldata /* data */ ) external {
+    function initialize(
+        bytes calldata /* data */
+    )
+        external
+    {
         revert("NOT_IMPLEMENTED");
     }
 

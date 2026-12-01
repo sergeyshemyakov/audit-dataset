@@ -2,7 +2,6 @@
 pragma solidity ^0.8.9;
 
 /* Library Imports */
-
 import {Lib_CrossDomainUtils} from "../../libraries/bridge/Lib_CrossDomainUtils.sol";
 import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
 import {Lib_DefaultValues} from "../../libraries/constants/Lib_DefaultValues.sol";
@@ -13,7 +12,6 @@ import {Lib_SecureMerkleTrie} from "../../libraries/trie/Lib_SecureMerkleTrie.so
 import {AddressAliasHelper} from "../../standards/AddressAliasHelper.sol";
 
 /* Interface Imports */
-
 import {ICanonicalTransactionChain} from "../rollup/ICanonicalTransactionChain.sol";
 import {IStateCommitmentChain} from "../rollup/IStateCommitmentChain.sol";
 import {IL1CrossDomainMessenger} from "./IL1CrossDomainMessenger.sol";
@@ -37,31 +35,27 @@ contract L1CrossDomainMessenger is
     PausableUpgradeable,
     ReentrancyGuardUpgradeable
 {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event MessageBlocked(bytes32 indexed _xDomainCalldataHash);
 
     event MessageAllowed(bytes32 indexed _xDomainCalldataHash);
 
-    /**
-     *
+    /**********************
      * Contract Variables *
-     *
-     */
+     **********************/
+
     mapping(bytes32 => bool) public blockedMessages;
     mapping(bytes32 => bool) public relayedMessages;
     mapping(bytes32 => bool) public successfulMessages;
 
     address internal xDomainMsgSender = Lib_DefaultValues.DEFAULT_XDOMAIN_SENDER;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * This contract is intended to be behind a delegate proxy.
@@ -70,11 +64,9 @@ contract L1CrossDomainMessenger is
      */
     constructor() Lib_AddressResolver(address(0)) {}
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -233,11 +225,9 @@ contract L1CrossDomainMessenger is
         _sendXDomainMessage(canonicalTransactionChain, xDomainCalldata, _newGasLimit);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Verifies that the given message is valid.
@@ -261,12 +251,10 @@ contract L1CrossDomainMessenger is
     function _verifyStateRootProof(L2MessageInclusionProof memory _proof) internal view returns (bool) {
         IStateCommitmentChain ovmStateCommitmentChain = IStateCommitmentChain(resolve("StateCommitmentChain"));
 
-        return (
-            ovmStateCommitmentChain.insideFraudProofWindow(_proof.stateRootBatchHeader) == false
+        return (ovmStateCommitmentChain.insideFraudProofWindow(_proof.stateRootBatchHeader) == false
                 && ovmStateCommitmentChain.verifyStateCommitment(
                     _proof.stateRoot, _proof.stateRootBatchHeader, _proof.stateRootProof
-                )
-        );
+                ));
     }
 
     /**
@@ -310,8 +298,7 @@ contract L1CrossDomainMessenger is
         internal
     {
         // slither-disable-next-line reentrancy-events
-        ICanonicalTransactionChain(_canonicalTransactionChain).enqueue(
-            Lib_PredeployAddresses.L2_CROSS_DOMAIN_MESSENGER, _gasLimit, _message
-        );
+        ICanonicalTransactionChain(_canonicalTransactionChain)
+            .enqueue(Lib_PredeployAddresses.L2_CROSS_DOMAIN_MESSENGER, _gasLimit, _message);
     }
 }

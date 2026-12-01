@@ -5,9 +5,11 @@ pragma solidity >=0.8.27;
 
 import {IFeeJuicePortal} from "@aztec/core/interfaces/IFeeJuicePortal.sol";
 import {
-    IRollupCore, RollupConfigInput, RollupStore, SubmitEpochRootProofArgs
+    IRollupCore,
+    RollupConfigInput,
+    RollupStore,
+    SubmitEpochRootProofArgs
 } from "@aztec/core/interfaces/IRollup.sol";
-
 import {SlasherFlavor} from "@aztec/core/interfaces/ISlasher.sol";
 import {IStakingCore} from "@aztec/core/interfaces/IStaking.sol";
 import {IValidatorSelectionCore} from "@aztec/core/interfaces/IValidatorSelection.sol";
@@ -16,11 +18,8 @@ import {IInbox} from "@aztec/core/interfaces/messagebridge/IInbox.sol";
 import {IOutbox} from "@aztec/core/interfaces/messagebridge/IOutbox.sol";
 import {Constants} from "@aztec/core/libraries/ConstantsGen.sol";
 import {Errors} from "@aztec/core/libraries/Errors.sol";
-
 import {Epoch, Slot, TimeLib, Timestamp} from "@aztec/core/libraries/TimeLib.sol";
-
 import {StakingQueueConfig} from "@aztec/core/libraries/compressed-data/StakingQueueConfig.sol";
-
 import {ChainTipsLib, CompressedChainTips} from "@aztec/core/libraries/compressed-data/Tips.sol";
 import {EthValue} from "@aztec/core/libraries/compressed-data/fees/FeeConfig.sol";
 import {CompressedFeeConfig, FeeConfigLib} from "@aztec/core/libraries/compressed-data/fees/FeeConfig.sol";
@@ -34,12 +33,10 @@ import {GenesisState, STFLib} from "@aztec/core/libraries/rollup/STFLib.sol";
 import {StakingLib} from "@aztec/core/libraries/rollup/StakingLib.sol";
 import {TallySlasherDeploymentExtLib} from "@aztec/core/libraries/rollup/TallySlasherDeploymentExtLib.sol";
 import {ValidatorOperationsExtLib} from "@aztec/core/libraries/rollup/ValidatorOperationsExtLib.sol";
-
 import {Inbox} from "@aztec/core/messagebridge/Inbox.sol";
 import {Outbox} from "@aztec/core/messagebridge/Outbox.sol";
 import {ISlasher} from "@aztec/core/slashing/Slasher.sol";
 import {GSE} from "@aztec/governance/GSE.sol";
-
 import {G1Point, G2Point} from "@aztec/shared/libraries/BN254Lib.sol";
 import {Signature} from "@aztec/shared/libraries/SignatureLib.sol";
 import {Ownable} from "@oz/access/Ownable.sol";

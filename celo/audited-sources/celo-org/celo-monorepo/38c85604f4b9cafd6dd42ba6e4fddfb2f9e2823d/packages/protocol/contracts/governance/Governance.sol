@@ -6,14 +6,11 @@ import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 import "openzeppelin-solidity/contracts/utils/Address.sol";
 
 import "../common/ExtractFunctionSignature.sol";
-
 import "../common/FixidityLib.sol";
 import "../common/Initializable.sol";
-
 import "../common/UsingPrecompiles.sol";
 import "../common/UsingRegistry.sol";
 import "../common/interfaces/IAccounts.sol";
-
 import "../common/interfaces/ICeloVersionedContract.sol";
 import "../common/libraries/ReentrancyGuard.sol";
 import "../common/linkedlists/IntegerSortedLinkedList.sol";
@@ -183,9 +180,7 @@ contract Governance is
      */
     constructor(bool test) public Initializable(test) {}
 
-    function() external payable {
-        require(msg.data.length == 0, "unknown method");
-    }
+    function() external payable;
 
     /**
      * @notice Returns the storage, major, minor, and patch version of the contract.
@@ -818,11 +813,7 @@ contract Governance is
      * @return transaction Transaction count.
      * @return description Description url.
      */
-    function getProposal(uint256 proposalId)
-        external
-        view
-        returns (address, uint256, uint256, uint256, string memory)
-    {
+    function getProposal(uint256 proposalId) external view returns (address, uint256, uint256, uint256, string memory) {
         return proposals[proposalId].unpack();
     }
 
@@ -1101,9 +1092,9 @@ contract Governance is
         // The proposal is considered expired under the following conditions:
         //   1. Past the referendum stage and not passing.
         //   2. Past the execution stage.
-        return (
-            (stage > Proposals.Stage.Execution) || (stage > Proposals.Stage.Referendum && !_isProposalPassing(proposal))
-        );
+        return
+            ((stage > Proposals.Stage.Execution)
+                    || (stage > Proposals.Stage.Referendum && !_isProposalPassing(proposal)));
     }
 
     /**
@@ -1150,9 +1141,8 @@ contract Governance is
         FixidityLib.Fraction memory participation = proposal.getParticipation();
         FixidityLib.Fraction memory participationComponent =
             participation.multiply(participationParameters.baselineUpdateFactor);
-        FixidityLib.Fraction memory baselineComponent = participationParameters.baseline.multiply(
-            FixidityLib.fixed1().subtract(participationParameters.baselineUpdateFactor)
-        );
+        FixidityLib.Fraction memory baselineComponent = participationParameters.baseline
+            .multiply(FixidityLib.fixed1().subtract(participationParameters.baselineUpdateFactor));
         participationParameters.baseline = participationComponent.add(baselineComponent);
         if (participationParameters.baseline.lt(participationParameters.baselineFloor)) {
             participationParameters.baseline = participationParameters.baselineFloor;

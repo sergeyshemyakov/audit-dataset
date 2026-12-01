@@ -5,7 +5,6 @@ pragma solidity ^0.8.0;
 import {IERC20Bridge} from "../../libraries/IERC20Bridge.sol";
 import {IERC20Inbox} from "../L1ArbitrumMessenger.sol";
 import {L1CustomGateway} from "./L1CustomGateway.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
@@ -75,8 +74,9 @@ contract L1OrbitCustomGateway is L1CustomGateway {
         uint256 _maxSubmissionCost,
         uint256 _feeAmount
     ) external payable onlyOwner returns (uint256) {
-        return
-            _forceRegisterTokenToL2(_l1Addresses, _l2Addresses, _maxGas, _gasPriceBid, _maxSubmissionCost, _feeAmount);
+        return _forceRegisterTokenToL2(
+            _l1Addresses, _l2Addresses, _maxGas, _gasPriceBid, _maxSubmissionCost, _feeAmount
+        );
     }
 
     /**
@@ -161,8 +161,9 @@ contract L1OrbitCustomGateway is L1CustomGateway {
             }
         }
 
-        return IERC20Inbox(_inbox).createRetryableTicket(
-            _to, _l2CallValue, _maxSubmissionCost, _refundTo, _user, _maxGas, _gasPriceBid, _totalFeeAmount, _data
-        );
+        return IERC20Inbox(_inbox)
+            .createRetryableTicket(
+                _to, _l2CallValue, _maxSubmissionCost, _refundTo, _user, _maxGas, _gasPriceBid, _totalFeeAmount, _data
+            );
     }
 }

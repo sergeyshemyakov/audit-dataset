@@ -6,7 +6,6 @@ import {GameType} from "src/dispute/lib/Types.sol";
 
 // Interfaces
 import {IOPContractsManagerUtils} from "interfaces/L1/opcm/IOPContractsManagerUtils.sol";
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
@@ -123,8 +122,7 @@ abstract contract OPContractsManagerUtilsCaller {
         string memory _contractName,
         IOPContractsManagerUtils.ExtraInstruction[] memory _instructions
     ) internal returns (address payable) {
-        return payable(
-            abi.decode(
+        return payable(abi.decode(
                 _delegatecall(
                     abi.encodeCall(
                         IOPContractsManagerUtils.loadOrDeployProxy,
@@ -132,8 +130,7 @@ abstract contract OPContractsManagerUtilsCaller {
                     )
                 ),
                 (address)
-            )
-        );
+            ));
     }
 
     /// @notice Upgrades a contract by resetting the initialized slot and calling the initializer.

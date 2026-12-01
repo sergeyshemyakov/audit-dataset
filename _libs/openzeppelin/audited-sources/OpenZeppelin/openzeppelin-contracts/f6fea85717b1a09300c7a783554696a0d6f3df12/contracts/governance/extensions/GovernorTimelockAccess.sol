@@ -221,7 +221,8 @@ abstract contract GovernorTimelockAccess is Governor {
     function _queueOperations(
         uint256 proposalId,
         address[] memory targets,
-        uint256[] memory, /* values */
+        uint256[] memory,
+        /* values */
         bytes[] memory calldatas,
         bytes32 /* descriptionHash */
     ) internal virtual override returns (uint48) {

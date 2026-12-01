@@ -15,18 +15,15 @@ import {Lib_ExecutionManagerWrapper} from "../../libraries/wrappers/Lib_Executio
  * Runtime target: OVM
  */
 contract OVM_SequencerEntrypoint {
-    /**
-     *
+    /*************
      * Libraries *
-     *
-     */
+     *************/
+
     using Lib_EIP155Tx for Lib_EIP155Tx.EIP155Tx;
 
-    /**
-     *
+    /*********************
      * Fallback Function *
-     *
-     */
+     *********************/
 
     /**
      * Expects an RLP-encoded EIP155 transaction as input. See the EIP for a more detailed

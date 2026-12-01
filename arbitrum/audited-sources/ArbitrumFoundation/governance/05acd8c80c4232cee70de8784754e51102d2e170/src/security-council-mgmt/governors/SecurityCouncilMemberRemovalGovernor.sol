@@ -3,7 +3,6 @@ pragma solidity 0.8.16;
 
 import "../Common.sol";
 import "./../interfaces/ISecurityCouncilManager.sol";
-
 import "./modules/ArbitrumGovernorProposalExpirationUpgradeable.sol";
 import "./modules/ArbitrumGovernorVotesQuorumFractionUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";

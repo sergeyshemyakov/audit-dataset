@@ -8,16 +8,13 @@ import "@openzeppelin/contracts8/access/Ownable.sol";
 import "@openzeppelin/contracts8/token/ERC20/IERC20.sol";
 
 import "../../contracts/common/interfaces/IAccounts.sol";
-
 import "../../contracts/common/interfaces/ICeloUnreleasedTreasury.sol";
 import "../../contracts/common/interfaces/IEpochManager.sol";
-
 import "../../contracts/common/interfaces/IEpochManager.sol";
 import "../../contracts/common/interfaces/IFeeCurrencyWhitelist.sol";
 import "../../contracts/common/interfaces/IFeeHandlerSeller.sol";
 import "../../contracts/common/interfaces/IFreezer.sol";
 import "../../contracts/common/interfaces/IRegistry.sol";
-
 import "../../contracts/governance/interfaces/IElection.sol";
 import "../../contracts/governance/interfaces/IEpochRewards.sol";
 import "../../contracts/governance/interfaces/IGovernance.sol";

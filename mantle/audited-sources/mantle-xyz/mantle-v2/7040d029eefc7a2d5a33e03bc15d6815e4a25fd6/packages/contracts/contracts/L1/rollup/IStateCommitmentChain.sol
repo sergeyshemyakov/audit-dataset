@@ -8,11 +8,10 @@ import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
  * @title IStateCommitmentChain
  */
 interface IStateCommitmentChain {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event StateBatchAppended(
         uint256 indexed _batchIndex,
         bytes32 _batchRoot,
@@ -23,11 +22,9 @@ interface IStateCommitmentChain {
 
     event StateBatchDeleted(uint256 indexed _batchIndex, bytes32 _batchRoot);
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Retrieves the total number of elements submitted.

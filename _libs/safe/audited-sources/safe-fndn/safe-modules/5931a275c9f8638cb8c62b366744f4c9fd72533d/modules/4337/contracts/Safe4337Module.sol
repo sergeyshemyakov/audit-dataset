@@ -6,8 +6,9 @@ import {_packValidationData} from "@account-abstraction/contracts/core/Helpers.s
 import {UserOperationLib} from "@account-abstraction/contracts/core/UserOperationLib.sol";
 import {IAccount} from "@account-abstraction/contracts/interfaces/IAccount.sol";
 import {PackedUserOperation} from "@account-abstraction/contracts/interfaces/PackedUserOperation.sol";
-import {CompatibilityFallbackHandler} from
-    "@safe-global/safe-contracts/contracts/handler/CompatibilityFallbackHandler.sol";
+import {
+    CompatibilityFallbackHandler
+} from "@safe-global/safe-contracts/contracts/handler/CompatibilityFallbackHandler.sol";
 import {HandlerContext} from "@safe-global/safe-contracts/contracts/handler/HandlerContext.sol";
 
 /**

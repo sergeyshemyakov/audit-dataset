@@ -2,14 +2,11 @@
 pragma solidity 0.8.15;
 
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
-
 import {L2OutputOracle} from "src/L1/L2OutputOracle.sol";
-
 import {ResourceMetering} from "src/L1/ResourceMetering.sol";
 import {SuperchainConfig} from "src/L1/SuperchainConfig.sol";
 import {SystemConfig} from "src/L1/SystemConfig.sol";
 import {Constants} from "src/libraries/Constants.sol";
-
 import {Constants} from "src/libraries/Constants.sol";
 import {Hashing} from "src/libraries/Hashing.sol";
 import {SafeCall} from "src/libraries/SafeCall.sol";
@@ -258,9 +255,7 @@ contract OptimismPortal is Initializable, ResourceMetering, ISemver {
         // `l2BlockNumber` in the `provenWithdrawals` mapping. A `withdrawalHash` can only be
         // proven once unless it is submitted again with a different outputRoot.
         provenWithdrawals[withdrawalHash] = ProvenWithdrawal({
-            outputRoot: outputRoot,
-            timestamp: uint128(block.timestamp),
-            l2OutputIndex: uint128(_l2OutputIndex)
+            outputRoot: outputRoot, timestamp: uint128(block.timestamp), l2OutputIndex: uint128(_l2OutputIndex)
         });
 
         // Emit a `WithdrawalProven` event.

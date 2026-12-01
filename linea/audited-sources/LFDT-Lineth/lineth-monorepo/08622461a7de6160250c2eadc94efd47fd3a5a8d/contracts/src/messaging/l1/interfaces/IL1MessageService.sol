@@ -6,6 +6,7 @@ pragma solidity ^0.8.33;
  * @author ConsenSys Software Inc.
  * @custom:security-contact security-report@linea.build
  */
+
 interface IL1MessageService {
     /**
      * @param proof The Merkle proof array related to the claimed message.

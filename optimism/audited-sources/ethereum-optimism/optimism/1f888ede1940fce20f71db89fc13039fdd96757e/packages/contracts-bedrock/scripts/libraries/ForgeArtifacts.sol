@@ -4,7 +4,6 @@ pragma solidity ^0.8.0;
 import {LibString} from "@solady/utils/LibString.sol";
 import {stdJson} from "forge-std/StdJson.sol";
 import {Vm} from "forge-std/Vm.sol";
-
 import {Process} from "scripts/libraries/Process.sol";
 
 /// @notice Contains information about a storage slot. Mirrors the layout of the storage
@@ -187,10 +186,7 @@ library ForgeArtifacts {
     }
 
     /// @notice Returns the storage slot for a given contract and slot name
-    function getSlot(string memory _contractName, string memory _slotName)
-        internal
-        returns (StorageSlot memory slot_)
-    {
+    function getSlot(string memory _contractName, string memory _slotName) internal returns (StorageSlot memory slot_) {
         string memory storageLayout = getStorageLayout(_contractName);
         bytes memory rawSlot = vm.parseJson(
             Process.bash(

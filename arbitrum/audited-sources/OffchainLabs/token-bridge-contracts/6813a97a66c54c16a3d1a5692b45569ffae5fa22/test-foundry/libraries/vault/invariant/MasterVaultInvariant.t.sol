@@ -6,13 +6,11 @@ import {MasterVault} from "../../../../contracts/tokenbridge/libraries/vault/Mas
 import {MasterVaultFactory} from "../../../../contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
 import {FuzzSubVault} from "../../../../contracts/tokenbridge/test/FuzzSubVault.sol";
 import {TestERC20} from "../../../../contracts/tokenbridge/test/TestERC20.sol";
-
 import {MasterVaultHandler, MasterVaultWithManipulationHandler} from "./MasterVaultHandler.sol";
 import {IERC4626} from "@openzeppelin/contracts/interfaces/IERC4626.sol";
 import {TransparentUpgradeableProxy} from "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {Test} from "forge-std/Test.sol";
-
 import {console2} from "forge-std/console2.sol";
 
 contract MockGatewayRouterInvariant {
@@ -85,9 +83,7 @@ abstract contract BaseMasterVaultInvariant is Test {
     }
 
     function _revert(bytes memory reason) internal pure {
-        assembly {
-            revert(add(reason, 32), mload(reason))
-        }
+        assembly { revert(add(reason, 32), mload(reason)) }
     }
 
     /// @dev Returns false if the subvault exchange rate would cause the deposit path to overflow
@@ -95,16 +91,16 @@ abstract contract BaseMasterVaultInvariant is Test {
     function _rebalanceWillOverflow() internal view returns (bool) {
         uint64 alloc = vault.targetAllocationWad();
         if (alloc == 0) {
-            return true;
-        } // drain path — always safe
+            return true; // drain path — always safe
+        }
 
         uint256 idle = token.balanceOf(address(vault));
         uint256 total = vault.totalAssets();
         uint256 idleTarget = (total * (1e18 - alloc)) / 1e18;
 
         if (idle <= idleTarget) {
-            return true;
-        } // withdraw path - always safe
+            return true; // withdraw path - always safe
+        }
 
         // Deposit path: shares = depositAmount * subSupply / subAssets
         uint256 depositAmount = idle - idleTarget;
@@ -119,9 +115,7 @@ abstract contract BaseMasterVaultInvariant is Test {
 
     function _errorSelector(bytes memory reason) internal pure returns (bytes4 sel) {
         if (reason.length >= 4) {
-            assembly {
-                sel := mload(add(reason, 32))
-            }
+            assembly { sel := mload(add(reason, 32)) }
         }
     }
 

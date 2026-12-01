@@ -28,7 +28,7 @@ contract MentoFeeHandlerSeller is IFeeHandlerSeller, FeeHandlerSeller {
     constructor(bool test) public Initializable(test) {}
 
     // without this line the contract can't receive native Celo transfers
-    function() external payable {}
+    function() external payable;
 
     /**
      * @notice Returns the storage, major, minor, and patch version of the contract.
@@ -46,7 +46,10 @@ contract MentoFeeHandlerSeller is IFeeHandlerSeller, FeeHandlerSeller {
         address buyTokenAddress,
         uint256 amount,
         uint256 maxSlippage // as fraction,
-    ) external returns (uint256) {
+    )
+        external
+        returns (uint256)
+    {
         require(
             buyTokenAddress == registry.getAddressForOrDie(GOLD_TOKEN_REGISTRY_ID), "Buy token can only be gold token"
         );

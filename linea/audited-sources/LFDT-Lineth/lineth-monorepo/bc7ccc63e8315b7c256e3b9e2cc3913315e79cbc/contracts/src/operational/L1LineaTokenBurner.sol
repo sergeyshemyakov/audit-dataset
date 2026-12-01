@@ -4,7 +4,6 @@ pragma solidity 0.8.30;
 import {IGenericErrors} from "../interfaces/IGenericErrors.sol";
 import {IL1MessageManager} from "../messaging/l1/interfaces/IL1MessageManager.sol";
 import {IL1MessageService} from "../messaging/l1/interfaces/IL1MessageService.sol";
-
 import {IL1LineaToken} from "./interfaces/IL1LineaToken.sol";
 import {IL1LineaTokenBurner} from "./interfaces/IL1LineaTokenBurner.sol";
 

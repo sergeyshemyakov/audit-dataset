@@ -13,11 +13,9 @@ import {L2StandardERC20} from "../../standards/L2StandardERC20.sol";
  * unlike on Layer 1, Layer 2 accounts do not have a balance field.
  */
 contract BVM_BIT is L2StandardERC20 {
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
     // hardcode to bit token mainnet address
     constructor()
         L2StandardERC20(

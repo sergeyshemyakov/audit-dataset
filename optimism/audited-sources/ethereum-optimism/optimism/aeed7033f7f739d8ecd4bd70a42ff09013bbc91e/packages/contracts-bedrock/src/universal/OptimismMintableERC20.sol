@@ -10,7 +10,6 @@ import {Preinstalls} from "src/libraries/Preinstalls.sol";
 
 // Interfaces
 import {IERC165} from "@openzeppelin/contracts/utils/introspection/IERC165.sol";
-
 import {ILegacyMintableERC20} from "interfaces/legacy/ILegacyMintableERC20.sol";
 import {IOptimismMintableERC20} from "interfaces/universal/IOptimismMintableERC20.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";

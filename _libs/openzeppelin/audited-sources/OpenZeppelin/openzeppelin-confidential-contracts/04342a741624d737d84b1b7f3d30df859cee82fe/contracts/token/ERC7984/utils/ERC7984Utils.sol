@@ -23,8 +23,9 @@ library ERC7984Utils {
         returns (ebool)
     {
         if (to.code.length > 0) {
-            try IERC7984Receiver(to).onConfidentialTransferReceived(operator, from, amount, data) returns (ebool retval)
-            {
+            try IERC7984Receiver(to).onConfidentialTransferReceived(operator, from, amount, data) returns (
+                ebool retval
+            ) {
                 return retval;
             } catch (bytes memory reason) {
                 if (reason.length == 0) {

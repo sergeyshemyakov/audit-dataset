@@ -16,7 +16,6 @@ import "../../starkex/components/StarkExStorage.sol";
 */
 contract V2toV3ChangesExternalInitializer is ExternalInitializer, StarkExStorage, LibConstants {
     using Addresses for address;
-
     uint256 constant ENTRY_NOT_FOUND = uint256(~0);
 
     function initialize(bytes calldata data) external override {

@@ -5,12 +5,10 @@ pragma solidity ^0.8.20;
 import {IERC5805} from "../../interfaces/IERC5805.sol";
 import {Context} from "../../utils/Context.sol";
 import {Nonces} from "../../utils/Nonces.sol";
-
 import {ECDSA} from "../../utils/cryptography/ECDSA.sol";
 import {EIP712} from "../../utils/cryptography/EIP712.sol";
 import {SafeCast} from "../../utils/math/SafeCast.sol";
 import {Checkpoints} from "../../utils/structs/Checkpoints.sol";
-
 import {Time} from "../../utils/types/Time.sol";
 
 /**

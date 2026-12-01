@@ -6,45 +6,40 @@ pragma solidity ^0.7.0;
  * @dev Adapted from https://github.com/OpenZeppelin/openzeppelin-contracts/blob/master/contracts/access/Ownable.sol
  */
 abstract contract Ownable {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     address public owner;
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         owner = msg.sender;
         emit OwnershipTransferred(address(0), owner);
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier onlyOwner() {
         require(owner == msg.sender, "Ownable: caller is not the owner");
         _;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
+
     function renounceOwnership() public virtual onlyOwner {
         emit OwnershipTransferred(owner, address(0));
         owner = address(0);

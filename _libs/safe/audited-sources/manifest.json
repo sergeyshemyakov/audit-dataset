@@ -109,7 +109,7 @@
           "path": "contracts/core/Module.sol",
           "git_object": "9d0d8cda8efadbb37f344d863288925446e60fee",
           "git_mode": "100644",
-          "sha256": "cf81cec9f7aa9d238acb37835411ccf30c8d0b3b7df81f47a27b86ad3e6d470d"
+          "sha256": "38559d1b96db2b43890704a8c39f9dba7a3dfe5aa5c111f9928ab5c78d80e8eb"
         },
         {
           "path": "contracts/factory/FactoryFriendly.sol",
@@ -121,7 +121,7 @@
           "path": "contracts/factory/ModuleProxyFactory.sol",
           "git_object": "eb7000152a8548d0b818f3d5747ad445d2482741",
           "git_mode": "100644",
-          "sha256": "3786fe6328ec4658c1fab49a63f2ad732b0d2205f29fa108e618a4f2f9eaaaf0"
+          "sha256": "d86193f56777fe9647199e65d057ee33dbdc1e120f2478c8dcbc52bec65ce9b7"
         },
         {
           "path": "contracts/guard/BaseGuard.sol",
@@ -196,7 +196,7 @@
           "path": "contracts/core/Module.sol",
           "git_object": "901fe4ea7e970589a13db91d760dab67dbb49c94",
           "git_mode": "100644",
-          "sha256": "f3bd9009ead5bc280e65c1724315bc03ff76c41e8e79a4e7f78cf4045919e895"
+          "sha256": "54557675d57c68e9b9411847ce482593f39f3ab571665dde90474d72c87bad85"
         },
         {
           "path": "contracts/factory/FactoryFriendly.sol",
@@ -352,7 +352,7 @@
           "path": "packages/evm/contracts/Integrity.sol",
           "git_object": "9af1673a488b1b10e147f5caa6e9b9e3b01bf21d",
           "git_mode": "100644",
-          "sha256": "21ea9d4f8dcaf9cb80aefacdabf9ce5a9a0685822bbf411b077e03134657ae66"
+          "sha256": "3811cb3b884dd733814b06d99aae523a133b7f0d9e5b6898aa691b1f84cfe292"
         }
       ]
     },
@@ -382,7 +382,7 @@
           "path": "packages/evm/contracts/PermissionBuilder.sol",
           "git_object": "26f2cc858014c4e8cb83fa70eee6f16ba7df0ec0",
           "git_mode": "100644",
-          "sha256": "1ffee8dcaf56fd6b4f9b231ee47cffc8d9cb97973ab9009a075a5dca0077faed"
+          "sha256": "30549db47250e517c87da88a2ebdede4d161b540e8af8101018daf3eb61c601f"
         }
       ]
     },
@@ -472,7 +472,7 @@
           "path": "packages/evm/contracts/WriteOnce.sol",
           "git_object": "b078237a7cff6e0505e772dd85583065f2aa6db0",
           "git_mode": "100644",
-          "sha256": "fe0f2fec2dcc7e8a033e68dcb12dea64fcda17cfd26a344c22d6678d6d8aabe6"
+          "sha256": "fc9f7b24ff59e57de1a245c04975d1460d56f3ed37e2d3c6114b7bf10df867c9"
         }
       ]
     },
@@ -562,7 +562,7 @@
           "path": "packages/evm/contracts/Integrity.sol",
           "git_object": "e061feb8ce2ebafbcc33ec241097cb72fc1fab52",
           "git_mode": "100644",
-          "sha256": "df4626fb6e137bdeb8ac3cc320e3c270a7427748bd4ecadeda1ea23ebf07dddb"
+          "sha256": "678fdbf257ad2442a802323ebf738cae95817662a33b7851c3d9dd00abdf4c2e"
         }
       ]
     },
@@ -622,7 +622,7 @@
           "path": "packages/evm/contracts/Types.sol",
           "git_object": "0aebe753490946588dc1b333e3ea8203d6694b12",
           "git_mode": "100644",
-          "sha256": "5924c62c33ccd5eef5a438d333778cb8da4d3bb87799c869ab10ac74ab673234"
+          "sha256": "15c06a60937865aba0e631b549a5c6b78b83b983f69a246b0b068eea1df6338e"
         }
       ]
     },
@@ -637,7 +637,7 @@
           "path": "packages/evm/contracts/adapters/AvatarIsOwnerOfERC721.sol",
           "git_object": "99a1f60f51102521659fe5b0d7e4def938f52d92",
           "git_mode": "100644",
-          "sha256": "38fc3a9c5d4ae22bd3808220d764c9175b37930aae36d536d1382f4697c4b0ac"
+          "sha256": "cdae8b78448c930fc5e5acd5f2cf466d7a8e32d28d8a7423019977ca4730a26c"
         }
       ]
     },
@@ -694,7 +694,7 @@
           "path": "packages/evm/contracts/Integrity.sol",
           "git_object": "c262544fc1849e7a6571cf4b0c0e70344f23c4c5",
           "git_mode": "100644",
-          "sha256": "c2ecd1591bcf60b15ac5839ab84c86840f48528b462d268ca24f25035f25e8fd"
+          "sha256": "1a73c8bd6077041af0a0fcd49e7778f8df61a3b039c6ee4dbec46423080d0438"
         },
         {
           "path": "packages/evm/contracts/Periphery.sol",
@@ -706,19 +706,19 @@
           "path": "packages/evm/contracts/PermissionBuilder.sol",
           "git_object": "088d44e08c23b33371896d86c0913fe40c3b20c8",
           "git_mode": "100644",
-          "sha256": "348e4ae4efcf3bccb28068410d4c1cae80a03374eb1dbdea31fe96607ab45dc4"
+          "sha256": "292b5928c8630e2c81c8d95dd474762d7be8f16f82a5ea4325a668a52e4a4f00"
         },
         {
           "path": "packages/evm/contracts/PermissionChecker.sol",
           "git_object": "1826f3f763e92a44e40ce40bdb7d082e2ff5d141",
           "git_mode": "100644",
-          "sha256": "fc3aef66f01f1586815205a15d30b7f70ad8ff04608521b1d2238c585db882df"
+          "sha256": "e9695e102a3e49c605ca221816ba1ee696ddc62d943cb3620b2cc56e6f95ef90"
         },
         {
           "path": "packages/evm/contracts/PermissionLoader.sol",
           "git_object": "e54929e0e1bc58e1afaff492b783f0afe2a8e135",
           "git_mode": "100644",
-          "sha256": "bfed405361bd8371c599ef74635023783ce0c5b98a8232b58470073108a18052"
+          "sha256": "2b976a974f8dc78d366fed258df2ee4c8c9263695095e511374bf28cdf6a53fc"
         },
         {
           "path": "packages/evm/contracts/Roles.sol",
@@ -748,7 +748,7 @@
           "path": "packages/evm/contracts/WriteOnce.sol",
           "git_object": "5bda4981db7811dcb05fc2a0b0c2ca074ee4a41d",
           "git_mode": "100644",
-          "sha256": "377be3e0583ad9b76798d08c4dc03541b260926e3b8a8e710f35dd57cfb27a3d"
+          "sha256": "7ad8df3727808d4957dbff99e83f66a6af7d47557d33df5b270ef5f8b508a849"
         },
         {
           "path": "packages/evm/contracts/adapters/MultiSendUnwrapper.sol",
@@ -766,7 +766,7 @@
           "path": "packages/evm/contracts/test/MockDecoder.sol",
           "git_object": "08dc1983f43e0dbd6aafb994bc1b51d33fccde62",
           "git_mode": "100644",
-          "sha256": "011acc3e4f49ef087349bafc126e77e06b9b491fd2b1b18f1ef62eb4518c62f0"
+          "sha256": "e48c60ea1899be7aded5fe724458178baebfcb4a9e8877148ab847a2ea892f25"
         },
         {
           "path": "packages/evm/contracts/test/MockScopeConfig.sol",
@@ -778,7 +778,7 @@
           "path": "packages/evm/contracts/test/MultiSend.sol",
           "git_object": "708b37f5f2d88084fd6a2fe4618bfd8c766198ea",
           "git_mode": "100644",
-          "sha256": "f4ad004f85e5ae49f0981d8570e4835645c3b79eaa31acf9d739c4a1cf88e03d"
+          "sha256": "7f566d9df79afaba054e1e3c7ea2840fcbb0e3047be122bf64adfe52e2ffd8ee"
         },
         {
           "path": "packages/evm/contracts/test/TestAvatar.sol",
@@ -832,7 +832,7 @@
           "path": "packages/evm/contracts/Integrity.sol",
           "git_object": "e061feb8ce2ebafbcc33ec241097cb72fc1fab52",
           "git_mode": "100644",
-          "sha256": "df4626fb6e137bdeb8ac3cc320e3c270a7427748bd4ecadeda1ea23ebf07dddb"
+          "sha256": "678fdbf257ad2442a802323ebf738cae95817662a33b7851c3d9dd00abdf4c2e"
         }
       ]
     },
@@ -892,7 +892,7 @@
           "path": "packages/evm/contracts/Types.sol",
           "git_object": "93e0f4948d3e674c840f8ee5c085cfbef7734934",
           "git_mode": "100644",
-          "sha256": "b89c277f4e9ebeac817f93d23e3f7d991fcb432999e3c09be89b39b2e86e6afd"
+          "sha256": "c2fc25dd4556fd9c190357e16de6572de3ce6f8c8f6bcb06b7babe640ef9e6d6"
         }
       ]
     },
@@ -907,7 +907,7 @@
           "path": "packages/evm/contracts/adapters/AvatarIsOwnerOfERC721.sol",
           "git_object": "dad68492656f48ce342d3945a339d7db54674c48",
           "git_mode": "100644",
-          "sha256": "9ddc814657c5de4a87649041ee6ac69237851f2a5ca8be79a38c66175c68eff9"
+          "sha256": "09ea552ad42e2b8caf14da183311076ca5bf637f454e7dfdc24cea2040965299"
         }
       ]
     },
@@ -976,7 +976,7 @@
           "path": "packages/evm/contracts/Integrity.sol",
           "git_object": "e061feb8ce2ebafbcc33ec241097cb72fc1fab52",
           "git_mode": "100644",
-          "sha256": "df4626fb6e137bdeb8ac3cc320e3c270a7427748bd4ecadeda1ea23ebf07dddb"
+          "sha256": "678fdbf257ad2442a802323ebf738cae95817662a33b7851c3d9dd00abdf4c2e"
         },
         {
           "path": "packages/evm/contracts/Periphery.sol",
@@ -1018,19 +1018,19 @@
           "path": "packages/evm/contracts/Types.sol",
           "git_object": "0aebe753490946588dc1b333e3ea8203d6694b12",
           "git_mode": "100644",
-          "sha256": "5924c62c33ccd5eef5a438d333778cb8da4d3bb87799c869ab10ac74ab673234"
+          "sha256": "15c06a60937865aba0e631b549a5c6b78b83b983f69a246b0b068eea1df6338e"
         },
         {
           "path": "packages/evm/contracts/WriteOnce.sol",
           "git_object": "b60144d630f8c80b73f6c8223a3c89abef199959",
           "git_mode": "100644",
-          "sha256": "6f1d19237c7dc423e8f50eb47db0bd273fc558cdbbd421684d38f2c58e5ec69a"
+          "sha256": "ec43fe948ccd765af515444366fb2ea0287570800838c1c884461f8ad4e4c554"
         },
         {
           "path": "packages/evm/contracts/adapters/AvatarIsOwnerOfERC721.sol",
           "git_object": "fb34fcc0cc82fcbcbf37c195c7e55ce02c204a8f",
           "git_mode": "100644",
-          "sha256": "c98a348712794b776deb85ae181cc00023e9690e111f9c8f5b0bfd525205e82d"
+          "sha256": "4479f624a26b80fcfbe516a92153e1a49092d0724ffbb7edfd9269ae1ccf6534"
         },
         {
           "path": "packages/evm/contracts/adapters/MultiSendUnwrapper.sol",
@@ -1060,13 +1060,13 @@
           "path": "packages/evm/contracts/test/MockConsumptions.sol",
           "git_object": "e7f61d4ebe379c9c938ceb17fd0ed751229db992",
           "git_mode": "100644",
-          "sha256": "5d3357ed1ad3ce7e1313a35c0dbadd6d258bc69dfa6a10acc2b207be4b3f8833"
+          "sha256": "bc768de77035137ed0333895d6e5c545121c4ae1404d18067f09af28400b842e"
         },
         {
           "path": "packages/evm/contracts/test/MockDecoder.sol",
           "git_object": "08dc1983f43e0dbd6aafb994bc1b51d33fccde62",
           "git_mode": "100644",
-          "sha256": "011acc3e4f49ef087349bafc126e77e06b9b491fd2b1b18f1ef62eb4518c62f0"
+          "sha256": "e48c60ea1899be7aded5fe724458178baebfcb4a9e8877148ab847a2ea892f25"
         },
         {
           "path": "packages/evm/contracts/test/MockERC721.sol",
@@ -1084,7 +1084,7 @@
           "path": "packages/evm/contracts/test/MultiSend.sol",
           "git_object": "708b37f5f2d88084fd6a2fe4618bfd8c766198ea",
           "git_mode": "100644",
-          "sha256": "f4ad004f85e5ae49f0981d8570e4835645c3b79eaa31acf9d739c4a1cf88e03d"
+          "sha256": "7f566d9df79afaba054e1e3c7ea2840fcbb0e3047be122bf64adfe52e2ffd8ee"
         },
         {
           "path": "packages/evm/contracts/test/TestAvatar.sol",
@@ -1174,7 +1174,7 @@
           "path": "packages/evm/contracts/Integrity.sol",
           "git_object": "b4c693c80a17cce8d7d871e41011be8af027bc23",
           "git_mode": "100644",
-          "sha256": "8d95a0e7a6ad407ec79f15a34e9329a15985ffafa2392898aacd2c20315c11fe"
+          "sha256": "646009d05bd8ab8578db72c5e0a1ecbfff0f7c78bf63712d853913ea2c418ba4"
         }
       ]
     },
@@ -1204,7 +1204,7 @@
           "path": "packages/evm/contracts/PermissionBuilder.sol",
           "git_object": "7ad56ddec294ce2232a5c8218810236d4a869529",
           "git_mode": "100644",
-          "sha256": "856798e2fe27a69b53685bc4930172cc3e6fade9c9b95cc0c04af01de8b710c9"
+          "sha256": "a1b6dcfe91e2fce787d9d1e698f8f4b9e2b27dfaf2659bb90db700f0564eca23"
         }
       ]
     },
@@ -1309,7 +1309,7 @@
           "path": "packages/evm/contracts/WriteOnce.sol",
           "git_object": "71e67366e39e1b533d7aa1328f77587418828afa",
           "git_mode": "100644",
-          "sha256": "22e677953c978970c22e8a54c470ce8cac1124b27a99ade866f42c5daef1c424"
+          "sha256": "bfbdc58d7fa0f47027d33f62383f6020914840e1f5d007590b9668a135ee2525"
         }
       ]
     },
@@ -1354,7 +1354,7 @@
           "path": "packages/evm/contracts/packers/BufferPacker.sol",
           "git_object": "d02ec47c54939cc8b6e5db443ce03b2c04a9925f",
           "git_mode": "100644",
-          "sha256": "64499661b8214d97a6d44d8a396b3bed388b3ad16c9fa9eab1b20aee8f5624c0"
+          "sha256": "335c19de178bf6746dffa786cfab58bd0d0cb8c9a164194e1acd01a0f94b7c02"
         }
       ]
     },
@@ -1408,7 +1408,7 @@
           "path": "packages/evm/contracts/Integrity.sol",
           "git_object": "9c68bc749dad1bfdad75cac7ade24fb68c4ed8d3",
           "git_mode": "100644",
-          "sha256": "784954d786a9f667281d4036af97aac970c7a29e7b833e6d472355b713234014"
+          "sha256": "11745784b411459ca3dee9b8e97e0bbf5188270e51fbc0d9df0e59d0adda5320"
         },
         {
           "path": "packages/evm/contracts/Periphery.sol",
@@ -1420,7 +1420,7 @@
           "path": "packages/evm/contracts/PermissionBuilder.sol",
           "git_object": "b2dd24e7e4357db89a3c94dccc14cb024560b460",
           "git_mode": "100644",
-          "sha256": "7d4a9bf4deae30072b29f6a2c758f5741049920653a1d26490b81a09cce0ac36"
+          "sha256": "60cb6dc44e32d4a3cc1b73d09891e8a74ed383eb90886862b04d561cc7947208"
         },
         {
           "path": "packages/evm/contracts/PermissionChecker.sol",
@@ -1456,7 +1456,7 @@
           "path": "packages/evm/contracts/WriteOnce.sol",
           "git_object": "9e865efa6015deea5a176fa3cfa5f78740356217",
           "git_mode": "100644",
-          "sha256": "558c2497a7a704b68646db6988a97ea699c9b142338bf7beb325b086014b2c06"
+          "sha256": "70f8dfce43edaea93341fa683d803e18e7d1d3254a2e8ba2f6e19c5b85d480ca"
         },
         {
           "path": "packages/evm/contracts/adapters/MultiSendUnwrapper.sol",
@@ -1486,13 +1486,13 @@
           "path": "packages/evm/contracts/test/MockConsumptions.sol",
           "git_object": "e7f61d4ebe379c9c938ceb17fd0ed751229db992",
           "git_mode": "100644",
-          "sha256": "5d3357ed1ad3ce7e1313a35c0dbadd6d258bc69dfa6a10acc2b207be4b3f8833"
+          "sha256": "bc768de77035137ed0333895d6e5c545121c4ae1404d18067f09af28400b842e"
         },
         {
           "path": "packages/evm/contracts/test/MockDecoder.sol",
           "git_object": "08dc1983f43e0dbd6aafb994bc1b51d33fccde62",
           "git_mode": "100644",
-          "sha256": "011acc3e4f49ef087349bafc126e77e06b9b491fd2b1b18f1ef62eb4518c62f0"
+          "sha256": "e48c60ea1899be7aded5fe724458178baebfcb4a9e8877148ab847a2ea892f25"
         },
         {
           "path": "packages/evm/contracts/test/MockIntegrity.sol",
@@ -1504,7 +1504,7 @@
           "path": "packages/evm/contracts/test/MultiSend.sol",
           "git_object": "708b37f5f2d88084fd6a2fe4618bfd8c766198ea",
           "git_mode": "100644",
-          "sha256": "f4ad004f85e5ae49f0981d8570e4835645c3b79eaa31acf9d739c4a1cf88e03d"
+          "sha256": "7f566d9df79afaba054e1e3c7ea2840fcbb0e3047be122bf64adfe52e2ffd8ee"
         },
         {
           "path": "packages/evm/contracts/test/TestAvatar.sol",
@@ -1573,7 +1573,7 @@
           "path": "packages/evm/contracts/Integrity.sol",
           "git_object": "e061feb8ce2ebafbcc33ec241097cb72fc1fab52",
           "git_mode": "100644",
-          "sha256": "df4626fb6e137bdeb8ac3cc320e3c270a7427748bd4ecadeda1ea23ebf07dddb"
+          "sha256": "678fdbf257ad2442a802323ebf738cae95817662a33b7851c3d9dd00abdf4c2e"
         },
         {
           "path": "packages/evm/contracts/Periphery.sol",
@@ -1615,19 +1615,19 @@
           "path": "packages/evm/contracts/Types.sol",
           "git_object": "0aebe753490946588dc1b333e3ea8203d6694b12",
           "git_mode": "100644",
-          "sha256": "5924c62c33ccd5eef5a438d333778cb8da4d3bb87799c869ab10ac74ab673234"
+          "sha256": "15c06a60937865aba0e631b549a5c6b78b83b983f69a246b0b068eea1df6338e"
         },
         {
           "path": "packages/evm/contracts/WriteOnce.sol",
           "git_object": "b60144d630f8c80b73f6c8223a3c89abef199959",
           "git_mode": "100644",
-          "sha256": "6f1d19237c7dc423e8f50eb47db0bd273fc558cdbbd421684d38f2c58e5ec69a"
+          "sha256": "ec43fe948ccd765af515444366fb2ea0287570800838c1c884461f8ad4e4c554"
         },
         {
           "path": "packages/evm/contracts/adapters/AvatarIsOwnerOfERC721.sol",
           "git_object": "99a1f60f51102521659fe5b0d7e4def938f52d92",
           "git_mode": "100644",
-          "sha256": "38fc3a9c5d4ae22bd3808220d764c9175b37930aae36d536d1382f4697c4b0ac"
+          "sha256": "cdae8b78448c930fc5e5acd5f2cf466d7a8e32d28d8a7423019977ca4730a26c"
         },
         {
           "path": "packages/evm/contracts/adapters/MultiSendUnwrapper.sol",
@@ -1657,13 +1657,13 @@
           "path": "packages/evm/contracts/test/MockConsumptions.sol",
           "git_object": "e7f61d4ebe379c9c938ceb17fd0ed751229db992",
           "git_mode": "100644",
-          "sha256": "5d3357ed1ad3ce7e1313a35c0dbadd6d258bc69dfa6a10acc2b207be4b3f8833"
+          "sha256": "bc768de77035137ed0333895d6e5c545121c4ae1404d18067f09af28400b842e"
         },
         {
           "path": "packages/evm/contracts/test/MockDecoder.sol",
           "git_object": "08dc1983f43e0dbd6aafb994bc1b51d33fccde62",
           "git_mode": "100644",
-          "sha256": "011acc3e4f49ef087349bafc126e77e06b9b491fd2b1b18f1ef62eb4518c62f0"
+          "sha256": "e48c60ea1899be7aded5fe724458178baebfcb4a9e8877148ab847a2ea892f25"
         },
         {
           "path": "packages/evm/contracts/test/MockERC721.sol",
@@ -1681,7 +1681,7 @@
           "path": "packages/evm/contracts/test/MultiSend.sol",
           "git_object": "708b37f5f2d88084fd6a2fe4618bfd8c766198ea",
           "git_mode": "100644",
-          "sha256": "f4ad004f85e5ae49f0981d8570e4835645c3b79eaa31acf9d739c4a1cf88e03d"
+          "sha256": "7f566d9df79afaba054e1e3c7ea2840fcbb0e3047be122bf64adfe52e2ffd8ee"
         },
         {
           "path": "packages/evm/contracts/test/TestAvatar.sol",
@@ -1741,7 +1741,7 @@
           "path": "packages/evm/contracts/Integrity.sol",
           "git_object": "e061feb8ce2ebafbcc33ec241097cb72fc1fab52",
           "git_mode": "100644",
-          "sha256": "df4626fb6e137bdeb8ac3cc320e3c270a7427748bd4ecadeda1ea23ebf07dddb"
+          "sha256": "678fdbf257ad2442a802323ebf738cae95817662a33b7851c3d9dd00abdf4c2e"
         }
       ]
     },
@@ -1801,7 +1801,7 @@
           "path": "packages/evm/contracts/Types.sol",
           "git_object": "0aebe753490946588dc1b333e3ea8203d6694b12",
           "git_mode": "100644",
-          "sha256": "5924c62c33ccd5eef5a438d333778cb8da4d3bb87799c869ab10ac74ab673234"
+          "sha256": "15c06a60937865aba0e631b549a5c6b78b83b983f69a246b0b068eea1df6338e"
         }
       ]
     },
@@ -1816,7 +1816,7 @@
           "path": "packages/evm/contracts/adapters/AvatarIsOwnerOfERC721.sol",
           "git_object": "99a1f60f51102521659fe5b0d7e4def938f52d92",
           "git_mode": "100644",
-          "sha256": "38fc3a9c5d4ae22bd3808220d764c9175b37930aae36d536d1382f4697c4b0ac"
+          "sha256": "cdae8b78448c930fc5e5acd5f2cf466d7a8e32d28d8a7423019977ca4730a26c"
         }
       ]
     },
@@ -1891,25 +1891,25 @@
           "path": "contracts/ERC20Votes.sol",
           "git_object": "6d4122345eede5ce26f6d507b54ef6fdd4ad17b9",
           "git_mode": "100644",
-          "sha256": "b034989feb6fb0e512e2cdf0eb6237ceada6fecf4486af7183b66385df14810b"
+          "sha256": "a1323dadbc6b3d8852b2ee7b98aaf6d1ffc145b673b191ad88e1b9ce9a07559e"
         },
         {
           "path": "contracts/ERC721Votes.sol",
           "git_object": "d077bcdabb8a83b855b70c43a33b671f609b2825",
           "git_mode": "100644",
-          "sha256": "2cde1c118ab3974c4ee22ba1c247c94a283443d0f20a131b7dd149305df5ca81"
+          "sha256": "5401f076a30b7636903229910ac818a86b5b9cfc87ac12c31b9a3e00b1489dc9"
         },
         {
           "path": "contracts/MultisendEncoder.sol",
           "git_object": "580625d9aacdde49680a65143d3179d82cd234db",
           "git_mode": "100644",
-          "sha256": "49a23634bda6f7354644745fbc331db26b550f80b7bfe27dfa699d9785b57ec0"
+          "sha256": "c2c8a6a8084e87768ba4f85255ab8095cb4f8c172cf50e41814148097846b926"
         },
         {
           "path": "contracts/OZGovernorModule.sol",
           "git_object": "bed2215246fd804b131c769a0b5aed8b683b9b3c",
           "git_mode": "100644",
-          "sha256": "4a64b096c8aa1f568fa35d3f99ee77518df8a1dcc3adc5b23f4068ab1861a143"
+          "sha256": "8d008ae9451021008f3fab14ffc43b23bbe387e65bd31de5db384c2b698d32b5"
         },
         {
           "path": "contracts/test/TestAvatar.sol",
@@ -1942,25 +1942,25 @@
           "path": "contracts/ERC20Votes.sol",
           "git_object": "2eb919ab95072ca79126b1b8e62f848eb92d7991",
           "git_mode": "100644",
-          "sha256": "91d2215c35cc4472cfb81a2e031cfa88544cfd7303b256c16984ead3a09a815a"
+          "sha256": "69a6802e010fba7641748929d885df93cdf4414463a64cf1134af61375d25d9e"
         },
         {
           "path": "contracts/ERC721Votes.sol",
           "git_object": "3a2d68055f41c0307c6790724be6dc703b5689d6",
           "git_mode": "100644",
-          "sha256": "833c02a9eea8a8fe040fd73485a9e89aed2001e94829a4ef3dc570a36b7541f6"
+          "sha256": "f9d06fe8b06581f97e9976a2f2e7c1f9a77fadfdca8a73cb376b482008e7a94c"
         },
         {
           "path": "contracts/MultisendEncoder.sol",
           "git_object": "02f316a3f11f785a3929b77277109ea16688f2c6",
           "git_mode": "100644",
-          "sha256": "b9a6d8f5be494d3d29ca628832004b0f99aea3a882da64e308e16535e8a8f4a6"
+          "sha256": "5093d8f10a6f0bbfaba055e5a4aa3ed74e64783a88028af768e057cc21230051"
         },
         {
           "path": "contracts/OZGovernorModule.sol",
           "git_object": "b2286707c046105caf37a845f31db4cad4dd361c",
           "git_mode": "100644",
-          "sha256": "8e959ae75ae7fb4e692bc8225ffbc8c2b0b2aa63dc5bcafe7dc8093a0f9640b9"
+          "sha256": "79d1b582d1d267d37de63064afceb175b2bbf8b979bd9a4bfc2452b11059fe53"
         },
         {
           "path": "contracts/test/TestAvatar.sol",
@@ -1987,7 +1987,7 @@
           "path": "contracts/RealityModule.sol",
           "git_object": "0cdfe1dc1c58fdccea8d240093f5f2bf604ecc48",
           "git_mode": "100644",
-          "sha256": "bd4478fdbdfd229ffb5df3845441919ed23f097ed9d2abbdff371bfd8418be6d"
+          "sha256": "991f42db249b38233f82a55084a88804c8d6385049b54943bed3224c61e43bbe"
         }
       ]
     },
@@ -2002,7 +2002,7 @@
           "path": "contracts/RealityModuleERC20.sol",
           "git_object": "ca638c77443d31a05358f270ca09629ea638bafe",
           "git_mode": "100644",
-          "sha256": "48745ed4a95fdcb873d58ccd4095df9780a0f04a6e4f0ce3def9862b9a9e4c55"
+          "sha256": "374e9e363e5d462f708e1e2bf578b833ba12d99fa85e34457db5662c3c7b33c7"
         }
       ]
     },
@@ -2017,7 +2017,7 @@
           "path": "contracts/RealityModuleETH.sol",
           "git_object": "75c2fd411e5ccb046e353bb794beed812f98c8db",
           "git_mode": "100644",
-          "sha256": "a7c18ac49f33cfe072ab163f0a6d83e145c9b6d2f52d702f1a9db71fadfa0364"
+          "sha256": "dd907110f21a03dafa33854080b4c2405c4459e8656ce0ff3be59fd29be45333"
         }
       ]
     },
@@ -2032,7 +2032,7 @@
           "path": "contracts/RealityModule.sol",
           "git_object": "dbf9ad72f7974bd7722bd7a4969d2fd7e1d9177f",
           "git_mode": "100644",
-          "sha256": "aa32483ae13558031de567e0f4ec17eb68f3e3af821a8d797b0ce77902aee9fe"
+          "sha256": "a333dcfd3acab8797d48ce57f9646913836488815f1ab61fb3f769425120e7ff"
         }
       ]
     },
@@ -2047,7 +2047,7 @@
           "path": "contracts/RealityModuleERC20.sol",
           "git_object": "cff325baf490200dafd34bdada5ca8a0c0af1543",
           "git_mode": "100644",
-          "sha256": "2d746d937f6951bae3de4f10fa7f1c7823d9d7a69ceda44d8ad567424c37850a"
+          "sha256": "b796b9603be2176a37af35d85bbccf9ba0af660ca9e879a00d855ea6ee5f7cdf"
         }
       ]
     },
@@ -2062,7 +2062,7 @@
           "path": "contracts/RealityModuleETH.sol",
           "git_object": "7877aad68dc4fde4b284dae3acc0504ac42f7660",
           "git_mode": "100644",
-          "sha256": "9414f67c76b92d525e072bc23d4f97d8d7821acfa79c085754554c768c9a34b6"
+          "sha256": "378c98ebca620d24726451d332eebe9b8dee35d1226f8afa2a0844931c5e7d41"
         }
       ]
     },
@@ -2092,19 +2092,19 @@
           "path": "contracts/core/GuardableModifier.sol",
           "git_object": "ed8433339e3a4b54266bd70878fdcbb11e71f694",
           "git_mode": "100644",
-          "sha256": "c017948cb98bcdd5365fd5eb5c3bf5c50afab56cc81f93aff6d946323dc58081"
+          "sha256": "f23816ae64fdd4e521ae17ae2b3c0b6d474c147c258b171b915adb55d6f7bc0d"
         },
         {
           "path": "contracts/core/GuardableModule.sol",
           "git_object": "aba72b387ec2b3f9cbbcca709cac42633be54487",
           "git_mode": "100644",
-          "sha256": "282961dad577a05dd805325861d52e45d52f4196c6e14dc14994e665570ed562"
+          "sha256": "440ee68d8072ac7c9f798f2aa15900d820bc9ed48cb05ad4694772bf6e6dfbb1"
         },
         {
           "path": "contracts/core/Modifier.sol",
           "git_object": "fc1d67b76d58078db5ba24c2654fa25b2a575912",
           "git_mode": "100644",
-          "sha256": "62195fdb0ee8c3d273df892ddc4443996f9422780373124d10c8bf96923a313c"
+          "sha256": "065103b067f0a104b87693a123d3e296246693a3b94c2882bac7e3a4c6d223c5"
         },
         {
           "path": "contracts/core/Module.sol",
@@ -2194,7 +2194,7 @@
           "path": "contracts/signature/SignatureChecker.sol",
           "git_object": "e33535b26965fa3ce2c532cbd625fc9e78df02ae",
           "git_mode": "100644",
-          "sha256": "5057286aeb4d6b7dd720f8e6ac2ea4d429ca5ac134f21cde609889db06a1b8f9"
+          "sha256": "1fc64df686754465a8d47d70ca6d6b37fc4878c500edb3756c9d6028388b2ede"
         },
         {
           "path": "contracts/test/TestAvatar.sol",
@@ -2230,7 +2230,7 @@
           "path": "contracts/test/TestSignature.sol",
           "git_object": "c7be472f7b7b0f0d2fb3615c5aede9c5eb2d2fbc",
           "git_mode": "100644",
-          "sha256": "c3065aaf040b0776b809647212e452c2311b9286075fe1a98423816bbc8be0ff"
+          "sha256": "17d6065f418a848c6594d73fa0a952ca4a71524e2c9029070c6af2f56d66a200"
         }
       ]
     },
@@ -2251,13 +2251,13 @@
           "path": "contracts/core/GuardableModule.sol",
           "git_object": "895733be68ee0b73220f65814b0a47696b31bfa1",
           "git_mode": "100644",
-          "sha256": "6d757621101bd6bf6672ff3520cc4ab7ef473d9f14e31565eafedd1bfcd10058"
+          "sha256": "5e14e5bc09c7d29bedfea8d0cfd040fac58df1b8ca31ee51d0197e7e899772e9"
         },
         {
           "path": "contracts/core/Modifier.sol",
           "git_object": "fc1d67b76d58078db5ba24c2654fa25b2a575912",
           "git_mode": "100644",
-          "sha256": "62195fdb0ee8c3d273df892ddc4443996f9422780373124d10c8bf96923a313c"
+          "sha256": "065103b067f0a104b87693a123d3e296246693a3b94c2882bac7e3a4c6d223c5"
         },
         {
           "path": "contracts/core/Module.sol",
@@ -2347,7 +2347,7 @@
           "path": "contracts/signature/SignatureChecker.sol",
           "git_object": "f8f1ff6c7d777a3a9f8831707f07a6b2deabd105",
           "git_mode": "100644",
-          "sha256": "2a34a93c5f9adaa9b4c6b98fb4866486cc2796a9022e31346fb9da5f30b506b8"
+          "sha256": "383d8e52e5cb61a909606ccf8b729f350ba0ade5643a643725f00db5fd61228b"
         },
         {
           "path": "contracts/test/TestAvatar.sol",
@@ -2383,7 +2383,7 @@
           "path": "contracts/test/TestSignature.sol",
           "git_object": "c7be472f7b7b0f0d2fb3615c5aede9c5eb2d2fbc",
           "git_mode": "100644",
-          "sha256": "c3065aaf040b0776b809647212e452c2311b9286075fe1a98423816bbc8be0ff"
+          "sha256": "17d6065f418a848c6594d73fa0a952ca4a71524e2c9029070c6af2f56d66a200"
         }
       ]
     },
@@ -2404,7 +2404,7 @@
           "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
           "git_object": "f14e5b1e7591e943acafae8368da07a14c345836",
           "git_mode": "100644",
-          "sha256": "1da8185c19d566d5c00809629acec7990b1d0320c47b5536faab2319d614cd81"
+          "sha256": "ad18b1f66de696aad123ed202d0a112f4ce844e02ccbec840d7ac4ff77f650ea"
         },
         {
           "path": "packages/evm/contracts/__test__/fixtures/ReentrancyChecker.sol",
@@ -2452,7 +2452,7 @@
           "path": "packages/evm/contracts/__test__/mocks/MockLocator.sol",
           "git_object": "021dc024ecd4b65315dbe20c6c2d55245df2d22c",
           "git_mode": "100644",
-          "sha256": "71a61185f3ce210cc2ebcf137d3cb608f8f4ac67e9f5160b52fa6f5f6aecec11"
+          "sha256": "e7a180a351d208bdce186f986855b3cdcdd691cd7be28d77d8cfd43999f64a29"
         },
         {
           "path": "packages/evm/contracts/__test__/mocks/MockPackerUnpacker.sol",
@@ -2500,19 +2500,19 @@
           "path": "packages/evm/contracts/common/PriceConversion.sol",
           "git_object": "2db722a9707d9d4e6d5811b1de823ca65847cd95",
           "git_mode": "100644",
-          "sha256": "4df49750df6a4c5093055eab3df95f929e06d71e0ab9f9707b356a2429ab98dc"
+          "sha256": "249006e01c32935b3b6e0cbfd2dcf686b75ce6126fbff227d3246e76a0c2534b"
         },
         {
           "path": "packages/evm/contracts/core/Authorization.sol",
           "git_object": "e6684a10b2e2820718d9c9d60d1a302a39457b7d",
           "git_mode": "100644",
-          "sha256": "55ab741947890ce092cc667d0954507c3bb4f88dc4c5d5993a1630e4958d1189"
+          "sha256": "cefb0e1abdb83d151160a532c806b81d5dc4a3d63e4c27dbc9e0d7bd5f19f938"
         },
         {
           "path": "packages/evm/contracts/core/Membership.sol",
           "git_object": "d88be3b32edcb928181916656a9bf8a450fa5dcb",
           "git_mode": "100644",
-          "sha256": "f8de7cef5d54378deda02d1f16695b1f6c5ef8ba60481e4025abca3207563bf5"
+          "sha256": "67d7f69d947138e69c898f3c7ba709b0a67d3cfe3a2f4310797c353051ae1288"
         },
         {
           "path": "packages/evm/contracts/core/Settlement.sol",
@@ -2524,7 +2524,7 @@
           "path": "packages/evm/contracts/core/Setup.sol",
           "git_object": "2307042abc153af19ccaae99c6d0c85ae5907ecb",
           "git_mode": "100644",
-          "sha256": "9efc0e9d72c2c5d4cb857f5e0e38ad4f7365ce3e58db6f74531d6a80dcc920ec"
+          "sha256": "26cafe2b42675bf65ccc40fc54323301b351d1ecfd4a0f1c2dfe6586e7b41130"
         },
         {
           "path": "packages/evm/contracts/core/Storage.sol",
@@ -2548,7 +2548,7 @@
           "path": "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol",
           "git_object": "762e2a3c216f056e55a5911af061dd96ca18098d",
           "git_mode": "100644",
-          "sha256": "78efa416ad4c75d3dcd47d76857228b5ae10643a4f2e426dda08d49832bec9e9"
+          "sha256": "6894646baa096c67c92b41cbcf3c4a394f12e9d76540f5b7306c5639b03a27c9"
         },
         {
           "path": "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol",
@@ -2560,7 +2560,7 @@
           "path": "packages/evm/contracts/core/evaluate/WithinAllowanceChecker.sol",
           "git_object": "2fd140d9a08b0f24f23ca7c31e95c534e30fed8d",
           "git_mode": "100644",
-          "sha256": "b6389471f9ad1e1b3e1e8c9d87208cb1bc49015fc7c340ccdb6414d78a3e4925"
+          "sha256": "a63d0a982ad79a7a391c4db9e96f7002f07cceea0657e9e4f91a2307d66c1066"
         },
         {
           "path": "packages/evm/contracts/core/evaluate/WithinRatioChecker.sol",
@@ -2590,13 +2590,13 @@
           "path": "packages/evm/contracts/core/serialize/ConditionUnpacker.sol",
           "git_object": "154cf6a840898c763333df671b3d10a0afd4b3ac",
           "git_mode": "100644",
-          "sha256": "f2a989dfde37984647a0701eb21b029021812261cef6acb46fd4f1bd4dc816d6"
+          "sha256": "c79c627867c2e67786882b815b20b24da81dbe328de19838aeeed90f787192cd"
         },
         {
           "path": "packages/evm/contracts/core/serialize/Integrity.sol",
           "git_object": "66c12e20524e32ab6f31079d2378fa8eef3696c8",
           "git_mode": "100644",
-          "sha256": "171b7e4391140e8c5ba93f0e6f02bef9ebee1f4d718c9462933e9ad88e8c4556"
+          "sha256": "881f0d877416fdd4faa3b95b6e079a5f222e081a7f3f36aac3e5285d0bc48b99"
         },
         {
           "path": "packages/evm/contracts/core/serialize/Topology.sol",
@@ -2608,13 +2608,13 @@
           "path": "packages/evm/contracts/core/serialize/TypeTree.sol",
           "git_object": "22211cda1aa2d51bf1837b8d09d593736474ad4a",
           "git_mode": "100644",
-          "sha256": "28a358e97199d19712b8e458acef662b6501223527660f68d7bbe07f4f8b0c42"
+          "sha256": "ce702561d65632b3013fe07d110a83c8fe1fe0d5950faf25c1b6ba99c66e99ce"
         },
         {
           "path": "packages/evm/contracts/periphery/AvatarIsOwnerOfERC721.sol",
           "git_object": "2e3edf3159208948a725adfceb025be23ab1c4f0",
           "git_mode": "100644",
-          "sha256": "4460645f66e0d9892dfeb3a816fff06b9cfa070f0ee9ce694de37a9a06041c81"
+          "sha256": "2c882e990260e545fe37d8739ac0b9fbbde93f1555a67d8181eeaf2d7317211d"
         },
         {
           "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol",
@@ -2644,7 +2644,7 @@
           "path": "packages/evm/contracts/periphery/signing/EIP712Encoder.sol",
           "git_object": "5e599e9e16f8ef77f0c47683361ff317879d532e",
           "git_mode": "100644",
-          "sha256": "e15ad06cab222c9ffc6a7dc82ca547b708cf1281da0e62b75cc76349f6dd3903"
+          "sha256": "5832decb58cfc8b2e14d47b538ebd928e8cdaeef4ba4787858d316483c975e43"
         },
         {
           "path": "packages/evm/contracts/periphery/signing/SignTypedMessageLib.sol",
@@ -2725,7 +2725,7 @@
           "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
           "git_object": "f14e5b1e7591e943acafae8368da07a14c345836",
           "git_mode": "100644",
-          "sha256": "1da8185c19d566d5c00809629acec7990b1d0320c47b5536faab2319d614cd81"
+          "sha256": "ad18b1f66de696aad123ed202d0a112f4ce844e02ccbec840d7ac4ff77f650ea"
         },
         {
           "path": "packages/evm/contracts/__test__/fixtures/ReentrancyChecker.sol",
@@ -2773,7 +2773,7 @@
           "path": "packages/evm/contracts/__test__/mocks/MockLocator.sol",
           "git_object": "021dc024ecd4b65315dbe20c6c2d55245df2d22c",
           "git_mode": "100644",
-          "sha256": "71a61185f3ce210cc2ebcf137d3cb608f8f4ac67e9f5160b52fa6f5f6aecec11"
+          "sha256": "e7a180a351d208bdce186f986855b3cdcdd691cd7be28d77d8cfd43999f64a29"
         },
         {
           "path": "packages/evm/contracts/__test__/mocks/MockPackerUnpacker.sol",
@@ -2821,19 +2821,19 @@
           "path": "packages/evm/contracts/common/PriceConversion.sol",
           "git_object": "2db722a9707d9d4e6d5811b1de823ca65847cd95",
           "git_mode": "100644",
-          "sha256": "4df49750df6a4c5093055eab3df95f929e06d71e0ab9f9707b356a2429ab98dc"
+          "sha256": "249006e01c32935b3b6e0cbfd2dcf686b75ce6126fbff227d3246e76a0c2534b"
         },
         {
           "path": "packages/evm/contracts/core/Authorization.sol",
           "git_object": "e6684a10b2e2820718d9c9d60d1a302a39457b7d",
           "git_mode": "100644",
-          "sha256": "55ab741947890ce092cc667d0954507c3bb4f88dc4c5d5993a1630e4958d1189"
+          "sha256": "cefb0e1abdb83d151160a532c806b81d5dc4a3d63e4c27dbc9e0d7bd5f19f938"
         },
         {
           "path": "packages/evm/contracts/core/Membership.sol",
           "git_object": "c3d6c5f65a75b0a402516c3347bbc74eb94f9c2d",
           "git_mode": "100644",
-          "sha256": "1c32cc4ee224d02b5a13f394cf7e02b722b0cbb07c7d501fc13e3026f3233a08"
+          "sha256": "62796b4846bda5eb1524f8392a013ed34325ee9cfe640285bc802f61c6968383"
         },
         {
           "path": "packages/evm/contracts/core/Settlement.sol",
@@ -2845,7 +2845,7 @@
           "path": "packages/evm/contracts/core/Setup.sol",
           "git_object": "2307042abc153af19ccaae99c6d0c85ae5907ecb",
           "git_mode": "100644",
-          "sha256": "9efc0e9d72c2c5d4cb857f5e0e38ad4f7365ce3e58db6f74531d6a80dcc920ec"
+          "sha256": "26cafe2b42675bf65ccc40fc54323301b351d1ecfd4a0f1c2dfe6586e7b41130"
         },
         {
           "path": "packages/evm/contracts/core/Storage.sol",
@@ -2863,7 +2863,7 @@
           "path": "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol",
           "git_object": "cb1a33af256f239c8ffb3070bd266e93b45dc57c",
           "git_mode": "100644",
-          "sha256": "15c1eca6c75b9fa6f2991d6d9055611ad0fb7b38df853930cc08259ae5e8e997"
+          "sha256": "437e7678a8345c980a6da2f429d22630c75d48f7825b8f6516dceb8f11117ff5"
         },
         {
           "path": "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol",
@@ -2875,7 +2875,7 @@
           "path": "packages/evm/contracts/core/evaluate/WithinAllowanceChecker.sol",
           "git_object": "2fd140d9a08b0f24f23ca7c31e95c534e30fed8d",
           "git_mode": "100644",
-          "sha256": "b6389471f9ad1e1b3e1e8c9d87208cb1bc49015fc7c340ccdb6414d78a3e4925"
+          "sha256": "a63d0a982ad79a7a391c4db9e96f7002f07cceea0657e9e4f91a2307d66c1066"
         },
         {
           "path": "packages/evm/contracts/core/evaluate/WithinRatioChecker.sol",
@@ -2905,13 +2905,13 @@
           "path": "packages/evm/contracts/core/serialize/ConditionUnpacker.sol",
           "git_object": "51621fee4a6c2f501ac1f367acf95c6056268862",
           "git_mode": "100644",
-          "sha256": "ad27e5832ace9ad126cb6b9caace135456bd297d35ab540a6f4e154f03e63517"
+          "sha256": "70d2d56cfab996a36508c028dd1c8c7977404e47661db388a13f862f6e5ba225"
         },
         {
           "path": "packages/evm/contracts/core/serialize/Integrity.sol",
           "git_object": "2427a929cc1c8da30c26538a076286f15c34de46",
           "git_mode": "100644",
-          "sha256": "91ad1839efd8a2917ddf83a6e2b69c8b98e0bb178a8fd0d5ceac5c542358829c"
+          "sha256": "9c8e6604e43c233143ae616db5a53944429011c2568b06391ccd2eec7beff57c"
         },
         {
           "path": "packages/evm/contracts/core/serialize/Topology.sol",
@@ -2923,13 +2923,13 @@
           "path": "packages/evm/contracts/core/serialize/TypeTree.sol",
           "git_object": "22211cda1aa2d51bf1837b8d09d593736474ad4a",
           "git_mode": "100644",
-          "sha256": "28a358e97199d19712b8e458acef662b6501223527660f68d7bbe07f4f8b0c42"
+          "sha256": "ce702561d65632b3013fe07d110a83c8fe1fe0d5950faf25c1b6ba99c66e99ce"
         },
         {
           "path": "packages/evm/contracts/periphery/AvatarIsOwnerOfERC721.sol",
           "git_object": "dcc27fe3d6d52019cc1b0fb9e7a6bb45885e65cf",
           "git_mode": "100644",
-          "sha256": "43bacedb50f71385617b490d8abb21ac23f8caeb927c4006f5bc29b914bd2abb"
+          "sha256": "9d0cc9846adb5254c8e851e2b4cc0373f1ff1735981033bae67d39eacc49a1c8"
         },
         {
           "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol",
@@ -2959,7 +2959,7 @@
           "path": "packages/evm/contracts/periphery/signing/EIP712Encoder.sol",
           "git_object": "5e599e9e16f8ef77f0c47683361ff317879d532e",
           "git_mode": "100644",
-          "sha256": "e15ad06cab222c9ffc6a7dc82ca547b708cf1281da0e62b75cc76349f6dd3903"
+          "sha256": "5832decb58cfc8b2e14d47b538ebd928e8cdaeef4ba4787858d316483c975e43"
         },
         {
           "path": "packages/evm/contracts/periphery/signing/SignTypedMessageLib.sol",
@@ -3040,7 +3040,7 @@
           "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
           "git_object": "f14e5b1e7591e943acafae8368da07a14c345836",
           "git_mode": "100644",
-          "sha256": "1da8185c19d566d5c00809629acec7990b1d0320c47b5536faab2319d614cd81"
+          "sha256": "ad18b1f66de696aad123ed202d0a112f4ce844e02ccbec840d7ac4ff77f650ea"
         },
         {
           "path": "packages/evm/contracts/__test__/fixtures/ReentrancyChecker.sol",
@@ -3094,7 +3094,7 @@
           "path": "packages/evm/contracts/__test__/mocks/MockLocator.sol",
           "git_object": "021dc024ecd4b65315dbe20c6c2d55245df2d22c",
           "git_mode": "100644",
-          "sha256": "71a61185f3ce210cc2ebcf137d3cb608f8f4ac67e9f5160b52fa6f5f6aecec11"
+          "sha256": "e7a180a351d208bdce186f986855b3cdcdd691cd7be28d77d8cfd43999f64a29"
         },
         {
           "path": "packages/evm/contracts/__test__/mocks/MockPackerUnpacker.sol",
@@ -3136,7 +3136,7 @@
           "path": "packages/evm/contracts/common/PriceLoader.sol",
           "git_object": "6bee1a85b1efeb5cbf2c51520abfcd41673ead4c",
           "git_mode": "100644",
-          "sha256": "806caee41765bfb86443ec159107dc18ec444f5cf50df04d48ab93d88450f140"
+          "sha256": "a848f986b566a879585c442cb56d24bdc1ff48358fb911fa18d7b3a9db730270"
         },
         {
           "path": "packages/evm/contracts/core/Authorization.sol",
@@ -3148,7 +3148,7 @@
           "path": "packages/evm/contracts/core/Membership.sol",
           "git_object": "d88be3b32edcb928181916656a9bf8a450fa5dcb",
           "git_mode": "100644",
-          "sha256": "f8de7cef5d54378deda02d1f16695b1f6c5ef8ba60481e4025abca3207563bf5"
+          "sha256": "67d7f69d947138e69c898f3c7ba709b0a67d3cfe3a2f4310797c353051ae1288"
         },
         {
           "path": "packages/evm/contracts/core/RoleTx.sol",
@@ -3166,7 +3166,7 @@
           "path": "packages/evm/contracts/core/Setup.sol",
           "git_object": "7954fdf5b2ce2628cb171f237fb3364d21ca0aa9",
           "git_mode": "100644",
-          "sha256": "bf1b69c6f3e0bbe7891f71f919229228d798b805651824b0e31fc01ef3dd5258"
+          "sha256": "bda9cd1f98c650c0de7f85d12fe9f7d8539baedb5f9163d0485aaaf1e79cfd0c"
         },
         {
           "path": "packages/evm/contracts/core/Storage.sol",
@@ -3190,7 +3190,7 @@
           "path": "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol",
           "git_object": "b301445589ca115d0dc98bbe6df1bf1e7f69576a",
           "git_mode": "100644",
-          "sha256": "33da48254c3afe261080557946fedafd3321a9851b28ed6c724460f0f930f47f"
+          "sha256": "44508e677390d76fb5ac02000db10f06ff64fd6539ef5d8b333502019622fdfd"
         },
         {
           "path": "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol",
@@ -3232,13 +3232,13 @@
           "path": "packages/evm/contracts/core/serialize/ConditionUnpacker.sol",
           "git_object": "154cf6a840898c763333df671b3d10a0afd4b3ac",
           "git_mode": "100644",
-          "sha256": "f2a989dfde37984647a0701eb21b029021812261cef6acb46fd4f1bd4dc816d6"
+          "sha256": "c79c627867c2e67786882b815b20b24da81dbe328de19838aeeed90f787192cd"
         },
         {
           "path": "packages/evm/contracts/core/serialize/Integrity.sol",
           "git_object": "f874c945599e46ba5c3cf5db39b8de1be969acb5",
           "git_mode": "100644",
-          "sha256": "d477878d6540ccf38a70deba9632a809a7e0f1df72da925eeca76c09d8725b14"
+          "sha256": "ca776b3b088463995150839284f3b07a38e2c3f7115d113c272b37e5454f6c9d"
         },
         {
           "path": "packages/evm/contracts/core/serialize/Topology.sol",
@@ -3250,13 +3250,13 @@
           "path": "packages/evm/contracts/core/serialize/TypeTree.sol",
           "git_object": "22211cda1aa2d51bf1837b8d09d593736474ad4a",
           "git_mode": "100644",
-          "sha256": "28a358e97199d19712b8e458acef662b6501223527660f68d7bbe07f4f8b0c42"
+          "sha256": "ce702561d65632b3013fe07d110a83c8fe1fe0d5950faf25c1b6ba99c66e99ce"
         },
         {
           "path": "packages/evm/contracts/periphery/AvatarIsOwnerOfERC721.sol",
           "git_object": "a2582cb5f9db90aa7f63e33aa3ceb9177445f24e",
           "git_mode": "100644",
-          "sha256": "b4a4b67f154ef1466a702d56aa3dd731a0b7df5ffa4349240de77c894c85e520"
+          "sha256": "251cb26b219ef6ba7e7ea434625ca1787a35f03fb3e5a6daae68591210417fff"
         },
         {
           "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol",
@@ -3286,7 +3286,7 @@
           "path": "packages/evm/contracts/periphery/signing/EIP712Encoder.sol",
           "git_object": "5e599e9e16f8ef77f0c47683361ff317879d532e",
           "git_mode": "100644",
-          "sha256": "e15ad06cab222c9ffc6a7dc82ca547b708cf1281da0e62b75cc76349f6dd3903"
+          "sha256": "5832decb58cfc8b2e14d47b538ebd928e8cdaeef4ba4787858d316483c975e43"
         },
         {
           "path": "packages/evm/contracts/periphery/signing/SignTypedMessageLib.sol",
@@ -3367,7 +3367,7 @@
           "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
           "git_object": "f14e5b1e7591e943acafae8368da07a14c345836",
           "git_mode": "100644",
-          "sha256": "1da8185c19d566d5c00809629acec7990b1d0320c47b5536faab2319d614cd81"
+          "sha256": "ad18b1f66de696aad123ed202d0a112f4ce844e02ccbec840d7ac4ff77f650ea"
         },
         {
           "path": "packages/evm/contracts/__test__/fixtures/ReentrancyChecker.sol",
@@ -3415,7 +3415,7 @@
           "path": "packages/evm/contracts/__test__/mocks/MockLocator.sol",
           "git_object": "021dc024ecd4b65315dbe20c6c2d55245df2d22c",
           "git_mode": "100644",
-          "sha256": "71a61185f3ce210cc2ebcf137d3cb608f8f4ac67e9f5160b52fa6f5f6aecec11"
+          "sha256": "e7a180a351d208bdce186f986855b3cdcdd691cd7be28d77d8cfd43999f64a29"
         },
         {
           "path": "packages/evm/contracts/__test__/mocks/MockPackerUnpacker.sol",
@@ -3463,19 +3463,19 @@
           "path": "packages/evm/contracts/common/PriceConversion.sol",
           "git_object": "2db722a9707d9d4e6d5811b1de823ca65847cd95",
           "git_mode": "100644",
-          "sha256": "4df49750df6a4c5093055eab3df95f929e06d71e0ab9f9707b356a2429ab98dc"
+          "sha256": "249006e01c32935b3b6e0cbfd2dcf686b75ce6126fbff227d3246e76a0c2534b"
         },
         {
           "path": "packages/evm/contracts/core/Authorization.sol",
           "git_object": "e6684a10b2e2820718d9c9d60d1a302a39457b7d",
           "git_mode": "100644",
-          "sha256": "55ab741947890ce092cc667d0954507c3bb4f88dc4c5d5993a1630e4958d1189"
+          "sha256": "cefb0e1abdb83d151160a532c806b81d5dc4a3d63e4c27dbc9e0d7bd5f19f938"
         },
         {
           "path": "packages/evm/contracts/core/Membership.sol",
           "git_object": "c3d6c5f65a75b0a402516c3347bbc74eb94f9c2d",
           "git_mode": "100644",
-          "sha256": "1c32cc4ee224d02b5a13f394cf7e02b722b0cbb07c7d501fc13e3026f3233a08"
+          "sha256": "62796b4846bda5eb1524f8392a013ed34325ee9cfe640285bc802f61c6968383"
         },
         {
           "path": "packages/evm/contracts/core/Settlement.sol",
@@ -3487,7 +3487,7 @@
           "path": "packages/evm/contracts/core/Setup.sol",
           "git_object": "2307042abc153af19ccaae99c6d0c85ae5907ecb",
           "git_mode": "100644",
-          "sha256": "9efc0e9d72c2c5d4cb857f5e0e38ad4f7365ce3e58db6f74531d6a80dcc920ec"
+          "sha256": "26cafe2b42675bf65ccc40fc54323301b351d1ecfd4a0f1c2dfe6586e7b41130"
         },
         {
           "path": "packages/evm/contracts/core/Storage.sol",
@@ -3505,7 +3505,7 @@
           "path": "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol",
           "git_object": "cb1a33af256f239c8ffb3070bd266e93b45dc57c",
           "git_mode": "100644",
-          "sha256": "15c1eca6c75b9fa6f2991d6d9055611ad0fb7b38df853930cc08259ae5e8e997"
+          "sha256": "437e7678a8345c980a6da2f429d22630c75d48f7825b8f6516dceb8f11117ff5"
         },
         {
           "path": "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol",
@@ -3517,7 +3517,7 @@
           "path": "packages/evm/contracts/core/evaluate/WithinAllowanceChecker.sol",
           "git_object": "2fd140d9a08b0f24f23ca7c31e95c534e30fed8d",
           "git_mode": "100644",
-          "sha256": "b6389471f9ad1e1b3e1e8c9d87208cb1bc49015fc7c340ccdb6414d78a3e4925"
+          "sha256": "a63d0a982ad79a7a391c4db9e96f7002f07cceea0657e9e4f91a2307d66c1066"
         },
         {
           "path": "packages/evm/contracts/core/evaluate/WithinRatioChecker.sol",
@@ -3547,13 +3547,13 @@
           "path": "packages/evm/contracts/core/serialize/ConditionUnpacker.sol",
           "git_object": "51621fee4a6c2f501ac1f367acf95c6056268862",
           "git_mode": "100644",
-          "sha256": "ad27e5832ace9ad126cb6b9caace135456bd297d35ab540a6f4e154f03e63517"
+          "sha256": "70d2d56cfab996a36508c028dd1c8c7977404e47661db388a13f862f6e5ba225"
         },
         {
           "path": "packages/evm/contracts/core/serialize/Integrity.sol",
           "git_object": "66c12e20524e32ab6f31079d2378fa8eef3696c8",
           "git_mode": "100644",
-          "sha256": "171b7e4391140e8c5ba93f0e6f02bef9ebee1f4d718c9462933e9ad88e8c4556"
+          "sha256": "881f0d877416fdd4faa3b95b6e079a5f222e081a7f3f36aac3e5285d0bc48b99"
         },
         {
           "path": "packages/evm/contracts/core/serialize/Topology.sol",
@@ -3565,13 +3565,13 @@
           "path": "packages/evm/contracts/core/serialize/TypeTree.sol",
           "git_object": "22211cda1aa2d51bf1837b8d09d593736474ad4a",
           "git_mode": "100644",
-          "sha256": "28a358e97199d19712b8e458acef662b6501223527660f68d7bbe07f4f8b0c42"
+          "sha256": "ce702561d65632b3013fe07d110a83c8fe1fe0d5950faf25c1b6ba99c66e99ce"
         },
         {
           "path": "packages/evm/contracts/periphery/AvatarIsOwnerOfERC721.sol",
           "git_object": "dcc27fe3d6d52019cc1b0fb9e7a6bb45885e65cf",
           "git_mode": "100644",
-          "sha256": "43bacedb50f71385617b490d8abb21ac23f8caeb927c4006f5bc29b914bd2abb"
+          "sha256": "9d0cc9846adb5254c8e851e2b4cc0373f1ff1735981033bae67d39eacc49a1c8"
         },
         {
           "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol",
@@ -3601,7 +3601,7 @@
           "path": "packages/evm/contracts/periphery/signing/EIP712Encoder.sol",
           "git_object": "5e599e9e16f8ef77f0c47683361ff317879d532e",
           "git_mode": "100644",
-          "sha256": "e15ad06cab222c9ffc6a7dc82ca547b708cf1281da0e62b75cc76349f6dd3903"
+          "sha256": "5832decb58cfc8b2e14d47b538ebd928e8cdaeef4ba4787858d316483c975e43"
         },
         {
           "path": "packages/evm/contracts/periphery/signing/SignTypedMessageLib.sol",
@@ -3682,7 +3682,7 @@
           "path": "packages/evm/contracts/__test__/fixtures/MultiSend.sol",
           "git_object": "f14e5b1e7591e943acafae8368da07a14c345836",
           "git_mode": "100644",
-          "sha256": "1da8185c19d566d5c00809629acec7990b1d0320c47b5536faab2319d614cd81"
+          "sha256": "ad18b1f66de696aad123ed202d0a112f4ce844e02ccbec840d7ac4ff77f650ea"
         },
         {
           "path": "packages/evm/contracts/__test__/fixtures/ReentrancyChecker.sol",
@@ -3736,7 +3736,7 @@
           "path": "packages/evm/contracts/__test__/mocks/MockLocator.sol",
           "git_object": "021dc024ecd4b65315dbe20c6c2d55245df2d22c",
           "git_mode": "100644",
-          "sha256": "71a61185f3ce210cc2ebcf137d3cb608f8f4ac67e9f5160b52fa6f5f6aecec11"
+          "sha256": "e7a180a351d208bdce186f986855b3cdcdd691cd7be28d77d8cfd43999f64a29"
         },
         {
           "path": "packages/evm/contracts/__test__/mocks/MockPackerUnpacker.sol",
@@ -3778,7 +3778,7 @@
           "path": "packages/evm/contracts/common/PriceLoader.sol",
           "git_object": "6bee1a85b1efeb5cbf2c51520abfcd41673ead4c",
           "git_mode": "100644",
-          "sha256": "806caee41765bfb86443ec159107dc18ec444f5cf50df04d48ab93d88450f140"
+          "sha256": "a848f986b566a879585c442cb56d24bdc1ff48358fb911fa18d7b3a9db730270"
         },
         {
           "path": "packages/evm/contracts/core/Authorization.sol",
@@ -3790,7 +3790,7 @@
           "path": "packages/evm/contracts/core/Membership.sol",
           "git_object": "d88be3b32edcb928181916656a9bf8a450fa5dcb",
           "git_mode": "100644",
-          "sha256": "f8de7cef5d54378deda02d1f16695b1f6c5ef8ba60481e4025abca3207563bf5"
+          "sha256": "67d7f69d947138e69c898f3c7ba709b0a67d3cfe3a2f4310797c353051ae1288"
         },
         {
           "path": "packages/evm/contracts/core/RoleTx.sol",
@@ -3808,7 +3808,7 @@
           "path": "packages/evm/contracts/core/Setup.sol",
           "git_object": "7954fdf5b2ce2628cb171f237fb3364d21ca0aa9",
           "git_mode": "100644",
-          "sha256": "bf1b69c6f3e0bbe7891f71f919229228d798b805651824b0e31fc01ef3dd5258"
+          "sha256": "bda9cd1f98c650c0de7f85d12fe9f7d8539baedb5f9163d0485aaaf1e79cfd0c"
         },
         {
           "path": "packages/evm/contracts/core/Storage.sol",
@@ -3832,7 +3832,7 @@
           "path": "packages/evm/contracts/core/evaluate/ConditionEvaluator.sol",
           "git_object": "b301445589ca115d0dc98bbe6df1bf1e7f69576a",
           "git_mode": "100644",
-          "sha256": "33da48254c3afe261080557946fedafd3321a9851b28ed6c724460f0f930f47f"
+          "sha256": "44508e677390d76fb5ac02000db10f06ff64fd6539ef5d8b333502019622fdfd"
         },
         {
           "path": "packages/evm/contracts/core/evaluate/CustomConditionChecker.sol",
@@ -3874,13 +3874,13 @@
           "path": "packages/evm/contracts/core/serialize/ConditionUnpacker.sol",
           "git_object": "154cf6a840898c763333df671b3d10a0afd4b3ac",
           "git_mode": "100644",
-          "sha256": "f2a989dfde37984647a0701eb21b029021812261cef6acb46fd4f1bd4dc816d6"
+          "sha256": "c79c627867c2e67786882b815b20b24da81dbe328de19838aeeed90f787192cd"
         },
         {
           "path": "packages/evm/contracts/core/serialize/Integrity.sol",
           "git_object": "f874c945599e46ba5c3cf5db39b8de1be969acb5",
           "git_mode": "100644",
-          "sha256": "d477878d6540ccf38a70deba9632a809a7e0f1df72da925eeca76c09d8725b14"
+          "sha256": "ca776b3b088463995150839284f3b07a38e2c3f7115d113c272b37e5454f6c9d"
         },
         {
           "path": "packages/evm/contracts/core/serialize/Topology.sol",
@@ -3892,13 +3892,13 @@
           "path": "packages/evm/contracts/core/serialize/TypeTree.sol",
           "git_object": "22211cda1aa2d51bf1837b8d09d593736474ad4a",
           "git_mode": "100644",
-          "sha256": "28a358e97199d19712b8e458acef662b6501223527660f68d7bbe07f4f8b0c42"
+          "sha256": "ce702561d65632b3013fe07d110a83c8fe1fe0d5950faf25c1b6ba99c66e99ce"
         },
         {
           "path": "packages/evm/contracts/periphery/AvatarIsOwnerOfERC721.sol",
           "git_object": "a2582cb5f9db90aa7f63e33aa3ceb9177445f24e",
           "git_mode": "100644",
-          "sha256": "b4a4b67f154ef1466a702d56aa3dd731a0b7df5ffa4349240de77c894c85e520"
+          "sha256": "251cb26b219ef6ba7e7ea434625ca1787a35f03fb3e5a6daae68591210417fff"
         },
         {
           "path": "packages/evm/contracts/periphery/interfaces/ICustomCondition.sol",
@@ -3928,7 +3928,7 @@
           "path": "packages/evm/contracts/periphery/signing/EIP712Encoder.sol",
           "git_object": "5e599e9e16f8ef77f0c47683361ff317879d532e",
           "git_mode": "100644",
-          "sha256": "e15ad06cab222c9ffc6a7dc82ca547b708cf1281da0e62b75cc76349f6dd3903"
+          "sha256": "5832decb58cfc8b2e14d47b538ebd928e8cdaeef4ba4787858d316483c975e43"
         },
         {
           "path": "packages/evm/contracts/periphery/signing/SignTypedMessageLib.sol",
@@ -4018,7 +4018,7 @@
           "path": "modules/passkey/contracts/SafeWebAuthnSignerFactory.sol",
           "git_object": "26d9f54c0d93df6f4af6fb79fe802c48e1a538fc",
           "git_mode": "100644",
-          "sha256": "f76e6bc71ab03b419f991091eae733c02fd045b8dc6cda9ff4b82f622ff1d731"
+          "sha256": "2f45fa2aa6a9abfbd4f7a8549d1e40af5af17ddf2a2620aa8c47f5139b54bd09"
         }
       ]
     },
@@ -4033,7 +4033,7 @@
           "path": "modules/passkey/contracts/SafeWebAuthnSignerProxy.sol",
           "git_object": "82b7d05ad75b0e3a95b2b4f095e600635681525c",
           "git_mode": "100644",
-          "sha256": "fefa717a6bbcf04c1a04ed117b26f84c36809b89b7ba02a7fe7d583d63019881"
+          "sha256": "bd09e46fd09177652df10b3f4c560877a7a855e5da3ef33d498aa31866801228"
         }
       ]
     },
@@ -4138,7 +4138,7 @@
           "path": "modules/passkey/contracts/libraries/P256.sol",
           "git_object": "0473e6c1e29646c0f7fd9c21e9b686688f3882bd",
           "git_mode": "100644",
-          "sha256": "75ff74389e3bfcbba9e20314beffdeffb62ee034cea2106b29a1ecb03d00a42a"
+          "sha256": "d30a732d80293b5aceed141af7bb87c37a9e56521a46d412574e49410ab11ee3"
         }
       ]
     },
@@ -4153,7 +4153,7 @@
           "path": "modules/passkey/contracts/libraries/WebAuthn.sol",
           "git_object": "a4b2d0044d140dbc682cbe91722ffb44a1c2be45",
           "git_mode": "100644",
-          "sha256": "358d9db1a894d0f5a52768021c0ece9ed3af0f887691f3d1d90cbbfe8b977d78"
+          "sha256": "1e54a5954ce47811c87ecb7daecb4bab70645983aec41d02f778bc0a1e93b07e"
         }
       ]
     },
@@ -4198,7 +4198,7 @@
           "path": "4337/contracts/Safe4337Module.sol",
           "git_object": "5373c49e8832a230157a33694fe82b12965d5248",
           "git_mode": "100644",
-          "sha256": "b13ad26e5bbef7a8092932593160bf73ae2daa932f01d24af2659c944aed4809"
+          "sha256": "7e944983eb1c1adf50f9ec4f46a046af94ba1f2795945c8ae492281c52c4cc95"
         }
       ]
     },
@@ -4228,7 +4228,7 @@
           "path": "4337/contracts/Safe4337Module.sol",
           "git_object": "4f56c0592060ef88fe3321d5453efc98d3d7b7ba",
           "git_mode": "100644",
-          "sha256": "a0b06cbdf9f01fc612573942ebad2869a1bf35c39d779eef607583087d87df08"
+          "sha256": "cc0e7be2394b2f802258a09c6ee17bc52a0264f8a4873b21413bb2a41f661785"
         }
       ]
     },
@@ -4303,7 +4303,7 @@
           "path": "4337/contracts/Safe4337Module.sol",
           "git_object": "37e732b741496dc5faac7f281bbf6641a7ade880",
           "git_mode": "100644",
-          "sha256": "6225fc37a35f22985509aa73452e82cf5dff880962e95b47aafb7efea563611f"
+          "sha256": "679e78888171631765900c7426523477d6f632d9032823cca015d03a731897d2"
         }
       ]
     },
@@ -4378,7 +4378,7 @@
           "path": "modules/4337/contracts/Safe4337Module.sol",
           "git_object": "7ecc350a2be984d8341e932d4309173a7fbc441e",
           "git_mode": "100644",
-          "sha256": "79e3e37880bea40a27a88321ce2e627824258f42955a8f29b80198910f85d6af"
+          "sha256": "d8e7c2f42d3a1ed9fad0070888065a5e7d190b917947f814ce5c98921e452c85"
         }
       ]
     },
@@ -4408,7 +4408,7 @@
           "path": "4337/contracts/EIP4337Module.sol",
           "git_object": "bb5e4307e74d9398c4e3b73fc82cea31392eae87",
           "git_mode": "100644",
-          "sha256": "d5356973d80f60c385ecc88bd8eaeb81acd88925358bc131b0f278ca381db0bd"
+          "sha256": "2fc2f3f48ffdbbb6c3f44ebfe96c80bf3f7773fe0ab3fe5f30f149aa1d9f2021"
         }
       ]
     },
@@ -4438,7 +4438,7 @@
           "path": "modules/4337/contracts/Safe4337Module.sol",
           "git_object": "d83b79624bb4fab4472c4f3b48471edcbfa8ed64",
           "git_mode": "100644",
-          "sha256": "a01c37be52db2293d6a2ed9df3b6262cee2c60f04f25f6c479e30becb4ad9d34"
+          "sha256": "ccb1488b041bb4e4968f7d7db679c012e41af38a66df13c626bc2718d89915a9"
         }
       ]
     },
@@ -4468,7 +4468,7 @@
           "path": "modules/4337/contracts/Safe4337Module.sol",
           "git_object": "d83b79624bb4fab4472c4f3b48471edcbfa8ed64",
           "git_mode": "100644",
-          "sha256": "a01c37be52db2293d6a2ed9df3b6262cee2c60f04f25f6c479e30becb4ad9d34"
+          "sha256": "ccb1488b041bb4e4968f7d7db679c012e41af38a66df13c626bc2718d89915a9"
         }
       ]
     },
@@ -4498,7 +4498,7 @@
           "path": "modules/passkey/contracts/SafeWebAuthnSignerFactory.sol",
           "git_object": "26d9f54c0d93df6f4af6fb79fe802c48e1a538fc",
           "git_mode": "100644",
-          "sha256": "f76e6bc71ab03b419f991091eae733c02fd045b8dc6cda9ff4b82f622ff1d731"
+          "sha256": "2f45fa2aa6a9abfbd4f7a8549d1e40af5af17ddf2a2620aa8c47f5139b54bd09"
         }
       ]
     },
@@ -4513,7 +4513,7 @@
           "path": "modules/passkey/contracts/SafeWebAuthnSignerProxy.sol",
           "git_object": "82b7d05ad75b0e3a95b2b4f095e600635681525c",
           "git_mode": "100644",
-          "sha256": "fefa717a6bbcf04c1a04ed117b26f84c36809b89b7ba02a7fe7d583d63019881"
+          "sha256": "bd09e46fd09177652df10b3f4c560877a7a855e5da3ef33d498aa31866801228"
         }
       ]
     },
@@ -4618,7 +4618,7 @@
           "path": "modules/passkey/contracts/libraries/P256.sol",
           "git_object": "0473e6c1e29646c0f7fd9c21e9b686688f3882bd",
           "git_mode": "100644",
-          "sha256": "75ff74389e3bfcbba9e20314beffdeffb62ee034cea2106b29a1ecb03d00a42a"
+          "sha256": "d30a732d80293b5aceed141af7bb87c37a9e56521a46d412574e49410ab11ee3"
         }
       ]
     },
@@ -4633,7 +4633,7 @@
           "path": "modules/passkey/contracts/libraries/WebAuthn.sol",
           "git_object": "a4b2d0044d140dbc682cbe91722ffb44a1c2be45",
           "git_mode": "100644",
-          "sha256": "358d9db1a894d0f5a52768021c0ece9ed3af0f887691f3d1d90cbbfe8b977d78"
+          "sha256": "1e54a5954ce47811c87ecb7daecb4bab70645983aec41d02f778bc0a1e93b07e"
         }
       ]
     },
@@ -4648,7 +4648,7 @@
           "path": "allowances/contracts/AlowanceModule.sol",
           "git_object": "be7dfe1385f91499f1842fb38093487d6b541c98",
           "git_mode": "100644",
-          "sha256": "9fdca4fb28a42f3934cfd5986519848339376b4100dab39999150413e319e931"
+          "sha256": "814bb1c3bf0a80eb85aba4ae72c96dbf53cc9cba7e3ced303951f1e16a14a459"
         }
       ]
     },
@@ -4723,7 +4723,7 @@
           "path": "dutchx_seller/contracts/DutchXBaseModule.sol",
           "git_object": "eab944e41c3d688478ac633172501091a05c7167",
           "git_mode": "100644",
-          "sha256": "0b516e64a895ec60d61e92c34b29b0e27fedc067d9a9ab170b548830d4803d81"
+          "sha256": "c010f9cf743d3435828025b8d83b2aa4d6c8bd1714d65c65895f784780e441e7"
         }
       ]
     },
@@ -4738,7 +4738,7 @@
           "path": "dutchx_seller/contracts/DutchXCompleteModule.sol",
           "git_object": "bd52631b6d1effc5ce7c1526cdfa893abdb947cb",
           "git_mode": "100644",
-          "sha256": "fcc7afd24a5eaced847999cf8cb6cd4e046b965ca531d2c2e67951758b28cefc"
+          "sha256": "0862a24e5abb9ee0bc64530883ec99bd5e0257e72e7cc6a2b9ce25a3f01e07c8"
         }
       ]
     },
@@ -4768,7 +4768,7 @@
           "path": "dutchx_seller/contracts/DutchXSellerModule.sol",
           "git_object": "521d80f314db45380ebc0b88eee3df9d8643b3c4",
           "git_mode": "100644",
-          "sha256": "a93ae8c20844a5d391f2b6a011ae95a2c429679c623d203b374eaac7081cf8c9"
+          "sha256": "99843b6d54a3c285df5da121de2fdcfea05c53cd6b9e2d8f0f02f094fa096abf"
         }
       ]
     },
@@ -4858,7 +4858,7 @@
           "path": "recurring_transfers/contracts/RecurringTransfersModule.sol",
           "git_object": "560005a08b9560438ed5b1ddb64cb6646ec74dd2",
           "git_mode": "100644",
-          "sha256": "756b4fe54e072cf61a798915ea731bafc7ec7606f4dd4ce76d4238ddb316c6b1"
+          "sha256": "3b10531e7c65f075a98495053a24014653e6d853d79d414f907b9da1f0418dca"
         }
       ]
     },
@@ -4888,7 +4888,7 @@
           "path": "recurring_transfers/contracts/external/DateTime.sol",
           "git_object": "9ff2fdf81275991a2fa5bbf9f578bd7e103b5085",
           "git_mode": "100644",
-          "sha256": "3d0fe40efb5e4fa92f4df0365d960f14ce47fabed6ccf6dd7b29b7035d4f2b38"
+          "sha256": "f5593c4eb2f2054db2fee9b0972dfdbc982ac70972c667f2350efc827f15de2f"
         }
       ]
     },
@@ -4978,7 +4978,7 @@
           "path": "4337/contracts/Safe4337Module.sol",
           "git_object": "728145912f6285a35a3b88c33be934e39501f465",
           "git_mode": "100644",
-          "sha256": "cd41244574f424e538dc212921b48b8a1cc6c110aae5d15913f1aa01bf4fa824"
+          "sha256": "9c74d8b12ace55a6b503da5d854fe17b24ee3c5180a8f8643677629675cd92de"
         }
       ]
     },
@@ -5008,7 +5008,7 @@
           "path": "modules/passkey/contracts/SafeWebAuthnSignerFactory.sol",
           "git_object": "90363359840989d01c1a2689f859cf81b197435e",
           "git_mode": "100644",
-          "sha256": "d1c3829dfcd37af6d9cf932361693722c8fb432dba57cb3f4b3bf3ca95fb767b"
+          "sha256": "fa3ea0c1a985487407e95eb92328d6d805051984fa69afc0aa4f9f7108862378"
         }
       ]
     },
@@ -5023,7 +5023,7 @@
           "path": "modules/passkey/contracts/SafeWebAuthnSignerProxy.sol",
           "git_object": "784f38a33b45cea7d63760d934538a9eb15160da",
           "git_mode": "100644",
-          "sha256": "870d718937d11ef37ded5cc2b52eaabe43b3be39a7d655ca2845290c8248936f"
+          "sha256": "40dfbb07bf0055d00b560a25ace6d4044d04282c3b65bce6d4a7b0f52a9fe701"
         }
       ]
     },
@@ -5128,7 +5128,7 @@
           "path": "modules/passkey/contracts/libraries/P256.sol",
           "git_object": "882cb1e6b600b654a3f177a06dd6c28a87503a8d",
           "git_mode": "100644",
-          "sha256": "4fc5a727ec9f4f324451a774124ce220a5d187059e2913a0ed1c68c746f7a5d1"
+          "sha256": "c470001bce7d93d2371b4e2578848aa114e854ce593aed4949606df633f77b33"
         }
       ]
     },
@@ -5143,7 +5143,7 @@
           "path": "modules/passkey/contracts/libraries/WebAuthn.sol",
           "git_object": "c0efe5f99a149c663f8267f21a92c56263ac599c",
           "git_mode": "100644",
-          "sha256": "ea15b20f818daacff1382b931e67bb3259618c8e7aebb262bac68823f391a072"
+          "sha256": "8baea91d736dd38a1ee268573516efa9a892d476922533a70fceb6e5055d981a"
         }
       ]
     },
@@ -5158,7 +5158,7 @@
           "path": "allowances/contracts/AlowanceModule.sol",
           "git_object": "a38ea77a0aa288bfb26adc36a8f24e33db1e5a2f",
           "git_mode": "100644",
-          "sha256": "019eb92536544235bb9ccb580a8ea4340c628d94bbdb6fbbd3d5c0826c288b4a"
+          "sha256": "69e9d263d63763f7c94edd4d3bf1c33a530c2d63f99ca824de047a9e8a3683f5"
         }
       ]
     },
@@ -5233,7 +5233,7 @@
           "path": "dutchx_seller/contracts/DutchXBaseModule.sol",
           "git_object": "eab944e41c3d688478ac633172501091a05c7167",
           "git_mode": "100644",
-          "sha256": "0b516e64a895ec60d61e92c34b29b0e27fedc067d9a9ab170b548830d4803d81"
+          "sha256": "c010f9cf743d3435828025b8d83b2aa4d6c8bd1714d65c65895f784780e441e7"
         }
       ]
     },
@@ -5248,7 +5248,7 @@
           "path": "dutchx_seller/contracts/DutchXCompleteModule.sol",
           "git_object": "bd52631b6d1effc5ce7c1526cdfa893abdb947cb",
           "git_mode": "100644",
-          "sha256": "fcc7afd24a5eaced847999cf8cb6cd4e046b965ca531d2c2e67951758b28cefc"
+          "sha256": "0862a24e5abb9ee0bc64530883ec99bd5e0257e72e7cc6a2b9ce25a3f01e07c8"
         }
       ]
     },
@@ -5278,7 +5278,7 @@
           "path": "dutchx_seller/contracts/DutchXSellerModule.sol",
           "git_object": "521d80f314db45380ebc0b88eee3df9d8643b3c4",
           "git_mode": "100644",
-          "sha256": "a93ae8c20844a5d391f2b6a011ae95a2c429679c623d203b374eaac7081cf8c9"
+          "sha256": "99843b6d54a3c285df5da121de2fdcfea05c53cd6b9e2d8f0f02f094fa096abf"
         }
       ]
     },
@@ -5368,7 +5368,7 @@
           "path": "recurring_transfers/contracts/RecurringTransfersModule.sol",
           "git_object": "560005a08b9560438ed5b1ddb64cb6646ec74dd2",
           "git_mode": "100644",
-          "sha256": "756b4fe54e072cf61a798915ea731bafc7ec7606f4dd4ce76d4238ddb316c6b1"
+          "sha256": "3b10531e7c65f075a98495053a24014653e6d853d79d414f907b9da1f0418dca"
         }
       ]
     },
@@ -5398,7 +5398,7 @@
           "path": "recurring_transfers/contracts/external/DateTime.sol",
           "git_object": "9ff2fdf81275991a2fa5bbf9f578bd7e103b5085",
           "git_mode": "100644",
-          "sha256": "3d0fe40efb5e4fa92f4df0365d960f14ce47fabed6ccf6dd7b29b7035d4f2b38"
+          "sha256": "f5593c4eb2f2054db2fee9b0972dfdbc982ac70972c667f2350efc827f15de2f"
         }
       ]
     },
@@ -5518,7 +5518,7 @@
           "path": "modules/passkey/contracts/SafeWebAuthnSignerFactory.sol",
           "git_object": "90363359840989d01c1a2689f859cf81b197435e",
           "git_mode": "100644",
-          "sha256": "d1c3829dfcd37af6d9cf932361693722c8fb432dba57cb3f4b3bf3ca95fb767b"
+          "sha256": "fa3ea0c1a985487407e95eb92328d6d805051984fa69afc0aa4f9f7108862378"
         }
       ]
     },
@@ -5533,7 +5533,7 @@
           "path": "modules/passkey/contracts/SafeWebAuthnSignerProxy.sol",
           "git_object": "784f38a33b45cea7d63760d934538a9eb15160da",
           "git_mode": "100644",
-          "sha256": "870d718937d11ef37ded5cc2b52eaabe43b3be39a7d655ca2845290c8248936f"
+          "sha256": "40dfbb07bf0055d00b560a25ace6d4044d04282c3b65bce6d4a7b0f52a9fe701"
         }
       ]
     },
@@ -5593,7 +5593,7 @@
           "path": "modules/passkey/contracts/libraries/P256.sol",
           "git_object": "882cb1e6b600b654a3f177a06dd6c28a87503a8d",
           "git_mode": "100644",
-          "sha256": "4fc5a727ec9f4f324451a774124ce220a5d187059e2913a0ed1c68c746f7a5d1"
+          "sha256": "c470001bce7d93d2371b4e2578848aa114e854ce593aed4949606df633f77b33"
         }
       ]
     },
@@ -5608,7 +5608,7 @@
           "path": "modules/passkey/contracts/libraries/WebAuthn.sol",
           "git_object": "c0efe5f99a149c663f8267f21a92c56263ac599c",
           "git_mode": "100644",
-          "sha256": "ea15b20f818daacff1382b931e67bb3259618c8e7aebb262bac68823f391a072"
+          "sha256": "8baea91d736dd38a1ee268573516efa9a892d476922533a70fceb6e5055d981a"
         }
       ]
     },
@@ -5638,7 +5638,7 @@
           "path": "modules/4337/contracts/Safe4337Module.sol",
           "git_object": "2a860db1d74741f140a108e98162061723c8719d",
           "git_mode": "100644",
-          "sha256": "e6a9e0f028e0c61570303d6e8c4324e96c6c9d4873486238301ddb21e25af03f"
+          "sha256": "8b549f565f2ef6103f9f030627aff9f00ce19238e75deca476dcec930b4c2813"
         }
       ]
     },
@@ -5668,7 +5668,7 @@
           "path": "contracts/Safe.sol",
           "git_object": "3bd2ed9e9693838db0fb21960d00b78427a63c87",
           "git_mode": "100644",
-          "sha256": "b9787bca46b76a7303e0b32fb897f8cbf2db4cfb6026936ccb005e8c41bd1cac"
+          "sha256": "9865db70bd0ede9c43ee39690c252580f4fed3cbbfd10756cd07807eada917fd"
         }
       ]
     },
@@ -5683,7 +5683,7 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "121834566d72e6386a6f6f784a5142e9e2bfb4e6",
           "git_mode": "100644",
-          "sha256": "fb211b8e5a528ec7279f28fbc836bbaf9b824925b276663ec81d9b85e379f43b"
+          "sha256": "fc8c830fe49338862885e0290eddad6fb38573d0ed595faf157ea843bf1f7cd0"
         }
       ]
     },
@@ -5698,7 +5698,7 @@
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "baf307a6c3bebea6fb446eb4a62fc95f1fe27730",
           "git_mode": "100644",
-          "sha256": "0f0482edcf6428331d3162f2cae65bceff99f7b72a675d1ce6ba362b2ed870ef"
+          "sha256": "37b7692b1020f10ed46172616f8e203d6a891ddfb6bb2e90d73e49a1d9d0dee5"
         }
       ]
     },
@@ -5728,7 +5728,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "ecc3938adaee3f7f13f93712f45bb0045368d28b",
           "git_mode": "100644",
-          "sha256": "6b80a4c8f65f21f03f8e137c043812f35c118f326f6fdc2e874758d84293dba5"
+          "sha256": "b30bb87da727726dbb37bce60463447fde2b98bb52444ed702c8251a56712839"
         }
       ]
     },
@@ -5743,7 +5743,7 @@
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "29a5a4880d2257fa08a82c6fa13a4920c354b8a9",
           "git_mode": "100644",
-          "sha256": "c40aafde524f55c8b7a6bdb329970f567639ca69055b8c7bc91b7f7a755ae97b"
+          "sha256": "c48fee8c5d0f5a4ac1d9184f5e2668dc86e75072c2d35ebc2811d7d45b72fb1e"
         }
       ]
     },
@@ -5788,7 +5788,7 @@
           "path": "contracts/common/SecuredTokenTransfer.sol",
           "git_object": "bddffd8318a1cde4e92d65a38f7ac211c4239f1d",
           "git_mode": "100644",
-          "sha256": "3d04ce35ac73c159db9101226313a63a1b669d6f5758e65f1b33275746de67cc"
+          "sha256": "12ee3d429a6d0804926ebe730face33c9ea5ead1f87729acb2608e405643ec14"
         }
       ]
     },
@@ -5968,7 +5968,7 @@
           "path": "contracts/GnosisSafe.sol",
           "git_object": "99c2b8ae5cbeb3a351a2f3c794bf01432ec68ed6",
           "git_mode": "100644",
-          "sha256": "16f309f09ff3605ccced03655a2b0c5389e7a431b5387b8f81cacd7eef2d3b62"
+          "sha256": "7b9f75379d3f591a8341ccc4efdf0953275a14783ca00249a1cfb5eb0ff3ac07"
         }
       ]
     },
@@ -5983,7 +5983,7 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "1df7ddf463a5c738660441a74129e11f32d049bf",
           "git_mode": "100644",
-          "sha256": "fdc185db1e6f3d2708affee7c4e6af488b6f3c7f942c3acff07998cb59fe2db1"
+          "sha256": "0ac5e0834945727e022fde8c4e73b09a3db7c7af8613ce5c32c70d6bc63e8230"
         }
       ]
     },
@@ -5998,7 +5998,7 @@
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "3fb794b1fdf3df6478195b48ceda1de9b524fca1",
           "git_mode": "100644",
-          "sha256": "c98433d8ccb785618dab6df69676232af39b2fccfc91aacbf17056652f46e8b2"
+          "sha256": "734ffb596bebc8fe7897d2bc1bf14b431f105e43180040669f85747489fae088"
         }
       ]
     },
@@ -6013,7 +6013,7 @@
           "path": "contracts/base/Module.sol",
           "git_object": "eb33929ca5f000219f0bf6882068505c36f85fb4",
           "git_mode": "100644",
-          "sha256": "e56e2592f48f5c59da74bb39697a1fd8761a05d909ec2be49d21a12928422802"
+          "sha256": "f6bf0845ce5f05b3422e4e7b8086bc9edd4c3c40d41c2d795d1cac0f86dad1be"
         }
       ]
     },
@@ -6028,7 +6028,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "249e7e5ee00bbba420f02de9e465477e9d8cf4a6",
           "git_mode": "100644",
-          "sha256": "fbaed2f7f47b925afd74e42f46939f214c72d543f8beba87e1c11b8d275da307"
+          "sha256": "9a8ab0707f6ce6c2e3b58d669146704e69e61eec85afe8ab396bade7ae25c264"
         }
       ]
     },
@@ -6043,7 +6043,7 @@
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "ba0f5300832e66b7c2e11064a7c921720c5868c3",
           "git_mode": "100644",
-          "sha256": "1cc4096f35303c1de32a30e601d6788ec747bbae8b6aa05ce1f701ea57c3e44e"
+          "sha256": "1f2c6933bc796d7f73ef8fd9d76b31343a8030312b2ec8353d9ee1a76225afe7"
         }
       ]
     },
@@ -6073,7 +6073,7 @@
           "path": "contracts/common/EtherPaymentFallback.sol",
           "git_object": "a4f8a1a2e4cf85541556abce4055a07a702fde15",
           "git_mode": "100644",
-          "sha256": "945ce1280edd004b510a9149c283ddc4579608f25bbad3235018c2a0dae9d24b"
+          "sha256": "fa7a8aaa9330b300d933c9a0745b340b223e970148f4556811544c06ad638f2d"
         }
       ]
     },
@@ -6088,7 +6088,7 @@
           "path": "contracts/common/MasterCopy.sol",
           "git_object": "3b6ab1a36c7a6f6877ff070bb79c64c20a81d5b7",
           "git_mode": "100644",
-          "sha256": "c3f66b59fd8a51d7b097f9589d8f5aff490273f147b4936c2d6899b8fde162a6"
+          "sha256": "73425ad93b8da90721af0e4b23858ebdd59dac412acf56a377afdb09d0dd0ee2"
         }
       ]
     },
@@ -6178,7 +6178,7 @@
           "path": "contracts/interfaces/ERC1155TokenReceiver.sol",
           "git_object": "cd6441120ea70869ea2098955d0812419e40c590",
           "git_mode": "100644",
-          "sha256": "6dee09f406abfc5fe32ab8909e5754deaccc85d960dc12cd0293f3d253462803"
+          "sha256": "622b2bb6550109d9ba27f99766bb252177ad5f7f8b9b2dc9682f4de584b0a60f"
         }
       ]
     },
@@ -6238,7 +6238,7 @@
           "path": "contracts/libraries/CreateAndAddModules.sol",
           "git_object": "e2022512b7d78a79bc613dee23b1d4ef85051c42",
           "git_mode": "100644",
-          "sha256": "0a9cc58599c4dd973ef735f09d5b504fe8dbf579e52bae2d3d4e8bec14ae2d9a"
+          "sha256": "f284538e4adeb328d43f9fb0d8cff1180d2940a8fc6b11f4a08ea2a3113f067c"
         }
       ]
     },
@@ -6283,7 +6283,7 @@
           "path": "contracts/modules/DailyLimitModule.sol",
           "git_object": "19e4cce521f87730c32faeb9668e59003841efd9",
           "git_mode": "100644",
-          "sha256": "8605e64a9ffee850f8eb16895432391e16c6fd048a36de4c3bf6050e2c93547e"
+          "sha256": "226c5003079928e8bcc9a1b549ef3ab6c27e0cfc3f3967dfec761f3e4ab878b7"
         }
       ]
     },
@@ -6298,7 +6298,7 @@
           "path": "contracts/modules/SocialRecoveryModule.sol",
           "git_object": "9d79a0e75faf2c246da421813b410308faa5c5dd",
           "git_mode": "100644",
-          "sha256": "39dedb33d56139cfed3672738c448a90df81ead18a8cf36bfe25f12cf1f8bedf"
+          "sha256": "85634a591230846d295fe5d8548a82f175a930f7ddd0b35813e0eea5c89b51b3"
         }
       ]
     },
@@ -6313,7 +6313,7 @@
           "path": "contracts/modules/StateChannelModule.sol",
           "git_object": "b29fd1c676f96ec0c8a0cf5ef06ce91dbc54105f",
           "git_mode": "100644",
-          "sha256": "5a3886aeb16271c7842abc885138da509ee053b231c1a46792d0c0057d724eb1"
+          "sha256": "59e51895ca754a1f9e4edbcf47ec31babbd81b5193a071f11bb5d93c24c4342b"
         }
       ]
     },
@@ -6328,7 +6328,7 @@
           "path": "contracts/modules/WhitelistModule.sol",
           "git_object": "c667c219cb9cd14c8a9693083af824e052a4644b",
           "git_mode": "100644",
-          "sha256": "dd78d8eb627c877f71c622f93d270138577f7d3c42e3291eb29f992185c93a35"
+          "sha256": "f8e17591f833fbd60feba1e1fc93c7f98cb65dd1aa7309701ea99b7fcf076c95"
         }
       ]
     },
@@ -6343,7 +6343,7 @@
           "path": "contracts/proxies/DelegateConstructorProxy.sol",
           "git_object": "bf26631bfb8c975b3ccb1cdef78aa936377e33cb",
           "git_mode": "100644",
-          "sha256": "20cf76167dcd25242edb209396205629f1169eb5e58ca39b85528f92769ead37"
+          "sha256": "61ca7f7e4fc7298cb357400fb7339383cbdee0b3592a4dc9055bc837205c2b91"
         }
       ]
     },
@@ -6358,7 +6358,7 @@
           "path": "contracts/proxies/PayingProxy.sol",
           "git_object": "d3f8f6ba138510b95e67f4423b306eb89c620022",
           "git_mode": "100644",
-          "sha256": "2be73fefcc18273fe4bc9b9230d6302d67cf8db95855557954e627e66f240ddb"
+          "sha256": "ecd66d8231cd987c7d0c4a43396e84aa4bd1147ac0f479abb1e4169287a81dd1"
         }
       ]
     },
@@ -6373,7 +6373,7 @@
           "path": "contracts/proxies/Proxy.sol",
           "git_object": "b1256e27f02b6a5393ff6732f63aa171807e4ae5",
           "git_mode": "100644",
-          "sha256": "fe9e7bb5562b0ea0b1cd078f8233d793f1b5d2cd8571947c77f207d516337c15"
+          "sha256": "fd0951a734429c5437394662787159aca95764e83e35bd3a774d7a05e99084b4"
         }
       ]
     },
@@ -6388,7 +6388,7 @@
           "path": "contracts/proxies/ProxyFactory.sol",
           "git_object": "171b3db5a89b6dd59543a6749eab49f368bd5041",
           "git_mode": "100644",
-          "sha256": "162a120682c7a300b95d42042fba5988129c40eea31a7b209019a402b135abd6"
+          "sha256": "75354a32873f79816332b12332507b2b0bf69afef546aca90e4c601adbd5a6c7"
         }
       ]
     },
@@ -6403,7 +6403,7 @@
           "path": "contracts/Safe.sol",
           "git_object": "2e13aed3a4098012a0fdb99227c11c36624098a3",
           "git_mode": "100644",
-          "sha256": "427d5b9e826c1344af03a8f15e0198d2afa985a2432fa7865481ee49b78b7294"
+          "sha256": "22d7d8937eb7c60ce0e7c1e26506003355e9be85b05638362722ca73217709f4"
         }
       ]
     },
@@ -6418,7 +6418,7 @@
           "path": "contracts/SafeL2.sol",
           "git_object": "44c303a3a087aa6f7b61e21864c959130d306714",
           "git_mode": "100644",
-          "sha256": "999b9caa5b557b69ee8deaa63f9b6f6fbd473bde515db0f7729ebfca4fc0fddf"
+          "sha256": "20d5fd0e5fa2841afc7c8125dd994380a2f90976705074899ccffc5b1f8f34ca"
         }
       ]
     },
@@ -6448,7 +6448,7 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "08fa97faae974b5e690da9f92a3de3a028b03636",
           "git_mode": "100644",
-          "sha256": "444c26d4da30703b0a76db618696d88bb3002415f9ea98eca5bc768ffeb75c7e"
+          "sha256": "b2e980ae3737b499a4f69c4a970e2f87b017b63762848689877040e7910f0a44"
         }
       ]
     },
@@ -6463,7 +6463,7 @@
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "b754c005c131baaead146c3974fee5aabb1aa498",
           "git_mode": "100644",
-          "sha256": "eeccab8ebb7d3d9d36a439a4ff9664f68d28fd3d761ba63302e81aed19a1b577"
+          "sha256": "de7a668fd081ed797a2fcc6fd9d8fb8b322ca7926c5a05742480bc773d72461b"
         }
       ]
     },
@@ -6478,7 +6478,7 @@
           "path": "contracts/base/GuardManager.sol",
           "git_object": "908d6e42571b2487f32707f89cd629253b3ae073",
           "git_mode": "100644",
-          "sha256": "fbeee5fe5303677d430442dade9d6b3e8c95fd8c7af7cbce2a3145899f28130d"
+          "sha256": "5a48951f4861895dcec2fa52d9a5d89124707cb64df2f0d8d4b744bc3c4e42d8"
         }
       ]
     },
@@ -6493,7 +6493,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "9b1c9d409f911284550068274560b307402dff6a",
           "git_mode": "100644",
-          "sha256": "45b7ea12a5f097e6276891be2db085312d98bbee20621152734e31d150217fca"
+          "sha256": "a4895969c4c3e4cdfc22c09bcb6b7e95d9372266c62a6f4aaf7782385235cee8"
         }
       ]
     },
@@ -6508,7 +6508,7 @@
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "671909fb1aa213bafcc5a85e651c6fe3e7913f10",
           "git_mode": "100644",
-          "sha256": "db6395cc63df7c090c9217587fb4da9846fcdea6a60efdef3741d01c7f1c4269"
+          "sha256": "857e0460d230a1f35fff50b2c0d1a0dcc83148a23291de119c38204a9ad50b1f"
         }
       ]
     },
@@ -6538,7 +6538,7 @@
           "path": "contracts/common/SecuredTokenTransfer.sol",
           "git_object": "382bcb0596fa278ea3182fd04928a6afac8c9e44",
           "git_mode": "100644",
-          "sha256": "863ec2a670bc2124d20c724430e8031316ce2f713963384736beb88dff3174bf"
+          "sha256": "9386ee8cbd9107eaf93e85121022d7656037680d183e862e26536504a33d2602"
         }
       ]
     },
@@ -6628,7 +6628,7 @@
           "path": "contracts/handler/CompatibilityFallbackHandler.sol",
           "git_object": "3b90f68a9fc8a717d3e0ce872816ede1e79702ae",
           "git_mode": "100644",
-          "sha256": "1a6390aaee9e22540bf8443591d2e9bb080ea4e931b5c18235432dabb9122808"
+          "sha256": "557e316b8b6608cb2958e417c83ae83ef448970af38317c9ff7f7caa569c99c4"
         }
       ]
     },
@@ -6643,7 +6643,7 @@
           "path": "contracts/handler/ExtensibleFallbackHandler.sol",
           "git_object": "694474c487c1dd2b9c51e1b16ffc4b07402f54fa",
           "git_mode": "100644",
-          "sha256": "68892970a13576450386551cc12dbe6bee1049d67c59d5dfc65b4496801291ae"
+          "sha256": "05374d479c6915f63378ff78c1d48fb6fcf9dd57f99e5fd231c363a6544c62af"
         }
       ]
     },
@@ -6673,7 +6673,7 @@
           "path": "contracts/handler/TokenCallbackHandler.sol",
           "git_object": "4f8bc55578e62d83d5aa52ecb7e6d316eaf3119a",
           "git_mode": "100644",
-          "sha256": "898562ac2970452781a3e372a7093ac5811145a2c406243489fbeffe9ee7faa9"
+          "sha256": "4376613ff7f24f4dd2db6ac38631bd65434dcafadef6c6b47088bdc016435f29"
         }
       ]
     },
@@ -6748,7 +6748,7 @@
           "path": "contracts/handler/extensible/SignatureVerifierMuxer.sol",
           "git_object": "a1ee509f339f678c9dfa883928896b165744c6d9",
           "git_mode": "100644",
-          "sha256": "a8a58bdf44303fd8fa0297ea96b88ad51c12810525ce140c7479e2de1f02b0db"
+          "sha256": "d76d67831444e7c26f5cc89d635c46e3b4faae0c0b02ebc8df003a28eb4ca11d"
         }
       ]
     },
@@ -6823,7 +6823,7 @@
           "path": "contracts/libraries/MultiSend.sol",
           "git_object": "399148a4eeb6de709932a0047b9c41964d007e38",
           "git_mode": "100644",
-          "sha256": "481c8b2a1ee5047371fe45f4c40fc98b1e9c86a83aea3dd1d9926407b9e93dda"
+          "sha256": "af4a5fe18778d9c0ae8ddee9f56299da14b8ab185dd54e8e51079276b0cab2f0"
         }
       ]
     },
@@ -6838,7 +6838,7 @@
           "path": "contracts/libraries/MultiSendCallOnly.sol",
           "git_object": "2c30e88210f9632b6286e0ab4949af8fa8f69841",
           "git_mode": "100644",
-          "sha256": "5ea0b835c2a12e256298e03cbf7bc4a01582291fa22bc018f6ea5ed42ea81be7"
+          "sha256": "fcebc3693959eb407fa11c885dfbca0256f7c106993be106c6efaf7797eae316"
         }
       ]
     },
@@ -6928,7 +6928,7 @@
           "path": "contracts/proxies/SafeProxy.sol",
           "git_object": "10c4931afbc141351242f4d5ec31abebca77c34b",
           "git_mode": "100644",
-          "sha256": "2b9847946c6aa4d8b49777c28f7962420b81138f75788161f0a5f35089c65fc3"
+          "sha256": "74eccee57d3a69a7e5af10ab03b8d471228aa24d9b8a4352c8bc4cb187eafcff"
         }
       ]
     },
@@ -6943,7 +6943,7 @@
           "path": "contracts/proxies/SafeProxyFactory.sol",
           "git_object": "b8f6f1ce63371463d891c71e42eb8045b5efdc6d",
           "git_mode": "100644",
-          "sha256": "501666af49c32a3439c5f6ed7f5a48ca5044a4018d96aa9d3af9d98ac6c1db7b"
+          "sha256": "57ff399977854e08b3562dc4fdc2ac351e06321db208330efbbcc101402be22a"
         }
       ]
     },
@@ -6958,7 +6958,7 @@
           "path": "contracts/GnosisSafe.sol",
           "git_object": "2e0ca597bc9440aa31be0a9fc70504548fa8a854",
           "git_mode": "100644",
-          "sha256": "3e90566eb21bbc92cf4892bb05a82430f94f3a40c1062d06242a9dc38b746ac2"
+          "sha256": "993ab76cd86b293b02d790bb09f5e6dd7b6afc0c95caf8977e8a393e69a69c1a"
         }
       ]
     },
@@ -6973,7 +6973,7 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "293c74799c29913504065fa4a0aa551e65b8f4d2",
           "git_mode": "100644",
-          "sha256": "08362adee8c0d44cf3069d5f997e992dba366c5fd46d2334351adbbe222f889a"
+          "sha256": "06c0c9acf80224e96195ff3d3e36051b93c82354e227a7c333481d38bc31397b"
         }
       ]
     },
@@ -6988,7 +6988,7 @@
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "8de981c4584576d67fe430055f29086e10f142d9",
           "git_mode": "100644",
-          "sha256": "622595fc9aab74d0c28d3be3e95f1556f34082e6a35f93b671e00e0e90c216f2"
+          "sha256": "d4817d6cc3e1b99df3037d9a799c2e649848ab63878e5b12b2863d69270bf9b3"
         }
       ]
     },
@@ -7003,7 +7003,7 @@
           "path": "contracts/base/Module.sol",
           "git_object": "298fc41ca3a5f36d4d271b80a6fbf8db09f4fb53",
           "git_mode": "100644",
-          "sha256": "a4ae8e6b6fd0514ae1254a304d8048e471e0c9e0b6e1dfaa28f418515fb45c23"
+          "sha256": "5531d5151f9a8b839d71ec9308a8334aeca5d17002f9c081ff0a7b302e21f07c"
         }
       ]
     },
@@ -7018,7 +7018,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "ba8668d900f2e150707f334f22cf4bbc2e859270",
           "git_mode": "100644",
-          "sha256": "fc48467ae557ff5e6299b892da3d2a06d533d5865c0ff8c8366fa7c093b82b39"
+          "sha256": "9e3645d6b9d9baab3e3fb94ee5bda07fd57b9fc60d8d41899d1e7a371b711655"
         }
       ]
     },
@@ -7033,7 +7033,7 @@
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "4e99e4ea198160455688b6ac9d377cd8e169c606",
           "git_mode": "100644",
-          "sha256": "258f40aa0a78ad538fd2fcb1dfa977facce060ec71dd62eab15a2bbab93c724a"
+          "sha256": "78eebf9d70b7b4a652d41d2a3f19fbfcdc5d39efed257e6633f9a713f3c3cc3c"
         }
       ]
     },
@@ -7063,7 +7063,7 @@
           "path": "contracts/common/MasterCopy.sol",
           "git_object": "d98cd37767588514f8d585508a664094efa44f98",
           "git_mode": "100644",
-          "sha256": "ec465eaa0f00b7f042831da6298807726611a8e2ec77816523f4c77f4e8a7b19"
+          "sha256": "1f7a9588b0aca06ed985e746e265f0e05b773d518463495e196be89d4fa9b524"
         }
       ]
     },
@@ -7153,7 +7153,7 @@
           "path": "contracts/GnosisSafe.sol",
           "git_object": "ae72291c32b361ee32fbd0b198c365e6cabab130",
           "git_mode": "100644",
-          "sha256": "22c2011465f325c3c0ea9b258a1cefe4d26520d8dbc22664905c65fe7131b151"
+          "sha256": "06977c9d783606f2588e5cbc34dac24826c94d6eecbc1d1e7ce19f22009ecbf6"
         }
       ]
     },
@@ -7168,7 +7168,7 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "293c74799c29913504065fa4a0aa551e65b8f4d2",
           "git_mode": "100644",
-          "sha256": "08362adee8c0d44cf3069d5f997e992dba366c5fd46d2334351adbbe222f889a"
+          "sha256": "06c0c9acf80224e96195ff3d3e36051b93c82354e227a7c333481d38bc31397b"
         }
       ]
     },
@@ -7183,7 +7183,7 @@
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "8de981c4584576d67fe430055f29086e10f142d9",
           "git_mode": "100644",
-          "sha256": "622595fc9aab74d0c28d3be3e95f1556f34082e6a35f93b671e00e0e90c216f2"
+          "sha256": "d4817d6cc3e1b99df3037d9a799c2e649848ab63878e5b12b2863d69270bf9b3"
         }
       ]
     },
@@ -7198,7 +7198,7 @@
           "path": "contracts/base/Module.sol",
           "git_object": "298fc41ca3a5f36d4d271b80a6fbf8db09f4fb53",
           "git_mode": "100644",
-          "sha256": "a4ae8e6b6fd0514ae1254a304d8048e471e0c9e0b6e1dfaa28f418515fb45c23"
+          "sha256": "5531d5151f9a8b839d71ec9308a8334aeca5d17002f9c081ff0a7b302e21f07c"
         }
       ]
     },
@@ -7213,7 +7213,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "747b391e3317657ce94e01e015d99fc842bf294b",
           "git_mode": "100644",
-          "sha256": "4e67970ce0c3b64348239105308eebfcfb70f5cfee534f02d8fe8ed87ca80359"
+          "sha256": "e18b9aa5c4ab706635c8443d07ec004668ed559a4d15bba2eb3c73a237b86d3a"
         }
       ]
     },
@@ -7228,7 +7228,7 @@
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "4e99e4ea198160455688b6ac9d377cd8e169c606",
           "git_mode": "100644",
-          "sha256": "258f40aa0a78ad538fd2fcb1dfa977facce060ec71dd62eab15a2bbab93c724a"
+          "sha256": "78eebf9d70b7b4a652d41d2a3f19fbfcdc5d39efed257e6633f9a713f3c3cc3c"
         }
       ]
     },
@@ -7258,7 +7258,7 @@
           "path": "contracts/common/EtherPaymentFallback.sol",
           "git_object": "7fddb9a286a22c15e63a5a5dfa8e37543753acf9",
           "git_mode": "100644",
-          "sha256": "cdcdb3a2db27b4958450a2192b0f347adc83e894adcd653abc69445685101806"
+          "sha256": "61de41333c4c082ac5ba783b1ab3d869fd96c63c32331835d7733f6824d820c7"
         }
       ]
     },
@@ -7273,7 +7273,7 @@
           "path": "contracts/common/MasterCopy.sol",
           "git_object": "1fa27b3e5d35358997bb0994c0683890a0d2f6ea",
           "git_mode": "100644",
-          "sha256": "5dbbdfffa44644e8e93823153511deba5b2c1d2f630f6c209a9166ad267f9e3c"
+          "sha256": "d01b204cbeed20d5b7b290b6d56c4c39fb06689b658a4d5b45eec1d95e211374"
         }
       ]
     },
@@ -7348,7 +7348,7 @@
           "path": "contracts/interfaces/ERC1155TokenReceiver.sol",
           "git_object": "56c72cdff55c8087f4690b2a2c9093d4333b32ed",
           "git_mode": "100644",
-          "sha256": "c6a310ab19dbac1468d680612c64906d8506b7533e6912c0e32b8a45ef2a3cdf"
+          "sha256": "8b357254872714a0825667a38872ca4e892cb831166488b45321a82491ebdd36"
         }
       ]
     },
@@ -7408,7 +7408,7 @@
           "path": "contracts/libraries/CreateAndAddModules.sol",
           "git_object": "f0ca1d8a917a53027f3bd0ffcf6a29c3222b2467",
           "git_mode": "100644",
-          "sha256": "6dcb94512d98df6063fc7c06b5740c4a75eef25545b98a48185a0a984d8a1411"
+          "sha256": "827d3894daa466a03122d847930ba5d8d273d9d99b79a7845ef0101f01086e0a"
         }
       ]
     },
@@ -7453,7 +7453,7 @@
           "path": "contracts/modules/DailyLimitModule.sol",
           "git_object": "eb1945747a9fd0a1971cbdde8d0f556ca770e1e2",
           "git_mode": "100644",
-          "sha256": "b04990b3c4b440923e875824b35a5bf49e6d9ddaa88f48f367bb105a583adb51"
+          "sha256": "9baedc0f4b7ab8b31d0c9454ad8e411c6e095ba4e5e76da105ee5cc4e2bed919"
         }
       ]
     },
@@ -7468,7 +7468,7 @@
           "path": "contracts/modules/SocialRecoveryModule.sol",
           "git_object": "63f211b3cc2366853e627ddec83df9c3ff123c3c",
           "git_mode": "100644",
-          "sha256": "c4fac250cd74d44ff59e52f56192b99bc45d31c22b135808c95430fcea74e652"
+          "sha256": "a3c30ad742079f00ee79c86019ce5ee4b83ce4b53bfc20ef226997db253468dd"
         }
       ]
     },
@@ -7483,7 +7483,7 @@
           "path": "contracts/modules/StateChannelModule.sol",
           "git_object": "68a8e1bd02e4adaaf7f32c662fb1c1db87f42377",
           "git_mode": "100644",
-          "sha256": "938370214bb799abf3559da56eca08ab7c501ecc581b19c087709c6ba5d90c49"
+          "sha256": "ef2a36cf2d826d18a33da7f4bc2f381d52107d9a395a10ef3c400f089b5d3a0b"
         }
       ]
     },
@@ -7498,7 +7498,7 @@
           "path": "contracts/modules/WhitelistModule.sol",
           "git_object": "e1bbd17f22f2167fd9d8eed311f0ca448047f821",
           "git_mode": "100644",
-          "sha256": "9f9b8091dbaab5090ebd299c57199223925c022afcc0450ffd8d48730b3b6719"
+          "sha256": "a2fe46e0a4b9572cfd7075bce454b001c90ed4e678dc7796e0baf253413645fb"
         }
       ]
     },
@@ -7513,7 +7513,7 @@
           "path": "contracts/proxies/DelegateConstructorProxy.sol",
           "git_object": "fd7b006e294ee7e3cdce2480071893219783c93e",
           "git_mode": "100644",
-          "sha256": "cad2609d9113975e49f7fdd00fca6034d4d42184ef43cc0f317e7ed24e99cdc8"
+          "sha256": "ed01600cee5c9242577dbd8a2d85aba5625cd45e4e95f25c3fb902b383c2e996"
         }
       ]
     },
@@ -7528,7 +7528,7 @@
           "path": "contracts/proxies/PayingProxy.sol",
           "git_object": "0db92a558199a199325c259fef82e268e90b4d3b",
           "git_mode": "100644",
-          "sha256": "88cad47145efd65b08376b6aefd278456530b7b455d0f20cdfd3e60d8409067c"
+          "sha256": "c2b4b675273a60b1ca77e9bffa3ceafdd4652b8cc02ee42de8da090bdebad836"
         }
       ]
     },
@@ -7543,7 +7543,7 @@
           "path": "contracts/proxies/Proxy.sol",
           "git_object": "c5b6e39bc2b5209e91089f29b55e77304d03382c",
           "git_mode": "100644",
-          "sha256": "a6ea5800b423a3198286344aaa1515caa65ea04b200f4fb991c2e2db87dffb72"
+          "sha256": "c1db7f59db46969ab11fcb5471d615651f6cf50eda6f9e63dfeba54f3b53e487"
         }
       ]
     },
@@ -7558,7 +7558,7 @@
           "path": "contracts/proxies/ProxyFactory.sol",
           "git_object": "0f194e20a8d7a22e9f43795d04270a7784aa3b66",
           "git_mode": "100644",
-          "sha256": "5b07bd6968a79fb69bf5fe1ad5aa45e60e345cc21a428a20ca0ea864db5d994e"
+          "sha256": "486ab15940b550781d54112aed5b77685e7538200b6d81fa7632b0bce305b79d"
         }
       ]
     },
@@ -7573,7 +7573,7 @@
           "path": "contracts/GnosisSafe.sol",
           "git_object": "b3d56dc06b183257e1c7ecc615058d095d4b3207",
           "git_mode": "100644",
-          "sha256": "6e0bc6b60fc0ba0d72c3de3dc78f0cbac8cd2e05fb85d90fde165746aaec6cb8"
+          "sha256": "a807a7c66519bfb79883d75981d8a3ae0775be79d096fb281ff0ca865713b3de"
         }
       ]
     },
@@ -7588,7 +7588,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "c502233bbbb7848a76852f7aa8f8e94fde8e8d2a",
           "git_mode": "100644",
-          "sha256": "1759e26c38b39b7292b792f99f57ee63c1aa11608cedb81ff8a56d2601500268"
+          "sha256": "98b5bafc85075fa7e11c1033360945ece97dec78f4dba3622f5d8f85f6564e84"
         }
       ]
     },
@@ -7603,7 +7603,7 @@
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "83acfba601e53d017cf864a021f76847abdedfe9",
           "git_mode": "100644",
-          "sha256": "dcb84b555995f86a77c499cb57215560a133396414bb25752aed484d30bc5498"
+          "sha256": "cbc3a31aa14fe0d31cf4a51d5f63427c3229368062dd7723b0a1e2468d1a7266"
         }
       ]
     },
@@ -7618,7 +7618,7 @@
           "path": "contracts/common/MasterCopy.sol",
           "git_object": "a24f869544bdc3cfef4fd7df7d91f3f926f7e983",
           "git_mode": "100644",
-          "sha256": "d8c7ec3766c5e9b9e68ae14c1b2cdf4673e31e93681a521a40f5becbd1e3ffdb"
+          "sha256": "a4b67064d327fe4fb650c515ecf2ee6598ca299d92c45e34ebf1f2f9bfd96a1f"
         }
       ]
     },
@@ -7648,7 +7648,7 @@
           "path": "contracts/GnosisSafe.sol",
           "git_object": "35e47a6b54e8e657410bd0ca3bb500faf53a6f93",
           "git_mode": "100644",
-          "sha256": "e036dccb3f7124bd2e10cf1cc8c16391e5a6faf6528337255bc9389844484e8f"
+          "sha256": "59c45102334e15c80c4032e7299318bd3222f4efd89d392d8acbb691fe2815a0"
         },
         {
           "path": "contracts/GnosisSafeL2.sol",
@@ -7666,13 +7666,13 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "4b9ca31467ae14cebb26ee0b63cb36acf34f2271",
           "git_mode": "100644",
-          "sha256": "a9b2aa7f6b3f19cee8df8dfdaf5af11b267575fc021ac4bb2969fddb048c1b99"
+          "sha256": "9e8b2dd41aa096241551fda79ef5435d13598c028d655b17abfbb9a33bd7fd9e"
         },
         {
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "bd5a6eb42e7c3c6d352945f18bed48a7e5707231",
           "git_mode": "100644",
-          "sha256": "4cf23f983b02c5702fe81c159b93bf9bb4f3ab811001cb5229375f0f77436ba4"
+          "sha256": "b1afbacc021b813d1c877c09d807fd34d105f5a47c3572316fb500b0487fbeb5"
         },
         {
           "path": "contracts/base/GuardManager.sol",
@@ -7684,13 +7684,13 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "e6a280a1067edfedc861ef2087a27d2460219bbe",
           "git_mode": "100644",
-          "sha256": "8495d34e0900a546a8f7834e8f7aad6bb9da135c59ff99db04b297d74ac4966b"
+          "sha256": "7401467dce1fb28cb049690d93276b1aac38820fec72d74a0936a9f264fd920c"
         },
         {
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "85671bb7ad016674d0b8adcc6d6e03790cffb980",
           "git_mode": "100644",
-          "sha256": "8edba91ef508af48428b1049488928dc7940e27ec1141c8269c238213e117f40"
+          "sha256": "703eebd24008b4657eef7d47d0b793786a2b6ddec9559aa987726f6173452789"
         },
         {
           "path": "contracts/common/Enum.sol",
@@ -7708,7 +7708,7 @@
           "path": "contracts/common/SecuredTokenTransfer.sol",
           "git_object": "dec383f51700711d301b2074cb8d3392c0a9d36f",
           "git_mode": "100644",
-          "sha256": "90951dbf60c3215b56a8315137d5c5b7cf5a2d925c0076d4159333b55242f63e"
+          "sha256": "c5f92b6b51955d4092e47c91e03d7f8cbbc526a4e9dfc78bc64e3505d65a80d6"
         },
         {
           "path": "contracts/common/SelfAuthorized.sol",
@@ -7750,13 +7750,13 @@
           "path": "contracts/handler/CompatibilityFallbackHandler.sol",
           "git_object": "7f2fd30d136042b7f5bd2b705551d8df21bfb369",
           "git_mode": "100644",
-          "sha256": "51ae418a09b0a7a56ab169f884e87261dd9a8bf42e311dc2acc74669804bca97"
+          "sha256": "da172963d14ef666726667832cd19bdd8032cd276499ca8d354055d499f0ce3b"
         },
         {
           "path": "contracts/handler/DefaultCallbackHandler.sol",
           "git_object": "f48883f83046e0b35de523b93df339da7f65c96c",
           "git_mode": "100644",
-          "sha256": "a2475e2363d1905abda1890091044378c532df61736a2373b565f4b9c49e63dd"
+          "sha256": "1305bd201fded6d47ee07dff179d58d8e0cbd5875b07545cef3ccb2f9b9dc291"
         },
         {
           "path": "contracts/handler/HandlerContext.sol",
@@ -7768,7 +7768,7 @@
           "path": "contracts/interfaces/ERC1155TokenReceiver.sol",
           "git_object": "70de0f6c78e85bfb7e22a38d86ef8821ee64e24e",
           "git_mode": "100644",
-          "sha256": "6bb5688ceefefe8519c3a892700e2a0cf4ed9f2db0ea7f40571191b73cc658f9"
+          "sha256": "a12cf4ba879fa51b78f2cbd67d95a4a067a9f3e741d401d0a8916b3b3c14259b"
         },
         {
           "path": "contracts/interfaces/ERC721TokenReceiver.sol",
@@ -7816,37 +7816,37 @@
           "path": "contracts/libraries/MultiSend.sol",
           "git_object": "b3b5af59fc4f698f0f3d2708c7c9ae8842370a6d",
           "git_mode": "100644",
-          "sha256": "1f24596ce4aeb2c1e455f90d809d652d7a6c97d4abd6fd14d58d8a84619b932a"
+          "sha256": "bccc301a69ca25265635cfd0b6554c2126a5eaffa3e71d79b36e622eed34adc4"
         },
         {
           "path": "contracts/libraries/MultiSendCallOnly.sol",
           "git_object": "0f7c5f9516d9752d674e5b76b8c021df1656af66",
           "git_mode": "100644",
-          "sha256": "651b2b4e070fa8cbc216a2ec9a0625965e2b3beffbe26012e90aaaca37db04cb"
+          "sha256": "b47db277dbd5c0683fb82f2947119e7d79129aa61c7e6f01181f890102d5f347"
         },
         {
           "path": "contracts/proxies/GnosisSafeProxy.sol",
           "git_object": "2106e59e51b9bf09c0285647e094486b4f10059a",
           "git_mode": "100644",
-          "sha256": "d5b9cbaa42efd6729a72e2499f43709a22bc196c7e2d2bdb3239c325fec9c6e4"
+          "sha256": "13a8cd723b5a4fa5585f04d1cda2d46c6b2b66e15769ba3c14852c59d3ab5a8d"
         },
         {
           "path": "contracts/proxies/GnosisSafeProxyFactory.sol",
           "git_object": "b30cf2ae3d64b19484684cc9af885d44b0f3cf4f",
           "git_mode": "100644",
-          "sha256": "a0cf2f835a740419e8f411e41657f985209c42278b66481d80b2508bd63d0213"
+          "sha256": "21df6d31f933dc7e30744ebfbe5d526c037a1ff445102a17173a85b340252ad0"
         },
         {
           "path": "contracts/proxies/IProxyCreationCallback.sol",
           "git_object": "6d8bd2bd364412eace2865b7398b915c46d8c59d",
           "git_mode": "100644",
-          "sha256": "6360214684a225240af9480861a5cc618b9610322cc82f45eaaa5e0f11e04f95"
+          "sha256": "22cf490c042cc1734f2ad999fef27e16ae2190737eec7539394ba7e2a0a90308"
         },
         {
           "path": "contracts/test/ERC1155Token.sol",
           "git_object": "6400ce5462bbcf67c325fac6f8448ab4626a5675",
           "git_mode": "100644",
-          "sha256": "3988bd1082c52597f75bfe0db4e4891f342f35a6ae6bd6cd30db8e01a1295ae6"
+          "sha256": "8b8e70f485ae80bff70d5b7d1d41c78599679eef536721cf85af398435ab90ed"
         },
         {
           "path": "contracts/test/ERC20Token.sol",
@@ -7864,7 +7864,7 @@
           "path": "contracts/test/Token.sol",
           "git_object": "b10595ba643324c25ea9db2bf452798da4ffd66e",
           "git_mode": "100644",
-          "sha256": "a13e0e3fcf65d88b146607067137b280bf73fc0cfd52c0a35bcff8dd64f0d011"
+          "sha256": "8bd3cf2ed1ab5548c2c611abb72274243d251474e302ce4d7d5e3103c621d289"
         }
       ]
     },
@@ -7879,13 +7879,13 @@
           "path": "contracts/Safe.sol",
           "git_object": "23f78c47d277d69804efb7211ecec4474046b712",
           "git_mode": "100644",
-          "sha256": "edc1626bc18dddabe4e112ddfbbd606c390c5c82e0b95df0721309e8378dfe5d"
+          "sha256": "b1cac9b978af7c7a4884c4c358ab65d1781442de94059b07610fb657151f9b87"
         },
         {
           "path": "contracts/SafeL2.sol",
           "git_object": "44c303a3a087aa6f7b61e21864c959130d306714",
           "git_mode": "100644",
-          "sha256": "999b9caa5b557b69ee8deaa63f9b6f6fbd473bde515db0f7729ebfca4fc0fddf"
+          "sha256": "20d5fd0e5fa2841afc7c8125dd994380a2f90976705074899ccffc5b1f8f34ca"
         },
         {
           "path": "contracts/accessors/SimulateTxAccessor.sol",
@@ -7897,31 +7897,31 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "08fa97faae974b5e690da9f92a3de3a028b03636",
           "git_mode": "100644",
-          "sha256": "444c26d4da30703b0a76db618696d88bb3002415f9ea98eca5bc768ffeb75c7e"
+          "sha256": "b2e980ae3737b499a4f69c4a970e2f87b017b63762848689877040e7910f0a44"
         },
         {
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "4fabedbb71e0ef316404d865557c9987e8a8c9c2",
           "git_mode": "100644",
-          "sha256": "8ecd338b1148a871b6df92af131bd44f35c4758315712841fed79bdeaf590ddd"
+          "sha256": "a7b0f385069c2b529f1a1d8255e8ddfceb511f93ee1a4416f7e7ad099fd3edc9"
         },
         {
           "path": "contracts/base/GuardManager.sol",
           "git_object": "908d6e42571b2487f32707f89cd629253b3ae073",
           "git_mode": "100644",
-          "sha256": "fbeee5fe5303677d430442dade9d6b3e8c95fd8c7af7cbce2a3145899f28130d"
+          "sha256": "5a48951f4861895dcec2fa52d9a5d89124707cb64df2f0d8d4b744bc3c4e42d8"
         },
         {
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "2abadb324cf765ab3777151ca928fe2ff057b957",
           "git_mode": "100644",
-          "sha256": "4b986469e8cfea8e05e2ac0c94937c68ae0dd81e77739b220cfe87cb39accf8b"
+          "sha256": "147d7a75610aeab071521edc1b4d4eec9b80c389f0ba851324258d7c159f024e"
         },
         {
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "671909fb1aa213bafcc5a85e651c6fe3e7913f10",
           "git_mode": "100644",
-          "sha256": "db6395cc63df7c090c9217587fb4da9846fcdea6a60efdef3741d01c7f1c4269"
+          "sha256": "857e0460d230a1f35fff50b2c0d1a0dcc83148a23291de119c38204a9ad50b1f"
         },
         {
           "path": "contracts/common/NativeCurrencyPaymentFallback.sol",
@@ -7933,7 +7933,7 @@
           "path": "contracts/common/SecuredTokenTransfer.sol",
           "git_object": "382bcb0596fa278ea3182fd04928a6afac8c9e44",
           "git_mode": "100644",
-          "sha256": "863ec2a670bc2124d20c724430e8031316ce2f713963384736beb88dff3174bf"
+          "sha256": "9386ee8cbd9107eaf93e85121022d7656037680d183e862e26536504a33d2602"
         },
         {
           "path": "contracts/common/SelfAuthorized.sol",
@@ -7963,7 +7963,7 @@
           "path": "contracts/examples/guards/BaseGuard.sol",
           "git_object": "479128a1295c81336f945bb1e2a7b8142879b5fb",
           "git_mode": "100644",
-          "sha256": "2433b4454e4ca7133fefaeb19b816921ba490ad75aa0c4c87fa5d8d92df43782"
+          "sha256": "70abb28849768ab98fd84f21fed861ad4c7f09c4d5b113d3aae15627e6446b6e"
         },
         {
           "path": "contracts/examples/guards/DebugTransactionGuard.sol",
@@ -7993,7 +7993,7 @@
           "path": "contracts/examples/libraries/Migrate_1_3_0_to_1_2_0.sol",
           "git_object": "4fac4f3e74901dded0e047b8d49a11eb4c7612d3",
           "git_mode": "100644",
-          "sha256": "68d7677122f73bd383e7bbbe20a5b3d0424873eb0eb959de86018b1c77692ca9"
+          "sha256": "5d205384555a14c004de5ed9b8513bd3987bdfe6e0805e5971b0220551efe5e9"
         },
         {
           "path": "contracts/external/SafeMath.sol",
@@ -8005,13 +8005,13 @@
           "path": "contracts/handler/CompatibilityFallbackHandler.sol",
           "git_object": "275797d0ea9c615329e28fb59d26aa1a69a967e5",
           "git_mode": "100644",
-          "sha256": "8e7780aa00da04821db08fcf3324be0fbcd17055a8688d5533624eaed8488be4"
+          "sha256": "986f2d93d35a24ba68d7ce83bd70ea77f8f9dd9adaf02116921ef05ee44d905e"
         },
         {
           "path": "contracts/handler/ExtensibleFallbackHandler.sol",
           "git_object": "694474c487c1dd2b9c51e1b16ffc4b07402f54fa",
           "git_mode": "100644",
-          "sha256": "68892970a13576450386551cc12dbe6bee1049d67c59d5dfc65b4496801291ae"
+          "sha256": "05374d479c6915f63378ff78c1d48fb6fcf9dd57f99e5fd231c363a6544c62af"
         },
         {
           "path": "contracts/handler/HandlerContext.sol",
@@ -8023,7 +8023,7 @@
           "path": "contracts/handler/TokenCallbackHandler.sol",
           "git_object": "9f6dc8574ba2991db08e2d1d6fa44b80e1f71e34",
           "git_mode": "100644",
-          "sha256": "7abec9a07b7c46f65851152afd7b5f19fd90a948da07eaf003ced36725f4c461"
+          "sha256": "fcb02056b2560df87bed978cb24c167edf65a096673bff5a7f7960e7b2abf6eb"
         },
         {
           "path": "contracts/handler/extensible/ERC165Handler.sol",
@@ -8053,7 +8053,7 @@
           "path": "contracts/handler/extensible/SignatureVerifierMuxer.sol",
           "git_object": "69d4d52e1296c2d2fa9024233b925e6b1fd468fa",
           "git_mode": "100644",
-          "sha256": "517b6a5e16b7322f9b7176c61a4b018b61b4d6e1a6ff11710bf38213ad0889ab"
+          "sha256": "7dfb98a1b25ae3630e0ba23c1ed76ea5be3c0dbcc40555f09077eb091f4c2fc7"
         },
         {
           "path": "contracts/handler/extensible/TokenCallbacks.sol",
@@ -8101,7 +8101,7 @@
           "path": "contracts/interfaces/IModuleManager.sol",
           "git_object": "a28b9bde695c11973d6789469e00a355dc696ebd",
           "git_mode": "100644",
-          "sha256": "b2a6a66ddbbda21ed2203bab2f008233e7f49ecaaa2904fe9a5b88eb79d0ffc2"
+          "sha256": "89b3d64d79620634be0dbbc9765e0fff80deb6769f79e43bfc160952d6a1eb01"
         },
         {
           "path": "contracts/interfaces/INativeCurrencyPaymentFallback.sol",
@@ -8161,13 +8161,13 @@
           "path": "contracts/libraries/MultiSend.sol",
           "git_object": "399148a4eeb6de709932a0047b9c41964d007e38",
           "git_mode": "100644",
-          "sha256": "481c8b2a1ee5047371fe45f4c40fc98b1e9c86a83aea3dd1d9926407b9e93dda"
+          "sha256": "af4a5fe18778d9c0ae8ddee9f56299da14b8ab185dd54e8e51079276b0cab2f0"
         },
         {
           "path": "contracts/libraries/MultiSendCallOnly.sol",
           "git_object": "a7a3816c717de11d18a818eb35e000c9ed0b1df2",
           "git_mode": "100644",
-          "sha256": "67d837c2d27fec88a1453a10c5d2e65f9c82950002d4b04a66508d43db0ff13d"
+          "sha256": "f502ab6c37870f82a624d62927ee93441ffa53acc5ed168a3936ab0c861d32e0"
         },
         {
           "path": "contracts/libraries/SafeMigration.sol",
@@ -8203,7 +8203,7 @@
           "path": "contracts/proxies/SafeProxy.sol",
           "git_object": "72f02c6362154a2b220e27a9678915b081950caa",
           "git_mode": "100644",
-          "sha256": "f8c2bd2bee4cc9b0c3dc25e8aea8101f82e59252d43f537c04280783dbc4f02e"
+          "sha256": "1bb576fcb7369de7a7631e8a5d93508b137c592ada55522495aa8ca042090624"
         },
         {
           "path": "contracts/proxies/SafeProxyFactory.sol",
@@ -8290,7 +8290,7 @@
           "path": "contracts/GnosisSafe.sol",
           "git_object": "22af5cc9e7a7e27befb65a79f6b6853cee58abc2",
           "git_mode": "100644",
-          "sha256": "0fe7b329b72299aac3f5ae9cf58f7f6c102f58ab29e214fb77b29420fe8ebef9"
+          "sha256": "e6162a7e80b14b26b10c9769f78eceba667835dab76b328c0822ec256def806d"
         }
       ]
     },
@@ -8305,7 +8305,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "ba8668d900f2e150707f334f22cf4bbc2e859270",
           "git_mode": "100644",
-          "sha256": "fc48467ae557ff5e6299b892da3d2a06d533d5865c0ff8c8366fa7c093b82b39"
+          "sha256": "9e3645d6b9d9baab3e3fb94ee5bda07fd57b9fc60d8d41899d1e7a371b711655"
         }
       ]
     },
@@ -8320,7 +8320,7 @@
           "path": "contracts/GnosisSafe.sol",
           "git_object": "f51a10da12b9ef8b71c9b11f812964e69b775a10",
           "git_mode": "100644",
-          "sha256": "5792e603493d3cbb508028032508a020f8beafa3be108b9477eda1929983c4e6"
+          "sha256": "f330af4572e6b1d8bf09d91c07ccf16fb8beafc740b00f5519ea8b688b13828e"
         }
       ]
     },
@@ -8365,7 +8365,7 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "4b9ca31467ae14cebb26ee0b63cb36acf34f2271",
           "git_mode": "100644",
-          "sha256": "a9b2aa7f6b3f19cee8df8dfdaf5af11b267575fc021ac4bb2969fddb048c1b99"
+          "sha256": "9e8b2dd41aa096241551fda79ef5435d13598c028d655b17abfbb9a33bd7fd9e"
         }
       ]
     },
@@ -8380,7 +8380,7 @@
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "03cc7e9b0343203e08ccb783596b6ecf86ccbf3e",
           "git_mode": "100644",
-          "sha256": "43cf079279860e824fad7f36d86f21b5224097e156e002e21b4b932206ac467d"
+          "sha256": "0fa6fed31857079dc09a61f60fe5518c96b3c8ee705904fe014d68d1026c3e1e"
         }
       ]
     },
@@ -8395,7 +8395,7 @@
           "path": "contracts/base/GuardManager.sol",
           "git_object": "bfaeee29b0b3e1e4fa51e0908c5afaa13e0ee1c8",
           "git_mode": "100644",
-          "sha256": "693a07de8670308b98db8e60cce324a10e4e3cc6af6658563d331b68708c3ffb"
+          "sha256": "30bdb9512f4304f815e923123d14c4cd1766c8a183ee12c4b9773c72c2c2ed25"
         }
       ]
     },
@@ -8410,7 +8410,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "e6a280a1067edfedc861ef2087a27d2460219bbe",
           "git_mode": "100644",
-          "sha256": "8495d34e0900a546a8f7834e8f7aad6bb9da135c59ff99db04b297d74ac4966b"
+          "sha256": "7401467dce1fb28cb049690d93276b1aac38820fec72d74a0936a9f264fd920c"
         }
       ]
     },
@@ -8425,7 +8425,7 @@
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "5fd783673c9d4e393dd64b6db8a455583c8c68f6",
           "git_mode": "100644",
-          "sha256": "cbfc05f1e436eb413043125e1a95dd34ebed581978d6dd83e89f06a706ab08f8"
+          "sha256": "78f3ba0531c06adba0db9d924040690e33ffe74efd5714f601012258dfc4fcab"
         }
       ]
     },
@@ -8470,7 +8470,7 @@
           "path": "contracts/common/SecuredTokenTransfer.sol",
           "git_object": "e26b152a5933b76b80dc96b6db1448365e151c19",
           "git_mode": "100644",
-          "sha256": "55aac50aa0942e00cf55b49af69e91cd5eb7730de32088945e6fa30ab9f0c8a9"
+          "sha256": "132e1222d4844569be50436e65de94413242a1270d0dedb48d907910c0fdf89d"
         }
       ]
     },
@@ -8560,7 +8560,7 @@
           "path": "contracts/handler/CompatibilityFallbackHandler.sol",
           "git_object": "574fdff3f1733f1438a0fde66747d470e6bb6e77",
           "git_mode": "100644",
-          "sha256": "32aff54b202eba24b96acb6324b16d98c4f7550fe7f44e426c583c09de0490f7"
+          "sha256": "2d9394604f25375b2222fd71e5b52810b56cd148d7431ecdf3a218da70aad004"
         }
       ]
     },
@@ -8575,7 +8575,7 @@
           "path": "contracts/handler/DefaultCallbackHandler.sol",
           "git_object": "f48883f83046e0b35de523b93df339da7f65c96c",
           "git_mode": "100644",
-          "sha256": "a2475e2363d1905abda1890091044378c532df61736a2373b565f4b9c49e63dd"
+          "sha256": "1305bd201fded6d47ee07dff179d58d8e0cbd5875b07545cef3ccb2f9b9dc291"
         }
       ]
     },
@@ -8605,7 +8605,7 @@
           "path": "contracts/interfaces/ERC1155TokenReceiver.sol",
           "git_object": "70de0f6c78e85bfb7e22a38d86ef8821ee64e24e",
           "git_mode": "100644",
-          "sha256": "6bb5688ceefefe8519c3a892700e2a0cf4ed9f2db0ea7f40571191b73cc658f9"
+          "sha256": "a12cf4ba879fa51b78f2cbd67d95a4a067a9f3e741d401d0a8916b3b3c14259b"
         }
       ]
     },
@@ -8725,7 +8725,7 @@
           "path": "contracts/libraries/MultiSend.sol",
           "git_object": "ffa8b06197e664cd7d41d8d958b0c981c9d19286",
           "git_mode": "100644",
-          "sha256": "932d755b888d90670a93c3d1acbfd31e5696da177a95a8caa8d6789a72615e4b"
+          "sha256": "4e187d9a6f7e18b4d9406b8aced794f126e3701efb5e1671ff9cd677a12605ae"
         }
       ]
     },
@@ -8740,7 +8740,7 @@
           "path": "contracts/libraries/MultiSendCallOnly.sol",
           "git_object": "0f7c5f9516d9752d674e5b76b8c021df1656af66",
           "git_mode": "100644",
-          "sha256": "651b2b4e070fa8cbc216a2ec9a0625965e2b3beffbe26012e90aaaca37db04cb"
+          "sha256": "b47db277dbd5c0683fb82f2947119e7d79129aa61c7e6f01181f890102d5f347"
         }
       ]
     },
@@ -8770,7 +8770,7 @@
           "path": "contracts/proxies/GnosisSafeProxy.sol",
           "git_object": "2106e59e51b9bf09c0285647e094486b4f10059a",
           "git_mode": "100644",
-          "sha256": "d5b9cbaa42efd6729a72e2499f43709a22bc196c7e2d2bdb3239c325fec9c6e4"
+          "sha256": "13a8cd723b5a4fa5585f04d1cda2d46c6b2b66e15769ba3c14852c59d3ab5a8d"
         }
       ]
     },
@@ -8785,7 +8785,7 @@
           "path": "contracts/proxies/GnosisSafeProxyFactory.sol",
           "git_object": "c13f4139c67304c11a4fd653ac74fee101085d0c",
           "git_mode": "100644",
-          "sha256": "337099cf241b5a93d8bc8fbc13b26364e7527db02c596d99a58ee6174deead7d"
+          "sha256": "36ed33df84534613fe4911ed4048aa492631a55428974076d14f46bee613ce0c"
         }
       ]
     },
@@ -8800,7 +8800,7 @@
           "path": "contracts/proxies/IProxyCreationCallback.sol",
           "git_object": "6d8bd2bd364412eace2865b7398b915c46d8c59d",
           "git_mode": "100644",
-          "sha256": "6360214684a225240af9480861a5cc618b9610322cc82f45eaaa5e0f11e04f95"
+          "sha256": "22cf490c042cc1734f2ad999fef27e16ae2190737eec7539394ba7e2a0a90308"
         }
       ]
     },
@@ -8815,7 +8815,7 @@
           "path": "contracts/GnosisSafe.sol",
           "git_object": "23bd3ce16f84d90d55cf34903d8f13a0d4f14959",
           "git_mode": "100644",
-          "sha256": "06c2fe764261e8d1cdb5daffedf187c25438214f7f13ba85752b27eea7fb10d2"
+          "sha256": "c460b7502fe788540d2b21dad0c3fedaba713cac9fffed8f04608f624f5a209e"
         }
       ]
     },
@@ -8830,7 +8830,7 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "383408607792b1e1362fd5f6114602a15ba6c51f",
           "git_mode": "100644",
-          "sha256": "b8465b6c08baf1135bfc5cee605b262786578e9474d0cd6101ec3352340932ff"
+          "sha256": "4588236f1b2d79175ad8fa00869b6c369dfd155bbb8c7984d5f7da2109e82d2f"
         }
       ]
     },
@@ -8845,7 +8845,7 @@
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "ea9b1024bfaa931bc8f789ca446cc374b4d6b248",
           "git_mode": "100644",
-          "sha256": "5217267df9d85e22ed8731cadb53b2e433f03327395b6fe552210a89e7d51286"
+          "sha256": "b9a00da08aae9df2a6dfe9f56c60b41db1de3e18f20f2e038f008d4b35c824df"
         }
       ]
     },
@@ -8860,7 +8860,7 @@
           "path": "contracts/base/Module.sol",
           "git_object": "298fc41ca3a5f36d4d271b80a6fbf8db09f4fb53",
           "git_mode": "100644",
-          "sha256": "a4ae8e6b6fd0514ae1254a304d8048e471e0c9e0b6e1dfaa28f418515fb45c23"
+          "sha256": "5531d5151f9a8b839d71ec9308a8334aeca5d17002f9c081ff0a7b302e21f07c"
         }
       ]
     },
@@ -8875,7 +8875,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "826bb8be4310c04f969355b9a75e82f01d543142",
           "git_mode": "100644",
-          "sha256": "6715339362f7d40e1cc651dc801c10b8c52513f878cc2b28ff1d213b7d8479d3"
+          "sha256": "7540776d752d28470a42671dee1c376fa566121317cde364e5a9f2d017604e28"
         }
       ]
     },
@@ -8890,7 +8890,7 @@
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "0bc8f5501459c1da9d573e215b6bbb9cda8989d0",
           "git_mode": "100644",
-          "sha256": "d5cb5386e61dfb44d18ab67ec033e905c058bb33e95ff21c3c42e528f1dcc76f"
+          "sha256": "75836a9859d5d73ff3859c31cba2fab840ad1c499aa28c16fc47e5c8548c05b2"
         }
       ]
     },
@@ -8920,7 +8920,7 @@
           "path": "contracts/common/EtherPaymentFallback.sol",
           "git_object": "7fddb9a286a22c15e63a5a5dfa8e37543753acf9",
           "git_mode": "100644",
-          "sha256": "cdcdb3a2db27b4958450a2192b0f347adc83e894adcd653abc69445685101806"
+          "sha256": "61de41333c4c082ac5ba783b1ab3d869fd96c63c32331835d7733f6824d820c7"
         }
       ]
     },
@@ -8935,7 +8935,7 @@
           "path": "contracts/common/MasterCopy.sol",
           "git_object": "a0215887f530580b40e483da5f5f476f76010ae7",
           "git_mode": "100644",
-          "sha256": "38001df38a1c3263131d3159fd50138e76d1d25886445073832141f979073f02"
+          "sha256": "8ab4a9d8641ab540e79a608c28a19050c8a557358089656ef15ef86db1705abb"
         }
       ]
     },
@@ -9010,7 +9010,7 @@
           "path": "contracts/interfaces/ERC1155TokenReceiver.sol",
           "git_object": "56c72cdff55c8087f4690b2a2c9093d4333b32ed",
           "git_mode": "100644",
-          "sha256": "c6a310ab19dbac1468d680612c64906d8506b7533e6912c0e32b8a45ef2a3cdf"
+          "sha256": "8b357254872714a0825667a38872ca4e892cb831166488b45321a82491ebdd36"
         }
       ]
     },
@@ -9070,7 +9070,7 @@
           "path": "contracts/libraries/CreateAndAddModules.sol",
           "git_object": "f0ca1d8a917a53027f3bd0ffcf6a29c3222b2467",
           "git_mode": "100644",
-          "sha256": "6dcb94512d98df6063fc7c06b5740c4a75eef25545b98a48185a0a984d8a1411"
+          "sha256": "827d3894daa466a03122d847930ba5d8d273d9d99b79a7845ef0101f01086e0a"
         }
       ]
     },
@@ -9115,7 +9115,7 @@
           "path": "contracts/modules/DailyLimitModule.sol",
           "git_object": "eb1945747a9fd0a1971cbdde8d0f556ca770e1e2",
           "git_mode": "100644",
-          "sha256": "b04990b3c4b440923e875824b35a5bf49e6d9ddaa88f48f367bb105a583adb51"
+          "sha256": "9baedc0f4b7ab8b31d0c9454ad8e411c6e095ba4e5e76da105ee5cc4e2bed919"
         }
       ]
     },
@@ -9130,7 +9130,7 @@
           "path": "contracts/modules/SocialRecoveryModule.sol",
           "git_object": "63f211b3cc2366853e627ddec83df9c3ff123c3c",
           "git_mode": "100644",
-          "sha256": "c4fac250cd74d44ff59e52f56192b99bc45d31c22b135808c95430fcea74e652"
+          "sha256": "a3c30ad742079f00ee79c86019ce5ee4b83ce4b53bfc20ef226997db253468dd"
         }
       ]
     },
@@ -9145,7 +9145,7 @@
           "path": "contracts/modules/StateChannelModule.sol",
           "git_object": "68a8e1bd02e4adaaf7f32c662fb1c1db87f42377",
           "git_mode": "100644",
-          "sha256": "938370214bb799abf3559da56eca08ab7c501ecc581b19c087709c6ba5d90c49"
+          "sha256": "ef2a36cf2d826d18a33da7f4bc2f381d52107d9a395a10ef3c400f089b5d3a0b"
         }
       ]
     },
@@ -9160,7 +9160,7 @@
           "path": "contracts/modules/WhitelistModule.sol",
           "git_object": "e1bbd17f22f2167fd9d8eed311f0ca448047f821",
           "git_mode": "100644",
-          "sha256": "9f9b8091dbaab5090ebd299c57199223925c022afcc0450ffd8d48730b3b6719"
+          "sha256": "a2fe46e0a4b9572cfd7075bce454b001c90ed4e678dc7796e0baf253413645fb"
         }
       ]
     },
@@ -9175,7 +9175,7 @@
           "path": "contracts/proxies/DelegateConstructorProxy.sol",
           "git_object": "fd7b006e294ee7e3cdce2480071893219783c93e",
           "git_mode": "100644",
-          "sha256": "cad2609d9113975e49f7fdd00fca6034d4d42184ef43cc0f317e7ed24e99cdc8"
+          "sha256": "ed01600cee5c9242577dbd8a2d85aba5625cd45e4e95f25c3fb902b383c2e996"
         }
       ]
     },
@@ -9190,7 +9190,7 @@
           "path": "contracts/proxies/PayingProxy.sol",
           "git_object": "0db92a558199a199325c259fef82e268e90b4d3b",
           "git_mode": "100644",
-          "sha256": "88cad47145efd65b08376b6aefd278456530b7b455d0f20cdfd3e60d8409067c"
+          "sha256": "c2b4b675273a60b1ca77e9bffa3ceafdd4652b8cc02ee42de8da090bdebad836"
         }
       ]
     },
@@ -9205,7 +9205,7 @@
           "path": "contracts/proxies/Proxy.sol",
           "git_object": "c5b6e39bc2b5209e91089f29b55e77304d03382c",
           "git_mode": "100644",
-          "sha256": "a6ea5800b423a3198286344aaa1515caa65ea04b200f4fb991c2e2db87dffb72"
+          "sha256": "c1db7f59db46969ab11fcb5471d615651f6cf50eda6f9e63dfeba54f3b53e487"
         }
       ]
     },
@@ -9220,7 +9220,7 @@
           "path": "contracts/proxies/ProxyFactory.sol",
           "git_object": "171b3db5a89b6dd59543a6749eab49f368bd5041",
           "git_mode": "100644",
-          "sha256": "162a120682c7a300b95d42042fba5988129c40eea31a7b209019a402b135abd6"
+          "sha256": "75354a32873f79816332b12332507b2b0bf69afef546aca90e4c601adbd5a6c7"
         }
       ]
     },
@@ -9235,7 +9235,7 @@
           "path": "contracts/Safe.sol",
           "git_object": "241cfc4fdcd4dfafbe7029a068665231af8d94aa",
           "git_mode": "100644",
-          "sha256": "0dcfad67c2ef7ed0bb2da46d58e6f1399b4ec9c221935dc12f168d39fec56b71"
+          "sha256": "5bdb0314d6191964b210634f0cf235741ad2fabc5ad204957b9d4c3e2d5d3522"
         }
       ]
     },
@@ -9250,7 +9250,7 @@
           "path": "contracts/SafeL2.sol",
           "git_object": "44c303a3a087aa6f7b61e21864c959130d306714",
           "git_mode": "100644",
-          "sha256": "999b9caa5b557b69ee8deaa63f9b6f6fbd473bde515db0f7729ebfca4fc0fddf"
+          "sha256": "20d5fd0e5fa2841afc7c8125dd994380a2f90976705074899ccffc5b1f8f34ca"
         }
       ]
     },
@@ -9280,7 +9280,7 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "08fa97faae974b5e690da9f92a3de3a028b03636",
           "git_mode": "100644",
-          "sha256": "444c26d4da30703b0a76db618696d88bb3002415f9ea98eca5bc768ffeb75c7e"
+          "sha256": "b2e980ae3737b499a4f69c4a970e2f87b017b63762848689877040e7910f0a44"
         }
       ]
     },
@@ -9295,7 +9295,7 @@
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "b754c005c131baaead146c3974fee5aabb1aa498",
           "git_mode": "100644",
-          "sha256": "eeccab8ebb7d3d9d36a439a4ff9664f68d28fd3d761ba63302e81aed19a1b577"
+          "sha256": "de7a668fd081ed797a2fcc6fd9d8fb8b322ca7926c5a05742480bc773d72461b"
         }
       ]
     },
@@ -9310,7 +9310,7 @@
           "path": "contracts/base/GuardManager.sol",
           "git_object": "908d6e42571b2487f32707f89cd629253b3ae073",
           "git_mode": "100644",
-          "sha256": "fbeee5fe5303677d430442dade9d6b3e8c95fd8c7af7cbce2a3145899f28130d"
+          "sha256": "5a48951f4861895dcec2fa52d9a5d89124707cb64df2f0d8d4b744bc3c4e42d8"
         }
       ]
     },
@@ -9325,7 +9325,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "b3985be85c04cd5569597ff5bb6c7df75e296e51",
           "git_mode": "100644",
-          "sha256": "30d13da96a334692e3d2b6f4d22a1d865bf12329f9b8607213675ab4f95e8b0f"
+          "sha256": "80109c6017c291c7f5d9432a32414ab0a1c75ae0b7b5b6aa0edb6b2ef2e53fc8"
         }
       ]
     },
@@ -9340,7 +9340,7 @@
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "a74493b4016cecd8046643889ecb85398917f38e",
           "git_mode": "100644",
-          "sha256": "318fbf54b4279d162bc7d3e7fa9112cbea6250de6cb3cebecdbc69b603a0d891"
+          "sha256": "8c8f97bb9ad34d68fbd2d67734934c21931e64c75280e9a1ca55546f206ed885"
         }
       ]
     },
@@ -9370,7 +9370,7 @@
           "path": "contracts/common/SecuredTokenTransfer.sol",
           "git_object": "359eb231a1864999f3618524bdf57c2c09e1a44f",
           "git_mode": "100644",
-          "sha256": "cb5aa00f25f30e302f4a448e5258bb0224812afea9fcbabb0407028c06fcd7a3"
+          "sha256": "95598d725a811f85cd48aa457cfb5d934fd0f24a7a957691b05d537386276e6d"
         }
       ]
     },
@@ -9460,7 +9460,7 @@
           "path": "contracts/handler/CompatibilityFallbackHandler.sol",
           "git_object": "3b90f68a9fc8a717d3e0ce872816ede1e79702ae",
           "git_mode": "100644",
-          "sha256": "1a6390aaee9e22540bf8443591d2e9bb080ea4e931b5c18235432dabb9122808"
+          "sha256": "557e316b8b6608cb2958e417c83ae83ef448970af38317c9ff7f7caa569c99c4"
         }
       ]
     },
@@ -9475,7 +9475,7 @@
           "path": "contracts/handler/ExtensibleFallbackHandler.sol",
           "git_object": "7843af4b2db7163d12eaefaf6eb4e79dba74a2be",
           "git_mode": "100644",
-          "sha256": "3a265a6c4d90ddb329eaf76b7af47031ddb0e21772b8e5528994daba46d54169"
+          "sha256": "5612ca7155141ea87fa4dfe9e27666fce58e4e3ff3c5a5b7962151a3abe7ff01"
         }
       ]
     },
@@ -9505,7 +9505,7 @@
           "path": "contracts/handler/TokenCallbackHandler.sol",
           "git_object": "4373d24484157e40fadf011eb7e37ec55aebcb4d",
           "git_mode": "100644",
-          "sha256": "faef77c12bba5b4f65bf850af016e570b68d656a0af7089e9a265a37a657567a"
+          "sha256": "9a0b74da28ecd8b7219544226ff3a9682a15e27597e1aa2ec2c1cec9f6eb8d2f"
         }
       ]
     },
@@ -9580,7 +9580,7 @@
           "path": "contracts/handler/extensible/SignatureVerifierMuxer.sol",
           "git_object": "c93efb45f152b331e5c7717b4adbd47dc8f2c4c6",
           "git_mode": "100644",
-          "sha256": "bdde6a1a5ae5dda71b54b1a14481d6bd8ff31aea0884288eabd5afc2a6f285a3"
+          "sha256": "3f0679b0aefcc20bb9b05364d8597200e71c5c6d5eb61889688f3e25906f45a9"
         }
       ]
     },
@@ -9700,7 +9700,7 @@
           "path": "contracts/interfaces/IModuleManager.sol",
           "git_object": "a28b9bde695c11973d6789469e00a355dc696ebd",
           "git_mode": "100644",
-          "sha256": "b2a6a66ddbbda21ed2203bab2f008233e7f49ecaaa2904fe9a5b88eb79d0ffc2"
+          "sha256": "89b3d64d79620634be0dbbc9765e0fff80deb6769f79e43bfc160952d6a1eb01"
         }
       ]
     },
@@ -9805,7 +9805,7 @@
           "path": "contracts/libraries/MultiSend.sol",
           "git_object": "399148a4eeb6de709932a0047b9c41964d007e38",
           "git_mode": "100644",
-          "sha256": "481c8b2a1ee5047371fe45f4c40fc98b1e9c86a83aea3dd1d9926407b9e93dda"
+          "sha256": "af4a5fe18778d9c0ae8ddee9f56299da14b8ab185dd54e8e51079276b0cab2f0"
         }
       ]
     },
@@ -9820,7 +9820,7 @@
           "path": "contracts/libraries/MultiSendCallOnly.sol",
           "git_object": "2c30e88210f9632b6286e0ab4949af8fa8f69841",
           "git_mode": "100644",
-          "sha256": "5ea0b835c2a12e256298e03cbf7bc4a01582291fa22bc018f6ea5ed42ea81be7"
+          "sha256": "fcebc3693959eb407fa11c885dfbca0256f7c106993be106c6efaf7797eae316"
         }
       ]
     },
@@ -9910,7 +9910,7 @@
           "path": "contracts/proxies/IProxyCreationCallback.sol",
           "git_object": "b247086e7699f09820e0b2245386a10e163e77f3",
           "git_mode": "100644",
-          "sha256": "78ca88734b4de8023898b0f5ad0517ed68ad4174c183856ff9b5dcf633a55f4f"
+          "sha256": "e21b727222ab23b90f2a7a158afa558b58659fcdf21754404f388f5168cf3b76"
         }
       ]
     },
@@ -9925,7 +9925,7 @@
           "path": "contracts/proxies/SafeProxy.sol",
           "git_object": "42e0f477ca9b3125b36d74d6d569dd5108009660",
           "git_mode": "100644",
-          "sha256": "55c2f8af8f09194f21f36bb3504b207878b08bdfeef54c53978aa7e0ff80cbb1"
+          "sha256": "ee599561587c3ac5412ea6165f7bf8af28c2af5a69673405806762dc54b22aa8"
         }
       ]
     },
@@ -9940,7 +9940,7 @@
           "path": "contracts/proxies/SafeProxyFactory.sol",
           "git_object": "bd470ced96722e694a2b77543ab8286c51684f37",
           "git_mode": "100644",
-          "sha256": "fc23620b54739e5a1478b9b194698e2266f97cb3df54fea85e93f5999bc540f1"
+          "sha256": "748410f384430434cece3d2bbea8285500b61c1a3b3cfb407a01fb92e6f101b4"
         }
       ]
     },
@@ -9970,7 +9970,7 @@
           "path": "contracts/DelegateConstructorProxy.sol",
           "git_object": "7aa6f4fd23b433a1452f98ce13d9ce1be3a84d8d",
           "git_mode": "100644",
-          "sha256": "48d668df3f518975a94c5459aa402a27f5d08f5d721bcaf18d8f1345225a65d3"
+          "sha256": "fe9cd5618d1337e197a09f1465707a786c94f43d8fd8f6b4e17498dd6c3d9675"
         },
         {
           "path": "contracts/Enum.sol",
@@ -9982,25 +9982,25 @@
           "path": "contracts/GnosisSafe.sol",
           "git_object": "dc65aa5897b33d3f0345aab4b20948f49c799d9e",
           "git_mode": "100644",
-          "sha256": "e82f79bc9cb27e727f6fd8886891ec5e0e9a051a6c27b51a283c3f296c934048"
+          "sha256": "dbb3edaa27826b01656dfb2f2670f05dee5ebe1d0891d5caae724038a4f4d22c"
         },
         {
           "path": "contracts/GnosisSafePersonalEdition.sol",
           "git_object": "87d9231c4ec694009b5fb561d23c362f83fef39b",
           "git_mode": "100644",
-          "sha256": "ba442923d23ea7d374cede5042fca474b478501150ecaeaf852bf77b99147d0b"
+          "sha256": "232f4ccb56a1b84ce846df1fdd753cda4c211ccf5e449fe7d8556e579132bf05"
         },
         {
           "path": "contracts/GnosisSafeTeamEdition.sol",
           "git_object": "63085cf13b111d22cf25743ea13c61ca5f1fc066",
           "git_mode": "100644",
-          "sha256": "c3106f1b4ece4908eeadc36ae7c966fbfdebe127000b33be6d41ac94d3332cc7"
+          "sha256": "63a5390e6bcac060787d20f8debfb8b671c7295100404dceb994ebce60c86ca7"
         },
         {
           "path": "contracts/MasterCopy.sol",
           "git_object": "13c85ea98904b8c0c9abaf1a43022db95503004a",
           "git_mode": "100644",
-          "sha256": "e7516613dcbc6b6ed73f3433605030a9f45f42eb955aa078e86828ebac01c2e5"
+          "sha256": "1c3a2a92d15567f9664dd021425b8ccf427b8440f3ab41d4dad948f41c828e61"
         },
         {
           "path": "contracts/Migrations.sol",
@@ -10012,37 +10012,37 @@
           "path": "contracts/Module.sol",
           "git_object": "ffcf90732bdc14ca5a0945478d4421b152035c1b",
           "git_mode": "100644",
-          "sha256": "3da9f84ffac3713128b1dd5b5cd963ae5b9dd1e5bf395a867d6eb6a66d398ed2"
+          "sha256": "29505e06c73dfc8db8569834cbb89006638ee418f9ed580cc04f6d5dae581fc4"
         },
         {
           "path": "contracts/ModuleManager.sol",
           "git_object": "323f9b1a4f0b28e4d5694406e56430eb96f4808b",
           "git_mode": "100644",
-          "sha256": "de73320865221b51d9f511fc770af5ef78647d1f0de3acc245067ce19c83470d"
+          "sha256": "c154d45be4affc313f2077817ee931311191c7a4fd52460401b918b83ea49f46"
         },
         {
           "path": "contracts/OwnerManager.sol",
           "git_object": "1893c07b6632d56993634eed92b579d97cc82264",
           "git_mode": "100644",
-          "sha256": "c5f78ba8238a9ca5eef270e4d2926e58d5aca7aeb181dd0595225511a6017852"
+          "sha256": "b49338ce65b22f43269ebfad10ebc7494dd6cca4a7f922ec33b25ff3c5550507"
         },
         {
           "path": "contracts/PayingProxy.sol",
           "git_object": "1b7f4ebb9c150e60dcfc954b89dec6eaba41ad60",
           "git_mode": "100644",
-          "sha256": "a99b8fa06a510586d85b44ebb3fe23d44c4030d7cdf9deed5af6c06b42b3fc7d"
+          "sha256": "a9874017bffbf8a744a802ab769150a8195ea8518a464ebb9a273d9b9dec8e9e"
         },
         {
           "path": "contracts/Proxy.sol",
           "git_object": "3c287c841c92d547adbce22c4e6b3bc9d7cfc514",
           "git_mode": "100644",
-          "sha256": "a890840e4c66386f992a4dfa21309429aaca82e860206929198fb39ead3c57ec"
+          "sha256": "4b174a5140d108a5839590d5258c4e7a090c17a274eafd2fdb38ea5baca7b185"
         },
         {
           "path": "contracts/ProxyFactory.sol",
           "git_object": "c2cf82824136f847ef57d20d7fcdcf63c621fe90",
           "git_mode": "100644",
-          "sha256": "de93ed53a70a9016ba35d7ec52b69670e4e8ed0dbbe1588ed4054fd373fa8e33"
+          "sha256": "76a114904729b5472890048e4c646f1e8eb6276126b742c5d971456c49a2b80a"
         },
         {
           "path": "contracts/SelfAuthorized.sol",
@@ -10060,13 +10060,13 @@
           "path": "contracts/interfaces/ERC20Token.sol",
           "git_object": "411b9d51e6df8bfafeffefebaf0c9c87323899e3",
           "git_mode": "100644",
-          "sha256": "c26807924d1f248235f2fb85e45364b311625c385dbceb6e580e4034e7914f45"
+          "sha256": "ec23e9d5e509af613fb7496ad80092bb262e918653c7612e50920ec8bd3c909e"
         },
         {
           "path": "contracts/libraries/CreateAndAddModules.sol",
           "git_object": "467a049971c76e6358b2dd05e497dfd744176bb6",
           "git_mode": "100644",
-          "sha256": "d6816b7d66227af22c8cd74a0f62a9599c3ffe60c8e6b35ee72cb6eb0f7c33a0"
+          "sha256": "004cbeb5745574e57ee45bf1248fa682887d18f6cec214db2d99249769a8d27f"
         },
         {
           "path": "contracts/libraries/MultiSend.sol",
@@ -10078,25 +10078,25 @@
           "path": "contracts/modules/DailyLimitModule.sol",
           "git_object": "af26dedc1671f2cd1ff261bb6f6b02051ac47ead",
           "git_mode": "100644",
-          "sha256": "db9359d6a6ff6728736de14e8b3866fb6b34717f7b0f7539edbf36b9fcbfc051"
+          "sha256": "f37b61637fdce043711c76a62111095d3c87937ecc41b82a7095bb0055a4e152"
         },
         {
           "path": "contracts/modules/SocialRecoveryModule.sol",
           "git_object": "fa9691f8c16402a542026eae8e7ccbc14fb5a0d9",
           "git_mode": "100644",
-          "sha256": "028a48f505339babc8ddbe74032a78be87bd695a297b5ecaad151c8cea30ca72"
+          "sha256": "7845e8652b62ea34b7c5820008dcb7024a3fc941bcfeaa15dda4eac59e77bb02"
         },
         {
           "path": "contracts/modules/StateChannelModule.sol",
           "git_object": "914b7ab08a041ce8025e336088146c97857b3754",
           "git_mode": "100644",
-          "sha256": "70c221a639a6e35c87756a7f35fcd850578ba5a2a57c297be3c7e0d6a562aaee"
+          "sha256": "d4b7d02ee9ff654c35eb851f7b5faf6e40461d643df0d24c9b9665a749d147e9"
         },
         {
           "path": "contracts/modules/WhitelistModule.sol",
           "git_object": "2ce0559a7552674689dde3970cf00f755f6722d2",
           "git_mode": "100644",
-          "sha256": "9c1f5d7e11c12f29f5530528dc7313d95f39670d0e7ae02a1d998a61f0a8df65"
+          "sha256": "3850b7299174c4de120f9b4450f752a45c40d6324298277ae1d97d6caafdb2cf"
         }
       ]
     },
@@ -10111,7 +10111,7 @@
           "path": "contracts/GnosisSafe.sol",
           "git_object": "a449cf25ba87ede512efa423f465da0d5a868402",
           "git_mode": "100644",
-          "sha256": "1a38035706327688a78ad8b017bb7577291a4481ecb44fb3780f8ac4088ee32f"
+          "sha256": "192834eb54ced8100b96b33fa58cec77a1dd362e6e60bf154f88d5cbdebe689a"
         },
         {
           "path": "contracts/GnosisSafeL2.sol",
@@ -10129,13 +10129,13 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "4b9ca31467ae14cebb26ee0b63cb36acf34f2271",
           "git_mode": "100644",
-          "sha256": "a9b2aa7f6b3f19cee8df8dfdaf5af11b267575fc021ac4bb2969fddb048c1b99"
+          "sha256": "9e8b2dd41aa096241551fda79ef5435d13598c028d655b17abfbb9a33bd7fd9e"
         },
         {
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "4c9241621a4aee8311a7e8760ab9db87e573d380",
           "git_mode": "100644",
-          "sha256": "e9029ac0a0ca946a2630a891cb0832977279e8a9748ff484e750a584e71c79be"
+          "sha256": "c01d952f103bc87d2f685e33626323f68d548ec1ae8612a0b386e977876044af"
         },
         {
           "path": "contracts/base/GuardManager.sol",
@@ -10147,13 +10147,13 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "e6a280a1067edfedc861ef2087a27d2460219bbe",
           "git_mode": "100644",
-          "sha256": "8495d34e0900a546a8f7834e8f7aad6bb9da135c59ff99db04b297d74ac4966b"
+          "sha256": "7401467dce1fb28cb049690d93276b1aac38820fec72d74a0936a9f264fd920c"
         },
         {
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "5fd783673c9d4e393dd64b6db8a455583c8c68f6",
           "git_mode": "100644",
-          "sha256": "cbfc05f1e436eb413043125e1a95dd34ebed581978d6dd83e89f06a706ab08f8"
+          "sha256": "78f3ba0531c06adba0db9d924040690e33ffe74efd5714f601012258dfc4fcab"
         },
         {
           "path": "contracts/common/Enum.sol",
@@ -10171,7 +10171,7 @@
           "path": "contracts/common/SecuredTokenTransfer.sol",
           "git_object": "e26b152a5933b76b80dc96b6db1448365e151c19",
           "git_mode": "100644",
-          "sha256": "55aac50aa0942e00cf55b49af69e91cd5eb7730de32088945e6fa30ab9f0c8a9"
+          "sha256": "132e1222d4844569be50436e65de94413242a1270d0dedb48d907910c0fdf89d"
         },
         {
           "path": "contracts/common/SelfAuthorized.sol",
@@ -10213,13 +10213,13 @@
           "path": "contracts/handler/CompatibilityFallbackHandler.sol",
           "git_object": "351d1bb7b0a672c7b27a09da7138da1f41fc58b6",
           "git_mode": "100644",
-          "sha256": "15c7ecffe818e7c155a07cd6a7d531a0f75bd9408afd667d11cd08b636826db1"
+          "sha256": "0492b0c6598a7eac71a6c6b4d05a2b802e50e8b4c566abb091661fd7d7fdea41"
         },
         {
           "path": "contracts/handler/DefaultCallbackHandler.sol",
           "git_object": "f48883f83046e0b35de523b93df339da7f65c96c",
           "git_mode": "100644",
-          "sha256": "a2475e2363d1905abda1890091044378c532df61736a2373b565f4b9c49e63dd"
+          "sha256": "1305bd201fded6d47ee07dff179d58d8e0cbd5875b07545cef3ccb2f9b9dc291"
         },
         {
           "path": "contracts/handler/HandlerContext.sol",
@@ -10231,7 +10231,7 @@
           "path": "contracts/interfaces/ERC1155TokenReceiver.sol",
           "git_object": "70de0f6c78e85bfb7e22a38d86ef8821ee64e24e",
           "git_mode": "100644",
-          "sha256": "6bb5688ceefefe8519c3a892700e2a0cf4ed9f2db0ea7f40571191b73cc658f9"
+          "sha256": "a12cf4ba879fa51b78f2cbd67d95a4a067a9f3e741d401d0a8916b3b3c14259b"
         },
         {
           "path": "contracts/interfaces/ERC721TokenReceiver.sol",
@@ -10279,37 +10279,37 @@
           "path": "contracts/libraries/MultiSend.sol",
           "git_object": "ffa8b06197e664cd7d41d8d958b0c981c9d19286",
           "git_mode": "100644",
-          "sha256": "932d755b888d90670a93c3d1acbfd31e5696da177a95a8caa8d6789a72615e4b"
+          "sha256": "4e187d9a6f7e18b4d9406b8aced794f126e3701efb5e1671ff9cd677a12605ae"
         },
         {
           "path": "contracts/libraries/MultiSendCallOnly.sol",
           "git_object": "0f7c5f9516d9752d674e5b76b8c021df1656af66",
           "git_mode": "100644",
-          "sha256": "651b2b4e070fa8cbc216a2ec9a0625965e2b3beffbe26012e90aaaca37db04cb"
+          "sha256": "b47db277dbd5c0683fb82f2947119e7d79129aa61c7e6f01181f890102d5f347"
         },
         {
           "path": "contracts/proxies/GnosisSafeProxy.sol",
           "git_object": "2106e59e51b9bf09c0285647e094486b4f10059a",
           "git_mode": "100644",
-          "sha256": "d5b9cbaa42efd6729a72e2499f43709a22bc196c7e2d2bdb3239c325fec9c6e4"
+          "sha256": "13a8cd723b5a4fa5585f04d1cda2d46c6b2b66e15769ba3c14852c59d3ab5a8d"
         },
         {
           "path": "contracts/proxies/GnosisSafeProxyFactory.sol",
           "git_object": "b30cf2ae3d64b19484684cc9af885d44b0f3cf4f",
           "git_mode": "100644",
-          "sha256": "a0cf2f835a740419e8f411e41657f985209c42278b66481d80b2508bd63d0213"
+          "sha256": "21df6d31f933dc7e30744ebfbe5d526c037a1ff445102a17173a85b340252ad0"
         },
         {
           "path": "contracts/proxies/IProxyCreationCallback.sol",
           "git_object": "6d8bd2bd364412eace2865b7398b915c46d8c59d",
           "git_mode": "100644",
-          "sha256": "6360214684a225240af9480861a5cc618b9610322cc82f45eaaa5e0f11e04f95"
+          "sha256": "22cf490c042cc1734f2ad999fef27e16ae2190737eec7539394ba7e2a0a90308"
         },
         {
           "path": "contracts/test/ERC1155Token.sol",
           "git_object": "6400ce5462bbcf67c325fac6f8448ab4626a5675",
           "git_mode": "100644",
-          "sha256": "3988bd1082c52597f75bfe0db4e4891f342f35a6ae6bd6cd30db8e01a1295ae6"
+          "sha256": "8b8e70f485ae80bff70d5b7d1d41c78599679eef536721cf85af398435ab90ed"
         },
         {
           "path": "contracts/test/ERC20Token.sol",
@@ -10327,7 +10327,7 @@
           "path": "contracts/test/Token.sol",
           "git_object": "b10595ba643324c25ea9db2bf452798da4ffd66e",
           "git_mode": "100644",
-          "sha256": "a13e0e3fcf65d88b146607067137b280bf73fc0cfd52c0a35bcff8dd64f0d011"
+          "sha256": "8bd3cf2ed1ab5548c2c611abb72274243d251474e302ce4d7d5e3103c621d289"
         }
       ]
     },
@@ -10342,7 +10342,7 @@
           "path": "contracts/GnosisSafe.sol",
           "git_object": "f51a10da12b9ef8b71c9b11f812964e69b775a10",
           "git_mode": "100644",
-          "sha256": "5792e603493d3cbb508028032508a020f8beafa3be108b9477eda1929983c4e6"
+          "sha256": "f330af4572e6b1d8bf09d91c07ccf16fb8beafc740b00f5519ea8b688b13828e"
         },
         {
           "path": "contracts/GnosisSafeL2.sol",
@@ -10360,31 +10360,31 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "4b9ca31467ae14cebb26ee0b63cb36acf34f2271",
           "git_mode": "100644",
-          "sha256": "a9b2aa7f6b3f19cee8df8dfdaf5af11b267575fc021ac4bb2969fddb048c1b99"
+          "sha256": "9e8b2dd41aa096241551fda79ef5435d13598c028d655b17abfbb9a33bd7fd9e"
         },
         {
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "03cc7e9b0343203e08ccb783596b6ecf86ccbf3e",
           "git_mode": "100644",
-          "sha256": "43cf079279860e824fad7f36d86f21b5224097e156e002e21b4b932206ac467d"
+          "sha256": "0fa6fed31857079dc09a61f60fe5518c96b3c8ee705904fe014d68d1026c3e1e"
         },
         {
           "path": "contracts/base/GuardManager.sol",
           "git_object": "bfaeee29b0b3e1e4fa51e0908c5afaa13e0ee1c8",
           "git_mode": "100644",
-          "sha256": "693a07de8670308b98db8e60cce324a10e4e3cc6af6658563d331b68708c3ffb"
+          "sha256": "30bdb9512f4304f815e923123d14c4cd1766c8a183ee12c4b9773c72c2c2ed25"
         },
         {
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "e6a280a1067edfedc861ef2087a27d2460219bbe",
           "git_mode": "100644",
-          "sha256": "8495d34e0900a546a8f7834e8f7aad6bb9da135c59ff99db04b297d74ac4966b"
+          "sha256": "7401467dce1fb28cb049690d93276b1aac38820fec72d74a0936a9f264fd920c"
         },
         {
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "5fd783673c9d4e393dd64b6db8a455583c8c68f6",
           "git_mode": "100644",
-          "sha256": "cbfc05f1e436eb413043125e1a95dd34ebed581978d6dd83e89f06a706ab08f8"
+          "sha256": "78f3ba0531c06adba0db9d924040690e33ffe74efd5714f601012258dfc4fcab"
         },
         {
           "path": "contracts/common/Enum.sol",
@@ -10402,7 +10402,7 @@
           "path": "contracts/common/SecuredTokenTransfer.sol",
           "git_object": "e26b152a5933b76b80dc96b6db1448365e151c19",
           "git_mode": "100644",
-          "sha256": "55aac50aa0942e00cf55b49af69e91cd5eb7730de32088945e6fa30ab9f0c8a9"
+          "sha256": "132e1222d4844569be50436e65de94413242a1270d0dedb48d907910c0fdf89d"
         },
         {
           "path": "contracts/common/SelfAuthorized.sol",
@@ -10456,7 +10456,7 @@
           "path": "contracts/examples/libraries/Migrate_1_3_0_to_1_2_0.sol",
           "git_object": "19d752def6ee8a04787d4f59735c92bc2f33d067",
           "git_mode": "100644",
-          "sha256": "b39c5e5cf9de8a9c55643535a7515a3c3a8716ddd8d4a5c1501819f20d2ec07a"
+          "sha256": "2aca31af4ceef79532afbb0a4c2776b43510995c5c11948dfe7307d9f70f5cd2"
         },
         {
           "path": "contracts/examples/libraries/SignMessage.sol",
@@ -10474,13 +10474,13 @@
           "path": "contracts/handler/CompatibilityFallbackHandler.sol",
           "git_object": "574fdff3f1733f1438a0fde66747d470e6bb6e77",
           "git_mode": "100644",
-          "sha256": "32aff54b202eba24b96acb6324b16d98c4f7550fe7f44e426c583c09de0490f7"
+          "sha256": "2d9394604f25375b2222fd71e5b52810b56cd148d7431ecdf3a218da70aad004"
         },
         {
           "path": "contracts/handler/DefaultCallbackHandler.sol",
           "git_object": "f48883f83046e0b35de523b93df339da7f65c96c",
           "git_mode": "100644",
-          "sha256": "a2475e2363d1905abda1890091044378c532df61736a2373b565f4b9c49e63dd"
+          "sha256": "1305bd201fded6d47ee07dff179d58d8e0cbd5875b07545cef3ccb2f9b9dc291"
         },
         {
           "path": "contracts/handler/HandlerContext.sol",
@@ -10492,7 +10492,7 @@
           "path": "contracts/interfaces/ERC1155TokenReceiver.sol",
           "git_object": "70de0f6c78e85bfb7e22a38d86ef8821ee64e24e",
           "git_mode": "100644",
-          "sha256": "6bb5688ceefefe8519c3a892700e2a0cf4ed9f2db0ea7f40571191b73cc658f9"
+          "sha256": "a12cf4ba879fa51b78f2cbd67d95a4a067a9f3e741d401d0a8916b3b3c14259b"
         },
         {
           "path": "contracts/interfaces/ERC721TokenReceiver.sol",
@@ -10534,37 +10534,37 @@
           "path": "contracts/libraries/MultiSend.sol",
           "git_object": "ffa8b06197e664cd7d41d8d958b0c981c9d19286",
           "git_mode": "100644",
-          "sha256": "932d755b888d90670a93c3d1acbfd31e5696da177a95a8caa8d6789a72615e4b"
+          "sha256": "4e187d9a6f7e18b4d9406b8aced794f126e3701efb5e1671ff9cd677a12605ae"
         },
         {
           "path": "contracts/libraries/MultiSendCallOnly.sol",
           "git_object": "0f7c5f9516d9752d674e5b76b8c021df1656af66",
           "git_mode": "100644",
-          "sha256": "651b2b4e070fa8cbc216a2ec9a0625965e2b3beffbe26012e90aaaca37db04cb"
+          "sha256": "b47db277dbd5c0683fb82f2947119e7d79129aa61c7e6f01181f890102d5f347"
         },
         {
           "path": "contracts/proxies/GnosisSafeProxy.sol",
           "git_object": "2106e59e51b9bf09c0285647e094486b4f10059a",
           "git_mode": "100644",
-          "sha256": "d5b9cbaa42efd6729a72e2499f43709a22bc196c7e2d2bdb3239c325fec9c6e4"
+          "sha256": "13a8cd723b5a4fa5585f04d1cda2d46c6b2b66e15769ba3c14852c59d3ab5a8d"
         },
         {
           "path": "contracts/proxies/GnosisSafeProxyFactory.sol",
           "git_object": "c13f4139c67304c11a4fd653ac74fee101085d0c",
           "git_mode": "100644",
-          "sha256": "337099cf241b5a93d8bc8fbc13b26364e7527db02c596d99a58ee6174deead7d"
+          "sha256": "36ed33df84534613fe4911ed4048aa492631a55428974076d14f46bee613ce0c"
         },
         {
           "path": "contracts/proxies/IProxyCreationCallback.sol",
           "git_object": "6d8bd2bd364412eace2865b7398b915c46d8c59d",
           "git_mode": "100644",
-          "sha256": "6360214684a225240af9480861a5cc618b9610322cc82f45eaaa5e0f11e04f95"
+          "sha256": "22cf490c042cc1734f2ad999fef27e16ae2190737eec7539394ba7e2a0a90308"
         },
         {
           "path": "contracts/test/ERC1155Token.sol",
           "git_object": "6400ce5462bbcf67c325fac6f8448ab4626a5675",
           "git_mode": "100644",
-          "sha256": "3988bd1082c52597f75bfe0db4e4891f342f35a6ae6bd6cd30db8e01a1295ae6"
+          "sha256": "8b8e70f485ae80bff70d5b7d1d41c78599679eef536721cf85af398435ab90ed"
         },
         {
           "path": "contracts/test/ERC20Token.sol",
@@ -10582,7 +10582,7 @@
           "path": "contracts/test/Token.sol",
           "git_object": "b10595ba643324c25ea9db2bf452798da4ffd66e",
           "git_mode": "100644",
-          "sha256": "a13e0e3fcf65d88b146607067137b280bf73fc0cfd52c0a35bcff8dd64f0d011"
+          "sha256": "8bd3cf2ed1ab5548c2c611abb72274243d251474e302ce4d7d5e3103c621d289"
         }
       ]
     },
@@ -10597,13 +10597,13 @@
           "path": "contracts/Safe.sol",
           "git_object": "2e13aed3a4098012a0fdb99227c11c36624098a3",
           "git_mode": "100644",
-          "sha256": "427d5b9e826c1344af03a8f15e0198d2afa985a2432fa7865481ee49b78b7294"
+          "sha256": "22d7d8937eb7c60ce0e7c1e26506003355e9be85b05638362722ca73217709f4"
         },
         {
           "path": "contracts/SafeL2.sol",
           "git_object": "44c303a3a087aa6f7b61e21864c959130d306714",
           "git_mode": "100644",
-          "sha256": "999b9caa5b557b69ee8deaa63f9b6f6fbd473bde515db0f7729ebfca4fc0fddf"
+          "sha256": "20d5fd0e5fa2841afc7c8125dd994380a2f90976705074899ccffc5b1f8f34ca"
         },
         {
           "path": "contracts/accessors/SimulateTxAccessor.sol",
@@ -10615,31 +10615,31 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "08fa97faae974b5e690da9f92a3de3a028b03636",
           "git_mode": "100644",
-          "sha256": "444c26d4da30703b0a76db618696d88bb3002415f9ea98eca5bc768ffeb75c7e"
+          "sha256": "b2e980ae3737b499a4f69c4a970e2f87b017b63762848689877040e7910f0a44"
         },
         {
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "9954762d0f809ef098bd9f21a05e5a72cc7ece71",
           "git_mode": "100644",
-          "sha256": "4361e4fe3391c96e5d8574473b94bd7616f0418cf6d6b9909a223e60da757744"
+          "sha256": "c77f3125e9332f3ae457c12321394a5d2cffb0afa64eae2efea49f41be4f30fc"
         },
         {
           "path": "contracts/base/GuardManager.sol",
           "git_object": "908d6e42571b2487f32707f89cd629253b3ae073",
           "git_mode": "100644",
-          "sha256": "fbeee5fe5303677d430442dade9d6b3e8c95fd8c7af7cbce2a3145899f28130d"
+          "sha256": "5a48951f4861895dcec2fa52d9a5d89124707cb64df2f0d8d4b744bc3c4e42d8"
         },
         {
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "9b1c9d409f911284550068274560b307402dff6a",
           "git_mode": "100644",
-          "sha256": "45b7ea12a5f097e6276891be2db085312d98bbee20621152734e31d150217fca"
+          "sha256": "a4895969c4c3e4cdfc22c09bcb6b7e95d9372266c62a6f4aaf7782385235cee8"
         },
         {
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "671909fb1aa213bafcc5a85e651c6fe3e7913f10",
           "git_mode": "100644",
-          "sha256": "db6395cc63df7c090c9217587fb4da9846fcdea6a60efdef3741d01c7f1c4269"
+          "sha256": "857e0460d230a1f35fff50b2c0d1a0dcc83148a23291de119c38204a9ad50b1f"
         },
         {
           "path": "contracts/common/NativeCurrencyPaymentFallback.sol",
@@ -10651,7 +10651,7 @@
           "path": "contracts/common/SecuredTokenTransfer.sol",
           "git_object": "382bcb0596fa278ea3182fd04928a6afac8c9e44",
           "git_mode": "100644",
-          "sha256": "863ec2a670bc2124d20c724430e8031316ce2f713963384736beb88dff3174bf"
+          "sha256": "9386ee8cbd9107eaf93e85121022d7656037680d183e862e26536504a33d2602"
         },
         {
           "path": "contracts/common/SelfAuthorized.sol",
@@ -10681,7 +10681,7 @@
           "path": "contracts/examples/guards/BaseGuard.sol",
           "git_object": "479128a1295c81336f945bb1e2a7b8142879b5fb",
           "git_mode": "100644",
-          "sha256": "2433b4454e4ca7133fefaeb19b816921ba490ad75aa0c4c87fa5d8d92df43782"
+          "sha256": "70abb28849768ab98fd84f21fed861ad4c7f09c4d5b113d3aae15627e6446b6e"
         },
         {
           "path": "contracts/examples/guards/DebugTransactionGuard.sol",
@@ -10711,7 +10711,7 @@
           "path": "contracts/examples/libraries/Migrate_1_3_0_to_1_2_0.sol",
           "git_object": "4fac4f3e74901dded0e047b8d49a11eb4c7612d3",
           "git_mode": "100644",
-          "sha256": "68d7677122f73bd383e7bbbe20a5b3d0424873eb0eb959de86018b1c77692ca9"
+          "sha256": "5d205384555a14c004de5ed9b8513bd3987bdfe6e0805e5971b0220551efe5e9"
         },
         {
           "path": "contracts/external/SafeMath.sol",
@@ -10723,13 +10723,13 @@
           "path": "contracts/handler/CompatibilityFallbackHandler.sol",
           "git_object": "448ec58de753f84eeadd12784cc07a47afc76a42",
           "git_mode": "100644",
-          "sha256": "6f43e41156a3b514de11f8a894790d4b06f643ca1f8f9a1eafecc9c422492f15"
+          "sha256": "389219f3a360d87380b5716ae9be8278d82da97b1966703022c7da235b1ac7cf"
         },
         {
           "path": "contracts/handler/ExtensibleFallbackHandler.sol",
           "git_object": "694474c487c1dd2b9c51e1b16ffc4b07402f54fa",
           "git_mode": "100644",
-          "sha256": "68892970a13576450386551cc12dbe6bee1049d67c59d5dfc65b4496801291ae"
+          "sha256": "05374d479c6915f63378ff78c1d48fb6fcf9dd57f99e5fd231c363a6544c62af"
         },
         {
           "path": "contracts/handler/HandlerContext.sol",
@@ -10741,7 +10741,7 @@
           "path": "contracts/handler/TokenCallbackHandler.sol",
           "git_object": "4f8bc55578e62d83d5aa52ecb7e6d316eaf3119a",
           "git_mode": "100644",
-          "sha256": "898562ac2970452781a3e372a7093ac5811145a2c406243489fbeffe9ee7faa9"
+          "sha256": "4376613ff7f24f4dd2db6ac38631bd65434dcafadef6c6b47088bdc016435f29"
         },
         {
           "path": "contracts/handler/extensible/ERC165Handler.sol",
@@ -10771,7 +10771,7 @@
           "path": "contracts/handler/extensible/SignatureVerifierMuxer.sol",
           "git_object": "a1ee509f339f678c9dfa883928896b165744c6d9",
           "git_mode": "100644",
-          "sha256": "a8a58bdf44303fd8fa0297ea96b88ad51c12810525ce140c7479e2de1f02b0db"
+          "sha256": "d76d67831444e7c26f5cc89d635c46e3b4faae0c0b02ebc8df003a28eb4ca11d"
         },
         {
           "path": "contracts/handler/extensible/TokenCallbacks.sol",
@@ -10819,7 +10819,7 @@
           "path": "contracts/interfaces/IModuleManager.sol",
           "git_object": "a28b9bde695c11973d6789469e00a355dc696ebd",
           "git_mode": "100644",
-          "sha256": "b2a6a66ddbbda21ed2203bab2f008233e7f49ecaaa2904fe9a5b88eb79d0ffc2"
+          "sha256": "89b3d64d79620634be0dbbc9765e0fff80deb6769f79e43bfc160952d6a1eb01"
         },
         {
           "path": "contracts/interfaces/IOwnerManager.sol",
@@ -10867,13 +10867,13 @@
           "path": "contracts/libraries/MultiSend.sol",
           "git_object": "399148a4eeb6de709932a0047b9c41964d007e38",
           "git_mode": "100644",
-          "sha256": "481c8b2a1ee5047371fe45f4c40fc98b1e9c86a83aea3dd1d9926407b9e93dda"
+          "sha256": "af4a5fe18778d9c0ae8ddee9f56299da14b8ab185dd54e8e51079276b0cab2f0"
         },
         {
           "path": "contracts/libraries/MultiSendCallOnly.sol",
           "git_object": "2c30e88210f9632b6286e0ab4949af8fa8f69841",
           "git_mode": "100644",
-          "sha256": "5ea0b835c2a12e256298e03cbf7bc4a01582291fa22bc018f6ea5ed42ea81be7"
+          "sha256": "fcebc3693959eb407fa11c885dfbca0256f7c106993be106c6efaf7797eae316"
         },
         {
           "path": "contracts/libraries/SafeMigration.sol",
@@ -10909,19 +10909,19 @@
           "path": "contracts/proxies/IProxyCreationCallback.sol",
           "git_object": "b247086e7699f09820e0b2245386a10e163e77f3",
           "git_mode": "100644",
-          "sha256": "78ca88734b4de8023898b0f5ad0517ed68ad4174c183856ff9b5dcf633a55f4f"
+          "sha256": "e21b727222ab23b90f2a7a158afa558b58659fcdf21754404f388f5168cf3b76"
         },
         {
           "path": "contracts/proxies/SafeProxy.sol",
           "git_object": "10c4931afbc141351242f4d5ec31abebca77c34b",
           "git_mode": "100644",
-          "sha256": "2b9847946c6aa4d8b49777c28f7962420b81138f75788161f0a5f35089c65fc3"
+          "sha256": "74eccee57d3a69a7e5af10ab03b8d471228aa24d9b8a4352c8bc4cb187eafcff"
         },
         {
           "path": "contracts/proxies/SafeProxyFactory.sol",
           "git_object": "b8f6f1ce63371463d891c71e42eb8045b5efdc6d",
           "git_mode": "100644",
-          "sha256": "501666af49c32a3439c5f6ed7f5a48ca5044a4018d96aa9d3af9d98ac6c1db7b"
+          "sha256": "57ff399977854e08b3562dc4fdc2ac351e06321db208330efbbcc101402be22a"
         },
         {
           "path": "contracts/test/DelegateCaller.sol",
@@ -10996,13 +10996,13 @@
           "path": "contracts/Extension.sol",
           "git_object": "b8b9e8e8a2b654261c0d230f051b05599334645a",
           "git_mode": "100644",
-          "sha256": "f1539031e409434da492f5ee063e204a3cc5f1e78ecad5892037e8a5fc9f995b"
+          "sha256": "f4b194940df9105effa6f166fb5e2f2fe4f723f975a4a376cc3bf57017fd7c0d"
         },
         {
           "path": "contracts/GnosisSafe.sol",
           "git_object": "014f097bddc726456f45902fd23c4fc77b06aafe",
           "git_mode": "100644",
-          "sha256": "a6106529d1404cade400773487683de10eeb21fd6e142bf15d13743eef607d10"
+          "sha256": "52ed06593f21ce886c32d584ef06bbc0b382a57ffa55473b0d4be8b0bd966395"
         },
         {
           "path": "contracts/Migrations.sol",
@@ -11014,37 +11014,37 @@
           "path": "contracts/Proxy.sol",
           "git_object": "1d31f7ad26f8769bc1895824b25ca11a9d49179d",
           "git_mode": "100644",
-          "sha256": "f00c623beb73782e0895845b5ee9714dd9939973d1d9de99e5ca5374ed7ea680"
+          "sha256": "90b25e6829062f5aa46dd3b1519ba388362d8f623048ead9b2e7fe570851067d"
         },
         {
           "path": "contracts/ProxyFactory.sol",
           "git_object": "e43f2ee2d41fc888d2d8d37e02194e3c3133c898",
           "git_mode": "100644",
-          "sha256": "7f478a2ee408a0ba22679ee16667fb9566203e31ca97699650faea028a96da3f"
+          "sha256": "c834ae9a6536da6dbafef12470e84dba1baa0074cb5ca512a5f9b6212937f128"
         },
         {
           "path": "contracts/extensions/DailyLimitExtension.sol",
           "git_object": "f529560fa47e9eff0b4dda30df7afffc35284c5d",
           "git_mode": "100644",
-          "sha256": "27ed05f728154eb421947637e7a7bd2b635619f59d2e8185e2dbfd090aaa18a0"
+          "sha256": "fd447701a271b0234b46976bc397f9e044e15450148511daf302a2ceea0a7335"
         },
         {
           "path": "contracts/extensions/SocialRecoveryExtension.sol",
           "git_object": "129cd786904f5b546b9dc838caaf7f069df27ef2",
           "git_mode": "100644",
-          "sha256": "1523189b21c0e2546be210ce6ef8ec4f3c88995a33be59e96fefa9f05a83dc86"
+          "sha256": "149ba2036eaa7158ba8c91b7e9ac461defea47d75529a223a9de4c62a491f8fd"
         },
         {
           "path": "contracts/extensions/WhitelistExtension.sol",
           "git_object": "c952185c5cf6f5aa52f15e43ed895bf2777316d1",
           "git_mode": "100644",
-          "sha256": "2012828a44ea8f3d13b67132dd63bb8855032894bd92053329a2e028f564d723"
+          "sha256": "f0afa99f051a594531d1adcd19c65325b9f60a675c7b6b04e2d2956eccf294b8"
         },
         {
           "path": "contracts/libraries/CreateAndAddExtension.sol",
           "git_object": "b79b13bdcb75bbaff8027fec17c14638975bd2b3",
           "git_mode": "100644",
-          "sha256": "b8ab4d55806895bb4ff93411dfab38d3743e24368aa551cdc59f622ba6b32758"
+          "sha256": "90174843b6989860b18921854fa32c7ec44b7f5a68592c41a56630d4144407ab"
         },
         {
           "path": "contracts/libraries/MultiSend.sol",
@@ -11116,7 +11116,7 @@
           "path": "contracts/Safe.sol",
           "git_object": "bef58b79562933794d7e1995b649a396a736a615",
           "git_mode": "100644",
-          "sha256": "fc1a0877093290c86a10db80e1489b8360b153388aa6c5a8d2a2bdc016d62448"
+          "sha256": "06adbf2763665dd9918f214f934d9987dbaeee20e163eef4112707118bb43012"
         }
       ]
     },
@@ -11146,7 +11146,7 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "121834566d72e6386a6f6f784a5142e9e2bfb4e6",
           "git_mode": "100644",
-          "sha256": "fb211b8e5a528ec7279f28fbc836bbaf9b824925b276663ec81d9b85e379f43b"
+          "sha256": "fc8c830fe49338862885e0290eddad6fb38573d0ed595faf157ea843bf1f7cd0"
         }
       ]
     },
@@ -11161,7 +11161,7 @@
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "baf307a6c3bebea6fb446eb4a62fc95f1fe27730",
           "git_mode": "100644",
-          "sha256": "0f0482edcf6428331d3162f2cae65bceff99f7b72a675d1ce6ba362b2ed870ef"
+          "sha256": "37b7692b1020f10ed46172616f8e203d6a891ddfb6bb2e90d73e49a1d9d0dee5"
         }
       ]
     },
@@ -11191,7 +11191,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "f260c0865d8df066ac85a6c966089733c91ad3be",
           "git_mode": "100644",
-          "sha256": "04b01f44afd9cfd2f37c6a58af1e5cd06fe4632da9b30f66320458e9ac9ac723"
+          "sha256": "90d5fe899a42ca20294f1cc1d33f9383f01289d928fe18e53543971017030ecf"
         }
       ]
     },
@@ -11206,7 +11206,7 @@
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "29a5a4880d2257fa08a82c6fa13a4920c354b8a9",
           "git_mode": "100644",
-          "sha256": "c40aafde524f55c8b7a6bdb329970f567639ca69055b8c7bc91b7f7a755ae97b"
+          "sha256": "c48fee8c5d0f5a4ac1d9184f5e2668dc86e75072c2d35ebc2811d7d45b72fb1e"
         }
       ]
     },
@@ -11251,7 +11251,7 @@
           "path": "contracts/common/SecuredTokenTransfer.sol",
           "git_object": "bddffd8318a1cde4e92d65a38f7ac211c4239f1d",
           "git_mode": "100644",
-          "sha256": "3d04ce35ac73c159db9101226313a63a1b669d6f5758e65f1b33275746de67cc"
+          "sha256": "12ee3d429a6d0804926ebe730face33c9ea5ead1f87729acb2608e405643ec14"
         }
       ]
     },
@@ -11341,7 +11341,7 @@
           "path": "contracts/handler/CompatibilityFallbackHandler.sol",
           "git_object": "7abba74d80fe60d92fb7a58e6575d3389dbf62f4",
           "git_mode": "100644",
-          "sha256": "c6ec9c6a8b888495e9e1303609ab86b4f6135a1d5a8dcd9ec0fa129ccdc08da3"
+          "sha256": "1633c8d09e5229a9d5b856ccc69a8ac80355d456ea07fa9ffd116609cafdeaa0"
         }
       ]
     },
@@ -11356,7 +11356,7 @@
           "path": "contracts/handler/TokenCallbackHandler.sol",
           "git_object": "a2caeb2d35bae83a559843e98d7a935e472053c3",
           "git_mode": "100644",
-          "sha256": "f676486f093b3d31dc2965f8fcdde62aa48b246c755c24c94a800032982fb0a9"
+          "sha256": "544020f60dd7b46a867b4643fecd58a1ec585ab4e0a43e22a73aa71017a858b9"
         }
       ]
     },
@@ -11446,7 +11446,7 @@
           "path": "contracts/libraries/MultiSendCallOnly.sol",
           "git_object": "7399f11911d80b1c46ecab5408aad7cb66c7f43a",
           "git_mode": "100644",
-          "sha256": "e5fb22c27491566892f38bca18669f9db44342b52ad6fcf54c43091e6154a31c"
+          "sha256": "12f54defb54e694d9ff8ff3a3f0dc31f6783a477368c4588d4c815418e45e9b0"
         }
       ]
     },
@@ -11491,7 +11491,7 @@
           "path": "contracts/proxies/IProxyCreationCallback.sol",
           "git_object": "b70f8ed255d6c03168bc78d91e25c6c2d424dc08",
           "git_mode": "100644",
-          "sha256": "7329b81d9473d538c23c2ea60be72d7e9250f3681c72b393b06b3a2aa31e3402"
+          "sha256": "459a52432cbc708fcc340d2e276030a4989c3947a251556baf5357f525121f07"
         }
       ]
     },
@@ -11506,7 +11506,7 @@
           "path": "contracts/proxies/SafeProxy.sol",
           "git_object": "eb21260363a19f1a35ef34e323761e63cf5600e3",
           "git_mode": "100644",
-          "sha256": "68c3c0a3558c215bab1c6eeb6d213cd3bcc502ec9e00b451135839d5a98d325e"
+          "sha256": "a32e2bb41a928cc17ac82a7240571e7ad8b8230555f711c13343584d8a4802bb"
         }
       ]
     },
@@ -11521,7 +11521,7 @@
           "path": "contracts/proxies/SafeProxyFactory.sol",
           "git_object": "57da0e15dcef15fdee164cd037e1505b1f77e1fd",
           "git_mode": "100644",
-          "sha256": "77573ef7191898235c9c39b0a38b51b536d533650b3a69caf14487f3e20cc344"
+          "sha256": "388255f21caa63a52ca9143a66cf5b626eb2c3988289104cf41c3ff85c8be664"
         }
       ]
     },
@@ -11536,7 +11536,7 @@
           "path": "contracts/Safe.sol",
           "git_object": "742fa96c4b9e27443addfa3445dfd46a902c1055",
           "git_mode": "100644",
-          "sha256": "7645f873b06d59f92e377c74a4b4315551420ea75cd3f4442d27b7d50584bd72"
+          "sha256": "cb078a8d6d52ce78e5f21f62361c436d219c2da9121ad34ad83445ab53fcd35e"
         }
       ]
     },
@@ -11566,7 +11566,7 @@
           "path": "contracts/base/Executor.sol",
           "git_object": "29dfac30cd501ce8f84ad48e1b13c97e992afea5",
           "git_mode": "100644",
-          "sha256": "dbba027bd102cfff3c9d4f47104fea9d21b29bef1fe2df31299f2217b85377d2"
+          "sha256": "cdc52c8a839c3617c56a08c786a9dc80fc8b51a03ad03cb4ccfbd1a63f7a3f18"
         }
       ]
     },
@@ -11581,7 +11581,7 @@
           "path": "contracts/base/FallbackManager.sol",
           "git_object": "3b33a00ba3dba57c55d21229ca70c8618d1c0ec6",
           "git_mode": "100644",
-          "sha256": "fe53bc52016748fc5cd91741fba352b5a073debe34ea5ff2ed6608c4d8cbb65d"
+          "sha256": "6e61e4eda4c8aa3eea1d2c09dea966c62665461f2f32e99ff2153140f838b9d5"
         }
       ]
     },
@@ -11611,7 +11611,7 @@
           "path": "contracts/base/ModuleManager.sol",
           "git_object": "0a239679423c7c00ec3a52f5aaa71f06cdb0a02c",
           "git_mode": "100644",
-          "sha256": "7f245cfea89abd0f28a13008360fd865c72dbf728558ba67bbccf12a5a83bc63"
+          "sha256": "5bdce55ff10ae5d0b3e8fa19627ad23aa338b3a583ee3bd6dc79130b28119681"
         }
       ]
     },
@@ -11626,7 +11626,7 @@
           "path": "contracts/base/OwnerManager.sol",
           "git_object": "2d2cf8e36645326bddf7f3c63569286373496f1f",
           "git_mode": "100644",
-          "sha256": "1109dd2598ddcac3f23ceb68b35c1c4946d08746c6f86ee001459fb514165904"
+          "sha256": "9927d7b3481692acbbea47c60b6a8962e0add37667f2804c454513b8e17da847"
         }
       ]
     },
@@ -11671,7 +11671,7 @@
           "path": "contracts/common/SecuredTokenTransfer.sol",
           "git_object": "41bc55928802b003d26df332030408fe47db48a4",
           "git_mode": "100644",
-          "sha256": "94b6ab84043f54d38927cecd80feaf03a046d98fed9a4999d94e4f214e742bd7"
+          "sha256": "268328df3d471aedc7d33ac76ac0951718552487d532127313e944706f02195d"
         }
       ]
     },
@@ -11761,7 +11761,7 @@
           "path": "contracts/handler/CompatibilityFallbackHandler.sol",
           "git_object": "7abba74d80fe60d92fb7a58e6575d3389dbf62f4",
           "git_mode": "100644",
-          "sha256": "c6ec9c6a8b888495e9e1303609ab86b4f6135a1d5a8dcd9ec0fa129ccdc08da3"
+          "sha256": "1633c8d09e5229a9d5b856ccc69a8ac80355d456ea07fa9ffd116609cafdeaa0"
         }
       ]
     },
@@ -11776,7 +11776,7 @@
           "path": "contracts/handler/TokenCallbackHandler.sol",
           "git_object": "a2caeb2d35bae83a559843e98d7a935e472053c3",
           "git_mode": "100644",
-          "sha256": "f676486f093b3d31dc2965f8fcdde62aa48b246c755c24c94a800032982fb0a9"
+          "sha256": "544020f60dd7b46a867b4643fecd58a1ec585ab4e0a43e22a73aa71017a858b9"
         }
       ]
     },
@@ -11866,7 +11866,7 @@
           "path": "contracts/libraries/MultiSendCallOnly.sol",
           "git_object": "7399f11911d80b1c46ecab5408aad7cb66c7f43a",
           "git_mode": "100644",
-          "sha256": "e5fb22c27491566892f38bca18669f9db44342b52ad6fcf54c43091e6154a31c"
+          "sha256": "12f54defb54e694d9ff8ff3a3f0dc31f6783a477368c4588d4c815418e45e9b0"
         }
       ]
     },
@@ -11911,7 +11911,7 @@
           "path": "contracts/proxies/IProxyCreationCallback.sol",
           "git_object": "b70f8ed255d6c03168bc78d91e25c6c2d424dc08",
           "git_mode": "100644",
-          "sha256": "7329b81d9473d538c23c2ea60be72d7e9250f3681c72b393b06b3a2aa31e3402"
+          "sha256": "459a52432cbc708fcc340d2e276030a4989c3947a251556baf5357f525121f07"
         }
       ]
     },
@@ -11926,7 +11926,7 @@
           "path": "contracts/proxies/SafeProxy.sol",
           "git_object": "eb21260363a19f1a35ef34e323761e63cf5600e3",
           "git_mode": "100644",
-          "sha256": "68c3c0a3558c215bab1c6eeb6d213cd3bcc502ec9e00b451135839d5a98d325e"
+          "sha256": "a32e2bb41a928cc17ac82a7240571e7ad8b8230555f711c13343584d8a4802bb"
         }
       ]
     },
@@ -11941,7 +11941,7 @@
           "path": "contracts/proxies/SafeProxyFactory.sol",
           "git_object": "57da0e15dcef15fdee164cd037e1505b1f77e1fd",
           "git_mode": "100644",
-          "sha256": "77573ef7191898235c9c39b0a38b51b536d533650b3a69caf14487f3e20cc344"
+          "sha256": "388255f21caa63a52ca9143a66cf5b626eb2c3988289104cf41c3ff85c8be664"
         }
       ]
     }

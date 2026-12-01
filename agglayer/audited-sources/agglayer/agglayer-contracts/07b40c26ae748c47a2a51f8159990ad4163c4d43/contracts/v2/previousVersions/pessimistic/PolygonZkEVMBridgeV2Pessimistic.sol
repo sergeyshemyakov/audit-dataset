@@ -4,11 +4,9 @@ pragma solidity 0.8.20;
 
 import "../../../interfaces/IBasePolygonZkEVMGlobalExitRoot.sol";
 import "../../../interfaces/IBridgeMessageReceiver.sol";
-
 import "../../../lib/EmergencyManager.sol";
 import "../../../lib/TokenWrapped.sol";
 import "../../lib/DepositContractV2.sol";
-
 import "./GlobalExitRootLibPessimistic.sol";
 import "./IPolygonZkEVMBridgeV2Pessimistic.sol";
 import "@openzeppelin/contracts-upgradeable4/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
@@ -709,14 +707,12 @@ contract PolygonZkEVMBridgeV2Pessimistic is DepositContractV2, EmergencyManager,
             leafIndex = uint32(globalIndex);
 
             // Verify merkle proof agains rollup exit root
-            if (
-                !verifyMerkleProof(
+            if (!verifyMerkleProof(
                     calculateRoot(leafValue, smtProofLocalExitRoot, leafIndex),
                     smtProofRollupExitRoot,
                     indexRollup,
                     rollupExitRoot
-                )
-            ) {
+                )) {
                 revert InvalidSmtProof();
             }
         }
@@ -873,9 +869,8 @@ contract PolygonZkEVMBridgeV2Pessimistic is DepositContractV2, EmergencyManager,
             // the following transferFrom should be fail. This prevents DoS attacks from using a signature
             // before the smartcontract call
             /* solhint-disable avoid-low-level-calls */
-            address(token).call(
-                abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s)
-            );
+            address(token)
+                .call(abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s));
         }
     }
 
@@ -967,6 +962,7 @@ contract PolygonZkEVMBridgeV2Pessimistic is DepositContractV2, EmergencyManager,
      * @notice Returns the encoded token metadata
      * @param token Address of the token
      */
+
     function getTokenMetadata(address token) public view returns (bytes memory) {
         return abi.encode(_safeName(token), _safeSymbol(token), _safeDecimals(token));
     }

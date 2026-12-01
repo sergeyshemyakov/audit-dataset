@@ -2,7 +2,7 @@ pragma solidity ^0.5.2;
 
 contract IDexStatementVerifier {
     /**
-     * Verifies that a STARK proof for an exchange state update is valid
+     *   Verifies that a STARK proof for an exchange state update is valid
      *   (see :sol:mod:`UpdateState`).
      *
      *   The state update with respect to a batch of transactions is defined by a transition from a

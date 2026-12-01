@@ -66,7 +66,9 @@ abstract contract FallbackManager is SelfAuthorized, IFallbackManager {
 
             let handler := sload(FALLBACK_HANDLER_STORAGE_SLOT)
 
-            if iszero(handler) { return(0, 0) }
+            if iszero(handler) {
+                return(0, 0)
+            }
 
             let ptr := mload(0x40)
             calldatacopy(ptr, 0, calldatasize())
@@ -79,7 +81,9 @@ abstract contract FallbackManager is SelfAuthorized, IFallbackManager {
             let success := call(gas(), handler, 0, ptr, add(calldatasize(), 20), 0, 0)
 
             returndatacopy(ptr, 0, returndatasize())
-            if iszero(success) { revert(ptr, returndatasize()) }
+            if iszero(success) {
+                revert(ptr, returndatasize())
+            }
             return(ptr, returndatasize())
         }
         /* solhint-enable no-inline-assembly */

@@ -1,4 +1,5 @@
 pragma solidity ^0.5.0;
+
 // TODO: Remove this and use upstream when
 // https://github.com/OpenZeppelin/openzeppelin-contracts/pull/1926/files gets merged
 

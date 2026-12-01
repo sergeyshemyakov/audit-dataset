@@ -3,12 +3,10 @@
 pragma solidity ^0.8.9;
 
 import "../../interfaces/slash-indicator/ISlashIndicator.sol";
-
 import "./CreditScore.sol";
 import "./SlashBridgeOperator.sol";
 import "./SlashBridgeVoting.sol";
 import "./SlashDoubleSign.sol";
-
 import "./SlashUnavailability.sol";
 import "@openzeppelin/contracts/proxy/utils/Initializable.sol";
 

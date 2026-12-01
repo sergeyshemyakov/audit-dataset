@@ -13,10 +13,9 @@ import {L2StandardERC20} from "../../standards/L2StandardERC20.sol";
  * unlike on Layer 1, Layer 2 accounts do not have a balance field.
  */
 contract BVM_ETH is L2StandardERC20 {
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() L2StandardERC20(Lib_PredeployAddresses.L2_STANDARD_BRIDGE, address(0), "Ether", "WETH", 18) {}
 }

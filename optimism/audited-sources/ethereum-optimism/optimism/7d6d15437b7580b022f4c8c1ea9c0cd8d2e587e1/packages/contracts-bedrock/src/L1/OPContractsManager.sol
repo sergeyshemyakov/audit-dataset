@@ -2,14 +2,12 @@
 pragma solidity 0.8.15;
 
 // Libraries
-
 import {Claim, Duration, GameType, GameTypes, Hash, OutputRoot} from "src/dispute/lib/Types.sol";
 import {Blueprint} from "src/libraries/Blueprint.sol";
 import {Bytes} from "src/libraries/Bytes.sol";
 import {Constants} from "src/libraries/Constants.sol";
 
 // Interfaces
-
 import {IL1CrossDomainMessenger} from "interfaces/L1/IL1CrossDomainMessenger.sol";
 import {IL1ERC721Bridge} from "interfaces/L1/IL1ERC721Bridge.sol";
 import {IL1StandardBridge} from "interfaces/L1/IL1StandardBridge.sol";
@@ -17,19 +15,16 @@ import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {IProtocolVersions} from "interfaces/L1/IProtocolVersions.sol";
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
-
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IBigStepper} from "interfaces/dispute/IBigStepper.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
-
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {IFaultDisputeGame} from "interfaces/dispute/IFaultDisputeGame.sol";
 import {IPermissionedDisputeGame} from "interfaces/dispute/IPermissionedDisputeGame.sol";
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
-
 import {IOptimismMintableERC20Factory} from "interfaces/universal/IOptimismMintableERC20Factory.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
@@ -310,13 +305,11 @@ contract OPContractsManager is ISemver {
 
         // Deploy legacy proxied contracts.
         output.l1StandardBridgeProxy = IL1StandardBridge(
-            payable(
-                Blueprint.deployFrom(
+            payable(Blueprint.deployFrom(
                     blueprint.l1ChugSplashProxy,
                     computeSalt(l2ChainId, saltMixer, "L1StandardBridge"),
                     abi.encode(output.opChainProxyAdmin)
-                )
-            )
+                ))
         );
         output.opChainProxyAdmin.setProxyType(address(output.l1StandardBridgeProxy), IProxyAdmin.ProxyType.CHUGSPLASH);
         string memory contractName = "OVM_L1CrossDomainMessenger";
@@ -327,9 +320,8 @@ contract OPContractsManager is ISemver {
                 abi.encode(output.addressManager, contractName)
             )
         );
-        output.opChainProxyAdmin.setProxyType(
-            address(output.l1CrossDomainMessengerProxy), IProxyAdmin.ProxyType.RESOLVED
-        );
+        output.opChainProxyAdmin
+            .setProxyType(address(output.l1CrossDomainMessengerProxy), IProxyAdmin.ProxyType.RESOLVED);
         output.opChainProxyAdmin.setImplementationName(address(output.l1CrossDomainMessengerProxy), contractName);
         // Now that all proxies are deployed, we can transfer ownership of the AddressManager to the ProxyAdmin.
         transferOwnership(address(output.addressManager), address(output.opChainProxyAdmin));
@@ -793,22 +785,12 @@ contract OPContractsManager is ISemver {
     // -------- Initializer Encoding --------
 
     /// @notice Helper method for encoding the L1ERC721Bridge initializer data.
-    function encodeL1ERC721BridgeInitializer(DeployOutput memory _output)
-        internal
-        view
-        virtual
-        returns (bytes memory)
-    {
+    function encodeL1ERC721BridgeInitializer(DeployOutput memory _output) internal view virtual returns (bytes memory) {
         return abi.encodeCall(IL1ERC721Bridge.initialize, (_output.l1CrossDomainMessengerProxy, superchainConfig));
     }
 
     /// @notice Helper method for encoding the OptimismPortal initializer data.
-    function encodeOptimismPortalInitializer(DeployOutput memory _output)
-        internal
-        view
-        virtual
-        returns (bytes memory)
-    {
+    function encodeOptimismPortalInitializer(DeployOutput memory _output) internal view virtual returns (bytes memory) {
         return abi.encodeCall(
             IOptimismPortal2.initialize,
             (
@@ -914,14 +896,18 @@ contract OPContractsManager is ISemver {
         address _proposer,
         address _challenger
     ) internal view virtual returns (bytes memory) {
-        bytes memory dataWithSelector =
-            abi.encodeCall(IPermissionedDisputeGame.__constructor__, (_params, _proposer, _challenger));
+        bytes memory dataWithSelector = abi.encodeCall(
+            IPermissionedDisputeGame.__constructor__, (_params, _proposer, _challenger)
+        );
         return Bytes.slice(dataWithSelector, 4);
     }
 
     /// @notice Returns default, standard config arguments for the SystemConfig initializer.
     /// This is used by subclasses to reduce code duplication.
-    function defaultSystemConfigParams(DeployInput memory, /* _input */ DeployOutput memory _output)
+    function defaultSystemConfigParams(
+        DeployInput memory, /* _input */
+        DeployOutput memory _output
+    )
         internal
         view
         virtual

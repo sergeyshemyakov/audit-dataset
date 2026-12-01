@@ -8,25 +8,21 @@ import {Ownable} from "./Lib_Ownable.sol";
  * @title Lib_AddressManager
  */
 contract Lib_AddressManager is Ownable {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event AddressSet(string _name, address _newAddress);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     mapping(bytes32 => address) private addresses;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Changes the address associated with a particular name.
@@ -48,11 +44,9 @@ contract Lib_AddressManager is Ownable {
         return addresses[_getNameHash(_name)];
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Computes the hash of a name.

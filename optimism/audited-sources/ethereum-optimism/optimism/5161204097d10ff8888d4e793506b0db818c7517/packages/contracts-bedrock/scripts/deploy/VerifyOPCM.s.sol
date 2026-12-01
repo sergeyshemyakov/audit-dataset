@@ -3,19 +3,15 @@ pragma solidity ^0.8.15;
 
 // Foundry
 import {Script} from "forge-std/Script.sol";
-
 import {stdJson} from "forge-std/StdJson.sol";
 import {console2 as console} from "forge-std/console2.sol";
 
 // Libraries
-
 import {LibString} from "@solady/utils/LibString.sol";
 import {Math} from "openzeppelin-contracts/contracts/utils/math/Math.sol";
-
 import {Config} from "scripts/libraries/Config.sol";
 import {Process} from "scripts/libraries/Process.sol";
 import {Bytes} from "src/libraries/Bytes.sol";
-
 import {Constants} from "src/libraries/Constants.sol";
 import {DevFeatures} from "src/libraries/DevFeatures.sol";
 import {SemverComp} from "src/libraries/SemverComp.sol";
@@ -23,7 +19,6 @@ import {SemverComp} from "src/libraries/SemverComp.sol";
 // Interfaces
 import {IOPContractsManager} from "interfaces/L1/IOPContractsManager.sol";
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
-
 import {IMIPS64} from "interfaces/cannon/IMIPS64.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 
@@ -841,9 +836,7 @@ contract VerifyOPCM is Script {
 
         // Put together the artifact info struct.
         return ArtifactInfo({
-            bytecode: bytecode,
-            deployedBytecode: deployedBytecode,
-            immutableRefs: _parseImmutableRefs(artifactJson)
+            bytecode: bytecode, deployedBytecode: deployedBytecode, immutableRefs: _parseImmutableRefs(artifactJson)
         });
     }
 

@@ -4,14 +4,16 @@ pragma solidity ^0.8.30;
 import {IMessageService} from "../../messaging/interfaces/IMessageService.sol";
 import {ITokenBridge} from "./interfaces/ITokenBridge.sol";
 
-import {TransientStorageReentrancyGuardUpgradeable} from
-    "../../security/reentrancy/TransientStorageReentrancyGuardUpgradeable.sol";
+import {
+    TransientStorageReentrancyGuardUpgradeable
+} from "../../security/reentrancy/TransientStorageReentrancyGuardUpgradeable.sol";
 import {IERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol";
-import {IERC20MetadataUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
-import {IERC20PermitUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20PermitUpgradeable.sol";
-
+import {
+    IERC20MetadataUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
+import {
+    IERC20PermitUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20PermitUpgradeable.sol";
 import {SafeERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol";
 import {BeaconProxy} from "@openzeppelin/contracts/proxy/beacon/BeaconProxy.sol";
 
@@ -24,13 +26,13 @@ import {StorageFiller39} from "./utils/StorageFiller39.sol";
 import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol";
 
 import {EfficientLeftRightKeccak} from "../../libraries/EfficientLeftRightKeccak.sol";
+
 /**
  * @title Linea Canonical Token Bridge
  * @notice Contract to manage cross-chain ERC-20 bridging.
  * @author ConsenSys Software Inc.
  * @custom:security-contact security-report@linea.build
  */
-
 abstract contract TokenBridgeBase is
     ITokenBridge,
     TransientStorageReentrancyGuardUpgradeable,
@@ -181,7 +183,7 @@ abstract contract TokenBridgeBase is
                     revert ZeroAddressNotAllowed();
                 }
                 nativeToBridgedToken[_initializationData.sourceChainId][_initializationData.reservedTokens[i]] =
-                    RESERVED_STATUS;
+                RESERVED_STATUS;
                 emit TokenReserved(_initializationData.reservedTokens[i]);
                 ++i;
             }

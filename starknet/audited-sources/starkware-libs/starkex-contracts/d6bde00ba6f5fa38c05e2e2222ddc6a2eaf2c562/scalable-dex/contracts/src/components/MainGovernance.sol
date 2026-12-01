@@ -3,7 +3,7 @@ pragma solidity ^0.5.2;
 import "./Governance.sol";
 
 /**
- * The StarkEx contract is governed by one or more Governors of which the initial one is the
+ *   The StarkEx contract is governed by one or more Governors of which the initial one is the
  *   deployer of the contract.
  *
  *   A governor has the sole authority to perform the following operations:

@@ -18,33 +18,29 @@ import {Lib_ReentrancyGuard} from "../../../libraries/utils/Lib_ReentrancyGuard.
  * Runtime target: defined by child contract
  */
 abstract contract Abs_BaseCrossDomainMessenger is iAbs_BaseCrossDomainMessenger, Lib_ReentrancyGuard {
-    /**
-     *
+    /**************
      *  Constants *
-     *
-     */
+     **************/
 
     // The default x-domain message sender being set to a non-zero value makes
     // deployment a bit more expensive, but in exchange the refund on every call to
     // `relayMessage` by the L1 and L2 messengers will be higher.
     address internal constant DEFAULT_XDOMAIN_SENDER = 0x000000000000000000000000000000000000dEaD;
 
-    /**
-     *
+    /**********************
      * Contract Variables *
-     *
-     */
+     **********************/
+
     mapping(bytes32 => bool) public relayedMessages;
     mapping(bytes32 => bool) public successfulMessages;
     mapping(bytes32 => bool) public sentMessages;
     uint256 public messageNonce;
     address internal xDomainMsgSender = DEFAULT_XDOMAIN_SENDER;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
+
     constructor() Lib_ReentrancyGuard() {}
 
     function xDomainMessageSender() public view override returns (address) {
@@ -68,11 +64,9 @@ abstract contract Abs_BaseCrossDomainMessenger is iAbs_BaseCrossDomainMessenger,
         emit SentMessage(xDomainCalldata);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Generates the correct cross domain calldata for a message.
@@ -100,7 +94,10 @@ abstract contract Abs_BaseCrossDomainMessenger is iAbs_BaseCrossDomainMessenger,
     function _sendXDomainMessage(
         bytes memory, // _message,
         uint256 // _gasLimit
-    ) internal virtual {
+    )
+        internal
+        virtual
+    {
         revert("Implement me in child contracts!");
     }
 }

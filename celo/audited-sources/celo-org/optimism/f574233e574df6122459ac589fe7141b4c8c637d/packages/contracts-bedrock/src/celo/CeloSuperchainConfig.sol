@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
-
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 import {Storage} from "src/libraries/Storage.sol";

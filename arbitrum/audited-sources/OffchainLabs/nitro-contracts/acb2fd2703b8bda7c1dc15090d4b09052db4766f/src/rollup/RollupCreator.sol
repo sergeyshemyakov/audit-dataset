@@ -5,16 +5,13 @@
 pragma solidity ^0.8.0;
 
 import "./BridgeCreator.sol";
-
 import {DeployHelper} from "./DeployHelper.sol";
 import "./IRollupAdmin.sol";
 import "./RollupProxy.sol";
-
 import "@offchainlabs/upgrade-executor/src/IUpgradeExecutor.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
 import "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
-
 import {IERC20, SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
 contract RollupCreator is Ownable {
@@ -138,8 +135,7 @@ contract RollupCreator is Ownable {
                 ,
                 ISequencerInbox ethSequencerInbox,
                 ISequencerInbox ethDelayBufferableSequencerInbox,
-                IInboxBase ethInbox,
-                ,
+                IInboxBase ethInbox,,
             ) = bridgeCreator.ethBasedTemplates();
             require(deployParams.maxDataSize == ethSequencerInbox.maxDataSize(), "SI_MAX_DATA_SIZE_MISMATCH");
             require(
@@ -151,8 +147,7 @@ contract RollupCreator is Ownable {
                 ,
                 ISequencerInbox erc20SequencerInbox,
                 ISequencerInbox erc20DelayBufferableSequencerInbox,
-                IInboxBase erc20Inbox,
-                ,
+                IInboxBase erc20Inbox,,
             ) = bridgeCreator.erc20BasedTemplates();
             require(deployParams.maxDataSize == erc20SequencerInbox.maxDataSize(), "SI_MAX_DATA_SIZE_MISMATCH");
             require(

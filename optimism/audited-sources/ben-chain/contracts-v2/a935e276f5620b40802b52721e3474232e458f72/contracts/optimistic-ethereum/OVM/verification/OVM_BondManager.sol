@@ -19,11 +19,9 @@ import {iOVM_FraudVerifier} from "../../iOVM/verification/iOVM_FraudVerifier.sol
  * Runtime target: EVM
  */
 contract OVM_BondManager is iOVM_BondManager, Lib_AddressResolver {
-    /**
-     *
+    /****************************
      * Constants and Parameters *
-     *
-     */
+     ****************************/
 
     /// The period to find the earliest fraud proof for a publisher
     uint256 public constant multiFraudProofPeriod = 7 days;
@@ -34,20 +32,16 @@ contract OVM_BondManager is iOVM_BondManager, Lib_AddressResolver {
     /// The minimum collateral a sequencer must post
     uint256 public constant requiredCollateral = 1 ether;
 
-    /**
-     *
+    /*******************************************
      * Contract Variables: Contract References *
-     *
-     */
+     *******************************************/
 
     /// The bond token
     ERC20 public immutable token;
 
-    /**
-     *
+    /********************************************
      * Contract Variables: Internal Accounting  *
-     *
-     */
+     *******************************************/
 
     /// The bonds posted by each proposer
     mapping(address => Bond) public bonds;
@@ -56,11 +50,9 @@ contract OVM_BondManager is iOVM_BondManager, Lib_AddressResolver {
     /// for posting witnesses
     mapping(bytes32 => Rewards) public witnessProviders;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// Initializes with a ERC20 token to be used for the fidelity bonds
     /// and with the Address Manager
@@ -68,11 +60,9 @@ contract OVM_BondManager is iOVM_BondManager, Lib_AddressResolver {
         token = _token;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /// Adds `who` to the list of witnessProviders for the provided `preStateRoot`.
     function recordGasSpent(bytes32 _preStateRoot, bytes32 _txHash, address who, uint256 gasSpent) public override {

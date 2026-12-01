@@ -24,11 +24,9 @@ import {L1ERC20Gateway} from "./L1ERC20Gateway.sol";
 contract L1StandardERC20Gateway is Initializable, ScrollGatewayBase, L1ERC20Gateway {
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The address of ScrollStandardERC20 implementation in L2.
     address public l2TokenImplementation;
@@ -42,11 +40,10 @@ contract L1StandardERC20Gateway is Initializable, ScrollGatewayBase, L1ERC20Gate
     /// pass deploy data on first call to the token.
     mapping(address => address) private tokenMapping;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -74,11 +71,9 @@ contract L1StandardERC20Gateway is Initializable, ScrollGatewayBase, L1ERC20Gate
         l2TokenFactory = _l2TokenFactory;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function getL2ERC20Address(address _l1Token) public view override returns (address) {
@@ -89,11 +84,9 @@ contract L1StandardERC20Gateway is Initializable, ScrollGatewayBase, L1ERC20Gate
         return Clones.predictDeterministicAddress(l2TokenImplementation, _salt, l2TokenFactory);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L1ERC20Gateway
     function _beforeFinalizeWithdrawERC20(address _l1Token, address _l2Token, address, address, uint256, bytes calldata)

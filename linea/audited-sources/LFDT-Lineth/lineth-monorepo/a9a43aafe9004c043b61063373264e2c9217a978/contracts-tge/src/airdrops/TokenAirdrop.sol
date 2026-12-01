@@ -142,9 +142,9 @@ contract TokenAirdrop is Ownable2Step {
      */
     function calculateAllocation(address _account) public view returns (uint256 tokenAllocation) {
         if (address(PRIMARY_FACTOR_ADDRESS) != address(0)) {
-            tokenAllocation = (
-                PRIMARY_FACTOR_ADDRESS.balanceOf(_account) * PRIMARY_CONDITIONAL_MULTIPLIER_ADDRESS.balanceOf(_account)
-            ) / DENOMINATOR;
+            tokenAllocation =
+                (PRIMARY_FACTOR_ADDRESS.balanceOf(_account)
+                        * PRIMARY_CONDITIONAL_MULTIPLIER_ADDRESS.balanceOf(_account)) / DENOMINATOR;
         }
 
         if (address(SECONDARY_FACTOR_ADDRESS) != address(0)) {

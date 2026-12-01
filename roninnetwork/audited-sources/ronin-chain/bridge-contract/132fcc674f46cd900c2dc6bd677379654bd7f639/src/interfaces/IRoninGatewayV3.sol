@@ -186,8 +186,5 @@ interface IRoninGatewayV3 is MappedTokenConsumer {
      * @dev Returns mainchain token address.
      * Reverts for unsupported token.
      */
-    function getMainchainToken(address _roninToken, uint256 _chainId)
-        external
-        view
-        returns (MappedToken memory _token);
+    function getMainchainToken(address _roninToken, uint256 _chainId) external view returns (MappedToken memory _token);
 }

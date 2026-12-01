@@ -311,8 +311,10 @@ contract ACE is IAZTEC, Ownable, NoteRegistry {
             // to convert to a bit index, we multiply by 8
             // i.e. bit index = shl(3, and(_proof & 0x1f))
             // => result = shr(shl(3, and_proof & 0x1f), value)
-            isValidatorDisabled :=
-                shr(shl(0x03, and(_proof, 0x1f)), sload(add(shr(5, _proof), disabledValidators_slot)))
+            isValidatorDisabled := shr(
+                shl(0x03, and(_proof, 0x1f)),
+                sload(add(shr(5, _proof), disabledValidators_slot))
+            )
 
             // Next, compute validatedProofHash = keccak256(abi.encode(_proofHash, _proof, _sender))
             // cache free memory pointer - we will overwrite it when computing hash (cheaper than using free memory)
@@ -393,3 +395,4 @@ contract ACE is IAZTEC, Ownable, NoteRegistry {
         }
     }
 }
+

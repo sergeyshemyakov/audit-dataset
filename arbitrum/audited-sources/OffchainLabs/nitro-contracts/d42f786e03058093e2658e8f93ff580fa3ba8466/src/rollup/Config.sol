@@ -5,11 +5,9 @@
 pragma solidity ^0.8.0;
 
 import "../bridge/IBridge.sol";
-
 import "../bridge/IInboxBase.sol";
 import "../bridge/IOutbox.sol";
 import "../bridge/ISequencerInbox.sol";
-
 import "../challengeV2/IEdgeChallengeManager.sol";
 import "../state/GlobalState.sol";
 import "../state/Machine.sol";

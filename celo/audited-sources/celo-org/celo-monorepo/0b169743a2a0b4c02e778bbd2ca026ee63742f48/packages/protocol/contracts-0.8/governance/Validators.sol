@@ -10,12 +10,10 @@ import "../../contracts/governance/interfaces/IValidators.sol";
 
 import "../../contracts/common/FixidityLib.sol";
 import "../../contracts/common/Initializable.sol";
-
 import "../../contracts/common/interfaces/ICeloVersionedContract.sol";
 import "../../contracts/common/libraries/ReentrancyGuard.sol";
 import "../common/PrecompilesOverride.sol";
 import "../common/UsingRegistry.sol";
-
 import "../common/interfaces/IStableToken.sol";
 import "../common/linkedlists/AddressLinkedList.sol";
 

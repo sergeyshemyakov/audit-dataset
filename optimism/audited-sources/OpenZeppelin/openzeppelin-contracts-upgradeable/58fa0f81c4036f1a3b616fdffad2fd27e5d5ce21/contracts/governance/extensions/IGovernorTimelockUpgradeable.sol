@@ -15,7 +15,6 @@ abstract contract IGovernorTimelockUpgradeable is Initializable, IGovernorUpgrad
     function __IGovernorTimelock_init() internal onlyInitializing {}
 
     function __IGovernorTimelock_init_unchained() internal onlyInitializing {}
-
     event ProposalQueued(uint256 proposalId, uint256 eta);
 
     function timelock() public view virtual returns (address);

@@ -16,11 +16,9 @@ import {IScrollChain} from "./IScrollChain.sol";
 /// @title ScrollChain
 /// @notice This contract maintains data for the Scroll rollup.
 contract ScrollChain is OwnableUpgradeable, IScrollChain {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when owner updates the status of sequencer.
     /// @param account The address of account updated.
@@ -37,20 +35,16 @@ contract ScrollChain is OwnableUpgradeable, IScrollChain {
     /// @param newMaxNumL2TxInChunk The new value of `maxNumL2TxInChunk`.
     event UpdateMaxNumL2TxInChunk(uint256 oldMaxNumL2TxInChunk, uint256 newMaxNumL2TxInChunk);
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The chain id of the corresponding layer 2 chain.
     uint32 public immutable layer2ChainId;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The maximum number of transactions allowed in each chunk.
     uint256 public maxNumL2TxInChunk;
@@ -76,22 +70,20 @@ contract ScrollChain is OwnableUpgradeable, IScrollChain {
     /// @inheritdoc IScrollChain
     mapping(uint256 => bytes32) public override withdrawRoots;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier OnlySequencer() {
         // @note In the decentralized mode, it should be only called by a list of validator.
         require(isSequencer[msg.sender], "caller not sequencer");
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(uint32 _chainId) {
         layer2ChainId = _chainId;
     }
@@ -107,22 +99,18 @@ contract ScrollChain is OwnableUpgradeable, IScrollChain {
         emit UpdateMaxNumL2TxInChunk(0, _maxNumL2TxInChunk);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IScrollChain
     function isBatchFinalized(uint256 _batchIndex) external view override returns (bool) {
         return _batchIndex <= lastFinalizedBatchIndex;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Import layer 2 genesis block
     function importGenesisBatch(bytes calldata _batchHeader, bytes32 _stateRoot) external {
@@ -339,11 +327,9 @@ contract ScrollChain is OwnableUpgradeable, IScrollChain {
         emit FinalizeBatch(_batchHash, _postStateRoot, _withdrawRoot);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the status of sequencer.
     /// @dev This function can only called by contract owner.
@@ -373,11 +359,9 @@ contract ScrollChain is OwnableUpgradeable, IScrollChain {
         emit UpdateMaxNumL2TxInChunk(_oldMaxNumL2TxInChunk, _maxNumL2TxInChunk);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to load batch header from calldata to memory.
     /// @param _batchHeader The batch header in calldata.

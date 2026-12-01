@@ -3,7 +3,6 @@ pragma solidity ^0.8.9;
 
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
-
 import "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -12,6 +11,7 @@ import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import "./DelegationManagerStorage.sol";
 import "./WhiteListBase.sol";
 import "./interfaces/IDelegation.sol";
+
 /**
  * @title The primary entry- and exit-point for funds into and out.
  * @author Layr Labs, Inc.
@@ -24,7 +24,6 @@ import "./interfaces/IDelegation.sol";
  * - recording deposit for securing
  * - slashing of assets for permissioned strategies
  */
-
 abstract contract DelegationManager is
     Initializable,
     OwnableUpgradeable,
@@ -549,10 +548,8 @@ abstract contract DelegationManager is
             return false;
         }
 
-        return (
-            uint32(block.timestamp) >= queuedWithdrawals[withdrawalRoot].unlockTimestamp
-                || (queuedWithdrawal.delegatedAddress == address(0))
-        );
+        return (uint32(block.timestamp) >= queuedWithdrawals[withdrawalRoot].unlockTimestamp
+                || (queuedWithdrawal.delegatedAddress == address(0)));
     }
 
     /**
@@ -579,8 +576,7 @@ abstract contract DelegationManager is
 
     /// @notice Returns the keccak256 hash of `queuedWithdrawal`.
     function calculateWithdrawalRoot(QueuedWithdrawal memory queuedWithdrawal) public pure returns (bytes32) {
-        return (
-            keccak256(
+        return (keccak256(
                 abi.encode(
                     queuedWithdrawal.delegations,
                     queuedWithdrawal.tokens,
@@ -589,7 +585,6 @@ abstract contract DelegationManager is
                     queuedWithdrawal.withdrawerAndNonce,
                     queuedWithdrawal.delegatedAddress
                 )
-            )
-        );
+            ));
     }
 }

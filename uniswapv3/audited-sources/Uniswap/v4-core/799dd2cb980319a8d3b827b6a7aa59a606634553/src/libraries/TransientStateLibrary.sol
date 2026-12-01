@@ -4,7 +4,6 @@ pragma solidity ^0.8.24;
 import {IPoolManager} from "../interfaces/IPoolManager.sol";
 import {Currency} from "../types/Currency.sol";
 import {CurrencyReserves} from "./CurrencyReserves.sol";
-
 import {Lock} from "./Lock.sol";
 import {NonZeroDeltaCount} from "./NonZeroDeltaCount.sol";
 
@@ -12,7 +11,6 @@ import {NonZeroDeltaCount} from "./NonZeroDeltaCount.sol";
 library TransientStateLibrary {
     /// @notice returns the reserves for the synced currency
     /// @param manager The pool manager contract.
-
     /// @return uint256 The reserves of the currency.
     /// @dev returns 0 if the reserves are not synced or value is 0.
     /// Checks the synced currency to only return valid reserve values (after a sync and before a settle).

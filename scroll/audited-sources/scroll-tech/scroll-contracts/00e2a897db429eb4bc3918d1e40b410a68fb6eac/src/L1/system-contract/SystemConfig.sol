@@ -4,11 +4,9 @@ pragma solidity =0.8.24;
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 
 contract SystemConfig is OwnableUpgradeable {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when the message queue parameters are updated.
     /// @param oldParams The old parameters.
@@ -25,11 +23,9 @@ contract SystemConfig is OwnableUpgradeable {
     /// @param newSigner The new signer.
     event SignerUpdated(address oldSigner, address newSigner);
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @notice Parameters for the message queue.
     /// @param maxGasLimit The maximum gas limit allowed for each L1 message.
@@ -53,11 +49,9 @@ contract SystemConfig is OwnableUpgradeable {
         uint24 maxDelayMessageQueue;
     }
 
-    /**
-     *
+    /*********************
      * Storage Variables *
-     *
-     */
+     *********************/
 
     /// @notice The parameters for the message queue.
     MessageQueueParameters public messageQueueParameters;
@@ -68,11 +62,10 @@ contract SystemConfig is OwnableUpgradeable {
     /// @dev The address of the current authorized signer.
     address private currentSigner;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -91,11 +84,9 @@ contract SystemConfig is OwnableUpgradeable {
         enforcedBatchParameters = _enforcedBatchParameters;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice Return the current authorized signer.
     /// @return The authorized signer address.
@@ -103,11 +94,9 @@ contract SystemConfig is OwnableUpgradeable {
         return currentSigner;
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the message queue parameters.
     /// @param _params The new message queue parameters.

@@ -5,11 +5,9 @@ pragma solidity >0.5.0 <0.9.0;
  * @title ICrossDomainMessenger
  */
 interface IMessageService {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /**
      * @notice Returns the original sender of the message on the origin layer.
@@ -17,11 +15,9 @@ interface IMessageService {
      */
     function sender() external view returns (address);
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @notice Sends a message for transporting from the given chain.

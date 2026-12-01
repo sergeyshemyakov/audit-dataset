@@ -2,8 +2,9 @@
 pragma solidity 0.8.10;
 
 /* Library Imports */
-import {Lib_SecureMerkleTrie} from
-    "../../../lib/optimism/packages/contracts/contracts/libraries/trie/Lib_SecureMerkleTrie.sol";
+import {
+    Lib_SecureMerkleTrie
+} from "../../../lib/optimism/packages/contracts/contracts/libraries/trie/Lib_SecureMerkleTrie.sol";
 
 /**
  * @title WithdrawalVerifier

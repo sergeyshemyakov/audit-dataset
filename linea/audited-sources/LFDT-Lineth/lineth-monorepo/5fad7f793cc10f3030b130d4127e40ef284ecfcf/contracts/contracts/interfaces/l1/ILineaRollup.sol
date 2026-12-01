@@ -293,8 +293,7 @@ interface ILineaRollup {
      * @param _rollingHash Last finalized L1 rolling hash as part of the feedback loop.
      * @param _lastFinalizedTimestamp Last finalized L2 block timestamp.
      */
-    function setFallbackOperator(uint256 _messageNumber, bytes32 _rollingHash, uint256 _lastFinalizedTimestamp)
-        external;
+    function setFallbackOperator(uint256 _messageNumber, bytes32 _rollingHash, uint256 _lastFinalizedTimestamp) external;
 
     /**
      * @notice Unsets the verifier contract address for a proof type.

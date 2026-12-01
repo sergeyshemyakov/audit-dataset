@@ -325,8 +325,8 @@ contract LockedGold is ILockedGold, ICeloVersionedContract, ReentrancyGuard, Ini
 
         uint256 totalLockedGold = getAccountTotalLockedGold(delegatorAccount);
         if (totalLockedGold == 0) {
-            delegated.totalDelegatedCeloFraction =
-                delegated.totalDelegatedCeloFraction.subtract(currentDelegateeInfo.percentage).add(percentageToDelegate);
+            delegated.totalDelegatedCeloFraction = delegated.totalDelegatedCeloFraction
+                .subtract(currentDelegateeInfo.percentage).add(percentageToDelegate);
             currentDelegateeInfo.percentage = percentageToDelegate;
 
             emit CeloDelegated(
@@ -351,9 +351,8 @@ contract LockedGold is ILockedGold, ICeloVersionedContract, ReentrancyGuard, Ini
 
         // amount that will really be delegated - whatever is already
         // delegated to this particular delagatee is already subracted from this
-        uint256 amountToDelegate = FixidityLib.newFixed(totalLockedGold).multiply(percentageToDelegate).subtract(
-            FixidityLib.newFixed(currentDelegateeInfo.currentAmount)
-        ).fromFixed();
+        uint256 amountToDelegate = FixidityLib.newFixed(totalLockedGold).multiply(percentageToDelegate)
+            .subtract(FixidityLib.newFixed(currentDelegateeInfo.currentAmount)).fromFixed();
 
         delegated.totalDelegatedCeloFraction =
             delegated.totalDelegatedCeloFraction.subtract(currentDelegateeInfo.percentage).add(percentageToDelegate);
@@ -456,9 +455,8 @@ contract LockedGold is ILockedGold, ICeloVersionedContract, ReentrancyGuard, Ini
         uint256 totalReferendumVotes = getGovernance().getAmountOfGoldUsedForVoting(delegatee);
         uint256 unusedReferendumVotes = delegateeTotalVotingPower.sub(totalReferendumVotes);
         if (unusedReferendumVotes < amountToRevoke) {
-            getGovernance().removeVotesWhenRevokingDelegatedVotes(
-                delegatee, delegateeTotalVotingPower.sub(amountToRevoke)
-            );
+            getGovernance()
+                .removeVotesWhenRevokingDelegatedVotes(delegatee, delegateeTotalVotingPower.sub(amountToRevoke));
         }
         delegateeInfo.currentAmount = delegateeInfo.currentAmount.sub(amountToRevoke);
         totalDelegatedCelo[delegatee] = totalDelegatedCelo[delegatee].sub(amountToRevoke);
@@ -608,9 +606,8 @@ contract LockedGold is ILockedGold, ICeloVersionedContract, ReentrancyGuard, Ini
         DelegatedInfo storage currentDelegateeInfo =
             delegatorInfo[delegator].delegateesWithPercentagesAndAmount[delegatee];
 
-        uint256 amountToDelegate = FixidityLib.newFixed(getAccountTotalLockedGold(delegator)).multiply(
-            currentDelegateeInfo.percentage
-        ).fromFixed();
+        uint256 amountToDelegate = FixidityLib.newFixed(getAccountTotalLockedGold(delegator))
+            .multiply(currentDelegateeInfo.percentage).fromFixed();
 
         expected = amountToDelegate;
         real = currentDelegateeInfo.currentAmount;

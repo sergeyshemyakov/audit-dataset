@@ -7,9 +7,7 @@ interface IMockValidators {
 
     function updateEcdsaPublicKey(address, address, bytes calldata) external returns (bool);
 
-    function updatePublicKeys(address, address, bytes calldata, bytes calldata, bytes calldata)
-        external
-        returns (bool);
+    function updatePublicKeys(address, address, bytes calldata, bytes calldata, bytes calldata) external returns (bool);
 
     function setValidator(address) external;
 

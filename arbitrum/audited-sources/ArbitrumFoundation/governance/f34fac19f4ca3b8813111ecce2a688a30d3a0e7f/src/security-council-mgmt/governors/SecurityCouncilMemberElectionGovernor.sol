@@ -103,7 +103,10 @@ contract SecurityCouncilMemberElectionGovernor is
         uint256[] memory, /* values */
         bytes[] memory callDatas,
         bytes32 /* descriptionHash */
-    ) internal override {
+    )
+        internal
+        override
+    {
         // we know that the election index is part of the calldatas
         uint256 electionIndex = extractElectionIndex(callDatas);
 
@@ -115,8 +118,7 @@ contract SecurityCouncilMemberElectionGovernor is
         // One of these actions should be taken otherwise the election will stay in this contract
         // and could be executed at a later unintended date.
         securityCouncilManager.replaceCohort({
-            _newCohort: topNominees(proposalId),
-            _cohort: electionIndexToCohort(electionIndex)
+            _newCohort: topNominees(proposalId), _cohort: electionIndexToCohort(electionIndex)
         });
     }
 

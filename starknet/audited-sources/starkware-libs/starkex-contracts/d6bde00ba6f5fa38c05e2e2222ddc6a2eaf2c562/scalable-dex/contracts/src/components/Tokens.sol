@@ -5,11 +5,10 @@ import "../interfaces/MGovernance.sol";
 import "../interfaces/MTokens.sol";
 import "../libraries/LibConstants.sol";
 import "../libraries/LibErrors.sol";
-
 import "./MainStorage.sol";
 
 /**
- * Registration of a new token (:sol:func:`registerToken`) entails defining a new token ID
+ *   Registration of a new token (:sol:func:`registerToken`) entails defining a new token ID
  *   identifying the token within the system, and associating it with an `assetData` array of bytes and
  *   a quantization factor (`quantum`).
  *
@@ -93,8 +92,10 @@ contract Tokens is MainStorage, LibErrors, LibConstants, MGovernance, MTokens {
     function extractSelector(bytes memory assetData) internal pure returns (bytes4 selector) {
         // solium-disable-next-line security/no-inline-assembly
         assembly {
-            selector :=
-                and(0xffffffff00000000000000000000000000000000000000000000000000000000, mload(add(assetData, 0x20)))
+            selector := and(
+                0xffffffff00000000000000000000000000000000000000000000000000000000,
+                mload(add(assetData, 0x20))
+            )
         }
     }
 

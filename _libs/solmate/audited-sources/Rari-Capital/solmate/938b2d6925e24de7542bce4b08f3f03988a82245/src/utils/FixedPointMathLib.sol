@@ -24,7 +24,9 @@ library FixedPointMathLib {
             z := mul(x, y)
 
             // Equivalent to require(x == 0 || (x * y) / x == y)
-            if iszero(or(iszero(x), eq(div(z, x), y))) { revert(0, 0) }
+            if iszero(or(iszero(x), eq(div(z, x), y))) {
+                revert(0, 0)
+            }
 
             // If baseUnit is zero this will return zero instead of reverting.
             z := div(z, baseUnit)
@@ -41,7 +43,9 @@ library FixedPointMathLib {
                 iszero(y),
                 // Equivalent to require(x == 0 || (x * baseUnit) / x == baseUnit)
                 iszero(or(iszero(x), eq(div(z, x), baseUnit)))
-            ) { revert(0, 0) }
+            ) {
+                revert(0, 0)
+            }
 
             // We ensure y is not zero above, so there is never division by zero here.
             z := div(z, y)
@@ -53,25 +57,45 @@ library FixedPointMathLib {
             switch x
             case 0 {
                 switch n
-                case 0 { z := baseUnit }
-                default { z := 0 }
+                case 0 {
+                    z := baseUnit
+                }
+                default {
+                    z := 0
+                }
             }
             default {
                 switch mod(n, 2)
-                case 0 { z := baseUnit }
-                default { z := x }
+                case 0 {
+                    z := baseUnit
+                }
+                default {
+                    z := x
+                }
                 let half := div(baseUnit, 2)
-                for { n := div(n, 2) } n { n := div(n, 2) } {
+                for {
+                    n := div(n, 2)
+                } n {
+                    n := div(n, 2)
+                } {
                     let xx := mul(x, x)
-                    if iszero(eq(div(xx, x), x)) { revert(0, 0) }
+                    if iszero(eq(div(xx, x), x)) {
+                        revert(0, 0)
+                    }
                     let xxRound := add(xx, half)
-                    if lt(xxRound, xx) { revert(0, 0) }
+                    if lt(xxRound, xx) {
+                        revert(0, 0)
+                    }
                     x := div(xxRound, baseUnit)
                     if mod(n, 2) {
                         let zx := mul(z, x)
-                        if and(iszero(iszero(x)), iszero(eq(div(zx, x), z))) { revert(0, 0) }
+                        if and(iszero(iszero(x)), iszero(eq(div(zx, x), z))) {
+                            revert(0, 0)
+                        }
                         let zxRound := add(zx, half)
-                        if lt(zxRound, zx) { revert(0, 0) }
+                        if lt(zxRound, zx) {
+                            revert(0, 0)
+                        }
                         z := div(zxRound, baseUnit)
                     }
                 }

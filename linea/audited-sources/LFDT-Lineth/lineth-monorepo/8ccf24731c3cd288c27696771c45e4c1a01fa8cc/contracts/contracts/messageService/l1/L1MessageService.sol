@@ -4,7 +4,6 @@ pragma solidity ^0.8.19;
 import "../interfaces/IGenericErrors.sol";
 import "../interfaces/IMessageService.sol";
 import "../lib/Codec.sol";
-
 import "../lib/PauseManager.sol";
 import "../lib/RateLimiter.sol";
 import "./L1MessageManager.sol";
@@ -16,7 +15,6 @@ import "./L1MessageManager.sol";
 abstract contract L1MessageService is RateLimiter, L1MessageManager, PauseManager, IMessageService, IGenericErrors {
     using CodecV2 for *;
     // @dev This is initialised to save user cost with existing slot.
-
     uint256 public nextMessageNumber;
 
     address private _messageSender;

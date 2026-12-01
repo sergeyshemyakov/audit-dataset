@@ -1,9 +1,7 @@
 pragma solidity =0.5.16;
 
 import "./UniswapV2ERC20.sol";
-
 import "./interfaces/IERC20.sol";
-
 import "./interfaces/IUniswapV2Callee.sol";
 import "./interfaces/IUniswapV2Factory.sol";
 import "./interfaces/IUniswapV2Pair.sol";
@@ -30,7 +28,6 @@ contract UniswapV2Pair is IUniswapV2Pair, UniswapV2ERC20 {
     uint256 public kLast; // reserve0 * reserve1, as of immediately after the most recent liquidity event
 
     uint256 private unlocked = 1;
-
     modifier lock() {
         require(unlocked == 1, "UniswapV2: LOCKED");
         unlocked = 0;
@@ -132,8 +129,8 @@ contract UniswapV2Pair is IUniswapV2Pair, UniswapV2ERC20 {
 
         _update(balance0, balance1, _reserve0, _reserve1);
         if (feeOn) {
-            kLast = uint256(reserve0).mul(reserve1);
-        } // reserve0 and reserve1 are up-to-date
+            kLast = uint256(reserve0).mul(reserve1); // reserve0 and reserve1 are up-to-date
+        }
         emit Mint(msg.sender, amount0, amount1);
     }
 
@@ -159,8 +156,8 @@ contract UniswapV2Pair is IUniswapV2Pair, UniswapV2ERC20 {
 
         _update(balance0, balance1, _reserve0, _reserve1);
         if (feeOn) {
-            kLast = uint256(reserve0).mul(reserve1);
-        } // reserve0 and reserve1 are up-to-date
+            kLast = uint256(reserve0).mul(reserve1); // reserve0 and reserve1 are up-to-date
+        }
         emit Burn(msg.sender, amount0, amount1, to);
     }
 
@@ -172,17 +169,16 @@ contract UniswapV2Pair is IUniswapV2Pair, UniswapV2ERC20 {
 
         uint256 balance0;
         uint256 balance1;
-        {
-            // scope for _token{0,1}, avoids stack too deep errors
+        { // scope for _token{0,1}, avoids stack too deep errors
             address _token0 = token0;
             address _token1 = token1;
             require(to != _token0 && to != _token1, "UniswapV2: INVALID_TO");
             if (amount0Out > 0) {
-                _safeTransfer(_token0, to, amount0Out);
-            } // optimistically transfer tokens
+                _safeTransfer(_token0, to, amount0Out); // optimistically transfer tokens
+            }
             if (amount1Out > 0) {
-                _safeTransfer(_token1, to, amount1Out);
-            } // optimistically transfer tokens
+                _safeTransfer(_token1, to, amount1Out); // optimistically transfer tokens
+            }
             if (data.length > 0) {
                 IUniswapV2Callee(to).uniswapV2Call(msg.sender, amount0Out, amount1Out, data);
             }
@@ -192,8 +188,7 @@ contract UniswapV2Pair is IUniswapV2Pair, UniswapV2ERC20 {
         uint256 amount0In = balance0 > _reserve0 - amount0Out ? balance0 - (_reserve0 - amount0Out) : 0;
         uint256 amount1In = balance1 > _reserve1 - amount1Out ? balance1 - (_reserve1 - amount1Out) : 0;
         require(amount0In > 0 || amount1In > 0, "UniswapV2: INSUFFICIENT_INPUT_AMOUNT");
-        {
-            // scope for reserve{0,1}Adjusted, avoids stack too deep errors
+        { // scope for reserve{0,1}Adjusted, avoids stack too deep errors
             uint256 balance0Adjusted = balance0.mul(1000).sub(amount0In.mul(3));
             uint256 balance1Adjusted = balance1.mul(1000).sub(amount1In.mul(3));
             require(

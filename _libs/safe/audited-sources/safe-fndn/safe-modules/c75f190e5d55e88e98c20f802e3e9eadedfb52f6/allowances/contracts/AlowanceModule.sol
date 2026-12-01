@@ -16,31 +16,30 @@ interface GnosisSafe {
 }
 
 contract AllowanceModule is SignatureDecoder {
+
     string public constant NAME = "Allowance Module";
     string public constant VERSION = "0.1.0";
 
-    bytes32 public constant DOMAIN_SEPARATOR_TYPEHASH =
-        0x47e79534a245952e8b16893a336b85a3d9ea9fa8c573f3d803afb92a79469218;
+    bytes32 public constant DOMAIN_SEPARATOR_TYPEHASH = 0x47e79534a245952e8b16893a336b85a3d9ea9fa8c573f3d803afb92a79469218;
     // keccak256(
     //     "EIP712Domain(uint256 chainId,address verifyingContract)"
     // );
 
-    bytes32 public constant ALLOWANCE_TRANSFER_TYPEHASH =
-        0x80b006280932094e7cc965863eb5118dc07e5d272c6670c4a7c87299e04fceeb;
+    bytes32 public constant ALLOWANCE_TRANSFER_TYPEHASH = 0x80b006280932094e7cc965863eb5118dc07e5d272c6670c4a7c87299e04fceeb;
     // keccak256(
     //     "AllowanceTransfer(address safe,address token,uint96 amount,address paymentToken,uint96 payment,uint16 nonce)"
     // );
 
     // Safe -> Delegate -> Allowance
-    mapping(address => mapping(address => mapping(address => Allowance))) public allowances;
+    mapping(address => mapping (address => mapping(address => Allowance))) public allowances;
     // Safe -> Delegate -> Tokens
-    mapping(address => mapping(address => address[])) public tokens;
+    mapping(address => mapping (address => address[])) public tokens;
     // Safe -> Delegates double linked list entry points
     mapping(address => uint48) public delegatesStart;
     // Safe -> Delegates double linked list
-    mapping(address => mapping(uint48 => Delegate)) public delegates;
+    mapping(address => mapping (uint48 => Delegate)) public delegates;
 
-    // We use a double linked list for the delegates. The id is the first 6 bytes.
+    // We use a double linked list for the delegates. The id is the first 6 bytes. 
     // To double check the address in case of collision, the address is part of the struct.
     struct Delegate {
         address delegate;
@@ -59,12 +58,8 @@ contract AllowanceModule is SignatureDecoder {
 
     event AddDelegate(address indexed safe, address delegate);
     event RemoveDelegate(address indexed safe, address delegate);
-    event ExecuteAllowanceTransfer(
-        address indexed safe, address delegate, address token, address to, uint96 value, uint16 nonce
-    );
-    event PayAllowanceTransfer(
-        address indexed safe, address delegate, address paymentToken, address paymentReceiver, uint96 payment
-    );
+    event ExecuteAllowanceTransfer(address indexed safe, address delegate, address token, address to, uint96 value, uint16 nonce);
+    event PayAllowanceTransfer(address indexed safe, address delegate, address paymentToken, address paymentReceiver, uint96 payment);
     event SetAllowance(address indexed safe, address delegate, address token, uint96 allowanceAmount, uint16 resetTime);
     event ResetAllowance(address indexed safe, address delegate, address token);
     event DeleteAllowance(address indexed safe, address delegate, address token);
@@ -75,20 +70,12 @@ contract AllowanceModule is SignatureDecoder {
     /// @param allowanceAmount allowance in smallest token unit.
     /// @param resetTimeMin Time after which the allowance should reset
     /// @param resetBaseMin Time based on which the reset time should be increased
-    function setAllowance(
-        address delegate,
-        address token,
-        uint96 allowanceAmount,
-        uint16 resetTimeMin,
-        uint32 resetBaseMin
-    ) public {
-        require(
-            delegates[msg.sender][uint48(delegate)].delegate == delegate,
-            "delegates[msg.sender][uint48(delegate)].delegate == delegate"
-        );
+    function setAllowance(address delegate, address token, uint96 allowanceAmount, uint16 resetTimeMin, uint32 resetBaseMin)
+        public
+    {
+        require(delegates[msg.sender][uint48(delegate)].delegate == delegate, "delegates[msg.sender][uint48(delegate)].delegate == delegate");
         Allowance memory allowance = getAllowance(msg.sender, delegate, token);
-        if (allowance.nonce == 0) {
-            // New token
+        if (allowance.nonce == 0) { // New token
             // Nonce should never be 0 once allowance has been activated
             allowance.nonce = 1;
             tokens[msg.sender][delegate].push(token);
@@ -108,11 +95,7 @@ contract AllowanceModule is SignatureDecoder {
         emit SetAllowance(msg.sender, delegate, token, allowanceAmount, resetTimeMin);
     }
 
-    function getAllowance(address safe, address delegate, address token)
-        private
-        view
-        returns (Allowance memory allowance)
-    {
+    function getAllowance(address safe, address delegate, address token) private view returns (Allowance memory allowance) {
         allowance = allowances[safe][delegate][token];
         // solium-disable-next-line security/no-block-members
         uint32 currentMin = uint32(block.timestamp / 60);
@@ -142,7 +125,9 @@ contract AllowanceModule is SignatureDecoder {
     /// @dev Allows to remove the allowance for a specific delegate and token. This will set all values except the `nonce` to 0.
     /// @param delegate Delegate whose allowance should be updated.
     /// @param token Token contract address.
-    function deleteAllowance(address delegate, address token) public {
+    function deleteAllowance(address delegate, address token)
+        public
+    {
         Allowance memory allowance = getAllowance(msg.sender, delegate, token);
         allowance.amount = 0;
         allowance.spent = 0;
@@ -173,33 +158,23 @@ contract AllowanceModule is SignatureDecoder {
     ) public {
         // Get current state
         Allowance memory allowance = getAllowance(address(safe), delegate, token);
-        bytes memory transferHashData =
-            generateTransferHashData(address(safe), token, to, amount, paymentToken, payment, allowance.nonce);
-
+        bytes memory transferHashData = generateTransferHashData(address(safe), token, to, amount, paymentToken, payment, allowance.nonce);
+        
         // Update state
         allowance.nonce = allowance.nonce + 1;
         uint96 newSpent = allowance.spent + amount;
         // Check new spent amount and overflow
-        require(
-            newSpent > allowance.spent && newSpent <= allowance.amount,
-            "newSpent > allowance.spent && newSpent <= allowance.amount"
-        );
+        require(newSpent > allowance.spent && newSpent <= allowance.amount, "newSpent > allowance.spent && newSpent <= allowance.amount");
         allowance.spent = newSpent;
         if (payment > 0) {
             // Use updated allowance if token and paymentToken are the same
-            Allowance memory paymentAllowance =
-                paymentToken == token ? allowance : getAllowance(address(safe), delegate, paymentToken);
+            Allowance memory paymentAllowance = paymentToken == token ? allowance : getAllowance(address(safe), delegate, paymentToken);
             newSpent = paymentAllowance.spent + payment;
             // Check new spent amount and overflow
-            require(
-                newSpent > paymentAllowance.spent && newSpent <= paymentAllowance.amount,
-                "newSpent > paymentAllowance.spent && newSpent <= paymentAllowance.amount"
-            );
+            require(newSpent > paymentAllowance.spent && newSpent <= paymentAllowance.amount, "newSpent > paymentAllowance.spent && newSpent <= paymentAllowance.amount");
             paymentAllowance.spent = newSpent;
             // Update payment allowance if different from allowance
-            if (paymentToken != token) {
-                updateAllowance(address(safe), delegate, paymentToken, paymentAllowance);
-            }
+            if (paymentToken != token) updateAllowance(address(safe), delegate, paymentToken, paymentAllowance);
         }
         updateAllowance(address(safe), delegate, token, allowance);
 
@@ -239,9 +214,10 @@ contract AllowanceModule is SignatureDecoder {
     ) private view returns (bytes memory) {
         uint256 chainId = getChainId();
         bytes32 domainSeparator = keccak256(abi.encode(DOMAIN_SEPARATOR_TYPEHASH, chainId, this));
-        bytes32 transferHash =
-            keccak256(abi.encode(ALLOWANCE_TRANSFER_TYPEHASH, safe, token, to, amount, paymentToken, payment, nonce));
-        return abi.encodePacked(bytes1(0x19), bytes1(0x01), domainSeparator, transferHash);
+        bytes32 transferHash = keccak256(
+            abi.encode(ALLOWANCE_TRANSFER_TYPEHASH, safe, token, to, amount, paymentToken, payment, nonce)
+        );
+        return abi.encodePacked(byte(0x19), byte(0x01), domainSeparator, transferHash);
     }
 
     /// @dev Generates the transfer hash that should be signed to authorize a transfer
@@ -254,15 +230,12 @@ contract AllowanceModule is SignatureDecoder {
         uint96 payment,
         uint16 nonce
     ) public view returns (bytes32) {
-        return keccak256(generateTransferHashData(safe, token, to, amount, paymentToken, payment, nonce));
+        return keccak256(generateTransferHashData(
+            safe, token, to, amount, paymentToken, payment, nonce
+        ));
     }
 
-    function checkSignature(
-        address expectedDelegate,
-        bytes memory signature,
-        bytes memory transferHashData,
-        GnosisSafe safe
-    ) private view {
+    function checkSignature(address expectedDelegate, bytes memory signature, bytes memory transferHashData, GnosisSafe safe) private view {
         address signer = recoverSignature(signature, transferHashData);
         require(
             expectedDelegate == signer && delegates[address(safe)][uint48(signer)].delegate == signer,
@@ -271,15 +244,9 @@ contract AllowanceModule is SignatureDecoder {
     }
 
     // We use the same format as used for the Safe contract, except that we only support exactly 1 signature and no contract signatures.
-    function recoverSignature(bytes memory signature, bytes memory transferHashData)
-        private
-        view
-        returns (address owner)
-    {
+    function recoverSignature(bytes memory signature, bytes memory transferHashData) private view returns (address owner) {
         // If there is no signature data msg.sender should be used
-        if (signature.length == 0) {
-            return msg.sender;
-        }
+        if (signature.length == 0) return msg.sender;
         // Check that the provided signature data is as long as 1 encoded ecsda signature
         require(signature.length == 65, "signatures.length == 65");
         uint8 v;
@@ -294,12 +261,7 @@ contract AllowanceModule is SignatureDecoder {
             owner = msg.sender;
         } else if (v > 30) {
             // To support eth_sign and similar we adjust v and hash the transferHashData with the Ethereum message prefix before applying ecrecover
-            owner = ecrecover(
-                keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32", keccak256(transferHashData))),
-                v - 4,
-                r,
-                s
-            );
+            owner = ecrecover(keccak256(abi.encodePacked("\x19Ethereum Signed Message:\n32", keccak256(transferHashData))), v - 4, r, s);
         } else {
             // Use ecrecover with the messageHash for EOA signatures
             owner = ecrecover(keccak256(transferHashData), v, r, s);
@@ -309,14 +271,10 @@ contract AllowanceModule is SignatureDecoder {
     function transfer(GnosisSafe safe, address token, address payable to, uint96 amount) private {
         if (token == address(0)) {
             // solium-disable-next-line security/no-send
-            require(
-                safe.execTransactionFromModule(to, amount, "", Enum.Operation.Call), "Could not execute ether transfer"
-            );
+            require(safe.execTransactionFromModule(to, amount, "", Enum.Operation.Call), "Could not execute ether transfer");
         } else {
             bytes memory data = abi.encodeWithSignature("transfer(address,uint256)", to, amount);
-            require(
-                safe.execTransactionFromModule(token, 0, data, Enum.Operation.Call), "Could not execute token transfer"
-            );
+            require(safe.execTransactionFromModule(token, 0, data, Enum.Operation.Call), "Could not execute token transfer");
         }
     }
 
@@ -341,8 +299,8 @@ contract AllowanceModule is SignatureDecoder {
         require(delegate != address(0), "Invalid delegate address");
         uint48 index = uint48(delegate);
         address currentDelegate = delegates[msg.sender][index].delegate;
-        if (currentDelegate != address(0)) {
-            // We have a collision for the indeces of delegates
+        if(currentDelegate != address(0)) {
+            // We have a collision for the indeces of delegates 
             require(currentDelegate == delegate, "currentDelegate == delegate");
             // Delegate already exists, nothing to do
             return;
@@ -360,9 +318,7 @@ contract AllowanceModule is SignatureDecoder {
     function removeDelegate(address delegate, bool removeAllowances) public {
         Delegate memory current = delegates[msg.sender][uint48(delegate)];
         // Delegate doesn't exists, nothing to do
-        if (current.delegate == address(0)) {
-            return;
-        }
+        if(current.delegate == address(0)) return;
         if (removeAllowances) {
             address[] storage delegateTokens = tokens[msg.sender][delegate];
             for (uint256 i = 0; i < delegateTokens.length; i++) {
@@ -382,16 +338,12 @@ contract AllowanceModule is SignatureDecoder {
         emit RemoveDelegate(msg.sender, delegate);
     }
 
-    function getDelegates(address safe, uint48 start, uint8 pageSize)
-        public
-        view
-        returns (address[] memory results, uint48 next)
-    {
+    function getDelegates(address safe, uint48 start, uint8 pageSize) public view returns (address[] memory results, uint48 next) {
         results = new address[](pageSize);
         uint8 i = 0;
         uint48 initialIndex = (start != 0) ? start : delegatesStart[safe];
         Delegate memory current = delegates[safe][initialIndex];
-        while (current.delegate != address(0) && i < pageSize) {
+        while(current.delegate != address(0) && i < pageSize) {
             results[i] = current.delegate;
             i++;
             current = delegates[safe][current.next];

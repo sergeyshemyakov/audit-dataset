@@ -10,7 +10,6 @@ import "./interfaces/IOracle.sol";
 
 import "../../contracts/common/FixidityLib.sol";
 import "../../contracts/common/Initializable.sol";
-
 import "../../contracts/common/interfaces/ICeloVersionedContract.sol";
 import "../../contracts/common/interfaces/IEpochManager.sol";
 import "./interfaces/IEpochManagerInitializer.sol";
@@ -398,12 +397,7 @@ contract EpochManager is
      * @return startTimestamp The starting timestamp of the current epoch.
      * @return rewardsBlock The reward block of the current epoch.
      */
-    function getCurrentEpoch()
-        external
-        view
-        onlySystemAlreadyInitialized
-        returns (uint256, uint256, uint256, uint256)
-    {
+    function getCurrentEpoch() external view onlySystemAlreadyInitialized returns (uint256, uint256, uint256, uint256) {
         return getEpochByNumber(currentEpochNumber);
     }
 

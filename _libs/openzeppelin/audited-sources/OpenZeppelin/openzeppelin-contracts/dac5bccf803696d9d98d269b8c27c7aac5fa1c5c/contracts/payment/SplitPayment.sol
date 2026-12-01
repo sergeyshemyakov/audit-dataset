@@ -32,7 +32,7 @@ contract SplitPayment {
     /**
      * @dev payable fallback
      */
-    function() external payable {}
+    function() external payable;
 
     /**
      * @return the total shares of the contract.

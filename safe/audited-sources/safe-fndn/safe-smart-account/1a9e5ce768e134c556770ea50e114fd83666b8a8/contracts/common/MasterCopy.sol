@@ -1,5 +1,4 @@
 pragma solidity ^0.5.0;
-
 import "./SelfAuthorized.sol";
 
 /// @title MasterCopy - Base for master copy contracts (should always be first super contract)

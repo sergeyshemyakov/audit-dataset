@@ -5,14 +5,11 @@ pragma solidity ^0.8.9;
 import {RONTransferHelper} from "../../extensions/RONTransferHelper.sol";
 import {BridgeTrackingHelper} from "../../extensions/bridge-operator-governance/BridgeTrackingHelper.sol";
 import {ContractType, HasContracts} from "../../extensions/collections/HasContracts.sol";
-
 import {IBridgeManager} from "../../interfaces/bridge/IBridgeManager.sol";
-
 import {IBridgeReward} from "../../interfaces/bridge/IBridgeReward.sol";
 import {IBridgeSlash} from "../../interfaces/bridge/IBridgeSlash.sol";
 import {IBridgeTracking} from "../../interfaces/bridge/IBridgeTracking.sol";
 import {IRoninValidatorSet} from "../../interfaces/validator/IRoninValidatorSet.sol";
-
 import {Math} from "../../libraries/Math.sol";
 import {TUint256Slot} from "../../types/Types.sol";
 import {
@@ -136,11 +133,7 @@ contract BridgeReward is IBridgeReward, BridgeTrackingHelper, HasContracts, RONT
         LATEST_REWARDED_PERIOD_SLOT.store(period);
 
         _syncReward({
-            operators: operators,
-            ballots: ballots,
-            totalBallot: totalBallot,
-            totalVote: totalVote,
-            period: period
+            operators: operators, ballots: ballots, totalBallot: totalBallot, totalVote: totalVote, period: period
         });
     }
 

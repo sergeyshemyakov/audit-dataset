@@ -664,3 +664,4 @@ contract EntryPoint is IEntryPoint, StakeManager {
         assembly { mstore(0, number()) }
     }
 }
+

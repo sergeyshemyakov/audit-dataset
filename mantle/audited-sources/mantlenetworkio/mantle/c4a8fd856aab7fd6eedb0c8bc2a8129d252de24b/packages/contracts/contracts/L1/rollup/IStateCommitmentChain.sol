@@ -8,11 +8,10 @@ import {Lib_BVMCodec} from "../../libraries/codec/Lib_BVMCodec.sol";
  * @title IStateCommitmentChain
  */
 interface IStateCommitmentChain {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event StateBatchAppended(
         uint256 indexed _batchIndex,
         bytes32 _batchRoot,
@@ -30,11 +29,9 @@ interface IStateCommitmentChain {
 
     event RollBackL2Chain(uint256 indexed _startBlockNumber);
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Retrieves the total number of elements submitted.
@@ -97,6 +94,5 @@ interface IStateCommitmentChain {
      * @param _shouldStartAtElement Index of the element at which this batch should start
      * @param _signature signature of rollback message
      */
-    function rollBackL2Chain(uint256 _shouldRollBack, uint256 _shouldStartAtElement, bytes memory _signature)
-        external;
+    function rollBackL2Chain(uint256 _shouldRollBack, uint256 _shouldStartAtElement, bytes memory _signature) external;
 }

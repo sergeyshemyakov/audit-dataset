@@ -5,7 +5,6 @@ pragma experimental ABIEncoderV2;
 
 /* Interface Imports */
 import {iOVM_L1TokenGateway} from "../../../iOVM/bridge/tokens/iOVM_L1TokenGateway.sol";
-
 import {iOVM_ERC20} from "../../../iOVM/predeploys/iOVM_ERC20.sol";
 import {Abs_L1TokenGateway} from "./Abs_L1TokenGateway.sol";
 
@@ -24,18 +23,15 @@ import {Abs_L1TokenGateway} from "./Abs_L1TokenGateway.sol";
  * Runtime target: EVM
  */
 contract OVM_L1ERC20Gateway is Abs_L1TokenGateway {
-    /**
-     *
+    /********************************
      * External Contract References *
-     *
-     */
+     ********************************/
+
     iOVM_ERC20 public l1ERC20;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _l1ERC20 L1 ERC20 address this contract stores deposits for
@@ -47,11 +43,9 @@ contract OVM_L1ERC20Gateway is Abs_L1TokenGateway {
         l1ERC20 = _l1ERC20;
     }
 
-    /**
-     *
+    /**************
      * Accounting *
-     *
-     */
+     **************/
 
     /**
      * @dev When a deposit is initiated on L1, the L1 Gateway
@@ -65,7 +59,10 @@ contract OVM_L1ERC20Gateway is Abs_L1TokenGateway {
         address _from,
         address, // _to,
         uint256 _amount
-    ) internal override {
+    )
+        internal
+        override
+    {
         // Hold on to the newly deposited funds
         l1ERC20.transferFrom(_from, address(this), _amount);
     }

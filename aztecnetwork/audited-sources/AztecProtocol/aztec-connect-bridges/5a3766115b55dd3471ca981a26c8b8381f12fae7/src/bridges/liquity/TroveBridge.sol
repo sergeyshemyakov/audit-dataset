@@ -8,11 +8,9 @@ import {IRollupProcessor} from "../../interfaces/IRollupProcessor.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 
 import {IBorrowerOperations} from "./interfaces/IBorrowerOperations.sol";
-
 import {ISortedTroves} from "./interfaces/ISortedTroves.sol";
 import {ITroveManager} from "./interfaces/ITroveManager.sol";
 

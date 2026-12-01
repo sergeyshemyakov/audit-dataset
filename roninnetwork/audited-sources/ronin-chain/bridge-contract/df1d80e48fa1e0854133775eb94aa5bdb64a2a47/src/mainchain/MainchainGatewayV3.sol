@@ -4,7 +4,6 @@ pragma solidity ^0.8.23;
 import "../extensions/WethUnwrapper.sol";
 import "../extensions/WithdrawalLimitation.sol";
 import {ContractType, HasContracts} from "../extensions/collections/HasContracts.sol";
-
 import "../interfaces/IMainchainGatewayV3.sol";
 import {IBridgeManager} from "../interfaces/bridge/IBridgeManager.sol";
 import {IBridgeManagerCallback} from "../interfaces/bridge/IBridgeManagerCallback.sol";
@@ -316,12 +315,8 @@ contract MainchainGatewayV3 is
 
         MappedToken memory token = getRoninToken(receipt.mainchain.tokenAddr);
 
-        if (
-            !(
-                token.erc == receipt.info.erc && token.tokenAddr == receipt.ronin.tokenAddr
-                    && receipt.ronin.chainId == roninChainId
-            )
-        ) {
+        if (!(token.erc == receipt.info.erc && token.tokenAddr == receipt.ronin.tokenAddr
+                    && receipt.ronin.chainId == roninChainId)) {
             revert ErrInvalidReceipt();
         }
 
@@ -454,16 +449,16 @@ contract MainchainGatewayV3 is
      */
     function _updateDomainSeparator() internal {
         /*
-     * _domainSeparator = keccak256(
-     *   abi.encode(
-     *     keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"),
-     *     keccak256("MainchainGatewayV2"),
-     *     keccak256("2"),
-     *     block.chainid,
-     *     address(this)
-     *   )
-     * );
-     */
+         * _domainSeparator = keccak256(
+         *   abi.encode(
+         *     keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"),
+         *     keccak256("MainchainGatewayV2"),
+         *     keccak256("2"),
+         *     block.chainid,
+         *     address(this)
+         *   )
+         * );
+         */
         assembly {
             let ptr := mload(0x40)
             // keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)")

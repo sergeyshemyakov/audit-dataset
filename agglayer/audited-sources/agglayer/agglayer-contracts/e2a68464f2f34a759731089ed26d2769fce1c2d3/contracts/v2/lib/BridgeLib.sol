@@ -157,9 +157,8 @@ contract BridgeLib {
             // the following transferFrom should fail. This prevents DoS attacks from using a signature
             // before the smart contract call
             /* solhint-disable avoid-low-level-calls */
-            (bool callSuccess,) = address(token).call(
-                abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s)
-            );
+            (bool callSuccess,) = address(token)
+                .call(abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s));
             return callSuccess;
         } else {
             revert NotValidSignature();

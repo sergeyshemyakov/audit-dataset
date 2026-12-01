@@ -2,7 +2,6 @@
 pragma solidity ^0.8.24;
 
 import {ERC6909Claims} from "./ERC6909Claims.sol";
-
 import {Extsload} from "./Extsload.sol";
 import {Exttload} from "./Exttload.sol";
 import {NoDelegateCall} from "./NoDelegateCall.sol";
@@ -10,7 +9,6 @@ import {ProtocolFees} from "./ProtocolFees.sol";
 import {IHooks} from "./interfaces/IHooks.sol";
 import {IPoolManager} from "./interfaces/IPoolManager.sol";
 import {IUnlockCallback} from "./interfaces/callback/IUnlockCallback.sol";
-
 import {CurrencyDelta} from "./libraries/CurrencyDelta.sol";
 import {CustomRevert} from "./libraries/CustomRevert.sol";
 import {Hooks} from "./libraries/Hooks.sol";

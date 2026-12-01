@@ -198,26 +198,21 @@ contract ERC2771Forwarder is EIP712, Nonces {
      * @dev Recovers the signer of an EIP712 message hash for a forward `request` and its corresponding `signature`.
      * See {ECDSA-recover}.
      */
-    function _recoverForwardRequestSigner(ForwardRequestData calldata request)
-        internal
-        view
-        virtual
-        returns (address)
-    {
+    function _recoverForwardRequestSigner(ForwardRequestData calldata request) internal view virtual returns (address) {
         return _hashTypedDataV4(
-            keccak256(
-                abi.encode(
-                    _FORWARD_REQUEST_TYPEHASH,
-                    request.from,
-                    request.to,
-                    request.value,
-                    request.gas,
-                    nonces(request.from),
-                    request.deadline,
-                    keccak256(request.data)
+                keccak256(
+                    abi.encode(
+                        _FORWARD_REQUEST_TYPEHASH,
+                        request.from,
+                        request.to,
+                        request.value,
+                        request.gas,
+                        nonces(request.from),
+                        request.deadline,
+                        keccak256(request.data)
+                    )
                 )
-            )
-        ).recover(request.signature);
+            ).recover(request.signature);
     }
 
     /**

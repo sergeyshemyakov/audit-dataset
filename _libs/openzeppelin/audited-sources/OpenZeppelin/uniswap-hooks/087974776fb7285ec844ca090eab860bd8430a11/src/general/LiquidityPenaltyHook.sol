@@ -4,7 +4,6 @@
 pragma solidity ^0.8.24;
 
 import {BaseHook} from "src/base/BaseHook.sol";
-
 import {CurrencySettler} from "src/utils/CurrencySettler.sol";
 import {IPoolManager} from "v4-core/src/interfaces/IPoolManager.sol";
 import {FullMath} from "v4-core/src/libraries/FullMath.sol";
@@ -14,7 +13,6 @@ import {Position} from "v4-core/src/libraries/Position.sol";
 import {SafeCast} from "v4-core/src/libraries/SafeCast.sol";
 import {StateLibrary} from "v4-core/src/libraries/StateLibrary.sol";
 import {BalanceDelta, BalanceDeltaLibrary, toBalanceDelta} from "v4-core/src/types/BalanceDelta.sol";
-
 import {Currency} from "v4-core/src/types/Currency.sol";
 import {PoolId} from "v4-core/src/types/PoolId.sol";
 import {PoolKey} from "v4-core/src/types/PoolKey.sol";

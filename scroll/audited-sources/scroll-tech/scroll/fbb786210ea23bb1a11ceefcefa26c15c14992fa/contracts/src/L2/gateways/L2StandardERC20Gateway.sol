@@ -5,7 +5,6 @@ pragma solidity =0.8.16;
 import {AddressUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol";
 
 import {IL1ERC20Gateway} from "../../L1/gateways/IL1ERC20Gateway.sol";
-
 import {ScrollGatewayBase} from "../../libraries/gateway/ScrollGatewayBase.sol";
 import {IScrollERC20Upgradeable} from "../../libraries/token/IScrollERC20Upgradeable.sol";
 import {IScrollStandardERC20Factory} from "../../libraries/token/IScrollStandardERC20Factory.sol";
@@ -22,20 +21,16 @@ import {IL2ERC20Gateway, L2ERC20Gateway} from "./L2ERC20Gateway.sol";
 contract L2StandardERC20Gateway is L2ERC20Gateway {
     using AddressUpgradeable for address;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of ScrollStandardERC20Factory.
     address public immutable tokenFactory;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from l2 token address to l1 token address.
     mapping(address => address) private tokenMapping;
@@ -43,11 +38,9 @@ contract L2StandardERC20Gateway is L2ERC20Gateway {
     /// @dev The storage slot used as ScrollStandardERC20Factory contract, which is deprecated now.
     address private __tokenFactory;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Constructor for `L2StandardERC20Gateway` implementation contract.
     ///
@@ -74,7 +67,12 @@ contract L2StandardERC20Gateway is L2ERC20Gateway {
     /// @param _counterpart The address of L1ETHGateway in L1.
     /// @param _router The address of L2GatewayRouter.
     /// @param _messenger The address of L2ScrollMessenger.
-    function initialize(address _counterpart, address _router, address _messenger, address /*_tokenFactory*/ )
+    function initialize(
+        address _counterpart,
+        address _router,
+        address _messenger,
+        address /*_tokenFactory*/
+    )
         external
         initializer
     {
@@ -85,11 +83,9 @@ contract L2StandardERC20Gateway is L2ERC20Gateway {
         */
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function getL1ERC20Address(address _l2Token) external view override returns (address) {
@@ -101,11 +97,9 @@ contract L2StandardERC20Gateway is L2ERC20Gateway {
         return IScrollStandardERC20Factory(tokenFactory).computeL2TokenAddress(address(this), _l1Token);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function finalizeDepositERC20(
@@ -153,11 +147,9 @@ contract L2StandardERC20Gateway is L2ERC20Gateway {
         emit FinalizeDepositERC20(_l1Token, _l2Token, _from, _to, _amount, _callData);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L2ERC20Gateway
     function _withdraw(address _token, address _to, uint256 _amount, bytes memory _data, uint256 _gasLimit)

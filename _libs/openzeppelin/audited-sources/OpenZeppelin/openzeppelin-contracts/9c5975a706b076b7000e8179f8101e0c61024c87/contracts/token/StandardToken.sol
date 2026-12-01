@@ -1,7 +1,9 @@
 pragma solidity ^0.4.8;
 
-import "../SafeMath.sol";
-import "./ERC20.sol";
+
+import './ERC20.sol';
+import '../SafeMath.sol';
+
 
 /**
  * Standard ERC20 token
@@ -11,40 +13,42 @@ import "./ERC20.sol";
  * https://github.com/Firstbloodio/token/blob/master/smart_contract/FirstBloodToken.sol
  */
 contract StandardToken is ERC20, SafeMath {
-    mapping(address => uint256) balances;
-    mapping(address => mapping(address => uint256)) allowed;
 
-    function transfer(address _to, uint256 _value) returns (bool success) {
-        balances[msg.sender] = safeSub(balances[msg.sender], _value);
-        balances[_to] = safeAdd(balances[_to], _value);
-        Transfer(msg.sender, _to, _value);
-        return true;
-    }
+  mapping(address => uint) balances;
+  mapping (address => mapping (address => uint)) allowed;
 
-    function transferFrom(address _from, address _to, uint256 _value) returns (bool success) {
-        var _allowance = allowed[_from][msg.sender];
+  function transfer(address _to, uint _value) returns (bool success) {
+    balances[msg.sender] = safeSub(balances[msg.sender], _value);
+    balances[_to] = safeAdd(balances[_to], _value);
+    Transfer(msg.sender, _to, _value);
+    return true;
+  }
 
-        // Check is not needed because safeSub(_allowance, _value) will already throw if this condition is not met
-        // if (_value > _allowance) throw;
+  function transferFrom(address _from, address _to, uint _value) returns (bool success) {
+    var _allowance = allowed[_from][msg.sender];
 
-        balances[_to] = safeAdd(balances[_to], _value);
-        balances[_from] = safeSub(balances[_from], _value);
-        allowed[_from][msg.sender] = safeSub(_allowance, _value);
-        Transfer(_from, _to, _value);
-        return true;
-    }
+    // Check is not needed because safeSub(_allowance, _value) will already throw if this condition is not met
+    // if (_value > _allowance) throw;
 
-    function balanceOf(address _owner) view returns (uint256 balance) {
-        return balances[_owner];
-    }
+    balances[_to] = safeAdd(balances[_to], _value);
+    balances[_from] = safeSub(balances[_from], _value);
+    allowed[_from][msg.sender] = safeSub(_allowance, _value);
+    Transfer(_from, _to, _value);
+    return true;
+  }
 
-    function approve(address _spender, uint256 _value) returns (bool success) {
-        allowed[msg.sender][_spender] = _value;
-        Approval(msg.sender, _spender, _value);
-        return true;
-    }
+  function balanceOf(address _owner) constant returns (uint balance) {
+    return balances[_owner];
+  }
 
-    function allowance(address _owner, address _spender) view returns (uint256 remaining) {
-        return allowed[_owner][_spender];
-    }
+  function approve(address _spender, uint _value) returns (bool success) {
+    allowed[msg.sender][_spender] = _value;
+    Approval(msg.sender, _spender, _value);
+    return true;
+  }
+
+  function allowance(address _owner, address _spender) constant returns (uint remaining) {
+    return allowed[_owner][_spender];
+  }
+
 }

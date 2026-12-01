@@ -2,7 +2,6 @@
 // OpenZeppelin Contracts (last updated v5.1.0) (utils/ReentrancyGuard.sol)
 
 pragma solidity ^0.8.20;
-
 import {Initializable} from "../proxy/utils/Initializable.sol";
 
 /**

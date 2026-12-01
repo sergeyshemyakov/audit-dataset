@@ -5,7 +5,6 @@ pragma solidity ^0.8.9;
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 /* Library Imports */
-
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Address} from "@openzeppelin/contracts/utils/Address.sol";
 import {ERC165Checker} from "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol";
@@ -23,11 +22,10 @@ import {OptimismMintableERC20} from "./OptimismMintableERC20.sol";
 abstract contract StandardBridge {
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event ETHBridgeInitiated(address indexed _from, address indexed _to, uint256 _amount, bytes _data);
 
     event ETHBridgeFinalized(address indexed _from, address indexed _to, uint256 _amount, bytes _data);
@@ -59,11 +57,9 @@ abstract contract StandardBridge {
         bytes _data
     );
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /**
      * @notice The messenger contract on the same domain
@@ -77,11 +73,9 @@ abstract contract StandardBridge {
 
     mapping(address => mapping(address => uint256)) public deposits;
 
-    /**
-     *
+    /*************
      * Modifiers *
-     *
-     */
+     *************/
 
     /**
      * @notice Only allow EOAs to call the functions. Note that this
@@ -109,11 +103,9 @@ abstract contract StandardBridge {
         _;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @notice Send ETH to this contract. This is used during upgrades
@@ -235,11 +227,9 @@ abstract contract StandardBridge {
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Initialize the StandardBridge contract with the address of

@@ -1,7 +1,6 @@
 pragma solidity ^0.4.24;
 
 import "../../math/SafeMath.sol";
-
 import "../../payment/escrow/RefundEscrow.sol";
 import "./FinalizableCrowdsale.sol";
 

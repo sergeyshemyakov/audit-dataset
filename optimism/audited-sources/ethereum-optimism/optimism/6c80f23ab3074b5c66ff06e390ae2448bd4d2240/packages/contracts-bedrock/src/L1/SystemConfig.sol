@@ -8,7 +8,6 @@ import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/Own
 import {Storage} from "src/libraries/Storage.sol";
 
 // Interfaces
-
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 

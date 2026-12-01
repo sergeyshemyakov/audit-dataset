@@ -9,11 +9,10 @@ import {IScrollMessenger} from "../../libraries/IScrollMessenger.sol";
 contract MockScrollMessenger is IScrollMessenger {
     address public override xDomainMessageSender;
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
+
     function setXDomainMessageSender(address _xDomainMessageSender) external {
         xDomainMessageSender = _xDomainMessageSender;
     }
@@ -36,6 +35,5 @@ contract MockScrollMessenger is IScrollMessenger {
 
     function sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit, address _refundAddress)
         external
-        payable
-    {}
+        payable {}
 }

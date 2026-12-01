@@ -6,7 +6,6 @@ import {CborDecode, CborElement, LibCborElement} from "lib/nitro-validator/src/C
 import {IDisputeGameFactory} from "interfaces/L1/proofs/IDisputeGameFactory.sol";
 import {INitroValidator} from "interfaces/L1/proofs/tee/INitroValidator.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
-
 import {GameType} from "src/libraries/bridge/Types.sol";
 import {OwnableManagedUpgradeable} from "src/universal/OwnableManagedUpgradeable.sol";
 import {EnumerableSetLib} from "src/vendor/EnumerableSetLib.sol";

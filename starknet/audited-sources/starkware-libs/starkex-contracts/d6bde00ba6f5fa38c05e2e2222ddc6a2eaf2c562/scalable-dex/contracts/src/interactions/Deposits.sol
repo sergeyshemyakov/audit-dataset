@@ -10,7 +10,7 @@ import "../libraries/LibConstants.sol";
 import "../libraries/LibErrors.sol";
 
 /**
- * For a user to perform a deposit to the contract two calls need to take place:
+ *   For a user to perform a deposit to the contract two calls need to take place:
  *
  *   1. A call to an ERC20 contract, authorizing this contract to trasnfer funds on behalf of the user.
  *   2. A call to :sol:func:`deposit` indicating the amount, token ID and target vault ID to which to send the deposit.
@@ -82,8 +82,10 @@ contract Deposits is MainStorage, LibErrors, LibConstants, IVerifierActions, MFr
         deposit(tokenId, vaultId, toQuantized(tokenId, msg.value));
     }
 
-    function depositCancel(uint256 tokenId, uint256 vaultId) external 
-    // No modifiers: This function can always be used, even when frozen.
+    function depositCancel(uint256 tokenId, uint256 vaultId)
+        external
+        // No modifiers: This function can always be used, even when frozen.
+
     {
         require(vaultId <= MAX_VAULT_ID, OUT_OF_RANGE_VAULT_ID);
 
@@ -99,8 +101,10 @@ contract Deposits is MainStorage, LibErrors, LibConstants, IVerifierActions, MFr
         emit LogDepositCancel(starkKey, vaultId, tokenId);
     }
 
-    function depositReclaim(uint256 tokenId, uint256 vaultId) external 
-    // No modifiers: This function can always be used, even when frozen.
+    function depositReclaim(uint256 tokenId, uint256 vaultId)
+        external
+        // No modifiers: This function can always be used, even when frozen.
+
     {
         require(vaultId <= MAX_VAULT_ID, OUT_OF_RANGE_VAULT_ID);
 

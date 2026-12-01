@@ -1,7 +1,6 @@
 pragma solidity ^0.5.13;
 
 import "openzeppelin-solidity/contracts/math/SafeMath.sol";
-
 import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 import "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol";
 import "openzeppelin-solidity/contracts/token/ERC20/SafeERC20.sol";
@@ -65,9 +64,8 @@ contract OdisPayments is
      * @dev Throws if cUSD transfer fails.
      */
     function payInCUSD(address account, uint256 value) external nonReentrant {
-        IERC20(registryContract.getAddressForOrDie(STABLE_TOKEN_REGISTRY_ID)).safeTransferFrom(
-            msg.sender, address(this), value
-        );
+        IERC20(registryContract.getAddressForOrDie(STABLE_TOKEN_REGISTRY_ID))
+            .safeTransferFrom(msg.sender, address(this), value);
         totalPaidCUSD[account] = totalPaidCUSD[account].add(value);
         emit PaymentMade(account, value);
     }

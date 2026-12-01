@@ -7,7 +7,6 @@ import {EIP1967Helper} from "test/mocks/EIP1967Helper.sol";
 // Scripts
 import {Script} from "forge-std/Script.sol";
 import {SetPreinstalls} from "scripts/SetPreinstalls.s.sol";
-
 import {Fork, ForkUtils, OutputMode, OutputModeUtils} from "scripts/libraries/Config.sol";
 import {DeployUtils} from "scripts/libraries/DeployUtils.sol";
 
@@ -17,9 +16,7 @@ import {Preinstalls} from "src/libraries/Preinstalls.sol";
 import {Types} from "src/libraries/Types.sol";
 
 // Interfaces
-
 import {IFeeSplitter} from "interfaces/L2/IFeeSplitter.sol";
-
 import {IFeeVault} from "interfaces/L2/IFeeVault.sol";
 import {IGasPriceOracle} from "interfaces/L2/IGasPriceOracle.sol";
 import {IL1Block} from "interfaces/L2/IL1Block.sol";
@@ -28,7 +25,6 @@ import {IL2CrossDomainMessenger} from "interfaces/L2/IL2CrossDomainMessenger.sol
 import {IL2ERC721Bridge} from "interfaces/L2/IL2ERC721Bridge.sol";
 import {IL2StandardBridge} from "interfaces/L2/IL2StandardBridge.sol";
 import {IOptimismMintableERC721Factory} from "interfaces/L2/IOptimismMintableERC721Factory.sol";
-
 import {ISharesCalculator} from "interfaces/L2/ISharesCalculator.sol";
 import {ISuperchainRevSharesCalculator} from "interfaces/L2/ISuperchainRevSharesCalculator.sol";
 import {IGovernanceToken} from "interfaces/governance/IGovernanceToken.sol";
@@ -285,9 +281,8 @@ contract L2Genesis is Script {
 
         IL2CrossDomainMessenger(impl).initialize({_l1CrossDomainMessenger: ICrossDomainMessenger(address(0))});
 
-        IL2CrossDomainMessenger(Predeploys.L2_CROSS_DOMAIN_MESSENGER).initialize({
-            _l1CrossDomainMessenger: ICrossDomainMessenger(_l1CrossDomainMessengerProxy)
-        });
+        IL2CrossDomainMessenger(Predeploys.L2_CROSS_DOMAIN_MESSENGER)
+            .initialize({_l1CrossDomainMessenger: ICrossDomainMessenger(_l1CrossDomainMessengerProxy)});
     }
 
     /// @notice This predeploy is following the safety invariant #1.
@@ -296,9 +291,8 @@ contract L2Genesis is Script {
 
         IL2StandardBridge(payable(impl)).initialize({_otherBridge: IStandardBridge(payable(address(0)))});
 
-        IL2StandardBridge(payable(Predeploys.L2_STANDARD_BRIDGE)).initialize({
-            _otherBridge: IStandardBridge(_l1StandardBridgeProxy)
-        });
+        IL2StandardBridge(payable(Predeploys.L2_STANDARD_BRIDGE))
+            .initialize({_otherBridge: IStandardBridge(_l1StandardBridgeProxy)});
     }
 
     /// @notice This predeploy is following the safety invariant #1.
@@ -327,9 +321,8 @@ contract L2Genesis is Script {
 
         IOptimismMintableERC20Factory(impl).initialize({_bridge: address(0)});
 
-        IOptimismMintableERC20Factory(Predeploys.OPTIMISM_MINTABLE_ERC20_FACTORY).initialize({
-            _bridge: Predeploys.L2_STANDARD_BRIDGE
-        });
+        IOptimismMintableERC20Factory(Predeploys.OPTIMISM_MINTABLE_ERC20_FACTORY)
+            .initialize({_bridge: Predeploys.L2_STANDARD_BRIDGE});
     }
 
     /// @notice This predeploy is following the safety invariant #2,
@@ -671,11 +664,8 @@ contract L2Genesis is Script {
         /// Initialize the implementation using max value for min withdrawal amount to make it unusable
         IFeeVault(payable(impl)).initialize(address(0), type(uint256).max, Types.WithdrawalNetwork.L1);
         // Initialize the predeploy
-        IFeeVault(payable(_vaultAddr)).initialize({
-            _recipient: recipient,
-            _minWithdrawalAmount: minWithdrawalAmount,
-            _withdrawalNetwork: network
-        });
+        IFeeVault(payable(_vaultAddr))
+            .initialize({_recipient: recipient, _minWithdrawalAmount: minWithdrawalAmount, _withdrawalNetwork: network});
     }
 
     /// @notice Funds the default dev accounts with ether

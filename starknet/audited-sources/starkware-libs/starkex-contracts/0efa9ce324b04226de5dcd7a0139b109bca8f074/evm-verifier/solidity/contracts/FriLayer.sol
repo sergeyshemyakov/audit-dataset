@@ -53,20 +53,19 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
             let PRIME := 0x800000000000011000000000000000000000000000000000000000000000001
             // Note that whenever we call add(), the result is always less than 2*PRIME,
             // so there are no overflows.
-            res :=
-                addmod(
-                    add(fX, fMinusX),
-                    mulmod(
-                        mulmod(evalPoint, xInv, PRIME),
-                        add(
-                            fX,
-                            // -fMinusX
-                            sub(PRIME, fMinusX)
-                        ),
-                        PRIME
+            res := addmod(
+                add(fX, fMinusX),
+                mulmod(
+                    mulmod(evalPoint, xInv, PRIME),
+                    add(
+                        fX,
+                        // -fMinusX
+                        sub(PRIME, fMinusX)
                     ),
                     PRIME
-                )
+                ),
+                PRIME
+            )
         }
     }
 
@@ -96,38 +95,36 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                 let f1 := mload(add(evaluationsOnCosetPtr, 0x20))
 
                 // f0 < 3P ( = 1 + 1 + 1).
-                f0 :=
-                    add(
-                        add(f0, f1),
-                        mulmod(
-                            friEvalPointDivByX,
-                            add(
-                                f0,
-                                // -fMinusX
-                                sub(PRIME, f1)
-                            ),
-                            PRIME
-                        )
+                f0 := add(
+                    add(f0, f1),
+                    mulmod(
+                        friEvalPointDivByX,
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(PRIME, f1)
+                        ),
+                        PRIME
                     )
+                )
             }
 
             let f2 := mload(add(evaluationsOnCosetPtr, 0x40))
             {
                 let f3 := mload(add(evaluationsOnCosetPtr, 0x60))
-                f2 :=
-                    addmod(
-                        add(f2, f3),
-                        mulmod(
-                            add(
-                                f2,
-                                // -fMinusX
-                                sub(PRIME, f3)
-                            ),
-                            mulmod(mload(add(friHalfInvGroupPtr, 0x20)), friEvalPointDivByX, PRIME),
-                            PRIME
+                f2 := addmod(
+                    add(f2, f3),
+                    mulmod(
+                        add(
+                            f2,
+                            // -fMinusX
+                            sub(PRIME, f3)
                         ),
+                        mulmod(mload(add(friHalfInvGroupPtr, 0x20)), friEvalPointDivByX, PRIME),
                         PRIME
-                    )
+                    ),
+                    PRIME
+                )
             }
 
             {
@@ -136,20 +133,19 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
             }
 
             // f0 + f2 < 4P ( = 3 + 1).
-            nextLayerValue :=
-                addmod(
-                    add(f0, f2),
-                    mulmod(
-                        mulmod(friEvalPointDivByX, friEvalPointDivByX, PRIME),
-                        add(
-                            f0,
-                            // -fMinusX
-                            sub(PRIME, f2)
-                        ),
-                        PRIME
+            nextLayerValue := addmod(
+                add(f0, f2),
+                mulmod(
+                    mulmod(friEvalPointDivByX, friEvalPointDivByX, PRIME),
+                    add(
+                        f0,
+                        // -fMinusX
+                        sub(PRIME, f2)
                     ),
                     PRIME
-                )
+                ),
+                PRIME
+            )
         }
     }
 
@@ -177,19 +173,18 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                 let f1 := mload(add(evaluationsOnCosetPtr, 0x20))
 
                 // f0 < 3P ( = 1 + 1 + 1).
-                f0 :=
-                    add(
-                        add(f0, f1),
-                        mulmod(
-                            friEvalPointDivByX,
-                            add(
-                                f0,
-                                // -fMinusX
-                                sub(PRIME, f1)
-                            ),
-                            PRIME
-                        )
+                f0 := add(
+                    add(f0, f1),
+                    mulmod(
+                        friEvalPointDivByX,
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(PRIME, f1)
+                        ),
+                        PRIME
                     )
+                )
             }
             {
                 let f2 := mload(add(evaluationsOnCosetPtr, 0x40))
@@ -197,35 +192,33 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                     let f3 := mload(add(evaluationsOnCosetPtr, 0x60))
 
                     // f2 < 3P ( = 1 + 1 + 1).
-                    f2 :=
-                        add(
-                            add(f2, f3),
-                            mulmod(
-                                add(
-                                    f2,
-                                    // -fMinusX
-                                    sub(PRIME, f3)
-                                ),
-                                mulmod(friEvalPointDivByX, imaginaryUnit, PRIME),
-                                PRIME
-                            )
-                        )
-                }
-
-                // f0 < 7P ( = 3 + 3 + 1).
-                f0 :=
-                    add(
-                        add(f0, f2),
+                    f2 := add(
+                        add(f2, f3),
                         mulmod(
-                            friEvalPointDivByXSquared,
                             add(
-                                f0,
+                                f2,
                                 // -fMinusX
-                                sub(MPRIME, f2)
+                                sub(PRIME, f3)
                             ),
+                            mulmod(friEvalPointDivByX, imaginaryUnit, PRIME),
                             PRIME
                         )
                     )
+                }
+
+                // f0 < 7P ( = 3 + 3 + 1).
+                f0 := add(
+                    add(f0, f2),
+                    mulmod(
+                        friEvalPointDivByXSquared,
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(MPRIME, f2)
+                        ),
+                        PRIME
+                    )
+                )
             }
             {
                 let f4 := mload(add(evaluationsOnCosetPtr, 0x80))
@@ -235,19 +228,18 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                         let f5 := mload(add(evaluationsOnCosetPtr, 0xa0))
 
                         // f4 < 3P ( = 1 + 1 + 1).
-                        f4 :=
-                            add(
-                                add(f4, f5),
-                                mulmod(
-                                    friEvalPointDivByX2,
-                                    add(
-                                        f4,
-                                        // -fMinusX
-                                        sub(PRIME, f5)
-                                    ),
-                                    PRIME
-                                )
+                        f4 := add(
+                            add(f4, f5),
+                            mulmod(
+                                friEvalPointDivByX2,
+                                add(
+                                    f4,
+                                    // -fMinusX
+                                    sub(PRIME, f5)
+                                ),
+                                PRIME
                             )
+                        )
                     }
 
                     let f6 := mload(add(evaluationsOnCosetPtr, 0xc0))
@@ -255,54 +247,51 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                         let f7 := mload(add(evaluationsOnCosetPtr, 0xe0))
 
                         // f6 < 3P ( = 1 + 1 + 1).
-                        f6 :=
-                            add(
-                                add(f6, f7),
-                                mulmod(
-                                    add(
-                                        f6,
-                                        // -fMinusX
-                                        sub(PRIME, f7)
-                                    ),
-                                    // friEvalPointDivByX2 * imaginaryUnit ==
-                                    // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0x60)).
-                                    mulmod(friEvalPointDivByX2, imaginaryUnit, PRIME),
-                                    PRIME
-                                )
-                            )
-                    }
-
-                    // f4 < 7P ( = 3 + 3 + 1).
-                    f4 :=
-                        add(
-                            add(f4, f6),
+                        f6 := add(
+                            add(f6, f7),
                             mulmod(
-                                mulmod(friEvalPointDivByX2, friEvalPointDivByX2, PRIME),
                                 add(
-                                    f4,
+                                    f6,
                                     // -fMinusX
-                                    sub(MPRIME, f6)
+                                    sub(PRIME, f7)
                                 ),
+                                // friEvalPointDivByX2 * imaginaryUnit ==
+                                // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0x60)).
+                                mulmod(friEvalPointDivByX2, imaginaryUnit, PRIME),
                                 PRIME
                             )
                         )
+                    }
+
+                    // f4 < 7P ( = 3 + 3 + 1).
+                    f4 := add(
+                        add(f4, f6),
+                        mulmod(
+                            mulmod(friEvalPointDivByX2, friEvalPointDivByX2, PRIME),
+                            add(
+                                f4,
+                                // -fMinusX
+                                sub(MPRIME, f6)
+                            ),
+                            PRIME
+                        )
+                    )
                 }
 
                 // f0, f4 < 7P -> f0 + f4 < 14P && 9P < f0 + (MPRIME - f4) < 23P.
-                nextLayerValue :=
-                    addmod(
-                        add(f0, f4),
-                        mulmod(
-                            mulmod(friEvalPointDivByXSquared, friEvalPointDivByXSquared, PRIME),
-                            add(
-                                f0,
-                                // -fMinusX
-                                sub(MPRIME, f4)
-                            ),
-                            PRIME
+                nextLayerValue := addmod(
+                    add(f0, f4),
+                    mulmod(
+                        mulmod(friEvalPointDivByXSquared, friEvalPointDivByXSquared, PRIME),
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(MPRIME, f4)
                         ),
                         PRIME
-                    )
+                    ),
+                    PRIME
+                )
             }
 
             {
@@ -338,19 +327,18 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                 let f1 := mload(add(evaluationsOnCosetPtr, 0x20))
 
                 // f0 < 3P ( = 1 + 1 + 1).
-                f0 :=
-                    add(
-                        add(f0, f1),
-                        mulmod(
-                            friEvalPointDivByX,
-                            add(
-                                f0,
-                                // -fMinusX
-                                sub(PRIME, f1)
-                            ),
-                            PRIME
-                        )
+                f0 := add(
+                    add(f0, f1),
+                    mulmod(
+                        friEvalPointDivByX,
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(PRIME, f1)
+                        ),
+                        PRIME
                     )
+                )
             }
             {
                 let f2 := mload(add(evaluationsOnCosetPtr, 0x40))
@@ -358,38 +346,36 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                     let f3 := mload(add(evaluationsOnCosetPtr, 0x60))
 
                     // f2 < 3P ( = 1 + 1 + 1).
-                    f2 :=
-                        add(
-                            add(f2, f3),
-                            mulmod(
-                                add(
-                                    f2,
-                                    // -fMinusX
-                                    sub(PRIME, f3)
-                                ),
-                                mulmod(friEvalPointDivByX, imaginaryUnit, PRIME),
-                                PRIME
-                            )
+                    f2 := add(
+                        add(f2, f3),
+                        mulmod(
+                            add(
+                                f2,
+                                // -fMinusX
+                                sub(PRIME, f3)
+                            ),
+                            mulmod(friEvalPointDivByX, imaginaryUnit, PRIME),
+                            PRIME
                         )
+                    )
                 }
                 {
                     let friEvalPointDivByXSquared := mulmod(friEvalPointDivByX, friEvalPointDivByX, PRIME)
                     friEvalPointDivByXTessed := mulmod(friEvalPointDivByXSquared, friEvalPointDivByXSquared, PRIME)
 
                     // f0 < 7P ( = 3 + 3 + 1).
-                    f0 :=
-                        add(
-                            add(f0, f2),
-                            mulmod(
-                                friEvalPointDivByXSquared,
-                                add(
-                                    f0,
-                                    // -fMinusX
-                                    sub(MPRIME, f2)
-                                ),
-                                PRIME
-                            )
+                    f0 := add(
+                        add(f0, f2),
+                        mulmod(
+                            friEvalPointDivByXSquared,
+                            add(
+                                f0,
+                                // -fMinusX
+                                sub(MPRIME, f2)
+                            ),
+                            PRIME
                         )
+                    )
                 }
             }
             {
@@ -400,19 +386,18 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                         let f5 := mload(add(evaluationsOnCosetPtr, 0xa0))
 
                         // f4 < 3P ( = 1 + 1 + 1).
-                        f4 :=
-                            add(
-                                add(f4, f5),
-                                mulmod(
-                                    friEvalPointDivByX2,
-                                    add(
-                                        f4,
-                                        // -fMinusX
-                                        sub(PRIME, f5)
-                                    ),
-                                    PRIME
-                                )
+                        f4 := add(
+                            add(f4, f5),
+                            mulmod(
+                                friEvalPointDivByX2,
+                                add(
+                                    f4,
+                                    // -fMinusX
+                                    sub(PRIME, f5)
+                                ),
+                                PRIME
                             )
+                        )
                     }
 
                     let f6 := mload(add(evaluationsOnCosetPtr, 0xc0))
@@ -420,53 +405,50 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                         let f7 := mload(add(evaluationsOnCosetPtr, 0xe0))
 
                         // f6 < 3P ( = 1 + 1 + 1).
-                        f6 :=
-                            add(
-                                add(f6, f7),
-                                mulmod(
-                                    add(
-                                        f6,
-                                        // -fMinusX
-                                        sub(PRIME, f7)
-                                    ),
-                                    // friEvalPointDivByX2 * imaginaryUnit ==
-                                    // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0x60)).
-                                    mulmod(friEvalPointDivByX2, imaginaryUnit, PRIME),
-                                    PRIME
-                                )
-                            )
-                    }
-
-                    // f4 < 7P ( = 3 + 3 + 1).
-                    f4 :=
-                        add(
-                            add(f4, f6),
+                        f6 := add(
+                            add(f6, f7),
                             mulmod(
-                                mulmod(friEvalPointDivByX2, friEvalPointDivByX2, PRIME),
                                 add(
-                                    f4,
+                                    f6,
                                     // -fMinusX
-                                    sub(MPRIME, f6)
+                                    sub(PRIME, f7)
                                 ),
+                                // friEvalPointDivByX2 * imaginaryUnit ==
+                                // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0x60)).
+                                mulmod(friEvalPointDivByX2, imaginaryUnit, PRIME),
                                 PRIME
                             )
                         )
-                }
+                    }
 
-                // f0 < 15P ( = 7 + 7 + 1).
-                f0 :=
-                    add(
-                        add(f0, f4),
+                    // f4 < 7P ( = 3 + 3 + 1).
+                    f4 := add(
+                        add(f4, f6),
                         mulmod(
-                            friEvalPointDivByXTessed,
+                            mulmod(friEvalPointDivByX2, friEvalPointDivByX2, PRIME),
                             add(
-                                f0,
+                                f4,
                                 // -fMinusX
-                                sub(MPRIME, f4)
+                                sub(MPRIME, f6)
                             ),
                             PRIME
                         )
                     )
+                }
+
+                // f0 < 15P ( = 7 + 7 + 1).
+                f0 := add(
+                    add(f0, f4),
+                    mulmod(
+                        friEvalPointDivByXTessed,
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(MPRIME, f4)
+                        ),
+                        PRIME
+                    )
+                )
             }
             {
                 let f8 := mload(add(evaluationsOnCosetPtr, 0x100))
@@ -476,56 +458,53 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                         let f9 := mload(add(evaluationsOnCosetPtr, 0x120))
 
                         // f8 < 3P ( = 1 + 1 + 1).
-                        f8 :=
-                            add(
-                                add(f8, f9),
-                                mulmod(
-                                    friEvalPointDivByX4,
-                                    add(
-                                        f8,
-                                        // -fMinusX
-                                        sub(PRIME, f9)
-                                    ),
-                                    PRIME
-                                )
+                        f8 := add(
+                            add(f8, f9),
+                            mulmod(
+                                friEvalPointDivByX4,
+                                add(
+                                    f8,
+                                    // -fMinusX
+                                    sub(PRIME, f9)
+                                ),
+                                PRIME
                             )
+                        )
                     }
 
                     let f10 := mload(add(evaluationsOnCosetPtr, 0x140))
                     {
                         let f11 := mload(add(evaluationsOnCosetPtr, 0x160))
                         // f10 < 3P ( = 1 + 1 + 1).
-                        f10 :=
-                            add(
-                                add(f10, f11),
-                                mulmod(
-                                    add(
-                                        f10,
-                                        // -fMinusX
-                                        sub(PRIME, f11)
-                                    ),
-                                    // friEvalPointDivByX4 * imaginaryUnit ==
-                                    // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0xa0)).
-                                    mulmod(friEvalPointDivByX4, imaginaryUnit, PRIME),
-                                    PRIME
-                                )
-                            )
-                    }
-
-                    // f8 < 7P ( = 3 + 3 + 1).
-                    f8 :=
-                        add(
-                            add(f8, f10),
+                        f10 := add(
+                            add(f10, f11),
                             mulmod(
-                                mulmod(friEvalPointDivByX4, friEvalPointDivByX4, PRIME),
                                 add(
-                                    f8,
+                                    f10,
                                     // -fMinusX
-                                    sub(MPRIME, f10)
+                                    sub(PRIME, f11)
                                 ),
+                                // friEvalPointDivByX4 * imaginaryUnit ==
+                                // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0xa0)).
+                                mulmod(friEvalPointDivByX4, imaginaryUnit, PRIME),
                                 PRIME
                             )
                         )
+                    }
+
+                    // f8 < 7P ( = 3 + 3 + 1).
+                    f8 := add(
+                        add(f8, f10),
+                        mulmod(
+                            mulmod(friEvalPointDivByX4, friEvalPointDivByX4, PRIME),
+                            add(
+                                f8,
+                                // -fMinusX
+                                sub(MPRIME, f10)
+                            ),
+                            PRIME
+                        )
+                    )
                 }
                 {
                     let f12 := mload(add(evaluationsOnCosetPtr, 0x180))
@@ -536,19 +515,18 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                             let f13 := mload(add(evaluationsOnCosetPtr, 0x1a0))
 
                             // f12 < 3P ( = 1 + 1 + 1).
-                            f12 :=
-                                add(
-                                    add(f12, f13),
-                                    mulmod(
-                                        friEvalPointDivByX6,
-                                        add(
-                                            f12,
-                                            // -fMinusX
-                                            sub(PRIME, f13)
-                                        ),
-                                        PRIME
-                                    )
+                            f12 := add(
+                                add(f12, f13),
+                                mulmod(
+                                    friEvalPointDivByX6,
+                                    add(
+                                        f12,
+                                        // -fMinusX
+                                        sub(PRIME, f13)
+                                    ),
+                                    PRIME
                                 )
+                            )
                         }
 
                         let f14 := mload(add(evaluationsOnCosetPtr, 0x1c0))
@@ -556,70 +534,66 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
                             let f15 := mload(add(evaluationsOnCosetPtr, 0x1e0))
 
                             // f14 < 3P ( = 1 + 1 + 1).
-                            f14 :=
-                                add(
-                                    add(f14, f15),
-                                    mulmod(
-                                        add(
-                                            f14,
-                                            // -fMinusX
-                                            sub(PRIME, f15)
-                                        ),
-                                        // friEvalPointDivByX6 * imaginaryUnit ==
-                                        // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0xe0)).
-                                        mulmod(friEvalPointDivByX6, imaginaryUnit, PRIME),
-                                        PRIME
-                                    )
-                                )
-                        }
-
-                        // f12 < 7P ( = 3 + 3 + 1).
-                        f12 :=
-                            add(
-                                add(f12, f14),
+                            f14 := add(
+                                add(f14, f15),
                                 mulmod(
-                                    mulmod(friEvalPointDivByX6, friEvalPointDivByX6, PRIME),
                                     add(
-                                        f12,
+                                        f14,
                                         // -fMinusX
-                                        sub(MPRIME, f14)
+                                        sub(PRIME, f15)
                                     ),
+                                    // friEvalPointDivByX6 * imaginaryUnit ==
+                                    // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0xe0)).
+                                    mulmod(friEvalPointDivByX6, imaginaryUnit, PRIME),
                                     PRIME
                                 )
                             )
-                    }
+                        }
 
-                    // f8 < 15P ( = 7 + 7 + 1).
-                    f8 :=
-                        add(
-                            add(f8, f12),
+                        // f12 < 7P ( = 3 + 3 + 1).
+                        f12 := add(
+                            add(f12, f14),
                             mulmod(
-                                mulmod(friEvalPointDivByXTessed, imaginaryUnit, PRIME),
+                                mulmod(friEvalPointDivByX6, friEvalPointDivByX6, PRIME),
                                 add(
-                                    f8,
+                                    f12,
                                     // -fMinusX
-                                    sub(MPRIME, f12)
+                                    sub(MPRIME, f14)
                                 ),
                                 PRIME
                             )
                         )
+                    }
+
+                    // f8 < 15P ( = 7 + 7 + 1).
+                    f8 := add(
+                        add(f8, f12),
+                        mulmod(
+                            mulmod(friEvalPointDivByXTessed, imaginaryUnit, PRIME),
+                            add(
+                                f8,
+                                // -fMinusX
+                                sub(MPRIME, f12)
+                            ),
+                            PRIME
+                        )
+                    )
                 }
 
                 // f0, f8 < 15P -> f0 + f8 < 30P && 16P < f0 + (MPRIME - f8) < 31P.
-                nextLayerValue :=
-                    addmod(
-                        add(f0, f8),
-                        mulmod(
-                            mulmod(friEvalPointDivByXTessed, friEvalPointDivByXTessed, PRIME),
-                            add(
-                                f0,
-                                // -fMinusX
-                                sub(MPRIME, f8)
-                            ),
-                            PRIME
+                nextLayerValue := addmod(
+                    add(f0, f8),
+                    mulmod(
+                        mulmod(friEvalPointDivByXTessed, friEvalPointDivByXTessed, PRIME),
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(MPRIME, f8)
                         ),
                         PRIME
-                    )
+                    ),
+                    PRIME
+                )
             }
 
             {
@@ -663,27 +637,30 @@ contract FriLayer is MerkleVerifier, PrimeFieldElement0 {
             //
             // To do this we multiply the algebraic coset offset at the top of the queue (c*g^(-k))
             // by the group element that corresponds to the index inside the coset (g^k).
-            cosetOffset_ :=
-                mulmod(
-                    // (c*g^(-k))=
-                    mload(add(friQueueHead, 0x40)),
-                    // (g^k)=
-                    mload(
-                        add(
-                            friGroupPtr,
-                            mul(
-                                // offsetWithinCoset=
-                                sub(queueItemIdx, cosetIdx),
-                                0x20
-                            )
+            cosetOffset_ := mulmod(
+                // (c*g^(-k))=
+                mload(add(friQueueHead, 0x40)),
+                // (g^k)=
+                mload(
+                    add(
+                        friGroupPtr,
+                        mul(
+                            // offsetWithinCoset=
+                            sub(queueItemIdx, cosetIdx),
+                            0x20
                         )
-                    ),
-                    PRIME
-                )
+                    )
+                ),
+                PRIME
+            )
 
             let proofPtr := mload(channelPtr)
 
-            for { let index := cosetIdx } lt(index, nextCosetIdx) { index := add(index, 1) } {
+            for {
+                let index := cosetIdx
+            } lt(index, nextCosetIdx) {
+                index := add(index, 1)
+            } {
                 // Inline channel operation:
                 // Assume we are going to read the next element from the proof.
                 // If this is not the case add(proofPtr, 0x20) will be reverted.

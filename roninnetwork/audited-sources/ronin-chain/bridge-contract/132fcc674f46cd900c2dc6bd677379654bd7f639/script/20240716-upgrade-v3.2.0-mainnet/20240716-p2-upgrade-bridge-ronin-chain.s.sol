@@ -8,7 +8,6 @@ import {Network} from "../utils/Network.sol";
 import {MinimumWithdrawal} from "@ronin/contracts/extensions/MinimumWithdrawal.sol";
 import {IMainchainGatewayV3} from "@ronin/contracts/interfaces/IMainchainGatewayV3.sol";
 import {IRoninGatewayV3} from "@ronin/contracts/interfaces/IRoninGatewayV3.sol";
-
 import "@ronin/contracts/libraries/Ballot.sol";
 import {GlobalProposal} from "@ronin/contracts/libraries/GlobalProposal.sol";
 import {LibTokenInfo, TokenStandard} from "@ronin/contracts/libraries/LibTokenInfo.sol";
@@ -17,7 +16,6 @@ import "@ronin/contracts/mainchain/MainchainGatewayV3.sol";
 import "@ronin/contracts/ronin/gateway/BridgeReward.sol";
 import {StdStyle} from "forge-std/StdStyle.sol";
 import {console} from "forge-std/console.sol";
-
 import {IMainchainBridgeManager} from "script/interfaces/IMainchainBridgeManager.sol";
 import {IRoninBridgeManager} from "script/interfaces/IRoninBridgeManager.sol";
 
@@ -57,9 +55,8 @@ contract Migration__20240716_P2_UpgradeBridgeRoninchain is
         }
 
         vm.startPrank(0x08295771719b138a241F45023B13CC868D72827D);
-        TransparentUpgradeableProxy(payable(address(_newRoninBridgeManager))).changeAdmin(
-            address(_currRoninBridgeManager)
-        );
+        TransparentUpgradeableProxy(payable(address(_newRoninBridgeManager)))
+            .changeAdmin(address(_currRoninBridgeManager));
         vm.stopPrank();
 
         _upgradeBridgeRoninchain();

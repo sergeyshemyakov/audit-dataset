@@ -165,15 +165,16 @@ contract UniswapSwapActions {
      */
     function swapAssetExactIn(SwapParamsExactIn calldata params) external {
         IERC20(params.tokenFrom).forceApprove(params.uniswapRouter, params.amount);
-        ISwapRouter(params.uniswapRouter).exactInput(
-            ISwapRouter.ExactInputParams({
-                path: params.path,
-                recipient: params.recipient,
-                deadline: params.deadline,
-                amountIn: params.amount,
-                amountOutMinimum: params.amountOutMinimum
-            })
-        );
+        ISwapRouter(params.uniswapRouter)
+            .exactInput(
+                ISwapRouter.ExactInputParams({
+                    path: params.path,
+                    recipient: params.recipient,
+                    deadline: params.deadline,
+                    amountIn: params.amount,
+                    amountOutMinimum: params.amountOutMinimum
+                })
+            );
     }
 
     /**
@@ -182,15 +183,16 @@ contract UniswapSwapActions {
      */
     function swapAssetExactOut(SwapParamsExactOut calldata params) external {
         IERC20(params.tokenFrom).forceApprove(params.uniswapRouter, params.amountInMaximum);
-        uint256 amountIn = ISwapRouter(params.uniswapRouter).exactOutput(
-            ISwapRouter.ExactOutputParams({
-                path: params.path,
-                recipient: params.recipient,
-                deadline: params.deadline,
-                amountOut: params.amount,
-                amountInMaximum: params.amountInMaximum
-            })
-        );
+        uint256 amountIn = ISwapRouter(params.uniswapRouter)
+            .exactOutput(
+                ISwapRouter.ExactOutputParams({
+                    path: params.path,
+                    recipient: params.recipient,
+                    deadline: params.deadline,
+                    amountOut: params.amount,
+                    amountInMaximum: params.amountInMaximum
+                })
+            );
 
         // Reset approved leftover input token back to 0, if there is any leftover approved amount
         if (amountIn < params.amountInMaximum) {

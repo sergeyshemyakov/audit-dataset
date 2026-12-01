@@ -3,8 +3,9 @@ pragma solidity 0.8.16;
 
 import {L2ArbitrumGovernor} from "./../../L2ArbitrumGovernor.sol";
 import {IL2AddressRegistry} from "./../address-registries/L2AddressRegistryInterfaces.sol";
-import {GovernorVotesQuorumFractionUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol";
+import {
+    GovernorVotesQuorumFractionUpgradeable
+} from "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol";
 import {ProxyAdmin} from "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
 import {TransparentUpgradeableProxy} from "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
 
@@ -87,8 +88,7 @@ contract ActivateDvpQuorumAction {
         govProxyAdmin.upgrade(TransparentUpgradeableProxy(treasuryGov), newGovernorImpl);
 
         // 6. postUpgradeInit on treasury governor
-        L2ArbitrumGovernor(treasuryGov).postUpgradeInit(
-            treasuryMinimumQuorum, treasuryMaximumQuorum, newTreasuryQuorumNumerator
-        );
+        L2ArbitrumGovernor(treasuryGov)
+            .postUpgradeInit(treasuryMinimumQuorum, treasuryMaximumQuorum, newTreasuryQuorumNumerator);
     }
 }

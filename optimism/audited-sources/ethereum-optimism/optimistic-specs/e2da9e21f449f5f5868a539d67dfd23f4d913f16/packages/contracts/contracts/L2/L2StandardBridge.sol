@@ -12,11 +12,10 @@ import {Lib_PredeployAddresses} from "@eth-optimism/contracts/libraries/constant
  * TODO: ensure that this has 1:1 backwards compatibility
  */
 contract L2StandardBridge is StandardBridge {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event WithdrawalInitiated(
         address indexed _l1Token,
         address indexed _l2Token,
@@ -44,11 +43,9 @@ contract L2StandardBridge is StandardBridge {
         bytes _data
     );
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @notice Initialize the L2StandardBridge. This must only be callable
@@ -119,9 +116,9 @@ contract L2StandardBridge is StandardBridge {
             emit DepositFinalized(_l1Token, _l2Token, _from, _to, _amount, _data);
         } else if (
             _isOptimismMintable(_l2Token, _l1Token) // Check the target token is compliant and
-        ) {
             // verify the deposited token on L1 matches the L2 deposited token representation here
             // slither-disable-next-line reentrancy-events
+        ) {
             // When a deposit is finalized, we credit the account on L2 with the same amount of
             // tokens.
             // slither-disable-next-line reentrancy-events
@@ -151,11 +148,9 @@ contract L2StandardBridge is StandardBridge {
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Handle withdrawals, taking into account the legacy form of ETH

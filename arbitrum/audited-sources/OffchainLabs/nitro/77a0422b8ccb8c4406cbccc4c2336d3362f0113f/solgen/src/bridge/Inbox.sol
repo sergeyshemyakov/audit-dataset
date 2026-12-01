@@ -2,13 +2,13 @@
 // Copyright 2021, Offchain Labs, Inc. All rights reserved.
 // SPDX-License-Identifier: UNLICENSED
 //
+
 pragma solidity ^0.8.4;
 
 import "./IBridge.sol";
 import "./IInbox.sol";
 
 import "../libraries/AddressAliasHelper.sol";
-
 import {MAX_DATA_SIZE} from "../libraries/Constants.sol";
 import "../libraries/DelegateCallAware.sol";
 import {

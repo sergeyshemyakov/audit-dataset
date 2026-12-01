@@ -3,21 +3,17 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {LibString} from "@solady/utils/LibString.sol";
-
 import {Duration} from "src/dispute/lib/LibUDT.sol";
 import {Claim, GameType, GameTypes, Hash} from "src/dispute/lib/Types.sol";
 import {Constants} from "src/libraries/Constants.sol";
 
 // Interfaces
-
 import {IL1StandardBridge} from "interfaces/L1/IL1StandardBridge.sol";
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IMIPS64} from "interfaces/cannon/IMIPS64.sol";
 import {IPreimageOracle} from "interfaces/cannon/IPreimageOracle.sol";
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IBigStepper} from "interfaces/dispute/IBigStepper.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
@@ -156,8 +152,9 @@ contract StandardValidatorUtils {
         _errors = internalRequire(
             address(dgf.gameImpls(GameTypes.SUPER_PERMISSIONED_CANNON)) == address(0), "SPDG-NOSHAPE", _errors
         );
-        _errors =
-            internalRequire(address(dgf.gameImpls(GameTypes.SUPER_CANNON_KONA)) == address(0), "SCKDG-NOSHAPE", _errors);
+        _errors = internalRequire(
+            address(dgf.gameImpls(GameTypes.SUPER_CANNON_KONA)) == address(0), "SCKDG-NOSHAPE", _errors
+        );
         _errors = internalRequire(
             address(dgf.gameImpls(GameTypes.PERMISSIONED_CANNON)) != address(0), "PDDG-NOSHAPE", _errors
         );

@@ -80,7 +80,9 @@ library B12 {
             // call the precompiled contract BigModExp (0x05)
             let success := staticcall(gas, 0x05, add(arg, 0x20), 0x100, add(ret, 0x20), 0x40)
             switch success
-            case 0 { revert(0x0, 0x0) }
+            case 0 {
+                revert(0x0, 0x0)
+            }
             default {
                 result1 := mload(add(0x20, ret))
                 result2 := mload(add(0x40, ret))
@@ -118,7 +120,9 @@ library B12 {
             // call the precompiled contract BigModExp (0x05)
             let success := staticcall(gas, 0x05, add(arg, 0x20), add(idx, 0x100), add(ret, 0x20), 0x40)
             switch success
-            case 0 { revert(0x0, 0x0) }
+            case 0 {
+                revert(0x0, 0x0)
+            }
             default {
                 result1 := mload(add(0x20, ret))
                 result2 := mload(add(0x40, ret))
@@ -251,15 +255,14 @@ library B12 {
 
         bool success;
         assembly {
-            success :=
-                staticcall(
-                    gasEstimate,
-                    precompile,
-                    input,
-                    160,
-                    input, // reuse the memory to avoid growing
-                    128
-                )
+            success := staticcall(
+                gasEstimate,
+                precompile,
+                input,
+                160,
+                input, // reuse the memory to avoid growing
+                128
+            )
             // deallocate the input, leaving dirty memory
             mstore(0x40, input)
         }
@@ -287,8 +290,14 @@ library B12 {
 
         bool success;
         assembly {
-            success :=
-                staticcall(gasEstimate, precompile, add(input, 0x20), mul(mload(input), 0x20), add(input, 0x20), 128)
+            success := staticcall(
+                gasEstimate,
+                precompile,
+                add(input, 0x20),
+                mul(mload(input), 0x20),
+                add(input, 0x20),
+                128
+            )
             // deallocate the input, leaving dirty memory
             mstore(0x40, input)
         }
@@ -327,15 +336,14 @@ library B12 {
 
         bool success;
         assembly {
-            success :=
-                staticcall(
-                    gasEstimate,
-                    precompile,
-                    input,
-                    512,
-                    input, // reuse the memory to avoid growing
-                    256
-                )
+            success := staticcall(
+                gasEstimate,
+                precompile,
+                input,
+                512,
+                input, // reuse the memory to avoid growing
+                256
+            )
             // deallocate the input, leaving dirty memory
             mstore(0x40, input)
         }
@@ -369,15 +377,14 @@ library B12 {
 
         bool success;
         assembly {
-            success :=
-                staticcall(
-                    gasEstimate,
-                    precompile,
-                    input,
-                    288,
-                    input, // reuse the memory to avoid growing
-                    256
-                )
+            success := staticcall(
+                gasEstimate,
+                precompile,
+                input,
+                288,
+                input, // reuse the memory to avoid growing
+                256
+            )
             // deallocate the input, leaving dirty memory
             mstore(0x40, input)
         }
@@ -414,15 +421,14 @@ library B12 {
 
         bool success;
         assembly {
-            success :=
-                staticcall(
-                    gasEstimate,
-                    precompile,
-                    add(input, 0x20),
-                    mul(mload(input), 0x20), // 288 bytes per arg
-                    add(input, 0x20), // write directly to the already allocated result
-                    256
-                )
+            success := staticcall(
+                gasEstimate,
+                precompile,
+                add(input, 0x20),
+                mul(mload(input), 0x20), // 288 bytes per arg
+                add(input, 0x20), // write directly to the already allocated result
+                256
+            )
             // deallocate the input, leaving dirty memory
             mstore(0x40, input)
         }
@@ -463,15 +469,14 @@ library B12 {
 
         bool success;
         assembly {
-            success :=
-                staticcall(
-                    gasEstimate,
-                    precompile,
-                    add(input, 0x20), // the body of the array
-                    mul(384, len), // 384 bytes per arg
-                    mload(0x40), // write to earliest freemem
-                    32
-                )
+            success := staticcall(
+                gasEstimate,
+                precompile,
+                add(input, 0x20), // the body of the array
+                mul(384, len), // 384 bytes per arg
+                mload(0x40), // write to earliest freemem
+                32
+            )
             result := mload(mload(0x40)) // load what we just wrote
             // deallocate the input, leaving dirty memory
             mstore(0x40, input)
@@ -700,15 +705,14 @@ library B12_381Lib {
         bool success;
         uint8 ADDR = MAP_TO_G1;
         assembly {
-            success :=
-                staticcall(
-                    20000,
-                    ADDR,
-                    input, // the body of the array
-                    64,
-                    b, // write directly to pre-allocated result
-                    128
-                )
+            success := staticcall(
+                20000,
+                ADDR,
+                input, // the body of the array
+                64,
+                b, // write directly to pre-allocated result
+                128
+            )
             // deallocate the input
             mstore(add(input, 0), 0)
             mstore(add(input, 0x20), 0)
@@ -726,15 +730,14 @@ library B12_381Lib {
         bool success;
         uint8 ADDR = MAP_TO_G2;
         assembly {
-            success :=
-                staticcall(
-                    120000,
-                    ADDR,
-                    input, // the body of the array
-                    128,
-                    b, // write directly to pre-allocated result
-                    256
-                )
+            success := staticcall(
+                120000,
+                ADDR,
+                input, // the body of the array
+                128,
+                b, // write directly to pre-allocated result
+                256
+            )
             // deallocate the input
             mstore(add(input, 0), 0)
             mstore(add(input, 0x20), 0)

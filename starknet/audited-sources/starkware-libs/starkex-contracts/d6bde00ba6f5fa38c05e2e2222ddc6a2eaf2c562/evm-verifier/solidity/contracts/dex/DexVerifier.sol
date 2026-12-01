@@ -63,8 +63,9 @@ contract DexVerifier is StarkParameters, StarkVerifier, PublicInputOffsets {
     }
 
     function getModificationRow(uint256[] memory publicInput, uint256 modificationId) internal pure returns (uint256) {
-        return (publicInput[OFFSET_MODIFICATION_DATA + N_WORDS_PER_MODIFICATION * modificationId + 2] >> 80)
-            & ((1 << 16) - 1);
+        return
+            (publicInput[OFFSET_MODIFICATION_DATA + N_WORDS_PER_MODIFICATION * modificationId + 2] >> 80)
+                & ((1 << 16) - 1);
     }
 
     function airSpecificInit(uint256[] memory publicInput)
@@ -84,7 +85,8 @@ contract DexVerifier is StarkParameters, StarkVerifier, PublicInputOffsets {
             // Check validity of global timestamp value.
             uint256 globalExpirationTimestamp = publicInput[OFFSET_GLOBAL_EXPIRATION_TIMESTAMP];
             require(
-                0 <= globalExpirationTimestamp && globalExpirationTimestamp < 2 ** EXPIRATION_TIMESTAMP_RANGE_CHECK_BITS,
+                0 <= globalExpirationTimestamp
+                    && globalExpirationTimestamp < 2 ** EXPIRATION_TIMESTAMP_RANGE_CHECK_BITS,
                 "Global expiration timestamp is out of range."
             );
             ctx[MM_GLOBAL_EXPIRATION_TIMESTAMP_ELM] = globalExpirationTimestamp;
@@ -153,10 +155,10 @@ contract DexVerifier is StarkParameters, StarkVerifier, PublicInputOffsets {
         ctx[MM_NONCE_SHIFT] = 2 ** NONCE_RANGE_CHECK_BITS;
         ctx[MM_EXPIRATION_TIMESTAMP_SHIFT] = 2 ** EXPIRATION_TIMESTAMP_RANGE_CHECK_BITS;
 
-        logTraceLength = (
-            logBatchSize + 1 /* maker and taker */ + 1 /* token A and token B */ + 5 /* Merkle tree depth */ + 8 /* num steps per hash */
-                + 1
-        ); /* two to one hash per step */
+        logTraceLength =
+        (logBatchSize + 1 /* maker and taker */ + 1 /* token A and token B */ + 5 /* Merkle tree depth */
+                + 8 /* num steps per hash */ + 1 /* two to one hash per step */
+        );
     }
 
     function getPublicInputHash(uint256[] memory publicInput) internal pure returns (bytes32 publicInputHash) {
@@ -196,7 +198,9 @@ contract DexVerifier is StarkParameters, StarkVerifier, PublicInputOffsets {
                 mstore(add(p, 0x80), exponent) // Exponent.
                 mstore(add(p, 0xa0), modulus) // Modulus.
                 // Call modexp precompile.
-                if iszero(staticcall(not(0), 0x05, p, 0xc0, p, 0x20)) { revert(0, 0) }
+                if iszero(staticcall(not(0), 0x05, p, 0xc0, p, 0x20)) {
+                    revert(0, 0)
+                }
                 res := mload(p)
             }
 
@@ -222,7 +226,10 @@ contract DexVerifier is StarkParameters, StarkVerifier, PublicInputOffsets {
 
                     // Extract the row represented by the 16 bits at offset 95:80 in the word.
                     let currentRow :=
-                        and(div(mload(add(rowsPtr, mul(offset, /*itemsPerUpdate*/ 3))), 0x100000000000000000000), 0xFFFF)
+                        and(
+                            div(mload(add(rowsPtr, mul(offset, /*itemsPerUpdate*/ 3))), 0x100000000000000000000),
+                            0xFFFF
+                        )
 
                     // We go over the rows in reverse order so we expect them to be
                     // strictly decreasing (!(currentRow < prevRow) <=> currentRow >= prevRow).
@@ -325,7 +332,8 @@ contract DexVerifier is StarkParameters, StarkVerifier, PublicInputOffsets {
     function getNTransactions(uint256[] memory ctx) internal pure returns (uint256 nTransactions) {
         uint256 publicInputPtr = ctx[MM_PUBLIC_INPUT_PTR];
         assembly {
-            nTransactions /*nTransactions*/ := mload(publicInputPtr)
+            nTransactions := /*nTransactions*/
+            mload(publicInputPtr)
         }
     }
 

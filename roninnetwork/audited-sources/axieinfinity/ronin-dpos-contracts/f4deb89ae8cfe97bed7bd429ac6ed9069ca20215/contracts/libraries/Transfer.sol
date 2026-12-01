@@ -85,18 +85,18 @@ library Transfer {
         bytes32 hashedReceiptInfo = Token.hash(_receipt.info);
 
         /*
-     * return
-     *   keccak256(
-     *     abi.encode(
-     *       TYPE_HASH,
-     *       _receipt.id,
-     *       _receipt.kind,
-     *       Token.hash(_receipt.mainchain),
-     *       Token.hash(_receipt.ronin),
-     *       Token.hash(_receipt.info)
-     *     )
-     *   );
-     */
+         * return
+         *   keccak256(
+         *     abi.encode(
+         *       TYPE_HASH,
+         *       _receipt.id,
+         *       _receipt.kind,
+         *       Token.hash(_receipt.mainchain),
+         *       Token.hash(_receipt.ronin),
+         *       Token.hash(_receipt.info)
+         *     )
+         *   );
+         */
         assembly {
             let ptr := mload(0x40)
             mstore(ptr, TYPE_HASH)

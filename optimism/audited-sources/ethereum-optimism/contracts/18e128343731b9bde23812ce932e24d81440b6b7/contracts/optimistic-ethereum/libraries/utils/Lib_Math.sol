@@ -5,11 +5,9 @@ pragma solidity >0.5.0 <0.8.0;
  * @title Lib_Math
  */
 library Lib_Math {
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Calculates the minumum of two numbers.

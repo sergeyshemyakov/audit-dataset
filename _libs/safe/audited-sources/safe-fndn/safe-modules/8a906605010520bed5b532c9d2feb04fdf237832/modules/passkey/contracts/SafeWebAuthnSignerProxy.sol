@@ -71,7 +71,9 @@ contract SafeWebAuthnSignerProxy {
 
             let success := delegatecall(gas(), singleton, data, add(calldatasize(), 0x56), 0, 0)
             returndatacopy(0, 0, returndatasize())
-            if iszero(success) { revert(0, returndatasize()) }
+            if iszero(success) {
+                revert(0, returndatasize())
+            }
             return(0, returndatasize())
         }
     }

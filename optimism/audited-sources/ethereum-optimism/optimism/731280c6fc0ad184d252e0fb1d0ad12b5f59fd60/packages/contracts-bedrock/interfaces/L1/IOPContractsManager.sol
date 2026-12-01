@@ -5,7 +5,6 @@ pragma solidity ^0.8.0;
 import {Claim, Duration, GameType, Proposal} from "src/dispute/lib/Types.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IL1CrossDomainMessenger} from "interfaces/L1/IL1CrossDomainMessenger.sol";
 import {IL1ERC721Bridge} from "interfaces/L1/IL1ERC721Bridge.sol";
@@ -13,18 +12,15 @@ import {IL1StandardBridge} from "interfaces/L1/IL1StandardBridge.sol";
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {IProtocolVersions} from "interfaces/L1/IProtocolVersions.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
-
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IBigStepper} from "interfaces/dispute/IBigStepper.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
-
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {IFaultDisputeGame} from "interfaces/dispute/IFaultDisputeGame.sol";
 import {IPermissionedDisputeGame} from "interfaces/dispute/IPermissionedDisputeGame.sol";
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
-
 import {IOptimismMintableERC20Factory} from "interfaces/universal/IOptimismMintableERC20Factory.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
 

@@ -5,7 +5,6 @@ pragma solidity ^0.8.9;
 import "../../extensions/RONTransferHelper.sol";
 import "../../interfaces/IRoninGovernanceAdmin.sol";
 import "../../interfaces/validator/IEmergencyExit.sol";
-
 import "./CandidateManager.sol";
 import "./storage-fragments/CommonStorage.sol";
 
@@ -43,9 +42,10 @@ abstract contract EmergencyExit is IEmergencyExit, RONTransferHelper, CandidateM
             _lockedConsensusList.push(_consensusAddr);
             _info.lockedAmount = _deductedAmount;
             _info.recyclingAt = _recyclingAt;
-            IRoninGovernanceAdmin(_getAdmin()).createEmergencyExitPoll(
-                _consensusAddr, _candidateInfo[_consensusAddr].treasuryAddr, block.timestamp, _recyclingAt
-            );
+            IRoninGovernanceAdmin(_getAdmin())
+                .createEmergencyExitPoll(
+                    _consensusAddr, _candidateInfo[_consensusAddr].treasuryAddr, block.timestamp, _recyclingAt
+                );
         }
         emit EmergencyExitRequested(_consensusAddr, _deductedAmount);
     }

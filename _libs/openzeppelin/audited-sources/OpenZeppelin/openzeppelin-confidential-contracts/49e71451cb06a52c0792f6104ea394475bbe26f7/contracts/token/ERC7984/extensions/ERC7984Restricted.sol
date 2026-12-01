@@ -19,7 +19,6 @@ abstract contract ERC7984Restricted is ERC7984 {
         DEFAULT, // User has no explicit restriction
         BLOCKED, // User is explicitly blocked
         ALLOWED // User is explicitly allowed
-
     }
 
     mapping(address account => Restriction) private _restrictions;

@@ -7,11 +7,9 @@ import {Lib_PredeployAddresses} from "@eth-optimism/contracts/libraries/constant
 import {AddressAliasHelper} from "@eth-optimism/contracts/standards/AddressAliasHelper.sol";
 
 contract L2CrossDomainMessenger is CrossDomainMessenger {
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @notice initialize the L2CrossDomainMessenger by giving
@@ -25,11 +23,9 @@ contract L2CrossDomainMessenger is CrossDomainMessenger {
         _initialize(_l1CrossDomainMessenger, blockedSystemAddresses);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Only the L1CrossDomainMessenger can call the

@@ -18,24 +18,17 @@ import {OVM_BaseCrossDomainMessenger} from "./OVM_BaseCrossDomainMessenger.sol";
 /**
  * @title OVM_L1CrossDomainMessenger
  */
-contract OVM_L1CrossDomainMessenger is
-    iOVM_L1CrossDomainMessenger,
-    OVM_BaseCrossDomainMessenger,
-    Lib_AddressResolver
-{
-    /**
-     *
+contract OVM_L1CrossDomainMessenger is iOVM_L1CrossDomainMessenger, OVM_BaseCrossDomainMessenger, Lib_AddressResolver {
+    /*******************************************
      * Contract Variables: Contract References *
-     *
-     */
+     *******************************************/
+
     iOVM_CanonicalTransactionChain internal ovmCanonicalTransactionChain;
     iOVM_StateCommitmentChain internal ovmStateCommitmentChain;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -45,11 +38,9 @@ contract OVM_L1CrossDomainMessenger is
         ovmStateCommitmentChain = iOVM_StateCommitmentChain(resolve("OVM_StateCommitmentChain"));
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Relays a cross domain message to a contract.
@@ -101,11 +92,9 @@ contract OVM_L1CrossDomainMessenger is
         _sendXDomainMessage(xDomainCalldata, _gasLimit);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Verifies that the given message is valid.
@@ -127,12 +116,10 @@ contract OVM_L1CrossDomainMessenger is
      * @return Whether or not the provided proof is valid.
      */
     function _verifyStateRootProof(L2MessageInclusionProof memory _proof) internal view returns (bool) {
-        return (
-            ovmStateCommitmentChain.insideFraudProofWindow(_proof.stateRootBatchHeader) == false
+        return (ovmStateCommitmentChain.insideFraudProofWindow(_proof.stateRootBatchHeader) == false
                 && ovmStateCommitmentChain.verifyStateCommitment(
                     _proof.stateRoot, _proof.stateRootBatchHeader, _proof.stateRootProof
-                )
-        );
+                ));
     }
 
     /**

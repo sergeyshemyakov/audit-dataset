@@ -545,7 +545,9 @@ library Arrays {
         // allocate and copy
         assembly ("memory-safe") {
             mcopy(
-                add(add(array, 0x20), mul(pos, 0x20)), add(add(replacement, 0x20), mul(offset, 0x20)), mul(length, 0x20)
+                add(add(array, 0x20), mul(pos, 0x20)),
+                add(add(replacement, 0x20), mul(offset, 0x20)),
+                mul(length, 0x20)
             )
         }
 
@@ -623,7 +625,9 @@ library Arrays {
         // allocate and copy
         assembly ("memory-safe") {
             mcopy(
-                add(add(array, 0x20), mul(pos, 0x20)), add(add(replacement, 0x20), mul(offset, 0x20)), mul(length, 0x20)
+                add(add(array, 0x20), mul(pos, 0x20)),
+                add(add(replacement, 0x20), mul(offset, 0x20)),
+                mul(length, 0x20)
             )
         }
 
@@ -701,7 +705,9 @@ library Arrays {
         // allocate and copy
         assembly ("memory-safe") {
             mcopy(
-                add(add(array, 0x20), mul(pos, 0x20)), add(add(replacement, 0x20), mul(offset, 0x20)), mul(length, 0x20)
+                add(add(array, 0x20), mul(pos, 0x20)),
+                add(add(replacement, 0x20), mul(offset, 0x20)),
+                mul(length, 0x20)
             )
         }
 

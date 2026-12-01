@@ -47,7 +47,6 @@ import "../libraries/DelegateCallAware.sol";
 import {GasRefundEnabled} from "../libraries/GasRefundEnabled.sol";
 import {IGasRefunder} from "../libraries/IGasRefunder.sol";
 import {L1MessageType_batchPostingReport} from "../libraries/MessageTypes.sol";
-
 import {IERC20Bridge} from "./IERC20Bridge.sol";
 
 /**
@@ -638,7 +637,8 @@ contract SequencerInbox is DelegateCallAware, GasRefundEnabled, ISequencerInbox 
     function _setMaxTimeVariation(ISequencerInbox.MaxTimeVariation memory maxTimeVariation_) internal {
         if (
             maxTimeVariation_.delayBlocks > type(uint64).max || maxTimeVariation_.futureBlocks > type(uint64).max
-                || maxTimeVariation_.delaySeconds > type(uint64).max || maxTimeVariation_.futureSeconds > type(uint64).max
+                || maxTimeVariation_.delaySeconds > type(uint64).max
+                || maxTimeVariation_.futureSeconds > type(uint64).max
         ) {
             revert BadMaxTimeVariation();
         }

@@ -336,10 +336,7 @@ abstract contract StandardBridge is Initializable {
      * @param _otherBridge Address of the other StandardBridge contract.
      */
     // solhint-disable-next-line func-name-mixedcase
-    function __StandardBridge_init(address payable _messenger, address payable _otherBridge)
-        internal
-        onlyInitializing
-    {
+    function __StandardBridge_init(address payable _messenger, address payable _otherBridge) internal onlyInitializing {
         messenger = CrossDomainMessenger(_messenger);
         otherBridge = StandardBridge(_otherBridge);
     }

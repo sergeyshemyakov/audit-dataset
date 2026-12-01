@@ -50,38 +50,36 @@ contract FriTransform is PrimeFieldElement0 {
                 let f1 := mload(add(evaluationsOnCosetPtr, 0x20))
 
                 // f0 < 3P ( = 1 + 1 + 1).
-                f0 :=
-                    add(
-                        add(f0, f1),
-                        mulmod(
-                            friEvalPointDivByX,
-                            add(
-                                f0,
-                                // -fMinusX
-                                sub(K_MODULUS, f1)
-                            ),
-                            K_MODULUS
-                        )
+                f0 := add(
+                    add(f0, f1),
+                    mulmod(
+                        friEvalPointDivByX,
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(K_MODULUS, f1)
+                        ),
+                        K_MODULUS
                     )
+                )
             }
 
             let f2 := mload(add(evaluationsOnCosetPtr, 0x40))
             {
                 let f3 := mload(add(evaluationsOnCosetPtr, 0x60))
-                f2 :=
-                    addmod(
-                        add(f2, f3),
-                        mulmod(
-                            add(
-                                f2,
-                                // -fMinusX
-                                sub(K_MODULUS, f3)
-                            ),
-                            mulmod(mload(add(friHalfInvGroupPtr, 0x20)), friEvalPointDivByX, K_MODULUS),
-                            K_MODULUS
+                f2 := addmod(
+                    add(f2, f3),
+                    mulmod(
+                        add(
+                            f2,
+                            // -fMinusX
+                            sub(K_MODULUS, f3)
                         ),
+                        mulmod(mload(add(friHalfInvGroupPtr, 0x20)), friEvalPointDivByX, K_MODULUS),
                         K_MODULUS
-                    )
+                    ),
+                    K_MODULUS
+                )
             }
 
             {
@@ -90,20 +88,19 @@ contract FriTransform is PrimeFieldElement0 {
             }
 
             // f0 + f2 < 4P ( = 3 + 1).
-            nextLayerValue :=
-                addmod(
-                    add(f0, f2),
-                    mulmod(
-                        mulmod(friEvalPointDivByX, friEvalPointDivByX, K_MODULUS),
-                        add(
-                            f0,
-                            // -fMinusX
-                            sub(K_MODULUS, f2)
-                        ),
-                        K_MODULUS
+            nextLayerValue := addmod(
+                add(f0, f2),
+                mulmod(
+                    mulmod(friEvalPointDivByX, friEvalPointDivByX, K_MODULUS),
+                    add(
+                        f0,
+                        // -fMinusX
+                        sub(K_MODULUS, f2)
                     ),
                     K_MODULUS
-                )
+                ),
+                K_MODULUS
+            )
         }
     }
 
@@ -129,19 +126,18 @@ contract FriTransform is PrimeFieldElement0 {
                 let f1 := mload(add(evaluationsOnCosetPtr, 0x20))
 
                 // f0 < 3P ( = 1 + 1 + 1).
-                f0 :=
-                    add(
-                        add(f0, f1),
-                        mulmod(
-                            friEvalPointDivByX,
-                            add(
-                                f0,
-                                // -fMinusX
-                                sub(K_MODULUS, f1)
-                            ),
-                            K_MODULUS
-                        )
+                f0 := add(
+                    add(f0, f1),
+                    mulmod(
+                        friEvalPointDivByX,
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(K_MODULUS, f1)
+                        ),
+                        K_MODULUS
                     )
+                )
             }
             {
                 let f2 := mload(add(evaluationsOnCosetPtr, 0x40))
@@ -149,35 +145,33 @@ contract FriTransform is PrimeFieldElement0 {
                     let f3 := mload(add(evaluationsOnCosetPtr, 0x60))
 
                     // f2 < 3P ( = 1 + 1 + 1).
-                    f2 :=
-                        add(
-                            add(f2, f3),
-                            mulmod(
-                                add(
-                                    f2,
-                                    // -fMinusX
-                                    sub(K_MODULUS, f3)
-                                ),
-                                mulmod(friEvalPointDivByX, imaginaryUnit, K_MODULUS),
-                                K_MODULUS
-                            )
-                        )
-                }
-
-                // f0 < 7P ( = 3 + 3 + 1).
-                f0 :=
-                    add(
-                        add(f0, f2),
+                    f2 := add(
+                        add(f2, f3),
                         mulmod(
-                            friEvalPointDivByXSquared,
                             add(
-                                f0,
+                                f2,
                                 // -fMinusX
-                                sub(K_MODULUS_TIMES_16, f2)
+                                sub(K_MODULUS, f3)
                             ),
+                            mulmod(friEvalPointDivByX, imaginaryUnit, K_MODULUS),
                             K_MODULUS
                         )
                     )
+                }
+
+                // f0 < 7P ( = 3 + 3 + 1).
+                f0 := add(
+                    add(f0, f2),
+                    mulmod(
+                        friEvalPointDivByXSquared,
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(K_MODULUS_TIMES_16, f2)
+                        ),
+                        K_MODULUS
+                    )
+                )
             }
             {
                 let f4 := mload(add(evaluationsOnCosetPtr, 0x80))
@@ -188,19 +182,18 @@ contract FriTransform is PrimeFieldElement0 {
                         let f5 := mload(add(evaluationsOnCosetPtr, 0xa0))
 
                         // f4 < 3P ( = 1 + 1 + 1).
-                        f4 :=
-                            add(
-                                add(f4, f5),
-                                mulmod(
-                                    friEvalPointDivByX2,
-                                    add(
-                                        f4,
-                                        // -fMinusX
-                                        sub(K_MODULUS, f5)
-                                    ),
-                                    K_MODULUS
-                                )
+                        f4 := add(
+                            add(f4, f5),
+                            mulmod(
+                                friEvalPointDivByX2,
+                                add(
+                                    f4,
+                                    // -fMinusX
+                                    sub(K_MODULUS, f5)
+                                ),
+                                K_MODULUS
                             )
+                        )
                     }
 
                     let f6 := mload(add(evaluationsOnCosetPtr, 0xc0))
@@ -208,54 +201,51 @@ contract FriTransform is PrimeFieldElement0 {
                         let f7 := mload(add(evaluationsOnCosetPtr, 0xe0))
 
                         // f6 < 3P ( = 1 + 1 + 1).
-                        f6 :=
-                            add(
-                                add(f6, f7),
-                                mulmod(
-                                    add(
-                                        f6,
-                                        // -fMinusX
-                                        sub(K_MODULUS, f7)
-                                    ),
-                                    // friEvalPointDivByX2 * imaginaryUnit ==
-                                    // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0x60)).
-                                    mulmod(friEvalPointDivByX2, imaginaryUnit, K_MODULUS),
-                                    K_MODULUS
-                                )
-                            )
-                    }
-
-                    // f4 < 7P ( = 3 + 3 + 1).
-                    f4 :=
-                        add(
-                            add(f4, f6),
+                        f6 := add(
+                            add(f6, f7),
                             mulmod(
-                                mulmod(friEvalPointDivByX2, friEvalPointDivByX2, K_MODULUS),
                                 add(
-                                    f4,
+                                    f6,
                                     // -fMinusX
-                                    sub(K_MODULUS_TIMES_16, f6)
+                                    sub(K_MODULUS, f7)
                                 ),
+                                // friEvalPointDivByX2 * imaginaryUnit ==
+                                // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0x60)).
+                                mulmod(friEvalPointDivByX2, imaginaryUnit, K_MODULUS),
                                 K_MODULUS
                             )
                         )
+                    }
+
+                    // f4 < 7P ( = 3 + 3 + 1).
+                    f4 := add(
+                        add(f4, f6),
+                        mulmod(
+                            mulmod(friEvalPointDivByX2, friEvalPointDivByX2, K_MODULUS),
+                            add(
+                                f4,
+                                // -fMinusX
+                                sub(K_MODULUS_TIMES_16, f6)
+                            ),
+                            K_MODULUS
+                        )
+                    )
                 }
 
                 // f0, f4 < 7P -> f0 + f4 < 14P && 9P < f0 + (K_MODULUS_TIMES_16 - f4) < 23P.
-                nextLayerValue :=
-                    addmod(
-                        add(f0, f4),
-                        mulmod(
-                            mulmod(friEvalPointDivByXSquared, friEvalPointDivByXSquared, K_MODULUS),
-                            add(
-                                f0,
-                                // -fMinusX
-                                sub(K_MODULUS_TIMES_16, f4)
-                            ),
-                            K_MODULUS
+                nextLayerValue := addmod(
+                    add(f0, f4),
+                    mulmod(
+                        mulmod(friEvalPointDivByXSquared, friEvalPointDivByXSquared, K_MODULUS),
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(K_MODULUS_TIMES_16, f4)
                         ),
                         K_MODULUS
-                    )
+                    ),
+                    K_MODULUS
+                )
             }
 
             {
@@ -289,19 +279,18 @@ contract FriTransform is PrimeFieldElement0 {
                 let f1 := mload(add(evaluationsOnCosetPtr, 0x20))
 
                 // f0 < 3P ( = 1 + 1 + 1).
-                f0 :=
-                    add(
-                        add(f0, f1),
-                        mulmod(
-                            friEvalPointDivByX,
-                            add(
-                                f0,
-                                // -fMinusX
-                                sub(K_MODULUS, f1)
-                            ),
-                            K_MODULUS
-                        )
+                f0 := add(
+                    add(f0, f1),
+                    mulmod(
+                        friEvalPointDivByX,
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(K_MODULUS, f1)
+                        ),
+                        K_MODULUS
                     )
+                )
             }
             {
                 let f2 := mload(add(evaluationsOnCosetPtr, 0x40))
@@ -309,38 +298,36 @@ contract FriTransform is PrimeFieldElement0 {
                     let f3 := mload(add(evaluationsOnCosetPtr, 0x60))
 
                     // f2 < 3P ( = 1 + 1 + 1).
-                    f2 :=
-                        add(
-                            add(f2, f3),
-                            mulmod(
-                                add(
-                                    f2,
-                                    // -fMinusX
-                                    sub(K_MODULUS, f3)
-                                ),
-                                mulmod(friEvalPointDivByX, imaginaryUnit, K_MODULUS),
-                                K_MODULUS
-                            )
+                    f2 := add(
+                        add(f2, f3),
+                        mulmod(
+                            add(
+                                f2,
+                                // -fMinusX
+                                sub(K_MODULUS, f3)
+                            ),
+                            mulmod(friEvalPointDivByX, imaginaryUnit, K_MODULUS),
+                            K_MODULUS
                         )
+                    )
                 }
                 {
                     let friEvalPointDivByXSquared := mulmod(friEvalPointDivByX, friEvalPointDivByX, K_MODULUS)
                     friEvalPointDivByXTessed := mulmod(friEvalPointDivByXSquared, friEvalPointDivByXSquared, K_MODULUS)
 
                     // f0 < 7P ( = 3 + 3 + 1).
-                    f0 :=
-                        add(
-                            add(f0, f2),
-                            mulmod(
-                                friEvalPointDivByXSquared,
-                                add(
-                                    f0,
-                                    // -fMinusX
-                                    sub(K_MODULUS_TIMES_16, f2)
-                                ),
-                                K_MODULUS
-                            )
+                    f0 := add(
+                        add(f0, f2),
+                        mulmod(
+                            friEvalPointDivByXSquared,
+                            add(
+                                f0,
+                                // -fMinusX
+                                sub(K_MODULUS_TIMES_16, f2)
+                            ),
+                            K_MODULUS
                         )
+                    )
                 }
             }
             {
@@ -352,19 +339,18 @@ contract FriTransform is PrimeFieldElement0 {
                         let f5 := mload(add(evaluationsOnCosetPtr, 0xa0))
 
                         // f4 < 3P ( = 1 + 1 + 1).
-                        f4 :=
-                            add(
-                                add(f4, f5),
-                                mulmod(
-                                    friEvalPointDivByX2,
-                                    add(
-                                        f4,
-                                        // -fMinusX
-                                        sub(K_MODULUS, f5)
-                                    ),
-                                    K_MODULUS
-                                )
+                        f4 := add(
+                            add(f4, f5),
+                            mulmod(
+                                friEvalPointDivByX2,
+                                add(
+                                    f4,
+                                    // -fMinusX
+                                    sub(K_MODULUS, f5)
+                                ),
+                                K_MODULUS
                             )
+                        )
                     }
 
                     let f6 := mload(add(evaluationsOnCosetPtr, 0xc0))
@@ -372,53 +358,50 @@ contract FriTransform is PrimeFieldElement0 {
                         let f7 := mload(add(evaluationsOnCosetPtr, 0xe0))
 
                         // f6 < 3P ( = 1 + 1 + 1).
-                        f6 :=
-                            add(
-                                add(f6, f7),
-                                mulmod(
-                                    add(
-                                        f6,
-                                        // -fMinusX
-                                        sub(K_MODULUS, f7)
-                                    ),
-                                    // friEvalPointDivByX2 * imaginaryUnit ==
-                                    // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0x60)).
-                                    mulmod(friEvalPointDivByX2, imaginaryUnit, K_MODULUS),
-                                    K_MODULUS
-                                )
-                            )
-                    }
-
-                    // f4 < 7P ( = 3 + 3 + 1).
-                    f4 :=
-                        add(
-                            add(f4, f6),
+                        f6 := add(
+                            add(f6, f7),
                             mulmod(
-                                mulmod(friEvalPointDivByX2, friEvalPointDivByX2, K_MODULUS),
                                 add(
-                                    f4,
+                                    f6,
                                     // -fMinusX
-                                    sub(K_MODULUS_TIMES_16, f6)
+                                    sub(K_MODULUS, f7)
                                 ),
+                                // friEvalPointDivByX2 * imaginaryUnit ==
+                                // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0x60)).
+                                mulmod(friEvalPointDivByX2, imaginaryUnit, K_MODULUS),
                                 K_MODULUS
                             )
                         )
-                }
+                    }
 
-                // f0 < 15P ( = 7 + 7 + 1).
-                f0 :=
-                    add(
-                        add(f0, f4),
+                    // f4 < 7P ( = 3 + 3 + 1).
+                    f4 := add(
+                        add(f4, f6),
                         mulmod(
-                            friEvalPointDivByXTessed,
+                            mulmod(friEvalPointDivByX2, friEvalPointDivByX2, K_MODULUS),
                             add(
-                                f0,
+                                f4,
                                 // -fMinusX
-                                sub(K_MODULUS_TIMES_16, f4)
+                                sub(K_MODULUS_TIMES_16, f6)
                             ),
                             K_MODULUS
                         )
                     )
+                }
+
+                // f0 < 15P ( = 7 + 7 + 1).
+                f0 := add(
+                    add(f0, f4),
+                    mulmod(
+                        friEvalPointDivByXTessed,
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(K_MODULUS_TIMES_16, f4)
+                        ),
+                        K_MODULUS
+                    )
+                )
             }
             {
                 let f8 := mload(add(evaluationsOnCosetPtr, 0x100))
@@ -429,56 +412,53 @@ contract FriTransform is PrimeFieldElement0 {
                         let f9 := mload(add(evaluationsOnCosetPtr, 0x120))
 
                         // f8 < 3P ( = 1 + 1 + 1).
-                        f8 :=
-                            add(
-                                add(f8, f9),
-                                mulmod(
-                                    friEvalPointDivByX4,
-                                    add(
-                                        f8,
-                                        // -fMinusX
-                                        sub(K_MODULUS, f9)
-                                    ),
-                                    K_MODULUS
-                                )
+                        f8 := add(
+                            add(f8, f9),
+                            mulmod(
+                                friEvalPointDivByX4,
+                                add(
+                                    f8,
+                                    // -fMinusX
+                                    sub(K_MODULUS, f9)
+                                ),
+                                K_MODULUS
                             )
+                        )
                     }
 
                     let f10 := mload(add(evaluationsOnCosetPtr, 0x140))
                     {
                         let f11 := mload(add(evaluationsOnCosetPtr, 0x160))
                         // f10 < 3P ( = 1 + 1 + 1).
-                        f10 :=
-                            add(
-                                add(f10, f11),
-                                mulmod(
-                                    add(
-                                        f10,
-                                        // -fMinusX
-                                        sub(K_MODULUS, f11)
-                                    ),
-                                    // friEvalPointDivByX4 * imaginaryUnit ==
-                                    // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0xa0)).
-                                    mulmod(friEvalPointDivByX4, imaginaryUnit, K_MODULUS),
-                                    K_MODULUS
-                                )
-                            )
-                    }
-
-                    // f8 < 7P ( = 3 + 3 + 1).
-                    f8 :=
-                        add(
-                            add(f8, f10),
+                        f10 := add(
+                            add(f10, f11),
                             mulmod(
-                                mulmod(friEvalPointDivByX4, friEvalPointDivByX4, K_MODULUS),
                                 add(
-                                    f8,
+                                    f10,
                                     // -fMinusX
-                                    sub(K_MODULUS_TIMES_16, f10)
+                                    sub(K_MODULUS, f11)
                                 ),
+                                // friEvalPointDivByX4 * imaginaryUnit ==
+                                // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0xa0)).
+                                mulmod(friEvalPointDivByX4, imaginaryUnit, K_MODULUS),
                                 K_MODULUS
                             )
                         )
+                    }
+
+                    // f8 < 7P ( = 3 + 3 + 1).
+                    f8 := add(
+                        add(f8, f10),
+                        mulmod(
+                            mulmod(friEvalPointDivByX4, friEvalPointDivByX4, K_MODULUS),
+                            add(
+                                f8,
+                                // -fMinusX
+                                sub(K_MODULUS_TIMES_16, f10)
+                            ),
+                            K_MODULUS
+                        )
+                    )
                 }
                 {
                     let f12 := mload(add(evaluationsOnCosetPtr, 0x180))
@@ -489,19 +469,18 @@ contract FriTransform is PrimeFieldElement0 {
                             let f13 := mload(add(evaluationsOnCosetPtr, 0x1a0))
 
                             // f12 < 3P ( = 1 + 1 + 1).
-                            f12 :=
-                                add(
-                                    add(f12, f13),
-                                    mulmod(
-                                        friEvalPointDivByX6,
-                                        add(
-                                            f12,
-                                            // -fMinusX
-                                            sub(K_MODULUS, f13)
-                                        ),
-                                        K_MODULUS
-                                    )
+                            f12 := add(
+                                add(f12, f13),
+                                mulmod(
+                                    friEvalPointDivByX6,
+                                    add(
+                                        f12,
+                                        // -fMinusX
+                                        sub(K_MODULUS, f13)
+                                    ),
+                                    K_MODULUS
                                 )
+                            )
                         }
 
                         let f14 := mload(add(evaluationsOnCosetPtr, 0x1c0))
@@ -509,70 +488,66 @@ contract FriTransform is PrimeFieldElement0 {
                             let f15 := mload(add(evaluationsOnCosetPtr, 0x1e0))
 
                             // f14 < 3P ( = 1 + 1 + 1).
-                            f14 :=
-                                add(
-                                    add(f14, f15),
-                                    mulmod(
-                                        add(
-                                            f14,
-                                            // -fMinusX
-                                            sub(K_MODULUS, f15)
-                                        ),
-                                        // friEvalPointDivByX6 * imaginaryUnit ==
-                                        // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0xe0)).
-                                        mulmod(friEvalPointDivByX6, imaginaryUnit, K_MODULUS),
-                                        K_MODULUS
-                                    )
-                                )
-                        }
-
-                        // f12 < 7P ( = 3 + 3 + 1).
-                        f12 :=
-                            add(
-                                add(f12, f14),
+                            f14 := add(
+                                add(f14, f15),
                                 mulmod(
-                                    mulmod(friEvalPointDivByX6, friEvalPointDivByX6, K_MODULUS),
                                     add(
-                                        f12,
+                                        f14,
                                         // -fMinusX
-                                        sub(K_MODULUS_TIMES_16, f14)
+                                        sub(K_MODULUS, f15)
                                     ),
+                                    // friEvalPointDivByX6 * imaginaryUnit ==
+                                    // friEvalPointDivByX * mload(add(friHalfInvGroupPtr, 0xe0)).
+                                    mulmod(friEvalPointDivByX6, imaginaryUnit, K_MODULUS),
                                     K_MODULUS
                                 )
                             )
-                    }
+                        }
 
-                    // f8 < 15P ( = 7 + 7 + 1).
-                    f8 :=
-                        add(
-                            add(f8, f12),
+                        // f12 < 7P ( = 3 + 3 + 1).
+                        f12 := add(
+                            add(f12, f14),
                             mulmod(
-                                mulmod(friEvalPointDivByXTessed, imaginaryUnit, K_MODULUS),
+                                mulmod(friEvalPointDivByX6, friEvalPointDivByX6, K_MODULUS),
                                 add(
-                                    f8,
+                                    f12,
                                     // -fMinusX
-                                    sub(K_MODULUS_TIMES_16, f12)
+                                    sub(K_MODULUS_TIMES_16, f14)
                                 ),
                                 K_MODULUS
                             )
                         )
+                    }
+
+                    // f8 < 15P ( = 7 + 7 + 1).
+                    f8 := add(
+                        add(f8, f12),
+                        mulmod(
+                            mulmod(friEvalPointDivByXTessed, imaginaryUnit, K_MODULUS),
+                            add(
+                                f8,
+                                // -fMinusX
+                                sub(K_MODULUS_TIMES_16, f12)
+                            ),
+                            K_MODULUS
+                        )
+                    )
                 }
 
                 // f0, f8 < 15P -> f0 + f8 < 30P && 16P < f0 + (K_MODULUS_TIMES_16 - f8) < 31P.
-                nextLayerValue :=
-                    addmod(
-                        add(f0, f8),
-                        mulmod(
-                            mulmod(friEvalPointDivByXTessed, friEvalPointDivByXTessed, K_MODULUS),
-                            add(
-                                f0,
-                                // -fMinusX
-                                sub(K_MODULUS_TIMES_16, f8)
-                            ),
-                            K_MODULUS
+                nextLayerValue := addmod(
+                    add(f0, f8),
+                    mulmod(
+                        mulmod(friEvalPointDivByXTessed, friEvalPointDivByXTessed, K_MODULUS),
+                        add(
+                            f0,
+                            // -fMinusX
+                            sub(K_MODULUS_TIMES_16, f8)
                         ),
                         K_MODULUS
-                    )
+                    ),
+                    K_MODULUS
+                )
             }
 
             {

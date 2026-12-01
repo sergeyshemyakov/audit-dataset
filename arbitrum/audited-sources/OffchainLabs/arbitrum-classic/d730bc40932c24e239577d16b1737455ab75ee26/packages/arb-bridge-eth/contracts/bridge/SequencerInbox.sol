@@ -88,6 +88,7 @@ contract SequencerInbox is ISequencerInbox, Cloneable {
     /**
      * @notice Move messages from the delayed inbox into the Sequencer inbox. Callable by any address. Necessary iff Sequencer hasn't included them before delay period expired.
      */
+
     function forceInclusion(
         uint256 _totalDelayedMessagesRead,
         uint8 kind,

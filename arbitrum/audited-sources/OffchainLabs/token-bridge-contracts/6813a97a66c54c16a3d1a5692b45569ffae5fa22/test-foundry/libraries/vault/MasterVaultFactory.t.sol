@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 import {BeaconProxyFactory} from "../../../contracts/tokenbridge/libraries/ClonableBeaconProxy.sol";
-
 import {IGatewayRouter} from "../../../contracts/tokenbridge/libraries/gateway/IGatewayRouter.sol";
 import {MasterVault} from "../../../contracts/tokenbridge/libraries/vault/MasterVault.sol";
 import {MasterVaultFactory} from "../../../contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";

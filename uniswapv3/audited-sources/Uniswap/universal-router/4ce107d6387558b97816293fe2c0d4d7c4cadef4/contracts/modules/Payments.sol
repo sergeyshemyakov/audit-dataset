@@ -2,11 +2,9 @@
 pragma solidity ^0.8.24;
 
 import {Constants} from "../libraries/Constants.sol";
-
 import {PaymentsImmutables} from "../modules/PaymentsImmutables.sol";
 import {ActionConstants} from "@uniswap/v4-periphery/src/libraries/ActionConstants.sol";
 import {BipsLibrary} from "@uniswap/v4-periphery/src/libraries/BipsLibrary.sol";
-
 import {ERC20} from "solmate/src/tokens/ERC20.sol";
 import {SafeTransferLib} from "solmate/src/utils/SafeTransferLib.sol";
 

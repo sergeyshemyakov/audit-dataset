@@ -13,13 +13,19 @@ interface IModifier {
 contract AvatarIsOwnerOfERC721 is ICustomCondition {
     function check(
         address to,
-        uint256, /* value */
+        uint256,
+        /* value */
         bytes calldata data,
-        Enum.Operation, /* operation */
+        Enum.Operation,
+        /* operation */
         uint256 location,
         uint256 size,
         bytes12 /* extra */
-    ) public view returns (bool success, bytes32 reason) {
+    )
+        public
+        view
+        returns (bool success, bytes32 reason)
+    {
         address avatar = IModifier(msg.sender).avatar();
         uint256 tokenId = uint256(bytes32(data[location:location + size]));
         return (IERC721(to).ownerOf(tokenId) == avatar, 0);

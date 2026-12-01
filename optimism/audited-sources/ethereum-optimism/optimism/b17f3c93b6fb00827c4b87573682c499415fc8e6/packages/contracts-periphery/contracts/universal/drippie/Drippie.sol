@@ -69,8 +69,12 @@ contract Drippie is AssetReceiver {
      * @param name    Unindexed name parameter (unhashed).
      * @param config  Config for the created drip.
      */
-    // Emit name twice because indexed version is hashed.
-    event DripCreated(string indexed nameref, string name, DripConfig config);
+    event DripCreated(
+        // Emit name twice because indexed version is hashed.
+        string indexed nameref,
+        string name,
+        DripConfig config
+    );
 
     /**
      * @notice Emitted when a drip status is updated.
@@ -79,8 +83,12 @@ contract Drippie is AssetReceiver {
      * @param name    Unindexed name parameter (unhashed).
      * @param status  New drip status.
      */
-    // Emit name twice because indexed version is hashed.
-    event DripStatusUpdated(string indexed nameref, string name, DripStatus status);
+    event DripStatusUpdated(
+        // Emit name twice because indexed version is hashed.
+        string indexed nameref,
+        string name,
+        DripStatus status
+    );
 
     /**
      * @notice Emitted when a drip is executed.
@@ -90,8 +98,13 @@ contract Drippie is AssetReceiver {
      * @param executor  Address that executed the drip.
      * @param timestamp Time when the drip was executed.
      */
-    // Emit name twice because indexed version is hashed.
-    event DripExecuted(string indexed nameref, string name, address executor, uint256 timestamp);
+    event DripExecuted(
+        // Emit name twice because indexed version is hashed.
+        string indexed nameref,
+        string name,
+        address executor,
+        uint256 timestamp
+    );
 
     /**
      * @notice Maps from drip names to drip states.

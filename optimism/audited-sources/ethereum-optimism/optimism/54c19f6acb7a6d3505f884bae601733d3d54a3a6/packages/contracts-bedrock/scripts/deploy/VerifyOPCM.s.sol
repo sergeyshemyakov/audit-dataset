@@ -3,15 +3,12 @@ pragma solidity ^0.8.15;
 
 // Foundry
 import {Script} from "forge-std/Script.sol";
-
 import {stdJson} from "forge-std/StdJson.sol";
 import {console2 as console} from "forge-std/console2.sol";
 
 // Libraries
-
 import {LibString} from "@solady/utils/LibString.sol";
 import {Math} from "openzeppelin-contracts/contracts/utils/math/Math.sol";
-
 import {Config} from "scripts/libraries/Config.sol";
 import {Process} from "scripts/libraries/Process.sol";
 import {Bytes} from "src/libraries/Bytes.sol";
@@ -371,9 +368,7 @@ contract VerifyOPCM is Script {
 
         // Put together the artifact info struct.
         return ArtifactInfo({
-            bytecode: bytecode,
-            deployedBytecode: deployedBytecode,
-            immutableRefs: _parseImmutableRefs(artifactJson)
+            bytecode: bytecode, deployedBytecode: deployedBytecode, immutableRefs: _parseImmutableRefs(artifactJson)
         });
     }
 

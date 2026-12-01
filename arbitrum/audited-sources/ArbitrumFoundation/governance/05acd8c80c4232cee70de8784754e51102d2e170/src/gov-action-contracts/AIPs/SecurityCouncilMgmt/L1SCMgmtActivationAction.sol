@@ -4,7 +4,6 @@ pragma solidity 0.8.16;
 import "../../../interfaces/ICoreTimelock.sol";
 import "../../../interfaces/IUpgradeExecutor.sol";
 import "../../../security-council-mgmt/interfaces/IGnosisSafe.sol";
-
 import "./SecurityCouncilMgmtUpgradeLib.sol";
 
 contract L1SCMgmtActivationAction {

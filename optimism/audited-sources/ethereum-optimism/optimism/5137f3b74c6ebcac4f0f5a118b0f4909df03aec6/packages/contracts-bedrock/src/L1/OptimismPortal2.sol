@@ -2,14 +2,11 @@
 pragma solidity 0.8.15;
 
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
-
 import {ResourceMetering} from "src/L1/ResourceMetering.sol";
 import {SuperchainConfig} from "src/L1/SuperchainConfig.sol";
 import {SystemConfig} from "src/L1/SystemConfig.sol";
 import {DisputeGameFactory, IDisputeGame} from "src/dispute/DisputeGameFactory.sol";
-
 import {Constants} from "src/libraries/Constants.sol";
-
 import {Constants} from "src/libraries/Constants.sol";
 import {Hashing} from "src/libraries/Hashing.sol";
 import {SafeCall} from "src/libraries/SafeCall.sol";

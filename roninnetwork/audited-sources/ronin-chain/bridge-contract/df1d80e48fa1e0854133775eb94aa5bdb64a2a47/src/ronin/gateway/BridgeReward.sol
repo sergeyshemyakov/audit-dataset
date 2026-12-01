@@ -5,14 +5,11 @@ pragma solidity ^0.8.23;
 import {RONTransferHelper} from "../../extensions/RONTransferHelper.sol";
 import {BridgeTrackingHelper} from "../../extensions/bridge-operator-governance/BridgeTrackingHelper.sol";
 import {ContractType, HasContracts} from "../../extensions/collections/HasContracts.sol";
-
 import {IBridgeManager} from "../../interfaces/bridge/IBridgeManager.sol";
-
 import {IBridgeReward} from "../../interfaces/bridge/IBridgeReward.sol";
 import {IBridgeSlash} from "../../interfaces/bridge/IBridgeSlash.sol";
 import {IBridgeTracking} from "../../interfaces/bridge/IBridgeTracking.sol";
 import {IRoninValidatorSet} from "../../interfaces/validator/IRoninValidatorSet.sol";
-
 import {Math} from "../../libraries/Math.sol";
 import {TUint256Slot} from "../../types/Types.sol";
 import {
@@ -260,10 +257,7 @@ contract BridgeReward is IBridgeReward, BridgeTrackingHelper, HasContracts, RONT
             });
 
             bool scattered = _updateRewardAndTransfer({
-                period: period,
-                operator: operators[i],
-                reward: reward,
-                shouldSlash: shouldSlash
+                period: period, operator: operators[i], reward: reward, shouldSlash: shouldSlash
             });
             sumRewards += (shouldSlash || !scattered) ? 0 : reward;
         }

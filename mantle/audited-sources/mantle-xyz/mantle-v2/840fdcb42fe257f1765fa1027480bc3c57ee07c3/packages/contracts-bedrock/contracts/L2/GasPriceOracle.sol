@@ -35,25 +35,20 @@ contract GasPriceOracle is Semver {
      */
     constructor() Semver(1, 0, 0) {}
 
-    /**
-     *
-     * Events *
-     *
-     */
+    /**********
+    * Events *
+    **********/
     event TokenRatioUpdated(uint256 indexed previousTokenRatio, uint256 indexed newTokenRatio);
     event OwnershipTransferred(address indexed previousOwner, address indexed newOwner);
     event OperatorUpdated(address indexed previousOperator, address indexed newOperator);
 
-    /**
-     *
-     * Modifiers *
-     *
-     */
+    /**********
+    * Modifiers *
+    **********/
     modifier onlyOwner() {
         require(owner == msg.sender, "Caller is not the owner");
         _;
     }
-
     modifier onlyOperator() {
         require(operator == msg.sender, "Caller is not the operator");
         _;

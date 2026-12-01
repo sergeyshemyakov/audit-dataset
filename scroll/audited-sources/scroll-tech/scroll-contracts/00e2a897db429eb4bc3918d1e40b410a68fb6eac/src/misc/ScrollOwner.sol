@@ -10,11 +10,9 @@ import {EnumerableSet} from "@openzeppelin/contracts/utils/structs/EnumerableSet
 contract ScrollOwner is AccessControlEnumerable {
     using EnumerableSet for EnumerableSet.Bytes32Set;
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when the access to target contract is granted.
     /// @param role The role to grant access.
@@ -28,40 +26,34 @@ contract ScrollOwner is AccessControlEnumerable {
     /// @param selectors The list of function selectors to revoke access.
     event RevokeAccess(bytes32 indexed role, address indexed target, bytes4[] selectors);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from target address to selector to the list of accessible roles.
     mapping(address => mapping(bytes4 => EnumerableSet.Bytes32Set)) private targetAccess;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier hasAccess(address _target, bytes4 _selector, bytes32 _role) {
         // admin has access to all methods
         require(_role == DEFAULT_ADMIN_ROLE || targetAccess[_target][_selector].contains(_role), "no access");
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _grantRole(DEFAULT_ADMIN_ROLE, _msgSender());
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice Return a list of roles which has access to the function.
     /// @param _target The address of target contract.
@@ -75,11 +67,9 @@ contract ScrollOwner is AccessControlEnumerable {
         }
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Perform a function call from arbitrary role.
     /// @param _target The address of target contract.
@@ -98,11 +88,9 @@ contract ScrollOwner is AccessControlEnumerable {
     // allow others to send ether to this contract.
     receive() external payable {}
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the access to target contract.
     /// @param _target The address of target contract.
@@ -128,11 +116,9 @@ contract ScrollOwner is AccessControlEnumerable {
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to call contract. If the call reverted, the error will be popped up.
     /// @param _target The address of target contract.

@@ -172,11 +172,7 @@ contract DisputeGameFactory is OwnableUpgradeable, IDisputeGameFactory, ISemver 
                 bytes memory extraData = IDisputeGame(proxy).extraData();
                 Claim rootClaim = IDisputeGame(proxy).rootClaim();
                 games_[games_.length - 1] = GameSearchResult({
-                    index: i,
-                    metadata: id,
-                    timestamp: timestamp,
-                    rootClaim: rootClaim,
-                    extraData: extraData
+                    index: i, metadata: id, timestamp: timestamp, rootClaim: rootClaim, extraData: extraData
                 });
                 if (games_.length >= _n) {
                     break;

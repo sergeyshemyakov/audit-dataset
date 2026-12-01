@@ -13868,6 +13868,63 @@
         }
       ],
       "scopes": []
+    },
+    {
+      "id": "trailofbits-l1-voting-system-2026-11",
+      "report_file": "trail-of-bits-arbitrum-l1-voting-system-summary-2026-11.md",
+      "title": "Offchain Labs L1 Voting System Summary Report (November 2026)",
+      "description": "Two engineer-week Trail of Bits review (August 2026, with a September fix review) of the L1 Voting system, which lets the Arbitrum DAO vote on proposals entirely on Ethereum using L2 voting power proven against rollup assertions, at commit 596cd01 (PR #9) of the private governance-private-henry repository; the same commit is publicly served in the ArbitrumFoundation/governance fork network. One Low and two Informational findings were reported and resolved.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Trail of Bits",
+      "report_date": "2026-11-12",
+      "repositories": [
+        {
+          "id": "OffchainLabs/governance-private-henry",
+          "url": "https://github.com/OffchainLabs/governance-private-henry"
+        },
+        {
+          "id": "ArbitrumFoundation/governance",
+          "url": "https://github.com/ArbitrumFoundation/governance"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "ArbitrumFoundation/governance",
+          "paths": {
+            "src/L2ArbitrumGovernor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "596cd010fb16b5c0cf6c2dacb1872751920e2175",
+                    "timestamp": "2026-08-20T19:33:04Z",
+                    "url": "https://github.com/ArbitrumFoundation/governance/commit/596cd010fb16b5c0cf6c2dacb1872751920e2175"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/l1-voting/L2StateMirror.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "596cd010fb16b5c0cf6c2dacb1872751920e2175",
+                    "timestamp": "2026-08-20T19:33:04Z",
+                    "url": "https://github.com/ArbitrumFoundation/governance/commit/596cd010fb16b5c0cf6c2dacb1872751920e2175"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

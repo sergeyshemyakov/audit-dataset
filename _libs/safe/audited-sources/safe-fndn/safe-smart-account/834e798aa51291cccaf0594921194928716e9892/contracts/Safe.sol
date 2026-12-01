@@ -149,22 +149,23 @@ contract Safe is
         address guard = getGuard();
         {
             if (guard != address(0)) {
-                ITransactionGuard(guard).checkTransaction(
-                    // Transaction info
-                    to,
-                    value,
-                    data,
-                    operation,
-                    safeTxGas,
-                    // Payment info
-                    baseGas,
-                    gasPrice,
-                    gasToken,
-                    refundReceiver,
-                    // Signature info
-                    signatures,
-                    msg.sender
-                );
+                ITransactionGuard(guard)
+                    .checkTransaction(
+                        // Transaction info
+                        to,
+                        value,
+                        data,
+                        operation,
+                        safeTxGas,
+                        // Payment info
+                        baseGas,
+                        gasPrice,
+                        gasToken,
+                        refundReceiver,
+                        // Signature info
+                        signatures,
+                        msg.sender
+                    );
             }
         }
 

@@ -7,7 +7,6 @@ pragma solidity ^0.8.0;
 import "./GlobalState.sol";
 import "./Instructions.sol";
 import "./Machine.sol";
-
 import "./MerkleProof.sol";
 import "./Module.sol";
 import "./ModuleMemoryCompact.sol";
@@ -72,11 +71,7 @@ library Deserialize {
         offset++;
     }
 
-    function value(bytes calldata proof, uint256 startOffset)
-        internal
-        pure
-        returns (Value memory val, uint256 offset)
-    {
+    function value(bytes calldata proof, uint256 startOffset) internal pure returns (Value memory val, uint256 offset) {
         offset = startOffset;
         uint8 typeInt = uint8(proof[offset]);
         offset++;

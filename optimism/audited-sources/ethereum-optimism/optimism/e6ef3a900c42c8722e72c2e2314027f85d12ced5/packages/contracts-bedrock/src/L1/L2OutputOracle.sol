@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
-
 import {Constants} from "src/libraries/Constants.sol";
 import {Types} from "src/libraries/Types.sol";
 import {ISemver} from "src/universal/ISemver.sol";
@@ -221,9 +220,7 @@ contract L2OutputOracle is Initializable, ISemver {
 
         l2Outputs.push(
             Types.OutputProposal({
-                outputRoot: _outputRoot,
-                timestamp: uint128(block.timestamp),
-                l2BlockNumber: uint128(_l2BlockNumber)
+                outputRoot: _outputRoot, timestamp: uint128(block.timestamp), l2BlockNumber: uint128(_l2BlockNumber)
             })
         );
     }

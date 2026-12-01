@@ -8,7 +8,6 @@ import "../libraries/DelegateCallAware.sol";
 import "../precompiles/ArbOwnerPublic.sol";
 import "../precompiles/ArbWasm.sol";
 import "../precompiles/ArbWasmCache.sol";
-
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import "solady/src/utils/MinHeapLib.sol";
 

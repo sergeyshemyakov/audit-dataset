@@ -61,11 +61,7 @@ contract PerpetualEscapeVerifier is PedersenMerkleVerifier, FactRegistry, Identi
          assedId << 128 | cachedFunding << BALANCE_BITS | biased_asset_balance.
 
     */
-    function computeFxpBalance(uint256[] memory position, uint256[] memory sharedState)
-        internal
-        pure
-        returns (int256)
-    {
+    function computeFxpBalance(uint256[] memory position, uint256[] memory sharedState) internal pure returns (int256) {
         uint256 nAssets;
         uint256 fxpBalance;
 

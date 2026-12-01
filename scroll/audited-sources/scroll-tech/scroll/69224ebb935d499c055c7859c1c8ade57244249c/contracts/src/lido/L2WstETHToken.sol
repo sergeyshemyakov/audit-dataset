@@ -2,31 +2,30 @@
 
 pragma solidity =0.8.16;
 
-import {ERC20PermitUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
-import {IERC20PermitUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20PermitUpgradeable.sol";
-import {SignatureCheckerUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/utils/cryptography/SignatureCheckerUpgradeable.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
+import {
+    IERC20PermitUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20PermitUpgradeable.sol";
+import {
+    SignatureCheckerUpgradeable
+} from "@openzeppelin/contracts-upgradeable/utils/cryptography/SignatureCheckerUpgradeable.sol";
 
 import {ScrollStandardERC20} from "../libraries/token/ScrollStandardERC20.sol";
 
 contract L2WstETHToken is ScrollStandardERC20 {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @dev See {ERC20PermitUpgradeable-_PERMIT_TYPEHASH}
     bytes32 private constant _PERMIT_TYPEHASH =
         keccak256("Permit(address owner,address spender,uint256 value,uint256 nonce,uint256 deadline)");
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IERC20PermitUpgradeable
     ///

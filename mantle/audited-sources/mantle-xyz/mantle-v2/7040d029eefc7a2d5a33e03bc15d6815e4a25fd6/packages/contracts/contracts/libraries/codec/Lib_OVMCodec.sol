@@ -4,7 +4,6 @@ pragma solidity ^0.8.9;
 /* Library Imports */
 import {Lib_RLPReader} from "../rlp/Lib_RLPReader.sol";
 import {Lib_RLPWriter} from "../rlp/Lib_RLPWriter.sol";
-
 import {Lib_Bytes32Utils} from "../utils/Lib_Bytes32Utils.sol";
 import {Lib_BytesUtils} from "../utils/Lib_BytesUtils.sol";
 
@@ -12,21 +11,19 @@ import {Lib_BytesUtils} from "../utils/Lib_BytesUtils.sol";
  * @title Lib_OVMCodec
  */
 library Lib_OVMCodec {
-    /**
-     *
+    /*********
      * Enums *
-     *
-     */
+     *********/
+
     enum QueueOrigin {
         SEQUENCER_QUEUE,
         L1TOL2_QUEUE
     }
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct EVMAccount {
         uint256 nonce;
         uint256 balance;
@@ -71,11 +68,9 @@ library Lib_OVMCodec {
         uint40 blockNumber;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Encodes a standard OVM transaction.

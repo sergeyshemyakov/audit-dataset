@@ -30,8 +30,8 @@ library SlippageCheckLibrary {
     /// in those cases, slippage checks are not required
     function validateMaxInNegative(BalanceDelta delta, uint128 amount0Max, uint128 amount1Max) internal pure {
         if (
-            delta.amount0() < 0 && amount0Max < uint128(-delta.amount0())
-                || delta.amount1() < 0 && amount1Max < uint128(-delta.amount1())
+            delta.amount0() < 0 && amount0Max < uint128(-delta.amount0()) || delta.amount1() < 0
+                && amount1Max < uint128(-delta.amount1())
         ) {
             revert MaximumAmountExceeded();
         }

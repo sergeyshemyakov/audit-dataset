@@ -5,10 +5,8 @@ pragma solidity ^0.8.24;
 
 import {BaseHook} from "src/base/BaseHook.sol";
 import {CurrencySettler} from "src/utils/CurrencySettler.sol";
-
 import {IPoolManager} from "v4-core/src/interfaces/IPoolManager.sol";
 import {Hooks} from "v4-core/src/libraries/Hooks.sol";
-
 import {StateLibrary} from "v4-core/src/libraries/StateLibrary.sol";
 import {BalanceDelta} from "v4-core/src/types/BalanceDelta.sol";
 import {Currency, CurrencyLibrary} from "v4-core/src/types/Currency.sol";
@@ -253,12 +251,7 @@ abstract contract BaseCustomAccounting is BaseHook {
      * @param rawData The encoded `CallbackData` struct.
      * @return returnData The encoded caller and fees accrued deltas.
      */
-    function unlockCallback(bytes calldata rawData)
-        external
-        virtual
-        onlyPoolManager
-        returns (bytes memory returnData)
-    {
+    function unlockCallback(bytes calldata rawData) external virtual onlyPoolManager returns (bytes memory returnData) {
         CallbackData memory data = abi.decode(rawData, (CallbackData));
         PoolKey memory key = poolKey;
 

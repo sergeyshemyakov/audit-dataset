@@ -5,7 +5,6 @@
 pragma solidity ^0.8.4;
 
 import "../libraries/AddressAliasHelper.sol";
-
 import {MAX_UPSCALE_AMOUNT} from "../libraries/Constants.sol";
 import {AmountTooLarge} from "../libraries/Error.sol";
 import {L1MessageType_ethDeposit} from "../libraries/MessageTypes.sol";
@@ -127,9 +126,8 @@ contract ERC20Inbox is AbsInbox, IERC20Inbox {
             IERC20(nativeToken).safeTransferFrom(msg.sender, address(this), diff);
         }
 
-        return IERC20Bridge(address(bridge)).enqueueDelayedMessage(
-            kind, AddressAliasHelper.applyL1ToL2Alias(sender), messageDataHash, tokenAmount
-        );
+        return IERC20Bridge(address(bridge))
+            .enqueueDelayedMessage(kind, AddressAliasHelper.applyL1ToL2Alias(sender), messageDataHash, tokenAmount);
     }
 
     /// @inheritdoc AbsInbox

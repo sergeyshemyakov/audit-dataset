@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 import {IGatewayRouter} from "../gateway/IGatewayRouter.sol";
-
 import {IMasterVault} from "./IMasterVault.sol";
 import {MasterVaultRoles} from "./MasterVaultRoles.sol";
 import {
@@ -14,10 +13,8 @@ import {ReentrancyGuardUpgradeable} from "@openzeppelin/contracts-upgradeable/se
 import {MathUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/math/MathUpgradeable.sol";
 import {IERC4626} from "@openzeppelin/contracts/interfaces/IERC4626.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-
 import {IERC20Metadata} from "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
-
 import {EnumerableSet} from "@openzeppelin/contracts/utils/structs/EnumerableSet.sol";
 import {ERC20Upgradeable} from "contracts/tokenbridge/libraries/ERC20Upgradeable.sol";
 
@@ -55,7 +52,6 @@ contract MasterVault is
     using MathUpgradeable for uint256;
     using EnumerableSet for EnumerableSet.AddressSet;
     /// @notice Default minimum rebalance amount
-
     uint120 public constant DEFAULT_MIN_REBALANCE_AMOUNT = 1e6;
 
     /// @notice Minimum rebalance cooldown in seconds
@@ -70,7 +66,9 @@ contract MasterVault is
     error SubVaultNotWhitelisted(address subVault);
     error RebalanceCooldownNotMet(uint256 timeSinceLastRebalance, uint256 cooldownRequired);
     error TargetAllocationMet();
-    error RebalanceAmountTooSmall(bool isDeposit, uint256 amount, uint256 desiredAmount, uint256 minimumRebalanceAmount);
+    error RebalanceAmountTooSmall(
+        bool isDeposit, uint256 amount, uint256 desiredAmount, uint256 minimumRebalanceAmount
+    );
     error RebalanceCooldownTooLow(uint32 requested, uint32 minimum);
     error RebalanceExchRateTooLow(int256 minExchRateWad, int256 deltaAssets, uint256 subVaultShares);
     error RebalanceExchRateWrongSign(int256 minExchRateWad);

@@ -154,10 +154,9 @@ contract Random is IRandom, Ownable, Initializable, UsingPrecompiles, CalledByVm
         require(blockNumber <= cur, "Cannot query randomness of future blocks");
         require(
             blockNumber == lastEpochBlock
-                || (
-                    blockNumber > cur.sub(historySize)
-                        && (randomnessBlockRetentionWindow >= cur || blockNumber > cur.sub(randomnessBlockRetentionWindow))
-                ),
+                || (blockNumber > cur.sub(historySize)
+                    && (randomnessBlockRetentionWindow >= cur
+                        || blockNumber > cur.sub(randomnessBlockRetentionWindow))),
             "Cannot query randomness older than the stored history"
         );
         return history[blockNumber];

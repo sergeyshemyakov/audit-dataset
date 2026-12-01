@@ -5,8 +5,9 @@ pragma solidity ^0.8.0;
 import {IERC677Receiver} from "../callbacks/IERC677Receiver.sol";
 import {IScrollERC20Upgradeable} from "./IScrollERC20Upgradeable.sol";
 import {ERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol";
-import {ERC20PermitUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol";
 
 /// @notice The `ScrollStandardERC20` is the ERC20 token contract created by
 /// `L2StandardERC20Gateway` when the first time the L1 ERC20 is bridged via

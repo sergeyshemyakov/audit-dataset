@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 // Libraries
-
 import {L1Block} from "src/L2/L1Block.sol";
 import {Constants} from "src/libraries/Constants.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";

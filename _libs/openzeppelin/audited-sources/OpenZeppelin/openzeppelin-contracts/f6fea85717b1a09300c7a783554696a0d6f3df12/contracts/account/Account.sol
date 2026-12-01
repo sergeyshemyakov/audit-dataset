@@ -3,7 +3,6 @@
 pragma solidity ^0.8.20;
 
 import {IAccount, IEntryPoint, PackedUserOperation} from "../interfaces/draft-IERC4337.sol";
-
 import {AbstractSigner} from "../utils/cryptography/signers/AbstractSigner.sol";
 import {ERC4337Utils} from "./utils/draft-ERC4337Utils.sol";
 
@@ -101,7 +100,11 @@ abstract contract Account is AbstractSigner, IAccount {
      * @dev Virtual function that returns the signable hash for a user operations. Since v0.8.0 of the entrypoint,
      * `userOpHash` is an EIP-712 hash that can be signed directly.
      */
-    function _signableUserOpHash(PackedUserOperation calldata, /*userOp*/ bytes32 userOpHash)
+    function _signableUserOpHash(
+        PackedUserOperation calldata,
+        /*userOp*/
+        bytes32 userOpHash
+    )
         internal
         view
         virtual

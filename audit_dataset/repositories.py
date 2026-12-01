@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -30,6 +31,8 @@ from .collections import Collection
 
 REGISTRY_NAME = "repositories.json"
 REGISTRY_SCHEMA_VERSION = "1.0.0"
+# Concurrent `gh api` calls when lineage is looked up.
+LOOKUP_WORKERS = 8
 
 
 def canonical_repository_id(url: str) -> str:
@@ -149,36 +152,56 @@ def referenced_repositories(collections: list[Collection]) -> dict[str, str]:
 
 
 def build_registry(
-    referenced: dict[str, str], previous: dict[str, dict[str, Any]], lookup: bool,
+    referenced: dict[str, str],
+    previous: dict[str, dict[str, Any]],
+    lookup: bool,
+    refresh: bool = False,
 ) -> tuple[dict[str, dict[str, Any]], list[str]]:
+    """The registry of the referenced repositories and their fork parents.
+
+    GitHub is asked for the lineage of a repository only when the previous
+    registry does not list it: lineage rarely changes, and a repository that has
+    been deleted or made private would fail the same way on every run.
+    ``refresh`` asks again for every repository. The lookups of one round run
+    side by side; parents they reveal form the next round.
+    """
     registry: dict[str, dict[str, Any]] = {}
     warnings: list[str] = []
-    queue = sorted(referenced)
     seen: set[str] = set()
-    while queue:
-        repository_id = queue.pop(0)
-        if repository_id in seen:
-            continue
-        seen.add(repository_id)
-        old = previous.get(repository_id, {})
-        url = referenced.get(repository_id) or old.get("url") or github_url(repository_id)
-        entry: dict[str, Any] = {"url": url}
-        if old.get("manual"):
-            entry = dict(old)
-        elif lookup and is_github(repository_id):
-            parent, error = github_parent(repository_id)
-            if error:
-                warnings.append(f"{repository_id}: {error}")
-                if "fork_of" in old:
-                    entry["fork_of"] = old["fork_of"]
-            elif parent:
-                entry["fork_of"] = parent
-        elif "fork_of" in old:
-            entry["fork_of"] = old["fork_of"]
-        registry[repository_id] = entry
-        parent = entry.get("fork_of")
-        if parent and parent not in seen:
-            queue.append(parent)
+    pending = sorted(referenced)
+    while pending:
+        current = [repository_id for repository_id in dict.fromkeys(pending) if repository_id not in seen]
+        seen.update(current)
+        asked = [
+            repository_id for repository_id in current
+            if lookup and is_github(repository_id)
+            and not previous.get(repository_id, {}).get("manual")
+            and (refresh or repository_id not in previous)
+        ]
+        with ThreadPoolExecutor(LOOKUP_WORKERS) as pool:
+            answers = dict(zip(asked, pool.map(github_parent, asked)))
+        pending = []
+        for repository_id in current:
+            old = previous.get(repository_id, {})
+            url = referenced.get(repository_id) or old.get("url") or github_url(repository_id)
+            entry: dict[str, Any] = {"url": url}
+            if old.get("manual"):
+                entry = dict(old)
+            elif repository_id in answers:
+                parent, error = answers[repository_id]
+                if error:
+                    warnings.append(f"{repository_id}: {error}")
+                    if "fork_of" in old:
+                        entry["fork_of"] = old["fork_of"]
+                elif parent:
+                    entry["fork_of"] = parent
+            elif "fork_of" in old:
+                entry["fork_of"] = old["fork_of"]
+            registry[repository_id] = entry
+            parent = entry.get("fork_of")
+            if parent and parent not in seen:
+                pending.append(parent)
+        pending.sort()
     for repository_id, old in previous.items():
         if old.get("manual") and repository_id not in registry:
             registry[repository_id] = dict(old)
@@ -186,12 +209,12 @@ def build_registry(
 
 
 def update_registry(
-    root: Path, collections: list[Collection], lookup: bool
+    root: Path, collections: list[Collection], lookup: bool, refresh: bool = False
 ) -> tuple[Path, int, int, list[str]]:
     """Rebuild ``repositories.json``; returns path, repository count, fork count, warnings."""
     path = root / REGISTRY_NAME
     registry, warnings = build_registry(
-        referenced_repositories(collections), load_registry(path), lookup
+        referenced_repositories(collections), load_registry(path), lookup, refresh
     )
     path.write_text(
         json.dumps({"schema_version": REGISTRY_SCHEMA_VERSION, "repositories": registry}, indent=2)

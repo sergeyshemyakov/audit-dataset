@@ -5,7 +5,6 @@ import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 import "openzeppelin-solidity/contracts/token/ERC20/IERC20.sol";
 
 import "./interfaces/IAccounts.sol";
-
 import "./interfaces/ICeloUnreleasedTreasury.sol";
 import "./interfaces/IEpochManager.sol";
 import "./interfaces/IFeeCurrencyWhitelist.sol";
@@ -15,7 +14,6 @@ import "./interfaces/IRegistry.sol";
 import "../governance/interfaces/IElection.sol";
 import "../governance/interfaces/IEpochRewards.sol";
 import "../governance/interfaces/IGovernance.sol";
-
 import "../governance/interfaces/ILockedCelo.sol";
 import "../governance/interfaces/ILockedGold.sol";
 import "../governance/interfaces/IValidators.sol";

@@ -10,7 +10,6 @@ import "../common/interfaces/ICeloVersionedContract.sol";
 import "./interfaces/IFederatedAttestations.sol";
 
 import "../common/Initializable.sol";
-
 import "../common/Signatures.sol";
 import "../common/UsingRegistryV2.sol";
 
@@ -32,8 +31,8 @@ contract FederatedAttestations is
         address signer;
         uint64 issuedOn;
         uint64 publishedOn;
+        // using uint64 to allow for extra space to add parameters
     }
-    // using uint64 to allow for extra space to add parameters
 
     // Mappings from identifier <-> attestation are separated by issuer,
     // *requiring* users to specify issuers when retrieving attestations.
@@ -140,9 +139,9 @@ contract FederatedAttestations is
      */
     function revokeAttestation(bytes32 identifier, address issuer, address account) external {
         require(
-            account == msg.sender
-            // Minor gas optimization to prevent storage lookup in Accounts.sol if issuer == msg.sender
-            || issuer == msg.sender || getAccounts().attestationSignerToAccount(msg.sender) == issuer,
+            account == msg.sender || 
+                // Minor gas optimization to prevent storage lookup in Accounts.sol if issuer == msg.sender
+                issuer == msg.sender || getAccounts().attestationSignerToAccount(msg.sender) == issuer,
             "Sender does not have permission to revoke this attestation"
         );
         _revokeAttestation(identifier, issuer, account);
@@ -301,8 +300,9 @@ contract FederatedAttestations is
         address signer,
         uint64 issuedOn
     ) public pure returns (bytes32) {
-        return
-            keccak256(abi.encode(EIP712_OWNERSHIP_ATTESTATION_TYPEHASH, identifier, issuer, account, signer, issuedOn));
+        return keccak256(
+            abi.encode(EIP712_OWNERSHIP_ATTESTATION_TYPEHASH, identifier, issuer, account, signer, issuedOn)
+        );
     }
 
     /**
@@ -328,8 +328,8 @@ contract FederatedAttestations is
 
     /**
      * @notice Helper function for lookupAttestations to calculate the
-     *          total number of attestations completed for an identifier
-     *          by each trusted issuer
+     *            total number of attestations completed for an identifier
+     *            by each trusted issuer
      * @param identifier Hash of the identifier
      * @param trustedIssuers Array of n issuers whose attestations will be included
      * @return totalAttestations Sum total of attestations found
@@ -354,8 +354,8 @@ contract FederatedAttestations is
 
     /**
      * @notice Helper function for lookupIdentifiers to calculate the
-     *          total number of identifiers completed for an identifier
-     *          by each trusted issuer
+     *            total number of identifiers completed for an identifier
+     *            by each trusted issuer
      * @param account Address of the account
      * @param trustedIssuers Array of n issuers whose identifiers will be included
      * @return totalIdentifiers Sum total of identifiers found

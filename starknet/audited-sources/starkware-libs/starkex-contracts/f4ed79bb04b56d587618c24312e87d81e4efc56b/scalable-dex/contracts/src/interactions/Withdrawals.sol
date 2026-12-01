@@ -7,11 +7,10 @@ import "../interfaces/MFreezable.sol";
 import "../interfaces/MKeyGetters.sol";
 import "../interfaces/MTokenAssetData.sol";
 import "../interfaces/MTokenQuantization.sol";
-
 import "../interfaces/MTokenTransfers.sol";
 
 /**
- * For a user to perform a withdrawal operation from the Stark Exchange during normal operation
+ *   For a user to perform a withdrawal operation from the Stark Exchange during normal operation
  *   two calls are required:
  *
  *   1. A call to an offchain exchange API, requesting a withdrawal from a user account (vault).
@@ -115,7 +114,9 @@ abstract contract Withdrawals is
         uint256 ownerKey,
         uint256 assetType,
         uint256 tokenId // No notFrozen modifier: This function can always be used, even when frozen.
-    ) public {
+    )
+        public
+    {
         require(isAssetTypeWithTokenId(assetType), "INVALID_ASSET_TYPE");
         uint256 assetId = calculateAssetIdWithTokenId(assetType, tokenId);
         address recipient = strictGetEthKey(ownerKey);
@@ -142,7 +143,9 @@ abstract contract Withdrawals is
         uint256 ownerKey,
         uint256 assetType,
         uint256 tokenId // No notFrozen modifier: This function can always be used, even when frozen.
-    ) external {
+    )
+        external
+    {
         withdrawWithTokenId(ownerKey, assetType, tokenId);
     }
 

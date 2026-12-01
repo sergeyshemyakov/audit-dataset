@@ -2,15 +2,12 @@
 pragma solidity ^0.8.0;
 
 import "../../extensions/GatewayV2.sol";
-
 import "../../extensions/MinimumWithdrawal.sol";
 import "../../extensions/collections/HasContracts.sol";
 import "../../interfaces/IERC20Mintable.sol";
 import "../../interfaces/IERC721Mintable.sol";
-
 import "../../interfaces/IRoninGatewayV2.sol";
 import "../../interfaces/IRoninTrustedOrganization.sol";
-
 import "../../interfaces/bridge/IBridgeManager.sol";
 import "../../interfaces/bridge/IBridgeTracking.sol";
 import "../../interfaces/consumers/VoteStatusConsumer.sol";
@@ -206,9 +203,8 @@ contract RoninGatewayV2 is
     function depositFor(Transfer.Receipt calldata _receipt) external whenNotPaused onlyBridgeOperator {
         address _sender = msg.sender;
         _depositFor(_receipt, _sender, minimumVoteWeight());
-        IBridgeTracking(getContract(ContractType.BRIDGE_TRACKING)).recordVote(
-            IBridgeTracking.VoteKind.Deposit, _receipt.id, _sender
-        );
+        IBridgeTracking(getContract(ContractType.BRIDGE_TRACKING))
+            .recordVote(IBridgeTracking.VoteKind.Deposit, _receipt.id, _sender);
     }
 
     /**
@@ -462,9 +458,8 @@ contract RoninGatewayV2 is
         if (_status == VoteStatus.Approved) {
             _proposal.status = VoteStatus.Executed;
             _receipt.info.handleAssetTransfer(payable(_receipt.ronin.addr), _receipt.ronin.tokenAddr, IWETH(address(0)));
-            IBridgeTracking(getContract(ContractType.BRIDGE_TRACKING)).handleVoteApproved(
-                IBridgeTracking.VoteKind.Deposit, _receipt.id
-            );
+            IBridgeTracking(getContract(ContractType.BRIDGE_TRACKING))
+                .handleVoteApproved(IBridgeTracking.VoteKind.Deposit, _receipt.id);
             emit Deposited(_receiptHash, _receipt);
         }
     }

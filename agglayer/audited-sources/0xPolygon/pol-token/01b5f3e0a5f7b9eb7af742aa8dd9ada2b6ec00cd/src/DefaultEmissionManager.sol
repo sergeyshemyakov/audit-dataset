@@ -4,7 +4,6 @@ pragma solidity 0.8.21;
 import {IDefaultEmissionManager} from "./interfaces/IDefaultEmissionManager.sol";
 import {IPolygonEcosystemToken} from "./interfaces/IPolygonEcosystemToken.sol";
 import {IPolygonMigration} from "./interfaces/IPolygonMigration.sol";
-
 import {PowUtil} from "./lib/PowUtil.sol";
 import {Ownable2StepUpgradeable} from "openzeppelin-contracts-upgradeable/contracts/access/Ownable2StepUpgradeable.sol";
 import {Initializable} from "openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol";
@@ -74,8 +73,8 @@ contract DefaultEmissionManager is Initializable, Ownable2StepUpgradeable, IDefa
         );
         uint256 amountToMint = newSupply - currentSupply;
         if (amountToMint == 0) {
-            return;
-        } // no minting required
+            return; // no minting required
+        }
 
         uint256 treasuryAmt = amountToMint / 2;
         uint256 stakeManagerAmt = amountToMint - treasuryAmt;

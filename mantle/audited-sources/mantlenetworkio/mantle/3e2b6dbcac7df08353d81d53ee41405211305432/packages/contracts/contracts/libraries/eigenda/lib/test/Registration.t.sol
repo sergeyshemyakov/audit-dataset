@@ -29,6 +29,7 @@ contract RegistrationTests is DataLayrTestHelper {
         require(pubkeyCompendium.pubkeyHashToOperator(hashofPk) == signers[operatorIndex], "hash not stored correctly");
 
         {
+
             uint96 ethStakedBefore =
                 dlReg.getTotalStakeFromIndex(dlReg.getLengthOfTotalStakeHistory() - 1).firstQuorumStake;
             uint96 eigenStakedBefore =
@@ -98,8 +99,8 @@ contract RegistrationTests is DataLayrTestHelper {
 
         _testRegisterOperatorWithDataLayr(operatorIndex, operatorType, testEphemeralKeyHash, testSocket);
     }
-    /// @notice Tests that registering without having delegated in any quorum reverts
 
+    /// @notice Tests that registering without having delegated in any quorum reverts
     function testRegisterForDataLayrWithNeitherQuorum(uint8 operatorIndex, uint256 ethAmount, uint256 eigenAmount)
         public
         fuzzedOperatorIndex(operatorIndex)
@@ -115,8 +116,8 @@ contract RegistrationTests is DataLayrTestHelper {
         );
         _testRegisterOperatorWithDataLayr(operatorIndex, noQuorumOperatorType, testEphemeralKeyHash, testSocket);
     }
-    /// @notice Tests that registering without adequate quorum stake reverts
 
+    /// @notice Tests that registering without adequate quorum stake reverts
     function testRegisterWithoutEnoughQuorumStake(uint8 operatorIndex) public fuzzedOperatorIndex(operatorIndex) {
         _testRegisterBLSPubKey(operatorIndex);
 
@@ -188,10 +189,10 @@ contract RegistrationTests is DataLayrTestHelper {
         );
         _testRegisterOperatorWithDataLayr(operatorIndex, operatorType, testEphemeralKeyHash, testSocket);
     }
+
     /// @notice Tests that when operator registers with the same public key
     ///         as the current aggregate public key, it reverts.  Currently
     ///         signature aggregation doesn't support x + x.
-
     function testRegisteringWithSamePubKeyAsAggPubKey(uint8 operatorIndex, uint256 ethAmount, uint256 eigenAmount)
         public
         fuzzedOperatorIndex(operatorIndex)

@@ -70,12 +70,8 @@ library Token {
      * @dev Validates the token info.
      */
     function validate(Info memory _info) internal pure {
-        if (
-            !(
-                (_info.erc == Standard.ERC20 && _info.quantity > 0 && _info.id == 0)
-                    || (_info.erc == Standard.ERC721 && _info.quantity == 0)
-            )
-        ) {
+        if (!((_info.erc == Standard.ERC20 && _info.quantity > 0 && _info.id == 0)
+                    || (_info.erc == Standard.ERC721 && _info.quantity == 0))) {
             revert ErrInvalidInfo();
         }
     }

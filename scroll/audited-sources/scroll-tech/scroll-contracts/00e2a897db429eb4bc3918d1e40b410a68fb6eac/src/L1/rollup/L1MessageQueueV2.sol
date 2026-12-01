@@ -20,11 +20,9 @@ import {SystemConfig} from "../system-contract/SystemConfig.sol";
 /// @dev Each appended message is assigned a unique and increasing `uint256` index.
 /// @dev For each message we store its enqueue timestamp and a rolling hash of all messages.
 contract L1MessageQueueV2 is OwnableUpgradeable, IL1MessageQueueV2 {
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when caller is not `L1ScrollMessenger`.
     error ErrorCallerIsNotMessenger();
@@ -47,11 +45,9 @@ contract L1MessageQueueV2 is OwnableUpgradeable, IL1MessageQueueV2 {
     /// @dev Thrown when the given gas limit is lower than the intrinsic gas.
     error ErrorGasLimitBelowIntrinsicGas();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The intrinsic gas for transaction.
     uint256 private constant INTRINSIC_GAS_TX = 21000;
@@ -62,11 +58,9 @@ contract L1MessageQueueV2 is OwnableUpgradeable, IL1MessageQueueV2 {
 
     uint256 private constant PRECISION = 1e18;
 
-    /**
-     *
+    /***********************
      * Immutable Variables *
-     *
-     */
+     ***********************/
 
     /// @notice The address of `L1ScrollMessenger`.
     address public immutable messenger;
@@ -83,11 +77,9 @@ contract L1MessageQueueV2 is OwnableUpgradeable, IL1MessageQueueV2 {
     /// @notice The address of `SystemConfig`.
     address public immutable systemConfig;
 
-    /**
-     *
+    /*********************
      * Storage Variables *
-     *
-     */
+     *********************/
 
     /// @dev The list of queued cross-domain messages. The encoding for `bytes32` is
     /// ```text
@@ -113,11 +105,9 @@ contract L1MessageQueueV2 is OwnableUpgradeable, IL1MessageQueueV2 {
     /// @dev The storage slots reserved for future usage.
     uint256[46] private __gap;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Constructor for the `L1MessageQueueV2` implementation contract.
     ///
@@ -152,11 +142,9 @@ contract L1MessageQueueV2 is OwnableUpgradeable, IL1MessageQueueV2 {
         nextUnfinalizedQueueIndex = _nextCrossDomainMessageIndex;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1MessageQueueV2
     function getFirstUnfinalizedMessageEnqueueTime() external view returns (uint256 timestamp) {
@@ -329,11 +317,9 @@ contract L1MessageQueueV2 is OwnableUpgradeable, IL1MessageQueueV2 {
         return hash;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1MessageQueueV2
     function appendCrossDomainMessage(address _target, uint256 _gasLimit, bytes calldata _data) external {
@@ -390,11 +376,9 @@ contract L1MessageQueueV2 is OwnableUpgradeable, IL1MessageQueueV2 {
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to queue a L1 => L2 cross-domain transaction.
     /// @param _sender The address of the sender account on L2.

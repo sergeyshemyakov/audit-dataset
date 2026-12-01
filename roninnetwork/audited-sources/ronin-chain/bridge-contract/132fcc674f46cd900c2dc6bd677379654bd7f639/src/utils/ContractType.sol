@@ -18,5 +18,4 @@ enum ContractType {
     BRIDGE_REWARD, // 13
     FAST_FINALITY_TRACKING, // 14
     PROFILE // 15
-
 }

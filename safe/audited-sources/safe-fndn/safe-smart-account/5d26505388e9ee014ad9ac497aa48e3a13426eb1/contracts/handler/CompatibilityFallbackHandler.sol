@@ -106,10 +106,7 @@ contract CompatibilityFallbackHandler is TokenCallbackHandler, ISignatureValidat
      * @param targetContract Address of the contract containing the code to execute.
      * @param calldataPayload Calldata that should be sent to the target contract (encoded method name and arguments).
      */
-    function simulate(address targetContract, bytes calldata calldataPayload)
-        external
-        returns (bytes memory response)
-    {
+    function simulate(address targetContract, bytes calldata calldataPayload) external returns (bytes memory response) {
         // Suppress compiler warnings about not using parameters, while allowing
         // parameters to keep names for documentation purposes. This does not
         // generate code.
@@ -156,7 +153,9 @@ contract CompatibilityFallbackHandler is TokenCallbackHandler, ISignatureValidat
             // the case if the caller is a Safe, but check anyway to make sure
             // this function does not make unexpected state changes when
             // called by other contracts.
-            if or(success, lt(returndatasize(), 0x40)) { revert(0, 0) }
+            if or(success, lt(returndatasize(), 0x40)) {
+                revert(0, 0)
+            }
 
             // Allocate and copy the response bytes, making sure to increment
             // the free memory pointer accordingly (in case this method is
@@ -173,7 +172,9 @@ contract CompatibilityFallbackHandler is TokenCallbackHandler, ISignatureValidat
             mstore(0x40, add(response, responseEncodedSize))
             returndatacopy(response, 0x20, responseEncodedSize)
 
-            if iszero(mload(0x00)) { revert(add(response, 0x20), responseEncodedSize) }
+            if iszero(mload(0x00)) {
+                revert(add(response, 0x20), responseEncodedSize)
+            }
         }
         /* solhint-enable no-inline-assembly */
     }

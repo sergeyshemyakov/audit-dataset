@@ -9,30 +9,25 @@ pragma solidity ^0.8.9;
  * bvmCREATE or bvmCREATE2 operation to proceed if the deployer's address whitelisted.
  */
 contract BVM_DeployerWhitelist {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event OwnerChanged(address oldOwner, address newOwner);
     event WhitelistStatusChanged(address deployer, bool whitelisted);
     event WhitelistDisabled(address oldOwner);
 
-    /**
-     *
+    /**********************
      * Contract Constants *
-     *
-     */
+     **********************/
 
     // WARNING: When owner is set to address(0), the whitelist is disabled.
     address public owner;
     mapping(address => bool) public whitelist;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /**
      * Blocks functions to anyone except the contract owner.
@@ -42,11 +37,9 @@ contract BVM_DeployerWhitelist {
         _;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Adds or removes an address from the deployment whitelist.

@@ -13,11 +13,10 @@ import {OptimismMintableERC20} from "../universal/OptimismMintableERC20.sol";
  * unlike on Layer 1, Layer 2 accounts do not have a balance field.
  */
 contract BVM_ETH is OptimismMintableERC20 {
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() OptimismMintableERC20(Predeploys.L2_STANDARD_BRIDGE, address(0), "Ether", "WETH") {}
 
     /**
@@ -53,3 +52,4 @@ contract BVM_ETH is OptimismMintableERC20 {
         emit Burn(_from, _amount);
     }
 }
+

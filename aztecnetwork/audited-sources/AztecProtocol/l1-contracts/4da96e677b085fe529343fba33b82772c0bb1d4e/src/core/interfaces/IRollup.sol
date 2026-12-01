@@ -13,7 +13,6 @@ import {ChainTips, CompressedChainTips} from "@aztec/core/libraries/compressed-d
 import {CommitteeAttestations} from "@aztec/core/libraries/rollup/AttestationLib.sol";
 import {FeeHeader, L1FeeData, ManaBaseFeeComponents} from "@aztec/core/libraries/rollup/FeeLib.sol";
 import {EthValue, FeeAssetPerEthE9, FeeAssetValue} from "@aztec/core/libraries/rollup/FeeLib.sol";
-
 import {ProposeArgs} from "@aztec/core/libraries/rollup/ProposeLib.sol";
 import {ProposedHeader} from "@aztec/core/libraries/rollup/ProposedHeaderLib.sol";
 import {RewardConfig} from "@aztec/core/libraries/rollup/RewardLib.sol";

@@ -67,10 +67,7 @@ library MerkleTree {
      * IMPORTANT: The zero value should be carefully chosen since it will be stored in the tree representing
      * empty leaves. It should be a value that is not expected to be part of the tree.
      */
-    function setup(Bytes32PushTree storage self, uint8 treeDepth, bytes32 zero)
-        internal
-        returns (bytes32 initialRoot)
-    {
+    function setup(Bytes32PushTree storage self, uint8 treeDepth, bytes32 zero) internal returns (bytes32 initialRoot) {
         return setup(self, treeDepth, zero, Hashes.commutativeKeccak256);
     }
 

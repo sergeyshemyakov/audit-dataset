@@ -6,7 +6,6 @@ import {Contract} from "../utils/Contract.sol";
 import {Contract} from "../utils/Contract.sol";
 import {Network} from "../utils/Network.sol";
 import {IMainchainGatewayV3} from "@ronin/contracts/interfaces/IMainchainGatewayV3.sol";
-
 import "@ronin/contracts/libraries/Ballot.sol";
 import {GlobalProposal} from "@ronin/contracts/libraries/GlobalProposal.sol";
 import {LibTokenInfo, TokenStandard} from "@ronin/contracts/libraries/LibTokenInfo.sol";
@@ -19,7 +18,6 @@ import {IMainchainBridgeManager} from "script/interfaces/IMainchainBridgeManager
 import {IRoninBridgeManager} from "script/interfaces/IRoninBridgeManager.sol";
 
 import {LibProxy} from "@fdk/libraries/LibProxy.sol";
-
 import {TNetwork} from "@fdk/types/TNetwork.sol";
 import {DefaultContract} from "@fdk/utils/DefaultContract.sol";
 import {DefaultNetwork} from "@fdk/utils/DefaultNetwork.sol";
@@ -91,9 +89,8 @@ contract Migration__20240716_P3_UpgradeBridgeMainchain is
 
         address bmProxyAdmin = LibProxy.getProxyAdmin(payable(address(_newMainchainBridgeManager)));
         vm.prank(bmProxyAdmin);
-        TransparentUpgradeableProxy(payable(address(_newMainchainBridgeManager))).changeAdmin(
-            address(_currMainchainBridgeManager)
-        );
+        TransparentUpgradeableProxy(payable(address(_newMainchainBridgeManager)))
+            .changeAdmin(address(_currMainchainBridgeManager));
 
         switchBack(prevNetwork, prevForkId);
     }
@@ -137,30 +134,30 @@ contract Migration__20240716_P3_UpgradeBridgeMainchain is
         param.mainchainBridgeManager.targets[1] = loadContract(Contract.MainchainPauseEnforcer.key());
 
         _newMainchainBridgeManager = IMainchainBridgeManager(
-            new MainchainBridgeManagerDeploy().overrideArgs(
-                abi.encodeCall(
-                    _newMainchainBridgeManager.initialize,
-                    (
-                        param.mainchainBridgeManager.num,
-                        param.mainchainBridgeManager.denom,
-                        param.mainchainBridgeManager.roninChainId,
-                        param.mainchainBridgeManager.bridgeContract,
-                        new address[](0),
-                        param.mainchainBridgeManager.bridgeOperators,
-                        param.mainchainBridgeManager.governors,
-                        param.mainchainBridgeManager.voteWeights,
-                        param.mainchainBridgeManager.targetOptions,
-                        param.mainchainBridgeManager.targets
+            new MainchainBridgeManagerDeploy()
+                .overrideArgs(
+                    abi.encodeCall(
+                        _newMainchainBridgeManager.initialize,
+                        (
+                            param.mainchainBridgeManager.num,
+                            param.mainchainBridgeManager.denom,
+                            param.mainchainBridgeManager.roninChainId,
+                            param.mainchainBridgeManager.bridgeContract,
+                            new address[](0),
+                            param.mainchainBridgeManager.bridgeOperators,
+                            param.mainchainBridgeManager.governors,
+                            param.mainchainBridgeManager.voteWeights,
+                            param.mainchainBridgeManager.targetOptions,
+                            param.mainchainBridgeManager.targets
+                        )
                     )
-                )
-            ).run()
+                ).run()
         );
 
         address proxyAdmin = LibProxy.getProxyAdmin(payable(address(_newMainchainBridgeManager)));
         vm.broadcast(proxyAdmin);
-        TransparentUpgradeableProxy(payable(address(_newMainchainBridgeManager))).changeAdmin(
-            address(_currMainchainBridgeManager)
-        );
+        TransparentUpgradeableProxy(payable(address(_newMainchainBridgeManager)))
+            .changeAdmin(address(_currMainchainBridgeManager));
         // TransparentUpgradeableProxy(payable(address(_newMainchainBridgeManager))).changeAdmin(address(_newMainchainBridgeManager));
 
         switchBack(prevNetwork, prevForkId);
@@ -265,17 +262,18 @@ contract Migration__20240716_P3_UpgradeBridgeMainchain is
         switchBack(prevNetwork, prevForkId);
 
         vm.startBroadcast(_proposer);
-        address(_oldRoninBridgeManager).call(
-            abi.encodeWithSignature(
-                "propose(uint256,uint256,address[],uint256[],bytes[],uint256[])",
-                _mainchainProposal.chainId,
-                _mainchainProposal.expiryTimestamp,
-                _mainchainProposal.targets,
-                _mainchainProposal.values,
-                _mainchainProposal.calldatas,
-                _mainchainProposal.gasAmounts
-            )
-        );
+        address(_oldRoninBridgeManager)
+            .call(
+                abi.encodeWithSignature(
+                    "propose(uint256,uint256,address[],uint256[],bytes[],uint256[])",
+                    _mainchainProposal.chainId,
+                    _mainchainProposal.expiryTimestamp,
+                    _mainchainProposal.targets,
+                    _mainchainProposal.values,
+                    _mainchainProposal.calldatas,
+                    _mainchainProposal.gasAmounts
+                )
+            );
         vm.stopBroadcast();
     }
 

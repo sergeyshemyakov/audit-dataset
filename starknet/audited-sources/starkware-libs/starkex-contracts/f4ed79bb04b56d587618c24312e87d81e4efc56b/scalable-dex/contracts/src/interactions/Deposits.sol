@@ -8,12 +8,11 @@ import "../interfaces/MFreezable.sol";
 import "../interfaces/MKeyGetters.sol";
 import "../interfaces/MTokenAssetData.sol";
 import "../interfaces/MTokenQuantization.sol";
-
 import "../interfaces/MTokenTransfers.sol";
 import "../libraries/LibConstants.sol";
 
 /**
- * For a user to perform a deposit to the contract two calls need to take place:
+ *   For a user to perform a deposit to the contract two calls need to take place:
  *
  *   1. A call to an ERC20 contract, authorizing this contract to transfer funds on behalf of the user.
  *   2. A call to :sol:func:`deposit` indicating the starkKey, amount, asset type and target vault ID to which to send the deposit.
@@ -41,6 +40,7 @@ import "../libraries/LibConstants.sol";
  *
  *   Calling depositCancel and depositReclaim can only be done via an ethKey that is associated with
  *   that vault's starkKey. This is enforced by the contract.
+ *
  */
 abstract contract Deposits is
     MainStorage,
@@ -231,13 +231,19 @@ abstract contract Deposits is
         uint256 starkKey,
         uint256 assetType,
         uint256 vaultId
-    ) external payable {
+    )
+        external
+        payable
+    {
         require(isEther(assetType), "INVALID_ASSET_TYPE");
         deposit(starkKey, assetType, vaultId, toQuantized(assetType, msg.value));
     }
 
-    function depositCancel(uint256 starkKey, uint256 assetId, uint256 vaultId) external onlyKeyOwner(starkKey) 
-    // No notFrozen modifier: This function can always be used, even when frozen.
+    function depositCancel(uint256 starkKey, uint256 assetId, uint256 vaultId)
+        external
+        onlyKeyOwner(starkKey)
+        // No notFrozen modifier: This function can always be used, even when frozen.
+
     {
         // Start the timeout.
         cancellationRequests[starkKey][assetId][vaultId] = block.timestamp;
@@ -263,8 +269,11 @@ abstract contract Deposits is
         return quantizedAmount;
     }
 
-    function depositReclaim(uint256 starkKey, uint256 assetType, uint256 vaultId) external onlyKeyOwner(starkKey) 
-    // No notFrozen modifier: This function can always be used, even when frozen.
+    function depositReclaim(uint256 starkKey, uint256 assetType, uint256 vaultId)
+        external
+        onlyKeyOwner(starkKey)
+        // No notFrozen modifier: This function can always be used, even when frozen.
+
     {
         require(isFungibleAssetType(assetType), "NON_FUNGIBLE_ASSET_TYPE");
 
@@ -284,7 +293,8 @@ abstract contract Deposits is
     function depositWithTokenIdReclaim(uint256 starkKey, uint256 assetType, uint256 tokenId, uint256 vaultId)
         public
         onlyKeyOwner(starkKey)
-    // No notFrozen modifier: This function can always be used, even when frozen.
+        // No notFrozen modifier: This function can always be used, even when frozen.
+
     {
         require(isAssetTypeWithTokenId(assetType), "INVALID_ASSET_TYPE");
 
@@ -309,7 +319,8 @@ abstract contract Deposits is
     function depositNftReclaim(uint256 starkKey, uint256 assetType, uint256 vaultId, uint256 tokenId)
         external
         onlyKeyOwner(starkKey)
-    // No notFrozen modifier: This function can always be used, even when frozen.
+        // No notFrozen modifier: This function can always be used, even when frozen.
+
     {
         depositWithTokenIdReclaim(starkKey, assetType, tokenId, vaultId);
     }

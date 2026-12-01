@@ -9,11 +9,9 @@ import {iAbs_BaseCrossDomainMessenger} from "./iAbs_BaseCrossDomainMessenger.sol
  * @title iOVM_L2CrossDomainMessenger
  */
 interface iOVM_L2CrossDomainMessenger is iAbs_BaseCrossDomainMessenger {
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Relays a cross domain message to a contract.

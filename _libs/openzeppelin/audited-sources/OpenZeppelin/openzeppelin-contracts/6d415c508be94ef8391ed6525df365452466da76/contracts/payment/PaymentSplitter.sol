@@ -36,9 +36,7 @@ contract PaymentSplitter {
     /**
      * @dev payable fallback
      */
-    function() external payable {
-        emit PaymentReceived(msg.sender, msg.value);
-    }
+    function() external payable;
 
     /**
      * @return the total shares of the contract.

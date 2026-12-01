@@ -29,18 +29,13 @@ library MultisendEncoder {
                 data = abi.encodePacked(
                     data,
                     abi.encodePacked(
-                        uint8(Enum.Operation.Call),
-                        /// operation as an uint8.
-                        targets[i],
-                        /// to as an address.
-                        values[i],
-                        /// value as an uint256.
-                        uint256(calldatas[i].length),
-                        /// data length as an uint256.
-                        calldatas[i]
+                        uint8(Enum.Operation.Call), /// operation as an uint8.
+                        targets[i], /// to as an address.
+                        values[i], /// value as an uint256.
+                        uint256(calldatas[i].length), /// data length as an uint256.
+                        calldatas[i] /// data as bytes.
                     )
                 );
-                /// data as bytes.
             }
             data = abi.encodeWithSignature("multiSend(bytes)", data);
             operation = Enum.Operation.DelegateCall;

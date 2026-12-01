@@ -20,11 +20,10 @@ import {OVM_ExecutionManager} from "../execution/OVM_ExecutionManager.sol";
 contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_AddressResolver {
     using Lib_RingBuffer for Lib_RingBuffer.RingBuffer;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
+
     uint256 public constant MIN_ROLLUP_TX_GAS = 20000;
     uint256 public constant MAX_ROLLUP_TX_SIZE = 10000;
     uint256 public constant L2_GAS_DISCOUNT_DIVISOR = 10;
@@ -36,11 +35,10 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
     uint256 internal constant TX_DATA_HEADER_SIZE = 3;
     uint256 internal constant BYTES_TILL_TX_DATA = 65;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     uint256 internal forceInclusionPeriodSeconds;
     uint256 internal lastOVMTimestamp;
     address internal sequencer;
@@ -48,11 +46,10 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
     Lib_RingBuffer.RingBuffer internal batches;
     Lib_RingBuffer.RingBuffer internal queue;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _libAddressManager, uint256 _forceInclusionPeriodSeconds)
         Lib_AddressResolver(_libAddressManager)
     {
@@ -67,11 +64,9 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
         queue.init(16, Lib_OVMCodec.RING_BUFFER_CTC_QUEUE, iRingBufferOverwriter(resolve("OVM_StateCommitmentChain")));
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @inheritdoc iOVM_CanonicalTransactionChain
@@ -99,17 +94,20 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
         uint40 elementTimestamp;
         uint40 elementBlockNumber;
         assembly {
-            elementTimestamp :=
-                and(timestampAndBlockNumber, 0x000000000000000000000000000000000000000000000000000000FFFFFFFFFF)
-            elementBlockNumber :=
-                shr(40, and(timestampAndBlockNumber, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000))
+            elementTimestamp := and(
+                timestampAndBlockNumber,
+                0x000000000000000000000000000000000000000000000000000000FFFFFFFFFF
+            )
+            elementBlockNumber := shr(
+                40,
+                and(timestampAndBlockNumber, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000)
+            )
         }
 
-        return Lib_OVMCodec.QueueElement({
-            queueRoot: queueRoot,
-            timestamp: elementTimestamp,
-            blockNumber: elementBlockNumber
-        });
+        return
+            Lib_OVMCodec.QueueElement({
+                queueRoot: queueRoot, timestamp: elementTimestamp, blockNumber: elementBlockNumber
+            });
     }
 
     /**
@@ -257,11 +255,9 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Returns the BatchContext located at a particular index.
@@ -312,8 +308,10 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
         assembly {
             extraData := shr(40, extraData)
             totalElements := and(extraData, 0x000000000000000000000000000000000000000000000000000000FFFFFFFFFF)
-            nextQueueIndex :=
-                shr(40, and(extraData, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000))
+            nextQueueIndex := shr(
+                40,
+                and(extraData, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000)
+            )
         }
 
         return (totalElements, nextQueueIndex);
@@ -351,11 +349,7 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
 
         return _hashTransactionChainElement(
             Lib_OVMCodec.TransactionChainElement({
-                isSequenced: false,
-                queueIndex: _index,
-                timestamp: 0,
-                blockNumber: 0,
-                txData: hex""
+                isSequenced: false, queueIndex: _index, timestamp: 0, blockNumber: 0, txData: hex""
             })
         );
     }

@@ -4,7 +4,6 @@ pragma solidity >=0.8.17 <0.9.0;
 import "@gnosis.pm/safe-contracts/contracts/common/Enum.sol";
 
 import "./Core.sol";
-
 import "./Decoder.sol";
 import "./Periphery.sol";
 import "./ScopeConfig.sol";

@@ -32,17 +32,17 @@ contract ERC721 is ERC165, IERC721 {
 
     bytes4 private constant _InterfaceId_ERC721 = 0x80ac58cd;
     /*
-    * 0x80ac58cd ===
-    *   bytes4(keccak256('balanceOf(address)')) ^
-    *   bytes4(keccak256('ownerOf(uint256)')) ^
-    *   bytes4(keccak256('approve(address,uint256)')) ^
-    *   bytes4(keccak256('getApproved(uint256)')) ^
-    *   bytes4(keccak256('setApprovalForAll(address,bool)')) ^
-    *   bytes4(keccak256('isApprovedForAll(address,address)')) ^
-    *   bytes4(keccak256('transferFrom(address,address,uint256)')) ^
-    *   bytes4(keccak256('safeTransferFrom(address,address,uint256)')) ^
-    *   bytes4(keccak256('safeTransferFrom(address,address,uint256,bytes)'))
-    */
+     * 0x80ac58cd ===
+     *   bytes4(keccak256('balanceOf(address)')) ^
+     *   bytes4(keccak256('ownerOf(uint256)')) ^
+     *   bytes4(keccak256('approve(address,uint256)')) ^
+     *   bytes4(keccak256('getApproved(uint256)')) ^
+     *   bytes4(keccak256('setApprovalForAll(address,bool)')) ^
+     *   bytes4(keccak256('isApprovedForAll(address,address)')) ^
+     *   bytes4(keccak256('transferFrom(address,address,uint256)')) ^
+     *   bytes4(keccak256('safeTransferFrom(address,address,uint256)')) ^
+     *   bytes4(keccak256('safeTransferFrom(address,address,uint256,bytes)'))
+     */
 
     constructor() public {
         // register the supported interfaces to conform to ERC721 via ERC165
@@ -266,10 +266,7 @@ contract ERC721 is ERC165, IERC721 {
      * @param _data bytes optional data to send along with the call
      * @return whether the call correctly returned the expected magic value
      */
-    function _checkAndCallSafeTransfer(address from, address to, uint256 tokenId, bytes _data)
-        internal
-        returns (bool)
-    {
+    function _checkAndCallSafeTransfer(address from, address to, uint256 tokenId, bytes _data) internal returns (bool) {
         if (!to.isContract()) {
             return true;
         }

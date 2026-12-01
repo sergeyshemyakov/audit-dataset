@@ -9,7 +9,6 @@ import {SafeMath} from "@openzeppelin/contracts/utils/math/SafeMath.sol";
 import {AztecTypes} from "../../aztec/AztecTypes.sol";
 
 import {IDefiBridge} from "../../interfaces/IDefiBridge.sol";
-
 import {IRollupProcessor} from "../../interfaces/IRollupProcessor.sol";
 import {IController} from "./interfaces/IController.sol";
 import {IExchangeIssuance} from "./interfaces/IExchangeIssuance.sol";
@@ -38,6 +37,7 @@ contract IssuanceBridge is IDefiBridge {
      * @return isAsync a flag to toggle if this bridge interaction will return assets at a later
      *         date after some third party contract has interacted with it via finalise()
      */
+
     function convert(
         AztecTypes.AztecAsset calldata inputAssetA,
         AztecTypes.AztecAsset calldata,
@@ -63,10 +63,8 @@ contract IssuanceBridge is IDefiBridge {
         // outputAssetA ERC20 or ETH
         if (
             setController.isSet(address(inputAssetA.erc20Address))
-                && (
-                    outputAssetA.assetType == AztecTypes.AztecAssetType.ETH
-                        || outputAssetA.assetType == AztecTypes.AztecAssetType.ERC20
-                )
+                && (outputAssetA.assetType == AztecTypes.AztecAssetType.ETH
+                    || outputAssetA.assetType == AztecTypes.AztecAssetType.ERC20)
         ) {
             // Check that spending of the given SetToken is approved
             require(

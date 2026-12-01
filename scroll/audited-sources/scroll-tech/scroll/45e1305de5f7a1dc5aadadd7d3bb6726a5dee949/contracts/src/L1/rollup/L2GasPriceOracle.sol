@@ -11,11 +11,9 @@ import {IL2GasPriceOracle} from "./IL2GasPriceOracle.sol";
 // solhint-disable reason-string
 
 contract L2GasPriceOracle is OwnableUpgradeable, IL2GasPriceOracle {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when owner updates whitelist contract.
     /// @param _oldWhitelist The address of old whitelist contract.
@@ -34,11 +32,9 @@ contract L2GasPriceOracle is OwnableUpgradeable, IL2GasPriceOracle {
     /// @param nonZeroGas The intrinsic gas for each nonzero byte.
     event IntrinsicParamsUpdated(uint256 txGas, uint256 txGasContractCreation, uint256 zeroGas, uint256 nonZeroGas);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The latest known l2 base fee.
     uint256 public l2BaseFee;
@@ -60,11 +56,10 @@ contract L2GasPriceOracle is OwnableUpgradeable, IL2GasPriceOracle {
     /// @notice The intrinsic params for transaction.
     IntrinsicParams public intrinsicParams;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -78,11 +73,9 @@ contract L2GasPriceOracle is OwnableUpgradeable, IL2GasPriceOracle {
         _setIntrinsicParams(_txGas, _txGasContractCreation, _zeroGas, _nonZeroGas);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL2GasPriceOracle
     function calculateIntrinsicGasFee(bytes memory _message) external view override returns (uint256) {
@@ -109,11 +102,9 @@ contract L2GasPriceOracle is OwnableUpgradeable, IL2GasPriceOracle {
         return _gasLimit * l2BaseFee;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Allows whitelisted caller to modify the l2 base fee.
     /// @param _newL2BaseFee The new l2 base fee.
@@ -126,11 +117,9 @@ contract L2GasPriceOracle is OwnableUpgradeable, IL2GasPriceOracle {
         emit L2BaseFeeUpdated(_oldL2BaseFee, _newL2BaseFee);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update whitelist contract.
     /// @dev This function can only called by contract owner.
@@ -154,11 +143,9 @@ contract L2GasPriceOracle is OwnableUpgradeable, IL2GasPriceOracle {
         _setIntrinsicParams(_txGas, _txGasContractCreation, _zeroGas, _nonZeroGas);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to update parameters for intrinsic gas calculation.
     /// @param _txGas The intrinsic gas for transaction.
@@ -174,10 +161,7 @@ contract L2GasPriceOracle is OwnableUpgradeable, IL2GasPriceOracle {
         require(_txGasContractCreation > _txGas, "txGasContractCreation is less than txGas");
 
         intrinsicParams = IntrinsicParams({
-            txGas: _txGas,
-            txGasContractCreation: _txGasContractCreation,
-            zeroGas: _zeroGas,
-            nonZeroGas: _nonZeroGas
+            txGas: _txGas, txGasContractCreation: _txGasContractCreation, zeroGas: _zeroGas, nonZeroGas: _nonZeroGas
         });
 
         emit IntrinsicParamsUpdated(_txGas, _txGasContractCreation, _zeroGas, _nonZeroGas);

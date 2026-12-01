@@ -52,7 +52,8 @@ contract GovernorBravoDelegate is GovernorBravoDelegateStorageV1, GovernorBravoE
             "GovernorBravo::propose: proposer votes below proposal threshold"
         );
         require(
-            targets.length == values.length && targets.length == signatures.length && targets.length == calldatas.length,
+            targets.length == values.length && targets.length == signatures.length
+                && targets.length == calldatas.length,
             "GovernorBravo::propose: proposal function information arity mismatch"
         );
         require(targets.length != 0, "GovernorBravo::propose: must provide actions");
@@ -139,9 +140,10 @@ contract GovernorBravoDelegate is GovernorBravoDelegateStorageV1, GovernorBravoE
         Proposal storage proposal = proposals[proposalId];
         proposal.executed = true;
         for (uint256 i = 0; i < proposal.targets.length; i++) {
-            timelock.executeTransaction.value(proposal.values[i])(
-                proposal.targets[i], proposal.values[i], proposal.signatures[i], proposal.calldatas[i], proposal.eta
-            );
+            timelock.executeTransaction
+            .value(
+                proposal.values[i]
+            )(proposal.targets[i], proposal.values[i], proposal.signatures[i], proposal.calldatas[i], proposal.eta);
         }
         emit ProposalExecuted(proposalId);
     }
@@ -381,9 +383,7 @@ contract GovernorBravoDelegate is GovernorBravoDelegateStorageV1, GovernorBravoE
 
     function getChainIdInternal() internal pure returns (uint256) {
         uint256 chainId;
-        assembly {
-            chainId := chainid()
-        }
+        assembly { chainId := chainid() }
         return chainId;
     }
 }

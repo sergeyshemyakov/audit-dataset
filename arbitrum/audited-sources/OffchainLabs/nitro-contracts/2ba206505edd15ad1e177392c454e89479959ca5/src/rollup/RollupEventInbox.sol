@@ -7,7 +7,6 @@ pragma solidity ^0.8.0;
 import "../bridge/IBridge.sol";
 import "../bridge/IDelayedMessageProvider.sol";
 import "../libraries/DelegateCallAware.sol";
-
 import {AlreadyInit, HadZeroInit} from "../libraries/Error.sol";
 import {INITIALIZATION_MSG_TYPE} from "../libraries/MessageTypes.sol";
 import "./IRollupEventInbox.sol";

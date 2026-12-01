@@ -28,8 +28,9 @@ library Messages {
         uint256 gasPriceL1,
         bytes32 messageDataHash
     ) internal pure returns (bytes32) {
-        return
-            keccak256(abi.encodePacked(kind, sender, blockNumber, timestamp, inboxSeqNum, gasPriceL1, messageDataHash));
+        return keccak256(
+            abi.encodePacked(kind, sender, blockNumber, timestamp, inboxSeqNum, gasPriceL1, messageDataHash)
+        );
     }
 
     function addMessageToInbox(bytes32 inbox, bytes32 message) internal pure returns (bytes32) {

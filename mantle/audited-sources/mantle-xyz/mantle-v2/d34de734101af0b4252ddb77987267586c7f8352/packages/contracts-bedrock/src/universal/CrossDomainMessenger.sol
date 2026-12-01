@@ -6,7 +6,6 @@ import {Encoding} from "../libraries/Encoding.sol";
 import {Hashing} from "../libraries/Hashing.sol";
 import {SafeCall} from "../libraries/SafeCall.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
@@ -418,23 +417,23 @@ abstract contract CrossDomainMessenger is
         return
         // Constant overhead
         RELAY_CONSTANT_OVERHEAD
-        // Calldata overhead
-        + (uint64(_message.length) * MIN_GAS_CALLDATA_OVERHEAD)
-        // Hash message
-        + (uint64(_message.length) * HASH_MESSAGE_GAS_PER_BYTE) + HASH_MESSAGE_BASE_GAS
-        // Dynamic overhead (EIP-150)
-        + ((_minGasLimit * MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR) / MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR)
-        // Gas reserved for the worst-case cost of 3/5 of the `CALL` opcode's dynamic gas
-        // factors. (Conservative)
-        + RELAY_CALL_OVERHEAD
-        // Account creation is charged to the caller before forwarding gas to the target.
-        + RELAY_NEW_ACCOUNT_OVERHEAD
-        // Relay reserved gas (to ensure execution of `relayMessage` completes after the
-        // subcontext finishes executing) (Conservative)
-        + RELAY_RESERVED_GAS
-        // Gas reserved for the execution between the `hasMinGas` check and the `CALL`
-        // opcode. (Conservative)
-        + RELAY_GAS_CHECK_BUFFER;
+            // Calldata overhead
+            + (uint64(_message.length) * MIN_GAS_CALLDATA_OVERHEAD)
+            // Hash message
+            + (uint64(_message.length) * HASH_MESSAGE_GAS_PER_BYTE) + HASH_MESSAGE_BASE_GAS
+            // Dynamic overhead (EIP-150)
+            + ((_minGasLimit * MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR) / MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR)
+            // Gas reserved for the worst-case cost of 3/5 of the `CALL` opcode's dynamic gas
+            // factors. (Conservative)
+            + RELAY_CALL_OVERHEAD
+            // Account creation is charged to the caller before forwarding gas to the target.
+            + RELAY_NEW_ACCOUNT_OVERHEAD
+            // Relay reserved gas (to ensure execution of `relayMessage` completes after the
+            // subcontext finishes executing) (Conservative)
+            + RELAY_RESERVED_GAS
+            // Gas reserved for the execution between the `hasMinGas` check and the `CALL`
+            // opcode. (Conservative)
+            + RELAY_GAS_CHECK_BUFFER;
     }
 
     /// @notice Intializer.

@@ -12,18 +12,15 @@ import {iBVM_L2ToL1MessagePasser} from "./iBVM_L2ToL1MessagePasser.sol";
  * contract's `sentMessages` mapping.
  */
 contract BVM_L2ToL1MessagePasser is iBVM_L2ToL1MessagePasser {
-    /**
-     *
+    /**********************
      * Contract Variables *
-     *
-     */
+     **********************/
+
     mapping(bytes32 => bool) public sentMessages;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Passes a message to L1.

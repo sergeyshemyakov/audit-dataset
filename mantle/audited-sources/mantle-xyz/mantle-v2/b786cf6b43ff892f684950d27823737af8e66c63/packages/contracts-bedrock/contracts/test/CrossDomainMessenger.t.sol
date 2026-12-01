@@ -5,7 +5,6 @@ import {L1CrossDomainMessenger} from "../L1/L1CrossDomainMessenger.sol";
 import {CallerCaller, CommonTest, Messenger_Initializer, Reverter} from "./CommonTest.t.sol";
 
 // Libraries
-
 import {Encoding} from "../libraries/Encoding.sol";
 import {Hashing} from "../libraries/Hashing.sol";
 import {Predeploys} from "../libraries/Predeploys.sol";

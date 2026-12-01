@@ -2,7 +2,6 @@
 pragma solidity 0.8.25;
 
 // Contracts
-
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
 import {ProxyAdminOwnedBase} from "src/L1/ProxyAdminOwnedBase.sol";
 
@@ -10,7 +9,6 @@ import {ProxyAdminOwnedBase} from "src/L1/ProxyAdminOwnedBase.sol";
 import {Constants} from "src/libraries/Constants.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
@@ -89,10 +87,7 @@ contract ETHLockbox is ProxyAdminOwnedBase, Initializable, ISemver {
     /// @notice Initializer.
     /// @param _superchainConfig The address of the SuperchainConfig contract.
     /// @param _portals The addresses of the portals to authorize.
-    function initialize(ISuperchainConfig _superchainConfig, IOptimismPortal[] calldata _portals)
-        external
-        initializer
-    {
+    function initialize(ISuperchainConfig _superchainConfig, IOptimismPortal[] calldata _portals) external initializer {
         superchainConfig = ISuperchainConfig(_superchainConfig);
         for (uint256 i; i < _portals.length; i++) {
             _authorizePortal(_portals[i]);

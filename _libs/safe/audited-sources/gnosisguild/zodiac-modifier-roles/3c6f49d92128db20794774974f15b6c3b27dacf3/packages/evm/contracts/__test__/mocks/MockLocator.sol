@@ -5,7 +5,6 @@
 pragma solidity >=0.8.17 <0.9.0;
 
 import "../../common/AbiLocation.sol";
-
 import "../../core/serialize/ConditionPacker.sol";
 import "../../core/serialize/ConditionUnpacker.sol";
 import "../../core/serialize/Integrity.sol";

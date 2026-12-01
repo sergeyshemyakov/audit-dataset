@@ -23,8 +23,7 @@ contract IZkAsset {
 
     function confidentialTransfer(bytes calldata _proofData) external;
 
-    function confidentialApprove(bytes32 _noteHash, address _spender, bool _status, bytes calldata _signature)
-        external;
+    function confidentialApprove(bytes32 _noteHash, address _spender, bool _status, bytes calldata _signature) external;
 
     function confidentialTransferFrom(uint24 _proof, bytes calldata _proofOutput) external;
 }

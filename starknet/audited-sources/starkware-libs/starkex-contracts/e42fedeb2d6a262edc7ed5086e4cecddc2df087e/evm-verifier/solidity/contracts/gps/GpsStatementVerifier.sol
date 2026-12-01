@@ -59,14 +59,14 @@ contract GpsStatementVerifier is GpsOutputParser, Identity, CairoBootloaderProgr
         require(cairoAuxInput.length > OFFSET_N_PUBLIC_MEMORY_PAGES, "Invalid cairoAuxInput length.");
         uint256 nPages = cairoAuxInput[OFFSET_N_PUBLIC_MEMORY_PAGES];
         require(
-            cairoAuxInput.length == getPublicInputLength(nPages) /*z and alpha*/ + 2, "Invalid cairoAuxInput length."
+            cairoAuxInput.length == getPublicInputLength(nPages) + /*z and alpha*/ 2, "Invalid cairoAuxInput length."
         );
 
         // The values z and alpha are used only for the fact registration of the main page.
         // They are not needed in the auxiliary input of CpuVerifier as they are computed there.
         // Create a copy of cairoAuxInput without z and alpha.
-        uint256[] memory cairoPublicInput = new uint256[](cairoAuxInput.length /*z and alpha*/ - 2);
-        for (uint256 i = 0; i < cairoAuxInput.length /*z and alpha*/ - 2; i++) {
+        uint256[] memory cairoPublicInput = new uint256[](cairoAuxInput.length - /*z and alpha*/ 2);
+        for (uint256 i = 0; i < cairoAuxInput.length - /*z and alpha*/ 2; i++) {
             cairoPublicInput[i] = cairoAuxInput[i];
         }
 
@@ -113,11 +113,9 @@ contract GpsStatementVerifier is GpsOutputParser, Identity, CairoBootloaderProgr
         require(nTasks < 2 ** 30, "Invalid number of tasks.");
 
         // Public memory length.
-        publicMemoryLength = (
-            PROGRAM_SIZE /*return fp and pc*/ + 2 + N_MAIN_ARGS + N_MAIN_RETURN_VALUES
-            /*Number of tasks cell*/
-            + 1 + 2 * nTasks
-        );
+        publicMemoryLength =
+        (PROGRAM_SIZE
+                + /*return fp and pc*/ 2 + N_MAIN_ARGS + N_MAIN_RETURN_VALUES + /*Number of tasks cell*/ 1 + 2 * nTasks);
         uint256[] memory publicMemory = new uint256[](N_WORDS_PER_PUBLIC_MEMORY_ENTRY * publicMemoryLength);
 
         uint256 offset = 0;

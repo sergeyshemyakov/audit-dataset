@@ -110,10 +110,10 @@ contract RewardBooster is IBooster {
         returns (ActivityScore memory)
     {
         uint256 decrease = (Epoch.unwrap(_epoch) - Epoch.unwrap(_score.time.decompress())) * 1e5;
-        return ActivityScore({
-            value: decrease > uint256(_score.value) ? 0 : _score.value - decrease.toUint32(),
-            time: _epoch
-        });
+        return
+            ActivityScore({
+                value: decrease > uint256(_score.value) ? 0 : _score.value - decrease.toUint32(), time: _epoch
+            });
     }
 
     function _toShares(uint256 _value) internal view returns (uint256) {

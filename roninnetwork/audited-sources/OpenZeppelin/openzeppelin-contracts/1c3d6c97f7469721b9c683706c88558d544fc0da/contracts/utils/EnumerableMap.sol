@@ -44,6 +44,7 @@ library EnumerableMap {
     struct Map {
         // Storage of map keys and values
         MapEntry[] _entries;
+
         // Position of the entry defined by a key in the `entries` array, plus 1
         // because index 0 means a key is not in the map.
         mapping(bytes32 => uint256) _indexes;
@@ -84,7 +85,7 @@ library EnumerableMap {
 
         if (keyIndex != 0) {
             // Equivalent to contains(map, key)
-            // To delete a key-value pair from the _entries array in O(1), we swap the entry to delete with the last one
+        // To delete a key-value pair from the _entries array in O(1), we swap the entry to delete with the last one
             // in the array, and then remove the last entry (sometimes called as 'swap and pop').
             // This modifies the order of the array, as noted in {at}.
 
@@ -151,8 +152,8 @@ library EnumerableMap {
     function _tryGet(Map storage map, bytes32 key) private view returns (bool, bytes32) {
         uint256 keyIndex = map._indexes[key];
         if (keyIndex == 0) {
-            return (false, 0);
-        } // Equivalent to contains(map, key)
+            return (false, 0); // Equivalent to contains(map, key)
+        }
         return (true, map._entries[keyIndex - 1]._value); // All indexes are 1-based
     }
 

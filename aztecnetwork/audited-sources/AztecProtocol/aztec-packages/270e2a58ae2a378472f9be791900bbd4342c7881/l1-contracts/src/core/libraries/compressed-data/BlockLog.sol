@@ -61,11 +61,7 @@ library CompressedTempBlockLogLib {
         });
     }
 
-    function decompress(CompressedTempBlockLog memory _compressedBlockLog)
-        internal
-        pure
-        returns (TempBlockLog memory)
-    {
+    function decompress(CompressedTempBlockLog memory _compressedBlockLog) internal pure returns (TempBlockLog memory) {
         return TempBlockLog({
             headerHash: _compressedBlockLog.headerHash,
             blobCommitmentsHash: _compressedBlockLog.blobCommitmentsHash,

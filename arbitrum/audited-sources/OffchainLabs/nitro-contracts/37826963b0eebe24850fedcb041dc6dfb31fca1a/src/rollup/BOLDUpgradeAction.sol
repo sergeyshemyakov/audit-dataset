@@ -414,19 +414,21 @@ contract BOLDUpgradeAction {
         // Force inclusion now depends on block numbers and not timestamps.
         // To ensure the force inclusion window is unchanged, we need to
         // update the delayBlocks if delaySeconds implies a larger delay.
-        uint256 implDelayBlocks =
-            delaySeconds % SECONDS_PER_SLOT == 0 ? delaySeconds / SECONDS_PER_SLOT : delaySeconds / SECONDS_PER_SLOT + 1;
+        uint256 implDelayBlocks = delaySeconds % SECONDS_PER_SLOT == 0
+            ? delaySeconds / SECONDS_PER_SLOT
+            : delaySeconds / SECONDS_PER_SLOT + 1;
 
         delayBlocks = implDelayBlocks > delayBlocks ? implDelayBlocks : delayBlocks;
 
-        ISequencerInbox(SEQ_INBOX).setMaxTimeVariation(
-            ISequencerInbox.MaxTimeVariation({
-                delayBlocks: delayBlocks,
-                delaySeconds: delaySeconds,
-                futureBlocks: futureBlocks,
-                futureSeconds: futureSeconds
-            })
-        );
+        ISequencerInbox(SEQ_INBOX)
+            .setMaxTimeVariation(
+                ISequencerInbox.MaxTimeVariation({
+                    delayBlocks: delayBlocks,
+                    delaySeconds: delaySeconds,
+                    futureBlocks: futureBlocks,
+                    futureSeconds: futureSeconds
+                })
+            );
 
         ISequencerInbox(SEQ_INBOX).updateRollupAddress();
     }

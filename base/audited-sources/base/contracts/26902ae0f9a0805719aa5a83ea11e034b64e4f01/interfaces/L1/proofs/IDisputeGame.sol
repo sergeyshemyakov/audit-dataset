@@ -3,7 +3,6 @@ pragma solidity ^0.8.0;
 
 import {IAnchorStateRegistry} from "./IAnchorStateRegistry.sol";
 import {IInitializable} from "interfaces/L1/proofs/IInitializable.sol";
-
 import {Claim, Timestamp} from "src/libraries/bridge/LibUDT.sol";
 import {GameStatus, GameType, Hash} from "src/libraries/bridge/Types.sol";
 

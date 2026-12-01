@@ -10,7 +10,6 @@ import {Unauthorized} from "src/libraries/errors/CommonErrors.sol";
 
 // Interfaces
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-
 import {IERC165, IERC7802} from "interfaces/L2/IERC7802.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 

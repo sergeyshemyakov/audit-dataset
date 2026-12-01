@@ -3,23 +3,19 @@ pragma solidity ^0.8.19;
 
 import {LibProxy} from "@fdk/libraries/LibProxy.sol";
 import {DefaultNetwork} from "@fdk/utils/DefaultNetwork.sol";
-
 import {TransparentUpgradeableProxyV2} from "@ronin/contracts/extensions/TransparentUpgradeableProxyV2.sol";
 import {HasContracts} from "@ronin/contracts/extensions/collections/HasContracts.sol";
 import {IBridgeManager} from "@ronin/contracts/interfaces/bridge/IBridgeManager.sol";
 import {SignatureConsumer} from "@ronin/contracts/interfaces/consumers/SignatureConsumer.sol";
 import {LibTokenInfo, TokenInfo, TokenStandard} from "@ronin/contracts/libraries/LibTokenInfo.sol";
 import {Transfer as LibTransfer} from "@ronin/contracts/libraries/Transfer.sol";
-
 import {IMainchainGatewayV3, MainchainGatewayV3} from "@ronin/contracts/mainchain/MainchainGatewayV3.sol";
 import {MockERC20} from "@ronin/contracts/mocks/token/MockERC20.sol";
 import {IRoninGatewayV3, RoninGatewayV3} from "@ronin/contracts/ronin/gateway/RoninGatewayV3.sol";
-
 import {ContractType} from "@ronin/contracts/utils/ContractType.sol";
 import {StdStorage, stdStorage} from "forge-std/StdStorage.sol";
 import {Vm, VmSafe} from "forge-std/Vm.sol";
 import {console} from "forge-std/console.sol";
-
 import {IMainchainBridgeManager} from "script/interfaces/IMainchainBridgeManager.sol";
 import {IRoninBridgeManager} from "script/interfaces/IRoninBridgeManager.sol";
 import {BasePostCheck} from "script/post-check/BasePostCheck.s.sol";
@@ -77,9 +73,10 @@ abstract contract PostCheck_Gateway_DepositAndWithdraw is BasePostCheck, Signatu
         console.log("Admin for ronin gateway", admin);
 
         vm.prank(address(admin));
-        TransparentUpgradeableProxyV2(payable(address(roninGateway))).functionDelegateCall(
-            abi.encodeCall(RoninGatewayV3.mapTokens, (roninTokens, mainchainTokens, chainIds, standards))
-        );
+        TransparentUpgradeableProxyV2(payable(address(roninGateway)))
+            .functionDelegateCall(
+                abi.encodeCall(RoninGatewayV3.mapTokens, (roninTokens, mainchainTokens, chainIds, standards))
+            );
     }
 
     function _mapTokenMainchain() private {
@@ -101,11 +98,12 @@ abstract contract PostCheck_Gateway_DepositAndWithdraw is BasePostCheck, Signatu
         console.log("Admin", admin);
 
         vm.prank(admin);
-        TransparentUpgradeableProxyV2(payable(address(mainchainGateway))).functionDelegateCall(
-            abi.encodeCall(
-                MainchainGatewayV3.mapTokensAndThresholds, (mainchainTokens, roninTokens, standards, thresholds)
-            )
-        );
+        TransparentUpgradeableProxyV2(payable(address(mainchainGateway)))
+            .functionDelegateCall(
+                abi.encodeCall(
+                    MainchainGatewayV3.mapTokensAndThresholds, (mainchainTokens, roninTokens, standards, thresholds)
+                )
+            );
 
         switchBack(prevNetwork, prevForkId);
     }

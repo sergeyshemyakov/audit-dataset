@@ -31,31 +31,25 @@ contract OVM_L1ERC20Gateway is iOVM_L1TokenGateway, OVM_CrossDomainEnabled {
     using UniSafeMath for uint256;
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /********************************
      * External Contract References *
-     *
-     */
+     ********************************/
 
     // Maps L1 token to L2 token to balance of the L1 token escrowed
     mapping(address => mapping(address => uint256)) l2TokenState;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _l1messenger L1 Messenger address being used for cross-chain communications.
      */
     constructor(address _l1messenger) OVM_CrossDomainEnabled(_l1messenger) {}
 
-    /**
-     *
+    /**************
      * Depositing *
-     *
-     */
+     **************/
 
     /**
      * @dev deposit an amount of the ERC20 to the caller's balance on L2.
@@ -137,11 +131,9 @@ contract OVM_L1ERC20Gateway is iOVM_L1TokenGateway, OVM_CrossDomainEnabled {
         emit DepositInitiated(_l1Token, _l2Token, _from, _to, _amount, _data);
     }
 
-    /**
-     *
+    /*************************
      * Cross-chain Functions *
-     *
-     */
+     *************************/
 
     /**
      * @dev Complete a withdrawal from L2 to L1, and credit funds to the recipient's balance of the

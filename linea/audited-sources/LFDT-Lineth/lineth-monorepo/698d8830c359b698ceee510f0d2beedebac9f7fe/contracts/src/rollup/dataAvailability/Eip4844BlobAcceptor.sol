@@ -5,12 +5,12 @@ import {EfficientLeftRightKeccak} from "../../libraries/EfficientLeftRightKeccak
 import {LocalShnarfProvider} from "./LocalShnarfProvider.sol";
 import {ShnarfDataAcceptorBase} from "./ShnarfDataAcceptorBase.sol";
 import {IAcceptEip4844Blobs} from "./interfaces/IAcceptEip4844Blobs.sol";
+
 /**
  * @title Contract to manage EIP-4844 blob submission.
  * @author ConsenSys Software Inc.
  * @custom:security-contact security-report@linea.build
  */
-
 abstract contract Eip4844BlobAcceptor is LocalShnarfProvider, ShnarfDataAcceptorBase, IAcceptEip4844Blobs {
     /**
      * @notice Submit one or more EIP-4844 blobs.

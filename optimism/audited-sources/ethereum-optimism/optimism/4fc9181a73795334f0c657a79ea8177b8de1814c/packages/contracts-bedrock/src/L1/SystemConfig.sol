@@ -3,7 +3,6 @@ pragma solidity 0.8.15;
 
 // Contracts
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
-
 import {ProxyAdminOwnedBase} from "src/L1/ProxyAdminOwnedBase.sol";
 import {ReinitializableBase} from "src/universal/ReinitializableBase.sol";
 
@@ -11,7 +10,6 @@ import {ReinitializableBase} from "src/universal/ReinitializableBase.sol";
 import {Storage} from "src/libraries/Storage.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";

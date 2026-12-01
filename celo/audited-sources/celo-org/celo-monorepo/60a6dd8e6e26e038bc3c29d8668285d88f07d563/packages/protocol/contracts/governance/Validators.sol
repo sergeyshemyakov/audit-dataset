@@ -11,10 +11,8 @@ import "./interfaces/IValidators.sol";
 import "../identity/interfaces/IRandom.sol";
 
 import "../common/CalledByVm.sol";
-
 import "../common/FixidityLib.sol";
 import "../common/Initializable.sol";
-
 import "../common/UsingPrecompiles.sol";
 import "../common/UsingRegistry.sol";
 import "../common/linkedlists/AddressLinkedList.sol";

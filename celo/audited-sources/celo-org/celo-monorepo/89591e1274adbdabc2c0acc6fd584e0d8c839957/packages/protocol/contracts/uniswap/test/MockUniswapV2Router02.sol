@@ -8,7 +8,6 @@ import "../interfaces/IUniswapV2Factory.sol";
 import ".//libraries/TransferHelper.sol";
 
 import "../interfaces/IUniswapV2Router02.sol";
-
 import "../interfaces/IWETH.sol";
 import "./libraries/SafeMathUni.sol";
 import "./libraries/UniswapV2Library.sol";
@@ -23,7 +22,6 @@ contract MockUniswapV2Router02 is IUniswapV2Router02 {
     bytes32 public INIT_CODE_PAIR_HASH;
 
     event Pair(address pair);
-
     modifier ensure(uint256 deadline) {
         require(deadline >= block.timestamp, "UniswapV2Router: EXPIRED");
         _;
@@ -318,8 +316,9 @@ contract MockUniswapV2Router02 is IUniswapV2Router02 {
         address to,
         uint256 deadline
     ) public ensure(deadline) returns (uint256 amountToken, uint256 amountETH) {
-        (amountToken, amountETH) =
-            removeLiquidity(token, WETH, liquidity, amountTokenMin, amountETHMin, address(this), deadline);
+        (amountToken, amountETH) = removeLiquidity(
+            token, WETH, liquidity, amountTokenMin, amountETHMin, address(this), deadline
+        );
         TransferHelper.safeTransfer(token, to, amountToken);
         IWETH(WETH).withdraw(amountETH);
         TransferHelper.safeTransferETH(to, amountETH);
@@ -380,9 +379,8 @@ contract MockUniswapV2Router02 is IUniswapV2Router02 {
                 input == token0 ? (uint256(0), amountOut) : (amountOut, uint256(0));
             address to =
                 i < path.length - 2 ? UniswapV2Library.pairFor(factory, output, path[i + 2], INIT_CODE_PAIR_HASH) : _to;
-            IUniswapV2Pair(UniswapV2Library.pairFor(factory, input, output, INIT_CODE_PAIR_HASH)).swap(
-                amount0Out, amount1Out, to, new bytes(0)
-            );
+            IUniswapV2Pair(UniswapV2Library.pairFor(factory, input, output, INIT_CODE_PAIR_HASH))
+                .swap(amount0Out, amount1Out, to, new bytes(0));
         }
     }
 

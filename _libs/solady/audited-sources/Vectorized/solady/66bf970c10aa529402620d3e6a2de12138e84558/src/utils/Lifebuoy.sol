@@ -154,7 +154,9 @@ contract Lifebuoy {
             mstore(0x34, amount) // Store the `amount` argument.
             // `RescueTransferFailed()` and `transfer(address,uint256)`.
             mstore(0x00, shl(96, 0x7ec62e76a9059cbb))
-            if iszero(call(gas(), token, callvalue(), 0x10, 0x44, codesize(), 0x00)) { revert(0x0c, 0x04) }
+            if iszero(call(gas(), token, callvalue(), 0x10, 0x44, codesize(), 0x00)) {
+                revert(0x0c, 0x04)
+            }
             mstore(0x34, 0) // Restore the part of the free memory pointer that was overwritten.
         }
     }
@@ -175,7 +177,9 @@ contract Lifebuoy {
             mstore(0x20, address()) // Store the `from` argument.
             // `RescueTransferFailed()` and `transferFrom(address,address,uint256)`.
             mstore(0x00, 0x7ec62e7623b872dd)
-            if iszero(call(gas(), token, callvalue(), 0x1c, 0x64, codesize(), 0x00)) { revert(0x18, 0x04) }
+            if iszero(call(gas(), token, callvalue(), 0x1c, 0x64, codesize(), 0x00)) {
+                revert(0x18, 0x04)
+            }
             mstore(0x60, 0) // Restore the zero slot to zero.
             mstore(0x40, m) // Restore the free memory pointer.
         }
@@ -223,7 +227,9 @@ contract Lifebuoy {
             mstore(0x54, amount) // Store the `amount` argument.
             // `RescueTransferFailed()` and `transfer(address,uint256,uint256)`.
             mstore(0x00, shl(96, 0x7ec62e76095bcdb6))
-            if iszero(call(gas(), token, callvalue(), 0x10, 0x64, codesize(), 0x00)) { revert(0x0c, 0x04) }
+            if iszero(call(gas(), token, callvalue(), 0x10, 0x64, codesize(), 0x00)) {
+                revert(0x0c, 0x04)
+            }
             mstore(0x60, 0) // Restore the zero slot to zero.
             mstore(0x40, m) // Restore the free memory pointer.
         }

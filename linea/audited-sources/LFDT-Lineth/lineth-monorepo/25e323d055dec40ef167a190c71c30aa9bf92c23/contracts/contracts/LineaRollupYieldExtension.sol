@@ -2,7 +2,6 @@
 pragma solidity ^0.8.30;
 
 import {LineaRollupBase} from "./LineaRollupBase.sol";
-
 import {ErrorUtils} from "./lib/ErrorUtils.sol";
 import {MessageHashing} from "./messageService/lib/MessageHashing.sol";
 import {ILineaRollupYieldExtension} from "./yield/interfaces/ILineaRollupYieldExtension.sol";

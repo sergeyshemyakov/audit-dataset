@@ -70,10 +70,9 @@ library Integrity {
 
         for (uint256 i = 0; i < length; ++i) {
             if (
-                (
-                    conditions[i].operator == Operator.EtherWithinAllowance
-                        || conditions[i].operator == Operator.CallWithinAllowance
-                ) && conditions[conditions[i].parent].paramType != ParameterType.AbiEncoded
+                (conditions[i].operator == Operator.EtherWithinAllowance
+                        || conditions[i].operator == Operator.CallWithinAllowance)
+                    && conditions[conditions[i].parent].paramType != ParameterType.AbiEncoded
             ) {
                 revert UnsuitableParent(i);
             }
@@ -119,19 +118,19 @@ library Integrity {
 
         if (
             paramType == ParameterType.None
-                && !(
-                    operator == Operator.Or || operator == Operator.And || operator == Operator.EtherWithinAllowance
-                        || operator == Operator.CallWithinAllowance
-                )
+                && !(operator == Operator.Or
+                    || operator == Operator.And
+                    || operator == Operator.EtherWithinAllowance
+                    || operator == Operator.CallWithinAllowance)
         ) {
             revert UnsuitableOperator(index);
         }
 
         if (
-            (
-                operator == Operator.Or || operator == Operator.And || operator == Operator.EtherWithinAllowance
-                    || operator == Operator.CallWithinAllowance
-            ) && paramType != ParameterType.None
+            (operator == Operator.Or
+                    || operator == Operator.And
+                    || operator == Operator.EtherWithinAllowance
+                    || operator == Operator.CallWithinAllowance) && paramType != ParameterType.None
         ) {
             revert UnsuitableParameterType(index);
         }

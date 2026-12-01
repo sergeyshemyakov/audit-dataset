@@ -4,11 +4,9 @@ pragma solidity ^0.8.27;
 import {BaseStaker} from "@atp/staker/BaseStaker.sol";
 import {IERC20} from "@oz/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@oz/token/ERC20/utils/SafeERC20.sol";
-
 import {IStakingRegistry} from "src/staking-registry/StakingRegistry.sol";
 import {BN254Lib} from "src/staking-registry/libs/BN254.sol";
 import {IATPNonWithdrawableStaker, IGovernanceATP} from "src/staking/interfaces/IATPNonWithdrawableStaker.sol";
-
 import {IGSE} from "src/staking/rollup-system-interfaces/IGSE.sol";
 import {IGovernance, IPayload} from "src/staking/rollup-system-interfaces/IGovernance.sol";
 import {IRegistry} from "src/staking/rollup-system-interfaces/IRegistry.sol";
@@ -22,6 +20,7 @@ import {IStaking} from "src/staking/rollup-system-interfaces/IStaking.sol";
  * @notice NonWithdrawableStaker does not implement the withdrawal functionality, this will be enabled in an upgrade to the staker contract
  *         At the time of ignition, Aligned Stakers are expected to stake until their position is withdrawable.
  */
+
 contract ATPNonWithdrawableStaker is IATPNonWithdrawableStaker, BaseStaker {
     using SafeERC20 for IERC20;
 
@@ -244,9 +243,8 @@ contract ATPNonWithdrawableStaker is IATPNonWithdrawableStaker, BaseStaker {
 
         STAKING_ASSET.safeTransferFrom(address(atp), address(this), activationThreshold);
         STAKING_ASSET.approve(rollup, activationThreshold);
-        IStaking(rollup).deposit(
-            _attester, address(this), _publicKeyG1, _publicKeyG2, _signature, _moveWithLatestRollup
-        );
+        IStaking(rollup)
+            .deposit(_attester, address(this), _publicKeyG1, _publicKeyG2, _signature, _moveWithLatestRollup);
 
         emit Staked(address(this), _attester, rollup);
     }

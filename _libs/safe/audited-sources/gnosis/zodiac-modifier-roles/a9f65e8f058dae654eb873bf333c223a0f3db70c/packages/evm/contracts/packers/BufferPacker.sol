@@ -46,8 +46,9 @@ library BufferPacker {
     }
 
     function packHeader(uint256 count, ExecutionOptions options, address pointer) internal pure returns (bytes32) {
-        return bytes32(count << offsetCount) | (bytes32(uint256(options)) << offsetOptions)
-            | bytes32(uint256(uint160(pointer)));
+        return
+            bytes32(count << offsetCount) | (bytes32(uint256(options)) << offsetOptions)
+                | bytes32(uint256(uint160(pointer)));
     }
 
     function packHeaderAsWildcarded(ExecutionOptions options) internal pure returns (bytes32) {

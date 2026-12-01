@@ -2,7 +2,6 @@
 pragma solidity ^0.8.9;
 
 import "../../interfaces/IDataLayrServiceManager.sol";
-
 import "../../libraries/BLS.sol";
 import "../../libraries/BN254.sol";
 import "../../libraries/Merkle.sol";
@@ -56,12 +55,11 @@ contract DataLayrChallengeUtils {
             // check that uint256(nspkh[index]) <  uint256(operatorPubkeyHash)
             require(
                 //they're either greater than everyone in the nspkh array
-                (
-                    nonSignerIndex == signatoryRecord.nonSignerPubkeyHashes.length
-                        && uint256(signatoryRecord.nonSignerPubkeyHashes[nonSignerIndex - 1]) < uint256(operatorPubkeyHash)
-                )
-                //or nonSigner index is greater than them
-                || (uint256(signatoryRecord.nonSignerPubkeyHashes[nonSignerIndex]) > uint256(operatorPubkeyHash)),
+                (nonSignerIndex == signatoryRecord.nonSignerPubkeyHashes.length
+                        && uint256(signatoryRecord.nonSignerPubkeyHashes[nonSignerIndex - 1])
+                            < uint256(operatorPubkeyHash))
+                    //or nonSigner index is greater than them
+                    || (uint256(signatoryRecord.nonSignerPubkeyHashes[nonSignerIndex]) > uint256(operatorPubkeyHash)),
                 "DataLayrChallengeUtils.checkExclusionFromNonSignerSet: Provided nonsigner index is incorrect"
             );
 
@@ -95,7 +93,11 @@ contract DataLayrChallengeUtils {
     function getDataCommitmentAndMultirevealDegreeAndSymbolBreakdownFromHeader(
         // bytes calldata header
         bytes calldata header
-    ) public pure returns (DataStoreKZGMetadata memory) {
+    )
+        public
+        pure
+        returns (DataStoreKZGMetadata memory)
+    {
         // return x, y coordinate of overall data poly commitment
         // then return degree of multireveal polynomial
         BN254.G1Point memory point;
@@ -119,7 +121,11 @@ contract DataLayrChallengeUtils {
     function getNumSysFromHeader(
         // bytes calldata header
         bytes calldata header
-    ) external pure returns (uint32) {
+    )
+        external
+        pure
+        returns (uint32)
+    {
         uint32 numSys = 0;
 
         assembly {
@@ -312,8 +318,9 @@ contract DataLayrChallengeUtils {
         MultiRevealProof calldata multiRevealProof,
         BN254.G2Point calldata polyEquivalenceProof
     ) external view returns (bool) {
-        DataStoreKZGMetadata memory dskzgMetadata =
-            getDataCommitmentAndMultirevealDegreeAndSymbolBreakdownFromHeader(header);
+        DataStoreKZGMetadata memory dskzgMetadata = getDataCommitmentAndMultirevealDegreeAndSymbolBreakdownFromHeader(
+            header
+        );
 
         //verify pairing for the commitment to interpolating polynomial
         require(
@@ -460,8 +467,9 @@ contract DataLayrChallengeUtils {
             );
             //gammaShiftedEvaluationSum += gamma^i * Ii(r)
             uint256 eval = linearPolynomialEvaluation(polys[i], r);
-            gammaShiftedEvaluationSum = gammaShiftedEvaluationSum =
-                addmod(gammaShiftedEvaluationSum, mulmod(gammaAndGammaPower[1], eval, BLS.MODULUS), BLS.MODULUS);
+            gammaShiftedEvaluationSum = gammaShiftedEvaluationSum = addmod(
+                gammaShiftedEvaluationSum, mulmod(gammaAndGammaPower[1], eval, BLS.MODULUS), BLS.MODULUS
+            );
             // gammaPower = gamma^(i+1)
             gammaAndGammaPower[1] = mulmod(gammaAndGammaPower[0], gammaAndGammaPower[1], BLS.MODULUS);
         }

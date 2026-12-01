@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 // Libraries
-
 import {L2ToL1MessagePasser} from "src/L2/L2ToL1MessagePasser.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";
 

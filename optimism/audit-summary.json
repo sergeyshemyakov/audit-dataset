@@ -11218,6 +11218,968 @@
           }
         }
       ]
+    },
+    {
+      "id": "cantina-upgrade22-2026-11",
+      "report_file": "cantina-optimism-upgrade-22-2026-11.md",
+      "title": "Optimism Upgrade 22 Security Review",
+      "description": "Cantina Managed review of the Upgrade 22 (Lagoon) changes at commit a0938e6c, covering the L1 contracts for configurable withdrawal delays, message expiry, the bridge hook surface and OPCM interop migration, the L2 interop predeploys and L2ContractsManager, the NUT bundle scripts and the op-core NUT bundle code. The review found 5 Low and 16 Informational issues and no Critical, High or Medium findings; six fixes were verified.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Cantina",
+      "report_date": "2026-11-26",
+      "repositories": [
+        {
+          "id": "ethereum-optimism/optimism",
+          "url": "https://github.com/ethereum-optimism/optimism"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "ethereum-optimism/optimism",
+          "paths": {
+            "op-core/nuts/bundles.go": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "op-core/nuts/fork_lock.toml": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "op-core/nuts/lock.go": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "op-core/nuts/state/state.go": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/scripts/libraries/UpgradeUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af44df8257badf267ff669003b591bd7f0318539",
+                    "timestamp": "2026-11-20T17:32:09Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/af44df8257badf267ff669003b591bd7f0318539"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/scripts/upgrade/ExecuteNUTBundle.s.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "682e4d7f57a593e5319a03a6192fc2f8fc5a0aa6",
+                    "timestamp": "2026-11-23T20:27:56Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/682e4d7f57a593e5319a03a6192fc2f8fc5a0aa6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/scripts/upgrade/GenerateNUTBundle.s.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/dispute/AnchorStateRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/dispute/DelayedWETH.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/dispute/SuperFaultDisputeGame.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L1/L1CrossDomainMessenger.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L1/L1StandardBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L1/OPContractsManagerStandardValidator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L1/OptimismPortal2.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3d82d5bcfaf67744c5be71cb22344e64d07ba984",
+                    "timestamp": "2026-11-17T21:55:03Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/3d82d5bcfaf67744c5be71cb22344e64d07ba984"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a80a36b5dcec6cd022aac6d60d9059dc5c594050",
+                    "timestamp": "2026-11-18T16:58:20Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a80a36b5dcec6cd022aac6d60d9059dc5c594050"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L1/SystemConfig.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L1/opcm/OPContractsManagerMigrationValidator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "373954d483bd2dd3cf0b4eccc50fe826642afc67",
+                    "timestamp": "2026-11-20T15:47:33Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/373954d483bd2dd3cf0b4eccc50fe826642afc67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "43301317ad320837d3fb62b3ef3983ad359e2841",
+                    "timestamp": "2026-11-20T17:58:26Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/43301317ad320837d3fb62b3ef3983ad359e2841"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L1/opcm/OPContractsManagerMigrator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "373954d483bd2dd3cf0b4eccc50fe826642afc67",
+                    "timestamp": "2026-11-20T15:47:33Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/373954d483bd2dd3cf0b4eccc50fe826642afc67"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "552940c6b90d6c39bee75f02277495f414ec4f0c",
+                    "timestamp": "2026-11-21T01:03:18Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/552940c6b90d6c39bee75f02277495f414ec4f0c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L1/opcm/OPContractsManagerV2.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af44df8257badf267ff669003b591bd7f0318539",
+                    "timestamp": "2026-11-20T17:32:09Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/af44df8257badf267ff669003b591bd7f0318539"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "552940c6b90d6c39bee75f02277495f414ec4f0c",
+                    "timestamp": "2026-11-21T01:03:18Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/552940c6b90d6c39bee75f02277495f414ec4f0c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L1/opcm/StandardValidatorUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/BaseFeeVault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/ChainConfig.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/CrossL2Inbox.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/ETHLiquidity.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/FeeVault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/L1FeeVault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/L2ContractsManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/L2DevFeatureFlags.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/L2ERC721Bridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/L2ProxyAdmin.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/L2StandardBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/L2ToL2CrossDomainMessenger.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/OperatorFeeVault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/OptimismMintableERC721.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/OptimismMintableERC721Factory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/SequencerFeeVault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/SuperchainETHBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L2/UndeliveredMessageExporter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/BridgeHookDecoder.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/BridgeHookHashing.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/BridgeHookTypes.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/Constants.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/DevFeatures.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/Features.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/GasPayingToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/L2ContractsManagerTypes.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/L2ContractsManagerUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/Predeploys.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/SafeCall.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/rlp/RLPReader.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/universal/ProxyAdmin.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/universal/ProxyAdminOwnedBase.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/universal/SafeSend.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/L1/opcm/OPContractsManagerUtilsCaller.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af44df8257badf267ff669003b591bd7f0318539",
+                    "timestamp": "2026-11-20T17:32:09Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/af44df8257badf267ff669003b591bd7f0318539"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/libraries/GasConstants.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "58edae7b494a85b303660c16873ec556be41f644",
+                    "timestamp": "2026-11-17T21:55:08Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/58edae7b494a85b303660c16873ec556be41f644"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d6855b7c7ba191651271e12595b6f40eafa74d37",
+                    "timestamp": "2026-11-18T16:59:13Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/d6855b7c7ba191651271e12595b6f40eafa74d37"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/src/dispute/zk/ZKDisputeGame.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0938e6c8ab1b0f96b85c626cdcfc606c7e17018",
+                    "timestamp": "2026-11-04T23:40:51Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/a0938e6c8ab1b0f96b85c626cdcfc606c7e17018"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

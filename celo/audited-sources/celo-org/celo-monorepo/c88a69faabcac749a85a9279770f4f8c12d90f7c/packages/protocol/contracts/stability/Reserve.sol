@@ -56,7 +56,7 @@ contract Reserve is IReserve, Ownable, Initializable, UsingRegistry, ReentrancyG
         _;
     }
 
-    function() external payable {} // solhint-disable no-empty-blocks
+    function() external payable; // solhint-disable no-empty-blocks
 
     /**
      * @notice Initializes critical variables.
@@ -282,8 +282,8 @@ contract Reserve is IReserve, Ownable, Initializable, UsingRegistry, ReentrancyG
     }
 
     /*
-    * Internal functions
-    */
+     * Internal functions
+     */
 
     /**
      * @notice Computes the ratio of current reserve balance to total stable token valuation.
@@ -304,9 +304,8 @@ contract Reserve is IReserve, Ownable, Initializable, UsingRegistry, ReentrancyG
             uint256 aStableTokenValueInGold = stableTokenSupply.mul(goldAmount).div(stableAmount);
             stableTokensValueInGold = stableTokensValueInGold.add(aStableTokenValueInGold);
         }
-        return FixidityLib.newFixed(reserveGoldBalance).divide(cgldWeight).divide(
-            FixidityLib.newFixed(stableTokensValueInGold)
-        ).unwrap();
+        return FixidityLib.newFixed(reserveGoldBalance).divide(cgldWeight)
+            .divide(FixidityLib.newFixed(stableTokensValueInGold)).unwrap();
     }
 
     /**

@@ -2,7 +2,6 @@
 pragma solidity ^0.8.33;
 
 import {L1MessageService} from "../messaging/l1/L1MessageService.sol";
-
 import {PermissionsManager} from "../security/access/PermissionsManager.sol";
 import {IPlonkVerifier} from "../verifiers/interfaces/IPlonkVerifier.sol";
 import {ZkEvmV2} from "./ZkEvmV2.sol";
@@ -288,10 +287,10 @@ abstract contract LineaRollupBase is
 
         if (
             _computeLastFinalizedState(
-                _finalizationData.lastFinalizedL1RollingHashMessageNumber,
-                _finalizationData.lastFinalizedL1RollingHash,
-                _finalizationData.lastFinalizedTimestamp
-            ) != currentFinalizedState
+                    _finalizationData.lastFinalizedL1RollingHashMessageNumber,
+                    _finalizationData.lastFinalizedL1RollingHash,
+                    _finalizationData.lastFinalizedTimestamp
+                ) != currentFinalizedState
         ) {
             revert FinalizationStateIncorrect(
                 _computeLastFinalizedState(

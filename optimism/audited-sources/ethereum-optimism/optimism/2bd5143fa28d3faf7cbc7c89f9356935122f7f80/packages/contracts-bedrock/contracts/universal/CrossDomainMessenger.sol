@@ -341,11 +341,11 @@ abstract contract CrossDomainMessenger is
         // approximately 4.2 MM.
         return
         // Dynamic overhead
-        ((uint64(_minGasLimit) * MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR) / MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR)
-        // Calldata overhead
-        + (uint64(_message.length) * MIN_GAS_CALLDATA_OVERHEAD)
-        // Constant overhead
-        + MIN_GAS_CONSTANT_OVERHEAD;
+        ((uint64(_minGasLimit) * MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR) / MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR) + 
+            // Calldata overhead
+            (uint64(_message.length) * MIN_GAS_CALLDATA_OVERHEAD) + 
+            // Constant overhead
+            MIN_GAS_CONSTANT_OVERHEAD;
     }
 
     /**

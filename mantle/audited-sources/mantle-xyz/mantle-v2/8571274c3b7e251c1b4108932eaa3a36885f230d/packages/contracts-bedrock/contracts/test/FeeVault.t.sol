@@ -5,7 +5,6 @@ import {Bridge_Initializer} from "./CommonTest.t.sol";
 
 import {BaseFeeVault} from "../L2/BaseFeeVault.sol";
 import {L1FeeVault} from "../L2/L1FeeVault.sol";
-
 import {Predeploys} from "../libraries/Predeploys.sol";
 import {StandardBridge} from "../universal/StandardBridge.sol";
 

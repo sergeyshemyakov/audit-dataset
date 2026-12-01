@@ -3,7 +3,6 @@
 pragma solidity >=0.8.27;
 
 import {Configuration} from "@aztec/governance/interfaces/IGovernance.sol";
-
 import {Errors} from "@aztec/governance/libraries/Errors.sol";
 import {CompressedConfiguration} from "@aztec/governance/libraries/compressed-data/Configuration.sol";
 import {CompressedTimeMath, CompressedTimestamp} from "@aztec/shared/libraries/CompressedTimeMath.sol";

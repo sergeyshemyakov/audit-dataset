@@ -9,7 +9,6 @@ import {Enum} from "safe-contracts/common/Enum.sol";
 import {GameType, Timestamp} from "src/dispute/lib/Types.sol";
 
 // Interfaces
-
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";

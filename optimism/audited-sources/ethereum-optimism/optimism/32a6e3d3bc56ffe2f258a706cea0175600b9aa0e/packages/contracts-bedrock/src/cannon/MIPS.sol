@@ -3,7 +3,6 @@ pragma solidity 0.8.15;
 
 import {PreimageKeyLib} from "./PreimageKeyLib.sol";
 import {IPreimageOracle} from "./interfaces/IPreimageOracle.sol";
-
 import {InvalidRMWInstruction} from "src/cannon/libraries/CannonErrors.sol";
 import {MIPSInstructions as ins} from "src/cannon/libraries/MIPSInstructions.sol";
 import {MIPSMemory} from "src/cannon/libraries/MIPSMemory.sol";

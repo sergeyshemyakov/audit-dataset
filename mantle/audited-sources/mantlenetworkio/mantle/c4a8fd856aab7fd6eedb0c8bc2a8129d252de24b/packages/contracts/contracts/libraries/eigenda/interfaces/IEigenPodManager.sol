@@ -9,6 +9,7 @@ import "./IInvestmentManager.sol";
  * @title Interface for factory that creates and manages solo staking pods that have their withdrawal credentials pointed to EigenLayer.
  * @author Layr Labs, Inc.
  */
+
 interface IEigenPodManager {
     /**
      * @notice Creates an EigenPod for the sender.

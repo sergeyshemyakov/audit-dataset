@@ -10,10 +10,8 @@ import "./interfaces/IValidators.sol";
 import "../identity/interfaces/IRandom.sol";
 
 import "../common/CalledByVm.sol";
-
 import "../common/FixidityLib.sol";
 import "../common/Initializable.sol";
-
 import "../common/UsingPrecompiles.sol";
 import "../common/UsingRegistry.sol";
 import "../common/libraries/ReentrancyGuard.sol";
@@ -446,9 +444,8 @@ contract Validators is
         // Both the validator and the group must maintain the minimum locked gold balance in order to
         // receive epoch payments.
         if (meetsAccountLockedGoldRequirements(account) && meetsAccountLockedGoldRequirements(group)) {
-            FixidityLib.Fraction memory totalPayment = FixidityLib.newFixed(maxPayment).multiply(
-                validators[account].score
-            ).multiply(groups[group].slashInfo.multiplier);
+            FixidityLib.Fraction memory totalPayment = FixidityLib.newFixed(maxPayment)
+                .multiply(validators[account].score).multiply(groups[group].slashInfo.multiplier);
             uint256 groupPayment = totalPayment.multiply(groups[group].commission).fromFixed();
             uint256 validatorPayment = totalPayment.fromFixed().sub(groupPayment);
             getStableToken().mint(group, groupPayment);
@@ -785,10 +782,10 @@ contract Validators is
         group.nextCommissionBlock = block.number.add(commissionUpdateDelay);
         emit ValidatorGroupCommissionUpdateQueued(account, commission, group.nextCommissionBlock);
     }
+
     /**
      * @notice Updates a validator group's commission based on the previously queued update
      */
-
     function updateCommission() external {
         address account = getAccounts().validatorSignerToAccount(msg.sender);
         require(isValidatorGroup(account), "Not a validator group");

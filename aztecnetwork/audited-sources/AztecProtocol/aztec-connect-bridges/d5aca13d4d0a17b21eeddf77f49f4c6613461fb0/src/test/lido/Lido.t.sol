@@ -44,7 +44,7 @@ contract LidoTest is DSTest {
     }
 
     /**
-     * Testing flow:
+     *     Testing flow:
      *     1. Send ETH to bridge
      *     2. Get back wstETH
      *     3. Send wstETH to bridge

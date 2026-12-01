@@ -1,22 +1,25 @@
 pragma solidity >=0.5.0 <0.7.0;
-
 import "../base/Module.sol";
 import "../base/OwnerManager.sol";
 import "../common/Enum.sol";
 import "../common/SignatureDecoder.sol";
 
+
 /// @title Gnosis Safe State Module - A module that allows interaction with statechannels.
 /// @author Stefan George - <stefan@gnosis.pm>
 /// @author Richard Meissner - <richard@gnosis.pm>
 contract StateChannelModule is Module, SignatureDecoder {
+
     string public constant NAME = "State Channel Module";
     string public constant VERSION = "0.1.0";
 
     // isExecuted mapping allows to check if a transaction (by hash) was already executed.
-    mapping(bytes32 => uint256) public isExecuted;
+    mapping (bytes32 => uint256) public isExecuted;
 
     /// @dev Setup function sets manager
-    function setup() public {
+    function setup()
+        public
+    {
         setManager();
     }
 
@@ -34,7 +37,9 @@ contract StateChannelModule is Module, SignatureDecoder {
         Enum.Operation operation,
         uint256 nonce,
         bytes memory signatures
-    ) public {
+    )
+        public
+    {
         bytes32 transactionHash = getTransactionHash(to, value, data, operation, nonce);
         require(isExecuted[transactionHash] == 0, "Transaction already executed");
         checkHash(transactionHash, signatures);
@@ -43,7 +48,10 @@ contract StateChannelModule is Module, SignatureDecoder {
         require(manager.execTransactionFromModule(to, value, data, operation), "Could not execute transaction");
     }
 
-    function checkHash(bytes32 transactionHash, bytes memory signatures) internal view {
+    function checkHash(bytes32 transactionHash, bytes memory signatures)
+        internal
+        view
+    {
         // There cannot be an owner with address 0.
         address lastOwner = address(0);
         address currentOwner;
@@ -65,11 +73,17 @@ contract StateChannelModule is Module, SignatureDecoder {
     /// @param operation Operation type.
     /// @param nonce Transaction nonce.
     /// @return Transaction hash.
-    function getTransactionHash(address to, uint256 value, bytes memory data, Enum.Operation operation, uint256 nonce)
+    function getTransactionHash(
+        address to,
+        uint256 value,
+        bytes memory data,
+        Enum.Operation operation,
+        uint256 nonce
+    )
         public
         view
         returns (bytes32)
     {
-        return keccak256(abi.encodePacked(bytes1(0x19), bytes1(0), this, to, value, data, operation, nonce));
+        return keccak256(abi.encodePacked(byte(0x19), byte(0), this, to, value, data, operation, nonce));
     }
 }

@@ -3,7 +3,6 @@
 pragma solidity =0.8.24;
 
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
-
 import {PausableUpgradeable} from "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol";
 import {ReentrancyGuardUpgradeable} from "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol";
 import {ECDSAUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/cryptography/ECDSAUpgradeable.sol";
@@ -16,33 +15,27 @@ import {AddressAliasHelper} from "../../libraries/common/AddressAliasHelper.sol"
 // solhint-disable reason-string
 
 contract EnforcedTxGateway is OwnableUpgradeable, ReentrancyGuardUpgradeable, PausableUpgradeable, EIP712Upgradeable {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when owner updates fee vault contract.
     /// @param _oldFeeVault The address of old fee vault contract.
     /// @param _newFeeVault The address of new fee vault contract.
     event UpdateFeeVault(address _oldFeeVault, address _newFeeVault);
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     // solhint-disable-next-line var-name-mixedcase
     bytes32 private constant _ENFORCED_TX_TYPEHASH = keccak256(
         "EnforcedTransaction(address sender,address target,uint256 value,uint256 gasLimit,bytes data,uint256 nonce,uint256 deadline)"
     );
 
-    /**
-     *
+    /***********************
      * Immutable Variables *
-     *
-     */
+     ***********************/
 
     /// @notice The address of `L1MessageQueueV2`.
     address public immutable messageQueue;
@@ -50,11 +43,9 @@ contract EnforcedTxGateway is OwnableUpgradeable, ReentrancyGuardUpgradeable, Pa
     /// @notice The address of `FeeVault`.
     address public immutable feeVault;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @dev The storage slot used as `L1MessageQueueV2` contract, which is deprecated now.
     address private __deprecated_messageQueue;
@@ -67,11 +58,10 @@ contract EnforcedTxGateway is OwnableUpgradeable, ReentrancyGuardUpgradeable, Pa
     /// This prevents a signature from being used multiple times.
     mapping(address => uint256) public nonces;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _messageQueue, address _feeVault) {
         _disableInitializers();
 
@@ -86,11 +76,9 @@ contract EnforcedTxGateway is OwnableUpgradeable, ReentrancyGuardUpgradeable, Pa
         EIP712Upgradeable.__EIP712_init("EnforcedTxGateway", "1");
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice return the domain separator for the typed transaction
     // solhint-disable-next-line func-name-mixedcase
@@ -98,11 +86,9 @@ contract EnforcedTxGateway is OwnableUpgradeable, ReentrancyGuardUpgradeable, Pa
         return _domainSeparatorV4();
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Add an enforced transaction to L2.
     /// @dev The caller should be EOA only.
@@ -166,11 +152,9 @@ contract EnforcedTxGateway is OwnableUpgradeable, ReentrancyGuardUpgradeable, Pa
         _sendTransaction(_sender, _target, _value, _gasLimit, _data, _refundAddress);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Pause or unpause this contract.
     /// @param _status Pause this contract if it is true, otherwise unpause this contract.
@@ -182,11 +166,9 @@ contract EnforcedTxGateway is OwnableUpgradeable, ReentrancyGuardUpgradeable, Pa
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to charge fee and add enforced transaction.
     /// @param _sender The address of sender who will initiate this transaction in L2.

@@ -75,12 +75,11 @@ contract EphemeralKeyRegistry is IEphemeralKeyRegistry, RepositoryAccess, DSTest
         require(
             // check if call is coming from the 'Registry'
             msg.sender == address(registry)
-            // otherwise, check if operator recently de-registered
-            // specifically, check if the operator de-registered within (UPDATE_PERIOD + REVEAL_PERIOD) of the current time
-            || (
-                (operator == msg.sender)
-                    && (block.timestamp <= registry.getOperatorDeregisterTime(operator) + UPDATE_PERIOD + REVEAL_PERIOD)
-            ),
+                // otherwise, check if operator recently de-registered
+                // specifically, check if the operator de-registered within (UPDATE_PERIOD + REVEAL_PERIOD) of the current time
+                || ((operator == msg.sender)
+                    && (block.timestamp
+                            <= registry.getOperatorDeregisterTime(operator) + UPDATE_PERIOD + REVEAL_PERIOD)),
             "EphemeralKeyRegistry.postLastEphemeralKeyPreImage: onlyRegistry OR must have recently de-registered"
         );
 

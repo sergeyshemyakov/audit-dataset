@@ -6,10 +6,9 @@ pragma experimental ABIEncoderV2;
  * @title iOVM_ECDSAContractAccount
  */
 interface iOVM_ECDSAContractAccount {
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
+
     function execute(bytes memory _encodedTransaction) external returns (bool, bytes memory);
 }

@@ -8,7 +8,6 @@ import {StandardBridge} from "src/universal/StandardBridge.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";
 
 // Interfaces
-
 import {ICrossDomainMessenger} from "interfaces/universal/ICrossDomainMessenger.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 import {OptimismMintableERC20} from "src/universal/OptimismMintableERC20.sol";
@@ -72,8 +71,7 @@ contract L2StandardBridge is StandardBridge, ISemver {
     /// @param _otherBridge Contract for the corresponding bridge on the other chain.
     function initialize(StandardBridge _otherBridge) external initializer {
         __StandardBridge_init({
-            _messenger: ICrossDomainMessenger(Predeploys.L2_CROSS_DOMAIN_MESSENGER),
-            _otherBridge: _otherBridge
+            _messenger: ICrossDomainMessenger(Predeploys.L2_CROSS_DOMAIN_MESSENGER), _otherBridge: _otherBridge
         });
     }
 

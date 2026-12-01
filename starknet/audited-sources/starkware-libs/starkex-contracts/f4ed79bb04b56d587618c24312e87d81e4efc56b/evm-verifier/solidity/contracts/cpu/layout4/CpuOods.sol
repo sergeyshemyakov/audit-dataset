@@ -52,11 +52,11 @@ contract CpuOods is MemoryMap, StarkParameters {
         assembly {
             let PRIME := 0x800000000000011000000000000000000000000000000000000000000000001
             let context := ctx
-            let friQueue /*friQueue*/ := add(context, 0xdc0)
+            let friQueue := /*friQueue*/ add(context, 0xdc0)
             let friQueueEnd := add(friQueue, mul(n_queries, 0x60))
-            let traceQueryResponses /*traceQueryQesponses*/ := add(context, 0x6fc0)
+            let traceQueryResponses := /*traceQueryQesponses*/ add(context, 0x6fc0)
 
-            let compositionQueryResponses /*composition_query_responses*/ := add(context, 0xabc0)
+            let compositionQueryResponses := /*composition_query_responses*/ add(context, 0xabc0)
 
             // Set denominatorsPtr to point to the batchInverseOut array.
             // The content of batchInverseOut is described in oodsPrepareInverses.
@@ -76,260 +76,228 @@ contract CpuOods is MemoryMap, StarkParameters {
                     let columnValue := mulmod(mload(traceQueryResponses), kMontgomeryRInv, PRIME)
 
                     // res += c_0*(f_0(x) - f_0(z)) / (x - z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z)^(-1)*/
-                                    mload(denominatorsPtr),
-                                    /*oods_coefficients[0]*/
-                                    mload(add(context, 0x59c0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[0]*/ mload(add(context, 0x3dc0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z)^(-1)*/
+                                mload(denominatorsPtr), /*oods_coefficients[0]*/
+                                mload(add(context, 0x59c0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[0]*/ mload(add(context, 0x3dc0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_1*(f_0(x) - f_0(g * z)) / (x - g * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x20)),
-                                    /*oods_coefficients[1]*/
-                                    mload(add(context, 0x59e0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[1]*/ mload(add(context, 0x3de0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x20)), /*oods_coefficients[1]*/
+                                mload(add(context, 0x59e0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[1]*/ mload(add(context, 0x3de0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_2*(f_0(x) - f_0(g^2 * z)) / (x - g^2 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x40)),
-                                    /*oods_coefficients[2]*/
-                                    mload(add(context, 0x5a00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[2]*/ mload(add(context, 0x3e00)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x40)), /*oods_coefficients[2]*/
+                                mload(add(context, 0x5a00)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[2]*/ mload(add(context, 0x3e00)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_3*(f_0(x) - f_0(g^3 * z)) / (x - g^3 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^3 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x60)),
-                                    /*oods_coefficients[3]*/
-                                    mload(add(context, 0x5a20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[3]*/ mload(add(context, 0x3e20)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^3 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x60)), /*oods_coefficients[3]*/
+                                mload(add(context, 0x5a20)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[3]*/ mload(add(context, 0x3e20)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_4*(f_0(x) - f_0(g^4 * z)) / (x - g^4 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^4 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x80)),
-                                    /*oods_coefficients[4]*/
-                                    mload(add(context, 0x5a40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[4]*/ mload(add(context, 0x3e40)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^4 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x80)), /*oods_coefficients[4]*/
+                                mload(add(context, 0x5a40)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[4]*/ mload(add(context, 0x3e40)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_5*(f_0(x) - f_0(g^5 * z)) / (x - g^5 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^5 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xa0)),
-                                    /*oods_coefficients[5]*/
-                                    mload(add(context, 0x5a60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[5]*/ mload(add(context, 0x3e60)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^5 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xa0)), /*oods_coefficients[5]*/
+                                mload(add(context, 0x5a60)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[5]*/ mload(add(context, 0x3e60)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_6*(f_0(x) - f_0(g^6 * z)) / (x - g^6 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^6 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xc0)),
-                                    /*oods_coefficients[6]*/
-                                    mload(add(context, 0x5a80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[6]*/ mload(add(context, 0x3e80)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^6 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xc0)), /*oods_coefficients[6]*/
+                                mload(add(context, 0x5a80)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[6]*/ mload(add(context, 0x3e80)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_7*(f_0(x) - f_0(g^7 * z)) / (x - g^7 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^7 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xe0)),
-                                    /*oods_coefficients[7]*/
-                                    mload(add(context, 0x5aa0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[7]*/ mload(add(context, 0x3ea0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^7 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xe0)), /*oods_coefficients[7]*/
+                                mload(add(context, 0x5aa0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[7]*/ mload(add(context, 0x3ea0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_8*(f_0(x) - f_0(g^8 * z)) / (x - g^8 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x100)),
-                                    /*oods_coefficients[8]*/
-                                    mload(add(context, 0x5ac0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[8]*/ mload(add(context, 0x3ec0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x100)), /*oods_coefficients[8]*/
+                                mload(add(context, 0x5ac0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[8]*/ mload(add(context, 0x3ec0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_9*(f_0(x) - f_0(g^9 * z)) / (x - g^9 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^9 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x120)),
-                                    /*oods_coefficients[9]*/
-                                    mload(add(context, 0x5ae0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[9]*/ mload(add(context, 0x3ee0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^9 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x120)), /*oods_coefficients[9]*/
+                                mload(add(context, 0x5ae0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[9]*/ mload(add(context, 0x3ee0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_10*(f_0(x) - f_0(g^10 * z)) / (x - g^10 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^10 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x140)),
-                                    /*oods_coefficients[10]*/
-                                    mload(add(context, 0x5b00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[10]*/ mload(add(context, 0x3f00)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^10 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x140)), /*oods_coefficients[10]*/
+                                mload(add(context, 0x5b00)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[10]*/ mload(add(context, 0x3f00)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_11*(f_0(x) - f_0(g^11 * z)) / (x - g^11 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^11 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x160)),
-                                    /*oods_coefficients[11]*/
-                                    mload(add(context, 0x5b20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[11]*/ mload(add(context, 0x3f20)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^11 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x160)), /*oods_coefficients[11]*/
+                                mload(add(context, 0x5b20)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[11]*/ mload(add(context, 0x3f20)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_12*(f_0(x) - f_0(g^12 * z)) / (x - g^12 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^12 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x180)),
-                                    /*oods_coefficients[12]*/
-                                    mload(add(context, 0x5b40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[12]*/ mload(add(context, 0x3f40)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^12 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x180)), /*oods_coefficients[12]*/
+                                mload(add(context, 0x5b40)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[12]*/ mload(add(context, 0x3f40)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_13*(f_0(x) - f_0(g^13 * z)) / (x - g^13 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^13 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x1a0)),
-                                    /*oods_coefficients[13]*/
-                                    mload(add(context, 0x5b60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[13]*/ mload(add(context, 0x3f60)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^13 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x1a0)), /*oods_coefficients[13]*/
+                                mload(add(context, 0x5b60)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[13]*/ mload(add(context, 0x3f60)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_14*(f_0(x) - f_0(g^14 * z)) / (x - g^14 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^14 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x1c0)),
-                                    /*oods_coefficients[14]*/
-                                    mload(add(context, 0x5b80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[14]*/ mload(add(context, 0x3f80)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^14 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x1c0)), /*oods_coefficients[14]*/
+                                mload(add(context, 0x5b80)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[14]*/ mload(add(context, 0x3f80)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_15*(f_0(x) - f_0(g^15 * z)) / (x - g^15 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^15 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x1e0)),
-                                    /*oods_coefficients[15]*/
-                                    mload(add(context, 0x5ba0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[15]*/ mload(add(context, 0x3fa0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^15 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x1e0)), /*oods_coefficients[15]*/
+                                mload(add(context, 0x5ba0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[15]*/ mload(add(context, 0x3fa0)))),
+                            PRIME
                         )
+                    )
                 }
 
                 // Mask items for column #1.
@@ -338,501 +306,439 @@ contract CpuOods is MemoryMap, StarkParameters {
                     let columnValue := mulmod(mload(add(traceQueryResponses, 0x20)), kMontgomeryRInv, PRIME)
 
                     // res += c_16*(f_1(x) - f_1(z)) / (x - z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z)^(-1)*/
-                                    mload(denominatorsPtr),
-                                    /*oods_coefficients[16]*/
-                                    mload(add(context, 0x5bc0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[16]*/ mload(add(context, 0x3fc0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_17*(f_1(x) - f_1(g * z)) / (x - g * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x20)),
-                                    /*oods_coefficients[17]*/
-                                    mload(add(context, 0x5be0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[17]*/ mload(add(context, 0x3fe0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_18*(f_1(x) - f_1(g^2 * z)) / (x - g^2 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x40)),
-                                    /*oods_coefficients[18]*/
-                                    mload(add(context, 0x5c00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[18]*/ mload(add(context, 0x4000)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_19*(f_1(x) - f_1(g^4 * z)) / (x - g^4 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^4 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x80)),
-                                    /*oods_coefficients[19]*/
-                                    mload(add(context, 0x5c20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[19]*/ mload(add(context, 0x4020)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_20*(f_1(x) - f_1(g^6 * z)) / (x - g^6 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^6 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xc0)),
-                                    /*oods_coefficients[20]*/
-                                    mload(add(context, 0x5c40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[20]*/ mload(add(context, 0x4040)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_21*(f_1(x) - f_1(g^8 * z)) / (x - g^8 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x100)),
-                                    /*oods_coefficients[21]*/
-                                    mload(add(context, 0x5c60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[21]*/ mload(add(context, 0x4060)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_22*(f_1(x) - f_1(g^10 * z)) / (x - g^10 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^10 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x140)),
-                                    /*oods_coefficients[22]*/
-                                    mload(add(context, 0x5c80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[22]*/ mload(add(context, 0x4080)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_23*(f_1(x) - f_1(g^12 * z)) / (x - g^12 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^12 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x180)),
-                                    /*oods_coefficients[23]*/
-                                    mload(add(context, 0x5ca0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[23]*/ mload(add(context, 0x40a0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_24*(f_1(x) - f_1(g^14 * z)) / (x - g^14 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^14 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x1c0)),
-                                    /*oods_coefficients[24]*/
-                                    mload(add(context, 0x5cc0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[24]*/ mload(add(context, 0x40c0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_25*(f_1(x) - f_1(g^16 * z)) / (x - g^16 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^16 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x200)),
-                                    /*oods_coefficients[25]*/
-                                    mload(add(context, 0x5ce0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[25]*/ mload(add(context, 0x40e0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_26*(f_1(x) - f_1(g^18 * z)) / (x - g^18 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^18 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x240)),
-                                    /*oods_coefficients[26]*/
-                                    mload(add(context, 0x5d00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[26]*/ mload(add(context, 0x4100)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_27*(f_1(x) - f_1(g^20 * z)) / (x - g^20 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^20 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x260)),
-                                    /*oods_coefficients[27]*/
-                                    mload(add(context, 0x5d20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[27]*/ mload(add(context, 0x4120)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_28*(f_1(x) - f_1(g^22 * z)) / (x - g^22 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^22 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x2a0)),
-                                    /*oods_coefficients[28]*/
-                                    mload(add(context, 0x5d40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[28]*/ mload(add(context, 0x4140)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_29*(f_1(x) - f_1(g^24 * z)) / (x - g^24 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^24 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x2c0)),
-                                    /*oods_coefficients[29]*/
-                                    mload(add(context, 0x5d60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[29]*/ mload(add(context, 0x4160)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_30*(f_1(x) - f_1(g^26 * z)) / (x - g^26 * z).
-                    res :=
-                        addmod(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^26 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x300)),
-                                    /*oods_coefficients[30]*/
-                                    mload(add(context, 0x5d80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[30]*/ mload(add(context, 0x4180)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z)^(-1)*/
+                                mload(denominatorsPtr), /*oods_coefficients[16]*/
+                                mload(add(context, 0x5bc0)),
                                 PRIME
                             ),
+                            add(columnValue, sub(PRIME, /*oods_values[16]*/ mload(add(context, 0x3fc0)))),
                             PRIME
                         )
+                    )
+
+                    // res += c_17*(f_1(x) - f_1(g * z)) / (x - g * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x20)), /*oods_coefficients[17]*/
+                                mload(add(context, 0x5be0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[17]*/ mload(add(context, 0x3fe0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_18*(f_1(x) - f_1(g^2 * z)) / (x - g^2 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x40)), /*oods_coefficients[18]*/
+                                mload(add(context, 0x5c00)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[18]*/ mload(add(context, 0x4000)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_19*(f_1(x) - f_1(g^4 * z)) / (x - g^4 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^4 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x80)), /*oods_coefficients[19]*/
+                                mload(add(context, 0x5c20)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[19]*/ mload(add(context, 0x4020)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_20*(f_1(x) - f_1(g^6 * z)) / (x - g^6 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^6 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xc0)), /*oods_coefficients[20]*/
+                                mload(add(context, 0x5c40)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[20]*/ mload(add(context, 0x4040)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_21*(f_1(x) - f_1(g^8 * z)) / (x - g^8 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x100)), /*oods_coefficients[21]*/
+                                mload(add(context, 0x5c60)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[21]*/ mload(add(context, 0x4060)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_22*(f_1(x) - f_1(g^10 * z)) / (x - g^10 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^10 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x140)), /*oods_coefficients[22]*/
+                                mload(add(context, 0x5c80)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[22]*/ mload(add(context, 0x4080)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_23*(f_1(x) - f_1(g^12 * z)) / (x - g^12 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^12 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x180)), /*oods_coefficients[23]*/
+                                mload(add(context, 0x5ca0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[23]*/ mload(add(context, 0x40a0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_24*(f_1(x) - f_1(g^14 * z)) / (x - g^14 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^14 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x1c0)), /*oods_coefficients[24]*/
+                                mload(add(context, 0x5cc0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[24]*/ mload(add(context, 0x40c0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_25*(f_1(x) - f_1(g^16 * z)) / (x - g^16 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^16 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x200)), /*oods_coefficients[25]*/
+                                mload(add(context, 0x5ce0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[25]*/ mload(add(context, 0x40e0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_26*(f_1(x) - f_1(g^18 * z)) / (x - g^18 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^18 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x240)), /*oods_coefficients[26]*/
+                                mload(add(context, 0x5d00)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[26]*/ mload(add(context, 0x4100)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_27*(f_1(x) - f_1(g^20 * z)) / (x - g^20 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^20 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x260)), /*oods_coefficients[27]*/
+                                mload(add(context, 0x5d20)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[27]*/ mload(add(context, 0x4120)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_28*(f_1(x) - f_1(g^22 * z)) / (x - g^22 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^22 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x2a0)), /*oods_coefficients[28]*/
+                                mload(add(context, 0x5d40)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[28]*/ mload(add(context, 0x4140)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_29*(f_1(x) - f_1(g^24 * z)) / (x - g^24 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^24 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x2c0)), /*oods_coefficients[29]*/
+                                mload(add(context, 0x5d60)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[29]*/ mload(add(context, 0x4160)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_30*(f_1(x) - f_1(g^26 * z)) / (x - g^26 * z).
+                    res := addmod(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^26 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x300)), /*oods_coefficients[30]*/
+                                mload(add(context, 0x5d80)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[30]*/ mload(add(context, 0x4180)))),
+                            PRIME
+                        ),
+                        PRIME
+                    )
 
                     // res += c_31*(f_1(x) - f_1(g^28 * z)) / (x - g^28 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^28 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x340)),
-                                    /*oods_coefficients[31]*/
-                                    mload(add(context, 0x5da0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[31]*/ mload(add(context, 0x41a0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^28 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x340)), /*oods_coefficients[31]*/
+                                mload(add(context, 0x5da0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[31]*/ mload(add(context, 0x41a0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_32*(f_1(x) - f_1(g^30 * z)) / (x - g^30 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^30 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x360)),
-                                    /*oods_coefficients[32]*/
-                                    mload(add(context, 0x5dc0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[32]*/ mload(add(context, 0x41c0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^30 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x360)), /*oods_coefficients[32]*/
+                                mload(add(context, 0x5dc0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[32]*/ mload(add(context, 0x41c0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_33*(f_1(x) - f_1(g^32 * z)) / (x - g^32 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^32 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x380)),
-                                    /*oods_coefficients[33]*/
-                                    mload(add(context, 0x5de0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[33]*/ mload(add(context, 0x41e0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^32 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x380)), /*oods_coefficients[33]*/
+                                mload(add(context, 0x5de0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[33]*/ mload(add(context, 0x41e0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_34*(f_1(x) - f_1(g^33 * z)) / (x - g^33 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^33 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x3a0)),
-                                    /*oods_coefficients[34]*/
-                                    mload(add(context, 0x5e00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[34]*/ mload(add(context, 0x4200)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^33 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x3a0)), /*oods_coefficients[34]*/
+                                mload(add(context, 0x5e00)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[34]*/ mload(add(context, 0x4200)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_35*(f_1(x) - f_1(g^64 * z)) / (x - g^64 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^64 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x540)),
-                                    /*oods_coefficients[35]*/
-                                    mload(add(context, 0x5e20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[35]*/ mload(add(context, 0x4220)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^64 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x540)), /*oods_coefficients[35]*/
+                                mload(add(context, 0x5e20)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[35]*/ mload(add(context, 0x4220)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_36*(f_1(x) - f_1(g^65 * z)) / (x - g^65 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^65 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x560)),
-                                    /*oods_coefficients[36]*/
-                                    mload(add(context, 0x5e40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[36]*/ mload(add(context, 0x4240)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^65 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x560)), /*oods_coefficients[36]*/
+                                mload(add(context, 0x5e40)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[36]*/ mload(add(context, 0x4240)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_37*(f_1(x) - f_1(g^88 * z)) / (x - g^88 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^88 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x620)),
-                                    /*oods_coefficients[37]*/
-                                    mload(add(context, 0x5e60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[37]*/ mload(add(context, 0x4260)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^88 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x620)), /*oods_coefficients[37]*/
+                                mload(add(context, 0x5e60)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[37]*/ mload(add(context, 0x4260)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_38*(f_1(x) - f_1(g^90 * z)) / (x - g^90 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^90 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x640)),
-                                    /*oods_coefficients[38]*/
-                                    mload(add(context, 0x5e80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[38]*/ mload(add(context, 0x4280)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^90 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x640)), /*oods_coefficients[38]*/
+                                mload(add(context, 0x5e80)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[38]*/ mload(add(context, 0x4280)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_39*(f_1(x) - f_1(g^92 * z)) / (x - g^92 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^92 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x680)),
-                                    /*oods_coefficients[39]*/
-                                    mload(add(context, 0x5ea0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[39]*/ mload(add(context, 0x42a0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^92 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x680)), /*oods_coefficients[39]*/
+                                mload(add(context, 0x5ea0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[39]*/ mload(add(context, 0x42a0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_40*(f_1(x) - f_1(g^94 * z)) / (x - g^94 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^94 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x6a0)),
-                                    /*oods_coefficients[40]*/
-                                    mload(add(context, 0x5ec0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[40]*/ mload(add(context, 0x42c0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^94 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x6a0)), /*oods_coefficients[40]*/
+                                mload(add(context, 0x5ec0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[40]*/ mload(add(context, 0x42c0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_41*(f_1(x) - f_1(g^96 * z)) / (x - g^96 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^96 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x6c0)),
-                                    /*oods_coefficients[41]*/
-                                    mload(add(context, 0x5ee0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[41]*/ mload(add(context, 0x42e0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^96 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x6c0)), /*oods_coefficients[41]*/
+                                mload(add(context, 0x5ee0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[41]*/ mload(add(context, 0x42e0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_42*(f_1(x) - f_1(g^97 * z)) / (x - g^97 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^97 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x6e0)),
-                                    /*oods_coefficients[42]*/
-                                    mload(add(context, 0x5f00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[42]*/ mload(add(context, 0x4300)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^97 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x6e0)), /*oods_coefficients[42]*/
+                                mload(add(context, 0x5f00)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[42]*/ mload(add(context, 0x4300)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_43*(f_1(x) - f_1(g^120 * z)) / (x - g^120 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^120 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x740)),
-                                    /*oods_coefficients[43]*/
-                                    mload(add(context, 0x5f20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[43]*/ mload(add(context, 0x4320)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^120 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x740)), /*oods_coefficients[43]*/
+                                mload(add(context, 0x5f20)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[43]*/ mload(add(context, 0x4320)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_44*(f_1(x) - f_1(g^122 * z)) / (x - g^122 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^122 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x760)),
-                                    /*oods_coefficients[44]*/
-                                    mload(add(context, 0x5f40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[44]*/ mload(add(context, 0x4340)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^122 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x760)), /*oods_coefficients[44]*/
+                                mload(add(context, 0x5f40)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[44]*/ mload(add(context, 0x4340)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_45*(f_1(x) - f_1(g^124 * z)) / (x - g^124 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^124 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x7a0)),
-                                    /*oods_coefficients[45]*/
-                                    mload(add(context, 0x5f60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[45]*/ mload(add(context, 0x4360)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^124 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x7a0)), /*oods_coefficients[45]*/
+                                mload(add(context, 0x5f60)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[45]*/ mload(add(context, 0x4360)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_46*(f_1(x) - f_1(g^126 * z)) / (x - g^126 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^126 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x7c0)),
-                                    /*oods_coefficients[46]*/
-                                    mload(add(context, 0x5f80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[46]*/ mload(add(context, 0x4380)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^126 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x7c0)), /*oods_coefficients[46]*/
+                                mload(add(context, 0x5f80)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[46]*/ mload(add(context, 0x4380)))),
+                            PRIME
                         )
+                    )
                 }
 
                 // Mask items for column #2.
@@ -841,36 +747,32 @@ contract CpuOods is MemoryMap, StarkParameters {
                     let columnValue := mulmod(mload(add(traceQueryResponses, 0x40)), kMontgomeryRInv, PRIME)
 
                     // res += c_47*(f_2(x) - f_2(z)) / (x - z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z)^(-1)*/
-                                    mload(denominatorsPtr),
-                                    /*oods_coefficients[47]*/
-                                    mload(add(context, 0x5fa0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[47]*/ mload(add(context, 0x43a0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z)^(-1)*/
+                                mload(denominatorsPtr), /*oods_coefficients[47]*/
+                                mload(add(context, 0x5fa0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[47]*/ mload(add(context, 0x43a0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_48*(f_2(x) - f_2(g * z)) / (x - g * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x20)),
-                                    /*oods_coefficients[48]*/
-                                    mload(add(context, 0x5fc0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[48]*/ mload(add(context, 0x43c0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x20)), /*oods_coefficients[48]*/
+                                mload(add(context, 0x5fc0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[48]*/ mload(add(context, 0x43c0)))),
+                            PRIME
                         )
+                    )
                 }
 
                 // Mask items for column #3.
@@ -879,565 +781,495 @@ contract CpuOods is MemoryMap, StarkParameters {
                     let columnValue := mulmod(mload(add(traceQueryResponses, 0x60)), kMontgomeryRInv, PRIME)
 
                     // res += c_49*(f_3(x) - f_3(z)) / (x - z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z)^(-1)*/
-                                    mload(denominatorsPtr),
-                                    /*oods_coefficients[49]*/
-                                    mload(add(context, 0x5fe0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[49]*/ mload(add(context, 0x43e0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_50*(f_3(x) - f_3(g * z)) / (x - g * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x20)),
-                                    /*oods_coefficients[50]*/
-                                    mload(add(context, 0x6000)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[50]*/ mload(add(context, 0x4400)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_51*(f_3(x) - f_3(g^2 * z)) / (x - g^2 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x40)),
-                                    /*oods_coefficients[51]*/
-                                    mload(add(context, 0x6020)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[51]*/ mload(add(context, 0x4420)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_52*(f_3(x) - f_3(g^3 * z)) / (x - g^3 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^3 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x60)),
-                                    /*oods_coefficients[52]*/
-                                    mload(add(context, 0x6040)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[52]*/ mload(add(context, 0x4440)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_53*(f_3(x) - f_3(g^4 * z)) / (x - g^4 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^4 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x80)),
-                                    /*oods_coefficients[53]*/
-                                    mload(add(context, 0x6060)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[53]*/ mload(add(context, 0x4460)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_54*(f_3(x) - f_3(g^5 * z)) / (x - g^5 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^5 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xa0)),
-                                    /*oods_coefficients[54]*/
-                                    mload(add(context, 0x6080)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[54]*/ mload(add(context, 0x4480)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_55*(f_3(x) - f_3(g^8 * z)) / (x - g^8 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x100)),
-                                    /*oods_coefficients[55]*/
-                                    mload(add(context, 0x60a0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[55]*/ mload(add(context, 0x44a0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_56*(f_3(x) - f_3(g^9 * z)) / (x - g^9 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^9 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x120)),
-                                    /*oods_coefficients[56]*/
-                                    mload(add(context, 0x60c0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[56]*/ mload(add(context, 0x44c0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_57*(f_3(x) - f_3(g^10 * z)) / (x - g^10 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^10 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x140)),
-                                    /*oods_coefficients[57]*/
-                                    mload(add(context, 0x60e0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[57]*/ mload(add(context, 0x44e0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_58*(f_3(x) - f_3(g^11 * z)) / (x - g^11 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^11 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x160)),
-                                    /*oods_coefficients[58]*/
-                                    mload(add(context, 0x6100)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[58]*/ mload(add(context, 0x4500)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_59*(f_3(x) - f_3(g^12 * z)) / (x - g^12 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^12 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x180)),
-                                    /*oods_coefficients[59]*/
-                                    mload(add(context, 0x6120)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[59]*/ mload(add(context, 0x4520)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_60*(f_3(x) - f_3(g^13 * z)) / (x - g^13 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^13 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x1a0)),
-                                    /*oods_coefficients[60]*/
-                                    mload(add(context, 0x6140)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[60]*/ mload(add(context, 0x4540)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_61*(f_3(x) - f_3(g^16 * z)) / (x - g^16 * z).
-                    res :=
-                        addmod(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^16 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x200)),
-                                    /*oods_coefficients[61]*/
-                                    mload(add(context, 0x6160)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[61]*/ mload(add(context, 0x4560)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z)^(-1)*/
+                                mload(denominatorsPtr), /*oods_coefficients[49]*/
+                                mload(add(context, 0x5fe0)),
                                 PRIME
                             ),
+                            add(columnValue, sub(PRIME, /*oods_values[49]*/ mload(add(context, 0x43e0)))),
                             PRIME
                         )
+                    )
+
+                    // res += c_50*(f_3(x) - f_3(g * z)) / (x - g * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x20)), /*oods_coefficients[50]*/
+                                mload(add(context, 0x6000)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[50]*/ mload(add(context, 0x4400)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_51*(f_3(x) - f_3(g^2 * z)) / (x - g^2 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x40)), /*oods_coefficients[51]*/
+                                mload(add(context, 0x6020)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[51]*/ mload(add(context, 0x4420)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_52*(f_3(x) - f_3(g^3 * z)) / (x - g^3 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^3 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x60)), /*oods_coefficients[52]*/
+                                mload(add(context, 0x6040)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[52]*/ mload(add(context, 0x4440)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_53*(f_3(x) - f_3(g^4 * z)) / (x - g^4 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^4 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x80)), /*oods_coefficients[53]*/
+                                mload(add(context, 0x6060)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[53]*/ mload(add(context, 0x4460)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_54*(f_3(x) - f_3(g^5 * z)) / (x - g^5 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^5 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xa0)), /*oods_coefficients[54]*/
+                                mload(add(context, 0x6080)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[54]*/ mload(add(context, 0x4480)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_55*(f_3(x) - f_3(g^8 * z)) / (x - g^8 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x100)), /*oods_coefficients[55]*/
+                                mload(add(context, 0x60a0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[55]*/ mload(add(context, 0x44a0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_56*(f_3(x) - f_3(g^9 * z)) / (x - g^9 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^9 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x120)), /*oods_coefficients[56]*/
+                                mload(add(context, 0x60c0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[56]*/ mload(add(context, 0x44c0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_57*(f_3(x) - f_3(g^10 * z)) / (x - g^10 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^10 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x140)), /*oods_coefficients[57]*/
+                                mload(add(context, 0x60e0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[57]*/ mload(add(context, 0x44e0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_58*(f_3(x) - f_3(g^11 * z)) / (x - g^11 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^11 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x160)), /*oods_coefficients[58]*/
+                                mload(add(context, 0x6100)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[58]*/ mload(add(context, 0x4500)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_59*(f_3(x) - f_3(g^12 * z)) / (x - g^12 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^12 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x180)), /*oods_coefficients[59]*/
+                                mload(add(context, 0x6120)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[59]*/ mload(add(context, 0x4520)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_60*(f_3(x) - f_3(g^13 * z)) / (x - g^13 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^13 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x1a0)), /*oods_coefficients[60]*/
+                                mload(add(context, 0x6140)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[60]*/ mload(add(context, 0x4540)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_61*(f_3(x) - f_3(g^16 * z)) / (x - g^16 * z).
+                    res := addmod(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^16 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x200)), /*oods_coefficients[61]*/
+                                mload(add(context, 0x6160)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[61]*/ mload(add(context, 0x4560)))),
+                            PRIME
+                        ),
+                        PRIME
+                    )
 
                     // res += c_62*(f_3(x) - f_3(g^26 * z)) / (x - g^26 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^26 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x300)),
-                                    /*oods_coefficients[62]*/
-                                    mload(add(context, 0x6180)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[62]*/ mload(add(context, 0x4580)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^26 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x300)), /*oods_coefficients[62]*/
+                                mload(add(context, 0x6180)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[62]*/ mload(add(context, 0x4580)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_63*(f_3(x) - f_3(g^27 * z)) / (x - g^27 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^27 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x320)),
-                                    /*oods_coefficients[63]*/
-                                    mload(add(context, 0x61a0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[63]*/ mload(add(context, 0x45a0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^27 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x320)), /*oods_coefficients[63]*/
+                                mload(add(context, 0x61a0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[63]*/ mload(add(context, 0x45a0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_64*(f_3(x) - f_3(g^42 * z)) / (x - g^42 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^42 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x400)),
-                                    /*oods_coefficients[64]*/
-                                    mload(add(context, 0x61c0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[64]*/ mload(add(context, 0x45c0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^42 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x400)), /*oods_coefficients[64]*/
+                                mload(add(context, 0x61c0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[64]*/ mload(add(context, 0x45c0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_65*(f_3(x) - f_3(g^43 * z)) / (x - g^43 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^43 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x420)),
-                                    /*oods_coefficients[65]*/
-                                    mload(add(context, 0x61e0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[65]*/ mload(add(context, 0x45e0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^43 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x420)), /*oods_coefficients[65]*/
+                                mload(add(context, 0x61e0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[65]*/ mload(add(context, 0x45e0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_66*(f_3(x) - f_3(g^58 * z)) / (x - g^58 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^58 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x4e0)),
-                                    /*oods_coefficients[66]*/
-                                    mload(add(context, 0x6200)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[66]*/ mload(add(context, 0x4600)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^58 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x4e0)), /*oods_coefficients[66]*/
+                                mload(add(context, 0x6200)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[66]*/ mload(add(context, 0x4600)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_67*(f_3(x) - f_3(g^74 * z)) / (x - g^74 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^74 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x5a0)),
-                                    /*oods_coefficients[67]*/
-                                    mload(add(context, 0x6220)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[67]*/ mload(add(context, 0x4620)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^74 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x5a0)), /*oods_coefficients[67]*/
+                                mload(add(context, 0x6220)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[67]*/ mload(add(context, 0x4620)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_68*(f_3(x) - f_3(g^75 * z)) / (x - g^75 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^75 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x5c0)),
-                                    /*oods_coefficients[68]*/
-                                    mload(add(context, 0x6240)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[68]*/ mload(add(context, 0x4640)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^75 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x5c0)), /*oods_coefficients[68]*/
+                                mload(add(context, 0x6240)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[68]*/ mload(add(context, 0x4640)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_69*(f_3(x) - f_3(g^91 * z)) / (x - g^91 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^91 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x660)),
-                                    /*oods_coefficients[69]*/
-                                    mload(add(context, 0x6260)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[69]*/ mload(add(context, 0x4660)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^91 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x660)), /*oods_coefficients[69]*/
+                                mload(add(context, 0x6260)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[69]*/ mload(add(context, 0x4660)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_70*(f_3(x) - f_3(g^122 * z)) / (x - g^122 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^122 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x760)),
-                                    /*oods_coefficients[70]*/
-                                    mload(add(context, 0x6280)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[70]*/ mload(add(context, 0x4680)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^122 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x760)), /*oods_coefficients[70]*/
+                                mload(add(context, 0x6280)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[70]*/ mload(add(context, 0x4680)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_71*(f_3(x) - f_3(g^123 * z)) / (x - g^123 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^123 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x780)),
-                                    /*oods_coefficients[71]*/
-                                    mload(add(context, 0x62a0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[71]*/ mload(add(context, 0x46a0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^123 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x780)), /*oods_coefficients[71]*/
+                                mload(add(context, 0x62a0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[71]*/ mload(add(context, 0x46a0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_72*(f_3(x) - f_3(g^154 * z)) / (x - g^154 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^154 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x7e0)),
-                                    /*oods_coefficients[72]*/
-                                    mload(add(context, 0x62c0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[72]*/ mload(add(context, 0x46c0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^154 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x7e0)), /*oods_coefficients[72]*/
+                                mload(add(context, 0x62c0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[72]*/ mload(add(context, 0x46c0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_73*(f_3(x) - f_3(g^202 * z)) / (x - g^202 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^202 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x800)),
-                                    /*oods_coefficients[73]*/
-                                    mload(add(context, 0x62e0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[73]*/ mload(add(context, 0x46e0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^202 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x800)), /*oods_coefficients[73]*/
+                                mload(add(context, 0x62e0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[73]*/ mload(add(context, 0x46e0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_74*(f_3(x) - f_3(g^1034 * z)) / (x - g^1034 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^1034 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x820)),
-                                    /*oods_coefficients[74]*/
-                                    mload(add(context, 0x6300)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[74]*/ mload(add(context, 0x4700)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^1034 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x820)), /*oods_coefficients[74]*/
+                                mload(add(context, 0x6300)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[74]*/ mload(add(context, 0x4700)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_75*(f_3(x) - f_3(g^1035 * z)) / (x - g^1035 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^1035 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x840)),
-                                    /*oods_coefficients[75]*/
-                                    mload(add(context, 0x6320)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[75]*/ mload(add(context, 0x4720)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^1035 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x840)), /*oods_coefficients[75]*/
+                                mload(add(context, 0x6320)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[75]*/ mload(add(context, 0x4720)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_76*(f_3(x) - f_3(g^2058 * z)) / (x - g^2058 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2058 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x9e0)),
-                                    /*oods_coefficients[76]*/
-                                    mload(add(context, 0x6340)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[76]*/ mload(add(context, 0x4740)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2058 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x9e0)), /*oods_coefficients[76]*/
+                                mload(add(context, 0x6340)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[76]*/ mload(add(context, 0x4740)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_77*(f_3(x) - f_3(g^2059 * z)) / (x - g^2059 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2059 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xa00)),
-                                    /*oods_coefficients[77]*/
-                                    mload(add(context, 0x6360)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[77]*/ mload(add(context, 0x4760)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2059 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xa00)), /*oods_coefficients[77]*/
+                                mload(add(context, 0x6360)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[77]*/ mload(add(context, 0x4760)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_78*(f_3(x) - f_3(g^3082 * z)) / (x - g^3082 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^3082 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xa20)),
-                                    /*oods_coefficients[78]*/
-                                    mload(add(context, 0x6380)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[78]*/ mload(add(context, 0x4780)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^3082 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xa20)), /*oods_coefficients[78]*/
+                                mload(add(context, 0x6380)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[78]*/ mload(add(context, 0x4780)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_79*(f_3(x) - f_3(g^3083 * z)) / (x - g^3083 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^3083 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xa40)),
-                                    /*oods_coefficients[79]*/
-                                    mload(add(context, 0x63a0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[79]*/ mload(add(context, 0x47a0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^3083 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xa40)), /*oods_coefficients[79]*/
+                                mload(add(context, 0x63a0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[79]*/ mload(add(context, 0x47a0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_80*(f_3(x) - f_3(g^4106 * z)) / (x - g^4106 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^4106 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xa80)),
-                                    /*oods_coefficients[80]*/
-                                    mload(add(context, 0x63c0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[80]*/ mload(add(context, 0x47c0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^4106 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xa80)), /*oods_coefficients[80]*/
+                                mload(add(context, 0x63c0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[80]*/ mload(add(context, 0x47c0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_81*(f_3(x) - f_3(g^11274 * z)) / (x - g^11274 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^11274 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xb80)),
-                                    /*oods_coefficients[81]*/
-                                    mload(add(context, 0x63e0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[81]*/ mload(add(context, 0x47e0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^11274 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xb80)), /*oods_coefficients[81]*/
+                                mload(add(context, 0x63e0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[81]*/ mload(add(context, 0x47e0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_82*(f_3(x) - f_3(g^11275 * z)) / (x - g^11275 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^11275 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xba0)),
-                                    /*oods_coefficients[82]*/
-                                    mload(add(context, 0x6400)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[82]*/ mload(add(context, 0x4800)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^11275 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xba0)), /*oods_coefficients[82]*/
+                                mload(add(context, 0x6400)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[82]*/ mload(add(context, 0x4800)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_83*(f_3(x) - f_3(g^19466 * z)) / (x - g^19466 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^19466 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xcc0)),
-                                    /*oods_coefficients[83]*/
-                                    mload(add(context, 0x6420)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[83]*/ mload(add(context, 0x4820)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^19466 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xcc0)), /*oods_coefficients[83]*/
+                                mload(add(context, 0x6420)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[83]*/ mload(add(context, 0x4820)))),
+                            PRIME
                         )
+                    )
                 }
 
                 // Mask items for column #4.
@@ -1446,68 +1278,60 @@ contract CpuOods is MemoryMap, StarkParameters {
                     let columnValue := mulmod(mload(add(traceQueryResponses, 0x80)), kMontgomeryRInv, PRIME)
 
                     // res += c_84*(f_4(x) - f_4(z)) / (x - z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z)^(-1)*/
-                                    mload(denominatorsPtr),
-                                    /*oods_coefficients[84]*/
-                                    mload(add(context, 0x6440)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[84]*/ mload(add(context, 0x4840)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z)^(-1)*/
+                                mload(denominatorsPtr), /*oods_coefficients[84]*/
+                                mload(add(context, 0x6440)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[84]*/ mload(add(context, 0x4840)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_85*(f_4(x) - f_4(g * z)) / (x - g * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x20)),
-                                    /*oods_coefficients[85]*/
-                                    mload(add(context, 0x6460)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[85]*/ mload(add(context, 0x4860)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x20)), /*oods_coefficients[85]*/
+                                mload(add(context, 0x6460)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[85]*/ mload(add(context, 0x4860)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_86*(f_4(x) - f_4(g^2 * z)) / (x - g^2 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x40)),
-                                    /*oods_coefficients[86]*/
-                                    mload(add(context, 0x6480)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[86]*/ mload(add(context, 0x4880)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x40)), /*oods_coefficients[86]*/
+                                mload(add(context, 0x6480)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[86]*/ mload(add(context, 0x4880)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_87*(f_4(x) - f_4(g^3 * z)) / (x - g^3 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^3 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x60)),
-                                    /*oods_coefficients[87]*/
-                                    mload(add(context, 0x64a0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[87]*/ mload(add(context, 0x48a0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^3 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x60)), /*oods_coefficients[87]*/
+                                mload(add(context, 0x64a0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[87]*/ mload(add(context, 0x48a0)))),
+                            PRIME
                         )
+                    )
                 }
 
                 // Mask items for column #5.
@@ -1516,533 +1340,467 @@ contract CpuOods is MemoryMap, StarkParameters {
                     let columnValue := mulmod(mload(add(traceQueryResponses, 0xa0)), kMontgomeryRInv, PRIME)
 
                     // res += c_88*(f_5(x) - f_5(z)) / (x - z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z)^(-1)*/
-                                    mload(denominatorsPtr),
-                                    /*oods_coefficients[88]*/
-                                    mload(add(context, 0x64c0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[88]*/ mload(add(context, 0x48c0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_89*(f_5(x) - f_5(g * z)) / (x - g * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x20)),
-                                    /*oods_coefficients[89]*/
-                                    mload(add(context, 0x64e0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[89]*/ mload(add(context, 0x48e0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_90*(f_5(x) - f_5(g^2 * z)) / (x - g^2 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x40)),
-                                    /*oods_coefficients[90]*/
-                                    mload(add(context, 0x6500)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[90]*/ mload(add(context, 0x4900)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_91*(f_5(x) - f_5(g^3 * z)) / (x - g^3 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^3 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x60)),
-                                    /*oods_coefficients[91]*/
-                                    mload(add(context, 0x6520)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[91]*/ mload(add(context, 0x4920)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_92*(f_5(x) - f_5(g^4 * z)) / (x - g^4 * z).
-                    res :=
-                        addmod(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^4 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x80)),
-                                    /*oods_coefficients[92]*/
-                                    mload(add(context, 0x6540)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[92]*/ mload(add(context, 0x4940)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z)^(-1)*/
+                                mload(denominatorsPtr), /*oods_coefficients[88]*/
+                                mload(add(context, 0x64c0)),
                                 PRIME
                             ),
+                            add(columnValue, sub(PRIME, /*oods_values[88]*/ mload(add(context, 0x48c0)))),
                             PRIME
                         )
+                    )
+
+                    // res += c_89*(f_5(x) - f_5(g * z)) / (x - g * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x20)), /*oods_coefficients[89]*/
+                                mload(add(context, 0x64e0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[89]*/ mload(add(context, 0x48e0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_90*(f_5(x) - f_5(g^2 * z)) / (x - g^2 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x40)), /*oods_coefficients[90]*/
+                                mload(add(context, 0x6500)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[90]*/ mload(add(context, 0x4900)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_91*(f_5(x) - f_5(g^3 * z)) / (x - g^3 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^3 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x60)), /*oods_coefficients[91]*/
+                                mload(add(context, 0x6520)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[91]*/ mload(add(context, 0x4920)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_92*(f_5(x) - f_5(g^4 * z)) / (x - g^4 * z).
+                    res := addmod(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^4 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x80)), /*oods_coefficients[92]*/
+                                mload(add(context, 0x6540)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[92]*/ mload(add(context, 0x4940)))),
+                            PRIME
+                        ),
+                        PRIME
+                    )
 
                     // res += c_93*(f_5(x) - f_5(g^5 * z)) / (x - g^5 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^5 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xa0)),
-                                    /*oods_coefficients[93]*/
-                                    mload(add(context, 0x6560)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[93]*/ mload(add(context, 0x4960)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^5 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xa0)), /*oods_coefficients[93]*/
+                                mload(add(context, 0x6560)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[93]*/ mload(add(context, 0x4960)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_94*(f_5(x) - f_5(g^6 * z)) / (x - g^6 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^6 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xc0)),
-                                    /*oods_coefficients[94]*/
-                                    mload(add(context, 0x6580)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[94]*/ mload(add(context, 0x4980)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^6 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xc0)), /*oods_coefficients[94]*/
+                                mload(add(context, 0x6580)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[94]*/ mload(add(context, 0x4980)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_95*(f_5(x) - f_5(g^7 * z)) / (x - g^7 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^7 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xe0)),
-                                    /*oods_coefficients[95]*/
-                                    mload(add(context, 0x65a0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[95]*/ mload(add(context, 0x49a0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^7 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xe0)), /*oods_coefficients[95]*/
+                                mload(add(context, 0x65a0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[95]*/ mload(add(context, 0x49a0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_96*(f_5(x) - f_5(g^8 * z)) / (x - g^8 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x100)),
-                                    /*oods_coefficients[96]*/
-                                    mload(add(context, 0x65c0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[96]*/ mload(add(context, 0x49c0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x100)), /*oods_coefficients[96]*/
+                                mload(add(context, 0x65c0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[96]*/ mload(add(context, 0x49c0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_97*(f_5(x) - f_5(g^9 * z)) / (x - g^9 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^9 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x120)),
-                                    /*oods_coefficients[97]*/
-                                    mload(add(context, 0x65e0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[97]*/ mload(add(context, 0x49e0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^9 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x120)), /*oods_coefficients[97]*/
+                                mload(add(context, 0x65e0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[97]*/ mload(add(context, 0x49e0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_98*(f_5(x) - f_5(g^11 * z)) / (x - g^11 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^11 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x160)),
-                                    /*oods_coefficients[98]*/
-                                    mload(add(context, 0x6600)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[98]*/ mload(add(context, 0x4a00)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^11 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x160)), /*oods_coefficients[98]*/
+                                mload(add(context, 0x6600)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[98]*/ mload(add(context, 0x4a00)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_99*(f_5(x) - f_5(g^12 * z)) / (x - g^12 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^12 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x180)),
-                                    /*oods_coefficients[99]*/
-                                    mload(add(context, 0x6620)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[99]*/ mload(add(context, 0x4a20)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^12 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x180)), /*oods_coefficients[99]*/
+                                mload(add(context, 0x6620)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[99]*/ mload(add(context, 0x4a20)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_100*(f_5(x) - f_5(g^13 * z)) / (x - g^13 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^13 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x1a0)),
-                                    /*oods_coefficients[100]*/
-                                    mload(add(context, 0x6640)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[100]*/ mload(add(context, 0x4a40)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^13 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x1a0)), /*oods_coefficients[100]*/
+                                mload(add(context, 0x6640)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[100]*/ mload(add(context, 0x4a40)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_101*(f_5(x) - f_5(g^28 * z)) / (x - g^28 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^28 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x340)),
-                                    /*oods_coefficients[101]*/
-                                    mload(add(context, 0x6660)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[101]*/ mload(add(context, 0x4a60)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^28 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x340)), /*oods_coefficients[101]*/
+                                mload(add(context, 0x6660)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[101]*/ mload(add(context, 0x4a60)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_102*(f_5(x) - f_5(g^44 * z)) / (x - g^44 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^44 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x440)),
-                                    /*oods_coefficients[102]*/
-                                    mload(add(context, 0x6680)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[102]*/ mload(add(context, 0x4a80)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^44 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x440)), /*oods_coefficients[102]*/
+                                mload(add(context, 0x6680)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[102]*/ mload(add(context, 0x4a80)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_103*(f_5(x) - f_5(g^60 * z)) / (x - g^60 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^60 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x500)),
-                                    /*oods_coefficients[103]*/
-                                    mload(add(context, 0x66a0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[103]*/ mload(add(context, 0x4aa0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^60 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x500)), /*oods_coefficients[103]*/
+                                mload(add(context, 0x66a0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[103]*/ mload(add(context, 0x4aa0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_104*(f_5(x) - f_5(g^76 * z)) / (x - g^76 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^76 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x5e0)),
-                                    /*oods_coefficients[104]*/
-                                    mload(add(context, 0x66c0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[104]*/ mload(add(context, 0x4ac0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^76 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x5e0)), /*oods_coefficients[104]*/
+                                mload(add(context, 0x66c0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[104]*/ mload(add(context, 0x4ac0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_105*(f_5(x) - f_5(g^92 * z)) / (x - g^92 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^92 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x680)),
-                                    /*oods_coefficients[105]*/
-                                    mload(add(context, 0x66e0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[105]*/ mload(add(context, 0x4ae0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^92 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x680)), /*oods_coefficients[105]*/
+                                mload(add(context, 0x66e0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[105]*/ mload(add(context, 0x4ae0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_106*(f_5(x) - f_5(g^108 * z)) / (x - g^108 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^108 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x720)),
-                                    /*oods_coefficients[106]*/
-                                    mload(add(context, 0x6700)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[106]*/ mload(add(context, 0x4b00)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^108 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x720)), /*oods_coefficients[106]*/
+                                mload(add(context, 0x6700)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[106]*/ mload(add(context, 0x4b00)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_107*(f_5(x) - f_5(g^124 * z)) / (x - g^124 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^124 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x7a0)),
-                                    /*oods_coefficients[107]*/
-                                    mload(add(context, 0x6720)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[107]*/ mload(add(context, 0x4b20)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^124 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x7a0)), /*oods_coefficients[107]*/
+                                mload(add(context, 0x6720)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[107]*/ mload(add(context, 0x4b20)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_108*(f_5(x) - f_5(g^1539 * z)) / (x - g^1539 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^1539 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x860)),
-                                    /*oods_coefficients[108]*/
-                                    mload(add(context, 0x6740)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[108]*/ mload(add(context, 0x4b40)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^1539 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x860)), /*oods_coefficients[108]*/
+                                mload(add(context, 0x6740)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[108]*/ mload(add(context, 0x4b40)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_109*(f_5(x) - f_5(g^1547 * z)) / (x - g^1547 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^1547 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x880)),
-                                    /*oods_coefficients[109]*/
-                                    mload(add(context, 0x6760)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[109]*/ mload(add(context, 0x4b60)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^1547 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x880)), /*oods_coefficients[109]*/
+                                mload(add(context, 0x6760)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[109]*/ mload(add(context, 0x4b60)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_110*(f_5(x) - f_5(g^1571 * z)) / (x - g^1571 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^1571 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x8a0)),
-                                    /*oods_coefficients[110]*/
-                                    mload(add(context, 0x6780)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[110]*/ mload(add(context, 0x4b80)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^1571 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x8a0)), /*oods_coefficients[110]*/
+                                mload(add(context, 0x6780)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[110]*/ mload(add(context, 0x4b80)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_111*(f_5(x) - f_5(g^1579 * z)) / (x - g^1579 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^1579 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x8c0)),
-                                    /*oods_coefficients[111]*/
-                                    mload(add(context, 0x67a0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[111]*/ mload(add(context, 0x4ba0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^1579 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x8c0)), /*oods_coefficients[111]*/
+                                mload(add(context, 0x67a0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[111]*/ mload(add(context, 0x4ba0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_112*(f_5(x) - f_5(g^2011 * z)) / (x - g^2011 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2011 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x8e0)),
-                                    /*oods_coefficients[112]*/
-                                    mload(add(context, 0x67c0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[112]*/ mload(add(context, 0x4bc0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2011 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x8e0)), /*oods_coefficients[112]*/
+                                mload(add(context, 0x67c0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[112]*/ mload(add(context, 0x4bc0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_113*(f_5(x) - f_5(g^2019 * z)) / (x - g^2019 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2019 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x900)),
-                                    /*oods_coefficients[113]*/
-                                    mload(add(context, 0x67e0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[113]*/ mload(add(context, 0x4be0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2019 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x900)), /*oods_coefficients[113]*/
+                                mload(add(context, 0x67e0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[113]*/ mload(add(context, 0x4be0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_114*(f_5(x) - f_5(g^2041 * z)) / (x - g^2041 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2041 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x920)),
-                                    /*oods_coefficients[114]*/
-                                    mload(add(context, 0x6800)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[114]*/ mload(add(context, 0x4c00)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2041 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x920)), /*oods_coefficients[114]*/
+                                mload(add(context, 0x6800)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[114]*/ mload(add(context, 0x4c00)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_115*(f_5(x) - f_5(g^2045 * z)) / (x - g^2045 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2045 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x940)),
-                                    /*oods_coefficients[115]*/
-                                    mload(add(context, 0x6820)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[115]*/ mload(add(context, 0x4c20)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2045 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x940)), /*oods_coefficients[115]*/
+                                mload(add(context, 0x6820)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[115]*/ mload(add(context, 0x4c20)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_116*(f_5(x) - f_5(g^2047 * z)) / (x - g^2047 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2047 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x960)),
-                                    /*oods_coefficients[116]*/
-                                    mload(add(context, 0x6840)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[116]*/ mload(add(context, 0x4c40)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2047 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x960)), /*oods_coefficients[116]*/
+                                mload(add(context, 0x6840)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[116]*/ mload(add(context, 0x4c40)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_117*(f_5(x) - f_5(g^2049 * z)) / (x - g^2049 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2049 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x980)),
-                                    /*oods_coefficients[117]*/
-                                    mload(add(context, 0x6860)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[117]*/ mload(add(context, 0x4c60)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2049 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x980)), /*oods_coefficients[117]*/
+                                mload(add(context, 0x6860)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[117]*/ mload(add(context, 0x4c60)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_118*(f_5(x) - f_5(g^2051 * z)) / (x - g^2051 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2051 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x9a0)),
-                                    /*oods_coefficients[118]*/
-                                    mload(add(context, 0x6880)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[118]*/ mload(add(context, 0x4c80)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2051 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x9a0)), /*oods_coefficients[118]*/
+                                mload(add(context, 0x6880)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[118]*/ mload(add(context, 0x4c80)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_119*(f_5(x) - f_5(g^2053 * z)) / (x - g^2053 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2053 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x9c0)),
-                                    /*oods_coefficients[119]*/
-                                    mload(add(context, 0x68a0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[119]*/ mload(add(context, 0x4ca0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2053 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x9c0)), /*oods_coefficients[119]*/
+                                mload(add(context, 0x68a0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[119]*/ mload(add(context, 0x4ca0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_120*(f_5(x) - f_5(g^4089 * z)) / (x - g^4089 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^4089 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xa60)),
-                                    /*oods_coefficients[120]*/
-                                    mload(add(context, 0x68c0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[120]*/ mload(add(context, 0x4cc0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^4089 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xa60)), /*oods_coefficients[120]*/
+                                mload(add(context, 0x68c0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[120]*/ mload(add(context, 0x4cc0)))),
+                            PRIME
                         )
+                    )
                 }
 
                 // Mask items for column #6.
@@ -2051,726 +1809,636 @@ contract CpuOods is MemoryMap, StarkParameters {
                     let columnValue := mulmod(mload(add(traceQueryResponses, 0xc0)), kMontgomeryRInv, PRIME)
 
                     // res += c_121*(f_6(x) - f_6(z)) / (x - z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z)^(-1)*/
-                                    mload(denominatorsPtr),
-                                    /*oods_coefficients[121]*/
-                                    mload(add(context, 0x68e0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[121]*/ mload(add(context, 0x4ce0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z)^(-1)*/
+                                mload(denominatorsPtr), /*oods_coefficients[121]*/
+                                mload(add(context, 0x68e0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[121]*/ mload(add(context, 0x4ce0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_122*(f_6(x) - f_6(g * z)) / (x - g * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x20)),
-                                    /*oods_coefficients[122]*/
-                                    mload(add(context, 0x6900)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[122]*/ mload(add(context, 0x4d00)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x20)), /*oods_coefficients[122]*/
+                                mload(add(context, 0x6900)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[122]*/ mload(add(context, 0x4d00)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_123*(f_6(x) - f_6(g^2 * z)) / (x - g^2 * z).
-                    res :=
-                        addmod(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x40)),
-                                    /*oods_coefficients[123]*/
-                                    mload(add(context, 0x6920)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[123]*/ mload(add(context, 0x4d20)))),
+                    res := addmod(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x40)), /*oods_coefficients[123]*/
+                                mload(add(context, 0x6920)),
                                 PRIME
                             ),
+                            add(columnValue, sub(PRIME, /*oods_values[123]*/ mload(add(context, 0x4d20)))),
                             PRIME
-                        )
+                        ),
+                        PRIME
+                    )
 
                     // res += c_124*(f_6(x) - f_6(g^4 * z)) / (x - g^4 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^4 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x80)),
-                                    /*oods_coefficients[124]*/
-                                    mload(add(context, 0x6940)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[124]*/ mload(add(context, 0x4d40)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_125*(f_6(x) - f_6(g^5 * z)) / (x - g^5 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^5 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xa0)),
-                                    /*oods_coefficients[125]*/
-                                    mload(add(context, 0x6960)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[125]*/ mload(add(context, 0x4d60)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_126*(f_6(x) - f_6(g^6 * z)) / (x - g^6 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^6 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xc0)),
-                                    /*oods_coefficients[126]*/
-                                    mload(add(context, 0x6980)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[126]*/ mload(add(context, 0x4d80)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_127*(f_6(x) - f_6(g^8 * z)) / (x - g^8 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x100)),
-                                    /*oods_coefficients[127]*/
-                                    mload(add(context, 0x69a0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[127]*/ mload(add(context, 0x4da0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_128*(f_6(x) - f_6(g^9 * z)) / (x - g^9 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^9 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x120)),
-                                    /*oods_coefficients[128]*/
-                                    mload(add(context, 0x69c0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[128]*/ mload(add(context, 0x4dc0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_129*(f_6(x) - f_6(g^10 * z)) / (x - g^10 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^10 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x140)),
-                                    /*oods_coefficients[129]*/
-                                    mload(add(context, 0x69e0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[129]*/ mload(add(context, 0x4de0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_130*(f_6(x) - f_6(g^12 * z)) / (x - g^12 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^12 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x180)),
-                                    /*oods_coefficients[130]*/
-                                    mload(add(context, 0x6a00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[130]*/ mload(add(context, 0x4e00)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_131*(f_6(x) - f_6(g^13 * z)) / (x - g^13 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^13 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x1a0)),
-                                    /*oods_coefficients[131]*/
-                                    mload(add(context, 0x6a20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[131]*/ mload(add(context, 0x4e20)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_132*(f_6(x) - f_6(g^14 * z)) / (x - g^14 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^14 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x1c0)),
-                                    /*oods_coefficients[132]*/
-                                    mload(add(context, 0x6a40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[132]*/ mload(add(context, 0x4e40)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_133*(f_6(x) - f_6(g^16 * z)) / (x - g^16 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^16 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x200)),
-                                    /*oods_coefficients[133]*/
-                                    mload(add(context, 0x6a60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[133]*/ mload(add(context, 0x4e60)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_134*(f_6(x) - f_6(g^17 * z)) / (x - g^17 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^17 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x220)),
-                                    /*oods_coefficients[134]*/
-                                    mload(add(context, 0x6a80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[134]*/ mload(add(context, 0x4e80)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_135*(f_6(x) - f_6(g^21 * z)) / (x - g^21 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^21 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x280)),
-                                    /*oods_coefficients[135]*/
-                                    mload(add(context, 0x6aa0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[135]*/ mload(add(context, 0x4ea0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_136*(f_6(x) - f_6(g^22 * z)) / (x - g^22 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^22 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x2a0)),
-                                    /*oods_coefficients[136]*/
-                                    mload(add(context, 0x6ac0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[136]*/ mload(add(context, 0x4ec0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_137*(f_6(x) - f_6(g^24 * z)) / (x - g^24 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^24 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x2c0)),
-                                    /*oods_coefficients[137]*/
-                                    mload(add(context, 0x6ae0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[137]*/ mload(add(context, 0x4ee0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_138*(f_6(x) - f_6(g^25 * z)) / (x - g^25 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^25 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x2e0)),
-                                    /*oods_coefficients[138]*/
-                                    mload(add(context, 0x6b00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[138]*/ mload(add(context, 0x4f00)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_139*(f_6(x) - f_6(g^30 * z)) / (x - g^30 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^30 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x360)),
-                                    /*oods_coefficients[139]*/
-                                    mload(add(context, 0x6b20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[139]*/ mload(add(context, 0x4f20)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_140*(f_6(x) - f_6(g^33 * z)) / (x - g^33 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^33 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x3a0)),
-                                    /*oods_coefficients[140]*/
-                                    mload(add(context, 0x6b40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[140]*/ mload(add(context, 0x4f40)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_141*(f_6(x) - f_6(g^37 * z)) / (x - g^37 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^37 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x3c0)),
-                                    /*oods_coefficients[141]*/
-                                    mload(add(context, 0x6b60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[141]*/ mload(add(context, 0x4f60)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_142*(f_6(x) - f_6(g^38 * z)) / (x - g^38 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^38 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x3e0)),
-                                    /*oods_coefficients[142]*/
-                                    mload(add(context, 0x6b80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[142]*/ mload(add(context, 0x4f80)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_143*(f_6(x) - f_6(g^45 * z)) / (x - g^45 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^45 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x460)),
-                                    /*oods_coefficients[143]*/
-                                    mload(add(context, 0x6ba0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[143]*/ mload(add(context, 0x4fa0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_144*(f_6(x) - f_6(g^46 * z)) / (x - g^46 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^46 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x480)),
-                                    /*oods_coefficients[144]*/
-                                    mload(add(context, 0x6bc0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[144]*/ mload(add(context, 0x4fc0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_145*(f_6(x) - f_6(g^53 * z)) / (x - g^53 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^53 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x4a0)),
-                                    /*oods_coefficients[145]*/
-                                    mload(add(context, 0x6be0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[145]*/ mload(add(context, 0x4fe0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_146*(f_6(x) - f_6(g^54 * z)) / (x - g^54 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^54 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x4c0)),
-                                    /*oods_coefficients[146]*/
-                                    mload(add(context, 0x6c00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[146]*/ mload(add(context, 0x5000)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_147*(f_6(x) - f_6(g^62 * z)) / (x - g^62 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^62 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x520)),
-                                    /*oods_coefficients[147]*/
-                                    mload(add(context, 0x6c20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[147]*/ mload(add(context, 0x5020)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_148*(f_6(x) - f_6(g^69 * z)) / (x - g^69 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^69 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x580)),
-                                    /*oods_coefficients[148]*/
-                                    mload(add(context, 0x6c40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[148]*/ mload(add(context, 0x5040)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_149*(f_6(x) - f_6(g^85 * z)) / (x - g^85 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^85 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x600)),
-                                    /*oods_coefficients[149]*/
-                                    mload(add(context, 0x6c60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[149]*/ mload(add(context, 0x5060)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_150*(f_6(x) - f_6(g^101 * z)) / (x - g^101 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^101 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x700)),
-                                    /*oods_coefficients[150]*/
-                                    mload(add(context, 0x6c80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[150]*/ mload(add(context, 0x5080)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_151*(f_6(x) - f_6(g^8169 * z)) / (x - g^8169 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8169 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xaa0)),
-                                    /*oods_coefficients[151]*/
-                                    mload(add(context, 0x6ca0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[151]*/ mload(add(context, 0x50a0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_152*(f_6(x) - f_6(g^8174 * z)) / (x - g^8174 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8174 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xac0)),
-                                    /*oods_coefficients[152]*/
-                                    mload(add(context, 0x6cc0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[152]*/ mload(add(context, 0x50c0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_153*(f_6(x) - f_6(g^8177 * z)) / (x - g^8177 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8177 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xae0)),
-                                    /*oods_coefficients[153]*/
-                                    mload(add(context, 0x6ce0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[153]*/ mload(add(context, 0x50e0)))),
-                                PRIME
-                            )
-                        )
-
-                    // res += c_154*(f_6(x) - f_6(g^8185 * z)) / (x - g^8185 * z).
-                    res :=
-                        addmod(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8185 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xb00)),
-                                    /*oods_coefficients[154]*/
-                                    mload(add(context, 0x6d00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[154]*/ mload(add(context, 0x5100)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^4 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x80)), /*oods_coefficients[124]*/
+                                mload(add(context, 0x6940)),
                                 PRIME
                             ),
+                            add(columnValue, sub(PRIME, /*oods_values[124]*/ mload(add(context, 0x4d40)))),
                             PRIME
                         )
+                    )
+
+                    // res += c_125*(f_6(x) - f_6(g^5 * z)) / (x - g^5 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^5 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xa0)), /*oods_coefficients[125]*/
+                                mload(add(context, 0x6960)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[125]*/ mload(add(context, 0x4d60)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_126*(f_6(x) - f_6(g^6 * z)) / (x - g^6 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^6 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xc0)), /*oods_coefficients[126]*/
+                                mload(add(context, 0x6980)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[126]*/ mload(add(context, 0x4d80)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_127*(f_6(x) - f_6(g^8 * z)) / (x - g^8 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x100)), /*oods_coefficients[127]*/
+                                mload(add(context, 0x69a0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[127]*/ mload(add(context, 0x4da0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_128*(f_6(x) - f_6(g^9 * z)) / (x - g^9 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^9 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x120)), /*oods_coefficients[128]*/
+                                mload(add(context, 0x69c0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[128]*/ mload(add(context, 0x4dc0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_129*(f_6(x) - f_6(g^10 * z)) / (x - g^10 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^10 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x140)), /*oods_coefficients[129]*/
+                                mload(add(context, 0x69e0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[129]*/ mload(add(context, 0x4de0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_130*(f_6(x) - f_6(g^12 * z)) / (x - g^12 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^12 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x180)), /*oods_coefficients[130]*/
+                                mload(add(context, 0x6a00)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[130]*/ mload(add(context, 0x4e00)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_131*(f_6(x) - f_6(g^13 * z)) / (x - g^13 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^13 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x1a0)), /*oods_coefficients[131]*/
+                                mload(add(context, 0x6a20)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[131]*/ mload(add(context, 0x4e20)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_132*(f_6(x) - f_6(g^14 * z)) / (x - g^14 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^14 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x1c0)), /*oods_coefficients[132]*/
+                                mload(add(context, 0x6a40)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[132]*/ mload(add(context, 0x4e40)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_133*(f_6(x) - f_6(g^16 * z)) / (x - g^16 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^16 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x200)), /*oods_coefficients[133]*/
+                                mload(add(context, 0x6a60)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[133]*/ mload(add(context, 0x4e60)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_134*(f_6(x) - f_6(g^17 * z)) / (x - g^17 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^17 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x220)), /*oods_coefficients[134]*/
+                                mload(add(context, 0x6a80)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[134]*/ mload(add(context, 0x4e80)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_135*(f_6(x) - f_6(g^21 * z)) / (x - g^21 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^21 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x280)), /*oods_coefficients[135]*/
+                                mload(add(context, 0x6aa0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[135]*/ mload(add(context, 0x4ea0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_136*(f_6(x) - f_6(g^22 * z)) / (x - g^22 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^22 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x2a0)), /*oods_coefficients[136]*/
+                                mload(add(context, 0x6ac0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[136]*/ mload(add(context, 0x4ec0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_137*(f_6(x) - f_6(g^24 * z)) / (x - g^24 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^24 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x2c0)), /*oods_coefficients[137]*/
+                                mload(add(context, 0x6ae0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[137]*/ mload(add(context, 0x4ee0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_138*(f_6(x) - f_6(g^25 * z)) / (x - g^25 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^25 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x2e0)), /*oods_coefficients[138]*/
+                                mload(add(context, 0x6b00)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[138]*/ mload(add(context, 0x4f00)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_139*(f_6(x) - f_6(g^30 * z)) / (x - g^30 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^30 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x360)), /*oods_coefficients[139]*/
+                                mload(add(context, 0x6b20)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[139]*/ mload(add(context, 0x4f20)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_140*(f_6(x) - f_6(g^33 * z)) / (x - g^33 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^33 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x3a0)), /*oods_coefficients[140]*/
+                                mload(add(context, 0x6b40)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[140]*/ mload(add(context, 0x4f40)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_141*(f_6(x) - f_6(g^37 * z)) / (x - g^37 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^37 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x3c0)), /*oods_coefficients[141]*/
+                                mload(add(context, 0x6b60)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[141]*/ mload(add(context, 0x4f60)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_142*(f_6(x) - f_6(g^38 * z)) / (x - g^38 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^38 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x3e0)), /*oods_coefficients[142]*/
+                                mload(add(context, 0x6b80)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[142]*/ mload(add(context, 0x4f80)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_143*(f_6(x) - f_6(g^45 * z)) / (x - g^45 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^45 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x460)), /*oods_coefficients[143]*/
+                                mload(add(context, 0x6ba0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[143]*/ mload(add(context, 0x4fa0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_144*(f_6(x) - f_6(g^46 * z)) / (x - g^46 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^46 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x480)), /*oods_coefficients[144]*/
+                                mload(add(context, 0x6bc0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[144]*/ mload(add(context, 0x4fc0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_145*(f_6(x) - f_6(g^53 * z)) / (x - g^53 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^53 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x4a0)), /*oods_coefficients[145]*/
+                                mload(add(context, 0x6be0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[145]*/ mload(add(context, 0x4fe0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_146*(f_6(x) - f_6(g^54 * z)) / (x - g^54 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^54 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x4c0)), /*oods_coefficients[146]*/
+                                mload(add(context, 0x6c00)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[146]*/ mload(add(context, 0x5000)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_147*(f_6(x) - f_6(g^62 * z)) / (x - g^62 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^62 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x520)), /*oods_coefficients[147]*/
+                                mload(add(context, 0x6c20)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[147]*/ mload(add(context, 0x5020)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_148*(f_6(x) - f_6(g^69 * z)) / (x - g^69 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^69 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x580)), /*oods_coefficients[148]*/
+                                mload(add(context, 0x6c40)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[148]*/ mload(add(context, 0x5040)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_149*(f_6(x) - f_6(g^85 * z)) / (x - g^85 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^85 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x600)), /*oods_coefficients[149]*/
+                                mload(add(context, 0x6c60)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[149]*/ mload(add(context, 0x5060)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_150*(f_6(x) - f_6(g^101 * z)) / (x - g^101 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^101 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x700)), /*oods_coefficients[150]*/
+                                mload(add(context, 0x6c80)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[150]*/ mload(add(context, 0x5080)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_151*(f_6(x) - f_6(g^8169 * z)) / (x - g^8169 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8169 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xaa0)), /*oods_coefficients[151]*/
+                                mload(add(context, 0x6ca0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[151]*/ mload(add(context, 0x50a0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_152*(f_6(x) - f_6(g^8174 * z)) / (x - g^8174 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8174 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xac0)), /*oods_coefficients[152]*/
+                                mload(add(context, 0x6cc0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[152]*/ mload(add(context, 0x50c0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_153*(f_6(x) - f_6(g^8177 * z)) / (x - g^8177 * z).
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8177 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xae0)), /*oods_coefficients[153]*/
+                                mload(add(context, 0x6ce0)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[153]*/ mload(add(context, 0x50e0)))),
+                            PRIME
+                        )
+                    )
+
+                    // res += c_154*(f_6(x) - f_6(g^8185 * z)) / (x - g^8185 * z).
+                    res := addmod(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8185 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xb00)), /*oods_coefficients[154]*/
+                                mload(add(context, 0x6d00)),
+                                PRIME
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[154]*/ mload(add(context, 0x5100)))),
+                            PRIME
+                        ),
+                        PRIME
+                    )
 
                     // res += c_155*(f_6(x) - f_6(g^8190 * z)) / (x - g^8190 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8190 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xb20)),
-                                    /*oods_coefficients[155]*/
-                                    mload(add(context, 0x6d20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[155]*/ mload(add(context, 0x5120)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8190 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xb20)), /*oods_coefficients[155]*/
+                                mload(add(context, 0x6d20)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[155]*/ mload(add(context, 0x5120)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_156*(f_6(x) - f_6(g^8198 * z)) / (x - g^8198 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8198 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xb40)),
-                                    /*oods_coefficients[156]*/
-                                    mload(add(context, 0x6d40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[156]*/ mload(add(context, 0x5140)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8198 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xb40)), /*oods_coefficients[156]*/
+                                mload(add(context, 0x6d40)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[156]*/ mload(add(context, 0x5140)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_157*(f_6(x) - f_6(g^8214 * z)) / (x - g^8214 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^8214 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xb60)),
-                                    /*oods_coefficients[157]*/
-                                    mload(add(context, 0x6d60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[157]*/ mload(add(context, 0x5160)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^8214 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xb60)), /*oods_coefficients[157]*/
+                                mload(add(context, 0x6d60)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[157]*/ mload(add(context, 0x5160)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_158*(f_6(x) - f_6(g^16325 * z)) / (x - g^16325 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^16325 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xbc0)),
-                                    /*oods_coefficients[158]*/
-                                    mload(add(context, 0x6d80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[158]*/ mload(add(context, 0x5180)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^16325 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xbc0)), /*oods_coefficients[158]*/
+                                mload(add(context, 0x6d80)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[158]*/ mload(add(context, 0x5180)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_159*(f_6(x) - f_6(g^16333 * z)) / (x - g^16333 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^16333 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xbe0)),
-                                    /*oods_coefficients[159]*/
-                                    mload(add(context, 0x6da0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[159]*/ mload(add(context, 0x51a0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^16333 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xbe0)), /*oods_coefficients[159]*/
+                                mload(add(context, 0x6da0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[159]*/ mload(add(context, 0x51a0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_160*(f_6(x) - f_6(g^16357 * z)) / (x - g^16357 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^16357 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xc00)),
-                                    /*oods_coefficients[160]*/
-                                    mload(add(context, 0x6dc0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[160]*/ mload(add(context, 0x51c0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^16357 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xc00)), /*oods_coefficients[160]*/
+                                mload(add(context, 0x6dc0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[160]*/ mload(add(context, 0x51c0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_161*(f_6(x) - f_6(g^16361 * z)) / (x - g^16361 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^16361 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xc20)),
-                                    /*oods_coefficients[161]*/
-                                    mload(add(context, 0x6de0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[161]*/ mload(add(context, 0x51e0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^16361 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xc20)), /*oods_coefficients[161]*/
+                                mload(add(context, 0x6de0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[161]*/ mload(add(context, 0x51e0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_162*(f_6(x) - f_6(g^16366 * z)) / (x - g^16366 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^16366 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xc40)),
-                                    /*oods_coefficients[162]*/
-                                    mload(add(context, 0x6e00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[162]*/ mload(add(context, 0x5200)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^16366 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xc40)), /*oods_coefficients[162]*/
+                                mload(add(context, 0x6e00)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[162]*/ mload(add(context, 0x5200)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_163*(f_6(x) - f_6(g^16373 * z)) / (x - g^16373 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^16373 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xc60)),
-                                    /*oods_coefficients[163]*/
-                                    mload(add(context, 0x6e20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[163]*/ mload(add(context, 0x5220)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^16373 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xc60)), /*oods_coefficients[163]*/
+                                mload(add(context, 0x6e20)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[163]*/ mload(add(context, 0x5220)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_164*(f_6(x) - f_6(g^16377 * z)) / (x - g^16377 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^16377 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xc80)),
-                                    /*oods_coefficients[164]*/
-                                    mload(add(context, 0x6e40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[164]*/ mload(add(context, 0x5240)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^16377 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xc80)), /*oods_coefficients[164]*/
+                                mload(add(context, 0x6e40)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[164]*/ mload(add(context, 0x5240)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_165*(f_6(x) - f_6(g^16382 * z)) / (x - g^16382 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^16382 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xca0)),
-                                    /*oods_coefficients[165]*/
-                                    mload(add(context, 0x6e60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[165]*/ mload(add(context, 0x5260)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^16382 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xca0)), /*oods_coefficients[165]*/
+                                mload(add(context, 0x6e60)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[165]*/ mload(add(context, 0x5260)))),
+                            PRIME
                         )
+                    )
                 }
 
                 // Mask items for column #7.
@@ -2779,36 +2447,32 @@ contract CpuOods is MemoryMap, StarkParameters {
                     let columnValue := mulmod(mload(add(traceQueryResponses, 0xe0)), kMontgomeryRInv, PRIME)
 
                     // res += c_166*(f_7(x) - f_7(z)) / (x - z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z)^(-1)*/
-                                    mload(denominatorsPtr),
-                                    /*oods_coefficients[166]*/
-                                    mload(add(context, 0x6e80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[166]*/ mload(add(context, 0x5280)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z)^(-1)*/
+                                mload(denominatorsPtr), /*oods_coefficients[166]*/
+                                mload(add(context, 0x6e80)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[166]*/ mload(add(context, 0x5280)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_167*(f_7(x) - f_7(g * z)) / (x - g * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x20)),
-                                    /*oods_coefficients[167]*/
-                                    mload(add(context, 0x6ea0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[167]*/ mload(add(context, 0x52a0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x20)), /*oods_coefficients[167]*/
+                                mload(add(context, 0x6ea0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[167]*/ mload(add(context, 0x52a0)))),
+                            PRIME
                         )
+                    )
                 }
 
                 // Mask items for column #8.
@@ -2817,36 +2481,32 @@ contract CpuOods is MemoryMap, StarkParameters {
                     let columnValue := mulmod(mload(add(traceQueryResponses, 0x100)), kMontgomeryRInv, PRIME)
 
                     // res += c_168*(f_8(x) - f_8(z)) / (x - z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z)^(-1)*/
-                                    mload(denominatorsPtr),
-                                    /*oods_coefficients[168]*/
-                                    mload(add(context, 0x6ec0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[168]*/ mload(add(context, 0x52c0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z)^(-1)*/
+                                mload(denominatorsPtr), /*oods_coefficients[168]*/
+                                mload(add(context, 0x6ec0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[168]*/ mload(add(context, 0x52c0)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_169*(f_8(x) - f_8(g * z)) / (x - g * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x20)),
-                                    /*oods_coefficients[169]*/
-                                    mload(add(context, 0x6ee0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[169]*/ mload(add(context, 0x52e0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x20)), /*oods_coefficients[169]*/
+                                mload(add(context, 0x6ee0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[169]*/ mload(add(context, 0x52e0)))),
+                            PRIME
                         )
+                    )
                 }
 
                 // Mask items for column #9.
@@ -2855,68 +2515,60 @@ contract CpuOods is MemoryMap, StarkParameters {
                     let columnValue := mulmod(mload(add(traceQueryResponses, 0x120)), kMontgomeryRInv, PRIME)
 
                     // res += c_170*(f_9(x) - f_9(z)) / (x - z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z)^(-1)*/
-                                    mload(denominatorsPtr),
-                                    /*oods_coefficients[170]*/
-                                    mload(add(context, 0x6f00)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[170]*/ mload(add(context, 0x5300)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z)^(-1)*/
+                                mload(denominatorsPtr), /*oods_coefficients[170]*/
+                                mload(add(context, 0x6f00)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[170]*/ mload(add(context, 0x5300)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_171*(f_9(x) - f_9(g * z)) / (x - g * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x20)),
-                                    /*oods_coefficients[171]*/
-                                    mload(add(context, 0x6f20)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[171]*/ mload(add(context, 0x5320)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x20)), /*oods_coefficients[171]*/
+                                mload(add(context, 0x6f20)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[171]*/ mload(add(context, 0x5320)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_172*(f_9(x) - f_9(g^2 * z)) / (x - g^2 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^2 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0x40)),
-                                    /*oods_coefficients[172]*/
-                                    mload(add(context, 0x6f40)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[172]*/ mload(add(context, 0x5340)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^2 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0x40)), /*oods_coefficients[172]*/
+                                mload(add(context, 0x6f40)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[172]*/ mload(add(context, 0x5340)))),
+                            PRIME
                         )
+                    )
 
                     // res += c_173*(f_9(x) - f_9(g^5 * z)) / (x - g^5 * z).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - g^5 * z)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xa0)),
-                                    /*oods_coefficients[173]*/
-                                    mload(add(context, 0x6f60)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*oods_values[173]*/ mload(add(context, 0x5360)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - g^5 * z)^(-1)*/
+                                mload(add(denominatorsPtr, 0xa0)), /*oods_coefficients[173]*/
+                                mload(add(context, 0x6f60)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*oods_values[173]*/ mload(add(context, 0x5360)))),
+                            PRIME
                         )
+                    )
                 }
 
                 // Advance traceQueryResponses by amount read (0x20 * nTraceColumns).
@@ -2928,40 +2580,36 @@ contract CpuOods is MemoryMap, StarkParameters {
                     // Read the next element.
                     let columnValue := mulmod(mload(compositionQueryResponses), kMontgomeryRInv, PRIME)
                     // res += c_174*(h_0(x) - C_0(z^2)) / (x - z^2).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z^2)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xce0)),
-                                    /*oods_coefficients[174]*/
-                                    mload(add(context, 0x6f80)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*composition_oods_values[0]*/ mload(add(context, 0x5380)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z^2)^(-1)*/
+                                mload(add(denominatorsPtr, 0xce0)), /*oods_coefficients[174]*/
+                                mload(add(context, 0x6f80)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*composition_oods_values[0]*/ mload(add(context, 0x5380)))),
+                            PRIME
                         )
+                    )
                 }
 
                 {
                     // Read the next element.
                     let columnValue := mulmod(mload(add(compositionQueryResponses, 0x20)), kMontgomeryRInv, PRIME)
                     // res += c_175*(h_1(x) - C_1(z^2)) / (x - z^2).
-                    res :=
-                        add(
-                            res,
-                            mulmod(
-                                mulmod( /*(x - z^2)^(-1)*/
-                                    mload(add(denominatorsPtr, 0xce0)),
-                                    /*oods_coefficients[175]*/
-                                    mload(add(context, 0x6fa0)),
-                                    PRIME
-                                ),
-                                add(columnValue, sub(PRIME, /*composition_oods_values[1]*/ mload(add(context, 0x53a0)))),
+                    res := add(
+                        res,
+                        mulmod(
+                            mulmod( /*(x - z^2)^(-1)*/
+                                mload(add(denominatorsPtr, 0xce0)), /*oods_coefficients[175]*/
+                                mload(add(context, 0x6fa0)),
                                 PRIME
-                            )
+                            ),
+                            add(columnValue, sub(PRIME, /*composition_oods_values[1]*/ mload(add(context, 0x53a0)))),
+                            PRIME
                         )
+                    )
                 }
 
                 // Advance compositionQueryResponses by amount read (0x20 * constraintDegree).
@@ -3012,11 +2660,13 @@ contract CpuOods is MemoryMap, StarkParameters {
                 mstore(add(p, 0x80), exponent) // Exponent.
                 mstore(add(p, 0xa0), modulus) // Modulus.
                 // Call modexp precompile.
-                if iszero(staticcall(not(0), 0x05, p, 0xc0, p, 0x20)) { revert(0, 0) }
+                if iszero(staticcall(not(0), 0x05, p, 0xc0, p, 0x20)) {
+                    revert(0, 0)
+                }
                 result := mload(p)
             }
 
-            let traceGenerator /*trace_generator*/ := mload(add(context, 0x2c00))
+            let traceGenerator := /*trace_generator*/ mload(add(context, 0x2c00))
             let PRIME := 0x800000000000011000000000000000000000000000000000000000000000001
 
             // Prepare expmods for computations of trace generator powers.
@@ -3281,7 +2931,7 @@ contract CpuOods is MemoryMap, StarkParameters {
                 )
             )
 
-            let oodsPoint /*oods_point*/ := mload(add(context, 0x2c20))
+            let oodsPoint := /*oods_point*/ mload(add(context, 0x2c20))
             {
                 // point = -z.
                 let point := sub(PRIME, oodsPoint)
@@ -3804,7 +3454,7 @@ contract CpuOods is MemoryMap, StarkParameters {
                 mstore(add(expmodsAndPoints, 0xfa0), point)
             }
 
-            let evalPointsPtr /*oodsEvalPoints*/ := add(context, 0x53c0)
+            let evalPointsPtr := /*oodsEvalPoints*/ add(context, 0x53c0)
             let evalPointsEndPtr := add(evalPointsPtr, mul( /*n_unique_queries*/ mload(add(context, 0x140)), 0x20))
 
             // The batchInverseArray is split into two halves.
@@ -3812,13 +3462,7 @@ contract CpuOods is MemoryMap, StarkParameters {
             // Consequently the products and values are half the array size apart.
             let productsPtr := add(batchInverseArray, 0x20)
             // Compute an offset in bytes to the middle of the array.
-            let productsToValuesOffset :=
-                mul(
-                    /*batchInverseArray.length*/
-                    mload(batchInverseArray),
-                    /*0x20 / 2*/
-                    0x10
-                )
+            let productsToValuesOffset := mul( /*batchInverseArray.length*/ mload(batchInverseArray), /*0x20 / 2*/ 0x10)
             let valuesPtr := add(productsPtr, productsToValuesOffset)
             let partialProduct := 1
             let minusPointPow := sub(PRIME, mulmod(oodsPoint, oodsPoint, PRIME))

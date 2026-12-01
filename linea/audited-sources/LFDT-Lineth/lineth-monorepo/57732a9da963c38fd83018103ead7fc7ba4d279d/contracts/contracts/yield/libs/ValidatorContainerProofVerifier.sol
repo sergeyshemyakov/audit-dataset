@@ -2,13 +2,11 @@
 // SPDX-License-Identifier: GPL-3.0
 
 pragma solidity 0.8.33;
-
 import {ErrorUtils} from "../../lib/ErrorUtils.sol";
 import {IValidatorContainerProofVerifier} from "../interfaces/IValidatorContainerProofVerifier.sol";
 import {Validator} from "./vendor/lido/BeaconTypes.sol";
 import {GIndex, concat, pack} from "./vendor/lido/GIndex.sol";
 import {SSZ} from "./vendor/lido/SSZ.sol";
-
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 
 /**
@@ -32,26 +30,25 @@ contract ValidatorContainerProofVerifier is AccessControl, IValidatorContainerPr
      * We also concatenate GIndexes under the hood to properly traverse the superset tree up to the final root
      * Below is breakdown of each layer:
      */
-
     /*  Scheme of Validator Container Tree:
 
-                            Validator Container Root                      **DEPTH = 0
-                                        │
-                        ┌───────────────┴───────────────┐
-                        │                               │
-                       node                            node               **DEPTH = 1
-                        │                               │
-                ┌───────┴───────┐               ┌───────┴───────┐
-                │               │               │               │
-               node            node            node            node       **DEPTH = 2
-                │               │               │               │
-          ┌─────┴─────┐   ┌─────┴─────┐   ┌─────┴─────┐   ┌─────┴─────┐
-          │           │   │           │   │           │   │           │
-       [pubkeyRoot]  [wc][EB]   [slashed][AEE]      [AE] [EE]       [WE]  **DEPTH = 3
-       {................................................................}
-                                        ↑
-                                data to be proven
-    */
+                              Validator Container Root                      **DEPTH = 0
+                                          │
+                          ┌───────────────┴───────────────┐
+                          │                               │
+                         node                            node               **DEPTH = 1
+                          │                               │
+                  ┌───────┴───────┐               ┌───────┴───────┐
+                  │               │               │               │
+                 node            node            node            node       **DEPTH = 2
+                  │               │               │               │
+            ┌─────┴─────┐   ┌─────┴─────┐   ┌─────┴─────┐   ┌─────┴─────┐
+            │           │   │           │   │           │   │           │
+         [pubkeyRoot]  [wc][EB]   [slashed][AEE]      [AE] [EE]       [WE]  **DEPTH = 3
+         {................................................................}
+                                          ↑
+                                  data to be proven
+      */
 
     /**
      * GIndex of validator in state tree is calculated dynamically
@@ -59,17 +56,17 @@ contract ValidatorContainerProofVerifier is AccessControl, IValidatorContainerPr
      *
      *   Scheme of CL State Tree:
      *
-     *                             CL State Tree                           **DEPTH = 0
-     *                                     │
-     *                     ┌───────────────┴───────────────┐
-     *                     │                               │
-     *          .......................................................
-     *             │                               │
-     *       ┌─────┴─────┐                   ┌─────┴─────┐
-     *       │           │   ............... │           │
-     * [Validator 0]                        ....     [Validator to prove]  **DEPTH = N
-     *         ↑                                               ↑
-     * GI_FIRST_VALIDATOR                   GI_FIRST_VALIDATOR + validator_index
+     **DEPTH = 0
+     *                                       │
+     *                       ┌───────────────┴───────────────┐
+     *                       │                               │
+     *            .......................................................
+     *               │                               │
+     *         ┌─────┴─────┐                   ┌─────┴─────┐
+     *         │           │   ............... │           │
+     **DEPTH = N
+     *           ↑                                               ↑
+     *   GI_FIRST_VALIDATOR                   GI_FIRST_VALIDATOR + validator_index
      */
 
     /// @notice GIndex of first validator in CL state tree
@@ -83,21 +80,21 @@ contract ValidatorContainerProofVerifier is AccessControl, IValidatorContainerPr
      *   unlikely to change and same between mainnet/testnets
      *   Scheme of Beacon Block Tree:
      *
-     *                             Beacon Block Root(from EIP-4788 Beacon Roots Contract)
-     *                                     │
-     *                     ┌───────────────┴──────────────────────────┐
-     *                     │                                          │
-     *                     node                                      proof[2]        **DEPTH = 1
-     *                     │                                          │
-     *             ┌───────┴───────┐                          ┌───────┴───────┐
-     *             │               │                          │               │
-     *   used to -> proof[1]          node                      node             node     **DEPTH = 2
-     *   verify slot   │               │                          │               │
-     *   ┌─────────┴─────┐   ┌─────┴───────────┐        ┌─────┴─────┐     ┌───┴──┐
-     *   │               │   │                 │        │           │     │      │
-     * [slot]  [proposerInd] [parentRoot] [stateRoot]  [bodyRoot]  [0]   [0]    [0]   **DEPTH = 3
-     *    ↑                   (proof[0])       ↑
-     * needed for GIndex                  what needs to be proven
+     *                               Beacon Block Root(from EIP-4788 Beacon Roots Contract)
+     *                                       │
+     *                       ┌───────────────┴──────────────────────────┐
+     *                       │                                          │
+     **DEPTH = 1
+     *                       │                                          │
+     *               ┌───────┴───────┐                          ┌───────┴───────┐
+     *               │               │                          │               │
+     **DEPTH = 2
+     * verify slot   │               │                          │               │
+     *     ┌─────────┴─────┐   ┌─────┴───────────┐        ┌─────┴─────┐     ┌───┴──┐
+     *     │               │   │                 │        │           │     │      │
+     **DEPTH = 3
+     *      ↑                   (proof[0])       ↑
+     *   needed for GIndex                  what needs to be proven
      */
     uint8 private constant STATE_ROOT_DEPTH = 3;
     uint256 private constant STATE_ROOT_POSITION = 3;

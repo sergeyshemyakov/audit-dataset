@@ -39,10 +39,10 @@ abstract contract GovernorTimelockCompound is Governor {
     function state(uint256 proposalId) public view virtual override returns (ProposalState) {
         ProposalState currentState = super.state(proposalId);
 
-        return (
-            currentState == ProposalState.Queued
-                && block.timestamp >= proposalEta(proposalId) + _timelock.GRACE_PERIOD()
-        ) ? ProposalState.Expired : currentState;
+        return (currentState == ProposalState.Queued
+                && block.timestamp >= proposalEta(proposalId) + _timelock.GRACE_PERIOD())
+            ? ProposalState.Expired
+            : currentState;
     }
 
     /**
@@ -70,9 +70,9 @@ abstract contract GovernorTimelockCompound is Governor {
         uint48 etaSeconds = SafeCast.toUint48(block.timestamp + _timelock.delay());
 
         for (uint256 i = 0; i < targets.length; ++i) {
-            if (
-                _timelock.queuedTransactions(keccak256(abi.encode(targets[i], values[i], "", calldatas[i], etaSeconds)))
-            ) {
+            if (_timelock.queuedTransactions(
+                    keccak256(abi.encode(targets[i], values[i], "", calldatas[i], etaSeconds))
+                )) {
                 revert GovernorAlreadyQueuedProposal(proposalId);
             }
             _timelock.queueTransaction(targets[i], values[i], "", calldatas[i], etaSeconds);

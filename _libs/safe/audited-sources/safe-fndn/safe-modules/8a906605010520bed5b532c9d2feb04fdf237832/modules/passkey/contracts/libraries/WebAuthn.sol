@@ -189,7 +189,9 @@ library WebAuthn {
             //
             // We want to exit when all full 6 bits groups are encoded. After 6 iterations, `i` will
             // be -2 and the **signed** comparison with 0 will break the loop.
-            for { let i := 250 } sgt(i, 0) {
+            for {
+                let i := 250
+            } sgt(i, 0) {
                 // Advance the pointer by the number of bytes written (7 bytes in this case).
                 ptr := add(ptr, 7)
                 // Move `i` by 42 = 6 bits * 7 (groups processed in each iteration).

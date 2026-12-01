@@ -135,11 +135,9 @@ contract L1ERC721Bridge is Semver, CrossDomainEnabled, OwnableUpgradeable {
         _initiateBridgeERC721(_localToken, _remoteToken, msg.sender, _to, _tokenId, _minGasLimit, _extraData);
     }
 
-    /**
-     *
+    /*************************
      * Cross-chain Functions *
-     *
-     */
+     *************************/
 
     /**
      * @notice Completes an ERC721 bridge from the other domain and sends the ERC721 token to the

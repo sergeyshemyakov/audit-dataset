@@ -4,8 +4,9 @@ pragma solidity ^0.8.13;
 import {IL2Forwarder} from "./interfaces/IL2Forwarder.sol";
 import {TeleportationType, toTeleportationType} from "./lib/TeleportationType.sol";
 import {IERC20Inbox} from "@arbitrum/nitro-contracts/src/bridge/IERC20Inbox.sol";
-import {L1GatewayRouter} from
-    "@arbitrum/token-bridge-contracts/contracts/tokenbridge/ethereum/gateway/L1GatewayRouter.sol";
+import {
+    L1GatewayRouter
+} from "@arbitrum/token-bridge-contracts/contracts/tokenbridge/ethereum/gateway/L1GatewayRouter.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
@@ -112,17 +113,18 @@ contract L2Forwarder is IL2Forwarder {
         // create retryable ticket
         uint256 maxSubmissionCost = IERC20Inbox(params.routerOrInbox).calculateRetryableSubmissionFee(0, 0);
         uint256 callValue = tokenBalance - maxSubmissionCost - params.gasLimit * params.gasPriceBid;
-        IERC20Inbox(params.routerOrInbox).createRetryableTicket({
-            to: params.to,
-            l2CallValue: callValue,
-            maxSubmissionCost: maxSubmissionCost,
-            excessFeeRefundAddress: params.to,
-            callValueRefundAddress: params.to,
-            gasLimit: params.gasLimit,
-            maxFeePerGas: params.gasPriceBid,
-            tokenTotalFeeAmount: tokenBalance,
-            data: ""
-        });
+        IERC20Inbox(params.routerOrInbox)
+            .createRetryableTicket({
+                to: params.to,
+                l2CallValue: callValue,
+                maxSubmissionCost: maxSubmissionCost,
+                excessFeeRefundAddress: params.to,
+                callValueRefundAddress: params.to,
+                gasLimit: params.gasLimit,
+                maxFeePerGas: params.gasPriceBid,
+                tokenTotalFeeAmount: tokenBalance,
+                data: ""
+            });
 
         emit BridgedToL3(callValue, maxSubmissionCost + params.gasLimit * params.gasPriceBid);
     }
@@ -141,15 +143,16 @@ contract L2Forwarder is IL2Forwarder {
 
         // send tokens through the bridge to intended recipient
         // use user supplied max submission fee instead of sending all the fee token balance
-        L1GatewayRouter(params.routerOrInbox).outboundTransferCustomRefund(
-            params.l2Token,
-            params.to,
-            params.to,
-            tokenBalance,
-            params.gasLimit,
-            params.gasPriceBid,
-            abi.encode(params.maxSubmissionCost, bytes(""), totalFeeAmount)
-        );
+        L1GatewayRouter(params.routerOrInbox)
+            .outboundTransferCustomRefund(
+                params.l2Token,
+                params.to,
+                params.to,
+                tokenBalance,
+                params.gasLimit,
+                params.gasPriceBid,
+                abi.encode(params.maxSubmissionCost, bytes(""), totalFeeAmount)
+            );
 
         emit BridgedToL3(tokenBalance, totalFeeAmount);
     }

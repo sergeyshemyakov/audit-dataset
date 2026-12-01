@@ -27,8 +27,9 @@ library GuardStackLib {
         pure
         returns (ErrorGuard memory)
     {
-        return
-            ErrorGuard({frameStack: frameStack, valueStack: valueStack, interStack: interStack, onErrorPc: onErrorPc});
+        return ErrorGuard({
+            frameStack: frameStack, valueStack: valueStack, interStack: interStack, onErrorPc: onErrorPc
+        });
     }
 
     function hash(ErrorGuard memory guard) internal pure returns (bytes32) {

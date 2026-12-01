@@ -50,9 +50,7 @@ interface IDisputeGameFactory {
      * @param extraData Any extra data that should be provided to the created dispute game.
      * @return proxy The address of the created DisputeGame proxy.
      */
-    function create(GameType gameType, Claim rootClaim, bytes calldata extraData)
-        external
-        returns (IDisputeGame proxy);
+    function create(GameType gameType, Claim rootClaim, bytes calldata extraData) external returns (IDisputeGame proxy);
 
     /**
      * @notice Sets the implementation contract for a specific `GameType`.

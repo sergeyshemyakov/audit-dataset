@@ -3,12 +3,12 @@ pragma solidity ^0.8.30;
 
 import {LineaRollupBase} from "./LineaRollupBase.sol";
 import {ILivenessRecovery} from "./interfaces/ILivenessRecovery.sol";
+
 /**
  * @title Contract to manage liveness recovery.
  * @author ConsenSys Software Inc.
  * @custom:security-contact security-report@linea.build
  */
-
 abstract contract LivenessRecovery is LineaRollupBase, ILivenessRecovery {
     /// @dev In practice, when used, this is expected to be a close approximation to 6 months, and is intentional.
     uint256 internal constant SIX_MONTHS_IN_SECONDS = (365 / 2) * 24 * 60 * 60;

@@ -14,7 +14,7 @@ import "../interfaces/MForcedWithdrawalActionState.sol";
 import "./PerpetualStorage.sol";
 
 /**
- * TO-DO:DOC.
+ *   TO-DO:DOC.
  */
 abstract contract UpdatePerpetualState is
     PerpetualStorage,
@@ -265,8 +265,8 @@ abstract contract UpdatePerpetualState is
 
         require(
             applicationData.length
-                >= APP_DATA_CONDITIONAL_TRANSFER_DATA_OFFSET
-                    + markers.nConditions * APP_DATA_N_WORDS_PER_CONDITIONAL_TRANSFER,
+                >= APP_DATA_CONDITIONAL_TRANSFER_DATA_OFFSET + markers.nConditions
+                    * APP_DATA_N_WORDS_PER_CONDITIONAL_TRANSFER,
             "BAD_APP_DATA_SIZE"
         );
 
@@ -298,7 +298,9 @@ abstract contract UpdatePerpetualState is
         uint256[] memory programOutput,
         ProgramOutputMarkers memory markers,
         uint256[] memory /*applicationData*/
-    ) private {
+    )
+        private
+    {
         uint256 assetId = systemAssetType;
         require(assetId < K_MODULUS, "Asset id >= PRIME");
 

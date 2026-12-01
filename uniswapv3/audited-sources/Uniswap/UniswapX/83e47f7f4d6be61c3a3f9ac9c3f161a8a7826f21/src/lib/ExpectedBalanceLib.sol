@@ -64,9 +64,7 @@ library ExpectedBalanceLib {
                 if (!found) {
                     uint256 balance = output.token.balanceOf(output.recipient);
                     expectedBalances[nextOutputIdx] = ExpectedBalance({
-                        recipient: output.recipient,
-                        token: output.token,
-                        expectedBalance: balance + output.amount
+                        recipient: output.recipient, token: output.token, expectedBalance: balance + output.amount
                     });
                     unchecked {
                         nextOutputIdx++;

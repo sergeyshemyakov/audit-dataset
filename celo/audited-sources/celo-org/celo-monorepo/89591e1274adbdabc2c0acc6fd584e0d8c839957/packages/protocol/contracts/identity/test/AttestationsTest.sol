@@ -30,9 +30,12 @@ contract AttestationsTest is Attestations(true) {
     {
         require(attestationRequestFees[attestationRequestFeeToken] > 0, "Invalid attestationRequestFeeToken");
         require(
-            IERC20(attestationRequestFeeToken).transferFrom(
-                msg.sender, address(this), attestationRequestFees[attestationRequestFeeToken].mul(attestationsRequested)
-            ),
+            IERC20(attestationRequestFeeToken)
+                .transferFrom(
+                    msg.sender,
+                    address(this),
+                    attestationRequestFees[attestationRequestFeeToken].mul(attestationsRequested)
+                ),
             "Transfer of attestation request fees failed"
         );
 

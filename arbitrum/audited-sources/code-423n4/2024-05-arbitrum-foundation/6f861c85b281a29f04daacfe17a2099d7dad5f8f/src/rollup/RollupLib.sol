@@ -8,10 +8,8 @@ import "../bridge/ISequencerInbox.sol";
 import "../state/GlobalState.sol";
 
 import "../bridge/IBridge.sol";
-
 import "../bridge/IInboxBase.sol";
 import "../bridge/IOutbox.sol";
-
 import "../challengeV2/EdgeChallengeManager.sol";
 import "./Assertion.sol";
 import "./IRollupEventInbox.sol";

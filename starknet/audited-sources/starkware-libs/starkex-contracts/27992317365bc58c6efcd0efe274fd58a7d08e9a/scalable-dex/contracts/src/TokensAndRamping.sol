@@ -3,7 +3,6 @@ pragma solidity ^0.5.2;
 import "./components/ERC721Receiver.sol";
 import "./components/Freezable.sol";
 import "./components/KeyGetters.sol";
-
 import "./components/MainGovernance.sol";
 import "./components/Operator.sol";
 import "./components/Tokens.sol";
@@ -28,7 +27,11 @@ contract TokensAndRamping is
     Withdrawals,
     FullWithdrawals
 {
-    function initialize(bytes calldata /* data */ ) external {
+    function initialize(
+        bytes calldata /* data */
+    )
+        external
+    {
         revert("NOT_IMPLEMENTED");
     }
 

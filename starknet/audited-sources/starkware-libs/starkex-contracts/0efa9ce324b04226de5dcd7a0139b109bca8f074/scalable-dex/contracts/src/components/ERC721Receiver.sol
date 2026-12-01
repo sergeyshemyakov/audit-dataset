@@ -24,7 +24,11 @@ contract ERC721Receiver is IERC721Receiver {
         address, // from - The address which previously owned the token.
         uint256, // tokenId -  The NFT identifier which is being transferred.
         bytes memory // data - Additional data with no specified format.
-    ) external override returns (bytes4) {
+    )
+        external
+        override
+        returns (bytes4)
+    {
         return this.onERC721Received.selector;
     }
 }

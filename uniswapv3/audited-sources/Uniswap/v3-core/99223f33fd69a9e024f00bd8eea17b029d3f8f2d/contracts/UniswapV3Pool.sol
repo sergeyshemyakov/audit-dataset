@@ -6,7 +6,6 @@ import "./interfaces/IUniswapV3Pool.sol";
 import "./NoDelegateCall.sol";
 
 import "./libraries/LowGasSafeMath.sol";
-
 import "./libraries/Oracle.sol";
 import "./libraries/Position.sol";
 import "./libraries/SafeCast.sol";
@@ -16,7 +15,6 @@ import "./libraries/TickBitmap.sol";
 
 import "./libraries/FixedPoint128.sol";
 import "./libraries/FullMath.sol";
-
 import "./libraries/LiquidityMath.sol";
 import "./libraries/SqrtPriceMath.sol";
 import "./libraries/SwapMath.sol";
@@ -26,7 +24,6 @@ import "./libraries/TransferHelper.sol";
 import "./interfaces/IERC20Minimal.sol";
 import "./interfaces/IUniswapV3Factory.sol";
 import "./interfaces/IUniswapV3PoolDeployer.sol";
-
 import "./interfaces/callback/IUniswapV3FlashCallback.sol";
 import "./interfaces/callback/IUniswapV3MintCallback.sol";
 import "./interfaces/callback/IUniswapV3SwapCallback.sol";
@@ -76,7 +73,6 @@ contract UniswapV3Pool is IUniswapV3Pool, NoDelegateCall {
         bool unlocked;
     }
     /// @inheritdoc IUniswapV3PoolState
-
     Slot0 public override slot0;
 
     /// @inheritdoc IUniswapV3PoolState
@@ -90,7 +86,6 @@ contract UniswapV3Pool is IUniswapV3Pool, NoDelegateCall {
         uint128 token1;
     }
     /// @inheritdoc IUniswapV3PoolState
-
     ProtocolFees public override protocolFees;
 
     /// @inheritdoc IUniswapV3PoolState
@@ -352,10 +347,7 @@ contract UniswapV3Pool is IUniswapV3Pool, NoDelegateCall {
         require(amount > 0);
         (, int256 amount0Int, int256 amount1Int) = _modifyPosition(
             ModifyPositionParams({
-                owner: recipient,
-                tickLower: tickLower,
-                tickUpper: tickUpper,
-                liquidityDelta: int256(amount).toInt128()
+                owner: recipient, tickLower: tickLower, tickUpper: tickUpper, liquidityDelta: int256(amount).toInt128()
             })
         );
 
@@ -429,7 +421,7 @@ contract UniswapV3Pool is IUniswapV3Pool, NoDelegateCall {
 
         if (amount0 > 0 || amount1 > 0) {
             (position.tokensOwed0, position.tokensOwed1) =
-                (position.tokensOwed0 + uint128(amount0), position.tokensOwed1 + uint128(amount1));
+            (position.tokensOwed0 + uint128(amount0), position.tokensOwed1 + uint128(amount1));
         }
 
         emit Burn(msg.sender, tickLower, tickUpper, amount, amount0, amount1);
@@ -736,15 +728,15 @@ contract UniswapV3Pool is IUniswapV3Pool, NoDelegateCall {
 
         if (amount0 > 0) {
             if (amount0 == protocolFees.token0) {
-                amount0--;
-            } // ensure that the slot is not cleared, for gas savings
+                amount0--; // ensure that the slot is not cleared, for gas savings
+            }
             protocolFees.token0 -= amount0;
             TransferHelper.safeTransfer(token0, recipient, amount0);
         }
         if (amount1 > 0) {
             if (amount1 == protocolFees.token1) {
-                amount1--;
-            } // ensure that the slot is not cleared, for gas savings
+                amount1--; // ensure that the slot is not cleared, for gas savings
+            }
             protocolFees.token1 -= amount1;
             TransferHelper.safeTransfer(token1, recipient, amount1);
         }

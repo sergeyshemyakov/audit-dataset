@@ -5,7 +5,6 @@ pragma solidity ^0.8.20;
 
 import {IERC1155Receiver} from "../token/ERC1155/IERC1155Receiver.sol";
 import {IERC721Receiver} from "../token/ERC721/IERC721Receiver.sol";
-
 import {Address} from "../utils/Address.sol";
 import {Context} from "../utils/Context.sol";
 import {Nonces} from "../utils/Nonces.sol";
@@ -243,11 +242,7 @@ abstract contract Governor is Context, ERC165, EIP712, Nonces, IGovernor, IERC72
     /**
      * @dev Get the voting weight of `account` at a specific `timepoint`, for a vote as described by `params`.
      */
-    function _getVotes(address account, uint256 timepoint, bytes memory params)
-        internal
-        view
-        virtual
-        returns (uint256);
+    function _getVotes(address account, uint256 timepoint, bytes memory params) internal view virtual returns (uint256);
 
     /**
      * @dev Register a vote for `proposalId` by `account` with a given `support`, voting `weight` and voting `params`.
@@ -386,12 +381,20 @@ abstract contract Governor is Context, ERC165, EIP712, Nonces, IGovernor, IERC72
      * `ProposalQueued` event. Queuing a proposal should be done using {queue}.
      */
     function _queueOperations(
-        uint256, /*proposalId*/
-        address[] memory, /*targets*/
-        uint256[] memory, /*values*/
-        bytes[] memory, /*calldatas*/
+        uint256,
+        /*proposalId*/
+        address[] memory,
+        /*targets*/
+        uint256[] memory,
+        /*values*/
+        bytes[] memory,
+        /*calldatas*/
         bytes32 /*descriptionHash*/
-    ) internal virtual returns (uint48) {
+    )
+        internal
+        virtual
+        returns (uint48)
+    {
         return 0;
     }
 
@@ -442,7 +445,8 @@ abstract contract Governor is Context, ERC165, EIP712, Nonces, IGovernor, IERC72
      * true or emit the `ProposalExecuted` event. Executing a proposal should be done using {execute} or {_execute}.
      */
     function _executeOperations(
-        uint256, /* proposalId */
+        uint256,
+        /* proposalId */
         address[] memory targets,
         uint256[] memory values,
         bytes[] memory calldatas,

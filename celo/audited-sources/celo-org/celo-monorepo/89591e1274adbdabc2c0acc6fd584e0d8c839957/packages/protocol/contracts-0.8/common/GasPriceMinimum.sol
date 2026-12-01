@@ -4,13 +4,10 @@ pragma solidity >=0.8.7 <0.8.20;
 import "@openzeppelin/contracts8/access/Ownable.sol";
 
 import "../../contracts/common/CalledByVm.sol";
-
 import "../../contracts/common/FixidityLib.sol";
 import "../../contracts/common/Initializable.sol";
 import "../../contracts/common/interfaces/ICeloVersionedContract.sol";
-
 import "../../contracts/stability/interfaces/ISortedOracles.sol";
-
 import "./IsL2Check.sol";
 import "./UsingRegistry.sol";
 import "@openzeppelin/contracts8/utils/math/Math.sol";
@@ -110,6 +107,7 @@ contract GasPriceMinimum is ICeloVersionedContract, Ownable, Initializable, Usin
     function getGasPriceMinimum(address tokenAddress) external view onlyL1 returns (uint256) {
         return Math.max(_getGasPriceMinimum(tokenAddress), ABSOLUTE_MINIMAL_GAS_PRICE);
     }
+
     /**
      * @notice Returns the storage, major, minor, and patch version of the contract.
      * @return Storage version of the contract.
@@ -117,7 +115,6 @@ contract GasPriceMinimum is ICeloVersionedContract, Ownable, Initializable, Usin
      * @return Minor version of the contract.
      * @return Patch version of the contract.
      */
-
     function getVersionNumber() external pure returns (uint256, uint256, uint256, uint256) {
         return (1, 2, 1, 0);
     }
@@ -235,10 +232,7 @@ contract GasPriceMinimum is ICeloVersionedContract, Ownable, Initializable, Usin
      * @param _baseFeeOpCodeActivationBlock Block number where the baseFee opCode is activated
      * @dev Value is expected to be > 0.
      */
-    function _setBaseFeeOpCodeActivationBlock(uint256 _baseFeeOpCodeActivationBlock, bool allowZero)
-        private
-        onlyOwner
-    {
+    function _setBaseFeeOpCodeActivationBlock(uint256 _baseFeeOpCodeActivationBlock, bool allowZero) private onlyOwner {
         require(
             allowZero || _baseFeeOpCodeActivationBlock > 0, "baseFee opCode activation block must be greater than zero"
         );

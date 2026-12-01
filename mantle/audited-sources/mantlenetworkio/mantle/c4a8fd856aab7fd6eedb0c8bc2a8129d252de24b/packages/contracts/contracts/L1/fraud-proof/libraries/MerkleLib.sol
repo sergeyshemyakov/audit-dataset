@@ -435,8 +435,9 @@ library MerkleLib {
         bytes32[] memory update_elements,
         bytes32[] memory proof
     ) internal pure returns (bytes32, bytes32) {
-        (bytes32[] memory leafs, bytes32[] memory update_leafs) =
-            get_reversed_leafs_from_current_and_update_elements(elements, update_elements);
+        (bytes32[] memory leafs, bytes32[] memory update_leafs) = get_reversed_leafs_from_current_and_update_elements(
+            elements, update_elements
+        );
         return get_roots_from_leafs_and_multi_proof_update(leafs, update_leafs, proof);
     }
 
@@ -937,8 +938,9 @@ library MerkleLib {
         uint256 leaf_count,
         bool order
     ) internal pure {
-        combined_leafs[write_index] =
-            order ? hash_node(combined_leafs[read_index], value) : hash_node(value, combined_leafs[read_index]);
+        combined_leafs[write_index] = order
+            ? hash_node(combined_leafs[read_index], value)
+            : hash_node(value, combined_leafs[read_index]);
 
         combined_leafs[leaf_count + write_index] = order
             ? hash_node(combined_leafs[leaf_count + read_index], value)

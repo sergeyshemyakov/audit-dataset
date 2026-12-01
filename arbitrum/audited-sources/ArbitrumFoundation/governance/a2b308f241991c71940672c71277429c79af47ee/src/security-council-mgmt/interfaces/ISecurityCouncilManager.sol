@@ -116,10 +116,7 @@ interface ISecurityCouncilManager {
     /// @return The new members to be added to the councils
     /// @return The address of the contract that will be called by the l2 timelock
     /// @return The data that will be called from the l2 timelock
-    function getScheduleUpdateInnerData(uint256 nonce)
-        external
-        view
-        returns (address[] memory, address, bytes memory);
+    function getScheduleUpdateInnerData(uint256 nonce) external view returns (address[] memory, address, bytes memory);
     /// @notice Generate the salt used in the timelocks when scheduling an update
     /// @param _members The new members to be added
     /// @param nonce    The manager nonce to make the salt unique - current nonce can be found by calling updateNonce

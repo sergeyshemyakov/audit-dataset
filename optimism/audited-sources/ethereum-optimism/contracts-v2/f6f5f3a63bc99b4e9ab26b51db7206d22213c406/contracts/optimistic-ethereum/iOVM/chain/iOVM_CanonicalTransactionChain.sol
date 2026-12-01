@@ -9,11 +9,10 @@ import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
  * @title iOVM_CanonicalTransactionChain
  */
 interface iOVM_CanonicalTransactionChain {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event TransactionEnqueued(
         address _l1TxOrigin, address _target, uint256 _gasLimit, bytes _data, uint256 _queueIndex, uint256 _timestamp
     );
@@ -22,11 +21,10 @@ interface iOVM_CanonicalTransactionChain {
 
     event SequencerBatchAppended(uint256 _startingQueueIndex, uint256 _numQueueElements, uint256 _totalElements);
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct BatchContext {
         uint256 numSequencedTransactions;
         uint256 numSubsequentQueueTransactions;
@@ -34,11 +32,9 @@ interface iOVM_CanonicalTransactionChain {
         uint256 blockNumber;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Retrieves the total number of elements submitted.
@@ -81,11 +77,12 @@ interface iOVM_CanonicalTransactionChain {
      * .param _contexts Array of batch contexts.
      * .param _transactionDataFields Array of raw transaction data.
      */
-    function appendSequencerBatch()
+    function appendSequencerBatch(
         // uint40 _shouldStartAtBatch,
         // uint24 _totalElementsToAppend,
         // BatchContext[] _contexts,
         // bytes[] _transactionDataFields
+    )
         external;
 
     /**

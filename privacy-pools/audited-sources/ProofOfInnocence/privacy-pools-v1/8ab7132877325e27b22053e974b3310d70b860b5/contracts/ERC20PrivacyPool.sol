@@ -8,11 +8,11 @@ contract ERC20PrivacyPool is PrivacyPool {
     IERC20 public immutable token;
 
     /**
-     * @dev The constructor
-     * @param _verifier2 the address of SNARK verifier for 2 inputs
-     * @param _levels hight of the commitments merkle tree
-     * @param _hasher hasher address for the merkle tree
-     * @param _token token address for the pool
+     *   @dev The constructor
+     *   @param _verifier2 the address of SNARK verifier for 2 inputs
+     *   @param _levels hight of the commitments merkle tree
+     *   @param _hasher hasher address for the merkle tree
+     *   @param _token token address for the pool
      */
     constructor(IVerifier _verifier2, uint32 _levels, address _hasher, IERC20 _token, uint256 _maximumDepositAmount)
         PrivacyPool(_verifier2, _levels, _hasher, _maximumDepositAmount)

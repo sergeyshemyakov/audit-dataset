@@ -13,11 +13,9 @@ import {L2StandardERC20} from "../../standards/L2StandardERC20.sol";
  * unlike on Layer 1, Layer 2 accounts do not have a balance field.
  */
 contract BVM_MANTLE is L2StandardERC20 {
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
     // hardcode to mantle token mainnet address
     constructor()
         L2StandardERC20(

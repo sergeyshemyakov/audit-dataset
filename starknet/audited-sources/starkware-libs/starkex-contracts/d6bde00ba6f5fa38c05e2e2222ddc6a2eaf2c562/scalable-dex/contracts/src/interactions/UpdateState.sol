@@ -10,7 +10,7 @@ import "../libraries/LibErrors.sol";
 import "../public/PublicInputOffsets.sol";
 
 /**
- * The StarkEx contract tracks the state of the off-chain exchange service by storing Merkle roots
+ *   The StarkEx contract tracks the state of the off-chain exchange service by storing Merkle roots
  *   of the vault state (off-chain account state) and the order state (including fully executed and
  *   partially fulfilled orders).
  *

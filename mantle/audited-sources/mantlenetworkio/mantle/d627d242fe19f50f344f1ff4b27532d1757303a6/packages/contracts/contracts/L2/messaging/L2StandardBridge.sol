@@ -2,13 +2,11 @@
 pragma solidity ^0.8.9;
 
 /* Interface Imports */
-
 import {IL1ERC20Bridge} from "../../L1/messaging/IL1ERC20Bridge.sol";
 import {IL1StandardBridge} from "../../L1/messaging/IL1StandardBridge.sol";
 import {IL2ERC20Bridge} from "./IL2ERC20Bridge.sol";
 
 /* Library Imports */
-
 import {CrossDomainEnabled} from "../../libraries/bridge/CrossDomainEnabled.sol";
 import {Lib_PredeployAddresses} from "../../libraries/constants/Lib_PredeployAddresses.sol";
 import {ERC165Checker} from "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol";
@@ -26,18 +24,15 @@ import {IL2StandardERC20} from "../../standards/IL2StandardERC20.sol";
  * bridge to release L1 funds.
  */
 contract L2StandardBridge is IL2ERC20Bridge, CrossDomainEnabled {
-    /**
-     *
+    /********************************
      * External Contract References *
-     *
-     */
+     ********************************/
+
     address public l1TokenBridge;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _l2CrossDomainMessenger Cross-domain messenger used by this contract.
@@ -47,11 +42,9 @@ contract L2StandardBridge is IL2ERC20Bridge, CrossDomainEnabled {
         l1TokenBridge = _l1TokenBridge;
     }
 
-    /**
-     *
+    /***************
      * Withdrawing *
-     *
-     */
+     ***************/
 
     /**
      * @inheritdoc IL2ERC20Bridge
@@ -120,11 +113,9 @@ contract L2StandardBridge is IL2ERC20Bridge, CrossDomainEnabled {
         emit WithdrawalInitiated(l1Token, _l2Token, msg.sender, _to, _amount, _data);
     }
 
-    /**
-     *
+    /************************************
      * Cross-chain Function: Depositing *
-     *
-     */
+     ************************************/
 
     /**
      * @inheritdoc IL2ERC20Bridge

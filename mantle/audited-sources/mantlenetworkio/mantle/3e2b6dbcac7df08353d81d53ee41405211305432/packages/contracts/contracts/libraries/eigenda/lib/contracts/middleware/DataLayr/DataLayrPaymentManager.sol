@@ -5,7 +5,6 @@ import "../../interfaces/IDataLayrPaymentManager.sol";
 import "../../interfaces/IDataLayrServiceManager.sol";
 import "../../interfaces/IQuorumRegistry.sol";
 import "../../interfaces/IRepository.sol";
-
 import "../../libraries/DataStoreUtils.sol";
 import "../../middleware/PaymentManager.sol";
 import "../Repository.sol";
@@ -122,26 +121,20 @@ contract DataLayrPaymentManager is PaymentManager, IDataLayrPaymentManager, Init
 
             /*
              *  searchData.metadata.fee is the total fee for a datastore
-             *  This needs to be split up among operators, so we multiply 
+             *  This needs to be split up among operators, so we multiply
              *  the fee by operatorStake/totalStakesSigned to get the operator's
              *  share of the stake.  Then we multiply by quorumBips/MAX_BIPS to get
              *  the percentage of the operator's fee for that quorum
             */
             trueAmount = uint96(
-                (
-                    (
-                        (
-                            uint256(searchData.metadata.fee) * uint256(voteWeigher.quorumBips(0))
-                                * uint256(operatorStake.firstQuorumStake)
-                        ) / totalStakesSigned.signedStakeFirstQuorum
-                    )
-                        + (
-                            (
-                                uint256(searchData.metadata.fee) * uint256(voteWeigher.quorumBips(1))
-                                    * uint256(operatorStake.secondQuorumStake)
-                            ) / totalStakesSigned.signedStakeSecondQuorum
-                        )
-                ) / MAX_BIPS
+                (((uint256(searchData.metadata.fee)
+                                * uint256(voteWeigher.quorumBips(0))
+                                * uint256(operatorStake.firstQuorumStake))
+                            / totalStakesSigned.signedStakeFirstQuorum)
+                        + ((uint256(searchData.metadata.fee)
+                                * uint256(voteWeigher.quorumBips(1))
+                                * uint256(operatorStake.secondQuorumStake))
+                            / totalStakesSigned.signedStakeSecondQuorum)) / MAX_BIPS
             );
         } else {
             //either the operator must have been a non signer or the task was based off of stakes before the operator registered
@@ -156,16 +149,16 @@ contract DataLayrPaymentManager is PaymentManager, IDataLayrPaymentManager, Init
             //final entity is the entity calling this function, i.e., it is their turn to make the final response
             bool finalEntityCorrect = trueAmount != challenge.amount1;
             /*
-        * if status is OPERATOR_TURN_ONE_STEP, it is the operator's turn. This means the challenger was the one who set challenge.amount1 last.  
-        * If trueAmount != challenge.amount1, then the challenger is wrong (doesn't mean operator is right).
-        */
+            * if status is OPERATOR_TURN_ONE_STEP, it is the operator's turn. This means the challenger was the one who set challenge.amount1 last.
+            * If trueAmount != challenge.amount1, then the challenger is wrong (doesn't mean operator is right).
+            */
             if (challenge.status == ChallengeStatus.OPERATOR_TURN_ONE_STEP) {
                 _resolve(challenge, finalEntityCorrect ? challenge.operator : challenge.challenger);
             }
             /*
-        * if status is CHALLENGER_TURN_ONE_STEP, it is the challenger's turn. This means the operator was the one who set challenge.amount1 last.  
-        * If trueAmount != challenge.amount1, then the operator is wrong and the challenger is correct
-        */
+            * if status is CHALLENGER_TURN_ONE_STEP, it is the challenger's turn. This means the operator was the one who set challenge.amount1 last.
+            * If trueAmount != challenge.amount1, then the operator is wrong and the challenger is correct
+            */
             else if (challenge.status == ChallengeStatus.CHALLENGER_TURN_ONE_STEP) {
                 _resolve(challenge, finalEntityCorrect ? challenge.challenger : challenge.operator);
             } else {

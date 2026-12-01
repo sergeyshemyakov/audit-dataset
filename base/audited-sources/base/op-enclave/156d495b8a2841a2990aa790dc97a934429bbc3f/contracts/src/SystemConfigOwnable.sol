@@ -4,18 +4,15 @@ pragma solidity 0.8.15;
 // Contracts
 import {OwnableConfig} from "./OwnableConfig.sol";
 import {OwnerConfig} from "./OwnerConfig.sol";
-
 import {SystemConfig} from "@eth-optimism-bedrock/src/L1/SystemConfig.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
 // Libraries
-
 import {Constants} from "@eth-optimism-bedrock/src/libraries/Constants.sol";
 import {GasPayingToken, IGasToken} from "@eth-optimism-bedrock/src/libraries/GasPayingToken.sol";
 import {Storage} from "@eth-optimism-bedrock/src/libraries/Storage.sol";
 
 // Interfaces
-
 import {IOptimismPortal} from "@eth-optimism-bedrock/src/L1/interfaces/IOptimismPortal.sol";
 import {IResourceMetering} from "@eth-optimism-bedrock/src/L1/interfaces/IResourceMetering.sol";
 import {ISemver} from "@eth-optimism-bedrock/src/universal/interfaces/ISemver.sol";
@@ -301,12 +298,8 @@ contract SystemConfigOwnable is OwnableConfig, ISemver, IGasToken {
 
             // Set the gas paying token in storage and in the OptimismPortal.
             GasPayingToken.set({_token: _token, _decimals: GAS_PAYING_TOKEN_DECIMALS, _name: name, _symbol: symbol});
-            IOptimismPortal(payable(optimismPortal())).setGasPayingToken({
-                _token: _token,
-                _decimals: GAS_PAYING_TOKEN_DECIMALS,
-                _name: name,
-                _symbol: symbol
-            });
+            IOptimismPortal(payable(optimismPortal()))
+                .setGasPayingToken({_token: _token, _decimals: GAS_PAYING_TOKEN_DECIMALS, _name: name, _symbol: symbol});
         }
     }
 

@@ -6,8 +6,9 @@ import {_packValidationData} from "@account-abstraction/contracts/core/Helpers.s
 import {UserOperationLib} from "@account-abstraction/contracts/core/UserOperationLib.sol";
 import {IAccount} from "@account-abstraction/contracts/interfaces/IAccount.sol";
 import {PackedUserOperation} from "@account-abstraction/contracts/interfaces/PackedUserOperation.sol";
-import {CompatibilityFallbackHandler} from
-    "@safe-global/safe-contracts/contracts/handler/CompatibilityFallbackHandler.sol";
+import {
+    CompatibilityFallbackHandler
+} from "@safe-global/safe-contracts/contracts/handler/CompatibilityFallbackHandler.sol";
 import {HandlerContext} from "@safe-global/safe-contracts/contracts/handler/HandlerContext.sol";
 
 /**
@@ -242,11 +243,7 @@ contract Safe4337Module is IAccount, HandlerContext, CompatibilityFallbackHandle
      * @param threshold Signer threshold for the Safe account.
      * @return isValid True if length check passes, false otherwise.
      */
-    function _checkSignaturesLength(bytes calldata signatures, uint256 threshold)
-        internal
-        pure
-        returns (bool isValid)
-    {
+    function _checkSignaturesLength(bytes calldata signatures, uint256 threshold) internal pure returns (bool isValid) {
         uint256 maxLength = threshold * 0x41;
 
         // Make sure that `signatures` bytes are at least as long as the static part of the signatures for the specified

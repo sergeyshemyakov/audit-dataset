@@ -2,9 +2,7 @@
 pragma solidity ^0.8.22;
 
 import {Asn1Decode, Asn1Ptr, LibAsn1Ptr} from "./Asn1Decode.sol";
-
 import {ECDSA384Curve} from "./ECDSA384Curve.sol";
-
 import {ICertManager} from "./ICertManager.sol";
 import {LibBytes} from "./LibBytes.sol";
 import {Sha2Ext} from "./Sha2Ext.sol";
@@ -108,8 +106,9 @@ contract CertManager is ICertManager {
 
         _verifyCertSignature(certificate, tbsCertPtr, parent.pubKey);
 
-        cert =
-            VerifiedCert({ca: ca, notAfter: notAfter, maxPathLen: maxPathLen, subjectHash: subjectHash, pubKey: pubKey});
+        cert = VerifiedCert({
+            ca: ca, notAfter: notAfter, maxPathLen: maxPathLen, subjectHash: subjectHash, pubKey: pubKey
+        });
         _saveVerified(certHash, cert);
 
         return cert;
@@ -315,11 +314,7 @@ contract CertManager is ICertManager {
         }
         bytes memory pubKey = packed.slice(0x31, packed.length - 0x31);
         return VerifiedCert({
-            ca: ca != 0,
-            notAfter: notAfter,
-            maxPathLen: maxPathLen,
-            subjectHash: subjectHash,
-            pubKey: pubKey
+            ca: ca != 0, notAfter: notAfter, maxPathLen: maxPathLen, subjectHash: subjectHash, pubKey: pubKey
         });
     }
 }

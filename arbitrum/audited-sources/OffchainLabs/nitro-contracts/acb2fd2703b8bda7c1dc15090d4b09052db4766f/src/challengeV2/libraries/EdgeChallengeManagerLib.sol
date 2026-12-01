@@ -8,7 +8,6 @@ import "../../libraries/Constants.sol";
 import "../../osp/IOneStepProofEntry.sol";
 import "../../rollup/AssertionState.sol";
 import "./ChallengeEdgeLib.sol";
-
 import "./ChallengeErrors.sol";
 import "./MerkleTreeAccumulatorLib.sol";
 import "./UintUtilsLib.sol";

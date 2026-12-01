@@ -4,7 +4,6 @@
 pragma solidity ^0.8.20;
 
 import {IERC7674} from "../../../interfaces/draft-IERC7674.sol";
-
 import {SlotDerivation} from "../../../utils/SlotDerivation.sol";
 import {StorageSlot} from "../../../utils/StorageSlot.sol";
 import {Math} from "../../../utils/math/Math.sol";

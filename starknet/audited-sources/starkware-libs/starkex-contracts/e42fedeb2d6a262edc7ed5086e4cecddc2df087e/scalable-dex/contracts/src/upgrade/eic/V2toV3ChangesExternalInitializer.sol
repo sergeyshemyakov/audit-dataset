@@ -2,7 +2,6 @@
 pragma solidity ^0.6.11;
 
 import "../../interfaces/ExternalInitializer.sol";
-
 import "../../libraries/Common.sol";
 import "../../starkex/components/StarkExStorage.sol";
 

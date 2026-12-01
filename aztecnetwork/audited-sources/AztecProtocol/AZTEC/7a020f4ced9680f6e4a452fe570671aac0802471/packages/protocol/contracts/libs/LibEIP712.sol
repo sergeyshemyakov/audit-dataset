@@ -80,20 +80,21 @@ contract LibEIP712 {
             // load 'v' - we need it for a condition check
             let v := mload(add(_signature, 0x20))
 
-            result :=
+            result := and(
                 and(
-                    and(
-                        // validate signature length == 0x60 bytes
-                        eq(byteLength, 0x60),
-                        // validate v == 27 or v == 28
-                        or(eq(v, 27), eq(v, 28))
-                    ),
-                    // validate call to precompile succeeds
-                    staticcall(gas, 0x01, _signature, 0x80, _signature, 0x20)
-                )
+                    // validate signature length == 0x60 bytes
+                    eq(byteLength, 0x60),
+                    // validate v == 27 or v == 28
+                    or(eq(v, 27), eq(v, 28))
+                ),
+                // validate call to precompile succeeds
+                staticcall(gas, 0x01, _signature, 0x80, _signature, 0x20)
+            )
             // save the _signer only if the first word in _signature is not `_message` anymore
             switch eq(_message, mload(_signature))
-            case 0 { _signer := mload(_signature) }
+            case 0 {
+                _signer := mload(_signature)
+            }
             mstore(_signature, byteLength) // and put the byte length back where it belongs
         }
         // wrap failure states in a single if test, so that happy path only has 1 conditional jump
@@ -103,3 +104,4 @@ contract LibEIP712 {
         }
     }
 }
+

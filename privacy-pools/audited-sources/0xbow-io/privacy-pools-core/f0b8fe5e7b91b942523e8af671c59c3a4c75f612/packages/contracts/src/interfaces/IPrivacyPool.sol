@@ -10,7 +10,7 @@ import {IState} from "interfaces/IState.sol";
  */
 interface IPrivacyPool is IState {
     /*///////////////////////////////////////////////////////////////
-                              STRUCTS
+                                STRUCTS
     //////////////////////////////////////////////////////////////*/
 
     /**
@@ -25,7 +25,7 @@ interface IPrivacyPool is IState {
     }
 
     /*///////////////////////////////////////////////////////////////
-                              EVENTS
+                                EVENTS
     //////////////////////////////////////////////////////////////*/
 
     /**
@@ -64,7 +64,7 @@ interface IPrivacyPool is IState {
     event PoolDied();
 
     /*///////////////////////////////////////////////////////////////
-                              ERRORS
+                                ERRORS
     //////////////////////////////////////////////////////////////*/
 
     /**
@@ -113,7 +113,7 @@ interface IPrivacyPool is IState {
     error OnlyOriginalDepositor();
 
     /*///////////////////////////////////////////////////////////////
-                              LOGIC
+                                LOGIC
     //////////////////////////////////////////////////////////////*/
 
     /**
@@ -157,7 +157,7 @@ interface IPrivacyPool is IState {
  */
 interface IPrivacyPoolSimple is IPrivacyPool {
     /*///////////////////////////////////////////////////////////////
-                              ERRORS
+                                ERRORS
     //////////////////////////////////////////////////////////////*/
 
     /**
@@ -177,7 +177,7 @@ interface IPrivacyPoolSimple is IPrivacyPool {
  */
 interface IPrivacyPoolComplex is IPrivacyPool {
     /*///////////////////////////////////////////////////////////////
-                              ERRORS
+                                ERRORS
     //////////////////////////////////////////////////////////////*/
 
     /**

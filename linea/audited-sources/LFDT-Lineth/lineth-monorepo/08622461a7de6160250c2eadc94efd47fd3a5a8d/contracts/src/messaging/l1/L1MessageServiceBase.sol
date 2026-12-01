@@ -3,9 +3,9 @@ pragma solidity ^0.8.33;
 
 import {RateLimiter} from "../../security/limiting/RateLimiter.sol";
 import {LineaRollupPauseManager} from "../../security/pausing/LineaRollupPauseManager.sol";
-
-import {TransientStorageReentrancyGuardUpgradeable} from
-    "../../security/reentrancy/TransientStorageReentrancyGuardUpgradeable.sol";
+import {
+    TransientStorageReentrancyGuardUpgradeable
+} from "../../security/reentrancy/TransientStorageReentrancyGuardUpgradeable.sol";
 import {IMessageService} from "../interfaces/IMessageService.sol";
 import {L1MessageManagerV1} from "./v1/L1MessageManagerV1.sol";
 

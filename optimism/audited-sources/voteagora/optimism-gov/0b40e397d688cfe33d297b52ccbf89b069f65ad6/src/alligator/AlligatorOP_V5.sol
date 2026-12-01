@@ -2,14 +2,11 @@
 pragma solidity 0.8.19;
 
 import {IAlligatorOPV5} from "../interfaces/IAlligatorOPV5.sol";
-
 import {IOptimismGovernor} from "../interfaces/IOptimismGovernor.sol";
 import {IRule} from "../interfaces/IRule.sol";
 import {AllowanceType, SubdelegationRules} from "../structs/RulesV3.sol";
 import {AlligatorProxy} from "./AlligatorProxy.sol";
-
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
-
 import {UUPSUpgradeable} from "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol";
 import {PausableUpgradeable} from "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol";
 import {IVotes} from "@openzeppelin/contracts/governance/utils/IVotes.sol";

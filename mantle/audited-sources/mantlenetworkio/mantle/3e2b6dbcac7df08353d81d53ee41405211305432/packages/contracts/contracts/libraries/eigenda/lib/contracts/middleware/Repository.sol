@@ -5,7 +5,6 @@ import "../interfaces/IEigenLayrDelegation.sol";
 import "../interfaces/IInvestmentManager.sol";
 import "../interfaces/IRegistry.sol";
 import "../interfaces/IRepository.sol";
-
 import "@openzeppelin-upgrades/contracts/proxy/utils/Initializable.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 

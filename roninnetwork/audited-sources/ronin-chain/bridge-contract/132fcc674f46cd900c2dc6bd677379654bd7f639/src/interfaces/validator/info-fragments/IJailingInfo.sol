@@ -42,8 +42,5 @@ interface IJailingInfo {
     /**
      * @dev Returns whether the incoming reward of the block producer is deprecated during a specific period.
      */
-    function checkMiningRewardDeprecatedAtPeriod(address _blockProducer, uint256 _period)
-        external
-        view
-        returns (bool);
+    function checkMiningRewardDeprecatedAtPeriod(address _blockProducer, uint256 _period) external view returns (bool);
 }

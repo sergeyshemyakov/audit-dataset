@@ -7,10 +7,8 @@ import {L1CrossDomainMessenger} from "../L1/L1CrossDomainMessenger.sol";
 import {L2OutputOracle} from "../L1/L2OutputOracle.sol";
 import {L2CrossDomainMessenger} from "../L2/L2CrossDomainMessenger.sol";
 import {L2ToL1MessagePasser} from "../L2/L2ToL1MessagePasser.sol";
-
 import {Encoding} from "../libraries/Encoding.sol";
 import {Hashing} from "../libraries/Hashing.sol";
-
 import {Predeploys} from "../libraries/Predeploys.sol";
 import {Types} from "../libraries/Types.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";

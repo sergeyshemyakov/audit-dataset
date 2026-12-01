@@ -35,8 +35,8 @@ library BN254 {
     }
 
     /*
-    * @return The negation of p, i.e. p.plus(p.negate()) should be zero.
-    */
+     * @return The negation of p, i.e. p.plus(p.negate()) should be zero.
+     */
     function negate(G1Point memory p) internal pure returns (G1Point memory) {
         // The prime q in the base field F_q for G1
         if (p.X == 0 && p.Y == 0) {
@@ -47,8 +47,8 @@ library BN254 {
     }
 
     /*
-    * @return r the sum of two points of G1
-    */
+     * @return r the sum of two points of G1
+     */
     function plus(G1Point memory p1, G1Point memory p2) internal view returns (G1Point memory r) {
         uint256[4] memory input;
         input[0] = p1.X;
@@ -66,10 +66,10 @@ library BN254 {
     }
 
     /*
-    * @return r the product of a point on G1 and a scalar, i.e.
-    *         p == p.scalar_mul(1) and p.plus(p) == p.scalar_mul(2) for all
-    *         points p.
-    */
+     * @return r the product of a point on G1 and a scalar, i.e.
+     *         p == p.scalar_mul(1) and p.plus(p) == p.scalar_mul(2) for all
+     *         points p.
+     */
     function scalar_mul(G1Point memory p, uint256 s) internal view returns (G1Point memory r) {
         uint256[3] memory input;
         input[0] = p.X;
@@ -85,10 +85,10 @@ library BN254 {
     }
 
     /* @return The result of computing the pairing check
-    *         e(p1[0], p2[0]) *  .... * e(p1[n], p2[n]) == 1
-    *         For example,
-    *         pairing([P1(), P1().negate()], [P2(), P2()]) should return true.
-    */
+     *         e(p1[0], p2[0]) *  .... * e(p1[n], p2[n]) == 1
+     *         For example,
+     *         pairing([P1(), P1().negate()], [P2(), P2()]) should return true.
+     */
     function pairing(G1Point memory a1, G2Point memory a2, G1Point memory b1, G2Point memory b2)
         internal
         view

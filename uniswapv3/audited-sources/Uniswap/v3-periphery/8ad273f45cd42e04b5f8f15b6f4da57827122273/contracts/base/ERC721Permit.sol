@@ -7,7 +7,6 @@ import "@openzeppelin/contracts/utils/Address.sol";
 import "../interfaces/IERC721Permit.sol";
 import "../interfaces/external/IERC1271.sol";
 import "../libraries/ChainId.sol";
-
 import "./BlockTimestamp.sol";
 
 /// @title ERC721 with permit

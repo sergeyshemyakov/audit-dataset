@@ -5,7 +5,6 @@ import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 
 import "../common/Initializable.sol";
 import "../common/UsingRegistry.sol";
-
 import "../common/interfaces/ICeloVersionedContract.sol";
 import "./interfaces/IValidators.sol";
 
@@ -13,7 +12,6 @@ contract GovernanceSlasher is Ownable, Initializable, UsingRegistry, ICeloVersio
     using SafeMath for uint256;
     // Maps a slashed address to the amount to be slashed.
     // Note that there is no reward paid when slashing via governance.
-
     mapping(address => uint256) slashed;
     address internal slasherExecuter;
 

@@ -45,7 +45,15 @@ contract ERC20Mixer is Mixer {
 
     function _safeErc20TransferFrom(address _from, address _to, uint256 _amount) internal {
         (bool success, bytes memory data) =
-            token.call(abi.encodeWithSelector(0x23b872dd, /* transferFrom */ _from, _to, _amount));
+            token.call(
+                abi.encodeWithSelector(
+                    0x23b872dd,
+                    /* transferFrom */
+                    _from,
+                    _to,
+                    _amount
+                )
+            );
         require(success, "not enough allowed tokens");
 
         // if contract returns some data lets make sure that is `true` according to standard
@@ -57,7 +65,15 @@ contract ERC20Mixer is Mixer {
     }
 
     function _safeErc20Transfer(address _to, uint256 _amount) internal {
-        (bool success, bytes memory data) = token.call(abi.encodeWithSelector(0xa9059cbb, /* transfer */ _to, _amount));
+        (bool success, bytes memory data) =
+            token.call(
+                abi.encodeWithSelector(
+                    0xa9059cbb,
+                    /* transfer */
+                    _to,
+                    _amount
+                )
+            );
         require(success, "not enough tokens");
 
         // if contract returns some data lets make sure that is `true` according to standard

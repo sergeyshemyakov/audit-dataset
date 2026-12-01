@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 import {BasePostCheck} from "../../BasePostCheck.s.sol";
-
 import {IRuntimeConfig} from "@fdk/interfaces/configs/IRuntimeConfig.sol";
 import {LibProxy} from "@fdk/libraries/LibProxy.sol";
 import {DefaultNetwork} from "@fdk/utils/DefaultNetwork.sol";
@@ -12,14 +11,16 @@ import {
 } from "@ronin/contracts/extensions/TransparentUpgradeableProxyV2.sol";
 import {IBridgeManager} from "@ronin/contracts/interfaces/bridge/IBridgeManager.sol";
 import {console} from "forge-std/console.sol";
-
 import {IMainchainBridgeManager} from "script/interfaces/IMainchainBridgeManager.sol";
 import {IRoninBridgeManager} from "script/interfaces/IRoninBridgeManager.sol";
-
 import {LibArray} from "script/shared/libraries/LibArray.sol";
 import {LibCompanionNetwork} from "script/shared/libraries/LibCompanionNetwork.sol";
 import {
-    Ballot, GlobalProposal, LibProposal, Proposal, SignatureConsumer
+    Ballot,
+    GlobalProposal,
+    LibProposal,
+    Proposal,
+    SignatureConsumer
 } from "script/shared/libraries/LibProposal.sol";
 import {Contract, TContract} from "script/utils/Contract.sol";
 import {Network, TNetwork} from "script/utils/Network.sol";
@@ -56,9 +57,9 @@ abstract contract PostCheck_BridgeManager_Proposal is BasePostCheck {
         address[] memory targets = address(manager).toSingletonArray();
         uint256[] memory values = uint256(0).toSingletonArray();
         bytes[] memory calldatas = abi.encodeCall(
-            TransparentUpgradeableProxyV2.functionDelegateCall,
-            (abi.encodeCall(IBridgeManager.addBridgeOperators, (_voteWeights, _addingGovernors, _addingOperators)))
-        ).toSingletonArray();
+                TransparentUpgradeableProxyV2.functionDelegateCall,
+                (abi.encodeCall(IBridgeManager.addBridgeOperators, (_voteWeights, _addingGovernors, _addingOperators)))
+            ).toSingletonArray();
         uint256[] memory gasAmounts = uint256(1_000_000).toSingletonArray();
 
         uint256 roninChainId = block.chainid;
@@ -212,9 +213,11 @@ abstract contract PostCheck_BridgeManager_Proposal is BasePostCheck {
             targetOptions: targetOptions,
             values: uint256(0).toSingletonArray(),
             calldatas: abi.encodeCall(
-                TransparentUpgradeableProxyV2.functionDelegateCall,
-                (abi.encodeCall(IBridgeManager.addBridgeOperators, (_voteWeights, _addingGovernors, _addingOperators)))
-            ).toSingletonArray(),
+                    TransparentUpgradeableProxyV2.functionDelegateCall,
+                    (abi.encodeCall(
+                            IBridgeManager.addBridgeOperators, (_voteWeights, _addingGovernors, _addingOperators)
+                        ))
+                ).toSingletonArray(),
             gasAmounts: uint256(1_000_000).toSingletonArray(),
             nonce: manager.round(0) + 1
         });

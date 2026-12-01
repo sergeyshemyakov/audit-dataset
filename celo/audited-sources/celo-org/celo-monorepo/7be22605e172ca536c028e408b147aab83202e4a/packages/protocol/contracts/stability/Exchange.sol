@@ -4,7 +4,6 @@ import "../baklava/Freezable.sol";
 import "../common/FixidityLib.sol";
 import "../common/FractionUtil.sol";
 import "../common/Initializable.sol";
-
 import "../common/UsingRegistry.sol";
 import "./interfaces/IExchange.sol";
 import "./interfaces/IReserve.sol";
@@ -314,10 +313,10 @@ contract Exchange is IExchange, Initializable, Ownable, UsingRegistry, Reentranc
     }
 
     /*
-    * Checks conditions required for bucket updates.
-    * @return Whether or not buckets should be updated.
-    * TODO: check the oldest report isn't expired
-    */
+     * Checks conditions required for bucket updates.
+     * @return Whether or not buckets should be updated.
+     * TODO: check the oldest report isn't expired
+     */
     function shouldUpdateBuckets() private view returns (bool) {
         ISortedOracles sortedOracles = ISortedOracles(registry.getAddressForOrDie(SORTED_ORACLES_REGISTRY_ID));
         // solhint-disable-next-line not-rely-on-time

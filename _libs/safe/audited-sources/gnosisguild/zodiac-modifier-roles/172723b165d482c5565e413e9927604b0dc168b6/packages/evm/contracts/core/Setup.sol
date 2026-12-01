@@ -5,7 +5,6 @@
 pragma solidity >=0.8.17 <0.9.0;
 
 import "../common/AllowanceLoader.sol";
-
 import "./Storage.sol";
 import "./serialize/ConditionStorer.sol";
 
@@ -199,10 +198,7 @@ abstract contract Setup is RolesStorage {
     /// @param roleKey identifier of the role to be modified.
     /// @param selector 4 byte function selector.
     /// @param packedConditions Pre-packed condition buffer (use packConditions() or empty bytes for pass-through).
-    function allowFunctionGlobally(bytes32 roleKey, bytes4 selector, bytes memory packedConditions)
-        external
-        onlyOwner
-    {
+    function allowFunctionGlobally(bytes32 roleKey, bytes4 selector, bytes memory packedConditions) external onlyOwner {
         roles[roleKey].scopeConfig[_key(address(0), selector)] =
             ConditionStorer.store(_conditionsOrPass(packedConditions), ExecutionOptions.None);
 

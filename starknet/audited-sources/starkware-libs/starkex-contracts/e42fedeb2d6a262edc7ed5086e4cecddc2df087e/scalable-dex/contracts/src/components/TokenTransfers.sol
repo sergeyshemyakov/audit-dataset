@@ -5,7 +5,6 @@ import "../interfaces/MTokenAssetData.sol";
 import "../interfaces/MTokenQuantization.sol";
 import "../interfaces/MTokenTransfers.sol";
 import "../libraries/Common.sol";
-
 import "../tokens/ERC20/IERC20.sol";
 
 /*

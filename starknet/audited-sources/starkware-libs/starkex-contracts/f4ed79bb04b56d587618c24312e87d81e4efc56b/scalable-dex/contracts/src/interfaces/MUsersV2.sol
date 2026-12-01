@@ -7,5 +7,7 @@ abstract contract MUsersV2 {
         address ethKey,
         uint256 starkKey,
         bytes calldata signature
-    ) public virtual;
+    )
+        public
+        virtual;
 }

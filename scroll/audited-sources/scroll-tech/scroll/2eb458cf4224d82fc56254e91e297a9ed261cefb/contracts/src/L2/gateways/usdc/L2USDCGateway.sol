@@ -20,11 +20,9 @@ import {L2ERC20Gateway} from "../L2ERC20Gateway.sol";
 contract L2USDCGateway is OwnableUpgradeable, ScrollGatewayBase, L2ERC20Gateway {
     using SafeERC20Upgradeable for IERC20Upgradeable;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of L1 USDC address.
     address public immutable l1USDC;
@@ -32,20 +30,18 @@ contract L2USDCGateway is OwnableUpgradeable, ScrollGatewayBase, L2ERC20Gateway 
     /// @notice The address of L2 USDC address.
     address public immutable l2USDC;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     bool public depositPaused;
 
     bool public withdrawPaused;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _l1USDC, address _l2USDC) {
         _disableInitializers();
 
@@ -60,11 +56,9 @@ contract L2USDCGateway is OwnableUpgradeable, ScrollGatewayBase, L2ERC20Gateway 
         OwnableUpgradeable.__Ownable_init();
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function getL1ERC20Address(address) external view override returns (address) {
@@ -76,11 +70,9 @@ contract L2USDCGateway is OwnableUpgradeable, ScrollGatewayBase, L2ERC20Gateway 
         return l2USDC;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function finalizeDepositERC20(
@@ -103,11 +95,9 @@ contract L2USDCGateway is OwnableUpgradeable, ScrollGatewayBase, L2ERC20Gateway 
         emit FinalizeDepositERC20(_l1Token, _l2Token, _from, _to, _amount, _data);
     }
 
-    /**
-     *
+    /*******************************
      * Public Restricted Functions *
-     *
-     */
+     *******************************/
 
     /// @notice Change the deposit pause status of this contract.
     /// @param _paused The new status, `true` means paused and `false` means not paused.
@@ -121,11 +111,9 @@ contract L2USDCGateway is OwnableUpgradeable, ScrollGatewayBase, L2ERC20Gateway 
         withdrawPaused = _paused;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L2ERC20Gateway
     function _withdraw(address _token, address _to, uint256 _amount, bytes memory _data, uint256 _gasLimit)

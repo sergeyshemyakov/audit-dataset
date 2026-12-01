@@ -9,22 +9,19 @@ import {ScrollGatewayBase} from "./ScrollGatewayBase.sol";
 /// @title CCTPGatewayBase
 /// @notice The `CCTPGatewayBase` is a base contract for USDC gateways with CCTP supports.
 abstract contract CCTPGatewayBase is ScrollGatewayBase {
-    /**
-     *
+    /*********
      * Enums *
-     *
-     */
+     *********/
+
     enum CCTPMessageStatus {
         None,
         Pending,
         Relayed
     }
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of L1 USDC address.
     address public immutable l1USDC;
@@ -35,11 +32,9 @@ abstract contract CCTPGatewayBase is ScrollGatewayBase {
     /// @notice The destination domain for layer2.
     uint32 public immutable destinationDomain;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The address of TokenMessenger in local domain.
     address public cctpMessenger;
@@ -53,11 +48,10 @@ abstract contract CCTPGatewayBase is ScrollGatewayBase {
     /// @dev The storage slots for future usage.
     uint256[47] private __gap;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _l1USDC, address _l2USDC, uint32 _destinationDomain) {
         l1USDC = _l1USDC;
         l2USDC = _l2USDC;
@@ -69,11 +63,9 @@ abstract contract CCTPGatewayBase is ScrollGatewayBase {
         cctpTransmitter = _cctpTransmitter;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Claim USDC that has been cross chained.
     /// @param _nonce The nonce of the message from CCTP.

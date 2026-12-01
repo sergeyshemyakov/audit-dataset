@@ -220,10 +220,7 @@ contract SecurityCouncilNomineeElectionGovernor is
     /// @notice Allows the nomineeVetter to exclude a noncompliant nominee.
     /// @dev    Can be called only after a nomninee election proposal has "succeeded" (voting has ended) and before the nominee vetting period has ended.
     ///         Will revert if the provided account is not a nominee (had less than the required votes).
-    function excludeNominee(uint256 proposalId, address nominee)
-        external
-        onlyNomineeVetterInVettingPeriod(proposalId)
-    {
+    function excludeNominee(uint256 proposalId, address nominee) external onlyNomineeVetterInVettingPeriod(proposalId) {
         ElectionInfo storage election = _elections[proposalId];
         if (election.isExcluded[nominee]) {
             revert NomineeAlreadyExcluded(nominee);
@@ -243,10 +240,7 @@ contract SecurityCouncilNomineeElectionGovernor is
     ///         Will revert if the provided account is already a nominee
     ///         The Constitution must be followed adding nominees. For example this method can be used by the Foundation to add a
     ///         random member of the outgoing security council, if less than 6 members meet the threshold to become a nominee
-    function includeNominee(uint256 proposalId, address account)
-        external
-        onlyNomineeVetterInVettingPeriod(proposalId)
-    {
+    function includeNominee(uint256 proposalId, address account) external onlyNomineeVetterInVettingPeriod(proposalId) {
         if (isNominee(proposalId, account)) {
             revert NomineeAlreadyAdded(account);
         }
@@ -281,7 +275,11 @@ contract SecurityCouncilNomineeElectionGovernor is
         uint256[] memory, /* values */
         bytes[] memory callDatas,
         bytes32 /*descriptionHash*/
-    ) internal virtual override {
+    )
+        internal
+        virtual
+        override
+    {
         // we can only execute when the vetting deadline has passed
         uint256 vettingDeadline = proposalVettingDeadline(proposalId);
         if (block.number <= vettingDeadline) {

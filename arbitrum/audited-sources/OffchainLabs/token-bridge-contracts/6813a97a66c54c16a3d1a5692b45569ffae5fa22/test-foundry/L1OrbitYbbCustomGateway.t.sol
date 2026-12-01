@@ -7,11 +7,9 @@ import {ERC20PresetMinterPauser} from "@openzeppelin/contracts/token/ERC20/prese
 import {L1GatewayRouter} from "contracts/tokenbridge/ethereum/gateway/L1GatewayRouter.sol";
 import {L1OrbitCustomGateway} from "contracts/tokenbridge/ethereum/gateway/L1OrbitCustomGateway.sol";
 import {L1OrbitYbbCustomGateway} from "contracts/tokenbridge/ethereum/gateway/L1OrbitYbbCustomGateway.sol";
-
 import {IGatewayRouter} from "contracts/tokenbridge/libraries/gateway/IGatewayRouter.sol";
 import {MasterVault} from "contracts/tokenbridge/libraries/vault/MasterVault.sol";
 import {MasterVaultFactory} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
-
 import {ERC20InboxMock} from "contracts/tokenbridge/test/InboxMock.sol";
 import {TestERC20} from "contracts/tokenbridge/test/TestERC20.sol";
 import "forge-std/Test.sol";
@@ -96,9 +94,8 @@ contract L1OrbitYbbCustomGatewayTest is Test {
 
         vm.mockCall(address(token), abi.encodeWithSignature("isArbitrumEnabled()"), abi.encode(uint8(0xb1)));
         vm.prank(address(token));
-        L1OrbitCustomGateway(address(gateway)).registerTokenToL2(
-            l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(gateway))
+            .registerTokenToL2(l2Token, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee);
 
         assertEq(gateway.l1ToL2Token(address(token)), l2Token, "Invalid L2 token");
     }
@@ -113,9 +110,8 @@ contract L1OrbitYbbCustomGatewayTest is Test {
         nativeToken.approve(address(gateway), nativeTokenTotalFee);
 
         vm.prank(owner);
-        L1OrbitCustomGateway(address(gateway)).forceRegisterTokenToL2(
-            l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(gateway))
+            .forceRegisterTokenToL2(l1Tokens, l2Tokens, maxGas, gasPriceBid, maxSubmissionCost, nativeTokenTotalFee);
 
         assertEq(gateway.l1ToL2Token(l1Tokens[0]), l2Tokens[0], "Invalid L2 token");
     }
@@ -129,9 +125,8 @@ contract L1OrbitYbbCustomGatewayTest is Test {
 
         vm.mockCall(address(token), abi.encodeWithSignature("isArbitrumEnabled()"), abi.encode(uint8(0xb1)));
         vm.prank(address(token));
-        L1OrbitCustomGateway(address(gateway)).registerTokenToL2(
-            l2Token, maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress, nativeTokenTotalFee
-        );
+        L1OrbitCustomGateway(address(gateway))
+            .registerTokenToL2(l2Token, maxGas, gasPriceBid, maxSubmissionCost, creditBackAddress, nativeTokenTotalFee);
     }
 
     function _buildRouterEncodedData(bytes memory callHookData) internal view returns (bytes memory) {

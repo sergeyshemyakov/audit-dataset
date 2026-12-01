@@ -42,7 +42,6 @@ contract StarkVerifier is MemoryMap, MemoryAccessUtils, VerifierChannel, IStarkV
     */
     event LogBool(bool val);
     event LogDebug(uint256 val);
-
     address oodsContractAddress;
 
     function airSpecificInit(uint256[] memory publicInput)
@@ -252,7 +251,9 @@ contract StarkVerifier is MemoryMap, MemoryAccessUtils, VerifierChannel, IStarkV
                 mstore(add(p, 0x80), exponent) // Exponent.
                 mstore(add(p, 0xa0), modulus) // Modulus.
                 // Call modexp precompile.
-                if iszero(staticcall(gas, 0x05, p, 0xc0, p, 0x20)) { revert(0, 0) }
+                if iszero(staticcall(gas, 0x05, p, 0xc0, p, 0x20)) {
+                    revert(0, 0)
+                }
                 res := mload(p)
             }
 
@@ -325,9 +326,10 @@ contract StarkVerifier is MemoryMap, MemoryAccessUtils, VerifierChannel, IStarkV
 
                 // Copy query responses to proofData array.
                 // This array will be sent to the OODS contract.
-                for { let proofDataChunk_end := add(proofPtr, rowSize) } lt(proofPtr, proofDataChunk_end) {
-                    proofPtr := add(proofPtr, 0x20)
-                } {
+                for { let proofDataChunk_end := add(proofPtr, rowSize) } lt(proofPtr, proofDataChunk_end) { proofPtr := add(
+                    proofPtr,
+                    0x20
+                ) } {
                     mstore(proofDataPtr, mload(proofPtr))
                     proofDataPtr := add(proofDataPtr, 0x20)
                 }
@@ -392,8 +394,7 @@ contract StarkVerifier is MemoryMap, MemoryAccessUtils, VerifierChannel, IStarkV
                 staticcall(
                     not(0),
                     oodsAddress,
-                    ctx,
-                    /*sizeof(ctx)*/
+                    ctx, /*sizeof(ctx)*/
                     mul(add(mload(ctx), 1), 0x20),
                     friQueue,
                     returnDataSize

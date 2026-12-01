@@ -168,7 +168,9 @@ library RLPReader {
             out := mload(ptr)
 
             // Shift the bytes over to match the item size.
-            if lt(itemLength, 32) { out := div(out, exp(256, sub(32, itemLength))) }
+            if lt(itemLength, 32) {
+                out := div(out, exp(256, sub(32, itemLength)))
+            }
         }
 
         return out;
@@ -278,11 +280,9 @@ library RLPReader {
         return _copy(_in);
     }
 
-    /**
-     *
+    /*********************
      * Private Functions *
-     *
-     */
+     *********************/
 
     /**
      * @notice Decodes the length of an RLP item.

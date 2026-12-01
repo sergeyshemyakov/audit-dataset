@@ -3,7 +3,6 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {LibString} from "@solady/utils/LibString.sol";
-
 import {IStandardValidatorUtils} from "interfaces/L1/opcm/IStandardValidatorUtils.sol";
 import {
     DisputeGameConfig,
@@ -21,26 +20,22 @@ import {Features} from "src/libraries/Features.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IL1CrossDomainMessenger} from "interfaces/L1/IL1CrossDomainMessenger.sol";
 import {IL1ERC721Bridge} from "interfaces/L1/IL1ERC721Bridge.sol";
 import {IL1StandardBridge} from "interfaces/L1/IL1StandardBridge.sol";
 import {IOPContractsManagerStandardValidator} from "interfaces/L1/IOPContractsManagerStandardValidator.sol";
-
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IOPContractsManagerMigrationValidator} from "interfaces/L1/opcm/IOPContractsManagerMigrationValidator.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
-
 import {IBigStepper} from "interfaces/dispute/IBigStepper.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {IPermissionedDisputeGame} from "interfaces/dispute/IPermissionedDisputeGame.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
-
 import {IProxyAdminOwnedBase} from "interfaces/universal/IProxyAdminOwnedBase.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 
@@ -377,8 +372,9 @@ contract OPContractsManagerStandardValidator is ISemver {
         _errors = internalRequire(
             LibString.eq(getVersion(address(_bridge)), getVersion(l1ERC721BridgeImpl)), "L721B-10", _errors
         );
-        _errors =
-            internalRequire(getProxyImplementation(_admin, address(_bridge)) == l1ERC721BridgeImpl, "L721B-20", _errors);
+        _errors = internalRequire(
+            getProxyImplementation(_admin, address(_bridge)) == l1ERC721BridgeImpl, "L721B-20", _errors
+        );
 
         IL1CrossDomainMessenger _l1XDM = IL1CrossDomainMessenger(_sysCfg.l1CrossDomainMessenger());
         _errors = internalRequire(address(_bridge.OTHER_BRIDGE()) == Predeploys.L2_ERC721_BRIDGE, "L721B-30", _errors);
@@ -699,8 +695,7 @@ contract OPContractsManagerStandardValidator is ISemver {
         returns (SuperPermissionedDisputeGameImpls memory)
     {
         return SuperPermissionedDisputeGameImpls({
-            expectedGameImpl: superPermissionedDisputeGameImpl,
-            anchorStateRegistryImpl: anchorStateRegistryImpl
+            expectedGameImpl: superPermissionedDisputeGameImpl, anchorStateRegistryImpl: anchorStateRegistryImpl
         });
     }
 
@@ -711,8 +706,7 @@ contract OPContractsManagerStandardValidator is ISemver {
         returns (DisputeGameConfig memory)
     {
         return DisputeGameConfig({
-            l1PAOMultisig: expectedL1PAOMultisig(_overrides),
-            withdrawalDelaySeconds: withdrawalDelaySeconds
+            l1PAOMultisig: expectedL1PAOMultisig(_overrides), withdrawalDelaySeconds: withdrawalDelaySeconds
         });
     }
 
@@ -754,8 +748,7 @@ contract OPContractsManagerStandardValidator is ISemver {
             _input,
             _allowFailure,
             IOPContractsManagerStandardValidator.ValidationOverrides({
-                l1PAOMultisig: _overrides.l1PAOMultisig,
-                challenger: _overrides.challenger
+                l1PAOMultisig: _overrides.l1PAOMultisig, challenger: _overrides.challenger
             }),
             _buildSharedImplementations(),
             _buildSharedConfig()
@@ -783,9 +776,7 @@ contract OPContractsManagerStandardValidator is ISemver {
     /// @notice Builds the SharedConfig struct from this validator's state.
     function _buildSharedConfig() private view returns (IOPContractsManagerMigrationValidator.SharedConfig memory) {
         return IOPContractsManagerMigrationValidator.SharedConfig({
-            l1PAOMultisig: l1PAOMultisig,
-            challenger: challenger,
-            withdrawalDelaySeconds: withdrawalDelaySeconds
+            l1PAOMultisig: l1PAOMultisig, challenger: challenger, withdrawalDelaySeconds: withdrawalDelaySeconds
         });
     }
 

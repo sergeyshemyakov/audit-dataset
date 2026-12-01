@@ -275,15 +275,14 @@ contract PreimageOracle is IPreimageOracle, ISemver {
 
             // Verify the KZG proof by calling the point evaluation precompile. If the proof is invalid, the precompile
             // will revert.
-            success :=
-                staticcall(
-                    gas(), // forward all gas
-                    0x0A, // point evaluation precompile address
-                    ptr, // input ptr
-                    0xC0, // input size = 192 bytes
-                    0x00, // output ptr
-                    0x00 // output size
-                )
+            success := staticcall(
+                gas(), // forward all gas
+                0x0A, // point evaluation precompile address
+                ptr, // input ptr
+                0xC0, // input size = 192 bytes
+                0x00, // output ptr
+                0x00 // output size
+            )
             if iszero(success) {
                 // Store the "InvalidProof()" error selector.
                 mstore(0x00, 0x09bde339)
@@ -343,15 +342,14 @@ contract PreimageOracle is IPreimageOracle, ISemver {
             key := or(and(h, not(shl(248, 0xFF))), shl(248, 0x06))
 
             // Call the precompile to get the result.
-            res :=
-                staticcall(
-                    gas(), // forward all gas
-                    _precompile,
-                    add(20, ptr), // input ptr
-                    _input.length,
-                    0x0, // Unused as we don't copy anything
-                    0x00 // don't copy anything
-                )
+            res := staticcall(
+                gas(), // forward all gas
+                _precompile,
+                add(20, ptr), // input ptr
+                _input.length,
+                0x0, // Unused as we don't copy anything
+                0x00 // don't copy anything
+            )
 
             size := add(1, returndatasize())
             // revert if part offset >= size+8 (i.e. parts must be within bounds)
@@ -543,9 +541,8 @@ contract PreimageOracle is IPreimageOracle, ISemver {
         }
 
         // Update the proposal metadata to include the number of blocks processed and total bytes processed.
-        metaData = metaData.setBlocksProcessed(uint32(blocksProcessed)).setBytesProcessed(
-            uint32(_input.length + metaData.bytesProcessed())
-        );
+        metaData = metaData.setBlocksProcessed(uint32(blocksProcessed))
+            .setBytesProcessed(uint32(_input.length + metaData.bytesProcessed()));
         // If the proposal is being finalized, set the timestamp to the current block timestamp. This begins the
         // challenge period, which must be waited out before the proposal can be finalized.
         if (_finalize) {
@@ -586,12 +583,8 @@ contract PreimageOracle is IPreimageOracle, ISemver {
     ) external {
         // Verify that both leaves are present in the merkle tree.
         bytes32 root = getTreeRootLPP(_claimant, _uuid);
-        if (
-            !(
-                _verify(_preStateProof, root, _preState.index, _hashLeaf(_preState))
-                    && _verify(_postStateProof, root, _postState.index, _hashLeaf(_postState))
-            )
-        ) {
+        if (!(_verify(_preStateProof, root, _preState.index, _hashLeaf(_preState))
+                    && _verify(_postStateProof, root, _postState.index, _hashLeaf(_postState)))) {
             revert InvalidProof();
         }
 
@@ -680,12 +673,8 @@ contract PreimageOracle is IPreimageOracle, ISemver {
 
         // Verify that both leaves are present in the merkle tree.
         bytes32 root = getTreeRootLPP(_claimant, _uuid);
-        if (
-            !(
-                _verify(_preStateProof, root, _preState.index, _hashLeaf(_preState))
-                    && _verify(_postStateProof, root, _postState.index, _hashLeaf(_postState))
-            )
-        ) {
+        if (!(_verify(_preStateProof, root, _preState.index, _hashLeaf(_preState))
+                    && _verify(_postStateProof, root, _postState.index, _hashLeaf(_postState)))) {
             revert InvalidProof();
         }
 

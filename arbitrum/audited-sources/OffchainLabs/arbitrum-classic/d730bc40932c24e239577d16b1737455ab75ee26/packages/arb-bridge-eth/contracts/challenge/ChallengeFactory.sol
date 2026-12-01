@@ -46,18 +46,19 @@ contract ChallengeFactory is IChallengeFactory {
         IBridge _delayedBridge
     ) external override returns (address) {
         address clone = address(new BeaconProxy(address(beacon), ""));
-        IChallenge(clone).initializeChallenge(
-            executors,
-            _resultReceiver,
-            _executionHash,
-            _maxMessageCount,
-            _asserter,
-            _challenger,
-            _asserterTimeLeft,
-            _challengerTimeLeft,
-            _sequencerBridge,
-            _delayedBridge
-        );
+        IChallenge(clone)
+            .initializeChallenge(
+                executors,
+                _resultReceiver,
+                _executionHash,
+                _maxMessageCount,
+                _asserter,
+                _challenger,
+                _asserterTimeLeft,
+                _challengerTimeLeft,
+                _sequencerBridge,
+                _delayedBridge
+            );
         return address(clone);
     }
 }

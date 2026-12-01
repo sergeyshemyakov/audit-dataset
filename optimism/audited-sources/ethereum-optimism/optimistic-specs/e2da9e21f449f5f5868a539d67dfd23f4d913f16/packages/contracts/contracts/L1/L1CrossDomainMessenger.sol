@@ -12,22 +12,18 @@ import {Lib_PredeployAddresses} from "@eth-optimism/contracts/libraries/constant
  * This contract should be deployed behind an upgradable proxy
  */
 contract L1CrossDomainMessenger is CrossDomainMessenger {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /**
      * @notice Address of the OptimismPortal.
      */
     OptimismPortal public portal;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @notice Initialize the L1CrossDomainMessenger
@@ -42,11 +38,9 @@ contract L1CrossDomainMessenger is CrossDomainMessenger {
         _initialize(Lib_PredeployAddresses.L2_CROSS_DOMAIN_MESSENGER, blockedSystemAddresses);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Ensure that the L1CrossDomainMessenger can only be called

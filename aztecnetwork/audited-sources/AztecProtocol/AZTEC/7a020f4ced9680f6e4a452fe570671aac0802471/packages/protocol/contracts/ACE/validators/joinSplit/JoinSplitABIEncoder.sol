@@ -37,6 +37,7 @@ library JoinSplitABIEncoder {
      * 0x1e4:0x204    = offset in byte array to outputOwners
      * 0x204:0x224    = offset in byte array to metadata
      */
+
     function encodeAndExit(bytes32 domainHash) internal view {
         bytes32 typeHash = JOIN_SPLIT_SIGNATURE_TYPE_HASH;
         assembly {
@@ -118,8 +119,12 @@ library JoinSplitABIEncoder {
             // relative to 2^256, not to the order of the bn128 group
             let kPublic := calldataload(sub(add(notes, mul(calldataload(notes), 0xc0)), 0xa0))
             switch gt(kPublic, 10944121435919637611123202872628637544274182200208017171849102093287904247808)
-            case 1 { mstore(0x260, sub(kPublic, 0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001)) }
-            case 0 { mstore(0x260, kPublic) }
+            case 1 {
+                mstore(0x260, sub(kPublic, 0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000001))
+            }
+            case 0 {
+                mstore(0x260, kPublic)
+            }
 
             mstore(0x280, calldataload(0x144)) // store challenge
             let inputPtr := 0x2a0 // point to inputNotes
@@ -267,3 +272,4 @@ library JoinSplitABIEncoder {
         }
     }
 }
+

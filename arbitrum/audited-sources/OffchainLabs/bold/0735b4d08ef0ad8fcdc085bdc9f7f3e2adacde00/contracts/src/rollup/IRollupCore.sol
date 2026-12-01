@@ -5,10 +5,8 @@
 pragma solidity ^0.8.0;
 
 import "../bridge/IBridge.sol";
-
 import "../bridge/IInbox.sol";
 import "../bridge/IOutbox.sol";
-
 import "../challengeV2/EdgeChallengeManager.sol";
 import "./Assertion.sol";
 import "./IRollupEventInbox.sol";

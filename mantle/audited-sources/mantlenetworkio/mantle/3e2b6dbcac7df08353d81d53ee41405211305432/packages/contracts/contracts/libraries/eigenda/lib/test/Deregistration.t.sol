@@ -91,11 +91,11 @@ contract DeregistrationTests is DataLayrTestHelper {
         );
         _testDeregisterOperatorWithDataLayr(operatorIndex, pubkeyToRemoveAff, operatorListIndex, badEphemeralKey);
     }
+
     /**
      *   @notice Tests that deregistering an operator who has already
      *           been deregistered/was never registered reverts
      */
-
     function testDeregisteringAlreadyDeregisteredOperator(uint8 operatorIndex, uint256 ethAmount, uint256 eigenAmount)
         public
         fuzzedOperatorIndex(operatorIndex)

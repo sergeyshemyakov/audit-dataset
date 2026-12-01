@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 import {IERC721} from "@openzeppelin/contracts/token/ERC721/IERC721.sol";
-
 import {SuperchainConfig} from "src/L1/SuperchainConfig.sol";
 import {L2ERC721Bridge} from "src/L2/L2ERC721Bridge.sol";
 import {Constants} from "src/libraries/Constants.sol";
@@ -38,7 +37,9 @@ contract L1ERC721Bridge is ERC721Bridge, ISemver {
     /// @param _superchainConfig Contract of the SuperchainConfig contract on this network.
     function initialize(CrossDomainMessenger _messenger, SuperchainConfig _superchainConfig) public initializer {
         superchainConfig = _superchainConfig;
-        __ERC721Bridge_init({_messenger: _messenger, _otherBridge: StandardBridge(payable(Predeploys.L2_ERC721_BRIDGE))});
+        __ERC721Bridge_init({
+            _messenger: _messenger, _otherBridge: StandardBridge(payable(Predeploys.L2_ERC721_BRIDGE))
+        });
     }
 
     /// @inheritdoc ERC721Bridge

@@ -7,10 +7,10 @@ import "solmate/src/utils/SafeTransferLib.sol";
 
 contract ETHPrivacyPool is PrivacyPool {
     /**
-     * @dev The constructor
-     * @param _verifier2 the address of SNARK verifier for 2 inputs
-     * @param _levels hight of the commitments merkle tree
-     * @param _hasher hasher address for the merkle tree
+     *   @dev The constructor
+     *   @param _verifier2 the address of SNARK verifier for 2 inputs
+     *   @param _levels hight of the commitments merkle tree
+     *   @param _hasher hasher address for the merkle tree
      */
     constructor(IVerifier _verifier2, uint32 _levels, address _hasher, uint256 _maximumDepositAmount)
         PrivacyPool(_verifier2, _levels, _hasher, _maximumDepositAmount)

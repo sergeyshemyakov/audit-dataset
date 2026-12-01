@@ -40,10 +40,7 @@ library Integrity {
         _validatePluckAssignments(conditions, 0, 0);
     }
 
-    function _validatePackedWidths(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _validatePackedWidths(ConditionFlat[] memory conditions, uint256 index) private pure {
         if (conditions[index].compValue.length > MAX_COMP_VALUE_LENGTH) {
             revert IRolesError.UnsuitableCompValue(index);
         }
@@ -53,10 +50,7 @@ library Integrity {
             revert IRolesError.ConditionChildCountExceedsMax(index);
         }
 
-        if (
-            Topology.isInlined(conditions, index) &&
-            Topology.inlinedSize(conditions, index) > MAX_INLINED_SIZE
-        ) {
+        if (Topology.isInlined(conditions, index) && Topology.inlinedSize(conditions, index) > MAX_INLINED_SIZE) {
             revert IRolesError.ConditionInlinedSizeExceedsMax(index);
         }
     }
@@ -83,10 +77,7 @@ library Integrity {
         }
     }
 
-    function _validateOperator(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _validateOperator(ConditionFlat[] memory conditions, uint256 index) private pure {
         Operator op = conditions[index].operator;
 
         if (op == Operator.Pass) {
@@ -112,10 +103,8 @@ library Integrity {
         } else if (op == Operator.EqualTo) {
             _checkEqualTo(conditions, index);
         } else if (
-            op == Operator.GreaterThan ||
-            op == Operator.LessThan ||
-            op == Operator.SignedIntGreaterThan ||
-            op == Operator.SignedIntLessThan
+            op == Operator.GreaterThan || op == Operator.LessThan || op == Operator.SignedIntGreaterThan
+                || op == Operator.SignedIntLessThan
         ) {
             _checkComparison(conditions, index);
         } else if (op == Operator.Bitmask) {
@@ -144,23 +133,15 @@ library Integrity {
      *      Exception: Slice operator uses Static/Dynamic encoding but requires
      *      exactly one child (validated in _checkSlice).
      */
-    function _validateEncoding(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _validateEncoding(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         Encoding encoding = condition.paramType;
 
-        (, uint256 childCount, uint256 sChildCount) = _sChildBounds(
-            conditions,
-            index
-        );
+        (, uint256 childCount, uint256 sChildCount) = _sChildBounds(conditions, index);
 
         if (
-            (encoding == Encoding.Static ||
-                encoding == Encoding.Dynamic ||
-                encoding == Encoding.EtherValue) &&
-            (condition.operator != Operator.Slice)
+            (encoding == Encoding.Static || encoding == Encoding.Dynamic || encoding == Encoding.EtherValue)
+                && (condition.operator != Operator.Slice)
         ) {
             // Slice is a special case: uses Static/Dynamic but requires a child
             // Leaf types cannot have children
@@ -169,11 +150,7 @@ library Integrity {
             }
         }
 
-        if (
-            encoding == Encoding.AbiEncoded ||
-            encoding == Encoding.Tuple ||
-            encoding == Encoding.Array
-        ) {
+        if (encoding == Encoding.AbiEncoded || encoding == Encoding.Tuple || encoding == Encoding.Array) {
             // Container types must have structural children for type tree
             if (sChildCount == 0) {
                 revert IRolesError.UnsuitableChildCount(index);
@@ -183,10 +160,7 @@ library Integrity {
 
     // --- Operator Handlers ---
 
-    function _checkPass(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkPass(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         // Encoding: Any
         // CompValue: Must be empty
@@ -195,10 +169,7 @@ library Integrity {
         }
     }
 
-    function _checkLogic(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkLogic(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         // And/Or
         // ParamType: None
@@ -216,10 +187,7 @@ library Integrity {
         }
     }
 
-    function _checkEmpty(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkEmpty(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         // ParamType: None
         if (condition.paramType != Encoding.None) {
@@ -236,30 +204,19 @@ library Integrity {
         }
     }
 
-    function _checkMatches(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkMatches(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         Encoding encoding = condition.paramType;
         // ParamType: Tuple, Array, AbiEncoded
-        if (
-            encoding != Encoding.Tuple &&
-            encoding != Encoding.Array &&
-            encoding != Encoding.AbiEncoded
-        ) {
+        if (encoding != Encoding.Tuple && encoding != Encoding.Array && encoding != Encoding.AbiEncoded) {
             revert IRolesError.UnsuitableParameterType(index);
         }
 
         // CompValue Validation
         if (encoding == Encoding.AbiEncoded) {
-            uint16 leadingBytes = condition.compValue.length >= 2
-                ? uint16(bytes2(condition.compValue))
-                : 0;
-            bool valid = condition.compValue.length == 0 ||
-                condition.compValue.length == 2 ||
-                (condition.compValue.length == 2 + leadingBytes &&
-                    leadingBytes <= 32);
+            uint16 leadingBytes = condition.compValue.length >= 2 ? uint16(bytes2(condition.compValue)) : 0;
+            bool valid = condition.compValue.length == 0 || condition.compValue.length == 2
+                || (condition.compValue.length == 2 + leadingBytes && leadingBytes <= 32);
             if (!valid) {
                 revert IRolesError.UnsuitableCompValue(index);
             }
@@ -270,19 +227,13 @@ library Integrity {
         }
 
         // All children must be structural
-        (, uint256 childCount, uint256 sChildCount) = _sChildBounds(
-            conditions,
-            index
-        );
+        (, uint256 childCount, uint256 sChildCount) = _sChildBounds(conditions, index);
         if (sChildCount == 0 || childCount != sChildCount) {
             revert IRolesError.UnsuitableChildCount(index);
         }
     }
 
-    function _checkArrayIterator(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkArrayIterator(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         // ArraySome / ArrayEvery
         // ParamType: Array
@@ -294,19 +245,13 @@ library Integrity {
             revert IRolesError.UnsuitableCompValue(index);
         }
         // Children: Exactly 1 child
-        (, uint256 childCount, uint256 sChildCount) = _sChildBounds(
-            conditions,
-            index
-        );
+        (, uint256 childCount, uint256 sChildCount) = _sChildBounds(conditions, index);
         if (sChildCount != 1 || sChildCount != childCount) {
             revert IRolesError.UnsuitableChildCount(index);
         }
     }
 
-    function _checkArrayTail(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkArrayTail(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         // ArrayTailMatches
         // ParamType: Array
@@ -318,19 +263,13 @@ library Integrity {
             revert IRolesError.UnsuitableCompValue(index);
         }
         // Children: All children must be structural
-        (, uint256 childCount, uint256 sChildCount) = _sChildBounds(
-            conditions,
-            index
-        );
+        (, uint256 childCount, uint256 sChildCount) = _sChildBounds(conditions, index);
         if (sChildCount == 0 || childCount != sChildCount) {
             revert IRolesError.UnsuitableChildCount(index);
         }
     }
 
-    function _checkZipIterator(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkZipIterator(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         // ZipSome / ZipEvery
         // ParamType: None
@@ -343,11 +282,7 @@ library Integrity {
         }
 
         // Children: Exactly 1 child
-        (
-            uint256 childStart,
-            uint256 childCount,
-            uint256 sChildCount
-        ) = _sChildBounds(conditions, index);
+        (uint256 childStart, uint256 childCount, uint256 sChildCount) = _sChildBounds(conditions, index);
         if (sChildCount != 1 || sChildCount != childCount) {
             revert IRolesError.UnsuitableChildCount(index);
         }
@@ -363,10 +298,7 @@ library Integrity {
          * child would desync the two and read compValue out of bounds at
          * evaluation time.
          */
-        (, uint256 tupleChildCount, uint256 tupleSChildCount) = _sChildBounds(
-            conditions,
-            childStart
-        );
+        (, uint256 tupleChildCount, uint256 tupleSChildCount) = _sChildBounds(conditions, childStart);
         if (tupleChildCount != tupleSChildCount) {
             revert IRolesError.UnsuitableChildCount(childStart);
         }
@@ -390,13 +322,8 @@ library Integrity {
             }
             seen |= mask;
 
-            (bool found, uint256 pluckCondition) = _findPluck(
-                conditions,
-                pluckIndex
-            );
-            if (
-                !found || conditions[pluckCondition].paramType != Encoding.Array
-            ) {
+            (bool found, uint256 pluckCondition) = _findPluck(conditions, pluckIndex);
+            if (!found || conditions[pluckCondition].paramType != Encoding.Array) {
                 revert IRolesError.UnsuitableCompValue(index);
             }
         }
@@ -405,10 +332,7 @@ library Integrity {
         _validateNoPluckDescendant(conditions, childStart);
     }
 
-    function _checkSlice(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkSlice(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         Encoding encoding = condition.paramType;
         // ParamType: Static / Dynamic
@@ -424,10 +348,7 @@ library Integrity {
             revert IRolesError.UnsuitableCompValue(index);
         }
 
-        (uint256 childStart, uint256 childCount) = Topology.childBounds(
-            conditions,
-            index
-        );
+        (uint256 childStart, uint256 childCount) = Topology.childBounds(conditions, index);
         // Children: Exactly 1 child
         if (childCount != 1) {
             revert IRolesError.UnsuitableChildCount(index);
@@ -439,27 +360,17 @@ library Integrity {
         }
     }
 
-    function _checkPluck(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkPluck(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         Encoding encoding = condition.paramType;
         // ParamType: Static / EtherValue / Array
-        if (
-            encoding != Encoding.Static &&
-            encoding != Encoding.EtherValue &&
-            encoding != Encoding.Array
-        ) {
+        if (encoding != Encoding.Static && encoding != Encoding.EtherValue && encoding != Encoding.Array) {
             revert IRolesError.UnsuitableParameterType(index);
         }
         // CompValue: 1 byte holding the pluck slot index. The packed buffer
         // header stores `maxPluckCount = max(pluckIndex) + 1` in 8 bits, so
         // index 255 would overflow that field on pack. Capped at 254 here.
-        if (
-            condition.compValue.length != 1 ||
-            uint8(condition.compValue[0]) == 255
-        ) {
+        if (condition.compValue.length != 1 || uint8(condition.compValue[0]) == 255) {
             revert IRolesError.UnsuitableCompValue(index);
         }
 
@@ -471,20 +382,14 @@ library Integrity {
              * for location and size math - a non-structural child is
              * invisible to TypeTree yet breaks that traversal.
              */
-            (, uint256 childCount, uint256 sChildCount) = _sChildBounds(
-                conditions,
-                index
-            );
+            (, uint256 childCount, uint256 sChildCount) = _sChildBounds(conditions, index);
             if (childCount != sChildCount) {
                 revert IRolesError.UnsuitableChildCount(index);
             }
         }
     }
 
-    function _checkEqualToAvatar(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkEqualToAvatar(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         // ParamType: Static
         if (condition.paramType != Encoding.Static) {
@@ -496,10 +401,7 @@ library Integrity {
         }
     }
 
-    function _checkEqualTo(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkEqualTo(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         Encoding enc = condition.paramType;
         // ParamType: Static, Dynamic, Tuple, Array, EtherValue
@@ -514,18 +416,13 @@ library Integrity {
         }
 
         if (enc == Encoding.Dynamic) {
-            unsuitable =
-                condition.compValue.length < 64 ||
-                condition.compValue.length > MAX_COMP_VALUE_LENGTH;
+            unsuitable = condition.compValue.length < 64 || condition.compValue.length > MAX_COMP_VALUE_LENGTH;
         }
 
         if (enc == Encoding.Tuple || enc == Encoding.Array) {
-            uint256 minimumLength = Topology.isInlined(conditions, index)
-                ? 32
-                : 64;
-            unsuitable =
-                condition.compValue.length < minimumLength ||
-                condition.compValue.length > MAX_COMP_VALUE_LENGTH;
+            uint256 minimumLength = Topology.isInlined(conditions, index) ? 32 : 64;
+            unsuitable = condition.compValue.length < minimumLength
+                || condition.compValue.length > MAX_COMP_VALUE_LENGTH;
         }
 
         if (unsuitable) {
@@ -533,10 +430,7 @@ library Integrity {
         }
     }
 
-    function _checkComparison(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkComparison(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         Encoding encoding = condition.paramType;
         // ParamType: WordLike
@@ -549,10 +443,7 @@ library Integrity {
         }
     }
 
-    function _checkBitmask(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkBitmask(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         Encoding encoding = condition.paramType;
         // ParamType: Static / Dynamic
@@ -561,41 +452,29 @@ library Integrity {
         }
         // CompValue: 2 shift + 2N
         if (
-            condition.compValue.length < 4 ||
-            condition.compValue.length > MAX_COMP_VALUE_LENGTH ||
-            (condition.compValue.length - 2) % 2 != 0
+            condition.compValue.length < 4 || condition.compValue.length > MAX_COMP_VALUE_LENGTH
+                || (condition.compValue.length - 2) % 2 != 0
         ) {
             revert IRolesError.UnsuitableCompValue(index);
         }
     }
 
-    function _checkCustom(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkCustom(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         if (
-            condition.paramType != Encoding.Static &&
-            condition.paramType != Encoding.Dynamic &&
-            condition.paramType != Encoding.Tuple &&
-            condition.paramType != Encoding.Array &&
-            condition.paramType != Encoding.EtherValue
+            condition.paramType != Encoding.Static && condition.paramType != Encoding.Dynamic
+                && condition.paramType != Encoding.Tuple && condition.paramType != Encoding.Array
+                && condition.paramType != Encoding.EtherValue
         ) {
             revert IRolesError.UnsuitableParameterType(index);
         }
         // CompValue: 20 to 65535 bytes
-        if (
-            condition.compValue.length < 20 ||
-            condition.compValue.length > MAX_COMP_VALUE_LENGTH
-        ) {
+        if (condition.compValue.length < 20 || condition.compValue.length > MAX_COMP_VALUE_LENGTH) {
             revert IRolesError.UnsuitableCompValue(index);
         }
     }
 
-    function _checkWithinRatio(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkWithinRatio(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         // ParamType: None
         if (condition.paramType != Encoding.None) {
@@ -618,22 +497,15 @@ library Integrity {
                 revert IRolesError.UnsuitableCompValue(index);
             }
         }
-        if (
-            uint8(condition.compValue[1]) > 27 ||
-            uint8(condition.compValue[3]) > 27
-        ) {
+        if (uint8(condition.compValue[1]) > 27 || uint8(condition.compValue[3]) > 27) {
             revert IRolesError.AllowanceDecimalsExceedMax(index);
         }
 
         for (uint256 offset; offset <= 2; offset += 2) {
-            (bool found, uint256 pluckCondition) = _findPluck(
-                conditions,
-                uint8(condition.compValue[offset])
-            );
+            (bool found, uint256 pluckCondition) = _findPluck(conditions, uint8(condition.compValue[offset]));
             if (
-                found &&
-                conditions[pluckCondition].paramType != Encoding.Static &&
-                conditions[pluckCondition].paramType != Encoding.EtherValue
+                found && conditions[pluckCondition].paramType != Encoding.Static
+                    && conditions[pluckCondition].paramType != Encoding.EtherValue
             ) {
                 revert IRolesError.WithinRatioTargetNotStatic(index);
             }
@@ -659,10 +531,7 @@ library Integrity {
         }
     }
 
-    function _checkWithinAllowance(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkWithinAllowance(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         Encoding encoding = condition.paramType;
         // ParamType: WordLike
@@ -671,27 +540,21 @@ library Integrity {
         }
         // CompValue: 32, 34, or >= 54
         if (
-            condition.compValue.length > MAX_COMP_VALUE_LENGTH ||
-            (condition.compValue.length != 32 &&
-                condition.compValue.length != 34 &&
-                condition.compValue.length < 54)
+            condition.compValue.length > MAX_COMP_VALUE_LENGTH
+                || (condition.compValue.length != 32
+                    && condition.compValue.length != 34
+                    && condition.compValue.length < 54)
         ) {
             revert IRolesError.UnsuitableCompValue(index);
         }
         if (condition.compValue.length > 32) {
-            if (
-                uint8(condition.compValue[32]) > 27 ||
-                uint8(condition.compValue[33]) > 27
-            ) {
+            if (uint8(condition.compValue[32]) > 27 || uint8(condition.compValue[33]) > 27) {
                 revert IRolesError.AllowanceDecimalsExceedMax(index);
             }
         }
     }
 
-    function _checkCallWithinAllowance(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _checkCallWithinAllowance(ConditionFlat[] memory conditions, uint256 index) private pure {
         ConditionFlat memory condition = conditions[index];
         // ParamType: None
         if (condition.paramType != Encoding.None) {
@@ -708,33 +571,30 @@ library Integrity {
         }
     }
 
-    function _validateVariantTypes(
-        ConditionFlat[] memory conditions
-    ) private pure {
+    function _validateVariantTypes(ConditionFlat[] memory conditions) private pure {
         for (uint256 i = 0; i < conditions.length; ++i) {
-            bool isLogical = conditions[i].operator == Operator.And ||
-                conditions[i].operator == Operator.Or;
+            bool isLogical = conditions[i].operator == Operator.And || conditions[i].operator == Operator.Or;
             bool isArray = conditions[i].paramType == Encoding.Array;
             /*
              * Only Logical or Arrays hold variants
              */
-            if (!isLogical && !isArray) continue;
+            if (!isLogical && !isArray) {
+                continue;
+            }
 
-            (uint256 childStart, uint256 childCount) = Topology.childBounds(
-                conditions,
-                i
-            );
+            (uint256 childStart, uint256 childCount) = Topology.childBounds(conditions, i);
 
             Layout memory prev;
             for (uint256 j = 0; j < childCount; ++j) {
-                Layout memory next = TypeTree.resolve(
-                    conditions,
-                    childStart + j
-                );
+                Layout memory next = TypeTree.resolve(conditions, childStart + j);
 
-                if (TypeTree.hash(prev) == 0) prev = next;
+                if (TypeTree.hash(prev) == 0) {
+                    prev = next;
+                }
 
-                if (TypeTree.hash(next) == 0) continue;
+                if (TypeTree.hash(next) == 0) {
+                    continue;
+                }
 
                 if (!_isTypeCompatible(prev, next)) {
                     revert IRolesError.UnsuitableChildTypeTree(i);
@@ -743,29 +603,23 @@ library Integrity {
         }
     }
 
-    function _validatePluckZipTypes(
-        ConditionFlat[] memory conditions
-    ) private pure {
+    function _validatePluckZipTypes(ConditionFlat[] memory conditions) private pure {
         for (uint256 i = 0; i < conditions.length; ++i) {
             Operator op = conditions[i].operator;
-            if (op != Operator.ZipSome && op != Operator.ZipEvery) continue;
+            if (op != Operator.ZipSome && op != Operator.ZipEvery) {
+                continue;
+            }
 
-            (uint256 childStart, ) = Topology.childBounds(conditions, i);
+            (uint256 childStart,) = Topology.childBounds(conditions, i);
 
             Layout memory tuple = TypeTree.resolve(conditions, childStart);
 
             for (uint256 j = 0; j < tuple.children.length; ++j) {
-                (bool found, uint256 pluckCondition) = _findPluck(
-                    conditions,
-                    uint8(conditions[i].compValue[j])
-                );
+                (bool found, uint256 pluckCondition) = _findPluck(conditions, uint8(conditions[i].compValue[j]));
                 if (!found) {
                     revert IRolesError.UnsuitableCompValue(i);
                 }
-                Layout memory array = TypeTree.resolve(
-                    conditions,
-                    pluckCondition
-                );
+                Layout memory array = TypeTree.resolve(conditions, pluckCondition);
 
                 Layout memory arrayEntry = array.children[0];
                 Layout memory tupleField = tuple.children[j];
@@ -777,12 +631,12 @@ library Integrity {
         }
     }
 
-    function _validateUniquePluckDefinitions(
-        ConditionFlat[] memory conditions
-    ) private pure {
+    function _validateUniquePluckDefinitions(ConditionFlat[] memory conditions) private pure {
         uint256 defined;
         for (uint256 i; i < conditions.length; ++i) {
-            if (conditions[i].operator != Operator.Pluck) continue;
+            if (conditions[i].operator != Operator.Pluck) {
+                continue;
+            }
 
             uint8 pluckIndex = uint8(conditions[i].compValue[0]);
             uint256 mask = 1 << pluckIndex;
@@ -812,11 +666,11 @@ library Integrity {
      *      Children of Pass, Pluck, comparisons, and Custom only describe
      *      types and are never evaluated, so they are skipped.
      */
-    function _validatePluckAssignments(
-        ConditionFlat[] memory conditions,
-        uint256 index,
-        uint256 assigned
-    ) private pure returns (uint256) {
+    function _validatePluckAssignments(ConditionFlat[] memory conditions, uint256 index, uint256 assigned)
+        private
+        pure
+        returns (uint256)
+    {
         ConditionFlat memory condition = conditions[index];
 
         if (condition.operator == Operator.Pluck) {
@@ -827,93 +681,53 @@ library Integrity {
         if (condition.operator == Operator.WithinRatio) {
             uint8 referencePluckIndex = uint8(condition.compValue[0]);
             if ((assigned & (1 << referencePluckIndex)) == 0) {
-                revert IRolesError.PluckNotVisitedBeforeRef(
-                    index,
-                    referencePluckIndex
-                );
+                revert IRolesError.PluckNotVisitedBeforeRef(index, referencePluckIndex);
             }
 
             uint8 relativePluckIndex = uint8(condition.compValue[2]);
             if ((assigned & (1 << relativePluckIndex)) == 0) {
-                revert IRolesError.PluckNotVisitedBeforeRef(
-                    index,
-                    relativePluckIndex
-                );
+                revert IRolesError.PluckNotVisitedBeforeRef(index, relativePluckIndex);
             }
         }
 
-        if (
-            condition.operator == Operator.ZipSome ||
-            condition.operator == Operator.ZipEvery
-        ) {
+        if (condition.operator == Operator.ZipSome || condition.operator == Operator.ZipEvery) {
             for (uint256 k; k < condition.compValue.length; ++k) {
                 uint8 pluckIndex = uint8(condition.compValue[k]);
                 if ((assigned & (1 << pluckIndex)) == 0) {
-                    revert IRolesError.PluckNotVisitedBeforeRef(
-                        index,
-                        pluckIndex
-                    );
+                    revert IRolesError.PluckNotVisitedBeforeRef(index, pluckIndex);
                 }
             }
         }
 
         Operator op = condition.operator;
-        (uint256 childStart, uint256 childCount) = Topology.childBounds(
-            conditions,
-            index
-        );
+        (uint256 childStart, uint256 childCount) = Topology.childBounds(conditions, index);
 
         if (op == Operator.Or) {
             uint256 intersection;
             for (uint256 i; i < childCount; ++i) {
-                uint256 branchAssigned = _validatePluckAssignments(
-                    conditions,
-                    childStart + i,
-                    assigned
-                );
-                intersection = i == 0
-                    ? branchAssigned
-                    : intersection & branchAssigned;
+                uint256 branchAssigned = _validatePluckAssignments(conditions, childStart + i, assigned);
+                intersection = i == 0 ? branchAssigned : intersection & branchAssigned;
             }
             return intersection;
         }
 
         if (op == Operator.ArraySome || op == Operator.ArrayEvery) {
-            uint256 childAssigned = _validatePluckAssignments(
-                conditions,
-                childStart,
-                assigned
-            );
+            uint256 childAssigned = _validatePluckAssignments(conditions, childStart, assigned);
             return op == Operator.ArraySome ? childAssigned : assigned;
         }
 
         if (op == Operator.ZipSome || op == Operator.ZipEvery) {
-            (uint256 fieldStart, uint256 fieldCount) = Topology.childBounds(
-                conditions,
-                childStart
-            );
+            (uint256 fieldStart, uint256 fieldCount) = Topology.childBounds(conditions, childStart);
             uint256 fieldAssigned = assigned;
             for (uint256 i; i < fieldCount; ++i) {
-                fieldAssigned = _validatePluckAssignments(
-                    conditions,
-                    fieldStart + i,
-                    fieldAssigned
-                );
+                fieldAssigned = _validatePluckAssignments(conditions, fieldStart + i, fieldAssigned);
             }
             return op == Operator.ZipSome ? fieldAssigned : assigned;
         }
 
-        if (
-            op == Operator.And ||
-            op == Operator.Matches ||
-            op == Operator.ArrayTailMatches
-        ) {
+        if (op == Operator.And || op == Operator.Matches || op == Operator.ArrayTailMatches) {
             for (uint256 i; i < childCount; ++i) {
-                assigned = _validatePluckAssignments(
-                    conditions,
-                    childStart + i,
-                    assigned
-                );
+                assigned = _validatePluckAssignments(conditions, childStart + i, assigned);
             }
             return assigned;
         }
@@ -925,17 +739,11 @@ library Integrity {
         return assigned;
     }
 
-    function _validateNoPluckDescendant(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    ) private pure {
+    function _validateNoPluckDescendant(ConditionFlat[] memory conditions, uint256 index) private pure {
         if (conditions[index].operator == Operator.Pluck) {
             revert IRolesError.UnsupportedOperator(index);
         }
-        (uint256 childStart, uint256 childCount) = Topology.childBounds(
-            conditions,
-            index
-        );
+        (uint256 childStart, uint256 childCount) = Topology.childBounds(conditions, index);
         for (uint256 i = 0; i < childCount; ++i) {
             _validateNoPluckDescendant(conditions, childStart + i);
         }
@@ -943,11 +751,7 @@ library Integrity {
 
     /// @dev Validates an adapter blob at the given offset: blobLen(1) + adapter(20) + params(blobLen - 20).
     ///      blobLen must be 0 (no adapter) or >= 20. Returns the offset after the blob.
-    function _checkAdapterBlob(
-        bytes memory buffer,
-        uint256 offset,
-        uint256 index
-    ) private pure returns (uint256) {
+    function _checkAdapterBlob(bytes memory buffer, uint256 offset, uint256 index) private pure returns (uint256) {
         uint256 blobLen = uint8(buffer[offset]);
         if (blobLen != 0 && blobLen < 20) {
             revert IRolesError.UnsuitableCompValue(index);
@@ -959,10 +763,7 @@ library Integrity {
         return offset;
     }
 
-    function _sChildBounds(
-        ConditionFlat[] memory conditions,
-        uint256 index
-    )
+    function _sChildBounds(ConditionFlat[] memory conditions, uint256 index)
         private
         pure
         returns (uint256 childStart, uint256 childCount, uint256 sChildCount)
@@ -980,10 +781,7 @@ library Integrity {
      *         hash match, or type equivalence (both resolve to Dynamic or
      *         AbiEncoded).
      */
-    function _isTypeCompatible(
-        Layout memory a,
-        Layout memory b
-    ) private pure returns (bool) {
+    function _isTypeCompatible(Layout memory a, Layout memory b) private pure returns (bool) {
         bytes32 hashA = TypeTree.hash(a);
         assert(hashA != 0);
 
@@ -1000,15 +798,13 @@ library Integrity {
      * @notice Finds the conditions index of the Pluck condition with the given
      *         pluck index.
      */
-    function _findPluck(
-        ConditionFlat[] memory conditions,
-        uint8 pluckIndex
-    ) private pure returns (bool found, uint256 conditionIndex) {
+    function _findPluck(ConditionFlat[] memory conditions, uint8 pluckIndex)
+        private
+        pure
+        returns (bool found, uint256 conditionIndex)
+    {
         for (uint256 i = 0; i < conditions.length; ++i) {
-            if (
-                conditions[i].operator == Operator.Pluck &&
-                uint8(conditions[i].compValue[0]) == pluckIndex
-            ) {
+            if (conditions[i].operator == Operator.Pluck && uint8(conditions[i].compValue[0]) == pluckIndex) {
                 return (true, i);
             }
         }
@@ -1019,9 +815,7 @@ library Integrity {
          * None on a resolved type tree means a Variant placeholder. Such
          * fields equate to Dynamic
          */
-        return
-            layout.encoding == Encoding.Dynamic ||
-            layout.encoding == Encoding.AbiEncoded ||
-            layout.encoding == Encoding.None;
+        return layout.encoding == Encoding.Dynamic || layout.encoding == Encoding.AbiEncoded
+            || layout.encoding == Encoding.None;
     }
 }

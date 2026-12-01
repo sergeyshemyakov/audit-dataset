@@ -3,9 +3,12 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {Clone} from "@solady/utils/Clone.sol";
-
 import {
-    AlreadyInitialized, BadAuth, BadExtraData, IncorrectBondAmount, UnknownChainId
+    AlreadyInitialized,
+    BadAuth,
+    BadExtraData,
+    IncorrectBondAmount,
+    UnknownChainId
 } from "src/dispute/lib/Errors.sol";
 import {Claim, GameStatus, GameType, Hash, Timestamp} from "src/dispute/lib/Types.sol";
 import {Encoding} from "src/libraries/Encoding.sol";

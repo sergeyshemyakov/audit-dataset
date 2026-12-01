@@ -7,27 +7,23 @@ pragma solidity ^0.8.9;
 // separate pull request.
 
 interface ICrossDomainMessenger {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event SentMessage(address indexed target, address sender, bytes message, uint256 messageNonce, uint256 gasLimit);
     event RelayedMessage(bytes32 indexed msgHash);
     event FailedRelayedMessage(bytes32 indexed msgHash);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     function xDomainMessageSender() external view returns (address);
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Sends a cross domain message to the target messenger.

@@ -16,7 +16,12 @@ contract ForcedActions is
     FullWithdrawals,
     StarkExForcedActionState
 {
-    function initialize(bytes calldata /* data */ ) external override {
+    function initialize(
+        bytes calldata /* data */
+    )
+        external
+        override
+    {
         revert("NOT_IMPLEMENTED");
     }
 

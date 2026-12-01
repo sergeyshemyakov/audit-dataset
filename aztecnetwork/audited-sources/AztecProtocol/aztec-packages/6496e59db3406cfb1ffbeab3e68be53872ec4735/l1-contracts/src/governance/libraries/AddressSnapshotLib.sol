@@ -209,11 +209,7 @@ library AddressSnapshotLib {
      *
      * @dev Note, the values returned from this function are in flux if the timestamp is in the future.
      */
-    function lengthAtTimestamp(SnapshottedAddressSet storage _self, uint32 _timestamp)
-        internal
-        view
-        returns (uint256)
-    {
+    function lengthAtTimestamp(SnapshottedAddressSet storage _self, uint32 _timestamp) internal view returns (uint256) {
         return _self.size.upperLookup(_timestamp);
     }
 

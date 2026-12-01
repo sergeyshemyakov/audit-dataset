@@ -2,7 +2,6 @@
 pragma solidity 0.8.23;
 
 import "openzeppelin/token/ERC20/utils/SafeERC20.sol";
-
 import "v3-core/contracts/interfaces/IUniswapV3Pool.sol";
 import "v3-core/contracts/interfaces/callback/IUniswapV3SwapCallback.sol";
 import "v3-core/contracts/libraries/SafeCast.sol";
@@ -51,21 +50,20 @@ contract UniswapFlashSwapExactOut is IUniswapV3SwapCallback, QuarkScript {
         allowCallback();
         bool zeroForOne = payload.tokenIn < payload.tokenOut;
         PoolAddress.PoolKey memory poolKey = PoolAddress.getPoolKey(payload.tokenIn, payload.tokenOut, payload.fee);
-        IUniswapV3Pool(PoolAddress.computeAddress(UniswapFactoryAddress.getAddress(), poolKey)).swap(
-            address(this),
-            zeroForOne,
-            -payload.amountOut.toInt256(),
-            payload.sqrtPriceLimitX96 == 0
-                ? (zeroForOne ? MIN_SQRT_RATIO + 1 : MAX_SQRT_RATIO - 1)
-                : payload.sqrtPriceLimitX96,
-            abi.encode(
-                FlashSwapExactOutInput({
-                    poolKey: poolKey,
-                    callContract: payload.callContract,
-                    callData: payload.callData
-                })
-            )
-        );
+        IUniswapV3Pool(PoolAddress.computeAddress(UniswapFactoryAddress.getAddress(), poolKey))
+            .swap(
+                address(this),
+                zeroForOne,
+                -payload.amountOut.toInt256(),
+                payload.sqrtPriceLimitX96 == 0
+                    ? (zeroForOne ? MIN_SQRT_RATIO + 1 : MAX_SQRT_RATIO - 1)
+                    : payload.sqrtPriceLimitX96,
+                abi.encode(
+                    FlashSwapExactOutInput({
+                        poolKey: poolKey, callContract: payload.callContract, callData: payload.callData
+                    })
+                )
+            );
     }
 
     /**

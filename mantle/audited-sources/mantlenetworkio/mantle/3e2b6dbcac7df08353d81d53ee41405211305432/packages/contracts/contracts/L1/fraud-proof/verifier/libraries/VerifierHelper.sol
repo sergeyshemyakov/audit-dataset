@@ -21,7 +21,6 @@ pragma solidity ^0.8.0;
 import "./BloomLib.sol";
 import "./EVMTypesLib.sol";
 import "./OneStepProof.sol";
-
 import "./Params.sol";
 import "./VerificationContext.sol";
 

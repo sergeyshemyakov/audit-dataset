@@ -18,8 +18,8 @@ library Pairing {
         uint256 X;
         uint256 Y;
     }
-    // Encoding of field elements is: X[0] * z + X[1]
 
+    // Encoding of field elements is: X[0] * z + X[1]
     struct G2Point {
         uint256[2] X;
         uint256[2] Y;
@@ -45,13 +45,13 @@ library Pairing {
         );
 
         /*
-        // Changed by Jordi point
-        return G2Point(
-            [10857046999023057135944570762232829481370756359578518086990519993285655852781,
-             11559732032986387107991004021392285783925812861821192530917403151452391805634],
-            [8495653923123431417604973247489272438418190587263600148770280649306958101930,
-             4082367875863433681332203403145435568316851327593401208105741076214120093531]
-        );
+                // Changed by Jordi point
+                return G2Point(
+                    [10857046999023057135944570762232829481370756359578518086990519993285655852781,
+                     11559732032986387107991004021392285783925812861821192530917403151452391805634],
+                    [8495653923123431417604973247489272438418190587263600148770280649306958101930,
+                     4082367875863433681332203403145435568316851327593401208105741076214120093531]
+                );
         */
     }
 
@@ -78,7 +78,9 @@ library Pairing {
             success := staticcall(sub(gas(), 2000), 6, input, 0xc0, r, 0x60)
             // Use "invalid" to make gas estimation work
             switch success
-            case 0 { invalid() }
+            case 0 {
+                invalid()
+            }
         }
         require(success, "pairing-add-failed");
     }
@@ -96,7 +98,9 @@ library Pairing {
             success := staticcall(sub(gas(), 2000), 7, input, 0x80, r, 0x60)
             // Use "invalid" to make gas estimation work
             switch success
-            case 0 { invalid() }
+            case 0 {
+                invalid()
+            }
         }
         require(success, "pairing-mul-failed");
     }
@@ -125,7 +129,9 @@ library Pairing {
             success := staticcall(sub(gas(), 2000), 8, add(input, 0x20), mul(inputSize, 0x20), out, 0x20)
             // Use "invalid" to make gas estimation work
             switch success
-            case 0 { invalid() }
+            case 0 {
+                invalid()
+            }
         }
         require(success, "pairing-opcode-failed");
         return out[0] != 0;
@@ -268,11 +274,9 @@ contract Verifier {
             vk_x = Pairing.addition(vk_x, Pairing.scalar_mul(vk.IC[i + 1], input[i]));
         }
         vk_x = Pairing.addition(vk_x, vk.IC[0]);
-        if (
-            !Pairing.pairingProd4(
+        if (!Pairing.pairingProd4(
                 Pairing.negate(proof.A), proof.B, vk.alfa1, vk.beta2, vk_x, vk.gamma2, proof.C, vk.delta2
-            )
-        ) {
+            )) {
             return 1;
         }
         return 0;

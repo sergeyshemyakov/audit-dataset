@@ -17,11 +17,9 @@ import {OVM_StateManager} from "./OVM_StateManager.sol";
  * Runtime target: EVM
  */
 contract OVM_StateManagerFactory is iOVM_StateManagerFactory {
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Creates a new OVM_StateManager

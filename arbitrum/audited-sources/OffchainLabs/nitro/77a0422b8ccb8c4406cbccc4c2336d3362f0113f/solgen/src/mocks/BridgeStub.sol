@@ -2,6 +2,7 @@
 // Copyright 2021, Offchain Labs, Inc. All rights reserved.
 // SPDX-License-Identifier: UNLICENSED
 //
+
 pragma solidity ^0.8.0;
 
 import "./InboxStub.sol";
@@ -86,7 +87,14 @@ contract BridgeStub is IBridge {
         }
     }
 
-    function setOutbox(address, /* outbox */ bool /* enabled*/ ) external pure override {
+    function setOutbox(
+        address, /* outbox */
+        bool /* enabled*/
+    )
+        external
+        pure
+        override
+    {
         revert("NOT_IMPLEMENTED");
     }
 

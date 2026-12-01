@@ -4,7 +4,6 @@ pragma solidity ^0.8.17;
 // Command implementations
 import {Dispatcher} from "./base/Dispatcher.sol";
 import {RouterParameters} from "./base/RouterImmutables.sol";
-
 import {IAggregateRouter} from "./interfaces/IAggregateRouter.sol";
 import {Commands} from "./libraries/Commands.sol";
 import {PaymentsImmutables, PaymentsParameters} from "./modules/PaymentsImmutables.sol";
@@ -19,11 +18,9 @@ contract AggregateRouter is IAggregateRouter, Dispatcher {
     }
 
     constructor(RouterParameters memory params)
-        KatanaImmutables(
-            KatanaParameters(
+        KatanaImmutables(KatanaParameters(
                 params.governance, params.v2Factory, params.v3Factory, params.pairInitCodeHash, params.poolInitCodeHash
-            )
-        )
+            ))
         PaymentsImmutables(PaymentsParameters(params.permit2, params.weth9))
     {}
 

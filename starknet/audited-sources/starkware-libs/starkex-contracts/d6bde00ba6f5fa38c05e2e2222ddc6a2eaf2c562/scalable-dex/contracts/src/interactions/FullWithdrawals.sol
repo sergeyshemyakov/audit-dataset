@@ -10,7 +10,7 @@ import "../libraries/LibConstants.sol";
 import "../libraries/LibErrors.sol";
 
 /**
- * At any point in time, a user may opt to perform a full withdrawal request for a given off-chain
+ *   At any point in time, a user may opt to perform a full withdrawal request for a given off-chain
  *   vault. Such a request is a different flow than the normal withdrawal flow
  *   (see :sol:mod:`Withdrawals`) in the following ways:
  *

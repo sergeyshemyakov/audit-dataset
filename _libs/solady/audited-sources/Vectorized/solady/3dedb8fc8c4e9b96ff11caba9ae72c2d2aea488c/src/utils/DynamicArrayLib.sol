@@ -357,7 +357,9 @@ library DynamicArrayLib {
                 // Extract `cap`, initializing it to zero if it is not a multiple of `prime`.
                 cap := mul(div(cap, prime), iszero(mod(cap, prime)))
                 // If `cap` is non-zero and the memory is contiguous, we can free it.
-                if lt(iszero(cap), eq(mload(0x40), add(arrData, add(0x20, cap)))) { mstore(0x40, sub(arrData, 0x20)) }
+                if lt(iszero(cap), eq(mload(0x40), add(arrData, add(0x20, cap)))) {
+                    mstore(0x40, sub(arrData, 0x20))
+                }
                 mstore(result, 0x60)
             }
         }

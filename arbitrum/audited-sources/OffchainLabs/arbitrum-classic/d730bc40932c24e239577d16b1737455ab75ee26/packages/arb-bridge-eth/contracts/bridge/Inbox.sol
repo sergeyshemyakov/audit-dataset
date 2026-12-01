@@ -201,14 +201,7 @@ contract Inbox is IInbox, WhitelistConsumer, Cloneable {
 
     /// @notice deposit eth from L1 to L2
     /// @dev this function should not be called inside contract constructors
-    function depositEth(uint256 maxSubmissionCost)
-        external
-        payable
-        virtual
-        override
-        onlyWhitelisted
-        returns (uint256)
-    {
+    function depositEth(uint256 maxSubmissionCost) external payable virtual override onlyWhitelisted returns (uint256) {
         require(!isCreateRetryablePaused, "CREATE_RETRYABLES_PAUSED");
         address sender = msg.sender;
         address destinationAddress = msg.sender;

@@ -13,11 +13,9 @@ import {Burner} from "./Burner.sol";
  * It is predeployed in the L2 state at address 0x4200000000000000000000000000000000000016.
  */
 contract Withdrawer {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /**
      * @notice Emitted any time a withdrawal is initiated.
@@ -40,11 +38,9 @@ contract Withdrawer {
     /// @notice Emitted when the balance of this contract is burned.
     event WithdrawerBalanceBurnt(uint256 indexed amount);
 
-    /**
-     *
+    /**********************
      * Contract Variables *
-     *
-     */
+     **********************/
 
     /// @notice A unique value hashed with each withdrawal.
     uint256 public nonce;
@@ -52,11 +48,9 @@ contract Withdrawer {
     /// @notice A mapping listing withdrawals which have been initiated herein.
     mapping(bytes32 => bool) public withdrawals;
 
-    /**
-     *
+    /**********************
      * External Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Initiates a withdrawal to execute on L1.

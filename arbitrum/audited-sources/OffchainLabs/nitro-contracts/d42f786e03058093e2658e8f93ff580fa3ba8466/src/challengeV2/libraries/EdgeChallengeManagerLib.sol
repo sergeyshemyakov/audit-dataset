@@ -7,7 +7,6 @@ pragma solidity ^0.8.17;
 import "../../libraries/Constants.sol";
 import "../../osp/IOneStepProofEntry.sol";
 import "./ChallengeEdgeLib.sol";
-
 import "./ChallengeErrors.sol";
 import "./MerkleTreeAccumulatorLib.sol";
 import "./Structs.sol";

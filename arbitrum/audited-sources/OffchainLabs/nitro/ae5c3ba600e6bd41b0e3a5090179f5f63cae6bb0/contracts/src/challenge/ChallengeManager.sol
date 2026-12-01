@@ -7,7 +7,6 @@ pragma solidity ^0.8.0;
 import "../libraries/DelegateCallAware.sol";
 import "../osp/IOneStepProofEntry.sol";
 import "../state/GlobalState.sol";
-
 import "./ChallengeLib.sol";
 import "./IChallengeManager.sol";
 import "./IChallengeResultReceiver.sol";
@@ -303,7 +302,12 @@ contract ChallengeManager is DelegateCallAware, IChallengeManager {
      * state. It is assumed that wherever this function is consumed, the turn is then adjusted for the opposite party
      * to timeout. This is done as a safety measure so challenges can only be resolved by timeouts during mainnet beta.
      */
-    function _currentWin(uint64 challengeIndex, ChallengeTerminationType /* reason */ ) private {
+    function _currentWin(
+        uint64 challengeIndex,
+        ChallengeTerminationType /* reason */
+    )
+        private
+    {
         ChallengeLib.Challenge storage challenge = challenges[challengeIndex];
         challenge.challengeStateHash = bytes32(0);
 

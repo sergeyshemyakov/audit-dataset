@@ -3,7 +3,6 @@ pragma solidity ^0.8.9;
 
 import "../contracts/investment/InvestmentManagerStorage.sol";
 import "./TestHelper.t.sol";
-
 import "./mocks/ServiceManagerMock.sol";
 import "./utils/DataStoreUtilsWrapper.sol";
 
@@ -18,49 +17,49 @@ contract InvestmentTests is TestHelper {
 
     // TODO: reimplement with queued withdrawals
     /*
-    ///@notice This test verifies that it is possible to withdraw WETH after depositing it
-    ///@param amountToDeposit The amount of WETH to try depositing
-    ///@param amountToWithdraw The amount of shares to try withdrawing
-    function testWethWithdrawal(uint96 amountToDeposit, uint96 amountToWithdraw) public {
-        // want to deposit at least 1 wei
-        cheats.assume(amountToDeposit > 0);
-        // want to withdraw at least 1 wei
-        cheats.assume(amountToWithdraw > 0);
-        // cannot withdraw more than we deposit
-        cheats.assume(amountToWithdraw <= amountToDeposit);
-        // hard-coded inputs
-        address sender = signers[0];
-        uint256 strategyIndex = 0;
-        _testDepositToStrategy(sender, amountToDeposit, weth, wethStrat);
-        _testWithdrawFromStrategy(sender, strategyIndex, amountToWithdraw, weth, wethStrat);
-    }
+        ///@notice This test verifies that it is possible to withdraw WETH after depositing it
+        ///@param amountToDeposit The amount of WETH to try depositing
+        ///@param amountToWithdraw The amount of shares to try withdrawing
+        function testWethWithdrawal(uint96 amountToDeposit, uint96 amountToWithdraw) public {
+            // want to deposit at least 1 wei
+            cheats.assume(amountToDeposit > 0);
+            // want to withdraw at least 1 wei
+            cheats.assume(amountToWithdraw > 0);
+            // cannot withdraw more than we deposit
+            cheats.assume(amountToWithdraw <= amountToDeposit);
+            // hard-coded inputs
+            address sender = signers[0];
+            uint256 strategyIndex = 0;
+            _testDepositToStrategy(sender, amountToDeposit, weth, wethStrat);
+            _testWithdrawFromStrategy(sender, strategyIndex, amountToWithdraw, weth, wethStrat);
+        }
     */
     // TODO: reimplement with queued withdrawals
     /*
-    /**
-     * @notice Verifies that a strategy gets removed from the dynamic array 'investorStrats' when the user no longer has any shares in the strategy
-     * @param amountToDeposit Fuzzed input for the amount deposited into the strategy, prior to withdrawing all shares
-     */
+        /**
+         * @notice Verifies that a strategy gets removed from the dynamic array 'investorStrats' when the user no longer has any shares in the strategy
+         * @param amountToDeposit Fuzzed input for the amount deposited into the strategy, prior to withdrawing all shares
+         */
     /*
-    function testRemovalOfStrategyOnWithdrawal(uint96 amountToDeposit) public {
-        // hard-coded inputs
-        IInvestmentStrategy _strat = wethStrat;
-        IERC20 underlyingToken = weth;
-        address sender = signers[0];
+        function testRemovalOfStrategyOnWithdrawal(uint96 amountToDeposit) public {
+            // hard-coded inputs
+            IInvestmentStrategy _strat = wethStrat;
+            IERC20 underlyingToken = weth;
+            address sender = signers[0];
 
-        _testDepositToStrategy(sender, amountToDeposit, underlyingToken, _strat);
-        uint256 investorStratsLengthBefore = investmentManager.investorStratsLength(sender);
-        uint256 investorSharesBefore = investmentManager.investorStratShares(sender, _strat);
-        _testWithdrawFromStrategy(sender, 0, investorSharesBefore, underlyingToken, _strat);
-        uint256 investorSharesAfter = investmentManager.investorStratShares(sender, _strat);
-        uint256 investorStratsLengthAfter = investmentManager.investorStratsLength(sender);
-        assertEq(investorSharesAfter, 0, "testRemovalOfStrategyOnWithdrawal: did not remove all shares!");
-        assertEq(
-            investorStratsLengthBefore - investorStratsLengthAfter,
-            1,
-            "testRemovalOfStrategyOnWithdrawal: strategy not removed from dynamic array when it should be"
-        );
-    }
+            _testDepositToStrategy(sender, amountToDeposit, underlyingToken, _strat);
+            uint256 investorStratsLengthBefore = investmentManager.investorStratsLength(sender);
+            uint256 investorSharesBefore = investmentManager.investorStratShares(sender, _strat);
+            _testWithdrawFromStrategy(sender, 0, investorSharesBefore, underlyingToken, _strat);
+            uint256 investorSharesAfter = investmentManager.investorStratShares(sender, _strat);
+            uint256 investorStratsLengthAfter = investmentManager.investorStratsLength(sender);
+            assertEq(investorSharesAfter, 0, "testRemovalOfStrategyOnWithdrawal: did not remove all shares!");
+            assertEq(
+                investorStratsLengthBefore - investorStratsLengthAfter,
+                1,
+                "testRemovalOfStrategyOnWithdrawal: strategy not removed from dynamic array when it should be"
+            );
+        }
     */
     /**
      * Testing queued withdrawals in the investment manager

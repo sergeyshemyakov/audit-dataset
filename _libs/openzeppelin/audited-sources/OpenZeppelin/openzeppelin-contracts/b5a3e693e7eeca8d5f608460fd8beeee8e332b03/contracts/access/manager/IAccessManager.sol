@@ -46,10 +46,7 @@ interface IAccessManager {
     error AccessManagerUnauthorizedCall(address caller, address target, bytes4 selector);
     error AccessManagerCannotCancel(address msgsender, address caller, address target, bytes4 selector);
 
-    function canCall(address caller, address target, bytes4 selector)
-        external
-        view
-        returns (bool allowed, uint32 delay);
+    function canCall(address caller, address target, bytes4 selector) external view returns (bool allowed, uint32 delay);
 
     function expiration() external returns (uint32);
 

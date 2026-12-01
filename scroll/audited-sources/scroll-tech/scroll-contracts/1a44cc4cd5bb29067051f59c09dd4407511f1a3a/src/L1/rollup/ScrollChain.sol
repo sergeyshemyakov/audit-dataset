@@ -24,11 +24,9 @@ import {SystemConfig} from "../system-contract/SystemConfig.sol";
 /// @title ScrollChain
 /// @notice This contract maintains data for the Scroll rollup.
 contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when the given account is not EOA account.
     error ErrorAccountIsNotEOA();
@@ -132,11 +130,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
     /// @dev Thrown when given batch is not committed before.
     error ErrorBatchNotCommitted();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @dev Address of the point evaluation precompile used for EIP-4844 blob verification.
     address internal constant POINT_EVALUATION_PRECOMPILE_ADDR = address(0x0A);
@@ -165,11 +161,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
     /// @notice The address of `SystemConfig`.
     address public immutable systemConfig;
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @param lastCommittedBatchIndex The index of the last committed batch.
     /// @param lastFinalizedBatchIndex The index of the last finalized batch.
@@ -186,11 +180,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         uint88 reserved;
     }
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The maximum number of transactions allowed in each chunk.
     uint256 public maxNumTxInChunk;
@@ -230,11 +222,10 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
 
     ScrollChainMiscData public miscData;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier OnlySequencer() {
         // @note In the decentralized mode, it should be only called by a list of validator.
         if (!isSequencer[_msgSender()]) {
@@ -257,11 +248,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Constructor for `ScrollChain` implementation contract.
     ///
@@ -336,11 +325,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         });
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IScrollChain
     function isBatchFinalized(uint256 _batchIndex) external view override returns (bool) {
@@ -357,11 +344,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         return _decodeBoolFromFlag(miscData.flags, ENFORCED_MODE_OFFSET);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Import layer 2 genesis block
     /// @param _batchHeader The header of the genesis batch.
@@ -605,11 +590,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         );
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Add an account to the sequencer list.
     /// @param _account The address of account to add.
@@ -679,11 +662,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         emit UpdateEnforcedBatchMode(false, miscData.lastCommittedBatchIndex);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Caller should make sure bit is smaller than 256.
     function _decodeBoolFromFlag(uint256 flag, uint256 bit) internal pure returns (bool) {
@@ -1332,8 +1313,12 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
                 }
                 assembly {
                     switch isCalldata
-                    case 1 { bitmap := calldataload(bitmapPtr) }
-                    default { bitmap := mload(bitmapPtr) }
+                    case 1 {
+                        bitmap := calldataload(bitmapPtr)
+                    }
+                    default {
+                        bitmap := mload(bitmapPtr)
+                    }
                     bitmapPtr := add(bitmapPtr, 0x20)
                 }
                 IL1MessageQueueV1(messageQueueV1).popCrossDomainMessage(startIndex, _count, bitmap);

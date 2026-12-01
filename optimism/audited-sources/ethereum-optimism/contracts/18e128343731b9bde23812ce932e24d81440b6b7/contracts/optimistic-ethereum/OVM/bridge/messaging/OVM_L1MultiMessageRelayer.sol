@@ -3,7 +3,6 @@
 pragma solidity >0.5.0 <0.8.0;
 pragma experimental ABIEncoderV2;
 /* Interface Imports */
-
 import {iOVM_L1CrossDomainMessenger} from "../../../iOVM/bridge/messaging/iOVM_L1CrossDomainMessenger.sol";
 import {iOVM_L1MultiMessageRelayer} from "../../../iOVM/bridge/messaging/iOVM_L1MultiMessageRelayer.sol";
 
@@ -20,18 +19,15 @@ import {Lib_AddressResolver} from "../../../libraries/resolver/Lib_AddressResolv
  * Runtime target: EVM
  */
 contract OVM_L1MultiMessageRelayer is iOVM_L1MultiMessageRelayer, Lib_AddressResolver {
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
     constructor(address _libAddressManager) Lib_AddressResolver(_libAddressManager) {}
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier onlyBatchRelayer() {
         require(
             msg.sender == resolve("OVM_L2BatchMessageRelayer"),
@@ -40,11 +36,9 @@ contract OVM_L1MultiMessageRelayer is iOVM_L1MultiMessageRelayer, Lib_AddressRes
         _;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @notice Forwards multiple cross domain messages to the L1 Cross Domain Messenger for relaying

@@ -2,23 +2,19 @@
 pragma solidity ^0.8.23;
 
 import {IGeneralConfigExtended} from "./interfaces/IGeneralConfigExtended.sol";
-
 import {IPostCheck} from "./interfaces/IPostCheck.sol";
 import {ISharedArgument} from "./interfaces/ISharedArgument.sol";
 import {Contract, TContract} from "./utils/Contract.sol";
 import {Network, TNetwork} from "./utils/Network.sol";
 import {Utils} from "./utils/Utils.sol";
 import {BaseMigration} from "@fdk/BaseMigration.s.sol";
-
 import {DeployInfo, LibDeploy, ProxyInterface, UpgradeInfo} from "@fdk/libraries/LibDeploy.sol";
 import {LibProxy} from "@fdk/libraries/LibProxy.sol";
 import {DefaultNetwork} from "@fdk/utils/DefaultNetwork.sol";
-
 import {TransparentUpgradeableProxy} from "@ronin/contracts/extensions/TransparentUpgradeableProxyV2.sol";
 import {LibTokenInfo, TokenInfo, TokenStandard} from "@ronin/contracts/libraries/LibTokenInfo.sol";
 import {StdStyle} from "forge-std/StdStyle.sol";
 import {console} from "forge-std/console.sol";
-
 import {IRoninBridgeManager} from "script/interfaces/IRoninBridgeManager.sol";
 import {LibArray} from "script/shared/libraries/LibArray.sol";
 import {GlobalProposal, LibProposal, Proposal} from "script/shared/libraries/LibProposal.sol";
@@ -271,7 +267,11 @@ contract Migration is BaseMigration, Utils {
         uint256, /* callValue */
         bytes memory args,
         ProxyInterface /* proxyInterface */
-    ) public virtual override {
+    )
+        public
+        virtual
+        override
+    {
         if (
             !config.isPostChecking()
                 && logic.codehash == payable(proxy).getProxyImplementation({nullCheck: true}).codehash

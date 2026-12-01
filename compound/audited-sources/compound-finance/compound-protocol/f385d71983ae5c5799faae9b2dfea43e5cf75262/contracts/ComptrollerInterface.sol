@@ -8,15 +8,13 @@ interface ComptrollerInterface {
      */
     function isComptroller() external view returns (bool);
 
-    /**
-     * Assets You Are In **
-     */
+    /*** Assets You Are In ***/
+
     function enterMarkets(address[] calldata cTokens) external returns (uint256[] memory);
     function exitMarket(address cToken) external returns (uint256);
 
-    /**
-     * Policy Hooks **
-     */
+    /*** Policy Hooks ***/
+
     function mintAllowed(address cToken, address minter, uint256 mintAmount) external returns (uint256);
     function mintVerify(address cToken, address minter, uint256 mintAmount, uint256 mintTokens) external;
 
@@ -73,9 +71,8 @@ interface ComptrollerInterface {
         returns (uint256);
     function transferVerify(address cToken, address src, address dst, uint256 transferTokens) external;
 
-    /**
-     * Liquidity/Liquidation Calculations **
-     */
+    /*** Liquidity/Liquidation Calculations ***/
+
     function liquidateCalculateSeizeTokens(address cTokenBorrowed, address cTokenCollateral, uint256 repayAmount)
         external
         view

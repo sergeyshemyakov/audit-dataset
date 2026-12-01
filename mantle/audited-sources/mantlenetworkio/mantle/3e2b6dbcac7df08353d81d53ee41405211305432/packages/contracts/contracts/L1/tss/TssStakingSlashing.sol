@@ -22,7 +22,6 @@ contract TssStakingSlashing is Initializable, OwnableUpgradeable, ReentrancyGuar
     }
     // staking parameter settings
     // bit token contract address
-
     address public BitToken;
     // tss group contract address
     address public tssGroupContract;

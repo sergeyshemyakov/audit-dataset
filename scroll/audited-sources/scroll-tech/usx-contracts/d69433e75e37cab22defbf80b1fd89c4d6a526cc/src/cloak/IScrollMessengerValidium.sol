@@ -3,21 +3,17 @@
 pragma solidity 0.8.30;
 
 interface IScrollMessengerValidium {
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice The address of the xDomainMessageSender
     /// @return xDomainMessageSender The address of the xDomainMessageSender
     function xDomainMessageSender() external view returns (address);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Send cross chain message from L1 to L2 or L2 to L1.
     /// @param target The address of account who receive the message.

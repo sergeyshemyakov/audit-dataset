@@ -2,10 +2,8 @@
 pragma solidity 0.8.15;
 
 import {Script} from "forge-std/Script.sol";
-
 import {stdJson} from "forge-std/StdJson.sol";
 import {console2 as console} from "forge-std/console2.sol";
-
 import {Config, Fork, ForkUtils} from "scripts/libraries/Config.sol";
 import {Process} from "scripts/libraries/Process.sol";
 

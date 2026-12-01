@@ -4,7 +4,6 @@ pragma solidity >=0.8.4;
 
 import {IWETH} from "../../interfaces/IWETH.sol";
 import {IBorrowerOperations} from "../../interfaces/liquity/IBorrowerOperations.sol";
-
 import {ISortedTroves} from "../../interfaces/liquity/ISortedTroves.sol";
 import {ITroveManager} from "../../interfaces/liquity/ITroveManager.sol";
 import {IUniswapV3SwapCallback} from "../../interfaces/uniswapv3/callback/IUniswapV3SwapCallback.sol";
@@ -14,7 +13,6 @@ import {ErrorLib} from "../base/ErrorLib.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 import {IRollupProcessor} from "rollup-encoder/interfaces/IRollupProcessor.sol";
 import {AztecTypes} from "rollup-encoder/libraries/AztecTypes.sol";
@@ -308,13 +306,14 @@ contract TroveBridge is BridgeBase, ERC20, Ownable, IUniswapV3SwapCallback {
             BORROWER_OPERATIONS.adjustTrove(0, data.collToWithdraw, data.debtToRepay, false, upperHint, lowerHint);
 
             // Pay LUSD_USDC_POOL for the swap by passing it as a recipient to the next swap (WETH -> USDC)
-            IUniswapV3PoolActions(USDC_ETH_POOL).swap(
-                LUSD_USDC_POOL, // recipient
-                false, // zeroForOne
-                -_amount1Delta, // amount of USDC to pay to LUSD_USDC_POOL for the swap
-                SQRT_PRICE_LIMIT_X96,
-                ""
-            );
+            IUniswapV3PoolActions(USDC_ETH_POOL)
+                .swap(
+                    LUSD_USDC_POOL, // recipient
+                    false, // zeroForOne
+                    -_amount1Delta, // amount of USDC to pay to LUSD_USDC_POOL for the swap
+                    SQRT_PRICE_LIMIT_X96,
+                    ""
+                );
         } else if (msg.sender == USDC_ETH_POOL) {
             // Pay USDC_ETH_POOL for the USDC
             uint256 amountToPay = uint256(_amount1Delta);

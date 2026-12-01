@@ -243,7 +243,9 @@ abstract contract AbsRollupUserLogic is RollupCore, UUPSNotUpgradeable, IRollupU
         require(
             node1.challengeHash
                 == RollupLib.challengeRootHash(
-                    RollupLib.executionHash(machineStatuses, globalStates, numBlocks), proposedTimes[0], wasmModuleRoots[0]
+                    RollupLib.executionHash(machineStatuses, globalStates, numBlocks),
+                    proposedTimes[0],
+                    wasmModuleRoots[0]
                 ),
             "CHAL_HASH1"
         );
@@ -255,9 +257,9 @@ abstract contract AbsRollupUserLogic is RollupCore, UUPSNotUpgradeable, IRollupU
         );
 
         // Calculate upper limit for allowed node proposal time:
-        uint256 commonEndTime = getNodeStorage(node1.prevNum).firstChildBlock
-        // Dispute start: dispute timer for a node starts when its first child is created
-        + (node1.deadlineBlock - proposedTimes[0]) + extraChallengeTimeBlocks; // add dispute window to dispute start time
+        uint256 commonEndTime = getNodeStorage(node1.prevNum).firstChildBlock + 
+            // Dispute start: dispute timer for a node starts when its first child is created
+            (node1.deadlineBlock - proposedTimes[0]) + extraChallengeTimeBlocks; // add dispute window to dispute start time
         if (commonEndTime < proposedTimes[1]) {
             // The 2nd node was created too late; loses challenge automatically.
             completeChallengeImpl(stakers[0], stakers[1]);

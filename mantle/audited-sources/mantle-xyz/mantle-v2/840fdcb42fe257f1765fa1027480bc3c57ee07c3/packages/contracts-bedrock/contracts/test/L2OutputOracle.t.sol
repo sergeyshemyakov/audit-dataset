@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 import {L2OutputOracle} from "../L1/L2OutputOracle.sol";
-
 import {Types} from "../libraries/Types.sol";
 import {Proxy} from "../universal/Proxy.sol";
 import {L2OutputOracle_Initializer, NextImpl} from "./CommonTest.t.sol";
@@ -61,11 +60,9 @@ contract L2OutputOracleTest is L2OutputOracle_Initializer {
         });
     }
 
-    /**
-     *
+    /****************
      * Getter Tests *
-     *
-     */
+     ****************/
 
     // Test: latestBlockNumber() should return the correct value
     function test_latestBlockNumber_succeeds() external {
@@ -191,11 +188,9 @@ contract L2OutputOracleTest is L2OutputOracle_Initializer {
         assertEq(oracle.computeL2Timestamp(startingBlockNumber + 96024), startingTimestamp + l2BlockTime * 96024);
     }
 
-    /**
-     *
+    /*****************************
      * Propose Tests - Happy Path *
-     *
-     */
+     *****************************/
 
     // Test: proposeL2Output succeeds when given valid input, and no block hash and number are
     // specified.
@@ -231,11 +226,9 @@ contract L2OutputOracleTest is L2OutputOracle_Initializer {
         oracle.proposeL2Output(nonZeroHash, nextBlockNumber, prevL1BlockHash, prevL1BlockNumber);
     }
 
-    /**
-     *
+    /***************************
      * Propose Tests - Sad Path *
-     *
-     */
+     ***************************/
 
     // Test: proposeL2Output fails if called by a party that is not the proposer.
     function test_proposeL2Output_notProposer_reverts() external {
@@ -305,11 +298,10 @@ contract L2OutputOracleTest is L2OutputOracle_Initializer {
         oracle.proposeL2Output(nonZeroHash, nextBlockNumber, l1BlockHash, l1BlockNumber - 1);
     }
 
-    /**
-     *
+    /*****************************
      * Delete Tests - Happy Path *
-     *
-     */
+     *****************************/
+
     function test_deleteOutputs_singleOutput_succeeds() external {
         test_proposeL2Output_proposeAnotherOutput_succeeds();
         test_proposeL2Output_proposeAnotherOutput_succeeds();
@@ -360,11 +352,10 @@ contract L2OutputOracleTest is L2OutputOracle_Initializer {
         assertEq(newLatestOutput.timestamp, proposal.timestamp);
     }
 
-    /**
-     *
+    /***************************
      * Delete Tests - Sad Path *
-     *
-     */
+     ***************************/
+
     function test_deleteL2Outputs_ifNotChallenger_reverts() external {
         uint256 latestBlockNumber = oracle.latestBlockNumber();
 

@@ -22,11 +22,9 @@ import {SystemConfig} from "../system-contract/SystemConfig.sol";
 /// @title ScrollChain
 /// @notice This contract maintains data for the Scroll rollup.
 contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when the given account is not EOA account.
     error ErrorAccountIsNotEOA();
@@ -89,11 +87,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
     /// @dev This is checked so that indexers that need to decode calldata continue to work.
     error ErrorTopLevelCallRequired();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @dev offsets in miscData.flags
     uint256 private constant V1_MESSAGES_FINALIZED_OFFSET = 0;
@@ -114,11 +110,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
     /// @notice The address of `SystemConfig`.
     address public immutable systemConfig;
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @param lastCommittedBatchIndex The index of the last committed batch.
     /// @param lastFinalizedBatchIndex The index of the last finalized batch.
@@ -135,11 +129,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         uint88 reserved;
     }
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @dev The maximum number of transactions allowed in each chunk.
     /// @custom:deprecated This is no longer used.
@@ -184,11 +176,10 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
     /// @notice The misc data of ScrollChain.
     ScrollChainMiscData public miscData;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier OnlySequencer() {
         // @note In the decentralized mode, it should be only called by a list of validator.
         if (!isSequencer[_msgSender()]) {
@@ -219,11 +210,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Constructor for `ScrollChain` implementation contract.
     ///
@@ -296,11 +285,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         });
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IScrollChain
     function isBatchFinalized(uint256 _batchIndex) external view override returns (bool) {
@@ -317,11 +304,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         return _decodeBoolFromFlag(miscData.flags, ENFORCED_MODE_OFFSET);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Import layer 2 genesis block
     /// @param _batchHeader The header of the genesis batch.
@@ -478,11 +463,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         );
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Add an account to the sequencer list.
     /// @param _account The address of account to add.
@@ -543,11 +526,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         emit UpdateEnforcedBatchMode(false, miscData.lastCommittedBatchIndex);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Caller should make sure bit is smaller than 256.
     function _decodeBoolFromFlag(uint256 flag, uint256 bit) internal pure returns (bool) {

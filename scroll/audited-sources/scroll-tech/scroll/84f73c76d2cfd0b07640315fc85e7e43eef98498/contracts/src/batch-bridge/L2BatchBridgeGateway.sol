@@ -2,8 +2,9 @@
 
 pragma solidity =0.8.24;
 
-import {AccessControlEnumerableUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/access/AccessControlEnumerableUpgradeable.sol";
+import {
+    AccessControlEnumerableUpgradeable
+} from "@openzeppelin/contracts-upgradeable/access/AccessControlEnumerableUpgradeable.sol";
 import {IERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol";
 
 import {IL2ScrollMessenger} from "../L2/IL2ScrollMessenger.sol";
@@ -11,11 +12,9 @@ import {BatchBridgeCodec} from "./BatchBridgeCodec.sol";
 
 /// @title L2BatchBridgeGateway
 contract L2BatchBridgeGateway is AccessControlEnumerableUpgradeable {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when token mapping for ERC20 token is updated.
     /// @param l2Token The address of corresponding ERC20 token in layer 2.
@@ -42,11 +41,9 @@ contract L2BatchBridgeGateway is AccessControlEnumerableUpgradeable {
     /// @param amount The amount of token to distribute.
     event DistributeFailed(address indexed l2Token, uint256 indexed batchIndex, address receiver, uint256 amount);
 
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when caller is not `messenger`.
     error ErrorCallerNotMessenger();
@@ -66,11 +63,9 @@ contract L2BatchBridgeGateway is AccessControlEnumerableUpgradeable {
     /// @dev Thrown when distributing the same batch.
     error ErrorBatchDistributed();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The role for batch deposit keeper.
     bytes32 public constant KEEPER_ROLE = keccak256("KEEPER_ROLE");
@@ -84,11 +79,9 @@ contract L2BatchBridgeGateway is AccessControlEnumerableUpgradeable {
     /// @notice The address of corresponding `L2ScrollMessenger` contract.
     address public immutable messenger;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from l2 token address to l1 token address.
     mapping(address => address) public tokenMapping;
@@ -102,11 +95,10 @@ contract L2BatchBridgeGateway is AccessControlEnumerableUpgradeable {
     /// @notice Mapping from batch hash to the distribute status.
     mapping(bytes32 => bool) public isDistributed;
 
-    /**
-     *
+    /*************
      * Modifiers *
-     *
-     */
+     *************/
+
     modifier onlyMessenger() {
         if (_msgSender() != messenger) {
             revert ErrorCallerNotMessenger();
@@ -114,11 +106,9 @@ contract L2BatchBridgeGateway is AccessControlEnumerableUpgradeable {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @param _counterpart The address of `L1BatchBridgeGateway` contract in L1.
     /// @param _messenger The address of `L2ScrollMessenger` contract in L2.
@@ -139,11 +129,9 @@ contract L2BatchBridgeGateway is AccessControlEnumerableUpgradeable {
         _grantRole(DEFAULT_ADMIN_ROLE, _msgSender());
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Receive batch bridged ETH from `L2ScrollMessenger`.
     receive() external payable onlyMessenger {
@@ -178,11 +166,9 @@ contract L2BatchBridgeGateway is AccessControlEnumerableUpgradeable {
         emit FinalizeBatchDeposit(l1Token, l2Token, batchIndex);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Withdraw distribution failed tokens.
     /// @param token The address of token to withdraw.
@@ -228,11 +214,9 @@ contract L2BatchBridgeGateway is AccessControlEnumerableUpgradeable {
         emit BatchDistribute(l1Token, l2Token, batchIndex);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to transfer token, including ETH.
     /// @param token The address of token.

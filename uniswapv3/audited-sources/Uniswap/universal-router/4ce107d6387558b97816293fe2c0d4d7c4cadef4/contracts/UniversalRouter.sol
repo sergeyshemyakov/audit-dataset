@@ -4,7 +4,6 @@ pragma solidity ^0.8.24;
 // Command implementations
 import {Dispatcher} from "./base/Dispatcher.sol";
 import {RouterParameters} from "./base/RouterImmutables.sol";
-
 import {IUniversalRouter} from "./interfaces/IUniversalRouter.sol";
 import {Commands} from "./libraries/Commands.sol";
 import {MigratorImmutables, MigratorParameters} from "./modules/MigratorImmutables.sol";
@@ -21,9 +20,9 @@ contract UniversalRouter is IUniversalRouter, Dispatcher {
     }
 
     constructor(RouterParameters memory params)
-        UniswapImmutables(
-            UniswapParameters(params.v2Factory, params.v3Factory, params.pairInitCodeHash, params.poolInitCodeHash)
-        )
+        UniswapImmutables(UniswapParameters(
+                params.v2Factory, params.v3Factory, params.pairInitCodeHash, params.poolInitCodeHash
+            ))
         V4SwapRouter(params.v4PoolManager)
         PaymentsImmutables(PaymentsParameters(params.permit2, params.weth9))
         MigratorImmutables(MigratorParameters(params.v3NFTPositionManager, params.v4PositionManager))

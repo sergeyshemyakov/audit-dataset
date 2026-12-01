@@ -5,16 +5,13 @@
 pragma solidity ^0.8.0;
 
 import "./BridgeCreator.sol";
-
 import {DeployHelper} from "./DeployHelper.sol";
 import "./IRollupAdmin.sol";
 import "./RollupProxy.sol";
-
 import "@offchainlabs/upgrade-executor/src/IUpgradeExecutor.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
 import "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
-
 import {IERC20, SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
 contract RollupCreator is Ownable {
@@ -124,9 +121,10 @@ contract RollupCreator is Ownable {
             bridgeContracts.inbox,
             bridgeContracts.rollupEventInbox,
             bridgeContracts.outbox
-        ) = bridgeCreator.createBridge(
-            address(proxyAdmin), address(rollup), _nativeToken, config.sequencerInboxMaxTimeVariation
-        );
+        ) =
+            bridgeCreator.createBridge(
+                address(proxyAdmin), address(rollup), _nativeToken, config.sequencerInboxMaxTimeVariation
+            );
 
         IChallengeManager challengeManager = IChallengeManager(
             address(new TransparentUpgradeableProxy(address(challengeManagerTemplate), address(proxyAdmin), ""))

@@ -4,19 +4,14 @@ pragma solidity >=0.8.27;
 
 import {RollupStore} from "@aztec/core/interfaces/IRollup.sol";
 import {ValidatorSelectionStorage} from "@aztec/core/interfaces/IValidatorSelection.sol";
-
 import {Errors} from "@aztec/core/libraries/Errors.sol";
-
 import {Epoch, Slot, TimeLib, Timestamp} from "@aztec/core/libraries/TimeLib.sol";
 import {SampleLib} from "@aztec/core/libraries/crypto/SampleLib.sol";
 import {AttestationLib, CommitteeAttestations} from "@aztec/core/libraries/rollup/AttestationLib.sol";
 import {STFLib} from "@aztec/core/libraries/rollup/STFLib.sol";
 import {StakingLib} from "@aztec/core/libraries/rollup/StakingLib.sol";
-
 import {Signature, SignatureLib} from "@aztec/shared/libraries/SignatureLib.sol";
-
 import {SlotDerivation} from "@oz/utils/SlotDerivation.sol";
-
 import {TransientSlot} from "@oz/utils/TransientSlot.sol";
 import {ECDSA} from "@oz/utils/cryptography/ECDSA.sol";
 import {MessageHashUtils} from "@oz/utils/cryptography/MessageHashUtils.sol";

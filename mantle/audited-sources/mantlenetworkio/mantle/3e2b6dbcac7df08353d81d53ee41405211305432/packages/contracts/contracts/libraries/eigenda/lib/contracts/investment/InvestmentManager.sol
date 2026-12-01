@@ -10,7 +10,6 @@ import "@openzeppelin-upgrades/contracts/proxy/utils/Initializable.sol";
 import "@openzeppelin-upgrades/contracts/security/ReentrancyGuardUpgradeable.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
-
 import "forge-std/Test.sol";
 
 /**
@@ -278,11 +277,11 @@ contract InvestmentManager is
     }
 
     /*
-    * 
+    *
     * @notice The withdrawal flow is:
     * - Depositor starts a queued withdrawal, setting the receiver of the withdrawn funds as withdrawer
     * - Withdrawer then waits for the queued withdrawal tx to be included in the chain, and then sets the stakeInactiveAfter. This cannot
-    *   be set when starting the queued withdrawal, as it is there may be transactions the increase the tasks upon which the stake is active 
+    *   be set when starting the queued withdrawal, as it is there may be transactions the increase the tasks upon which the stake is active
     *   that get mined before the withdrawal.
     * - The withdrawer completes the queued withdrawal after the stake is inactive or a withdrawal fraud proof period has passed,
     *   whichever is longer. They specify whether they would like the withdrawal in shares or in tokens.
@@ -673,10 +672,8 @@ contract InvestmentManager is
             return false;
         }
 
-        return (
-            uint32(block.timestamp) >= queuedWithdrawals[withdrawalRoot].unlockTimestamp
-                || (queuedWithdrawal.delegatedAddress == address(0))
-        );
+        return (uint32(block.timestamp) >= queuedWithdrawals[withdrawalRoot].unlockTimestamp
+                || (queuedWithdrawal.delegatedAddress == address(0)));
     }
 
     /**
@@ -703,8 +700,7 @@ contract InvestmentManager is
 
     /// @notice Returns the keccak256 hash of `queuedWithdrawal`.
     function calculateWithdrawalRoot(QueuedWithdrawal memory queuedWithdrawal) public pure returns (bytes32) {
-        return (
-            keccak256(
+        return (keccak256(
                 abi.encode(
                     queuedWithdrawal.strategies,
                     queuedWithdrawal.tokens,
@@ -713,7 +709,6 @@ contract InvestmentManager is
                     queuedWithdrawal.withdrawerAndNonce,
                     queuedWithdrawal.delegatedAddress
                 )
-            )
-        );
+            ));
     }
 }

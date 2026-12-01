@@ -8,7 +8,7 @@ import "../../libraries/LibConstants.sol";
 import "../interfaces/MStarkExForcedActionState.sol";
 
 /**
- * At any point in time, a user may opt to perform a full withdrawal request for a given off-chain
+ *   At any point in time, a user may opt to perform a full withdrawal request for a given off-chain
  *   vault. Such a request is a different flow than the normal withdrawal flow
  *   (see :sol:mod:`Withdrawals`) in the following ways:
  *
@@ -33,6 +33,7 @@ import "../interfaces/MStarkExForcedActionState.sol";
  *   To avoid the potential attack of the exchange by a flood of full withdrawal requests, the rate of
  *   such requests must be limited. In the currently implementation, this is achieved by making the
  *   cost of the request exceed 1M gas.
+ *
  */
 abstract contract FullWithdrawals is StateRoot, LibConstants, MStarkExForcedActionState, MFreezable, MKeyGetters {
     event LogFullWithdrawalRequest(uint256 ownerKey, uint256 vaultId);

@@ -6,10 +6,8 @@ pragma solidity ^0.8.0;
 
 import "../challenge/IChallengeManager.sol";
 import "../libraries/DelegateCallAware.sol";
-
 import "../libraries/GasRefundEnabled.sol";
 import "../libraries/IGasRefunder.sol";
-
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import "@openzeppelin/contracts/utils/Address.sol";
 
@@ -78,10 +76,7 @@ contract ValidatorWallet is OwnableUpgradeable, DelegateCallAware, GasRefundEnab
     event AllowedExecutorDestinationsUpdated(address indexed destination, bool isSet);
 
     /// @notice updates the destination addresses which executors are allowed to call
-    function setAllowedExecutorDestinations(address[] calldata destinations, bool[] calldata isSet)
-        external
-        onlyOwner
-    {
+    function setAllowedExecutorDestinations(address[] calldata destinations, bool[] calldata isSet) external onlyOwner {
         if (destinations.length != isSet.length) {
             revert BadArrayLength(destinations.length, isSet.length);
         }

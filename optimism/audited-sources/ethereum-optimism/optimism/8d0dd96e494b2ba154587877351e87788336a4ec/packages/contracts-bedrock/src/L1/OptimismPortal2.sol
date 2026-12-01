@@ -7,11 +7,9 @@ import {ResourceMetering} from "src/L1/ResourceMetering.sol";
 
 // Libraries
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
-
 import {Claim, GameStatus, GameType, Timestamp} from "src/dispute/lib/Types.sol";
 import {Constants} from "src/libraries/Constants.sol";
 import {EOA} from "src/libraries/EOA.sol";
-
 import {Hashing} from "src/libraries/Hashing.sol";
 import {
     AlreadyFinalized,
@@ -38,11 +36,9 @@ import {AddressAliasHelper} from "src/vendor/AddressAliasHelper.sol";
 
 // Interfaces
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
@@ -365,11 +361,11 @@ contract OptimismPortal2 is Initializable, ResourceMetering, ISemver {
         // be relayed on L1.
         if (
             SecureMerkleTrie.verifyInclusionProof({
-                _key: abi.encode(storageKey),
-                _value: hex"01",
-                _proof: _withdrawalProof,
-                _root: _outputRootProof.messagePasserStorageRoot
-            }) == false
+                    _key: abi.encode(storageKey),
+                    _value: hex"01",
+                    _proof: _withdrawalProof,
+                    _root: _outputRootProof.messagePasserStorageRoot
+                }) == false
         ) {
             revert InvalidMerkleProof();
         }

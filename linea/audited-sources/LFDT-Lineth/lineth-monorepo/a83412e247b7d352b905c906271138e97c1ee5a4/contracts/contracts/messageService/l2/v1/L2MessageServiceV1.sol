@@ -4,7 +4,6 @@ pragma solidity 0.8.19;
 import {IGenericErrors} from "../../../interfaces/IGenericErrors.sol";
 import {IMessageService} from "../../../interfaces/IMessageService.sol";
 import {IL2MessageServiceV1} from "../../../interfaces/l2/IL2MessageServiceV1.sol";
-
 import {MessageHashing} from "../../lib/MessageHashing.sol";
 import {RateLimiter} from "../../lib/RateLimiter.sol";
 import {L2MessageManagerV1} from "./L2MessageManagerV1.sol";

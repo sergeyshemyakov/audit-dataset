@@ -146,53 +146,53 @@ contract TestHelper is EigenLayrDeployer {
 
     // TODO: reimplement with queued withdrawals
     /*
-    //checks that it is possible to withdraw from the given `stratToWithdrawFrom`
-    function _testWithdrawFromStrategy(
-        address sender,
-        uint256 strategyIndex,
-        uint256 amountSharesToWithdraw,
-        IERC20 underlyingToken,
-        IInvestmentStrategy stratToWithdrawFrom
-    )
-        internal
-    {
-        // fetch the length of `sender`'s dynamic `investorStrats` array
-        uint256 investorStratsLengthBefore = investmentManager.investorStratsLength(sender);
-        // fetch `sender`'s existing share amount
-        uint256 existingShares = investmentManager.investorStratShares(sender, stratToWithdrawFrom);
-        // fetch `sender`'s existing balance of `underlyingToken`
-        uint256 senderUnderlyingBalanceBefore = underlyingToken.balanceOf(sender);
+        //checks that it is possible to withdraw from the given `stratToWithdrawFrom`
+        function _testWithdrawFromStrategy(
+            address sender,
+            uint256 strategyIndex,
+            uint256 amountSharesToWithdraw,
+            IERC20 underlyingToken,
+            IInvestmentStrategy stratToWithdrawFrom
+        )
+            internal
+        {
+            // fetch the length of `sender`'s dynamic `investorStrats` array
+            uint256 investorStratsLengthBefore = investmentManager.investorStratsLength(sender);
+            // fetch `sender`'s existing share amount
+            uint256 existingShares = investmentManager.investorStratShares(sender, stratToWithdrawFrom);
+            // fetch `sender`'s existing balance of `underlyingToken`
+            uint256 senderUnderlyingBalanceBefore = underlyingToken.balanceOf(sender);
 
-        // sanity checks on `strategyIndex` input
-        if (strategyIndex >= investorStratsLengthBefore) {
-            emit log("_testWithdrawFromStrategy: attempting to withdraw from out-of-bounds index");
-            revert("_testWithdrawFromStrategy: attempting to withdraw from out-of-bounds index");
-        }
-        assertEq(address(stratToWithdrawFrom), address(investmentManager.investorStrats(sender, strategyIndex)));
+            // sanity checks on `strategyIndex` input
+            if (strategyIndex >= investorStratsLengthBefore) {
+                emit log("_testWithdrawFromStrategy: attempting to withdraw from out-of-bounds index");
+                revert("_testWithdrawFromStrategy: attempting to withdraw from out-of-bounds index");
+            }
+            assertEq(address(stratToWithdrawFrom), address(investmentManager.investorStrats(sender, strategyIndex)));
 
-        cheats.prank(sender);
-        //trying to withdraw more than the amountDeposited will fail, so we expect a revert and *short-circuit* if it happens
-        if (amountSharesToWithdraw > existingShares) {
-            cheats.expectRevert(bytes("InvestmentManager._removeShares: shareAmount too high"));
-            investmentManager.withdrawFromStrategy(
-                strategyIndex, stratToWithdrawFrom, underlyingToken, amountSharesToWithdraw
+            cheats.prank(sender);
+            //trying to withdraw more than the amountDeposited will fail, so we expect a revert and *short-circuit* if it happens
+            if (amountSharesToWithdraw > existingShares) {
+                cheats.expectRevert(bytes("InvestmentManager._removeShares: shareAmount too high"));
+                investmentManager.withdrawFromStrategy(
+                    strategyIndex, stratToWithdrawFrom, underlyingToken, amountSharesToWithdraw
+                );
+                return;
+            } else {
+                investmentManager.withdrawFromStrategy(
+                    strategyIndex, stratToWithdrawFrom, underlyingToken, amountSharesToWithdraw
+                );
+            }
+
+            uint256 senderUnderlyingBalanceAfter = underlyingToken.balanceOf(sender);
+
+            assertEq(
+                amountSharesToWithdraw,
+                senderUnderlyingBalanceAfter - senderUnderlyingBalanceBefore,
+                "_testWithdrawFromStrategy: shares differ from 1-to-1 with underlyingToken?"
             );
-            return;
-        } else {
-            investmentManager.withdrawFromStrategy(
-                strategyIndex, stratToWithdrawFrom, underlyingToken, amountSharesToWithdraw
-            );
+            cheats.stopPrank();
         }
-
-        uint256 senderUnderlyingBalanceAfter = underlyingToken.balanceOf(sender);
-
-        assertEq(
-            amountSharesToWithdraw,
-            senderUnderlyingBalanceAfter - senderUnderlyingBalanceBefore,
-            "_testWithdrawFromStrategy: shares differ from 1-to-1 with underlyingToken?"
-        );
-        cheats.stopPrank();
-    }
     */
 
     // tries to delegate from 'sender' to 'operator'
@@ -405,3 +405,4 @@ contract TestHelper is EigenLayrDeployer {
         return vs;
     }
 }
+

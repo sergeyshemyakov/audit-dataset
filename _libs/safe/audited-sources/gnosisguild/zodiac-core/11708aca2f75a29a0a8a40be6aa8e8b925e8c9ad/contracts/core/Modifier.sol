@@ -3,7 +3,6 @@ pragma solidity >=0.7.0 <0.9.0;
 
 import {IAvatar} from "../interfaces/IAvatar.sol";
 import {ExecutionTracker} from "../signature/ExecutionTracker.sol";
-
 import {SignatureChecker} from "../signature/SignatureChecker.sol";
 import {Module} from "./Module.sol";
 
@@ -35,12 +34,12 @@ abstract contract Modifier is Module, ExecutionTracker, SignatureChecker, IAvata
     error SetupModulesAlreadyCalled();
 
     /*
-    --------------------------------------------------
-    You must override both of the following virtual functions,
-    execTransactionFromModule() and execTransactionFromModuleReturnData().
-    It is recommended that implementations of both functions make use the 
-    onlyModule modifier.
-    */
+      --------------------------------------------------
+      You must override both of the following virtual functions,
+      execTransactionFromModule() and execTransactionFromModuleReturnData().
+      It is recommended that implementations of both functions make use the
+      onlyModule modifier.
+      */
 
     /// @dev Passes a transaction to the modifier.
     /// @notice Can only be called by enabled modules.
@@ -65,8 +64,8 @@ abstract contract Modifier is Module, ExecutionTracker, SignatureChecker, IAvata
         returns (bool success, bytes memory returnData);
 
     /*
-    --------------------------------------------------
-    */
+      --------------------------------------------------
+      */
 
     modifier moduleOnly() {
         if (modules[msg.sender] == address(0)) {

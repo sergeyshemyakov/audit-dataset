@@ -19,7 +19,7 @@ pragma solidity ^0.8.20;
  */
 library MerkleProof {
     /**
-     * @dev The multiproof provided is not valid.
+     *@dev The multiproof provided is not valid.
      */
     error MerkleProofInvalidMultiproof();
 

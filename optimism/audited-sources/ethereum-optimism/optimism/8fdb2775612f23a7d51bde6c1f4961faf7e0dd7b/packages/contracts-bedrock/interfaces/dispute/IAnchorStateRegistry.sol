@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
-
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";

@@ -26,11 +26,10 @@ import {IMessageDropCallback} from "../libraries/callbacks/IMessageDropCallback.
 /// @dev All deposited Ether (including `WETH` deposited throng `L1WETHGateway`) will locked in
 /// this contract.
 contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct ReplayState {
         // The number of replayed times.
         uint128 times;
@@ -38,11 +37,9 @@ contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
         uint128 lastIndex;
     }
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from L1 message hash to sent status.
     mapping(bytes32 => bool) public isL1MessageSent;
@@ -78,11 +75,10 @@ contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
     /// avoid such situation.
     mapping(uint256 => uint256) public prevReplayIndex;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -102,11 +98,9 @@ contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
         messageQueue = _messageQueue;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IScrollMessenger
     function sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit)
@@ -294,11 +288,9 @@ contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
         xDomainMessageSender = ScrollConstants.DEFAULT_XDOMAIN_MESSAGE_SENDER;
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update max replay times.
     /// @dev This function can only called by contract owner.
@@ -310,11 +302,10 @@ contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
         emit UpdateMaxReplayTimes(_oldMaxReplayTimes, _newMaxReplayTimes);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
+
     function _sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit, address _refundAddress)
         internal
         nonReentrant

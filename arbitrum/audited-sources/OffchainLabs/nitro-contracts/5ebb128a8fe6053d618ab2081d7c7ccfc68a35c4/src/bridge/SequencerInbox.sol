@@ -35,7 +35,6 @@ import {
     RollupNotChanged,
     RollupNotChanged
 } from "../libraries/Error.sol";
-
 import "../libraries/IReader4844.sol";
 import "../precompiles/ArbGasInfo.sol";
 import "../precompiles/ArbSys.sol";
@@ -50,7 +49,6 @@ import "../libraries/DelegateCallAware.sol";
 import {GasRefundEnabled} from "../libraries/GasRefundEnabled.sol";
 import {IGasRefunder} from "../libraries/IGasRefunder.sol";
 import {L1MessageType_batchPostingReport} from "../libraries/MessageTypes.sol";
-
 import {IERC20Bridge} from "./IERC20Bridge.sol";
 
 /**
@@ -164,7 +162,8 @@ contract SequencerInbox is DelegateCallAware, GasRefundEnabled, ISequencerInbox 
 
         if (
             __LEGACY_MAX_TIME_VARIATION[0] > type(uint64).max || __LEGACY_MAX_TIME_VARIATION[1] > type(uint64).max
-                || __LEGACY_MAX_TIME_VARIATION[2] > type(uint64).max || __LEGACY_MAX_TIME_VARIATION[3] > type(uint64).max
+                || __LEGACY_MAX_TIME_VARIATION[2] > type(uint64).max
+                || __LEGACY_MAX_TIME_VARIATION[3] > type(uint64).max
         ) {
             revert BadPostUpgradeInit();
         }

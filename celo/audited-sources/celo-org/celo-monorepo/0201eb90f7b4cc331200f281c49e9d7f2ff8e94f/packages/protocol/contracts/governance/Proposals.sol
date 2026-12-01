@@ -91,9 +91,8 @@ library Proposals {
         uint256 dataPosition = 0;
         delete proposal.transactions;
         for (uint256 i = 0; i < transactionCount; i = i.add(1)) {
-            proposal.transactions.push(
-                Transaction(values[i], destinations[i], data.slice(dataPosition, dataLengths[i]))
-            );
+            proposal.transactions
+                .push(Transaction(values[i], destinations[i], data.slice(dataPosition, dataLengths[i])));
             dataPosition = dataPosition.add(dataLengths[i]);
         }
     }
@@ -337,18 +336,17 @@ library Proposals {
             /* solhint-disable max-line-length */
             let x := mload(0x40) // "Allocate" memory for output (0x40 is where "free memory" pointer is stored by convention)
             let d := add(data, 32) // First 32 bytes are the padded length of data, so exclude that
-            result :=
-                call(
-                    sub(gas, 34710), // 34710 is the value that solidity is currently emitting
-                    // It includes callGas (700) + callVeryLow (3, to pay for SUB) + callValueTransferGas (9000) +
-                    // callNewAccountGas (25000, in case the destination address does not exist and needs creating)
-                    destination,
-                    value,
-                    d,
-                    dataLength, // Size of the input (in bytes) - this is what fixes the padding problem
-                    x,
-                    0 // Output is ignored, therefore the output size is zero
-                )
+            result := call(
+                sub(gas, 34710), // 34710 is the value that solidity is currently emitting
+                // It includes callGas (700) + callVeryLow (3, to pay for SUB) + callValueTransferGas (9000) +
+                // callNewAccountGas (25000, in case the destination address does not exist and needs creating)
+                destination,
+                value,
+                d,
+                dataLength, // Size of the input (in bytes) - this is what fixes the padding problem
+                x,
+                0 // Output is ignored, therefore the output size is zero
+            )
             /* solhint-enable max-line-length */
         }
         /* solhint-enable no-inline-assembly */

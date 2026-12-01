@@ -67,7 +67,11 @@ abstract contract L2ArbitrumGateway is L2ArbitrumMessenger, TokenGateway {
         require(_router != address(0), "BAD_ROUTER");
     }
 
-    function createOutboundTx(address _from, uint256, /* _tokenAmount */ bytes memory _outboundCalldata)
+    function createOutboundTx(
+        address _from,
+        uint256, /* _tokenAmount */
+        bytes memory _outboundCalldata
+    )
         internal
         virtual
         returns (uint256)
@@ -255,12 +259,7 @@ abstract contract L2ArbitrumGateway is L2ArbitrumMessenger, TokenGateway {
      * @param _expectedL2Address address of L2 gateway expects
      * @return true if addresses match, false otherwise
      */
-    function _isValidTokenAddress(address _l1Address, address _expectedL2Address)
-        internal
-        view
-        virtual
-        returns (bool)
-    {
+    function _isValidTokenAddress(address _l1Address, address _expectedL2Address) internal view virtual returns (bool) {
         (bool success, bytes memory _l1AddressData) =
             _expectedL2Address.staticcall(abi.encodeWithSelector(IArbToken.l1Address.selector));
 

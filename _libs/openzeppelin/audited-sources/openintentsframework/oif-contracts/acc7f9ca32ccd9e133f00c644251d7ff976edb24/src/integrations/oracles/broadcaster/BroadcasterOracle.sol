@@ -148,3 +148,4 @@ contract BroadcasterOracle is BaseInputOracle, ChainMap {
         return _hashPayloadHashes(payloadHashes);
     }
 }
+

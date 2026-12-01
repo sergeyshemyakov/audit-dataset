@@ -60,17 +60,18 @@ contract V3DexSwap is IV3DexSwap {
         IWETH9(WETH_TOKEN).deposit{value: msg.value}();
         IWETH9(WETH_TOKEN).approve(ROUTER, msg.value);
 
-        amountOut = ISwapRouterV3(ROUTER).exactInputSingle(
-            ISwapRouterV3.ExactInputSingleParams({
-                tokenIn: WETH_TOKEN,
-                tokenOut: LINEA_TOKEN,
-                tickSpacing: POOL_TICK_SPACING,
-                recipient: msg.sender,
-                deadline: _deadline,
-                amountIn: msg.value,
-                amountOutMinimum: _minLineaOut,
-                sqrtPriceLimitX96: _sqrtPriceLimitX96
-            })
-        );
+        amountOut = ISwapRouterV3(ROUTER)
+            .exactInputSingle(
+                ISwapRouterV3.ExactInputSingleParams({
+                    tokenIn: WETH_TOKEN,
+                    tokenOut: LINEA_TOKEN,
+                    tickSpacing: POOL_TICK_SPACING,
+                    recipient: msg.sender,
+                    deadline: _deadline,
+                    amountIn: msg.value,
+                    amountOutMinimum: _minLineaOut,
+                    sqrtPriceLimitX96: _sqrtPriceLimitX96
+                })
+            );
     }
 }

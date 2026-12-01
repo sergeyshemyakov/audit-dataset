@@ -5,7 +5,6 @@ import {InputToken, OrderInfo, OutputToken, ResolvedOrder, SignedOrder} from "..
 import {LimitOrder, LimitOrderLib} from "../lib/LimitOrderLib.sol";
 import {Permit2Lib} from "../lib/Permit2Lib.sol";
 import {BaseReactor} from "./BaseReactor.sol";
-
 import {IPermit2} from "permit2/src/interfaces/IPermit2.sol";
 
 /// @notice Reactor for simple limit orders

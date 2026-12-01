@@ -4,7 +4,6 @@ import "openzeppelin-solidity/contracts/math/SafeMath.sol";
 import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 
 import "../common/Initializable.sol";
-
 import "../common/UsingPrecompiles.sol";
 import "../common/UsingRegistry.sol";
 
@@ -76,8 +75,8 @@ contract SlasherUtil is Ownable, Initializable, UsingRegistry, UsingPrecompiles 
         );
         address group = groupMembershipAtBlock(validator, startBlock, groupMembershipHistoryIndex);
         if (group == address(0)) {
-            return;
-        } // Should never be true
+            return; // Should never be true
+        }
         lockedGold.slash(
             group,
             slashingIncentives.penalty,

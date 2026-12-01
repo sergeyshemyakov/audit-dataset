@@ -8,9 +8,7 @@ import {Chains} from "scripts/libraries/Chains.sol";
 import {Types} from "scripts/libraries/Types.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
-
 import {IL1CrossDomainMessenger} from "interfaces/L1/IL1CrossDomainMessenger.sol";
 import {IL1ERC721Bridge} from "interfaces/L1/IL1ERC721Bridge.sol";
 import {IL1StandardBridge} from "interfaces/L1/IL1StandardBridge.sol";
@@ -23,34 +21,27 @@ import {
     IOPContractsManagerStandardValidator,
     IOPContractsManagerUpgrader
 } from "interfaces/L1/IOPContractsManager.sol";
-
 import {IOPContractsManagerStandardValidator} from "interfaces/L1/IOPContractsManagerStandardValidator.sol";
 import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal2.sol";
 import {IOptimismPortalInterop} from "interfaces/L1/IOptimismPortalInterop.sol";
 import {IProtocolVersions} from "interfaces/L1/IProtocolVersions.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
-
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IMIPS64} from "interfaces/cannon/IMIPS64.sol";
 import {IPreimageOracle} from "interfaces/cannon/IPreimageOracle.sol";
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
-
 import {ISuperFaultDisputeGame} from "interfaces/dispute/ISuperFaultDisputeGame.sol";
 import {ISuperPermissionedDisputeGame} from "interfaces/dispute/ISuperPermissionedDisputeGame.sol";
 import {IFaultDisputeGameV2} from "interfaces/dispute/v2/IFaultDisputeGameV2.sol";
 import {IPermissionedDisputeGameV2} from "interfaces/dispute/v2/IPermissionedDisputeGameV2.sol";
-
 import {IOptimismMintableERC20Factory} from "interfaces/universal/IOptimismMintableERC20Factory.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
-
 import {ChainAssertions} from "scripts/deploy/ChainAssertions.sol";
 import {DeployUtils} from "scripts/libraries/DeployUtils.sol";
 import {Solarray} from "scripts/libraries/Solarray.sol";
 import {Duration} from "src/dispute/lib/Types.sol";
-
 import {DevFeatures} from "src/libraries/DevFeatures.sol";
 
 contract DeployImplementations is Script {
@@ -157,26 +148,27 @@ contract DeployImplementations is Script {
         Output memory _output,
         IOPContractsManager.Blueprints memory _blueprints
     ) private returns (IOPContractsManager opcm_) {
-        IOPContractsManager.Implementations memory implementations = IOPContractsManager.Implementations({
-            superchainConfigImpl: address(_output.superchainConfigImpl),
-            protocolVersionsImpl: address(_output.protocolVersionsImpl),
-            l1ERC721BridgeImpl: address(_output.l1ERC721BridgeImpl),
-            optimismPortalImpl: address(_output.optimismPortalImpl),
-            optimismPortalInteropImpl: address(_output.optimismPortalInteropImpl),
-            ethLockboxImpl: address(_output.ethLockboxImpl),
-            systemConfigImpl: address(_output.systemConfigImpl),
-            optimismMintableERC20FactoryImpl: address(_output.optimismMintableERC20FactoryImpl),
-            l1CrossDomainMessengerImpl: address(_output.l1CrossDomainMessengerImpl),
-            l1StandardBridgeImpl: address(_output.l1StandardBridgeImpl),
-            disputeGameFactoryImpl: address(_output.disputeGameFactoryImpl),
-            anchorStateRegistryImpl: address(_output.anchorStateRegistryImpl),
-            delayedWETHImpl: address(_output.delayedWETHImpl),
-            mipsImpl: address(_output.mipsSingleton),
-            faultDisputeGameV2Impl: address(_output.faultDisputeGameV2Impl),
-            permissionedDisputeGameV2Impl: address(_output.permissionedDisputeGameV2Impl),
-            superFaultDisputeGameImpl: address(_output.superFaultDisputeGameImpl),
-            superPermissionedDisputeGameImpl: address(_output.superPermissionedDisputeGameImpl)
-        });
+        IOPContractsManager.Implementations memory implementations =
+            IOPContractsManager.Implementations({
+                superchainConfigImpl: address(_output.superchainConfigImpl),
+                protocolVersionsImpl: address(_output.protocolVersionsImpl),
+                l1ERC721BridgeImpl: address(_output.l1ERC721BridgeImpl),
+                optimismPortalImpl: address(_output.optimismPortalImpl),
+                optimismPortalInteropImpl: address(_output.optimismPortalInteropImpl),
+                ethLockboxImpl: address(_output.ethLockboxImpl),
+                systemConfigImpl: address(_output.systemConfigImpl),
+                optimismMintableERC20FactoryImpl: address(_output.optimismMintableERC20FactoryImpl),
+                l1CrossDomainMessengerImpl: address(_output.l1CrossDomainMessengerImpl),
+                l1StandardBridgeImpl: address(_output.l1StandardBridgeImpl),
+                disputeGameFactoryImpl: address(_output.disputeGameFactoryImpl),
+                anchorStateRegistryImpl: address(_output.anchorStateRegistryImpl),
+                delayedWETHImpl: address(_output.delayedWETHImpl),
+                mipsImpl: address(_output.mipsSingleton),
+                faultDisputeGameV2Impl: address(_output.faultDisputeGameV2Impl),
+                permissionedDisputeGameV2Impl: address(_output.permissionedDisputeGameV2Impl),
+                superFaultDisputeGameImpl: address(_output.superFaultDisputeGameImpl),
+                superPermissionedDisputeGameImpl: address(_output.superPermissionedDisputeGameImpl)
+            });
 
         deployOPCMBPImplsContainer(_input, _output, _blueprints, implementations);
         deployOPCMGameTypeAdder(_output);
@@ -189,9 +181,7 @@ contract DeployImplementations is Script {
         opcm_ = IOPContractsManager(
             // nosemgrep: sol-safety-deployutils-args
             DeployUtils.createDeterministic({
-                _name: "OPContractsManager",
-                _args: encodeOPCMConstructor(_input, _output),
-                _salt: _salt
+                _name: "OPContractsManager", _args: encodeOPCMConstructor(_input, _output), _salt: _salt
             })
         );
 
@@ -424,7 +414,9 @@ contract DeployImplementations is Script {
         IDelayedWETH impl = IDelayedWETH(
             DeployUtils.createDeterministic({
                 _name: "DelayedWETH",
-                _args: DeployUtils.encodeConstructor(abi.encodeCall(IDelayedWETH.__constructor__, (withdrawalDelaySeconds))),
+                _args: DeployUtils.encodeConstructor(
+                    abi.encodeCall(IDelayedWETH.__constructor__, (withdrawalDelaySeconds))
+                ),
                 _salt: _salt
             })
         );
@@ -462,7 +454,9 @@ contract DeployImplementations is Script {
         IMIPS64 singleton = IMIPS64(
             DeployUtils.createDeterministic({
                 _name: "MIPS64",
-                _args: DeployUtils.encodeConstructor(abi.encodeCall(IMIPS64.__constructor__, (preimageOracle, mipsVersion))),
+                _args: DeployUtils.encodeConstructor(
+                    abi.encodeCall(IMIPS64.__constructor__, (preimageOracle, mipsVersion))
+                ),
                 _salt: DeployUtils.DEFAULT_SALT
             })
         );
@@ -525,7 +519,9 @@ contract DeployImplementations is Script {
         IPermissionedDisputeGameV2 impl = IPermissionedDisputeGameV2(
             DeployUtils.createDeterministic({
                 _name: "PermissionedDisputeGameV2",
-                _args: DeployUtils.encodeConstructor(abi.encodeCall(IPermissionedDisputeGameV2.__constructor__, (params))),
+                _args: DeployUtils.encodeConstructor(
+                    abi.encodeCall(IPermissionedDisputeGameV2.__constructor__, (params))
+                ),
                 _salt: _salt
             })
         );
@@ -578,18 +574,19 @@ contract DeployImplementations is Script {
         IOPContractsManager.Blueprints memory _blueprints,
         IOPContractsManager.Implementations memory _implementations
     ) private {
-        IOPContractsManagerContractsContainer impl = IOPContractsManagerContractsContainer(
-            DeployUtils.createDeterministic({
-                _name: "OPContractsManager.sol:OPContractsManagerContractsContainer",
-                _args: DeployUtils.encodeConstructor(
-                    abi.encodeCall(
-                        IOPContractsManagerContractsContainer.__constructor__,
-                        (_blueprints, _implementations, _input.devFeatureBitmap)
-                    )
-                ),
-                _salt: _salt
-            })
-        );
+        IOPContractsManagerContractsContainer impl =
+            IOPContractsManagerContractsContainer(
+                DeployUtils.createDeterministic({
+                    _name: "OPContractsManager.sol:OPContractsManagerContractsContainer",
+                    _args: DeployUtils.encodeConstructor(
+                        abi.encodeCall(
+                            IOPContractsManagerContractsContainer.__constructor__,
+                            (_blueprints, _implementations, _input.devFeatureBitmap)
+                        )
+                    ),
+                    _salt: _salt
+                })
+            );
         vm.label(address(impl), "OPContractsManagerBPImplsContainerImpl");
         _output.opcmContractsContainer = impl;
     }
@@ -813,10 +810,7 @@ contract DeployImplementations is Script {
         ChainAssertions.checkDelayedWETHImpl(_output.delayedWETHImpl, _input.withdrawalDelaySeconds);
         ChainAssertions.checkDisputeGameFactory(_output.disputeGameFactoryImpl, address(0), address(0), false);
         DeployUtils.assertInitialized({
-            _contractAddress: address(_output.anchorStateRegistryImpl),
-            _isProxy: false,
-            _slot: 0,
-            _offset: 0
+            _contractAddress: address(_output.anchorStateRegistryImpl), _isProxy: false, _slot: 0, _offset: 0
         });
         ChainAssertions.checkL1CrossDomainMessenger(IL1CrossDomainMessenger(impls.L1CrossDomainMessenger), vm, false);
         ChainAssertions.checkL1ERC721BridgeImpl(_output.l1ERC721BridgeImpl);

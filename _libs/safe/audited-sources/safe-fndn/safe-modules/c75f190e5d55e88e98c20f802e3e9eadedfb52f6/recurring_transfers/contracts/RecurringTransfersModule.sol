@@ -1,16 +1,15 @@
 pragma solidity ^0.5.0;
 
-import "./TokenPriceOracle.sol";
+import "@gnosis.pm/safe-contracts/contracts/base/ModuleManager.sol";
+import "@gnosis.pm/safe-contracts/contracts/base/OwnerManager.sol";
+import "@gnosis.pm/safe-contracts/contracts/base/Module.sol";
+import "@gnosis.pm/safe-contracts/contracts/common/SecuredTokenTransfer.sol";
+import "@gnosis.pm/safe-contracts/contracts/common/Enum.sol";
+import "@gnosis.pm/safe-contracts/contracts/common/SignatureDecoder.sol";
 import "./external/DateTime.sol";
 import "./external/DutchExchangeInterface.sol";
 import "./external/SafeMath.sol";
-import "@gnosis.pm/safe-contracts/contracts/base/Module.sol";
-import "@gnosis.pm/safe-contracts/contracts/base/ModuleManager.sol";
-import "@gnosis.pm/safe-contracts/contracts/base/OwnerManager.sol";
-
-import "@gnosis.pm/safe-contracts/contracts/common/Enum.sol";
-import "@gnosis.pm/safe-contracts/contracts/common/SecuredTokenTransfer.sol";
-import "@gnosis.pm/safe-contracts/contracts/common/SignatureDecoder.sol";
+import "./TokenPriceOracle.sol";
 
 /// @title Recurring Transfer Module - Allows an owner to create transfers that can be executed by an owner or delegate on a recurring basis
 /// @author Grant Wuerker - <gwuerker@gmail.com>
@@ -23,25 +22,30 @@ contract RecurringTransfersModule is Module, SecuredTokenTransfer, SignatureDeco
     DutchExchange public dutchExchange;
 
     // recurringTransfers maps the composite hash of a token and account address to a recurring transfer struct.
-    mapping(address => RecurringTransfer) public recurringTransfers;
+    mapping (address => RecurringTransfer) public recurringTransfers;
 
     // nonce to invalidate previously executed transactions
     uint256 public nonce;
 
     struct RecurringTransfer {
         address delegate;
+
         address token;
         address rateToken;
         uint256 amount;
+
         uint8 transferDay;
         uint8 transferHourStart;
         uint8 transferHourEnd;
+
         uint32 lastTransferTime;
     }
 
     /// @dev Setup function sets initial storage of contract.
     /// @param _dutchExchange Address of the DutchExchange contract.
-    function setup(address _dutchExchange) public {
+    function setup(address _dutchExchange)
+        public
+    {
         require(_dutchExchange != address(0), "A non-zero dutch exchange address must be provided.");
         dutchExchange = DutchExchange(_dutchExchange);
         setManager();
@@ -65,19 +69,24 @@ contract RecurringTransfersModule is Module, SecuredTokenTransfer, SignatureDeco
         uint8 transferDay,
         uint8 transferHourStart,
         uint8 transferHourEnd
-    ) public authorized {
+    )
+        public
+        authorized
+    {
         require(amount != 0, "amount must be greater than 0");
         require(transferDay < 29, "transferDay must be less than 29");
         require(transferHourStart > 0, "transferHourStart must be greater than 0");
         require(transferHourEnd < 23, "transferHourEnd must be less than 23");
         require(transferHourStart < transferHourEnd, "transferHourStart must be less than transferHourEnd");
-        recurringTransfers[receiver] =
-            RecurringTransfer(delegate, token, rateToken, amount, transferDay, transferHourStart, transferHourEnd, 0);
+        recurringTransfers[receiver] = RecurringTransfer(delegate, token, rateToken, amount, transferDay, transferHourStart, transferHourEnd, 0);
     }
 
     /// @dev Removes a recurring transfer.
     /// @param receiver The receiving address for the recurring transfer.
-    function removeRecurringTransfer(address receiver) public authorized {
+    function removeRecurringTransfer(address receiver)
+        public
+        authorized
+    {
         delete recurringTransfers[receiver];
     }
 
@@ -96,23 +105,23 @@ contract RecurringTransfersModule is Module, SecuredTokenTransfer, SignatureDeco
         address gasToken,
         address refundReceiver,
         bytes memory signature
-    ) public {
+    )
+        public
+    {
         require(receiver != address(0), "A non-zero reciever address must be provided");
         RecurringTransfer memory recurringTransfer = recurringTransfers[receiver];
         require(recurringTransfer.amount != 0, "A recurring transfer has not been created for this address");
         require(isPastMonth(recurringTransfer.lastTransferTime), "Transfer has already been executed this month");
-        require(
-            isOnDayAndBetweenHours(
-                recurringTransfer.transferDay, recurringTransfer.transferHourStart, recurringTransfer.transferHourEnd
-            ),
-            "Transfer request not within valid timeframe"
-        );
+        require(isOnDayAndBetweenHours(recurringTransfer.transferDay, recurringTransfer.transferHourStart, recurringTransfer.transferHourEnd), "Transfer request not within valid timeframe");
 
-        uint256 transferAmount =
-            getAdjustedTransferAmount(recurringTransfer.token, recurringTransfer.rateToken, recurringTransfer.amount);
+        uint256 transferAmount = getAdjustedTransferAmount(recurringTransfer.token, recurringTransfer.rateToken, recurringTransfer.amount);
 
         uint256 startGas = gasleft();
-        bytes32 txHash = getTransactionHash(receiver, safeTxGas, dataGas, gasPrice, gasToken, refundReceiver, nonce);
+        bytes32 txHash = getTransactionHash(
+            receiver,
+            safeTxGas, dataGas, gasPrice, gasToken, refundReceiver,
+            nonce
+        );
         require(checkSignature(txHash, signature, recurringTransfer.delegate), "Invalid signature provided");
         // Increase nonce and execute transaction.
         nonce++;
@@ -121,16 +130,10 @@ contract RecurringTransfersModule is Module, SecuredTokenTransfer, SignatureDeco
         recurringTransfers[receiver].lastTransferTime = uint32(now);
 
         if (recurringTransfer.token == address(0)) {
-            require(
-                manager.execTransactionFromModule(receiver, transferAmount, "", Enum.Operation.Call),
-                "Could not execute Ether transfer"
-            );
+            require(manager.execTransactionFromModule(receiver, transferAmount, "", Enum.Operation.Call), "Could not execute Ether transfer");
         } else {
             bytes memory data = abi.encodeWithSignature("transfer(address,uint256)", receiver, transferAmount);
-            require(
-                manager.execTransactionFromModule(recurringTransfer.token, 0, data, Enum.Operation.Call),
-                "Could not execute token transfer"
-            );
+            require(manager.execTransactionFromModule(recurringTransfer.token, 0, data, Enum.Operation.Call), "Could not execute token transfer");
         }
 
         // We transfer the calculated tx costs to the tx.origin to avoid sending it to intermediate contracts that have made calls
@@ -139,12 +142,19 @@ contract RecurringTransfersModule is Module, SecuredTokenTransfer, SignatureDeco
         }
     }
 
-    function isOnDayAndBetweenHours(uint8 day, uint8 hourStart, uint8 hourEnd) internal view returns (bool) {
-        return getDay(now) == day && getHour(now) >= hourStart && getHour(now) < hourEnd;
+    function isOnDayAndBetweenHours(uint8 day, uint8 hourStart, uint8 hourEnd)
+        internal view returns (bool)
+    {
+        return getDay(now) == day &&
+        getHour(now) >= hourStart &&
+        getHour(now) < hourEnd;
     }
 
-    function isPastMonth(uint256 previousTime) internal view returns (bool) {
-        return getYear(now) > getYear(previousTime) || getMonth(now) > getMonth(previousTime);
+    function isPastMonth(uint256 previousTime)
+        internal view returns (bool)
+    {
+        return getYear(now) > getYear(previousTime) ||
+        getMonth(now) > getMonth(previousTime);
     }
 
     // @dev Adjust amount for the transfer rateToken if it exists
@@ -160,12 +170,10 @@ contract RecurringTransfersModule is Module, SecuredTokenTransfer, SignatureDeco
     // @param amount Amount of token being transferred in rateToken
     // @returns the final amount of tokens to be transferd
     function getAdjustedTransferAmount(address token, address rateToken, uint256 amount)
-        public
-        view
-        returns (uint256)
+        public view returns (uint)
     {
         // transfer does not need to be adjusted since a rateToken is not given
-        if (rateToken == address(0)) {
+        if(rateToken == address(0)) {
             return amount;
         }
 
@@ -182,7 +190,9 @@ contract RecurringTransfersModule is Module, SecuredTokenTransfer, SignatureDeco
     // @dev Gets the price of a token
     // @params token Address of the token being valued
     // @returns Price of the token
-    function getPrice(address token) public view returns (uint256, uint256) {
+    function getPrice(address token)
+        public view returns (uint256, uint256)
+    {
         return dutchExchange.getPriceOfTokenInLastAuction(token);
     }
 
@@ -190,16 +200,18 @@ contract RecurringTransfersModule is Module, SecuredTokenTransfer, SignatureDeco
     // @params token Address of the token being valued
     // @params rateToken Address of a token used to calculate the price
     // @returns Price of the token
-    function getPriceInToken(address token, address rateToken) public view returns (uint256, uint256) {
+    function getPriceInToken(address token, address rateToken)
+        public view returns (uint256, uint256)
+    {
         uint256 auctionIndex = dutchExchange.getAuctionIndex(token, rateToken);
-        if (auctionIndex > 0) {
+        if(auctionIndex > 0) {
             return dutchExchange.getPriceInPastAuction(token, rateToken, auctionIndex);
         }
 
         uint256 tokenPriceNum = 1;
         uint256 tokenPriceDen = 1;
         // a token is being transfered
-        if (token != address(0)) {
+        if(token != address(0)) {
             (tokenPriceNum, tokenPriceDen) = getPrice(token);
         }
 
@@ -227,11 +239,13 @@ contract RecurringTransfersModule is Module, SecuredTokenTransfer, SignatureDeco
         address gasToken,
         address refundReceiver,
         uint256 _nonce
-    ) public view returns (bytes32) {
+    )
+        public
+        view
+        returns (bytes32)
+    {
         return keccak256(
-            abi.encodePacked(
-                bytes1(0x19), bytes1(0), this, receiver, safeTxGas, dataGas, gasPrice, gasToken, refundReceiver, _nonce
-            )
+            abi.encodePacked(byte(0x19), byte(0), this, receiver, safeTxGas, dataGas, gasPrice, gasToken, refundReceiver, _nonce)
         );
     }
 
@@ -244,7 +258,13 @@ contract RecurringTransfersModule is Module, SecuredTokenTransfer, SignatureDeco
         return signer == delegate || OwnerManager(address(manager)).isOwner(signer);
     }
 
-    function handlePayment(uint256 gasUsed, uint256 dataGas, uint256 gasPrice, address gasToken, address refundReceiver)
+    function handlePayment(
+        uint256 gasUsed,
+        uint256 dataGas,
+        uint256 gasPrice,
+        address gasToken,
+        address refundReceiver
+    )
         private
     {
         uint256 amount = ((gasUsed.sub(gasleft())).add(dataGas)).mul(gasPrice);
@@ -252,16 +272,10 @@ contract RecurringTransfersModule is Module, SecuredTokenTransfer, SignatureDeco
         address receiver = refundReceiver == address(0) ? tx.origin : refundReceiver;
         if (gasToken == address(0)) {
             // solium-disable-next-line security/no-send
-            require(
-                manager.execTransactionFromModule(receiver, amount, "", Enum.Operation.Call),
-                "Could not pay gas costs with ether"
-            );
+            require(manager.execTransactionFromModule(receiver, amount, "", Enum.Operation.Call), "Could not pay gas costs with ether");
         } else {
             bytes memory data = abi.encodeWithSignature("transfer(address,uint256)", receiver, amount);
-            require(
-                manager.execTransactionFromModule(gasToken, 0, data, Enum.Operation.Call),
-                "Could not pay gas costs with token"
-            );
+            require(manager.execTransactionFromModule(gasToken, 0, data, Enum.Operation.Call), "Could not pay gas costs with token");
         }
     }
 }

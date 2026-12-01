@@ -1,5 +1,4 @@
 pragma solidity 0.4.24;
-
 import "../Enum.sol";
 import "../Module.sol";
 import "../ModuleManager.sol";

@@ -2,13 +2,13 @@
 // Copyright 2021, Offchain Labs, Inc. All rights reserved.
 // SPDX-License-Identifier: UNLICENSED
 //
+
 pragma solidity ^0.8.0;
 
 import "../bridge/IBridge.sol";
 import "../bridge/IInbox.sol";
 
 import "../bridge/Messages.sol";
-
 import {
     L1MessageType_L2FundedByL1,
     L1MessageType_submitRetryableTx,

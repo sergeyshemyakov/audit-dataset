@@ -512,11 +512,9 @@ contract MIPS64 is ISemver {
                     }
                     uint64 effAddr = a1 & arch.ADDRESS_MASK;
                     // First verify the effAddr path
-                    if (
-                        !MIPS64Memory.isValidProof(
+                    if (!MIPS64Memory.isValidProof(
                             state.memRoot, effAddr, MIPS64Memory.memoryProofOffset(MEM_PROOF_OFFSET, 1)
-                        )
-                    ) {
+                        )) {
                         revert InvalidMemoryProof();
                     }
                     // Recompute the new root after updating effAddr
@@ -524,11 +522,9 @@ contract MIPS64 is ISemver {
                         MIPS64Memory.writeMem(effAddr, MIPS64Memory.memoryProofOffset(MEM_PROOF_OFFSET, 1), secs);
                     handleMemoryUpdate(state, effAddr);
                     // Verify the second memory proof against the newly computed root
-                    if (
-                        !MIPS64Memory.isValidProof(
+                    if (!MIPS64Memory.isValidProof(
                             state.memRoot, effAddr + 8, MIPS64Memory.memoryProofOffset(MEM_PROOF_OFFSET, 2)
-                        )
-                    ) {
+                        )) {
                         revert InvalidSecondMemoryProof();
                     }
                     state.memRoot =

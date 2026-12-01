@@ -587,8 +587,8 @@ abstract contract ERC20 {
     function _spendAllowance(address owner, address spender, uint256 amount) internal virtual {
         if (_givePermit2InfiniteAllowance()) {
             if (spender == _PERMIT2) {
-                return;
-            } // Do nothing, as allowance is infinite.
+                return; // Do nothing, as allowance is infinite.
+            }
         }
         /// @solidity memory-safe-assembly
         assembly {

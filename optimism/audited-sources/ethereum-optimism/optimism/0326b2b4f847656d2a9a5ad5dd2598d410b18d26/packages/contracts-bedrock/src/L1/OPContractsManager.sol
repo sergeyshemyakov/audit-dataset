@@ -5,19 +5,16 @@ pragma solidity 0.8.15;
 import {OPContractsManagerStandardValidator} from "src/L1/OPContractsManagerStandardValidator.sol";
 
 // Libraries
-
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 import {Claim, Duration, GameType, GameTypes, Proposal} from "src/dispute/lib/Types.sol";
 import {Blueprint} from "src/libraries/Blueprint.sol";
 import {Bytes} from "src/libraries/Bytes.sol";
 import {Constants} from "src/libraries/Constants.sol";
-
 import {DevFeatures} from "src/libraries/DevFeatures.sol";
 import {Features} from "src/libraries/Features.sol";
 import {SemverComp} from "src/libraries/SemverComp.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IL1CrossDomainMessenger} from "interfaces/L1/IL1CrossDomainMessenger.sol";
 import {IL1ERC721Bridge} from "interfaces/L1/IL1ERC721Bridge.sol";
@@ -27,7 +24,6 @@ import {IOptimismPortalInterop} from "interfaces/L1/IOptimismPortalInterop.sol";
 import {IProtocolVersions} from "interfaces/L1/IProtocolVersions.sol";
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
-
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IBigStepper} from "interfaces/dispute/IBigStepper.sol";
@@ -39,7 +35,6 @@ import {IPermissionedDisputeGame} from "interfaces/dispute/IPermissionedDisputeG
 import {ISuperFaultDisputeGame} from "interfaces/dispute/ISuperFaultDisputeGame.sol";
 import {ISuperPermissionedDisputeGame} from "interfaces/dispute/ISuperPermissionedDisputeGame.sol";
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
-
 import {IOptimismMintableERC20Factory} from "interfaces/universal/IOptimismMintableERC20Factory.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
@@ -237,8 +232,9 @@ abstract contract OPContractsManagerBase {
         address _proposer,
         address _challenger
     ) internal view virtual returns (bytes memory) {
-        bytes memory dataWithSelector =
-            abi.encodeCall(IPermissionedDisputeGame.__constructor__, (_params, _proposer, _challenger));
+        bytes memory dataWithSelector = abi.encodeCall(
+            IPermissionedDisputeGame.__constructor__, (_params, _proposer, _challenger)
+        );
         return Bytes.slice(dataWithSelector, 4);
     }
 
@@ -257,8 +253,9 @@ abstract contract OPContractsManagerBase {
         address _proposer,
         address _challenger
     ) internal view virtual returns (bytes memory) {
-        bytes memory dataWithSelector =
-            abi.encodeCall(ISuperPermissionedDisputeGame.__constructor__, (_params, _proposer, _challenger));
+        bytes memory dataWithSelector = abi.encodeCall(
+            ISuperPermissionedDisputeGame.__constructor__, (_params, _proposer, _challenger)
+        );
         return Bytes.slice(dataWithSelector, 4);
     }
 
@@ -414,14 +411,12 @@ contract OPContractsManagerGameTypeAdder is OPContractsManagerBase {
                 // Deploy the DelayedWETH proxy. We use the chain ID and the game type in the
                 // contract name to ensure that the contract is unique across chains.
                 outputs[i].delayedWETH = IDelayedWETH(
-                    payable(
-                        deployProxy(
+                    payable(deployProxy(
                             l2ChainId,
                             gameConfig.proxyAdmin,
                             gameConfig.saltMixer,
                             string.concat("DelayedWETH-", Strings.toString(uint256(gameTypeInt)))
-                        )
-                    )
+                        ))
                 );
 
                 // Initialize the proxy.
@@ -808,11 +803,9 @@ contract OPContractsManagerUpgrader is OPContractsManagerBase {
     /// @dev This function will revert if the SuperchainConfig is already at or above the target version.
     function upgradeSuperchainConfig(ISuperchainConfig _superchainConfig, IProxyAdmin _superchainProxyAdmin) external {
         // Only upgrade the superchainConfig if the current version is less than the target version.
-        if (
-            SemverComp.gte(
+        if (SemverComp.gte(
                 _superchainConfig.version(), ISuperchainConfig(getImplementations().superchainConfigImpl).version()
-            )
-        ) {
+            )) {
             revert OPContractsManagerUpgrader_SuperchainConfigAlreadyUpToDate();
         }
 
@@ -958,8 +951,9 @@ contract OPContractsManagerDeployer is OPContractsManagerBase {
         // -------- Deploy Proxy Contracts --------
 
         // Deploy ERC-1967 proxied contracts.
-        output.l1ERC721BridgeProxy =
-            IL1ERC721Bridge(deployProxy(_input.l2ChainId, output.opChainProxyAdmin, _input.saltMixer, "L1ERC721Bridge"));
+        output.l1ERC721BridgeProxy = IL1ERC721Bridge(
+            deployProxy(_input.l2ChainId, output.opChainProxyAdmin, _input.saltMixer, "L1ERC721Bridge")
+        );
         output.optimismPortalProxy = IOptimismPortal(
             payable(deployProxy(_input.l2ChainId, output.opChainProxyAdmin, _input.saltMixer, "OptimismPortal"))
         );
@@ -979,13 +973,11 @@ contract OPContractsManagerDeployer is OPContractsManagerBase {
 
         // Deploy legacy proxied contracts.
         output.l1StandardBridgeProxy = IL1StandardBridge(
-            payable(
-                Blueprint.deployFrom(
+            payable(Blueprint.deployFrom(
                     blueprint.l1ChugSplashProxy,
                     computeSalt(_input.l2ChainId, _input.saltMixer, "L1StandardBridge"),
                     abi.encode(output.opChainProxyAdmin)
-                )
-            )
+                ))
         );
         output.opChainProxyAdmin.setProxyType(address(output.l1StandardBridgeProxy), IProxyAdmin.ProxyType.CHUGSPLASH);
         string memory contractName = "OVM_L1CrossDomainMessenger";
@@ -996,16 +988,15 @@ contract OPContractsManagerDeployer is OPContractsManagerBase {
                 abi.encode(output.addressManager, contractName)
             )
         );
-        output.opChainProxyAdmin.setProxyType(
-            address(output.l1CrossDomainMessengerProxy), IProxyAdmin.ProxyType.RESOLVED
-        );
+        output.opChainProxyAdmin
+            .setProxyType(address(output.l1CrossDomainMessengerProxy), IProxyAdmin.ProxyType.RESOLVED);
         output.opChainProxyAdmin.setImplementationName(address(output.l1CrossDomainMessengerProxy), contractName);
 
         // Eventually we will switch from DelayedWETHPermissionedGameProxy to DelayedWETHPermissionlessGameProxy.
         output.delayedWETHPermissionedGameProxy = IDelayedWETH(
-            payable(
-                deployProxy(_input.l2ChainId, output.opChainProxyAdmin, _input.saltMixer, "DelayedWETHPermissionedGame")
-            )
+            payable(deployProxy(
+                    _input.l2ChainId, output.opChainProxyAdmin, _input.saltMixer, "DelayedWETHPermissionedGame"
+                ))
         );
 
         // While not a proxy, we deploy the PermissionedDisputeGame here as well because it's bespoke per chain.
@@ -1220,8 +1211,9 @@ contract OPContractsManagerDeployer is OPContractsManagerBase {
         virtual
         returns (bytes memory)
     {
-        return
-            abi.encodeCall(IL1ERC721Bridge.initialize, (_output.l1CrossDomainMessengerProxy, _output.systemConfigProxy));
+        return abi.encodeCall(
+            IL1ERC721Bridge.initialize, (_output.l1CrossDomainMessengerProxy, _output.systemConfigProxy)
+        );
     }
 
     /// @notice Helper method for encoding the OptimismPortal initializer data.
@@ -1299,8 +1291,9 @@ contract OPContractsManagerDeployer is OPContractsManagerBase {
         virtual
         returns (bytes memory)
     {
-        return
-            abi.encodeCall(IL1CrossDomainMessenger.initialize, (_output.systemConfigProxy, _output.optimismPortalProxy));
+        return abi.encodeCall(
+            IL1CrossDomainMessenger.initialize, (_output.systemConfigProxy, _output.optimismPortalProxy)
+        );
     }
 
     /// @notice Helper method for encoding the L1StandardBridge initializer data.
@@ -1531,14 +1524,12 @@ contract OPContractsManagerInteropMigrator is OPContractsManagerBase {
         {
             // Deploy a new DelayedWETH proxy for the permissioned game.
             IDelayedWETH newPermissionedDelayedWETHProxy = IDelayedWETH(
-                payable(
-                    deployProxy({
+                payable(deployProxy({
                         _l2ChainId: block.timestamp,
                         _proxyAdmin: _input.opChainConfigs[0].proxyAdmin,
                         _saltMixer: reusableSaltMixer(_input.opChainConfigs[0]),
                         _contractName: "DelayedWETH-Interop-Permissioned"
-                    })
-                )
+                    }))
             );
 
             // Initialize the new DelayedWETH proxy.
@@ -1591,14 +1582,12 @@ contract OPContractsManagerInteropMigrator is OPContractsManagerBase {
         if (_input.usePermissionlessGame) {
             // Deploy a new DelayedWETH proxy for the permissionless game.
             IDelayedWETH newPermissionlessDelayedWETHProxy = IDelayedWETH(
-                payable(
-                    deployProxy({
+                payable(deployProxy({
                         _l2ChainId: block.timestamp,
                         _proxyAdmin: _input.opChainConfigs[0].proxyAdmin,
                         _saltMixer: reusableSaltMixer(_input.opChainConfigs[0]),
                         _contractName: "DelayedWETH-Interop-Permissionless"
-                    })
-                )
+                    }))
             );
 
             // Initialize the new DelayedWETH proxy.

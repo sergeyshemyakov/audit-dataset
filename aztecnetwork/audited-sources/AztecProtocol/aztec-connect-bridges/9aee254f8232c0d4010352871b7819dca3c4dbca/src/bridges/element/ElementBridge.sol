@@ -4,16 +4,13 @@ pragma solidity >=0.6.10 <=0.8.10;
 pragma experimental ABIEncoderV2;
 
 import {IERC20, IERC20Permit} from "../../interfaces/IERC20Permit.sol";
-
 import {IRollupProcessor} from "../../interfaces/IRollupProcessor.sol";
-
 import {FullMath} from "../uniswapv3/libraries/FullMath.sol";
 import {MinHeap} from "./MinHeap.sol";
 import {IDeploymentValidator} from "./interfaces/IDeploymentValidator.sol";
 import {IPool} from "./interfaces/IPool.sol";
 import {ITranche} from "./interfaces/ITranche.sol";
 import {IAsset, IVault, PoolSpecialization} from "./interfaces/IVault.sol";
-
 import {IWrappedPosition} from "./interfaces/IWrappedPosition.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
@@ -25,6 +22,7 @@ import {AztecTypes} from "../../aztec/AztecTypes.sol";
  * @title Element Bridge
  * @dev Smart contract responsible for depositing, managing and redeeming Defi interactions with the Element protocol
  */
+
 contract ElementBridge is IDefiBridge {
     using MinHeap for MinHeap.MinHeapData;
 
@@ -206,9 +204,7 @@ contract ElementBridge is IDefiBridge {
     /// @param _convergentPool The pool's address
     /// @param _wrappedPosition The element wrapped position contract's address
     /// @param _expiry The expiry of the tranche being configured
-    function registerConvergentPoolAddress(address _convergentPool, address _wrappedPosition, uint64 _expiry)
-        external
-    {
+    function registerConvergentPoolAddress(address _convergentPool, address _wrappedPosition, uint64 _expiry) external {
         checkAndStorePoolSpecification(_convergentPool, _wrappedPosition, _expiry);
     }
 
@@ -499,12 +495,13 @@ contract ElementBridge is IDefiBridge {
         });
 
         uint256 trancheTokenQuantityBefore = ERC20(pool.trancheAddress).balanceOf(address(this));
-        quantityReceived = IVault(balancerAddress).swap(
-            singleSwap,
-            fundManagement,
-            inputQuantity, // we won't accept less than 1 output token per input token
-            block.timestamp
-        );
+        quantityReceived = IVault(balancerAddress)
+            .swap(
+                singleSwap,
+                fundManagement,
+                inputQuantity, // we won't accept less than 1 output token per input token
+                block.timestamp
+            );
 
         uint256 trancheTokenQuantityAfter = ERC20(pool.trancheAddress).balanceOf(address(this));
         // ensure we haven't lost tokens!
@@ -550,8 +547,9 @@ contract ElementBridge is IDefiBridge {
             try IRollupProcessor(rollupProcessor).processAsyncDefiInteraction{gas: gasForFinalise}(nonce) returns (
                 bool interactionCompleted
             ) {
-                // no need to do anything here, we just need to know that the call didn't throw
-            } catch {
+            // no need to do anything here, we just need to know that the call didn't throw
+            }
+            catch {
                 break;
             }
         }

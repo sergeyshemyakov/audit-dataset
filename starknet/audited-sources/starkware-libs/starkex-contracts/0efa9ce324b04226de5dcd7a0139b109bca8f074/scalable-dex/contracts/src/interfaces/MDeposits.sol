@@ -8,12 +8,17 @@ abstract contract MDeposits {
         uint256 assetType,
         uint256 vaultId,
         uint256 quantizedAmount
-    ) public virtual;
+    )
+        public
+        virtual;
 
     function depositEth(
         // NOLINT external-function.
         uint256 starkKey,
         uint256 assetType,
         uint256 vaultId
-    ) public payable virtual;
+    )
+        public
+        payable
+        virtual;
 }

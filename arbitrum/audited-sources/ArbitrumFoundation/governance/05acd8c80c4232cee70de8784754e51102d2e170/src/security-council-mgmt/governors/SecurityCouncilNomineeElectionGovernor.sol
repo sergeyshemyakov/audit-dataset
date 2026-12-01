@@ -316,7 +316,11 @@ contract SecurityCouncilNomineeElectionGovernor is
         uint256[] memory, /* values */
         bytes[] memory callDatas,
         bytes32 /*descriptionHash*/
-    ) internal virtual override {
+    )
+        internal
+        virtual
+        override
+    {
         // we can only execute when the vetting deadline has passed
         uint256 vettingDeadline = proposalVettingDeadline(proposalId);
         if (block.number <= vettingDeadline) {

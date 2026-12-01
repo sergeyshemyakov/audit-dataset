@@ -5,19 +5,16 @@ pragma solidity 0.8.15;
 import {OPContractsManagerUtilsCaller} from "src/L1/opcm/OPContractsManagerUtilsCaller.sol";
 
 // Libraries
-
 import {GameTypes} from "src/dispute/lib/Types.sol";
 import {Constants} from "src/libraries/Constants.sol";
 import {DevFeatures} from "src/libraries/DevFeatures.sol";
 import {Features} from "src/libraries/Features.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal2.sol";
 import {IOptimismPortalInterop} from "interfaces/L1/IOptimismPortalInterop.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IOPContractsManagerContainer} from "interfaces/L1/opcm/IOPContractsManagerContainer.sol";
 import {IOPContractsManagerUtils} from "interfaces/L1/opcm/IOPContractsManagerUtils.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
@@ -121,8 +118,7 @@ contract OPContractsManagerMigrator is OPContractsManagerUtilsCaller {
         IOPContractsManagerUtils.ExtraInstruction[] memory extraInstructions =
             new IOPContractsManagerUtils.ExtraInstruction[](1);
         extraInstructions[0] = IOPContractsManagerUtils.ExtraInstruction({
-            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY,
-            data: bytes(Constants.PERMIT_ALL_CONTRACTS_INSTRUCTION)
+            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY, data: bytes(Constants.PERMIT_ALL_CONTRACTS_INSTRUCTION)
         });
 
         // Deploy the new ETHLockbox.

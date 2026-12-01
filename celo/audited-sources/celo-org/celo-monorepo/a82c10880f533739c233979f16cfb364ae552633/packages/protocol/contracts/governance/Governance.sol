@@ -6,14 +6,11 @@ import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 import "openzeppelin-solidity/contracts/utils/Address.sol";
 
 import "../common/ExtractFunctionSignature.sol";
-
 import "../common/FixidityLib.sol";
 import "../common/Initializable.sol";
-
 import "../common/PrecompilesOverride.sol";
 import "../common/UsingRegistry.sol";
 import "../common/interfaces/IAccounts.sol";
-
 import "../common/interfaces/ICeloVersionedContract.sol";
 import "../common/libraries/ReentrancyGuard.sol";
 import "../common/linkedlists/IntegerSortedLinkedList.sol";
@@ -280,9 +277,7 @@ contract Governance is
         lastDequeue = now;
     }
 
-    function() external payable {
-        require(msg.data.length == 0, "unknown method");
-    }
+    function() external payable;
 
     /**
      * @notice Updates the ratio of yes:yes+no votes needed for a specific class of proposals to pass.
@@ -529,10 +524,10 @@ contract Governance is
             // ensure vote record proposal matches identifier of dequeued index proposal.
             if (
                 voteRecord.proposalId == dequeued[dequeueIndex]
-                    && (
-                        voteRecord.yesVotes != 0 || voteRecord.noVotes != 0 || voteRecord.abstainVotes != 0
-                            || voteRecord.deprecated_weight != 0
-                    )
+                    && (voteRecord.yesVotes != 0
+                        || voteRecord.noVotes != 0
+                        || voteRecord.abstainVotes != 0
+                        || voteRecord.deprecated_weight != 0)
             ) {
                 (Proposals.Proposal storage proposal, Proposals.Stage stage) =
                     requireDequeuedAndDeleteExpired(voteRecord.proposalId, dequeueIndex); // prettier-ignore
@@ -1336,9 +1331,12 @@ contract Governance is
         uint256 stageStartTime = proposal.timestamp.add(stageDurations.referendum).add(stageDurations.execution);
         // solhint-disable-next-line not-rely-on-time
         if (
-            // proposals with 0 transactions can expire only when not approved or not passing
             now >= stageStartTime
-                && (proposal.transactions.length != 0 || !proposal.isApproved() || !_isProposalPassing(proposal))
+                && (proposal.transactions.length != 0
+                    || 
+                    // proposals with 0 transactions can expire only when not approved or not passing
+                    !proposal.isApproved()
+                    || !_isProposalPassing(proposal))
         ) {
             return Proposals.Stage.Expiration;
         }
@@ -1422,7 +1420,9 @@ contract Governance is
                 previousVoteRecord.deprecated_value == Proposals.VoteValue.Yes
                     ? previousVoteRecord.deprecated_weight
                     : 0,
-                previousVoteRecord.deprecated_value == Proposals.VoteValue.No ? previousVoteRecord.deprecated_weight : 0,
+                previousVoteRecord.deprecated_value == Proposals.VoteValue.No
+                    ? previousVoteRecord.deprecated_weight
+                    : 0,
                 previousVoteRecord.deprecated_value == Proposals.VoteValue.Abstain
                     ? previousVoteRecord.deprecated_weight
                     : 0,
@@ -1476,9 +1476,8 @@ contract Governance is
         FixidityLib.Fraction memory participation = proposal.getParticipation();
         FixidityLib.Fraction memory participationComponent =
             participation.multiply(participationParameters.baselineUpdateFactor);
-        FixidityLib.Fraction memory baselineComponent = participationParameters.baseline.multiply(
-            FixidityLib.fixed1().subtract(participationParameters.baselineUpdateFactor)
-        );
+        FixidityLib.Fraction memory baselineComponent = participationParameters.baseline
+            .multiply(FixidityLib.fixed1().subtract(participationParameters.baselineUpdateFactor));
         participationParameters.baseline = participationComponent.add(baselineComponent);
         if (participationParameters.baseline.lt(participationParameters.baselineFloor)) {
             participationParameters.baseline = participationParameters.baselineFloor;
@@ -1542,9 +1541,9 @@ contract Governance is
         // The proposal is considered expired under the following conditions:
         //   1. Past the referendum stage and not passing.
         //   2. Past the execution stage.
-        return (
-            (stage > Proposals.Stage.Execution) || (stage > Proposals.Stage.Referendum && !_isProposalPassing(proposal))
-        );
+        return
+            ((stage > Proposals.Stage.Execution)
+                    || (stage > Proposals.Stage.Referendum && !_isProposalPassing(proposal)));
     }
 
     /**
@@ -1568,7 +1567,7 @@ contract Governance is
         pure
         returns (uint256)
     {
-        return
-            FixidityLib.newFixed(totalToRemove).multiply(FixidityLib.newFixedFraction(votes, sumOfAllVotes)).fromFixed();
+        return FixidityLib.newFixed(totalToRemove).multiply(FixidityLib.newFixedFraction(votes, sumOfAllVotes))
+            .fromFixed();
     }
 }

@@ -7,7 +7,6 @@ import {
     ErrUnauthorized,
     RoleAccess
 } from "../../extensions/bridge-operator-governance/BridgeManager.sol";
-
 import {
     CoreGovernance,
     GlobalCoreGovernance,
@@ -177,10 +176,7 @@ contract RoninBridgeManager is BridgeManager, GovernanceProposal, GlobalGovernan
         Signature[] calldata signatures
     ) external onlyGovernor {
         _proposeGlobalProposalStructAndCastVotes({
-            globalProposal: globalProposal,
-            supports_: supports_,
-            signatures: signatures,
-            creator: msg.sender
+            globalProposal: globalProposal, supports_: supports_, signatures: signatures, creator: msg.sender
         });
     }
 

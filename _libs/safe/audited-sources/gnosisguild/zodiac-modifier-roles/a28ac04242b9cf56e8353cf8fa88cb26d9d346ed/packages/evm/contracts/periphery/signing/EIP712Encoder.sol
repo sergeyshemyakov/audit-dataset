@@ -51,15 +51,12 @@ library EIP712Encoder {
      * @param message The encoded message data.
      * @param types   Flattened type nodes for domain and message.
      */
-    function hashTypedMessage(
-        bytes calldata domain,
-        bytes calldata message,
-        TypeNodeFlat[] calldata types
-    ) internal pure returns (bytes32 result) {
-        (bytes32 domainSeparator, bytes32 messageHash) = (
-            _hashStruct(domain, types, 0),
-            _hashStruct(message, types, 1)
-        );
+    function hashTypedMessage(bytes calldata domain, bytes calldata message, TypeNodeFlat[] calldata types)
+        internal
+        pure
+        returns (bytes32 result)
+    {
+        (bytes32 domainSeparator, bytes32 messageHash) = (_hashStruct(domain, types, 0), _hashStruct(message, types, 1));
 
         assembly {
             let ptr := mload(0x40)
@@ -75,10 +72,7 @@ library EIP712Encoder {
      * @param data  The encoded domain data.
      * @param types Type nodes for the domain.
      */
-    function hashTypedDomain(
-        bytes calldata data,
-        TypeNodeFlat[] calldata types
-    ) internal pure returns (bytes32) {
+    function hashTypedDomain(bytes calldata data, TypeNodeFlat[] calldata types) internal pure returns (bytes32) {
         return _hashStruct(data, types, 0);
     }
 
@@ -90,11 +84,11 @@ library EIP712Encoder {
      * @param types Type nodes.
      * @param index Type definition entrypoint.
      */
-    function _hashStruct(
-        bytes calldata data,
-        TypeNodeFlat[] calldata types,
-        uint256 index
-    ) private pure returns (bytes32 result) {
+    function _hashStruct(bytes calldata data, TypeNodeFlat[] calldata types, uint256 index)
+        private
+        pure
+        returns (bytes32 result)
+    {
         TypeNode memory root = _toTree(types, index);
         if (root.encoding != Encoding.Tuple || root.typeHash == bytes32(0)) {
             revert InvalidEIP712Encoding();
@@ -114,11 +108,7 @@ library EIP712Encoder {
      * @param layout   The type node for the field.
      * @param location Absolute ABI location of the field value.
      */
-    function _hashField(
-        bytes calldata data,
-        TypeNode memory layout,
-        uint256 location
-    ) private pure returns (bytes32) {
+    function _hashField(bytes calldata data, TypeNode memory layout, uint256 location) private pure returns (bytes32) {
         Encoding encoding = layout.encoding;
 
         if (encoding == Encoding.Static) {
@@ -137,25 +127,11 @@ library EIP712Encoder {
         }
 
         if (encoding == Encoding.Array) {
-            return
-                _hashBlock(
-                    data,
-                    layout,
-                    location + 32,
-                    uint256(_word(data, location)),
-                    true
-                );
+            return _hashBlock(data, layout, location + 32, uint256(_word(data, location)), true);
         }
 
         if (encoding == Encoding.Tuple) {
-            return
-                _hashBlock(
-                    data,
-                    layout,
-                    location,
-                    layout.children.length,
-                    false
-                );
+            return _hashBlock(data, layout, location, layout.children.length, false);
         }
 
         revert InvalidEIP712Encoding();
@@ -185,12 +161,7 @@ library EIP712Encoder {
 
         for (uint256 i = 0; i < childCount; ++i) {
             TypeNode memory child = layout.children[isArray ? 0 : i];
-            (uint256 childLocation, uint256 childInlineSize) = _childLocation(
-                data,
-                blockLocation,
-                headOffset,
-                child
-            );
+            (uint256 childLocation, uint256 childInlineSize) = _childLocation(data, blockLocation, headOffset, child);
 
             result[i] = _hashField(data, child, childLocation);
             headOffset += childInlineSize > 0 ? childInlineSize : 32;
@@ -198,9 +169,7 @@ library EIP712Encoder {
 
         return
             keccak256(
-                layout.typeHash != bytes32(0)
-                    ? abi.encodePacked(layout.typeHash, result)
-                    : abi.encodePacked(result)
+                layout.typeHash != bytes32(0) ? abi.encodePacked(layout.typeHash, result) : abi.encodePacked(result)
             );
     }
 
@@ -209,12 +178,11 @@ library EIP712Encoder {
      *      block. Static children are inlined in the head; dynamic children
      *      store a relative offset into the tail.
      */
-    function _childLocation(
-        bytes calldata data,
-        uint256 blockLocation,
-        uint256 headOffset,
-        TypeNode memory child
-    ) private pure returns (uint256 childLocation, uint256 childInlineSize) {
+    function _childLocation(bytes calldata data, uint256 blockLocation, uint256 headOffset, TypeNode memory child)
+        private
+        pure
+        returns (uint256 childLocation, uint256 childInlineSize)
+    {
         uint256 headLocation = blockLocation + headOffset;
 
         childInlineSize = _inlineSize(child);
@@ -250,9 +218,7 @@ library EIP712Encoder {
      *
      *      Empty tuples are rejected so `0` remains an unambiguous sentinel.
      */
-    function _inlineSize(
-        TypeNode memory node
-    ) private pure returns (uint256 inlineSize) {
+    function _inlineSize(TypeNode memory node) private pure returns (uint256 inlineSize) {
         Encoding encoding = node.encoding;
 
         if (encoding == Encoding.Dynamic || encoding == Encoding.Array) {
@@ -284,10 +250,7 @@ library EIP712Encoder {
     /**
      * @dev Builds a TypeNode tree from TypeNodeFlat array.
      */
-    function _toTree(
-        TypeNodeFlat[] calldata types,
-        uint256 index
-    ) private pure returns (TypeNode memory layout) {
+    function _toTree(TypeNodeFlat[] calldata types, uint256 index) private pure returns (TypeNode memory layout) {
         layout.encoding = types[index].encoding;
         layout.typeHash = types[index].typeHash;
 
@@ -314,10 +277,7 @@ library EIP712Encoder {
     /**
      * @dev Loads a single 32-byte ABI word from calldata.
      */
-    function _word(
-        bytes calldata data,
-        uint256 location
-    ) private pure returns (bytes32 result) {
+    function _word(bytes calldata data, uint256 location) private pure returns (bytes32 result) {
         if (location + 32 > data.length) {
             revert InvalidEIP712Encoding();
         }

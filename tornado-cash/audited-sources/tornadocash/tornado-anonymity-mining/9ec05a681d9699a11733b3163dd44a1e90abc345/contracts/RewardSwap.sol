@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: MIT
 
 pragma solidity ^0.6.0;
-
 import "./utils/FloatMath.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/SafeERC20.sol";
 import "torn-token/contracts/ENS.sol";
 
 /**
- * Let's imagine we have 1M TORN tokens for anonymity mining to distribute during 1 year (~31536000 seconds).
+ *   Let's imagine we have 1M TORN tokens for anonymity mining to distribute during 1 year (~31536000 seconds).
  *   The contract should constantly add liquidity to a pool of claimed rewards to TORN (REWD/TORN). At any time user can exchange REWD->TORN using
  *   this pool. The rate depends on current available TORN liquidity - the more TORN are withdrawn the worse the swap rate is.
  *
@@ -16,9 +15,10 @@ import "torn-token/contracts/ENS.sol";
  *   this balance by swaps.
  *
  *   Exchange rate can be calculated as following:
- *   BalanceAfter = BalanceBefore * e^(-rewardAmount/poolWeight)
+ * e^(-rewardAmount/poolWeight)
  *   tokens = BalanceBefore - BalanceAfter
  */
+
 contract RewardSwap is EnsResolve {
     using SafeMath for uint256;
 
@@ -58,7 +58,7 @@ contract RewardSwap is EnsResolve {
     }
 
     /**
-     * @dev
+     *   @dev
      */
     function getExpectedReturn(uint256 amount) public view returns (uint256) {
         uint256 oldBalance = tornVirtualBalance();

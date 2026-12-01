@@ -198,11 +198,7 @@ library StateLibrary {
      * @param tick The tick to retrieve the bitmap for.
      * @return tickBitmap The bitmap of the tick.
      */
-    function getTickBitmap(IPoolManager manager, PoolId poolId, int16 tick)
-        internal
-        view
-        returns (uint256 tickBitmap)
-    {
+    function getTickBitmap(IPoolManager manager, PoolId poolId, int16 tick) internal view returns (uint256 tickBitmap) {
         // slot key of Pool.State value: `pools[poolId]`
         bytes32 stateSlot = _getPoolStateSlot(poolId);
 

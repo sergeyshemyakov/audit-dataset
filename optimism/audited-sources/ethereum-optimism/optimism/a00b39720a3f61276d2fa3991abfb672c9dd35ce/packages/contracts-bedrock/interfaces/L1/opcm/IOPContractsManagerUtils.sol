@@ -2,13 +2,11 @@
 pragma solidity ^0.8.0;
 
 import {IOPContractsManagerContainer} from "interfaces/L1/opcm/IOPContractsManagerContainer.sol";
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
-
 import {Claim, GameType} from "src/dispute/lib/Types.sol";
 
 interface IOPContractsManagerUtils {

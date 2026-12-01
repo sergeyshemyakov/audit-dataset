@@ -253,11 +253,7 @@ contract CpuVerifier is
         }
     }
 
-    function getCoefficients(uint256[] memory ctx)
-        internal
-        pure
-        returns (uint256[N_COEFFICIENTS] memory coefficients)
-    {
+    function getCoefficients(uint256[] memory ctx) internal pure returns (uint256[N_COEFFICIENTS] memory coefficients) {
         uint256 offset = 0x20 + MM_COEFFICIENTS * 0x20;
         assembly {
             coefficients := add(ctx, offset)
@@ -383,7 +379,9 @@ contract CpuVerifier is
             );
 
             require( // NOLINT: calls-loop.
-            memoryPageFactRegistry.isValid(factHash), "Memory page fact was not registered.");
+                memoryPageFactRegistry.isValid(factHash),
+                "Memory page fact was not registered."
+            );
         }
     }
 

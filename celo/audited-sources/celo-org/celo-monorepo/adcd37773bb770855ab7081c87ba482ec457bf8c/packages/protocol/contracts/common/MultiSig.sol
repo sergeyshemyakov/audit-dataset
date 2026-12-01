@@ -9,8 +9,8 @@ import "./libraries/AddressesHelper.sol";
 /// @author Stefan George - <stefan.george@consensys.net>
 contract MultiSig is Initializable {
     /*
-    *  Events
-    */
+     *  Events
+     */
     event Confirmation(address indexed sender, uint256 indexed transactionId);
     event Revocation(address indexed sender, uint256 indexed transactionId);
     event Submission(uint256 indexed transactionId);
@@ -21,13 +21,13 @@ contract MultiSig is Initializable {
     event RequirementChange(uint256 required);
 
     /*
-    *  Constants
-    */
+     *  Constants
+     */
     uint256 public constant MAX_OWNER_COUNT = 50;
 
     /*
-    *  Storage
-    */
+     *  Storage
+     */
     mapping(uint256 => Transaction) public transactions;
     mapping(uint256 => mapping(address => bool)) public confirmations;
     mapping(address => bool) public isOwner;
@@ -43,8 +43,8 @@ contract MultiSig is Initializable {
     }
 
     /*
-    *  Modifiers
-    */
+     *  Modifiers
+     */
     modifier onlyWallet() {
         require(msg.sender == address(this), "msg.sender was not multisig wallet");
         _;
@@ -94,15 +94,11 @@ contract MultiSig is Initializable {
     }
 
     /// @dev Fallback function allows to deposit ether.
-    function() external payable {
-        if (msg.value > 0) {
-            emit Deposit(msg.sender, msg.value);
-        }
-    }
+    function() external payable;
 
     /*
-    * Public functions
-    */
+     * Public functions
+     */
     /// @dev Contract constructor sets initial owners and required number of confirmations.
     /// @param _owners List of initial owners.
     /// @param _required Number of required confirmations.
@@ -240,10 +236,7 @@ contract MultiSig is Initializable {
 
     // call has been separated into its own function in order to take advantage
     // of the Solidity's code generator to produce a loop that copies tx.data into memory.
-    function external_call(address destination, uint256 value, bytes memory data)
-        private
-        returns (bool, bytes memory)
-    {
+    function external_call(address destination, uint256 value, bytes memory data) private returns (bool, bytes memory) {
         if (data.length > 0) {
             require(AddressesHelper.isContract(destination), "Invalid contract address");
         }
@@ -270,8 +263,8 @@ contract MultiSig is Initializable {
     }
 
     /*
-    * Internal functions
-    */
+     * Internal functions
+     */
     /// @dev Adds a new transaction to the transaction mapping, if transaction does not exist yet.
     /// @param destination Transaction target address.
     /// @param value Transaction ether value.
@@ -289,8 +282,8 @@ contract MultiSig is Initializable {
     }
 
     /*
-    * Web3 call functions
-    */
+     * Web3 call functions
+     */
     /// @dev Returns number of confirmations of a transaction.
     /// @param transactionId Transaction ID.
     /// @return Number of confirmations.

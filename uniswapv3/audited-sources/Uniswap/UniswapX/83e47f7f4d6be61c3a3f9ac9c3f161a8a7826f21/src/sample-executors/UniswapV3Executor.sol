@@ -2,7 +2,6 @@
 pragma solidity ^0.8.19;
 
 import {ResolvedOrder} from "../base/ReactorStructs.sol";
-
 import {IUniV3SwapRouter} from "../external/IUniV3SwapRouter.sol";
 import {IReactorCallback} from "../interfaces/IReactorCallback.sol";
 import {CurrencyLibrary} from "../lib/CurrencyLibrary.sol";
@@ -43,14 +42,12 @@ contract UniswapV3Executor is IReactorCallback, Owned {
         if (ERC20(inputToken).allowance(address(this), swapRouter) < inputTokenBalance) {
             ERC20(inputToken).safeApprove(swapRouter, type(uint256).max);
         }
-        IUniV3SwapRouter(swapRouter).exactInput(
-            IUniV3SwapRouter.ExactInputParams({
-                path: path,
-                recipient: address(this),
-                amountIn: inputTokenBalance,
-                amountOutMinimum: 0
-            })
-        );
+        IUniV3SwapRouter(swapRouter)
+            .exactInput(
+                IUniV3SwapRouter.ExactInputParams({
+                    path: path, recipient: address(this), amountIn: inputTokenBalance, amountOutMinimum: 0
+                })
+            );
 
         for (uint256 i = 0; i < resolvedOrders.length; i++) {
             ResolvedOrder memory order = resolvedOrders[i];

@@ -3,11 +3,9 @@
 pragma solidity =0.8.16;
 
 import {IL1ERC20Gateway} from "../L1/gateways/IL1ERC20Gateway.sol";
-
 import {IL2ScrollMessenger} from "../L2/IL2ScrollMessenger.sol";
 import {IL2ERC20Gateway} from "../L2/gateways/IL2ERC20Gateway.sol";
 import {L2ERC20Gateway} from "../L2/gateways/L2ERC20Gateway.sol";
-
 import {ScrollGatewayBase} from "../libraries/gateway/ScrollGatewayBase.sol";
 import {IScrollERC20Upgradeable} from "../libraries/token/IScrollERC20Upgradeable.sol";
 
@@ -15,11 +13,9 @@ import {LidoBridgeableTokens} from "./LidoBridgeableTokens.sol";
 import {LidoGatewayManager} from "./LidoGatewayManager.sol";
 
 contract L2LidoGateway is L2ERC20Gateway, LidoBridgeableTokens, LidoGatewayManager {
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when withdraw zero amount token.
     error ErrorWithdrawZeroAmount();
@@ -27,21 +23,17 @@ contract L2LidoGateway is L2ERC20Gateway, LidoBridgeableTokens, LidoGatewayManag
     /// @dev Thrown when withdraw erc20 with calldata.
     error WithdrawAndCallIsNotAllowed();
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @dev The initial version of `L2LidoGateway` use `L2CustomERC20Gateway`. We keep the storage
     /// slot for `tokenMapping` for compatibility. It should no longer be used.
     mapping(address => address) private __tokenMapping;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Constructor for `L2LidoGateway` implementation contract.
     ///
@@ -86,11 +78,9 @@ contract L2LidoGateway is L2ERC20Gateway, LidoBridgeableTokens, LidoGatewayManag
         __LidoGatewayManager_init(_depositsEnabler, _depositsDisabler, _withdrawalsEnabler, _withdrawalsDisabler);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function getL1ERC20Address(address _l2Token)
@@ -114,11 +104,9 @@ contract L2LidoGateway is L2ERC20Gateway, LidoBridgeableTokens, LidoGatewayManag
         return l2Token;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ERC20Gateway
     /// @dev The length of `_data` always be zero, which guarantee by `L1LidoGateway`.
@@ -148,11 +136,9 @@ contract L2LidoGateway is L2ERC20Gateway, LidoBridgeableTokens, LidoGatewayManag
         emit FinalizeDepositERC20(_l1Token, _l2Token, _from, _to, _amount, _data);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L2ERC20Gateway
     function _withdraw(address _l2Token, address _to, uint256 _amount, bytes memory _data, uint256 _gasLimit)

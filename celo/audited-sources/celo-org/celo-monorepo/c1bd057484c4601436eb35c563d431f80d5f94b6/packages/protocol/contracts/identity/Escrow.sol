@@ -6,11 +6,9 @@ import "openzeppelin-solidity/contracts/token/ERC20/ERC20.sol";
 import "openzeppelin-solidity/contracts/token/ERC20/SafeERC20.sol";
 
 import "../common/Initializable.sol";
-
 import "../common/Signatures.sol";
 import "../common/UsingRegistryV2BackwardsCompatible.sol";
 import "../common/interfaces/ICeloVersionedContract.sol";
-
 import "../common/libraries/ReentrancyGuard.sol";
 import "./interfaces/IAttestations.sol";
 import "./interfaces/IEscrow.sol";

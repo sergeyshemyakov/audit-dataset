@@ -43,13 +43,13 @@ contract GovernorAlpha {
 
     /// @notice The number of votes in support of a proposal required in order for a quorum to be reached and for a vote to succeed
     function quorumVotes() public pure returns (uint256) {
-        return 600000e18;
-    } // 600,000 = 6% of Comp
+        return 600000e18; // 600,000 = 6% of Comp
+    }
 
     /// @notice The number of votes required in order for a voter to become a proposer
     function proposalThreshold() public pure returns (uint256) {
-        return 400000e18;
-    } // 400,000 = 4% of Comp
+        return 400000e18; // 400,000 = 4% of Comp
+    }
 
     /// @notice The delay before voting on a proposal may take place, once proposed
     function votingDelay() public pure returns (uint256) {
@@ -58,8 +58,8 @@ contract GovernorAlpha {
 
     /// @notice The duration of voting on a proposal, in blocks
     function votingPeriod() public pure returns (uint256) {
-        return 17280;
-    } // 3 days in blocks
+        return 17280; // 3 days in blocks
+    }
 
     /// @notice The address of the Compound Protocol Timelock
     TimelockInterface public timelock;
@@ -76,30 +76,43 @@ contract GovernorAlpha {
     struct Proposal {
         /// @notice Unique id for looking up a proposal
         uint256 id;
+
         /// @notice Creator of the proposal
         address proposer;
+
         /// @notice The timestamp that the proposal will be available for execution, set once the vote succeeds
         uint256 eta;
+
         /// @notice the ordered list of target addresses for calls to be made
         address[] targets;
+
         /// @notice The ordered list of values (i.e. msg.value) to be passed to the calls to be made
         uint256[] values;
+
         /// @notice The ordered list of function signatures to be called
         string[] signatures;
+
         /// @notice The ordered list of calldata to be passed to each call
         bytes[] calldatas;
+
         /// @notice The block at which voting begins: holders must delegate their votes prior to this block
         uint256 startBlock;
+
         /// @notice The block at which voting ends: votes must be cast prior to this block
         uint256 endBlock;
+
         /// @notice Current number of votes in favor of this proposal
         uint256 forVotes;
+
         /// @notice Current number of votes in opposition to this proposal
         uint256 againstVotes;
+
         /// @notice Flag marking whether the proposal has been canceled
         bool canceled;
+
         /// @notice Flag marking whether the proposal has been executed
         bool executed;
+
         /// @notice Receipts of ballots for the entire set of voters
         mapping(address => Receipt) receipts;
     }
@@ -108,8 +121,10 @@ contract GovernorAlpha {
     struct Receipt {
         /// @notice Whether or not a vote has been cast
         bool hasVoted;
+
         /// @notice Whether or not the voter supports the proposal
         bool support;
+
         /// @notice The number of votes the voter had, which were cast
         uint96 votes;
     }
@@ -172,7 +187,8 @@ contract GovernorAlpha {
             "GovernorAlpha::propose: proposer votes below proposal threshold"
         );
         require(
-            targets.length == values.length && targets.length == signatures.length && targets.length == calldatas.length,
+            targets.length == values.length && targets.length == signatures.length
+                && targets.length == calldatas.length,
             "GovernorAlpha::propose: proposal function information arity mismatch"
         );
         require(targets.length != 0, "GovernorAlpha::propose: must provide actions");
@@ -246,9 +262,10 @@ contract GovernorAlpha {
         Proposal storage proposal = proposals[proposalId];
         proposal.executed = true;
         for (uint256 i = 0; i < proposal.targets.length; i++) {
-            timelock.executeTransaction.value(proposal.values[i])(
-                proposal.targets[i], proposal.values[i], proposal.signatures[i], proposal.calldatas[i], proposal.eta
-            );
+            timelock.executeTransaction
+            .value(
+                proposal.values[i]
+            )(proposal.targets[i], proposal.values[i], proposal.signatures[i], proposal.calldatas[i], proposal.eta);
         }
         emit ProposalExecuted(proposalId, proposal.eta);
     }
@@ -369,9 +386,7 @@ contract GovernorAlpha {
 
     function getChainId() internal pure returns (uint256) {
         uint256 chainId;
-        assembly {
-            chainId := chainid()
-        }
+        assembly { chainId := chainid() }
         return chainId;
     }
 }

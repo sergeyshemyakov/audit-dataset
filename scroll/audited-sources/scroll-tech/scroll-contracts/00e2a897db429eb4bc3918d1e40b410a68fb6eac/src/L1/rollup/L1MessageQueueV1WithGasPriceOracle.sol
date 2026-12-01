@@ -11,11 +11,9 @@ import {L1MessageQueueV1} from "./L1MessageQueueV1.sol";
 
 /// @custom:deprecated This contract is no longer used in production.
 contract L1MessageQueueV1WithGasPriceOracle is L1MessageQueueV1, IL1MessageQueueWithGasPriceOracle {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The intrinsic gas for transaction.
     uint256 private constant INTRINSIC_GAS_TX = 21000;
@@ -23,11 +21,9 @@ contract L1MessageQueueV1WithGasPriceOracle is L1MessageQueueV1, IL1MessageQueue
     /// @notice The appropriate intrinsic gas for each byte.
     uint256 private constant APPROPRIATE_INTRINSIC_GAS_PER_BYTE = 16;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @inheritdoc IL1MessageQueueWithGasPriceOracle
     uint256 public override l2BaseFee;
@@ -35,11 +31,9 @@ contract L1MessageQueueV1WithGasPriceOracle is L1MessageQueueV1, IL1MessageQueue
     /// @inheritdoc IL1MessageQueueWithGasPriceOracle
     address public override whitelistChecker;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Constructor for `L1MessageQueueWithGasPriceOracle` implementation contract.
     ///
@@ -60,11 +54,9 @@ contract L1MessageQueueV1WithGasPriceOracle is L1MessageQueueV1, IL1MessageQueue
         nextUnfinalizedQueueIndex = pendingQueueIndex;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1MessageQueueV1
     function estimateCrossDomainMessageFee(uint256 _gasLimit)
@@ -89,11 +81,9 @@ contract L1MessageQueueV1WithGasPriceOracle is L1MessageQueueV1, IL1MessageQueue
         }
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Allows whitelistCheckered caller to modify the l2 base fee.
     /// @param _newL2BaseFee The new l2 base fee.
@@ -108,11 +98,9 @@ contract L1MessageQueueV1WithGasPriceOracle is L1MessageQueueV1, IL1MessageQueue
         emit UpdateL2BaseFee(_oldL2BaseFee, _newL2BaseFee);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update whitelist checker contract.
     /// @dev This function can only called by contract owner.

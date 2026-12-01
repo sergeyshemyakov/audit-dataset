@@ -891,6 +891,26 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/OffchainLabs/nitro-contracts/commit/87a9c8d55c6737f711396289cedec674671f523d"><code>87a9c8d55c6737f711396289cedec674671f523d</code></a> | July 15, 2026 | <code>src/chain/TipCollectionToggler.sol</code> |
 
+## Offchain Labs L1 Voting System Summary Report (November 2026)
+
+- Report: [trail-of-bits-arbitrum-l1-voting-system-summary-2026-11.md](<reports/trail-of-bits-arbitrum-l1-voting-system-summary-2026-11.md>)
+- Auditor: Trail of Bits
+- Date: 2026-11-12
+- Description: Two engineer-week Trail of Bits review (August 2026, with a September fix review) of the L1 Voting system, which lets the Arbitrum DAO vote on proposals entirely on Ethereum using L2 voting power proven against rollup assertions, at commit 596cd01 (PR #9) of the private governance-private-henry repository; the same commit is publicly served in the ArbitrumFoundation/governance fork network. One Low and two Informational findings were reported and resolved.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/OffchainLabs/governance-private-henry"><code>OffchainLabs/governance-private-henry</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| _None recorded_ | — | _None recorded_ |
+
+### Repository: <a href="https://github.com/ArbitrumFoundation/governance"><code>ArbitrumFoundation/governance</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/ArbitrumFoundation/governance/commit/596cd010fb16b5c0cf6c2dacb1872751920e2175"><code>596cd010fb16b5c0cf6c2dacb1872751920e2175</code></a> | August 20, 2026 | <code>src/L2ArbitrumGovernor.sol</code><br><code>src/l1-voting/L2StateMirror.sol</code> |
+
 ## Irrelevant reports
 
 ### Code Assessment of the Security Council AIP Smart Contracts (March 2024)

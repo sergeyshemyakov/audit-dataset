@@ -2,7 +2,6 @@
 pragma solidity 0.8.20;
 
 import "@openzeppelin/contracts4/access/Ownable.sol";
-
 import "@openzeppelin/contracts4/utils/Address.sol";
 import "@openzeppelin/contracts4/utils/Create2.sol";
 

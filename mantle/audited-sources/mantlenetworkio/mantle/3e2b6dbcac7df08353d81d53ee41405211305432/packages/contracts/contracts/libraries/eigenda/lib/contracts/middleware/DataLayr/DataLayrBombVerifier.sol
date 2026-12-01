@@ -1,11 +1,9 @@
 // SPDX-License-Identifier: UNLICENSED
-pragma solidity ^0.8.9.0;
+pragma solidity ^0.8.9 *;
 
 import "../../interfaces/IDataLayrServiceManager.sol";
-
 import "../../interfaces/IEphemeralKeyRegistry.sol";
 import "../../interfaces/IQuorumRegistry.sol";
-
 import "../../libraries/BN254.sol";
 import "../../libraries/DataStoreUtils.sol";
 import "../../libraries/DataStoreUtils.sol";
@@ -387,8 +385,7 @@ contract DataLayrBombVerifier {
 
         // find the specific DataStore containing the bomb, specified by durationIndex and calculatedDataStoreId
         // 'verifySandwiches' gets a pseudo-randomized durationIndex and durationDataStoreId, as well as the nextGlobalDataStoreIdAfterBomb
-        (uint8 durationIndex, uint32 calculatedDataStoreId, uint32 nextGlobalDataStoreIdAfterDetonationTimestamp) =
-        verifySandwiches(
+        (uint8 durationIndex, uint32 calculatedDataStoreId, uint32 nextGlobalDataStoreIdAfterDetonationTimestamp) = verifySandwiches(
             uint256(dataStoreProofs.detonationDataStore.metadata.headerHash),
             fromTime,
             dataStoreProofs.detonationDataStore.timestamp,
@@ -540,7 +537,7 @@ contract DataLayrBombVerifier {
              * or after the `sandwichTimestamp`. We store its durationDataStoreId in the `firstDataStoreForDuration` memory array.
              */
             firstDataStoreForDuration[i] =
-                verifyDataStoreIdSandwich(sandwichTimestamp, i + 1, sandwichProofs[i][0]).durationDataStoreId;
+            verifyDataStoreIdSandwich(sandwichTimestamp, i + 1, sandwichProofs[i][0]).durationDataStoreId;
             // verify the sandwich proof and store the metadata of the first datastore after `detonationDataStoreInitTimestamp` for the given duration
             IDataLayrServiceManager.DataStoreMetadata memory detonationDataStoreMetadata =
                 verifyDataStoreIdSandwich(detonationDataStoreInitTimestamp, i + 1, sandwichProofs[i][1]);

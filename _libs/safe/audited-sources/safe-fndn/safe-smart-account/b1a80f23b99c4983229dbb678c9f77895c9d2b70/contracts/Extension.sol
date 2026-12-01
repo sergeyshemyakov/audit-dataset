@@ -1,5 +1,4 @@
 pragma solidity 0.4.19;
-
 import "./GnosisSafe.sol";
 
 /// @title Abstract Extension - Functions to be implemented by extensions.

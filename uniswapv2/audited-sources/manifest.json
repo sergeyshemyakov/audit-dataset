@@ -25,7 +25,7 @@
           "path": "contracts/UniswapV2Pair.sol",
           "git_object": "f87a1db262fba132862eae377d8cdaef74c79f97",
           "git_mode": "100644",
-          "sha256": "bf9e2c76e0336baee4cbc2123cc3e689b60cc16cdc01d14b6d23e0719733867b"
+          "sha256": "760fec17bd25da67cfc3e98d35a9ab2011a9012949ad8701b9910681db5037f4"
         },
         {
           "path": "contracts/interfaces/IERC20.sol",

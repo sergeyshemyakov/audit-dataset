@@ -6,11 +6,9 @@ import {OptimismPortal} from "../L1/OptimismPortal.sol";
 import {L2CrossDomainMessenger} from "../L2/L2CrossDomainMessenger.sol";
 import {L2StandardBridge} from "../L2/L2StandardBridge.sol";
 import {Predeploys} from "../libraries/Predeploys.sol";
-
 import {L1MantleToken} from "../local/TestMantleToken.sol";
 import {CrossDomainMessenger} from "../universal/CrossDomainMessenger.sol";
 import {StandardBridge} from "../universal/StandardBridge.sol";
-
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
 import {Bridge_Initializer} from "./CommonTest.t.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";

@@ -4,7 +4,6 @@ pragma solidity 0.8.15;
 import "./interfaces/IPolygonZkEVMBridge.sol";
 import "./interfaces/IPolygonZkEVMGlobalExitRoot.sol";
 import "./interfaces/IVerifierRollup.sol";
-
 import "./lib/EmergencyManager.sol";
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
@@ -802,11 +801,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager {
      * @param transactions L2 ethereum transactions EIP-155 or pre-EIP-155 with signature:
      * @param maticAmount Max amount of MATIC tokens that the sender is willing to pay
      */
-    function forceBatch(bytes memory transactions, uint256 maticAmount)
-        public
-        ifNotEmergencyState
-        isForceBatchAllowed
-    {
+    function forceBatch(bytes memory transactions, uint256 maticAmount) public ifNotEmergencyState isForceBatchAllowed {
         // Calculate matic collateral
         uint256 maticFee = getCurrentBatchFee();
 

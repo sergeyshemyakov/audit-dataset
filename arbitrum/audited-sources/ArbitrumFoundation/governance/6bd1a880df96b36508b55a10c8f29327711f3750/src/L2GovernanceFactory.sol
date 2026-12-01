@@ -2,13 +2,10 @@
 pragma solidity 0.8.16;
 
 import "./ArbitrumTimelock.sol";
-
 import "./FixedDelegateErc20Wallet.sol";
 import "./L2ArbitrumGovernor.sol";
 import "./L2ArbitrumToken.sol";
-
 import "./UpgradeExecutor.sol";
-
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
 import "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
@@ -163,16 +160,17 @@ contract L2GovernanceFactory is Ownable {
         dc.token.initialize(params._l1Token, params._l2TokenInitialSupply, params._l2InitialSupplyRecipient);
 
         dc.coreGov = deployGovernor(dc.proxyAdmin, coreGovernorLogic);
-        dc.coreGov.initialize({
-            _token: dc.token,
-            _timelock: dc.coreTimelock,
-            _owner: address(dc.executor),
-            _votingDelay: params._votingDelay,
-            _votingPeriod: params._votingPeriod,
-            _quorumNumerator: params._coreQuorumThreshold,
-            _proposalThreshold: params._proposalThreshold,
-            _minPeriodAfterQuorum: params._minPeriodAfterQuorum
-        });
+        dc.coreGov
+            .initialize({
+                _token: dc.token,
+                _timelock: dc.coreTimelock,
+                _owner: address(dc.executor),
+                _votingDelay: params._votingDelay,
+                _votingPeriod: params._votingPeriod,
+                _quorumNumerator: params._coreQuorumThreshold,
+                _proposalThreshold: params._proposalThreshold,
+                _minPeriodAfterQuorum: params._minPeriodAfterQuorum
+            });
 
         dc.coreTimelock.grantRole(dc.coreTimelock.PROPOSER_ROLE(), address(dc.coreGov));
         dc.coreTimelock.grantRole(dc.coreTimelock.CANCELLER_ROLE(), address(dc.coreGov));
@@ -267,9 +265,7 @@ contract L2GovernanceFactory is Ownable {
         // the timelock is the owner of the treasury
         arbTreasury.initialize(address(params._l2Token), excludeAddress, address(treasuryTimelock));
         return DeployedTreasuryContracts({
-            arbTreasury: arbTreasury,
-            treasuryTimelock: treasuryTimelock,
-            treasuryGov: treasuryGov
+            arbTreasury: arbTreasury, treasuryTimelock: treasuryTimelock, treasuryGov: treasuryGov
         });
     }
 

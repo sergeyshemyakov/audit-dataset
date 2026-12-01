@@ -8,21 +8,17 @@ import {ScrollConstants} from "../constants/ScrollConstants.sol";
 import {IScrollGateway} from "./IScrollGateway.sol";
 
 abstract contract ScrollGatewayBase is IScrollGateway {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     // https://github.com/OpenZeppelin/openzeppelin-contracts/blob/v4.5.0/contracts/security/ReentrancyGuard.sol
     uint256 private constant _NOT_ENTERED = 1;
     uint256 private constant _ENTERED = 2;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @inheritdoc IScrollGateway
     address public override counterpart;
@@ -39,11 +35,10 @@ abstract contract ScrollGatewayBase is IScrollGateway {
     /// @dev The storage slots for future usage.
     uint256[46] private __gap;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier nonReentrant() {
         // On the first call to nonReentrant, _notEntered will be true
         require(_status != _ENTERED, "ReentrancyGuard: reentrant call");
@@ -80,11 +75,10 @@ abstract contract ScrollGatewayBase is IScrollGateway {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     function _initialize(address _counterpart, address _router, address _messenger) internal {
         require(_counterpart != address(0), "zero counterpart address");
         require(_messenger != address(0), "zero messenger address");
@@ -101,11 +95,9 @@ abstract contract ScrollGatewayBase is IScrollGateway {
         _status = _NOT_ENTERED;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to forward calldata to target contract.
     /// @param _to The address of contract to call.

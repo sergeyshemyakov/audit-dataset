@@ -41,6 +41,8 @@ Requirements: Python 3.14, git, Foundry's `forge`, the authenticated GitHub CLI 
    - `export`: regenerates the export from all collections.
 4. Commit the collection together with the regenerated export.
 
+`pipeline` also takes several collections or `--all`: it then fetches up to four collections side by side (`--jobs N`), and runs `repositories` and `export` once at the end. `repositories` asks GitHub for fork lineage only for repositories that are new to `repositories.json`; pass `--refresh` to ask again for all of them.
+
 To look for newly published audits, run an agent with the `check-new-audits` skill. It checks the pages listed in `skills/check-new-audits/sources.json`, adds the reports you approve, and performs the steps above for them.
 
 `python3 -m audit_dataset --help` lists every command. `export --check` verifies that the committed export is up to date.

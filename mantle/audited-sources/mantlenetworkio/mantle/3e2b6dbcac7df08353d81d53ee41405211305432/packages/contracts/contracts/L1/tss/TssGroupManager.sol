@@ -12,7 +12,6 @@ contract TssGroupManager is OwnableUpgradeable, ReentrancyGuardUpgradeable, ITss
     using SafeMathUpgradeable for uint256;
     using ECDSAUpgradeable for bytes32;
     using AddressUpgradeable for address;
-
     bytes confirmGroupPublicKey;
     address confirmGroupAddress;
     uint256 threshold;

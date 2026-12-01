@@ -164,6 +164,9 @@
     "OffchainLabs/governance-private": {
       "url": "https://github.com/OffchainLabs/governance-private"
     },
+    "OffchainLabs/governance-private-henry": {
+      "url": "https://github.com/OffchainLabs/governance-private-henry"
+    },
     "OffchainLabs/l1-l3-teleport-contracts": {
       "url": "https://github.com/OffchainLabs/l1-l3-teleport-contracts"
     },
@@ -242,12 +245,19 @@
       "url": "https://github.com/ScopeLift/arbitrum-governance",
       "fork_of": "ArbitrumFoundation/governance"
     },
+    "ScopeLift/council-governance": {
+      "url": "https://github.com/ScopeLift/council-governance"
+    },
     "ScopeLift/ens-resolvers": {
       "url": "https://github.com/ScopeLift/ens-resolvers",
       "fork_of": "ensdomains/resolvers"
     },
     "ScopeLift/umbra-protocol": {
       "url": "https://github.com/ScopeLift/umbra-protocol"
+    },
+    "ScopeLift/zk-governance": {
+      "url": "https://github.com/ScopeLift/zk-governance",
+      "fork_of": "zksync-association/zk-governance"
     },
     "ThomasPiellard/gnark-oz": {
       "url": "https://github.com/ThomasPiellard/gnark-oz"
@@ -383,12 +393,22 @@
     "cantina-forks/optimism": {
       "url": "https://github.com/cantina-forks/optimism"
     },
+    "celo-org/celo-blockchain": {
+      "url": "https://github.com/celo-org/celo-blockchain"
+    },
+    "celo-org/celo-kona": {
+      "url": "https://github.com/celo-org/celo-kona"
+    },
     "celo-org/celo-monorepo": {
       "url": "https://github.com/celo-org/celo-monorepo"
     },
     "celo-org/op-geth": {
       "url": "https://github.com/celo-org/op-geth",
       "fork_of": "ethereum-optimism/op-geth"
+    },
+    "celo-org/op-succinct": {
+      "url": "https://github.com/celo-org/op-succinct",
+      "fork_of": "succinctlabs/op-succinct"
     },
     "celo-org/optimism": {
       "url": "https://github.com/celo-org/optimism",
@@ -651,6 +671,9 @@
     },
     "matter-labs/zksync-sso-contracts": {
       "url": "https://github.com/matter-labs/zksync-sso-contracts"
+    },
+    "nomad-xyz/ExcessivelySafeCall": {
+      "url": "https://github.com/nomad-xyz/ExcessivelySafeCall"
     },
     "op-rs/kona": {
       "url": "https://github.com/op-rs/kona"

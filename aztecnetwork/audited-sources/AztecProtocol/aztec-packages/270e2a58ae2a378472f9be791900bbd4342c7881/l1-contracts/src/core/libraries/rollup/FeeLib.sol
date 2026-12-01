@@ -93,10 +93,11 @@ library FeeLib {
         FeeStore storage feeStore = getStorage();
 
         feeStore.config = FeeConfig({
-            manaTarget: _manaTarget,
-            congestionUpdateFraction: _manaTarget * MAGIC_CONGESTION_VALUE_MULTIPLIER / MAGIC_CONGESTION_VALUE_DIVISOR,
-            provingCostPerMana: _provingCostPerMana
-        }).compress();
+                manaTarget: _manaTarget,
+                congestionUpdateFraction: _manaTarget * MAGIC_CONGESTION_VALUE_MULTIPLIER
+                    / MAGIC_CONGESTION_VALUE_DIVISOR,
+                provingCostPerMana: _provingCostPerMana
+            }).compress();
 
         feeStore.l1GasOracleValues = L1GasOracleValues({
             pre: L1FeeData({baseFee: 1 gwei, blobFee: 1}).compress(),
@@ -155,7 +156,9 @@ library FeeLib {
         CompressedFeeHeader parentFeeHeader = STFLib.getFeeHeader(_blockNumber - 1);
         return FeeHeader({
             excessMana: FeeLib.computeExcessMana(parentFeeHeader),
-            feeAssetPriceNumerator: FeeLib.clampedAdd(parentFeeHeader.getFeeAssetPriceNumerator(), _feeAssetPriceModifier),
+            feeAssetPriceNumerator: FeeLib.clampedAdd(
+                parentFeeHeader.getFeeAssetPriceNumerator(), _feeAssetPriceModifier
+            ),
             manaUsed: _manaUsed,
             congestionCost: _congestionCost,
             proverCost: _proverCost
@@ -273,9 +276,10 @@ library FeeLib {
     }
 
     function getFeeAssetPerEth(uint256 _numerator) internal pure returns (FeeAssetPerEthE9) {
-        return FeeAssetPerEthE9.wrap(
-            fakeExponential(MINIMUM_FEE_ASSET_PER_ETH, _numerator, FEE_ASSET_PRICE_UPDATE_FRACTION)
-        );
+        return
+            FeeAssetPerEthE9.wrap(
+                fakeExponential(MINIMUM_FEE_ASSET_PER_ETH, _numerator, FEE_ASSET_PRICE_UPDATE_FRACTION)
+            );
     }
 
     function summedBaseFee(ManaBaseFeeComponents memory _components) internal pure returns (uint256) {
@@ -354,11 +358,7 @@ library FeeLib {
      * @param _denominator The denominator
      * @return The approximated value `_factor * e ** (_numerator / _denominator)`
      */
-    function fakeExponential(uint256 _factor, uint256 _numerator, uint256 _denominator)
-        private
-        pure
-        returns (uint256)
-    {
+    function fakeExponential(uint256 _factor, uint256 _numerator, uint256 _denominator) private pure returns (uint256) {
         uint256 i = 1;
         uint256 output = 0;
         uint256 numeratorAccumulator = _factor * _denominator;

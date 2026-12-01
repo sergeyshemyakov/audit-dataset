@@ -15,17 +15,13 @@ import {IBVM_GasPriceOracle} from "./iBVM_GasPriceOracle.sol";
  * but "good enough for now".
  */
 contract BVM_SequencerFeeVault is Ownable {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     // Address on L1 that will hold the fees once withdrawn. Dynamically initialized within l2geth.
     address public l1FeeWallet;
@@ -38,11 +34,9 @@ contract BVM_SequencerFeeVault is Ownable {
     // Minimum ETH balance that can be withdrawn in a single withdrawal.
     uint256 public minWithdrawalAmount;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _l1FeeWallet Initial address for the L1 wallet that will hold fees once withdrawn.
@@ -63,20 +57,16 @@ contract BVM_SequencerFeeVault is Ownable {
         minWithdrawalAmount = _minWithdrawalAmount;
     }
 
-    /**
-     *
+    /************
      * Fallback *
-     *
-     */
+     ************/
 
     // slither-disable-next-line locked-ether
     receive() external payable {}
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     // slither-disable-next-line external-function
     function withdraw() public {
@@ -94,9 +84,8 @@ contract BVM_SequencerFeeVault is Ownable {
             );
         }
 
-        L2StandardBridge(Lib_PredeployAddresses.L2_STANDARD_BRIDGE).withdrawTo(
-            Lib_PredeployAddresses.BVM_BIT, to, address(this).balance, 0, bytes("")
-        );
+        L2StandardBridge(Lib_PredeployAddresses.L2_STANDARD_BRIDGE)
+            .withdrawTo(Lib_PredeployAddresses.BVM_BIT, to, address(this).balance, 0, bytes(""));
     }
 
     function setBurner(address _burner) public onlyOwner {

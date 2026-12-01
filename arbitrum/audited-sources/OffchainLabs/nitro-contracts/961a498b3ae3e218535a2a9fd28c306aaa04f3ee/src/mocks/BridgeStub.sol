@@ -133,7 +133,14 @@ contract BridgeStub is IBridge, IEthBridge {
         }
     }
 
-    function setOutbox(address, /* outbox */ bool /* enabled*/ ) external pure override {
+    function setOutbox(
+        address, /* outbox */
+        bool /* enabled*/
+    )
+        external
+        pure
+        override
+    {
         revert("NOT_IMPLEMENTED");
     }
 

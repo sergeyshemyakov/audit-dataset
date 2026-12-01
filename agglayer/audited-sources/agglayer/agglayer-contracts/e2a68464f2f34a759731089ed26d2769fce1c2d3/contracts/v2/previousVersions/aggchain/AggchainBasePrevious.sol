@@ -190,7 +190,11 @@ abstract contract AggchainBasePrevious is PolygonConsensusBase, IAggchainBasePre
         address, // _gasTokenAddress,
         string memory, // sequencerURL,
         string memory // _networkName
-    ) external pure override(PolygonConsensusBase) {
+    )
+        external
+        pure
+        override(PolygonConsensusBase)
+    {
         // Set initialize variables
         revert InvalidInitializeFunction();
     }

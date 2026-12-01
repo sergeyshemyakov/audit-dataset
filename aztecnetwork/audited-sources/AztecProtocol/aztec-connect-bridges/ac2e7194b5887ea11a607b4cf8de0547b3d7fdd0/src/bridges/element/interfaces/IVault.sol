@@ -5,8 +5,9 @@ pragma abicoder v2;
 import {IERC20} from "./IERC20Permit.sol";
 
 interface IAsset {
-// solhint-disable-previous-line no-empty-blocks
-}
+    // solhint-disable-previous-line no-empty-blocks
+
+    }
 
 enum PoolSpecialization {
     GENERAL,
@@ -32,7 +33,6 @@ interface IVault {
      *
      * Emits a `Swap` event.
      */
-
     function swap(SingleSwap memory singleSwap, FundManagement memory funds, uint256 limit, uint256 deadline)
         external
         payable
@@ -99,6 +99,7 @@ interface IVault {
      * Note that this function is not 'view' (due to implementation details): the client code must explicitly execute
      * eth_call instead of eth_sendTransaction.
      */
+
     struct BatchSwapStep {
         bytes32 poolId;
         uint256 assetInIndex;
@@ -106,7 +107,6 @@ interface IVault {
         uint256 amount;
         bytes userData;
     }
-
     function queryBatchSwap(
         SwapKind kind,
         BatchSwapStep[] memory swaps,

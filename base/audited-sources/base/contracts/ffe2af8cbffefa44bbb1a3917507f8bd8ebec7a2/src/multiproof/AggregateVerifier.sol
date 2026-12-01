@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 // Optimism
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
@@ -17,7 +16,6 @@ import {
     GamePaused,
     NoCreditToClaim
 } from "src/dispute/lib/Errors.sol";
-
 import {Claim, GameStatus, GameType, Hash, Proposal, Timestamp} from "src/dispute/lib/Types.sol";
 
 // Solady
@@ -364,8 +362,7 @@ contract AggregateVerifier is Clone, ReentrancyGuard, ISemver {
             }
 
             startingOutputRoot = Proposal({
-                l2SequenceNumber: parentGame.l2SequenceNumber(),
-                root: Hash.wrap(parentGame.rootClaim().raw())
+                l2SequenceNumber: parentGame.l2SequenceNumber(), root: Hash.wrap(parentGame.rootClaim().raw())
             });
         } else {
             // When there is no parent game, the starting output root is the starting root in the AnchorStateRegistry.

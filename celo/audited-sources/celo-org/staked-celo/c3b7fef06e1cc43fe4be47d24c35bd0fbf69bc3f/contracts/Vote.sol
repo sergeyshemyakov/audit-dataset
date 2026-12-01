@@ -170,10 +170,7 @@ contract Vote is Errors, UUPSOwnableUpgradeable, UsingRegistryUpgradeable, Manag
      * @param proposalId The proposal id.
      * @param index Index of voter's proposal id.
      */
-    function deleteExpiredVoterProposalId(address voter, uint256 proposalId, uint256 index)
-        external
-        onlyWhenNotPaused
-    {
+    function deleteExpiredVoterProposalId(address voter, uint256 proposalId, uint256 index) external onlyWhenNotPaused {
         Voter storage voterStruct = voters[voter];
 
         uint256 proposalIdOnChain = voterStruct.votedProposalIds[index];

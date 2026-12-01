@@ -2,17 +2,14 @@
 pragma solidity 0.8.16;
 
 import "../../ArbitrumTimelock.sol";
-
 import "../../UpgradeExecRouteBuilder.sol";
 import "../Common.sol";
 import "../SecurityCouncilManager.sol";
 import "../governors/SecurityCouncilMemberElectionGovernor.sol";
 import "../governors/SecurityCouncilMemberRemovalGovernor.sol";
 import "../governors/SecurityCouncilNomineeElectionGovernor.sol";
-
 import "../interfaces/IGnosisSafe.sol";
 import "../interfaces/ISecurityCouncilManager.sol";
-
 import "@openzeppelin/contracts-upgradeable/governance/utils/IVotesUpgradeable.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
@@ -168,14 +165,15 @@ contract L2SecurityCouncilMgmtFactory is Ownable {
             deployedContracts.memberElectionGovernor
         );
 
-        deployedContracts.securityCouncilManager.initialize({
-            _firstCohort: dp.firstCohort,
-            _secondCohort: dp.secondCohort,
-            _securityCouncils: dp.securityCouncils,
-            _roles: roles,
-            _l2CoreGovTimelock: payable(dp.l2CoreGovTimelock),
-            _router: deployedContracts.upgradeExecRouteBuilder
-        });
+        deployedContracts.securityCouncilManager
+            .initialize({
+                _firstCohort: dp.firstCohort,
+                _secondCohort: dp.secondCohort,
+                _securityCouncils: dp.securityCouncils,
+                _roles: roles,
+                _l2CoreGovTimelock: payable(dp.l2CoreGovTimelock),
+                _router: deployedContracts.upgradeExecRouteBuilder
+            });
 
         _initRemovalGov(dp, deployedContracts.securityCouncilManager, deployedContracts.securityCouncilMemberRemoverGov);
 

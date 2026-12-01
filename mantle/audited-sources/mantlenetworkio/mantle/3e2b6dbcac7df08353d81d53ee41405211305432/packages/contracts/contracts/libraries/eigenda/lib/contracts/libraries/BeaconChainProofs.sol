@@ -14,7 +14,6 @@ import "./Merkle.sol";
 library BeaconChainProofs {
     using BytesLib for bytes;
     //constants are the number of fields and the heights of the different merkle trees used in merkleizing beacon chain containers
-
     uint256 public constant NUM_BEACON_BLOCK_HEADER_FIELDS = 5;
     uint256 public constant BEACON_BLOCK_HEADER_FIELD_TREE_HEIGHT = 3;
 

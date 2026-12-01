@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 // Contracts
-
 import {Initializable} from "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol";
 import {ProxyAdminOwnedBase} from "src/universal/ProxyAdminOwnedBase.sol";
 import {ReinitializableBase} from "src/universal/ReinitializableBase.sol";

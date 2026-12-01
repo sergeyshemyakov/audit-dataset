@@ -2,14 +2,12 @@
 pragma solidity ^0.8.9;
 
 /* Library Imports */
-
 import {Lib_CrossDomainUtils} from "../../libraries/bridge/Lib_CrossDomainUtils.sol";
 import {Lib_DefaultValues} from "../../libraries/constants/Lib_DefaultValues.sol";
 import {Lib_PredeployAddresses} from "../../libraries/constants/Lib_PredeployAddresses.sol";
 import {AddressAliasHelper} from "../../standards/AddressAliasHelper.sol";
 
 /* Interface Imports */
-
 import {iBVM_L2ToL1MessagePasser} from "../predeploys/iBVM_L2ToL1MessagePasser.sol";
 import {IL2CrossDomainMessenger} from "./IL2CrossDomainMessenger.sol";
 
@@ -20,11 +18,10 @@ import {IL2CrossDomainMessenger} from "./IL2CrossDomainMessenger.sol";
  *
  */
 contract L2CrossDomainMessenger is IL2CrossDomainMessenger {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     mapping(bytes32 => bool) public relayedMessages;
     mapping(bytes32 => bool) public successfulMessages;
     mapping(bytes32 => bool) public sentMessages;
@@ -32,20 +29,17 @@ contract L2CrossDomainMessenger is IL2CrossDomainMessenger {
     address internal xDomainMsgSender = Lib_DefaultValues.DEFAULT_XDOMAIN_SENDER;
     address public l1CrossDomainMessenger;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _l1CrossDomainMessenger) {
         l1CrossDomainMessenger = _l1CrossDomainMessenger;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     // slither-disable-next-line external-function
     function xDomainMessageSender() public view returns (address) {

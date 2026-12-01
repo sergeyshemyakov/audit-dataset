@@ -42,7 +42,7 @@ contract UniswapFeeHandlerSeller is IFeeHandlerSeller, FeeHandlerSeller {
     constructor(bool test) public Initializable(test) {}
 
     // without this line the contract can't receive native Celo transfers
-    function() external payable {}
+    function() external payable;
 
     /**
      * @notice Allows owner to set the router for a token.
@@ -69,7 +69,10 @@ contract UniswapFeeHandlerSeller is IFeeHandlerSeller, FeeHandlerSeller {
         address buyTokenAddress,
         uint256 amount,
         uint256 maxSlippage // as fraction,
-    ) external returns (uint256) {
+    )
+        external
+        returns (uint256)
+    {
         require(
             buyTokenAddress == registry.getAddressForOrDie(CELO_TOKEN_REGISTRY_ID), "Buy token can only be CELO token"
         );
@@ -152,7 +155,7 @@ contract UniswapFeeHandlerSeller is IFeeHandlerSeller, FeeHandlerSeller {
 
     /**
      * @dev Calculates the minimum amount of tokens that can be received for a given amount of sell tokens,
-     *       taking into account the slippage and the rates of the sell token and CELO token on the Uniswap V2 pair.
+     *         taking into account the slippage and the rates of the sell token and CELO token on the Uniswap V2 pair.
      * @param sellTokenAddress The address of the sell token.
      * @param maxSlippage The maximum slippage allowed.
      * @param amount The amount of sell tokens to be traded.
@@ -184,8 +187,9 @@ contract UniswapFeeHandlerSeller is IFeeHandlerSeller, FeeHandlerSeller {
 
         IERC20 celoToken = getCeloToken();
         address pair = IUniswapV2FactoryMin(bestRouter.factory()).getPair(sellTokenAddress, address(celoToken));
-        uint256 minAmountPair =
-            calculateMinAmount(IERC20(sellTokenAddress).balanceOf(pair), celoToken.balanceOf(pair), amount, maxSlippage);
+        uint256 minAmountPair = calculateMinAmount(
+            IERC20(sellTokenAddress).balanceOf(pair), celoToken.balanceOf(pair), amount, maxSlippage
+        );
 
         return Math.max(minAmountPair, minimalSortedOracles);
     }

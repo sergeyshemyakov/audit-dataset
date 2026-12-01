@@ -34,18 +34,15 @@ import {IMessageDropCallback} from "../libraries/callbacks/IMessageDropCallback.
 /// The messages sent through this contract may possibly be skipped in layer 2 due to circuit capacity overflow.
 /// In such case, users can initiate `dropMessage` to claim refunds. But the cross domain relay fee won't be refunded.
 contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
+
     error ErrorForbidToCallMessageQueue();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of Rollup contract.
     address public immutable rollup;
@@ -56,11 +53,10 @@ contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
     /// @notice The address of L1MessageQueueV2 contract.
     address public immutable messageQueueV2;
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct ReplayState {
         // The number of replayed times.
         uint128 times;
@@ -68,11 +64,9 @@ contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
         uint128 lastIndex;
     }
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from L1 message hash to the timestamp when the message is sent.
     mapping(bytes32 => uint256) public messageSendTimestamp;
@@ -108,11 +102,10 @@ contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
     /// avoid such situation.
     mapping(uint256 => uint256) public prevReplayIndex;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _counterpart, address _rollup, address _messageQueueV1, address _messageQueueV2)
         ScrollMessengerBase(_counterpart)
     {
@@ -148,11 +141,9 @@ contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
         emit UpdateMaxReplayTimes(0, 3);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IScrollMessenger
     function sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit)
@@ -339,11 +330,9 @@ contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
         xDomainMessageSender = ScrollConstants.DEFAULT_XDOMAIN_MESSAGE_SENDER;
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update max replay times.
     /// @dev This function can only called by contract owner.
@@ -355,11 +344,10 @@ contract L1ScrollMessenger is ScrollMessengerBase, IL1ScrollMessenger {
         emit UpdateMaxReplayTimes(_oldMaxReplayTimes, _newMaxReplayTimes);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
+
     function _sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit, address _refundAddress)
         internal
         nonReentrant

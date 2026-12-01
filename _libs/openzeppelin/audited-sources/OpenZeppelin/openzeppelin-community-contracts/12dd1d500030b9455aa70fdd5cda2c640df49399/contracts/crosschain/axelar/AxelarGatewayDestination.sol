@@ -65,7 +65,10 @@ abstract contract AxelarGatewayDestination is IERC7786GatewayDestinationPassive,
         string calldata remoteChain, // chain of the remote gateway - axelar format
         string calldata remoteAccount, // address of the remote gateway
         bytes calldata adapterPayload
-    ) internal override {
+    )
+        internal
+        override
+    {
         // Parse the package
         (string memory sender, string memory receiver, bytes memory payload, bytes[] memory attributes) =
             abi.decode(adapterPayload, (string, string, bytes, bytes[]));
@@ -76,13 +79,14 @@ abstract contract AxelarGatewayDestination is IERC7786GatewayDestinationPassive,
         require(getRemoteGateway(source).equal(remoteAccount), "Invalid origin gateway");
 
         // Active mode
-        IERC7786Receiver(receiver.parseAddress()).receiveMessage(
-            address(0), // not needed in active mode
-            new bytes(0), // not needed in active mode
-            source,
-            sender,
-            payload,
-            attributes
-        );
+        IERC7786Receiver(receiver.parseAddress())
+            .receiveMessage(
+                address(0), // not needed in active mode
+                new bytes(0), // not needed in active mode
+                source,
+                sender,
+                payload,
+                attributes
+            );
     }
 }

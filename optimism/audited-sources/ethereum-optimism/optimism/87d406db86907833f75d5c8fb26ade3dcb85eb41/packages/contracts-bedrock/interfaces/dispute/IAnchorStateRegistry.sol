@@ -7,7 +7,6 @@ import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {IFaultDisputeGame} from "interfaces/dispute/IFaultDisputeGame.sol";
-
 import {GameType, Hash, Proposal} from "src/dispute/lib/Types.sol";
 
 interface IAnchorStateRegistry is IProxyAdminOwnedBase {

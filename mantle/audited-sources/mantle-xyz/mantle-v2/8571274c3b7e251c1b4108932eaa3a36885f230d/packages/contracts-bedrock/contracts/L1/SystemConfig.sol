@@ -27,7 +27,6 @@ contract SystemConfig is OwnableUpgradeable, Semver {
         GAS_LIMIT, // L2 gas limit
         UNSAFE_BLOCK_SIGNER, // L2 sequencer signer
         BASE_FEE // L2 base fee
-
     }
 
     /**

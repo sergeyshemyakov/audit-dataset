@@ -5,13 +5,14 @@ import {HasContracts, IHasContracts} from "../../extensions/collections/HasContr
 import {IQuorum} from "../../interfaces/IQuorum.sol";
 import {IBridgeManager} from "../../interfaces/bridge/IBridgeManager.sol";
 import {AddressArrayUtils} from "../../libraries/AddressArrayUtils.sol";
-
 import {TUint256Slot} from "../../types/Types.sol";
 import "../../utils/CommonErrors.sol";
 import {ContractType} from "../../utils/ContractType.sol";
 import {RoleAccess} from "../../utils/RoleAccess.sol";
 import {
-    BridgeManagerCallbackRegister, EnumerableSet, IBridgeManagerCallback
+    BridgeManagerCallbackRegister,
+    EnumerableSet,
+    IBridgeManagerCallback
 } from "./BridgeManagerCallbackRegister.sol";
 
 abstract contract BridgeManager is IQuorum, IBridgeManager, BridgeManagerCallbackRegister, HasContracts {
@@ -360,10 +361,9 @@ abstract contract BridgeManager is IQuorum, IBridgeManager, BridgeManagerCallbac
                 revert ErrInvalidVoteWeight(msg.sig);
             }
 
-            addeds[i] = !(
-                _governorSet.contains(governor) || _governorSet.contains(bridgeOperator)
-                    || _bridgeOperatorSet.contains(governor) || _bridgeOperatorSet.contains(bridgeOperator)
-            );
+            addeds[i] =
+            !(_governorSet.contains(governor) || _governorSet.contains(bridgeOperator)
+                    || _bridgeOperatorSet.contains(governor) || _bridgeOperatorSet.contains(bridgeOperator));
 
             if (addeds[i]) {
                 _governorSet.add(governor);

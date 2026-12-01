@@ -94,9 +94,10 @@ library Proposal {
             require(gasleft() > _proposal.gasAmounts[_i], "Proposal: insufficient gas");
 
             (_successCalls[_i], _returnDatas[_i]) = _proposal.targets[_i].call{
-                value: _proposal.values[_i],
-                gas: _proposal.gasAmounts[_i]
-            }(_proposal.calldatas[_i]);
+                value: _proposal.values[_i], gas: _proposal.gasAmounts[_i]
+            }(
+                _proposal.calldatas[_i]
+            );
         }
     }
 }

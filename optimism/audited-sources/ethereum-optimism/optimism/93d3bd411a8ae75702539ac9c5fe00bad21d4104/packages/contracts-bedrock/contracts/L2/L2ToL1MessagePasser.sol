@@ -4,7 +4,6 @@ pragma solidity 0.8.15;
 import {Burn} from "../libraries/Burn.sol";
 import {Hashing} from "../libraries/Hashing.sol";
 import {Types} from "../libraries/Types.sol";
-
 import {Semver} from "../universal/Semver.sol";
 
 /**
@@ -91,12 +90,7 @@ contract L2ToL1MessagePasser is Semver {
     function initiateWithdrawal(address _target, uint256 _gasLimit, bytes memory _data) public payable {
         bytes32 withdrawalHash = Hashing.hashWithdrawal(
             Types.WithdrawalTransaction({
-                nonce: nonce,
-                sender: msg.sender,
-                target: _target,
-                value: msg.value,
-                gasLimit: _gasLimit,
-                data: _data
+                nonce: nonce, sender: msg.sender, target: _target, value: msg.value, gasLimit: _gasLimit, data: _data
             })
         );
 

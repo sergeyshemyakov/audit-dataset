@@ -17,24 +17,17 @@ import {OVM_BaseCrossDomainMessenger} from "./OVM_BaseCrossDomainMessenger.sol";
  * @title OVM_L2CrossDomainMessenger
  * @dev L2 CONTRACT (COMPILED)
  */
-contract OVM_L2CrossDomainMessenger is
-    iOVM_L2CrossDomainMessenger,
-    OVM_BaseCrossDomainMessenger,
-    Lib_AddressResolver
-{
-    /**
-     *
+contract OVM_L2CrossDomainMessenger is iOVM_L2CrossDomainMessenger, OVM_BaseCrossDomainMessenger, Lib_AddressResolver {
+    /*******************************************
      * Contract Variables: Contract References *
-     *
-     */
+     *******************************************/
+
     iOVM_L1MessageSender internal ovmL1MessageSender;
     iOVM_L2ToL1MessagePasser internal ovmL2ToL1MessagePasser;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -44,11 +37,9 @@ contract OVM_L2CrossDomainMessenger is
         ovmL2ToL1MessagePasser = iOVM_L2ToL1MessagePasser(resolve("OVM_L2ToL1MessagePasser"));
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Relays a cross domain message to a contract.
@@ -79,11 +70,9 @@ contract OVM_L2CrossDomainMessenger is
         relayedMessages[relayId] = true;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Verifies that a received cross domain message is valid.

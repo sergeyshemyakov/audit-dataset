@@ -1,29 +1,20 @@
 pragma solidity ^0.5.0;
-
-import "./base/FallbackManager.sol";
 import "./base/ModuleManager.sol";
 import "./base/OwnerManager.sol";
+import "./base/FallbackManager.sol";
 import "./common/MasterCopy.sol";
-
-import "./common/SecuredTokenTransfer.sol";
 import "./common/SignatureDecoder.sol";
-
-import "./external/SafeMath.sol";
+import "./common/SecuredTokenTransfer.sol";
 import "./interfaces/ISignatureValidator.sol";
+import "./external/SafeMath.sol";
 
 /// @title Gnosis Safe - A multisignature wallet with support for confirmations using signed messages based on ERC191.
 /// @author Stefan George - <stefan@gnosis.io>
 /// @author Richard Meissner - <richard@gnosis.io>
 /// @author Ricardo Guilherme Schmidt - (Status Research & Development GmbH) - Gas Token Payment
-contract GnosisSafe is
-    MasterCopy,
-    ModuleManager,
-    OwnerManager,
-    SignatureDecoder,
-    SecuredTokenTransfer,
-    ISignatureValidatorConstants,
-    FallbackManager
-{
+contract GnosisSafe
+    is MasterCopy, ModuleManager, OwnerManager, SignatureDecoder, SecuredTokenTransfer, ISignatureValidatorConstants, FallbackManager {
+
     using SafeMath for uint256;
 
     string public constant NAME = "Gnosis Safe";
@@ -32,8 +23,7 @@ contract GnosisSafe is
     //keccak256(
     //    "EIP712Domain(address verifyingContract)"
     //);
-    bytes32 public constant DOMAIN_SEPARATOR_TYPEHASH =
-        0x035aff83d86937d35b32e04f0ddc6ff469290eef2f1b692d8a815c89404d4749;
+    bytes32 public constant DOMAIN_SEPARATOR_TYPEHASH = 0x035aff83d86937d35b32e04f0ddc6ff469290eef2f1b692d8a815c89404d4749;
 
     //keccak256(
     //    "SafeTx(address to,uint256 value,bytes data,uint8 operation,uint256 safeTxGas,uint256 baseGas,uint256 gasPrice,address gasToken,address refundReceiver,uint256 nonce)"
@@ -72,15 +62,15 @@ contract GnosisSafe is
         address paymentToken,
         uint256 payment,
         address payable paymentReceiver
-    ) external {
+    )
+        external
+    {
         require(domainSeparator == 0, "Domain Separator already set!");
         domainSeparator = keccak256(abi.encode(DOMAIN_SEPARATOR_TYPEHASH, this));
         setupOwners(_owners, _threshold);
         // As setupOwners can only be called if the contract has not been initialized we don't need a check for setupModules
         setupModules(to, data);
-        if (fallbackHandler != address(0)) {
-            internalSetFallbackHandler(fallbackHandler);
-        }
+        if (fallbackHandler != address(0)) internalSetFallbackHandler(fallbackHandler);
 
         if (payment > 0) {
             // To avoid running into issues with EIP-170 we reuse the handlePayment function (to avoid adjusting code of that has been verified we do not adjust the method itself)
@@ -112,17 +102,13 @@ contract GnosisSafe is
         address gasToken,
         address payable refundReceiver,
         bytes calldata signatures
-    ) external returns (bool success) {
+    )
+        external
+        returns (bool success)
+    {
         bytes memory txHashData = encodeTransactionData(
-            to,
-            value,
-            data,
-            operation, // Transaction info
-            safeTxGas,
-            baseGas,
-            gasPrice,
-            gasToken,
-            refundReceiver, // Payment info
+            to, value, data, operation, // Transaction info
+            safeTxGas, baseGas, gasPrice, gasToken, refundReceiver, // Payment info
             nonce
         );
         // Increase nonce and execute transaction.
@@ -149,32 +135,30 @@ contract GnosisSafe is
         uint256 gasPrice,
         address gasToken,
         address payable refundReceiver
-    ) private {
+    )
+        private
+    {
         // solium-disable-next-line security/no-tx-origin
         address payable receiver = refundReceiver == address(0) ? tx.origin : refundReceiver;
         if (gasToken == address(0)) {
             // For ETH we will only adjust the gas price to not be higher than the actual used gas price
             // solium-disable-next-line security/no-send
-            require(
-                receiver.send(gasUsed.add(baseGas).mul(gasPrice < tx.gasprice ? gasPrice : tx.gasprice)),
-                "Could not pay gas costs with ether"
-            );
+            require(receiver.send(gasUsed.add(baseGas).mul(gasPrice < tx.gasprice ? gasPrice : tx.gasprice)), "Could not pay gas costs with ether");
         } else {
-            require(
-                transferToken(gasToken, receiver, gasUsed.add(baseGas).mul(gasPrice)),
-                "Could not pay gas costs with token"
-            );
+            require(transferToken(gasToken, receiver, gasUsed.add(baseGas).mul(gasPrice)), "Could not pay gas costs with token");
         }
     }
 
     /**
-     * @dev Checks whether the signature provided is valid for the provided data, hash. Will revert otherwise.
-     * @param dataHash Hash of the data (could be either a message hash or transaction hash)
-     * @param data That should be signed (this is passed to an external validator contract)
-     * @param signatures Signature data that should be verified. Can be ECDSA signature, contract signature (EIP-1271) or approved hash.
-     * @param consumeHash Indicates that in case of an approved hash the storage can be freed to save gas
-     */
-    function checkSignatures(bytes32 dataHash, bytes memory data, bytes memory signatures, bool consumeHash) internal {
+    * @dev Checks whether the signature provided is valid for the provided data, hash. Will revert otherwise.
+    * @param dataHash Hash of the data (could be either a message hash or transaction hash)
+    * @param data That should be signed (this is passed to an external validator contract)
+    * @param signatures Signature data that should be verified. Can be ECDSA signature, contract signature (EIP-1271) or approved hash.
+    * @param consumeHash Indicates that in case of an approved hash the storage can be freed to save gas
+    */
+    function checkSignatures(bytes32 dataHash, bytes memory data, bytes memory signatures, bool consumeHash)
+        internal
+    {
         // Check that the provided signature data is not too short
         require(signatures.length >= threshold.mul(65), "Signatures data too short");
         // There cannot be an owner with address 0.
@@ -197,9 +181,7 @@ contract GnosisSafe is
                 require(uint256(s) >= threshold.mul(65), "Invalid contract signature location: inside static part");
 
                 // Check that signature data pointer (s) is in bounds (points to the length of data -> 32 bytes)
-                require(
-                    uint256(s).add(32) <= signatures.length, "Invalid contract signature location: length not present"
-                );
+                require(uint256(s).add(32) <= signatures.length, "Invalid contract signature location: length not present");
 
                 // Check if the contract signature is in bounds: start of data is s + 32 and end is start + signature length
                 uint256 contractSignatureLen;
@@ -207,10 +189,7 @@ contract GnosisSafe is
                 assembly {
                     contractSignatureLen := mload(add(add(signatures, s), 0x20))
                 }
-                require(
-                    uint256(s).add(32).add(contractSignatureLen) <= signatures.length,
-                    "Invalid contract signature location: data not complete"
-                );
+                require(uint256(s).add(32).add(contractSignatureLen) <= signatures.length, "Invalid contract signature location: data not complete");
 
                 // Check signature
                 bytes memory contractSignature;
@@ -219,19 +198,13 @@ contract GnosisSafe is
                     // The signature data for contract signatures is appended to the concatenated signatures and the offset is stored in s
                     contractSignature := add(add(signatures, s), 0x20)
                 }
-                require(
-                    ISignatureValidator(currentOwner).isValidSignature(data, contractSignature) == EIP1271_MAGIC_VALUE,
-                    "Invalid contract signature provided"
-                );
-                // If v is 1 then it is an approved hash
+                require(ISignatureValidator(currentOwner).isValidSignature(data, contractSignature) == EIP1271_MAGIC_VALUE, "Invalid contract signature provided");
+            // If v is 1 then it is an approved hash
             } else if (v == 1) {
                 // When handling approved hashes the address of the approver is encoded into r
                 currentOwner = address(uint256(r));
                 // Hashes are automatically approved by the sender of the message or when they have been pre-approved via a separate transaction
-                require(
-                    msg.sender == currentOwner || approvedHashes[currentOwner][dataHash] != 0,
-                    "Hash has not been approved"
-                );
+                require(msg.sender == currentOwner || approvedHashes[currentOwner][dataHash] != 0, "Hash has not been approved");
                 // Hash has been marked for consumption. If this hash was pre-approved free storage
                 if (consumeHash && msg.sender != currentOwner) {
                     approvedHashes[currentOwner][dataHash] = 0;
@@ -240,7 +213,7 @@ contract GnosisSafe is
                 // Use ecrecover with the messageHash for EOA signatures
                 currentOwner = ecrecover(dataHash, v, r, s);
             }
-            require(
+            require (
                 currentOwner > lastOwner && owners[currentOwner] != address(0) && currentOwner != SENTINEL_OWNERS,
                 "Invalid owner provided"
             );
@@ -274,32 +247,40 @@ contract GnosisSafe is
     }
 
     /**
-     * @dev Marks a hash as approved. This can be used to validate a hash that is used by a signature.
-     * @param hashToApprove The hash that should be marked as approved for signatures that are verified by this contract.
-     */
-    function approveHash(bytes32 hashToApprove) external {
+    * @dev Marks a hash as approved. This can be used to validate a hash that is used by a signature.
+    * @param hashToApprove The hash that should be marked as approved for signatures that are verified by this contract.
+    */
+    function approveHash(bytes32 hashToApprove)
+        external
+    {
         require(owners[msg.sender] != address(0), "Only owners can approve a hash");
         approvedHashes[msg.sender][hashToApprove] = 1;
     }
 
     /**
-     * @dev Marks a message as signed
-     * @param _data Arbitrary length data that should be marked as signed on the behalf of address(this)
-     */
-    function signMessage(bytes calldata _data) external authorized {
+    * @dev Marks a message as signed
+    * @param _data Arbitrary length data that should be marked as signed on the behalf of address(this)
+    */
+    function signMessage(bytes calldata _data)
+        external
+        authorized
+    {
         signedMessages[getMessageHash(_data)] = 1;
     }
 
     /**
-     * Implementation of ISignatureValidator (see `interfaces/ISignatureValidator.sol`)
-     * @dev Should return whether the signature provided is valid for the provided data.
-     *       The save does not implement the interface since `checkSignatures` is not a view method.
-     *       The method will not perform any state changes (see parameters of `checkSignatures`)
-     * @param _data Arbitrary length data signed on the behalf of address(this)
-     * @param _signature Signature byte array associated with _data
-     * @return a bool upon valid or invalid signature with corresponding _data
-     */
-    function isValidSignature(bytes calldata _data, bytes calldata _signature) external returns (bytes4) {
+    * Implementation of ISignatureValidator (see `interfaces/ISignatureValidator.sol`)
+    * @dev Should return whether the signature provided is valid for the provided data.
+    *       The save does not implement the interface since `checkSignatures` is not a view method.
+    *       The method will not perform any state changes (see parameters of `checkSignatures`)
+    * @param _data Arbitrary length data signed on the behalf of address(this)
+    * @param _signature Signature byte array associated with _data
+    * @return a bool upon valid or invalid signature with corresponding _data
+    */
+    function isValidSignature(bytes calldata _data, bytes calldata _signature)
+        external
+        returns (bytes4)
+    {
         bytes32 messageHash = getMessageHash(_data);
         if (_signature.length == 0) {
             require(signedMessages[messageHash] != 0, "Hash not approved");
@@ -313,9 +294,19 @@ contract GnosisSafe is
     /// @dev Returns hash of a message that can be signed by owners.
     /// @param message Message that should be hashed
     /// @return Message hash.
-    function getMessageHash(bytes memory message) public view returns (bytes32) {
-        bytes32 safeMessageHash = keccak256(abi.encode(SAFE_MSG_TYPEHASH, keccak256(message)));
-        return keccak256(abi.encodePacked(bytes1(0x19), bytes1(0x01), domainSeparator, safeMessageHash));
+    function getMessageHash(
+        bytes memory message
+    )
+        public
+        view
+        returns (bytes32)
+    {
+        bytes32 safeMessageHash = keccak256(
+            abi.encode(SAFE_MSG_TYPEHASH, keccak256(message))
+        );
+        return keccak256(
+            abi.encodePacked(byte(0x19), byte(0x01), domainSeparator, safeMessageHash)
+        );
     }
 
     /// @dev Returns the bytes that are hashed to be signed by owners.
@@ -341,23 +332,15 @@ contract GnosisSafe is
         address gasToken,
         address refundReceiver,
         uint256 _nonce
-    ) public view returns (bytes memory) {
+    )
+        public
+        view
+        returns (bytes memory)
+    {
         bytes32 safeTxHash = keccak256(
-            abi.encode(
-                SAFE_TX_TYPEHASH,
-                to,
-                value,
-                keccak256(data),
-                operation,
-                safeTxGas,
-                baseGas,
-                gasPrice,
-                gasToken,
-                refundReceiver,
-                _nonce
-            )
+            abi.encode(SAFE_TX_TYPEHASH, to, value, keccak256(data), operation, safeTxGas, baseGas, gasPrice, gasToken, refundReceiver, _nonce)
         );
-        return abi.encodePacked(bytes1(0x19), bytes1(0x01), domainSeparator, safeTxHash);
+        return abi.encodePacked(byte(0x19), byte(0x01), domainSeparator, safeTxHash);
     }
 
     /// @dev Returns hash to be signed by owners.
@@ -383,11 +366,11 @@ contract GnosisSafe is
         address gasToken,
         address refundReceiver,
         uint256 _nonce
-    ) public view returns (bytes32) {
-        return keccak256(
-            encodeTransactionData(
-                to, value, data, operation, safeTxGas, baseGas, gasPrice, gasToken, refundReceiver, _nonce
-            )
-        );
+    )
+        public
+        view
+        returns (bytes32)
+    {
+        return keccak256(encodeTransactionData(to, value, data, operation, safeTxGas, baseGas, gasPrice, gasToken, refundReceiver, _nonce));
     }
 }

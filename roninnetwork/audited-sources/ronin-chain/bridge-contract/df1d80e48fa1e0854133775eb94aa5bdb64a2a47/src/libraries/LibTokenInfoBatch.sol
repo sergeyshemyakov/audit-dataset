@@ -37,11 +37,10 @@ library LibTokenInfoBatch {
      *         VALIDATE
      *
      */
-
     /**
      * @dev Validates the token info.
      */
-    function validate(TokenInfoBatch memory self, function (TokenInfoBatch memory) pure returns (bool) fCheck)
+    function validate(TokenInfoBatch memory self, function(TokenInfoBatch memory) pure returns (bool) fCheck)
         internal
         pure
     {
@@ -94,7 +93,7 @@ library LibTokenInfoBatch {
         TokenInfoBatch memory self,
         address from,
         address token,
-        function (TokenInfoBatch memory, address, address) returns (bool) fHandleAssetIn
+        function(TokenInfoBatch memory, address, address) returns (bool) fHandleAssetIn
     ) internal {
         if (!fHandleAssetIn(self, from, token)) {
             revert ErrTokenBatchCouldNotTransferFrom(self, from, address(this), token);

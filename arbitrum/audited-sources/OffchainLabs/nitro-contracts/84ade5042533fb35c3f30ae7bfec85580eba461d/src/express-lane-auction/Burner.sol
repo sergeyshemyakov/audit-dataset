@@ -2,8 +2,9 @@
 pragma solidity ^0.8.0;
 
 import "./Errors.sol";
-import {ERC20BurnableUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol";
+import {
+    ERC20BurnableUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol";
 
 /// @notice A simple contract that can burn any tokens that are transferred to it
 ///         Token must support the ERC20BurnableUpgradeable.burn(uint256) interface

@@ -2,7 +2,6 @@
 pragma solidity ^0.8.9;
 
 /* Interface Imports */
-
 import {OptimismPortal} from "../OptimismPortal.sol";
 import {IL1ERC20Bridge} from "@eth-optimism/contracts/L1/messaging/IL1ERC20Bridge.sol";
 import {IL1StandardBridge} from "@eth-optimism/contracts/L1/messaging/IL1StandardBridge.sol";
@@ -11,7 +10,6 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 /* Library Imports */
 import {Lib_PredeployAddresses} from "@eth-optimism/contracts/libraries/constants/Lib_PredeployAddresses.sol";
-
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Address} from "@openzeppelin/contracts/utils/Address.sol";
 
@@ -25,31 +23,26 @@ import {Address} from "@openzeppelin/contracts/utils/Address.sol";
 contract L1StandardBridge is IL1StandardBridge {
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /********************************
      * External Contract References *
-     *
-     */
+     ********************************/
+
     OptimismPortal public optimismPortal;
     address public l2TokenBridge;
 
     // Maps L1 token to L2 token to balance of the L1 token deposited
     mapping(address => mapping(address => uint256)) public deposits;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     // This contract lives behind a proxy, so the constructor parameters will go unused.
     constructor() {}
 
-    /**
-     *
+    /******************
      * Initialization *
-     *
-     */
+     ******************/
 
     /**
      * @param _optimismPortal OptimismPortal address.
@@ -62,11 +55,9 @@ contract L1StandardBridge is IL1StandardBridge {
         l2TokenBridge = _l2TokenBridge;
     }
 
-    /**
-     *
+    /**************
      * Depositing *
-     *
-     */
+     **************/
 
     /**
      * @dev Modifier requiring sender to be EOA. This check could be bypassed by a malicious
@@ -188,11 +179,9 @@ contract L1StandardBridge is IL1StandardBridge {
         optimismPortal.depositTransaction(Lib_PredeployAddresses.L2_STANDARD_BRIDGE, 0, _l2Gas, false, message);
     }
 
-    /**
-     *
+    /*************************
      * Cross-chain Functions *
-     *
-     */
+     *************************/
 
     /**
      * @notice Ensures that the caller is the portal, and that it has the l2Sender value
@@ -235,11 +224,9 @@ contract L1StandardBridge is IL1StandardBridge {
         IERC20(_l1Token).safeTransfer(_to, _amount);
     }
 
-    /**
-     *
+    /*****************************
      * Temporary - Migrating ETH *
-     *
-     */
+     *****************************/
 
     /**
      * @dev Adds ETH balance to the account. This is meant to allow for ETH

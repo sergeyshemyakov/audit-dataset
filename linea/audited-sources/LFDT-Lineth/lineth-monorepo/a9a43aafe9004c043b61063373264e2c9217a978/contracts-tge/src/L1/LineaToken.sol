@@ -6,10 +6,12 @@ import {IMessageService} from "../interfaces/IMessageService.sol";
 import {ILineaToken} from "./interfaces/ILineaToken.sol";
 import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol";
 import {ERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol";
-import {ERC20BurnableUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol";
-import {ERC20PermitUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
+import {
+    ERC20BurnableUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20BurnableUpgradeable.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
 
 /**
  * @title Contract to manage the Linea Token.
@@ -97,9 +99,10 @@ contract LineaToken is
         uint256 totalSupply = totalSupply();
 
         /// @dev Fee is set to 0 and should be automatically claimed on Linea.
-        IMessageService(l1MessageService).sendMessage(
-            l2TokenAddress, 0, abi.encodeCall(IL2LineaToken.syncTotalSupplyFromL1, (block.timestamp, totalSupply))
-        );
+        IMessageService(l1MessageService)
+            .sendMessage(
+                l2TokenAddress, 0, abi.encodeCall(IL2LineaToken.syncTotalSupplyFromL1, (block.timestamp, totalSupply))
+            );
 
         emit L1TotalSupplySyncStarted(totalSupply);
     }

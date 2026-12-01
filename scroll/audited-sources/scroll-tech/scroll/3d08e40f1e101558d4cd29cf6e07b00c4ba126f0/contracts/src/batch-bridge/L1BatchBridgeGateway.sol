@@ -2,10 +2,10 @@
 
 pragma solidity =0.8.24;
 
-import {AccessControlEnumerableUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/access/AccessControlEnumerableUpgradeable.sol";
+import {
+    AccessControlEnumerableUpgradeable
+} from "@openzeppelin/contracts-upgradeable/access/AccessControlEnumerableUpgradeable.sol";
 import {ReentrancyGuardUpgradeable} from "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol";
-
 import {IERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol";
 import {SafeERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol";
 import {AddressUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol";
@@ -22,11 +22,9 @@ import {L2BatchBridgeGateway} from "./L2BatchBridgeGateway.sol";
 contract L1BatchBridgeGateway is AccessControlEnumerableUpgradeable, ReentrancyGuardUpgradeable {
     using SafeERC20Upgradeable for IERC20Upgradeable;
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when some user deposited token to this contract.
     /// @param sender The address of token sender.
@@ -45,11 +43,9 @@ contract L1BatchBridgeGateway is AccessControlEnumerableUpgradeable, ReentrancyG
     /// @param l2Token The address of the corresponding token in L2.
     event BatchDeposit(address indexed caller, address indexed l1Token, uint256 indexed batchIndex, address l2Token);
 
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when caller is not `messenger`.
     error ErrorCallerNotMessenger();
@@ -75,11 +71,9 @@ contract L1BatchBridgeGateway is AccessControlEnumerableUpgradeable, ReentrancyG
     /// @dev Thrown when ETH transfer failed.
     error ErrorTransferETHFailed();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The role for batch deposit keeper.
     bytes32 public constant KEEPER_ROLE = keccak256("KEEPER_ROLE");
@@ -99,11 +93,9 @@ contract L1BatchBridgeGateway is AccessControlEnumerableUpgradeable, ReentrancyG
     /// @notice The address of `L1MessageQueue` contract.
     address public immutable queue;
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @notice The config for batch token bridge.
     /// @dev Compiler will pack this into a single `bytes32`.
@@ -149,11 +141,9 @@ contract L1BatchBridgeGateway is AccessControlEnumerableUpgradeable, ReentrancyG
         uint64 pendingBatchIndex;
     }
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from token address to batch bridge config.
     /// @dev The `address(0)` is used for ETH.
@@ -170,11 +160,9 @@ contract L1BatchBridgeGateway is AccessControlEnumerableUpgradeable, ReentrancyG
     /// @notice The address of fee vault.
     address public feeVault;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @param _counterpart The address of `L2BatchDepositGateway` contract in L2.
     /// @param _router The address of `L1GatewayRouter` contract in L1.
@@ -202,11 +190,9 @@ contract L1BatchBridgeGateway is AccessControlEnumerableUpgradeable, ReentrancyG
         _grantRole(DEFAULT_ADMIN_ROLE, _msgSender());
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Receive refunded ETH from `L1ScrollMessenger`.
     receive() external payable {
@@ -238,11 +224,9 @@ contract L1BatchBridgeGateway is AccessControlEnumerableUpgradeable, ReentrancyG
         _deposit(token, _msgSender(), amount);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Add or update the batch bridge config for the given token.
     ///
@@ -337,11 +321,9 @@ contract L1BatchBridgeGateway is AccessControlEnumerableUpgradeable, ReentrancyG
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to deposit token.
     /// @param token The address of token to deposit.

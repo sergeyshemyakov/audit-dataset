@@ -23,7 +23,6 @@ abstract contract Ownable2StepUpgradeable is Initializable, OwnableUpgradeable {
     }
 
     function __Ownable2Step_init_unchained() internal onlyInitializing {}
-
     address private _pendingOwner;
 
     event OwnershipTransferStarted(address indexed previousOwner, address indexed newOwner);

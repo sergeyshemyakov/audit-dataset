@@ -3,7 +3,6 @@ pragma solidity >=0.7.0 <0.9.0;
 
 // The import is used in the @inheritdoc, false positive
 // solhint-disable-next-line no-unused-import
-
 import {Enum, Safe} from "./Safe.sol";
 import {ModuleManager} from "./base/ModuleManager.sol";
 

@@ -1,14 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0
 pragma solidity 0.8.33;
-
 import {InitializationVersionCheck} from "../../common/InitializationVersionCheck.sol";
 import {L2MessageServiceBase} from "./L2MessageServiceBase.sol";
+
 /**
  * @title Contract to manage cross-chain messaging on L2.
  * @author ConsenSys Software Inc.
  * @custom:security-contact security-report@linea.build
  */
-
 contract L2MessageService is InitializationVersionCheck, L2MessageServiceBase {
     /// @custom:oz-upgrades-unsafe-allow constructor
     constructor() {

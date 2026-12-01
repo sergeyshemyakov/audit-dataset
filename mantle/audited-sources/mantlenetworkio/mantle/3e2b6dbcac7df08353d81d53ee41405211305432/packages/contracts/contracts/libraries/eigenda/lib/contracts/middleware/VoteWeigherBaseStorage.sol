@@ -2,7 +2,6 @@
 pragma solidity ^0.8.9;
 
 import "../interfaces/IEigenLayrDelegation.sol";
-
 import "../interfaces/IInvestmentManager.sol";
 import "../interfaces/IInvestmentStrategy.sol";
 import "../permissions/RepositoryAccess.sol";

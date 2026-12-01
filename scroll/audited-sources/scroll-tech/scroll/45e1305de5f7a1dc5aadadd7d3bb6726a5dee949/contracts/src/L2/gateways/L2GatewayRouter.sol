@@ -5,7 +5,6 @@ pragma solidity =0.8.16;
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 
 import {IL2ScrollMessenger} from "../IL2ScrollMessenger.sol";
-
 import {IL2ERC20Gateway} from "./IL2ERC20Gateway.sol";
 import {IL2ETHGateway} from "./IL2ETHGateway.sol";
 import {IL2GatewayRouter} from "./IL2GatewayRouter.sol";
@@ -16,29 +15,23 @@ import {IL2GatewayRouter} from "./IL2GatewayRouter.sol";
 /// @dev One can also use this contract to query L1/L2 token address mapping.
 /// In the future, ERC-721 and ERC-1155 tokens will be added to the router too.
 contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when the given address is `address(0)`.
     error ErrorZeroAddress();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of `L2ScrollMessenger`.
     address public immutable messenger;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The address of L2ETHGateway.
     address public ethGateway;
@@ -50,11 +43,10 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
     // solhint-disable-next-line var-name-mixedcase
     mapping(address => address) public ERC20Gateway;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _messenger) {
         if (_messenger == address(0)) {
             revert ErrorZeroAddress();
@@ -81,11 +73,9 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
         }
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function getL2ERC20Address(address) external pure override returns (address) {
@@ -112,11 +102,9 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
         return _gateway;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function withdrawERC20(address _token, uint256 _amount, uint256 _gasLimit) external payable override {
@@ -177,11 +165,9 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
         revert("should never be called");
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the address of ETH gateway contract.
     /// @dev This function should only be called by contract owner.

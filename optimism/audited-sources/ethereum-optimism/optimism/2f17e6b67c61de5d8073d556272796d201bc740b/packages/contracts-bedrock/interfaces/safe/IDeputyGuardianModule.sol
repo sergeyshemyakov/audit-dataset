@@ -4,11 +4,9 @@ pragma solidity ^0.8.0;
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
-
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IFaultDisputeGame} from "interfaces/dispute/IFaultDisputeGame.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
-
 import {GnosisSafe as Safe} from "safe-contracts/GnosisSafe.sol";
 import {GameType, Timestamp} from "src/dispute/lib/Types.sol";
 

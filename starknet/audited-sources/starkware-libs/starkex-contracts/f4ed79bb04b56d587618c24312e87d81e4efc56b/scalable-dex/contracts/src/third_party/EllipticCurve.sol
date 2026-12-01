@@ -109,11 +109,7 @@ library EllipticCurve {
     /// @param _bb constant of curve
     /// @param _pp the modulus
     /// @return y coordinate y
-    function deriveY(uint8 _prefix, uint256 _x, uint256 _aa, uint256 _bb, uint256 _pp)
-        internal
-        pure
-        returns (uint256)
-    {
+    function deriveY(uint8 _prefix, uint256 _x, uint256 _aa, uint256 _bb, uint256 _pp) internal pure returns (uint256) {
         require(_prefix == 0x02 || _prefix == 0x03, "Invalid compressed EC point prefix");
 
         // x^3 + ax + b

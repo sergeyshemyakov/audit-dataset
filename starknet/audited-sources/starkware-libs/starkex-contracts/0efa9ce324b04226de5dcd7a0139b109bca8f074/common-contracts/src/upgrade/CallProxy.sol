@@ -7,7 +7,7 @@ import "../libraries/Common.sol";
 import "./StorageSlots.sol";
 
 /**
- * CallProxy is a 'call' based proxy.
+ *   CallProxy is a 'call' based proxy.
  *   It is a facade to a real implementation,
  *   only that unlike the Proxy pattern, it uses call and not delegatecall,
  *   so that the state is recorded on the called contract.
@@ -136,8 +136,12 @@ contract CallProxy is BlockDirectCall, StorageSlots {
 
             switch result
             // delegatecall returns 0 on error.
-            case 0 { revert(0, returndatasize()) }
-            default { return(0, returndatasize()) }
+            case 0 {
+                revert(0, returndatasize())
+            }
+            default {
+                return(0, returndatasize())
+            }
         }
     }
 }

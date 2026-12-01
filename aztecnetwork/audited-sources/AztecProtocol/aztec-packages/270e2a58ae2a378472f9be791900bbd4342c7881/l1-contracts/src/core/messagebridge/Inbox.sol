@@ -5,7 +5,6 @@ pragma solidity >=0.8.27;
 import {IRollup} from "@aztec/core/interfaces/IRollup.sol";
 import {IInbox} from "@aztec/core/interfaces/messagebridge/IInbox.sol";
 import {Constants} from "@aztec/core/libraries/ConstantsGen.sol";
-
 import {DataStructures} from "@aztec/core/libraries/DataStructures.sol";
 import {Errors} from "@aztec/core/libraries/Errors.sol";
 import {FrontierLib} from "@aztec/core/libraries/crypto/FrontierLib.sol";
@@ -46,9 +45,7 @@ contract Inbox is IInbox {
         SIZE = 2 ** _height;
 
         state = InboxState({
-            rollingHash: 0,
-            totalMessagesInserted: 0,
-            inProgress: uint64(Constants.INITIAL_L2_BLOCK_NUM) + 1
+            rollingHash: 0, totalMessagesInserted: 0, inProgress: uint64(Constants.INITIAL_L2_BLOCK_NUM) + 1
         });
 
         forest.initialize(_height);

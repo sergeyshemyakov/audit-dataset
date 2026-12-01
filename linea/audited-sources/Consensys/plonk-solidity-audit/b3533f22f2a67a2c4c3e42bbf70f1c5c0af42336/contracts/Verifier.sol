@@ -21,7 +21,6 @@ import {Utils} from "./Utils.sol";
 
 library PlonkVerifier {
     using Utils for *;
-
     uint256 constant r_mod = 21888242871839275222246405745257275088548364400416034343698204186575808495617;
     uint256 constant p_mod = 21888242871839275222246405745257275088696311157297823662689037894645226208583;
 
@@ -586,7 +585,9 @@ library PlonkVerifier {
 
                 point_acc_mul(l_state_folded_digests, add(mPtr, 0x80), acc_gamma, mPtrOffset)
                 fr_acc_mul(
-                    add(state, state_folded_claimed_values), add(aproof, proof_linearised_polynomial_at_zeta), acc_gamma
+                    add(state, state_folded_claimed_values),
+                    add(aproof, proof_linearised_polynomial_at_zeta),
+                    acc_gamma
                 )
                 mstore(add(state, state_check_var), acc_gamma)
 
@@ -668,7 +669,12 @@ library PlonkVerifier {
                 size_input := add(0x5, mul(size_input, 0x20)) // size in bytes: 15*32 bytes + 5 bytes for gamma
                 pop(
                     staticcall(
-                        sub(gas(), 2000), 0x2, add(mPtr, start_input), size_input, add(state, state_gamma_kzg), 0x20
+                        sub(gas(), 2000),
+                        0x2,
+                        add(mPtr, start_input),
+                        size_input,
+                        add(state, state_gamma_kzg),
+                        0x20
                     )
                 )
                 mstore(add(state, state_gamma_kzg), mod(mload(add(state, state_gamma_kzg)), r_mod))
@@ -703,7 +709,10 @@ library PlonkVerifier {
 
                 let commits_api_at_zeta := add(aproof, proof_openings_selector_commit_api_at_zeta)
                 let commits_api :=
-                    add(aproof, add(proof_openings_selector_commit_api_at_zeta, mul(vk_nb_commitments_commit_api, 0x20)))
+                    add(
+                        aproof,
+                        add(proof_openings_selector_commit_api_at_zeta, mul(vk_nb_commitments_commit_api, 0x20))
+                    )
                 for { let i := 0 } lt(i, vk_nb_commitments_commit_api) { i := add(i, 1) } {
                     mstore(mPtr, mload(commits_api))
                     mstore(add(mPtr, 0x20), mload(add(commits_api, 0x20)))

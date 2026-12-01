@@ -6,11 +6,9 @@ pragma solidity ^0.8.9;
  * @author River Keefer
  */
 library Lib_MerkleTree {
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Calculates a merkle root for a list of 32-byte leaf hashes.  WARNING: If the number
@@ -138,11 +136,9 @@ library Lib_MerkleTree {
         return _root == computedRoot;
     }
 
-    /**
-     *
+    /*********************
      * Private Functions *
-     *
-     */
+     *********************/
 
     /**
      * Calculates the integer ceiling of the log base 2 of an input.

@@ -20,7 +20,6 @@ import "../StorageSlots.sol";
 */
 contract V1toV3ExternalInitializer is ExternalInitializer, StarkExStorage, StorageSlots, LibConstants {
     using Addresses for address;
-
     uint256 constant ENTRY_NOT_FOUND = uint256(~0);
     uint256 constant MAX_DELAY = 28 days;
 

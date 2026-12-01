@@ -2,14 +2,13 @@
 pragma solidity 0.8.15;
 
 /* Testing utilities */
-
 import {ResourceMetering} from "../L1/ResourceMetering.sol";
 import {CrossDomainMessenger} from "../universal/CrossDomainMessenger.sol";
 import "./CommonTest.t.sol";
 import {Test} from "forge-std/Test.sol";
 import {Vm} from "forge-std/Vm.sol";
-// Free function for setting the prevBaseFee param in the OptimismPortal.
 
+// Free function for setting the prevBaseFee param in the OptimismPortal.
 function setPrevBaseFee(Vm _vm, address _op, uint128 _prevBaseFee) {
     _vm.store(address(_op), bytes32(uint256(1)), bytes32((block.number << 192) | _prevBaseFee));
 }
@@ -42,13 +41,7 @@ contract GasBenchMark_OptimismPortal is Portal_Initializer {
     constructor() {
         super.setUp();
         _defaultTx = Types.WithdrawalTransaction({
-            nonce: 0,
-            sender: alice,
-            target: bob,
-            mntValue: 100,
-            ethValue: ZERO_VALUE,
-            gasLimit: 100_000,
-            data: hex""
+            nonce: 0, sender: alice, target: bob, mntValue: 100, ethValue: ZERO_VALUE, gasLimit: 100_000, data: hex""
         });
 
         // Get withdrawal proof data we can use for testing.

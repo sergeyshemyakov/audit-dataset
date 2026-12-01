@@ -5,10 +5,8 @@ import "./MultisendEncoder.sol";
 import "@gnosis.pm/zodiac/contracts/factory/FactoryFriendly.sol";
 import "@gnosis.pm/zodiac/contracts/interfaces/IAvatar.sol";
 import "@openzeppelin/contracts-upgradeable/governance/GovernorUpgradeable.sol";
-
 import "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorCountingSimpleUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorSettingsUpgradeable.sol";
-
 import "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesUpgradeable.sol";
 
@@ -97,7 +95,10 @@ contract OZGovernorModule is
         uint256[] memory values,
         bytes[] memory calldatas,
         bytes32 /*descriptionHash*/
-    ) internal override {
+    )
+        internal
+        override
+    {
         (address to, uint256 value, bytes memory data, Enum.Operation operation) =
             MultisendEncoder.encodeMultisend(multisend, targets, values, calldatas);
         bool success = IAvatar(target).execTransactionFromModule(to, value, data, operation);

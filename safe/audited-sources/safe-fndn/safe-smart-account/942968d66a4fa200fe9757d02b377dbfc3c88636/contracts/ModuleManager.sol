@@ -1,5 +1,4 @@
 pragma solidity 0.4.24;
-
 import "./Enum.sol";
 import "./MasterCopy.sol";
 import "./Module.sol";
@@ -17,13 +16,16 @@ contract ModuleManager is SelfAuthorized {
     mapping(address => address) internal modules;
 
     /// @dev Fallback function accepts Ether transactions.
-    function() external payable {}
+    function() external payable;
+
 
     function setupModules(address to, bytes data) internal {
         require(modules[SENTINEL_MODULES] == 0, "Modules have already been initialized");
         modules[SENTINEL_MODULES] = SENTINEL_MODULES;
-        if (to != 0) {
+        if (
+            to != 0
             // Setup has to complete successfully or transaction fails.
+        ) {
             require(executeDelegateCall(to, data, gasleft()), "Could not finish initialization");
         }
     }

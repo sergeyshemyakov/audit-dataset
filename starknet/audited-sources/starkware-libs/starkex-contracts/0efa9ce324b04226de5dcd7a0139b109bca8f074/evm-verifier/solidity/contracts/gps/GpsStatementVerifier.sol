@@ -61,13 +61,12 @@ contract GpsStatementVerifier is GpsOutputParser, Identity, CairoBootloaderProgr
         // The values z and alpha are used only for the fact registration of the main page.
         // They are not part of the public input of CpuVerifier as they are computed there.
         // Take the relevant slice from 'cairoAuxInput'.
-        uint256[] calldata cairoPublicInput = (
-            cairoAuxInput[
-                :cairoAuxInput.length
-                // z and alpha.
-                - 2
-            ]
-        );
+        uint256[] calldata cairoPublicInput =
+        (cairoAuxInput[
+                :cairoAuxInput.length - 
+                        // z and alpha.
+                        2
+            ]);
 
         uint256[] memory publicMemoryPages;
         {
@@ -125,13 +124,12 @@ contract GpsStatementVerifier is GpsOutputParser, Identity, CairoBootloaderProgr
         require(nTasks < 2 ** 30, "Invalid number of tasks.");
 
         // Public memory length.
-        publicMemoryLength = (
-            PROGRAM_SIZE
-            // return fp and pc =
-            + 2 + N_MAIN_ARGS + N_MAIN_RETURN_VALUES
-            // Number of tasks cell =
-            + 1 + 2 * nTasks
-        );
+        publicMemoryLength =
+        (PROGRAM_SIZE + 
+                // return fp and pc =
+                2 + N_MAIN_ARGS + N_MAIN_RETURN_VALUES + 
+                // Number of tasks cell =
+                1 + 2 * nTasks);
         uint256[] memory publicMemory = new uint256[](N_WORDS_PER_PUBLIC_MEMORY_ENTRY * publicMemoryLength);
 
         uint256 offset = 0;

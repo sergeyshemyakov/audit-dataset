@@ -2,14 +2,11 @@
 pragma solidity 0.8.26;
 
 import {IDistributionContract} from "../interfaces/IDistributionContract.sol";
-
 import {ILBPStrategyBasic} from "../interfaces/ILBPStrategyBasic.sol";
-
 import {ParamsBuilder} from "../libraries/ParamsBuilder.sol";
 import {StrategyPlanner} from "../libraries/StrategyPlanner.sol";
 import {TickCalculations} from "../libraries/TickCalculations.sol";
 import {TokenPricing} from "../libraries/TokenPricing.sol";
-
 import {MigrationData} from "../types/MigrationData.sol";
 import {MigratorParameters} from "../types/MigratorParams.sol";
 import {BasePositionParams, FullRangeParams, OneSidedParams} from "../types/PositionTypes.sol";
@@ -20,12 +17,10 @@ import {IHooks} from "@uniswap/v4-core/src/interfaces/IHooks.sol";
 import {IPoolManager} from "@uniswap/v4-core/src/interfaces/IPoolManager.sol";
 import {FixedPoint96} from "@uniswap/v4-core/src/libraries/FixedPoint96.sol";
 import {FullMath} from "@uniswap/v4-core/src/libraries/FullMath.sol";
-
 import {LPFeeLibrary} from "@uniswap/v4-core/src/libraries/LPFeeLibrary.sol";
 import {TickMath} from "@uniswap/v4-core/src/libraries/TickMath.sol";
 import {Currency, CurrencyLibrary} from "@uniswap/v4-core/src/types/Currency.sol";
 import {PoolKey} from "@uniswap/v4-core/src/types/PoolKey.sol";
-
 import {IPositionManager} from "@uniswap/v4-periphery/src/interfaces/IPositionManager.sol";
 import {ActionConstants} from "@uniswap/v4-periphery/src/libraries/ActionConstants.sol";
 import {LiquidityAmounts} from "@uniswap/v4-periphery/src/libraries/LiquidityAmounts.sol";
@@ -123,9 +118,8 @@ contract LBPStrategyBasic is ILBPStrategyBasic, HookBasic {
 
         IAuction _auction = IAuction(
             address(
-                IAuctionFactory(auctionFactory).initializeDistribution(
-                    token, auctionSupply, auctionParameters, bytes32(0)
-                )
+                IAuctionFactory(auctionFactory)
+                    .initializeDistribution(token, auctionSupply, auctionParameters, bytes32(0))
             )
         );
 
@@ -235,10 +229,7 @@ contract LBPStrategyBasic is ILBPStrategyBasic, HookBasic {
     ///         Also validates that the migration block is after the end block of the auction.
     /// @dev Will revert if the parameters are not correcly encoded for AuctionParameters
     /// @param auctionParams The auction parameters that will be used to create the auction
-    function _validateAuctionParams(bytes memory auctionParams, MigratorParameters memory migratorParams)
-        private
-        pure
-    {
+    function _validateAuctionParams(bytes memory auctionParams, MigratorParameters memory migratorParams) private pure {
         AuctionParameters memory _auctionParams = abi.decode(auctionParams, (AuctionParameters));
         if (_auctionParams.fundsRecipient != ActionConstants.MSG_SENDER) {
             revert InvalidFundsRecipient(_auctionParams.fundsRecipient, ActionConstants.MSG_SENDER);
@@ -349,8 +340,9 @@ contract LBPStrategyBasic is ILBPStrategyBasic, HookBasic {
                 data.initialCurrencyAmount,
                 ParamsBuilder.FULL_RANGE_WITH_ONE_SIDED_SIZE
             );
-            (actions, params) =
-                _createOneSidedPositionPlan(baseParams, actions, params, data.initialTokenAmount, data.leftoverCurrency);
+            (actions, params) = _createOneSidedPositionPlan(
+                baseParams, actions, params, data.initialTokenAmount, data.leftoverCurrency
+            );
             // shouldCreatedOneSided could be true, but if the one sided position is not valid, only a full range position will be created and there will be no one sided params
             data.hasOneSidedParams = params.length == ParamsBuilder.FULL_RANGE_WITH_ONE_SIDED_SIZE;
         } else {
@@ -392,9 +384,10 @@ contract LBPStrategyBasic is ILBPStrategyBasic, HookBasic {
     /// @return The amount of tokens to transfer to the position manager
     function _getTokenTransferAmount(MigrationData memory data) private view returns (uint256) {
         // hasOneSidedParams can only be true if shouldCreateOneSided is true
-        return (reserveSupply > data.initialTokenAmount && data.hasOneSidedParams)
-            ? reserveSupply
-            : data.initialTokenAmount;
+        return
+            (reserveSupply > data.initialTokenAmount && data.hasOneSidedParams)
+                ? reserveSupply
+                : data.initialTokenAmount;
     }
 
     /// @notice Calculates the amount of currency to transfer

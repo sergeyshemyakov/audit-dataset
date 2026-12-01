@@ -6,9 +6,7 @@ pragma solidity ^0.6.11;
   The contract containing the state should implement these and verify correctness.
 */
 abstract contract MAcceptModifications {
-    function acceptDeposit(uint256 starkKey, uint256 vaultId, uint256 assetId, uint256 quantizedAmount)
-        internal
-        virtual;
+    function acceptDeposit(uint256 starkKey, uint256 vaultId, uint256 assetId, uint256 quantizedAmount) internal virtual;
 
     function allowWithdrawal(uint256 starkKey, uint256 assetId, uint256 quantizedAmount) internal virtual;
 

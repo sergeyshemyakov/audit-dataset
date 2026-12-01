@@ -22,15 +22,17 @@ library DataStoreUtils {
         assembly {
             //numCoefficients = totalChunks * (degree + 1)
             //NOTE: degree + 1 is the number of coefficients
-            numCoefficients :=
-                mul(totalChunks, add(shr(BIT_SHIFT_degree, calldataload(add(header.offset, HEADER_OFFSET_degree))), 1))
+            numCoefficients := mul(
+                totalChunks,
+                add(shr(BIT_SHIFT_degree, calldataload(add(header.offset, HEADER_OFFSET_degree))), 1)
+            )
         }
         return numCoefficients * BYTES_PER_COEFFICIENT;
     }
+
     /// @param header of the datastore that the coding ratio is being retrieved for
     /// @param totalChunks the total number of chunks expected in this datastore
     /// @return codingRatio of the datastore in basis points
-
     function getCodingRatio(bytes calldata header, uint32 totalChunks) internal pure returns (uint16) {
         uint32 codingRatio;
         assembly {
@@ -89,8 +91,7 @@ library DataStoreUtils {
         pure
         returns (bytes memory)
     {
-        return (
-            abi.encodePacked(
+        return (abi.encodePacked(
                 metadata.headerHash,
                 metadata.durationDataStoreId,
                 metadata.globalDataStoreId,
@@ -99,8 +100,7 @@ library DataStoreUtils {
                 metadata.fee,
                 metadata.confirmer,
                 metadata.signatoryRecordHash
-            )
-        );
+            ));
     }
 
     /// @notice uses `abi.encodePacked` to encode a DataStore's searchData into a compressed format
@@ -109,11 +109,9 @@ library DataStoreUtils {
         pure
         returns (bytes memory)
     {
-        return (
-            abi.encodePacked(
+        return (abi.encodePacked(
                 packDataStoreMetadata(searchData.metadata), searchData.duration, searchData.timestamp, searchData.index
-            )
-        );
+            ));
     }
 
     // CONSTANTS -- commented out lines are due to inline assembly supporting *only* 'direct number constants' (for now, at least)

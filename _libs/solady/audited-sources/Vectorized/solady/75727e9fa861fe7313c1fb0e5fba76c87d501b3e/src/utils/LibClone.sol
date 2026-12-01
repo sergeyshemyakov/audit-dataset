@@ -77,7 +77,8 @@ library LibClone {
 
     /// @dev The keccak256 of deployed code for the PUSH0 proxy,
     /// with the implementation set to `address(0)`.
-    bytes32 internal constant PUSH0_CLONE_CODE_HASH = 0x67bc6bde1b84d66e267c718ba44cf3928a615d29885537955cb43d44b3e789dc;
+    bytes32 internal constant PUSH0_CLONE_CODE_HASH =
+        0x67bc6bde1b84d66e267c718ba44cf3928a615d29885537955cb43d44b3e789dc;
 
     /// @dev The keccak256 of deployed code for the ERC-1167 CWIA proxy,
     /// with the implementation set to `address(0)`.

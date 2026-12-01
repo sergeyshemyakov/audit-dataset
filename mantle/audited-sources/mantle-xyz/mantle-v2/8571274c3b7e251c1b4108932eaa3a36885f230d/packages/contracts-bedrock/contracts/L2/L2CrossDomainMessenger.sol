@@ -11,7 +11,6 @@ import {CrossDomainMessenger} from "../universal/CrossDomainMessenger.sol";
 import {Semver} from "../universal/Semver.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
 import {L2ToL1MessagePasser} from "./L2ToL1MessagePasser.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 

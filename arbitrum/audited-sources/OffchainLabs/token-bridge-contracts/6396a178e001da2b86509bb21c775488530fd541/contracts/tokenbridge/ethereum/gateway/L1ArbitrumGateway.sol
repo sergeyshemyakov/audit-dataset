@@ -106,7 +106,11 @@ abstract contract L1ArbitrumGateway is L1ArbitrumMessenger, TokenGateway, ERC165
         emit WithdrawalFinalized(_token, _from, _to, exitNum, _amount);
     }
 
-    function getExternalCall(uint256, /* _exitNum */ address _initialDestination, bytes memory _initialData)
+    function getExternalCall(
+        uint256, /* _exitNum */
+        address _initialDestination,
+        bytes memory _initialData
+    )
         public
         view
         virtual

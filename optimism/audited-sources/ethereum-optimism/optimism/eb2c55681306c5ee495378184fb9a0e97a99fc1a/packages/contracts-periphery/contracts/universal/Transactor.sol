@@ -41,12 +41,7 @@ contract Transactor is Owned {
      * @return Boolean success value.
      * @return Bytes data returned by the call.
      */
-    function DELEGATECALL(address _target, bytes memory _data)
-        external
-        payable
-        onlyOwner
-        returns (bool, bytes memory)
-    {
+    function DELEGATECALL(address _target, bytes memory _data) external payable onlyOwner returns (bool, bytes memory) {
         // slither-disable-next-line controlled-delegatecall
         return _target.delegatecall(_data);
     }

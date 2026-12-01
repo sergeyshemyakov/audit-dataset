@@ -27,11 +27,10 @@ contract TokenAssetData is MainStorage, LibConstants, MTokenAssetData {
     function extractTokenSelector(bytes memory assetInfo) internal pure returns (bytes4 selector) {
         // solium-disable-next-line security/no-inline-assembly
         assembly {
-            selector :=
-                and(
-                    0xffffffff00000000000000000000000000000000000000000000000000000000,
-                    mload(add(assetInfo, SELECTOR_OFFSET))
-                )
+            selector := and(
+                0xffffffff00000000000000000000000000000000000000000000000000000000,
+                mload(add(assetInfo, SELECTOR_OFFSET))
+            )
         }
     }
 

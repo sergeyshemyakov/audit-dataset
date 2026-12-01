@@ -7,7 +7,6 @@ import {SafeCall} from "../libraries/SafeCall.sol";
 import {OptimismMintableERC20} from "../universal/OptimismMintableERC20.sol";
 import {Semver} from "../universal/Semver.sol";
 import {StandardBridge} from "../universal/StandardBridge.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
@@ -335,13 +334,13 @@ contract L2StandardBridge is StandardBridge, Semver {
             _minGasLimit
         );
     }
+
     /**
      * @notice Emits the legacy WithdrawalInitiated event followed by the ETHBridgeInitiated event.
      *         This is necessary for backwards compatibility with the legacy bridge.
      *
      * @inheritdoc StandardBridge
      */
-
     function _emitETHBridgeInitiated(address _from, address _to, uint256 _amount, bytes memory _extraData)
         internal
         override

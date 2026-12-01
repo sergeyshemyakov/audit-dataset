@@ -28,9 +28,11 @@ pragma solidity ^0.8.9;
  */
 library BN254 {
     // modulus for the underlying field F_p of the elliptic curve
-    uint256 internal constant FP_MODULUS = 21888242871839275222246405745257275088696311157297823662689037894645226208583;
+    uint256 internal constant FP_MODULUS =
+        21888242871839275222246405745257275088696311157297823662689037894645226208583;
     // modulus for the underlying field F_r of the elliptic curve
-    uint256 internal constant FR_MODULUS = 21888242871839275222246405745257275088548364400416034343698204186575808495617;
+    uint256 internal constant FR_MODULUS =
+        21888242871839275222246405745257275088548364400416034343698204186575808495617;
 
     // primitive root of unity
     uint256 internal constant OMEGA = 10359452186428527605436343203440067497552205259388878191021578220384701716497;
@@ -52,12 +54,12 @@ library BN254 {
     uint256 internal constant G2x0 = 10857046999023057135944570762232829481370756359578518086990519993285655852781;
     uint256 internal constant G2y1 = 4082367875863433681332203403145435568316851327593401208105741076214120093531;
     uint256 internal constant G2y0 = 8495653923123431417604973247489272438418190587263600148770280649306958101930;
+
     /// @notice returns the G2 generator
     /// @dev mind the ordering of the 1s and 0s!
     ///      this is because of the (unknown to us) convention used in the bn254 pairing precompile contract
     ///      "Elements a * i + b of F_p^2 are encoded as two elements of F_p, (a, b)."
     ///      https://github.com/ethereum/EIPs/blob/master/EIPS/eip-197.md#encoding
-
     function generatorG2() internal pure returns (G2Point memory) {
         return G2Point([G2x1, G2x0], [G2y1, G2y0]);
     }
@@ -84,7 +86,8 @@ library BN254 {
         return G2Point([G2SRSx0, G2SRSx1], [G2SRSy0, G2SRSy1]);
     }
 
-    bytes32 internal constant powersOfTauMerkleRoot = 0x22c998e49752bbb1918ba87d6d59dd0e83620a311ba91dd4b2cc84990b31b56f;
+    bytes32 internal constant powersOfTauMerkleRoot =
+        0x22c998e49752bbb1918ba87d6d59dd0e83620a311ba91dd4b2cc84990b31b56f;
 
     /**
      * @param p Some point in G1.
@@ -115,7 +118,9 @@ library BN254 {
             success := staticcall(sub(gas(), 2000), 6, input, 0x80, r, 0x40)
             // Use "invalid" to make gas estimation work
             switch success
-            case 0 { invalid() }
+            case 0 {
+                invalid()
+            }
         }
 
         require(success, "ec-add-failed");
@@ -137,7 +142,9 @@ library BN254 {
             success := staticcall(sub(gas(), 2000), 7, input, 0x60, r, 0x40)
             // Use "invalid" to make gas estimation work
             switch success
-            case 0 { invalid() }
+            case 0 {
+                invalid()
+            }
         }
         require(success, "ec-mul-failed");
     }
@@ -176,7 +183,9 @@ library BN254 {
             success := staticcall(sub(gas(), 2000), 8, input, mul(12, 0x20), out, 0x20)
             // Use "invalid" to make gas estimation work
             switch success
-            case 0 { invalid() }
+            case 0 {
+                invalid()
+            }
         }
 
         require(success, "pairing-opcode-failed");

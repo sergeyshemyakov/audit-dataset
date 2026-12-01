@@ -6,7 +6,6 @@ import {Hashing} from "../libraries/Hashing.sol";
 import {LegacyCrossDomainUtils} from "../libraries/LegacyCrossDomainUtils.sol";
 import {Types} from "../libraries/Types.sol";
 import {CommonTest} from "./CommonTest.t.sol";
-
 import {console} from "forge-std/console.sol";
 
 contract Hashing_hashDepositSource_Test is CommonTest {

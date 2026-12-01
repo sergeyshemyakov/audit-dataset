@@ -5,7 +5,6 @@ import "../state/Deserialize.sol";
 import "../state/Machine.sol";
 import "../state/Module.sol";
 import "../state/Value.sol";
-
 import "./IOneStepProver.sol";
 
 contract OneStepProverMath is IOneStepProver {
@@ -315,10 +314,7 @@ contract OneStepProverMath is IOneStepProver {
         mach.valueStack.push(ValueLib.newI64(res));
     }
 
-    function executeI32WrapI64(Machine memory mach, Module memory, Instruction calldata, bytes calldata)
-        internal
-        pure
-    {
+    function executeI32WrapI64(Machine memory mach, Module memory, Instruction calldata, bytes calldata) internal pure {
         uint64 a = mach.valueStack.pop().assumeI64();
 
         uint32 a32 = uint32(a);
@@ -423,9 +419,7 @@ contract OneStepProverMath is IOneStepProver {
 
         uint16 opcode = inst.opcode;
 
-        function(Machine memory, Module memory, Instruction calldata, bytes calldata)
-            internal
-            pure impl;
+        function(Machine memory, Module memory, Instruction calldata, bytes calldata) internal pure impl;
         if (opcode == Instructions.I32_EQZ || opcode == Instructions.I64_EQZ) {
             impl = executeEqz;
         } else if (

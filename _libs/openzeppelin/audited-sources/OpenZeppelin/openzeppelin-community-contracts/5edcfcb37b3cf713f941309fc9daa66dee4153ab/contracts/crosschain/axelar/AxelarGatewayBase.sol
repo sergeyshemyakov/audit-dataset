@@ -49,11 +49,7 @@ abstract contract AxelarGatewayBase is Ownable {
     }
 
     /// @dev Registers a chain equivalence between a CAIP-2 chain identifier and an Axelar network identifier.
-    function registerChainEquivalence(string calldata caip2, string calldata axelarSupported)
-        public
-        virtual
-        onlyOwner
-    {
+    function registerChainEquivalence(string calldata caip2, string calldata axelarSupported) public virtual onlyOwner {
         require(bytes(_chainEquivalence[caip2]).length == 0, ChainEquivalenceAlreadyRegistered(caip2));
         _chainEquivalence[caip2] = axelarSupported;
         _chainEquivalence[axelarSupported] = caip2;

@@ -10,7 +10,6 @@ import {ReinitializableBase} from "src/universal/ReinitializableBase.sol";
 import {Constants} from "src/libraries/Constants.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";

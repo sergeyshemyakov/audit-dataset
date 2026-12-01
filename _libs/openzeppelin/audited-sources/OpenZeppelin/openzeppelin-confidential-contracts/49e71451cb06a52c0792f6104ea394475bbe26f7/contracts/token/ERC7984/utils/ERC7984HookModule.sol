@@ -69,7 +69,13 @@ abstract contract ERC7984HookModule is IERC7984HookModule, ERC165 {
      * @dev Internal function which may be overridden by the derived contract to perform actions
      * when the module is installed.
      */
-    function _onInstall(address token, bytes calldata /* initData */ ) internal virtual {
+    function _onInstall(
+        address token,
+        bytes calldata /* initData */
+    )
+        internal
+        virtual
+    {
         _installed[token] = true;
     }
 
@@ -77,7 +83,13 @@ abstract contract ERC7984HookModule is IERC7984HookModule, ERC165 {
      * @dev Internal function which may be overridden by the derived contract to perform actions
      * when the module is uninstalled.
      */
-    function _onUninstall(address token, bytes calldata /* deinitData */ ) internal virtual {
+    function _onUninstall(
+        address token,
+        bytes calldata /* deinitData */
+    )
+        internal
+        virtual
+    {
         delete _installed[token];
     }
 
@@ -87,7 +99,15 @@ abstract contract ERC7984HookModule is IERC7984HookModule, ERC165 {
      *
      * NOTE: ACL allowance on `encryptedAmount` is already checked for `msg.sender` in {preTransfer}.
      */
-    function _preTransfer(address, /* token */ address, /* from */ address, /* to */ euint64 /* encryptedAmount */ )
+    function _preTransfer(
+        address,
+        /* token */
+        address,
+        /* from */
+        address,
+        /* to */
+        euint64 /* encryptedAmount */
+    )
         internal
         virtual
         returns (ebool)
@@ -101,10 +121,17 @@ abstract contract ERC7984HookModule is IERC7984HookModule, ERC165 {
      *
      * NOTE: ACL allowance on `encryptedAmount` is already checked for `msg.sender` in {postTransfer}.
      */
-    function _postTransfer(address, /*token*/ address, /*from*/ address, /*to*/ euint64 /*encryptedAmount*/ )
+    function _postTransfer(
+        address,
+        /*token*/
+        address,
+        /*from*/
+        address,
+        /*to*/
+        euint64 /*encryptedAmount*/
+    )
         internal
-        virtual
-    {
+        virtual {
         // default to no-op
     }
 

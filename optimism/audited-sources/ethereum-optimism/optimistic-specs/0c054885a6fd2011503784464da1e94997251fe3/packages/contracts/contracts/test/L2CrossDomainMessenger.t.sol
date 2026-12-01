@@ -10,13 +10,10 @@ import {AddressAliasHelper} from "@eth-optimism/contracts/standards/AddressAlias
 
 import {L2OutputOracle} from "../L1/L2OutputOracle.sol";
 import {OptimismPortal} from "../L1/OptimismPortal.sol";
-
 import {L1CrossDomainMessenger} from "../L1/messaging/L1CrossDomainMessenger.sol";
-
 import {IWithdrawer} from "../L2/IWithdrawer.sol";
 import {Withdrawer} from "../L2/Withdrawer.sol";
 import {L2CrossDomainMessenger} from "../L2/messaging/L2CrossDomainMessenger.sol";
-
 import {Lib_BedrockPredeployAddresses} from "../libraries/Lib_BedrockPredeployAddresses.sol";
 
 import {Lib_DefaultValues} from "@eth-optimism/contracts/libraries/constants/Lib_DefaultValues.sol";

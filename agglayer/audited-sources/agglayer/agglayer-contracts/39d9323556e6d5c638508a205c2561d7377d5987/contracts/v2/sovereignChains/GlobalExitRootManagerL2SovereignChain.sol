@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0
 
 pragma solidity 0.8.28;
-
 import "../../PolygonZkEVMGlobalExitRootL2.sol";
 import "../lib/Hashes.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
@@ -88,13 +87,13 @@ contract GlobalExitRootManagerL2SovereignChain is PolygonZkEVMGlobalExitRootL2, 
         }
         _;
     }
+
     /**
      * @notice Insert a new global exit root
      * @dev After inserting the new global exit root, the hash chain value is updated.
      *      A hash chain is being used to make optimized proof generations of GERs.
      * @param _newRoot new global exit root to insert
      */
-
     function insertGlobalExitRoot(bytes32 _newRoot) external onlyGlobalExitRootUpdater {
         // do not insert GER if already set
         if (globalExitRootMap[_newRoot] == 0) {

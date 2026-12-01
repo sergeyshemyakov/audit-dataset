@@ -32,7 +32,7 @@ import "./IAccessControlDefaultAdminRules.sol";
  *     3 days,
  *     msg.sender // Explicit initial `DEFAULT_ADMIN_ROLE` holder
  *    ) {}
- * }
+ *}
  * ```
  *
  * NOTE: The `delay` can only be set in the constructor and is fixed thereafter.

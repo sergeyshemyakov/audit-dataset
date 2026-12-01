@@ -5,7 +5,6 @@ pragma solidity 0.8.15;
 import {FaultDisputeGameV2} from "src/dispute/v2/FaultDisputeGameV2.sol";
 
 // Libraries
-
 import {BadAuth} from "src/dispute/lib/Errors.sol";
 import {Claim} from "src/dispute/lib/Types.sol";
 

@@ -1,5 +1,4 @@
 pragma solidity >=0.5.0 <0.7.0;
-
 import "./Proxy.sol";
 
 /// @title Delegate Constructor Proxy - Generic proxy contract allows to execute all transactions applying the code of a master contract. It is possible to send along initialization data with the constructor.

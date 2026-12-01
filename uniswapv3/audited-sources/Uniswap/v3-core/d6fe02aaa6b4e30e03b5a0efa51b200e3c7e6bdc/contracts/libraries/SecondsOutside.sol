@@ -70,11 +70,7 @@ library SecondsOutside {
     /// @param tick the tick to get the seconds outside value for
     /// @param tickSpacing the spacing between usable ticks
     /// @return the seconds outside value for that tick
-    function get(mapping(int24 => uint256) storage self, int24 tick, int24 tickSpacing)
-        internal
-        view
-        returns (uint32)
-    {
+    function get(mapping(int24 => uint256) storage self, int24 tick, int24 tickSpacing) internal view returns (uint32) {
         (int24 wordPos, uint8 shift) = position(tick, tickSpacing);
         uint256 prev = self[wordPos];
         return uint32(prev >> shift);

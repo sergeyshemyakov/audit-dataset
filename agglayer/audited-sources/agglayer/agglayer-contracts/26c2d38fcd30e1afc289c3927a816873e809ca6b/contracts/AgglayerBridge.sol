@@ -5,7 +5,6 @@ pragma solidity 0.8.28;
 import "./interfaces/IAgglayerBridge.sol";
 import "./interfaces/IBaseLegacyAgglayerGER.sol";
 import "./interfaces/IBridgeMessageReceiver.sol";
-
 import {IProxyAdmin} from "./interfaces/IProxyAdmin.sol";
 import {IVersion} from "./interfaces/IVersion.sol";
 import {BridgeLib} from "./lib/BridgeLib.sol";
@@ -13,7 +12,6 @@ import "./lib/BytecodeStorer.sol";
 import "./lib/DepositContractV2.sol";
 import "./lib/EmergencyManager.sol";
 import "./lib/GlobalExitRootLib.sol";
-
 import {ITokenWrappedBridgeUpgradeable, TokenWrappedBridgeUpgradeable} from "./lib/TokenWrappedBridgeUpgradeable.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {ERC1967Utils} from "@openzeppelin/contracts5/proxy/ERC1967/ERC1967Utils.sol";
@@ -815,14 +813,12 @@ contract AgglayerBridge is DepositContractV2, EmergencyManager, IAgglayerBridge,
             }
         } else {
             // Verify merkle proof against rollup exit root
-            if (
-                !verifyMerkleProof(
+            if (!verifyMerkleProof(
                     calculateRoot(leafValue, smtProofLocalExitRoot, leafIndex),
                     smtProofRollupExitRoot,
                     indexRollup,
                     rollupExitRoot
-                )
-            ) {
+                )) {
                 revert InvalidSmtProof();
             }
         }

@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 import {CrossDomainOwnable2} from "../L2/CrossDomainOwnable2.sol";
-
 import {Encoding} from "../libraries/Encoding.sol";
 import {Hashing} from "../libraries/Hashing.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";

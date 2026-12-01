@@ -30,7 +30,10 @@ abstract contract Account is AccountCore, ERC721Holder, ERC1155Holder, ERC7739 {
      * hashing for readability. This assumes the underlying signature scheme implements `signTypedData`, which will be
      * the case when combined with {SignerECDSA} or {SignerERC7702}.
      */
-    function _signableUserOpHash(PackedUserOperation calldata userOp, bytes32 /*userOpHash*/ )
+    function _signableUserOpHash(
+        PackedUserOperation calldata userOp,
+        bytes32 /*userOpHash*/
+    )
         internal
         view
         virtual

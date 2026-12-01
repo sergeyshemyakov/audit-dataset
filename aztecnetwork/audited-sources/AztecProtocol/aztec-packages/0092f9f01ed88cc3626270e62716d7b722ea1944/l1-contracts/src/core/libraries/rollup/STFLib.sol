@@ -3,7 +3,6 @@
 pragma solidity >=0.8.27;
 
 import {GenesisState, IRollupCore, RollupStore} from "@aztec/core/interfaces/IRollup.sol";
-
 import {Errors} from "@aztec/core/libraries/Errors.sol";
 import {Epoch, Slot, TimeLib, Timestamp} from "@aztec/core/libraries/TimeLib.sol";
 import {
@@ -13,7 +12,6 @@ import {
 } from "@aztec/core/libraries/compressed-data/CheckpointLog.sol";
 import {ChainTipsLib, CompressedChainTips} from "@aztec/core/libraries/compressed-data/Tips.sol";
 import {CompressedFeeHeader, FeeHeaderLib} from "@aztec/core/libraries/compressed-data/fees/FeeStructs.sol";
-
 import {CompressedSlot, CompressedTimeMath} from "@aztec/shared/libraries/CompressedTimeMath.sol";
 
 /**

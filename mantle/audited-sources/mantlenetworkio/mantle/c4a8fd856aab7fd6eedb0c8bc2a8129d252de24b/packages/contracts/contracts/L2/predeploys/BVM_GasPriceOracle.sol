@@ -2,7 +2,6 @@
 pragma solidity ^0.8.9;
 
 /* External Imports */
-
 import {IBVM_GasPriceOracle} from "./iBVM_GasPriceOracle.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 
@@ -18,11 +17,9 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
  * the deployed bytecode instead of running the initcode.
  */
 contract BVM_GasPriceOracle is Ownable, IBVM_GasPriceOracle {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     // Current L2 gas price
     uint256 public gasPrice;
@@ -45,11 +42,9 @@ contract BVM_GasPriceOracle is Ownable, IBVM_GasPriceOracle {
     // daSwitch Switch controls whether enable DA
     uint256 public daSwitch;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _owner Address that will initially own this contract.
@@ -63,11 +58,10 @@ contract BVM_GasPriceOracle is Ownable, IBVM_GasPriceOracle {
         _;
     }
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event GasPriceUpdated(uint256);
     event L1BaseFeeUpdated(uint256);
     event DAGasPriceUpdated(uint256);
@@ -77,11 +71,10 @@ contract BVM_GasPriceOracle is Ownable, IBVM_GasPriceOracle {
     event IsBurningUpdated(uint256);
     event ChargeUpdated(uint256);
     event DASwitchUpdated(uint256);
-    /**
-     *
+
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Allows the owner to modify the l2 gas price.

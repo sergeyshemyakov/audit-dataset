@@ -2,17 +2,14 @@
 pragma solidity ^0.8.9;
 
 /* Interface Imports */
-
 import {IL2ERC20Bridge} from "../../L2/messaging/IL2ERC20Bridge.sol";
 import {IL1ERC20Bridge} from "./IL1ERC20Bridge.sol";
 import {IL1StandardBridge} from "./IL1StandardBridge.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 /* Library Imports */
 import {CrossDomainEnabled} from "../../libraries/bridge/CrossDomainEnabled.sol";
 import {Lib_PredeployAddresses} from "../../libraries/constants/Lib_PredeployAddresses.sol";
-
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Address} from "@openzeppelin/contracts/utils/Address.sol";
 
@@ -26,31 +23,26 @@ import {Address} from "@openzeppelin/contracts/utils/Address.sol";
 contract L1StandardBridge is IL1StandardBridge, CrossDomainEnabled {
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /********************************
      * External Contract References *
-     *
-     */
+     ********************************/
+
     address public l2TokenBridge;
     address public l1MantleAddress;
 
     // Maps L1 token to L2 token to balance of the L1 token deposited
     mapping(address => mapping(address => uint256)) public deposits;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     // This contract lives behind a proxy, so the constructor parameters will go unused.
     constructor() CrossDomainEnabled(address(0)) {}
 
-    /**
-     *
+    /******************
      * Initialization *
-     *
-     */
+     ******************/
 
     /**
      * @param _l1messenger L1 Messenger address being used for cross-chain communications.
@@ -65,11 +57,9 @@ contract L1StandardBridge is IL1StandardBridge, CrossDomainEnabled {
         l1MantleAddress = _l1MantleAddress;
     }
 
-    /**
-     *
+    /**************
      * Depositing *
-     *
-     */
+     **************/
 
     /**
      * @dev Modifier requiring sender to be EOA.  This check could be bypassed by a malicious
@@ -222,11 +212,9 @@ contract L1StandardBridge is IL1StandardBridge, CrossDomainEnabled {
         emit ERC20DepositInitiated(_l1Token, _l2Token, _from, _to, _amount, _data);
     }
 
-    /**
-     *
+    /*************************
      * Cross-chain Functions *
-     *
-     */
+     *************************/
 
     /**
      * @inheritdoc IL1StandardBridge

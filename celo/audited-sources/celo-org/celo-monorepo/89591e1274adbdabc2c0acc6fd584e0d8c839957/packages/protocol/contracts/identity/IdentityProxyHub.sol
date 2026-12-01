@@ -1,7 +1,6 @@
 pragma solidity ^0.5.13;
 
 import "../common/Create2.sol";
-
 import "../common/UsingRegistry.sol";
 import "../common/interfaces/ICeloVersionedContract.sol";
 import "./IdentityProxy.sol";

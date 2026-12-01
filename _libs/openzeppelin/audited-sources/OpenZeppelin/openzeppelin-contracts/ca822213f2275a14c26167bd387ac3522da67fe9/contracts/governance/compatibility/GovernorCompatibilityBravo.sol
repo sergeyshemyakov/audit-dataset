@@ -4,7 +4,6 @@
 pragma solidity ^0.8.0;
 
 import "../../utils/math/SafeCast.sol";
-
 import "../Governor.sol";
 import "../extensions/IGovernorTimelock.sol";
 import "./IGovernorCompatibilityBravo.sol";
@@ -295,7 +294,11 @@ abstract contract GovernorCompatibilityBravo is IGovernorTimelock, IGovernorComp
         uint8 support,
         uint256 weight,
         bytes memory // params
-    ) internal virtual override {
+    )
+        internal
+        virtual
+        override
+    {
         ProposalDetails storage details = _proposalDetails[proposalId];
         Receipt storage receipt = details.receipts[account];
 

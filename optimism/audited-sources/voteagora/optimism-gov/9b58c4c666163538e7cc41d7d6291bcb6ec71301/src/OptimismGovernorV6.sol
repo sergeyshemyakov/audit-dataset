@@ -2,16 +2,14 @@
 pragma solidity 0.8.19;
 
 import {OptimismGovernorV5} from "./OptimismGovernorV5.sol";
-
 import {IProposalTypesConfigurator} from "./interfaces/IProposalTypesConfigurator.sol";
 import {IVotableSupplyOracle} from "./interfaces/IVotableSupplyOracle.sol";
-
 import {GovernorCountingSimpleUpgradeableV2} from "./lib/openzeppelin/v2/GovernorCountingSimpleUpgradeableV2.sol";
 import {IGovernorUpgradeable} from "./lib/openzeppelin/v2/GovernorUpgradeableV2.sol";
-import {GovernorVotesQuorumFractionUpgradeableV2} from
-    "./lib/openzeppelin/v2/GovernorVotesQuorumFractionUpgradeableV2.sol";
+import {
+    GovernorVotesQuorumFractionUpgradeableV2
+} from "./lib/openzeppelin/v2/GovernorVotesQuorumFractionUpgradeableV2.sol";
 import {VotingModule} from "./modules/VotingModule.sol";
-
 import {TimersUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/TimersUpgradeable.sol";
 import {SafeCastUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/math/SafeCastUpgradeable.sol";
 

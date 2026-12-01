@@ -3,21 +3,17 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {LibString} from "@solady/utils/LibString.sol";
-
 import {Duration} from "src/dispute/lib/LibUDT.sol";
 import {Claim, GameType, GameTypes, Hash} from "src/dispute/lib/Types.sol";
 import {Constants} from "src/libraries/Constants.sol";
 
 // Interfaces
-
 import {IL1StandardBridge} from "interfaces/L1/IL1StandardBridge.sol";
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IMIPS64} from "interfaces/cannon/IMIPS64.sol";
 import {IPreimageOracle} from "interfaces/cannon/IPreimageOracle.sol";
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IBigStepper} from "interfaces/dispute/IBigStepper.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
@@ -180,10 +176,12 @@ contract StandardValidatorUtils {
         IDisputeGameFactory dgf = IDisputeGameFactory(_sysCfg.disputeGameFactory());
         _errors = internalRequire(address(dgf.gameImpls(GameTypes.CANNON)) == address(0), "PLDG-NOSHAPE", _errors);
         _errors = internalRequire(address(dgf.gameImpls(GameTypes.SUPER_CANNON)) == address(0), "SCDG-NOSHAPE", _errors);
-        _errors =
-            internalRequire(address(dgf.gameImpls(GameTypes.SUPER_PERMISSIONED)) == address(0), "SPDG-NOSHAPE", _errors);
-        _errors =
-            internalRequire(address(dgf.gameImpls(GameTypes.SUPER_CANNON_KONA)) == address(0), "SCKDG-NOSHAPE", _errors);
+        _errors = internalRequire(
+            address(dgf.gameImpls(GameTypes.SUPER_PERMISSIONED)) == address(0), "SPDG-NOSHAPE", _errors
+        );
+        _errors = internalRequire(
+            address(dgf.gameImpls(GameTypes.SUPER_CANNON_KONA)) == address(0), "SCKDG-NOSHAPE", _errors
+        );
         // TODO(#21529): add ZKDG-NOSHAPE check here once the super-root ZKDisputeGame is ready to be used
         // after interop migration. After that, ZK_DISPUTE_GAME must never be registered on non-super-root chains.
         _errors = internalRequire(

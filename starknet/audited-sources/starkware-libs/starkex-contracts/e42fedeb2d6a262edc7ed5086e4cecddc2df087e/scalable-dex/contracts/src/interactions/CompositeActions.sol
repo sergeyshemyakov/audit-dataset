@@ -18,10 +18,12 @@ abstract contract CompositeActions is MDeposits, MUsers {
     }
 
     function registerAndDepositEth( // NOLINT: locked-ether.
-    address ethKey, uint256 starkKey, bytes calldata signature, uint256 assetType, uint256 vaultId)
-        external
-        payable
-    {
+        address ethKey,
+        uint256 starkKey,
+        bytes calldata signature,
+        uint256 assetType,
+        uint256 vaultId
+    ) external payable {
         registerUser(ethKey, starkKey, signature);
         depositEth(starkKey, assetType, vaultId);
     }

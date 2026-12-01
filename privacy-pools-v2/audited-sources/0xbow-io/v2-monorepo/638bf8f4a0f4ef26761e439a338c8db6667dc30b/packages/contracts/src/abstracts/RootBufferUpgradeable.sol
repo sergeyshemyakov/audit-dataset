@@ -97,3 +97,4 @@ abstract contract RootBufferUpgradeable is IRootBuffer, Initializable {
         $.currentRootIndex = _nextIndex;
     }
 }
+

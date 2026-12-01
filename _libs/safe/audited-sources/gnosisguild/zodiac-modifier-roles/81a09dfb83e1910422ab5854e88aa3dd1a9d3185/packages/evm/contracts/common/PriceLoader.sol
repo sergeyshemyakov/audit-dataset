@@ -33,6 +33,7 @@ library PriceLoader {
      *  | Returns zero price    | (true, <32 bytes>)    | price == 0                    | PricingAdapterZeroPrice         |
      *
      */
+
     function load(address adapter, bytes memory params) internal view returns (Status, uint256) {
         if (adapter == address(0)) {
             return (Status.Ok, ONE);

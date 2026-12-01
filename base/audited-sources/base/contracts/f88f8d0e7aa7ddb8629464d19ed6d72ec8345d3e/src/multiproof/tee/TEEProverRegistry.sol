@@ -13,7 +13,6 @@ import {
 } from "interfaces/multiproof/tee/INitroEnclaveVerifier.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 import {OwnableManagedUpgradeable} from "lib/op-enclave/contracts/src/OwnableManagedUpgradeable.sol";
-
 import {GameType} from "src/dispute/lib/Types.sol";
 
 /// @title TEEProverRegistry
@@ -26,7 +25,6 @@ import {GameType} from "src/dispute/lib/Types.sol";
 contract TEEProverRegistry is OwnableManagedUpgradeable, ISemver {
     using EnumerableSetLib for EnumerableSetLib.AddressSet;
     /// @notice Maximum age of an attestation document (60 minutes), in seconds.
-
     uint256 public constant MAX_AGE = 60 minutes;
 
     /// @notice Conversion factor from milliseconds to seconds.

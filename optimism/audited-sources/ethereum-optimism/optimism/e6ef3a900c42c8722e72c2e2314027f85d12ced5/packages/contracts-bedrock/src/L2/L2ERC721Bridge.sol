@@ -3,13 +3,11 @@ pragma solidity 0.8.15;
 
 import {ERC165Checker} from "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol";
 import {L1ERC721Bridge} from "src/L1/L1ERC721Bridge.sol";
-
 import {Constants} from "src/libraries/Constants.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";
 import {CrossDomainMessenger} from "src/universal/CrossDomainMessenger.sol";
 import {ERC721Bridge} from "src/universal/ERC721Bridge.sol";
 import {IOptimismMintableERC721} from "src/universal/IOptimismMintableERC721.sol";
-
 import {ISemver} from "src/universal/ISemver.sol";
 import {StandardBridge} from "src/universal/StandardBridge.sol";
 

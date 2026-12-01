@@ -4,10 +4,8 @@ pragma solidity ^0.6.11;
 import "../../components/Freezable.sol";
 import "../../components/KeyGetters.sol";
 import "../../components/MainGovernance.sol";
-
 import "../../interactions/ForcedTradeActionState.sol";
 import "../../interactions/ForcedTrades.sol";
-
 import "../../interactions/ForcedWithdrawalActionState.sol";
 import "../../interactions/ForcedWithdrawals.sol";
 import "../../interfaces/SubContractor.sol";
@@ -22,7 +20,12 @@ contract PerpetualForcedActions is
     ForcedWithdrawals,
     ForcedWithdrawalActionState
 {
-    function initialize(bytes calldata /* data */ ) external override {
+    function initialize(
+        bytes calldata /* data */
+    )
+        external
+        override
+    {
         revert("NOT_IMPLEMENTED");
     }
 

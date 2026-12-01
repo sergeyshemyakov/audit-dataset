@@ -5,7 +5,7 @@ import "./MainStorage.sol";
 import "./Operator.sol";
 
 /**
- * Operator implementation for StarkEx (StarkExchange & StarkPerpetual).
+ *   Operator implementation for StarkEx (StarkExchange & StarkPerpetual).
  */
 abstract contract StarkExOperator is MainStorage, Operator {
     function initialize() internal {

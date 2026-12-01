@@ -14,7 +14,9 @@ library Create2 {
         address deployedAddress;
         assembly {
             deployedAddress := create2(0, add(initCode, 32), mload(initCode), salt)
-            if iszero(extcodesize(deployedAddress)) { revert(0, 0) }
+            if iszero(extcodesize(deployedAddress)) {
+                revert(0, 0)
+            }
         }
         return deployedAddress;
     }

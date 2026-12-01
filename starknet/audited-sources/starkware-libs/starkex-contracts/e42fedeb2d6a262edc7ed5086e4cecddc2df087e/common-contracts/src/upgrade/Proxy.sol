@@ -7,7 +7,7 @@ import "./ProxyStorage.sol";
 import "./StorageSlots.sol";
 
 /**
- * The Proxy contract implements delegation of calls to other contracts (`implementations`), with
+ *   The Proxy contract implements delegation of calls to other contracts (`implementations`), with
  *   proper forwarding of return values and revert reasons. This pattern allows retaining the contract
  *   storage while replacing implementation code.
  *
@@ -107,7 +107,12 @@ contract Proxy is ProxyStorage, ProxyGovernance, StorageSlots {
       This method blocks delegation to initialize().
       Only upgradeTo should be able to delegate call to initialize().
     */
-    function initialize(bytes calldata /*data*/ ) external pure {
+    function initialize(
+        bytes calldata /*data*/
+    )
+        external
+        pure
+    {
         revert("CANNOT_CALL_INITIALIZE");
     }
 

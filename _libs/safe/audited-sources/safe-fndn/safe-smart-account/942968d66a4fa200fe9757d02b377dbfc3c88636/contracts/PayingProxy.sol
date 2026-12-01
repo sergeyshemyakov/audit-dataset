@@ -1,5 +1,4 @@
 pragma solidity 0.4.24;
-
 import "./DelegateConstructorProxy.sol";
 import "./interfaces/ERC20Token.sol";
 

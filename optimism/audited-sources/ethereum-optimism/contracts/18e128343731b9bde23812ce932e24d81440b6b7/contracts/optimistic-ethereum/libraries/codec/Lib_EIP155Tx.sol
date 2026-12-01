@@ -12,11 +12,9 @@ import {Lib_RLPWriter} from "../rlp/Lib_RLPWriter.sol";
  *      https://github.com/ethereum/EIPs/blob/master/EIPS/eip-155.md
  */
 library Lib_EIP155Tx {
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     // Struct representing an EIP155 transaction. See EIP link above for more information.
     struct EIP155Tx {
@@ -30,10 +28,12 @@ library Lib_EIP155Tx {
         uint8 v;
         bytes32 r;
         bytes32 s;
+
         // Chain ID to associate this transaction with. Used all over the place, seemed easier to
         // set this once when we create the transaction rather than providing it as an input to
         // each function. I don't see a strong need to have a transaction with a mutable chain ID.
         uint256 chainId;
+
         // The ECDSA "recovery parameter," should always be 0 or 1. EIP155 specifies that:
         // `v = {0,1} + CHAIN_ID * 2 + 35`
         // Where `{0,1}` is a stand in for our `recovery_parameter`. Now computing our formula for
@@ -48,6 +48,7 @@ library Lib_EIP155Tx {
         // IDs greater than 110 (`255 - 110 * 2 - 35 = 0`). So we need to wrap around to support
         // anything larger.
         uint8 recoveryParam;
+
         // Whether or not the transaction is a creation. Necessary because we can't make an address
         // "nil". Using the zero address creates a potential conflict if the user did actually
         // intend to send a transaction to the zero address.
@@ -57,11 +58,9 @@ library Lib_EIP155Tx {
     // Lets us use nicer syntax.
     using Lib_EIP155Tx for EIP155Tx;
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Decodes an EIP155 transaction and attaches a given Chain ID.

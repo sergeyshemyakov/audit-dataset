@@ -72,8 +72,8 @@ library ConditionUnpacker {
             // Extract fields from packed bits
             uint256 encoding = (packed >> 29);
             if (encoding == 6) {
-                encoding = 0;
-            } // EtherValue -> None
+                encoding = 0; // EtherValue -> None
+            }
             uint256 childCount = (packed >> 14) & 0x3FF;
             uint256 inlinedSize = (packed >> 1) & 0x1FFF;
 

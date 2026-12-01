@@ -1,7 +1,6 @@
 pragma solidity ^0.5.8;
 
 import "./CToken.sol";
-
 import "./ComptrollerInterface.sol";
 import "./ComptrollerStorage.sol";
 import "./ErrorReporter.sol";
@@ -19,12 +18,14 @@ contract Comptroller is ComptrollerV1Storage, ComptrollerInterface, ComptrollerE
          * @notice Whether or not this market is listed
          */
         bool isListed;
+
         /**
          * @notice Multiplier representing the most one can borrow against their collateral in this market.
          *  For instance, 0.9 to allow borrowing 90% of collateral value.
          *  Must be between 0 and 1, and stored as a mantissa.
          */
         uint256 collateralFactorMantissa;
+
         /**
          * @notice Per-market mapping of "accounts in this asset"
          */
@@ -101,9 +102,7 @@ contract Comptroller is ComptrollerV1Storage, ComptrollerInterface, ComptrollerE
         admin = msg.sender;
     }
 
-    /**
-     * Assets You Are In **
-     */
+    /*** Assets You Are In ***/
 
     /**
      * @notice Returns the assets an account has entered
@@ -232,9 +231,7 @@ contract Comptroller is ComptrollerV1Storage, ComptrollerInterface, ComptrollerE
         return uint256(Error.NO_ERROR);
     }
 
-    /**
-     * Policy Hooks **
-     */
+    /*** Policy Hooks ***/
 
     /**
      * @notice Checks if the account should be allowed to mint tokens in the given market
@@ -608,9 +605,7 @@ contract Comptroller is ComptrollerV1Storage, ComptrollerInterface, ComptrollerE
         }
     }
 
-    /**
-     * Liquidity/Liquidation Calculations **
-     */
+    /*** Liquidity/Liquidation Calculations ***/
 
     /**
      * @dev Local vars for avoiding stack-depth limits in calculating account liquidity.
@@ -801,9 +796,7 @@ contract Comptroller is ComptrollerV1Storage, ComptrollerInterface, ComptrollerE
         return (uint256(Error.NO_ERROR), seizeTokens);
     }
 
-    /**
-     * Admin Functions **
-     */
+    /*** Admin Functions ***/
 
     /**
      * @notice Sets a new price oracle for the comptroller
@@ -1021,11 +1014,10 @@ contract Comptroller is ComptrollerV1Storage, ComptrollerInterface, ComptrollerE
      * without tx.origin also being admin, but both are included for extra safety
      */
     function adminOrInitializing() internal view returns (bool) {
-        bool initializing = (
-            msg.sender == comptrollerImplementation
-            //solium-disable-next-line security/no-tx-origin
-            && tx.origin == admin
-        );
+        bool initializing =
+            (msg.sender == comptrollerImplementation && 
+                //solium-disable-next-line security/no-tx-origin
+                tx.origin == admin);
         bool isAdmin = msg.sender == admin;
         return isAdmin || initializing;
     }

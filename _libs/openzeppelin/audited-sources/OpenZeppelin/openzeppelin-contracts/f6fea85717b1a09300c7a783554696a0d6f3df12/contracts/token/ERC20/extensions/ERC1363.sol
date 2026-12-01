@@ -6,7 +6,6 @@ pragma solidity ^0.8.20;
 import {IERC1363} from "../../../interfaces/IERC1363.sol";
 import {ERC165, IERC165} from "../../../utils/introspection/ERC165.sol";
 import {ERC20} from "../ERC20.sol";
-
 import {ERC1363Utils} from "../utils/ERC1363Utils.sol";
 
 /**

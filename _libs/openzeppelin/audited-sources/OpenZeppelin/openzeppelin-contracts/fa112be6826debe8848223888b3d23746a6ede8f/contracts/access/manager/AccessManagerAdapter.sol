@@ -43,8 +43,12 @@ contract AccessManagerAdapter is AccessManaged {
             let result_pointer := add(32, result)
             let result_size := mload(result)
             switch ok
-            case true { return(result_pointer, result_size) }
-            default { revert(result_pointer, result_size) }
+            case true {
+                return(result_pointer, result_size)
+            }
+            default {
+                revert(result_pointer, result_size)
+            }
         }
     }
 }

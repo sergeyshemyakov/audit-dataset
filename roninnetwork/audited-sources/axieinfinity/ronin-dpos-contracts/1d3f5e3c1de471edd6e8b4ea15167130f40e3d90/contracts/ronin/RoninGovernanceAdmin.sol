@@ -5,7 +5,6 @@ import "../extensions/GovernanceAdmin.sol";
 import "../extensions/collections/HasValidatorContract.sol";
 import "../extensions/isolated-governance/bridge-operator-governance/BOsGovernanceProposal.sol";
 import "../extensions/sequential-governance/GovernanceProposal.sol";
-
 import "../interfaces/IRoninGovernanceAdmin.sol";
 import "../libraries/EmergencyExitBallot.sol";
 
@@ -345,13 +344,14 @@ contract RoninGovernanceAdmin is
      * @inheritdoc GovernanceProposal
      */
     function _getWeight(address _governor) internal view virtual override returns (uint256) {
-        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract().staticcall(
-            abi.encodeWithSelector(
-                // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
-                0x4bb5274a,
-                abi.encodeWithSelector(IRoninTrustedOrganization.getGovernorWeight.selector, _governor)
-            )
-        );
+        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract()
+            .staticcall(
+                abi.encodeWithSelector(
+                    // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
+                    0x4bb5274a,
+                    abi.encodeWithSelector(IRoninTrustedOrganization.getGovernorWeight.selector, _governor)
+                )
+            );
         require(_success, "GovernanceAdmin: proxy call `getGovernorWeight(address)` failed");
         return abi.decode(_returndata, (uint256));
     }
@@ -360,13 +360,14 @@ contract RoninGovernanceAdmin is
      * @inheritdoc BOsGovernanceProposal
      */
     function _getBridgeVoterWeight(address _governor) internal view virtual override returns (uint256) {
-        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract().staticcall(
-            abi.encodeWithSelector(
-                // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
-                0x4bb5274a,
-                abi.encodeWithSelector(IRoninTrustedOrganization.getBridgeVoterWeight.selector, _governor)
-            )
-        );
+        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract()
+            .staticcall(
+                abi.encodeWithSelector(
+                    // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
+                    0x4bb5274a,
+                    abi.encodeWithSelector(IRoninTrustedOrganization.getBridgeVoterWeight.selector, _governor)
+                )
+            );
         require(_success, "GovernanceAdmin: proxy call `getBridgeVoterWeight(address)` failed");
         return abi.decode(_returndata, (uint256));
     }
@@ -378,17 +379,18 @@ contract RoninGovernanceAdmin is
         internal
         virtual
     {
-        (bool _success,) = validatorContract().call(
-            abi.encodeWithSelector(
-                // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
-                0x4bb5274a,
+        (bool _success,) = validatorContract()
+            .call(
                 abi.encodeWithSelector(
-                    _validatorContract.execReleaseLockedFundForEmergencyExitRequest.selector,
-                    _consensusAddr,
-                    _recipientAfterUnlockedFund
+                    // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
+                    0x4bb5274a,
+                    abi.encodeWithSelector(
+                        _validatorContract.execReleaseLockedFundForEmergencyExitRequest.selector,
+                        _consensusAddr,
+                        _recipientAfterUnlockedFund
+                    )
                 )
-            )
-        );
+            );
         require(
             _success,
             "GovernanceAdmin: proxy call `execReleaseLockedFundForEmergencyExitRequest(address,address)` failed"

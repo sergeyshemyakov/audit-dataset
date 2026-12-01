@@ -64,6 +64,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub = commands.add_parser("repositories", help="rebuild repositories.json from every collection")
     sub.add_argument("--no-lookup", action="store_true", help="do not query GitHub for fork lineage")
+    sub.add_argument("--refresh", action="store_true",
+                     help="query GitHub for every repository, not only those new to repositories.json")
     sub.set_defaults(handler=command_repositories)
 
     sub = commands.add_parser("export", help="regenerate audit-index.json and audit-objects.json.zst")
@@ -77,10 +79,14 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_argument("--report", help="only this report id")
     sub.set_defaults(handler=command_imports)
 
-    sub = commands.add_parser("pipeline", help="render, fetch, format, index, repositories and export")
-    sub.add_argument("collection", metavar="COLLECTION")
+    sub = commands.add_parser("pipeline", help="render, fetch, format and index each collection, then repositories and export once")
+    collections_argument(sub)
     sub.add_argument("--no-lookup", action="store_true", help="do not query GitHub for fork lineage")
+    sub.add_argument("--refresh", action="store_true",
+                     help="query GitHub for every repository, not only those new to repositories.json")
     sub.add_argument("--forge", default="forge")
+    sub.add_argument("--jobs", type=int, default=None, metavar="N",
+                     help="collections fetched side by side (default: 4)")
     sub.set_defaults(handler=command_pipeline)
 
     sub = commands.add_parser("repository-id", help="print the canonical repository id of a URL")
@@ -157,7 +163,11 @@ def command_index(root: Path, args: argparse.Namespace) -> int:
 def command_repositories(root: Path, args: argparse.Namespace) -> int:
     from .repositories import update_registry
 
-    path, repositories, forks, warnings = update_registry(root, discover(root), not args.no_lookup)
+    if args.no_lookup and args.refresh:
+        raise DatasetError("pass either --no-lookup or --refresh, not both")
+    path, repositories, forks, warnings = update_registry(
+        root, discover(root), not args.no_lookup, args.refresh
+    )
     print(f"wrote {path.name}: {repositories} repositories, {forks} with fork_of")
     for warning in warnings:
         print(f"warning: {warning}", file=sys.stderr)
@@ -186,9 +196,15 @@ def command_imports(root: Path, args: argparse.Namespace) -> int:
 
 
 def command_pipeline(root: Path, args: argparse.Namespace) -> int:
-    from .pipeline import run_pipeline
+    from .pipeline import DEFAULT_JOBS, run_pipeline
 
-    run_pipeline(root, resolve(root, args.collection), not args.no_lookup, args.forge)
+    if args.no_lookup and args.refresh:
+        raise DatasetError("pass either --no-lookup or --refresh, not both")
+    jobs = DEFAULT_JOBS if args.jobs is None else args.jobs
+    if jobs < 1:
+        raise DatasetError("--jobs must be at least 1")
+    collections = select(root, args.collections, args.all)
+    run_pipeline(root, collections, not args.no_lookup, args.forge, args.refresh, jobs)
     return 0
 
 

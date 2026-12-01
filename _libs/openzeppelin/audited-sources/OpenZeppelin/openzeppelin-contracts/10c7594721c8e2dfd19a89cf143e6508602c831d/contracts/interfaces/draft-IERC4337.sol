@@ -173,8 +173,7 @@ interface IEntryPoint is IEntryPointNonces, IEntryPointStake {
      * @dev Executes a batch of aggregated user operations per aggregator.
      * @param beneficiary Address to which gas is refunded up completing the execution.
      */
-    function handleAggregatedOps(UserOpsPerAggregator[] calldata opsPerAggregator, address payable beneficiary)
-        external;
+    function handleAggregatedOps(UserOpsPerAggregator[] calldata opsPerAggregator, address payable beneficiary) external;
 }
 
 /**

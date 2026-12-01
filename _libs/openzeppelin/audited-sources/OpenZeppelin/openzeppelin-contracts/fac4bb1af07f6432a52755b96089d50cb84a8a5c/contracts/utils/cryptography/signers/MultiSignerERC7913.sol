@@ -215,8 +215,8 @@ abstract contract MultiSignerERC7913 is AbstractSigner {
         returns (bool)
     {
         if (signature.length == 0) {
-            return false;
-        } // For ERC-7739 compatibility
+            return false; // For ERC-7739 compatibility
+        }
         (bytes[] memory signers, bytes[] memory signatures) = abi.decode(signature, (bytes[], bytes[]));
         return _validateThreshold(signers) && _validateSignatures(hash, signers, signatures);
     }

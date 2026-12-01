@@ -18,7 +18,7 @@ interface mintableToken {
 }
 
 /**
- * MintManager handles controlled token minting requests.
+ *   MintManager handles controlled token minting requests.
  *
  *   It regulates minting using per caller per token minting allowances.
  *   It assumes target token allows this contract to mint, and supports `mint(recipient, amount)` api.
@@ -29,7 +29,6 @@ contract MintManager is IMintManager, Identity, BlockDirectCall, ProxySupport, G
 
     event MintProcessed(address token, address account, uint256 amount);
     event MintingAllowanceSet(address token, address account, uint256 newAllowance);
-
     using Addresses for address;
 
     function identify() external pure override returns (string memory) {
@@ -59,7 +58,7 @@ contract MintManager is IMintManager, Identity, BlockDirectCall, ProxySupport, G
     }
 
     /**
-     * Processes a mint request by deducting the specified amount from the sender's allowance and
+     *   Processes a mint request by deducting the specified amount from the sender's allowance and
      *   minting tokens, reverting if the allowance is insufficient.
      */
     function mintRequest(address token, uint256 amount) external {
@@ -71,14 +70,14 @@ contract MintManager is IMintManager, Identity, BlockDirectCall, ProxySupport, G
     }
 
     /**
-     * Returns the minting allowance for a specified account on a specified token.
+     *   Returns the minting allowance for a specified account on a specified token.
      */
     function mintingAllowance(address token, address account) external view returns (uint256) {
         return mintingAllowance(token)[account];
     }
 
     /**
-     * Sets the minting allowance for a specified account on a specified token to a given amount.
+     *   Sets the minting allowance for a specified account on a specified token to a given amount.
      *   Callable only by the token admin.
      */
     function setMintingAllowance(address token, address account, uint256 amount) external onlyTokenAdmin {
@@ -87,7 +86,7 @@ contract MintManager is IMintManager, Identity, BlockDirectCall, ProxySupport, G
     }
 
     /**
-     * Sets the allowance for a specified account to a zero amount, only callable by security agents.
+     *   Sets the allowance for a specified account to a zero amount, only callable by security agents.
      */
     function cancelMintingAllowance(address token, address account) external onlySecurityAgent {
         mintingAllowance(token)[account] = 0;

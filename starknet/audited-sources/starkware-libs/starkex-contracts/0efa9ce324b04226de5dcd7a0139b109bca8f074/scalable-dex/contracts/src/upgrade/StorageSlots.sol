@@ -2,7 +2,7 @@
 pragma solidity ^0.6.11;
 
 /**
- * StorageSlots holds the arbitrary storage slots used throughout the Proxy pattern.
+ *   StorageSlots holds the arbitrary storage slots used throughout the Proxy pattern.
  *   Storage address slots are a mechanism to define an arbitrary location, that will not be
  *   overlapped by the logical contracts.
  */

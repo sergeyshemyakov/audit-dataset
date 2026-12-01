@@ -10,15 +10,7 @@ import "./InitializableV2.sol";
 import "./UsingRegistry.sol";
 import "./interfaces/ICeloToken.sol";
 
-contract GoldToken is
-    InitializableV2,
-    CalledByVm,
-    Ownable,
-    UsingRegistry,
-    IERC20,
-    ICeloToken,
-    ICeloVersionedContract
-{
+contract GoldToken is InitializableV2, CalledByVm, Ownable, UsingRegistry, IERC20, ICeloToken, ICeloVersionedContract {
     using SafeMath for uint256;
 
     // Address of the TRANSFER precompiled contract.

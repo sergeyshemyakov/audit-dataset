@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.28;
-
 import {IAggLayerGateway} from "./interfaces/IAggLayerGateway.sol";
 import {ISP1Verifier} from "./interfaces/ISP1Verifier.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";

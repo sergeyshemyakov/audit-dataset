@@ -11,9 +11,7 @@ interface IFeeJuicePortal {
     event FeesDistributed(address indexed to, uint256 amount);
 
     function distributeFees(address _to, uint256 _amount) external;
-    function depositToAztecPublic(bytes32 _to, uint256 _amount, bytes32 _secretHash)
-        external
-        returns (bytes32, uint256);
+    function depositToAztecPublic(bytes32 _to, uint256 _amount, bytes32 _secretHash) external returns (bytes32, uint256);
 
     // solhint-disable-next-line func-name-mixedcase
     function UNDERLYING() external view returns (IERC20);

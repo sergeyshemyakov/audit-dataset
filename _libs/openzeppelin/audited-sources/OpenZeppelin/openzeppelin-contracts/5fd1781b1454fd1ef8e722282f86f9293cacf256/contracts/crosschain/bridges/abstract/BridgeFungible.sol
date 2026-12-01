@@ -5,7 +5,6 @@ pragma solidity ^0.8.26;
 
 import {Context} from "../../../utils/Context.sol";
 import {InteroperableAddress} from "../../../utils/draft-InteroperableAddress.sol";
-
 import {CrosschainLinked} from "../../CrosschainLinked.sol";
 import {ERC7786Recipient} from "../../ERC7786Recipient.sol";
 
@@ -56,7 +55,14 @@ abstract contract BridgeFungible is Context, CrosschainLinked {
     }
 
     /// @inheritdoc ERC7786Recipient
-    function _processMessage(address, /*gateway*/ bytes32 receiveId, bytes calldata, /*sender*/ bytes calldata payload)
+    function _processMessage(
+        address,
+        /*gateway*/
+        bytes32 receiveId,
+        bytes calldata,
+        /*sender*/
+        bytes calldata payload
+    )
         internal
         virtual
         override

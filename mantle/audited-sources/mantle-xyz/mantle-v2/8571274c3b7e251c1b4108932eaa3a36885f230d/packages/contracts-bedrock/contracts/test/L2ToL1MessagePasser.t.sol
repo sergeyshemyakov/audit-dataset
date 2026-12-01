@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 import {L2ToL1MessagePasser} from "../L2/L2ToL1MessagePasser.sol";
-
 import {Hashing} from "../libraries/Hashing.sol";
 import {Types} from "../libraries/Types.sol";
 import {BVMETH_Initializer} from "./CommonTest.t.sol";

@@ -9,9 +9,7 @@ import {
 } from "../extensions/sequential-governance/governance-relay/GlobalGovernanceRelay.sol";
 import {GovernanceRelay} from "../extensions/sequential-governance/governance-relay/GovernanceRelay.sol";
 import {IMainchainGatewayV3} from "../interfaces/IMainchainGatewayV3.sol";
-
 import {Ballot} from "../libraries/Ballot.sol";
-
 import {GlobalProposal} from "../libraries/GlobalProposal.sol";
 import {TokenStandard} from "../libraries/LibTokenInfo.sol";
 import {Proposal} from "../libraries/Proposal.sol";

@@ -5,7 +5,6 @@
 pragma solidity ^0.8.4;
 
 import "../libraries/AddressAliasHelper.sol";
-
 import {MAX_DATA_SIZE} from "../libraries/Constants.sol";
 import "../libraries/DelegateCallAware.sol";
 import {
@@ -315,11 +314,7 @@ abstract contract AbsInbox is DelegateCallAware, PausableUpgradeable, IInboxBase
         virtual
         returns (uint256);
 
-    function calculateRetryableSubmissionFee(uint256 dataLength, uint256 baseFee)
-        public
-        view
-        virtual
-        returns (uint256);
+    function calculateRetryableSubmissionFee(uint256 dataLength, uint256 baseFee) public view virtual returns (uint256);
 
     /**
      * @dev This empty reserved space is put in place to allow future versions to add new

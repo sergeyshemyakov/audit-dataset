@@ -11,11 +11,9 @@ import {AddressAliasHelper} from "@eth-optimism/contracts/standards/AddressAlias
  * This contract should be deployed behind an upgradable proxy.
  */
 contract OptimismPortal {
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /**
      * @notice Error emitted when attempting to finalize a withdrawal too early.
@@ -42,11 +40,9 @@ contract OptimismPortal {
      */
     error NonZeroCreationTarget();
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /**
      * @notice Emitted when a Transaction is deposited from L1 to L2. The parameters of this
@@ -67,22 +63,18 @@ contract OptimismPortal {
      */
     event WithdrawalFinalized(bytes32 indexed, bool success);
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /**
      * @notice Value used to reset the l2Sender, this is more efficient than setting it to zero.
      */
     address internal constant DEFAULT_L2_SENDER = 0x000000000000000000000000000000000000dEaD;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /**
      * @notice Minimum time that must elapse before a withdrawal can be finalized.
@@ -107,21 +99,18 @@ contract OptimismPortal {
      */
     mapping(bytes32 => bool) public finalizedWithdrawals;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(L2OutputOracle _l2Oracle, uint256 _finalizationPeriod) {
         L2_ORACLE = _l2Oracle;
         FINALIZATION_PERIOD = _finalizationPeriod;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @notice Accepts value so that users can send ETH directly to this contract and
@@ -207,8 +196,8 @@ contract OptimismPortal {
         // Verify proof that a withdrawal on L2 was initated
         if (
             WithdrawalVerifier._verifyWithdrawalInclusion(
-                withdrawalHash, _outputRootProof.withdrawerStorageRoot, _withdrawalProof
-            ) == false
+                    withdrawalHash, _outputRootProof.withdrawerStorageRoot, _withdrawalProof
+                ) == false
         ) {
             revert InvalidWithdrawalInclusionProof();
         }

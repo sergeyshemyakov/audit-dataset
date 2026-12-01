@@ -25,7 +25,6 @@ import "../../libraries/ERC165.sol";
 import "../../libraries/gateway/GatewayRouter.sol";
 import {ArbitrumEnabledToken} from "../ICustomToken.sol";
 import "../L1ArbitrumMessenger.sol";
-
 import "./IL1ArbitrumGateway.sol";
 import "./IL1GatewayRouter.sol";
 
@@ -165,9 +164,10 @@ contract L1GatewayRouter is WhitelistConsumer, L1ArbitrumMessenger, GatewayRoute
         address[] memory _gatewayArr = new address[](1);
         _gatewayArr[0] = _gateway;
 
-        return _setGateways(
-            _tokenArr, _gatewayArr, _maxGas, _gasPriceBid, _maxSubmissionCost, _creditBackAddress, feeAmount
-        );
+        return
+            _setGateways(
+                _tokenArr, _gatewayArr, _maxGas, _gasPriceBid, _maxSubmissionCost, _creditBackAddress, feeAmount
+            );
     }
 
     function setGateways(

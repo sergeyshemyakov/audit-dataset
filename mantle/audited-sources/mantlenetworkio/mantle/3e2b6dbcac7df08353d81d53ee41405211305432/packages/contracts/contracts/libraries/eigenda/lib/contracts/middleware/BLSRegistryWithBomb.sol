@@ -5,7 +5,6 @@ import "../interfaces/IBLSPublicKeyCompendium.sol";
 import "../interfaces/IEphemeralKeyRegistry.sol";
 import "../interfaces/IRegistry.sol";
 import "../interfaces/IServiceManager.sol";
-
 import "../libraries/BytesLib.sol";
 import "./BLSRegistry.sol";
 

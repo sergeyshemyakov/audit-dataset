@@ -3,7 +3,6 @@ pragma solidity ^0.8.24;
 
 import {Permit2Payments} from "../../Permit2Payments.sol";
 import {UniswapImmutables} from "../UniswapImmutables.sol";
-
 import {IPoolManager} from "@uniswap/v4-core/src/interfaces/IPoolManager.sol";
 import {Currency} from "@uniswap/v4-core/src/types/Currency.sol";
 import {V4Router} from "@uniswap/v4-periphery/src/V4Router.sol";

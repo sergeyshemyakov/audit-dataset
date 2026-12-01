@@ -11,20 +11,16 @@ import {ICrossDomainMessenger} from "./ICrossDomainMessenger.sol";
  * Compiler used: defined by inheriting contract
  */
 contract CrossDomainEnabled {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     // Messenger contract used to send and recieve messages from the other domain.
     address public messenger;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _messenger Address of the CrossDomainMessenger on the current layer.
@@ -33,11 +29,9 @@ contract CrossDomainEnabled {
         messenger = _messenger;
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /**
      * Enforces that the modified function is only callable by a specific cross-domain account.
@@ -55,11 +49,9 @@ contract CrossDomainEnabled {
         _;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Gets the messenger, usually from storage. This function is exposed in case a child contract

@@ -159,3 +159,4 @@ library Snark {
         return pairing(negate(_proof.a), _proof.b, _vk.alpha1, _vk.beta2, vkX, _vk.gamma2, _proof.c, _vk.delta2);
     }
 }
+

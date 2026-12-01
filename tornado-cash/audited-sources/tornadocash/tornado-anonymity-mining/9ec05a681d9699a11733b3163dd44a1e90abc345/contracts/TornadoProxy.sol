@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 
 pragma solidity ^0.6.12;
-
 import "./interfaces/ITornado.sol";
 import "./interfaces/ITornadoTrees.sol";
 import "torn-token/contracts/ENS.sol";

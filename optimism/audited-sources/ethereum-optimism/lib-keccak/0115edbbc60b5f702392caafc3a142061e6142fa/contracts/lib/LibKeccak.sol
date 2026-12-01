@@ -62,11 +62,10 @@ library LibKeccak {
 
             // xor a column in the state matrix
             function xorColumn(ptr, col) -> val {
-                val :=
-                    xor(
-                        xor(xor(stateElem(ptr, col), stateElem(ptr, add(col, 5))), stateElem(ptr, add(col, 10))),
-                        xor(stateElem(ptr, add(col, 15)), stateElem(ptr, add(col, 20)))
-                    )
+                val := xor(
+                    xor(xor(stateElem(ptr, col), stateElem(ptr, add(col, 5))), stateElem(ptr, add(col, 10))),
+                    xor(stateElem(ptr, add(col, 15)), stateElem(ptr, add(col, 20)))
+                )
             }
 
             // Performs the `theta`, `rho`, and `pi` steps of the Keccak-f[1600] permutation on
@@ -255,11 +254,10 @@ library LibKeccak {
             }
 
             let stateMatrixPtr := add(_stateMatrix, 0x20)
-            hash_ :=
-                or(
-                    or(shl(192, toLE(stateElem(stateMatrixPtr, 0))), shl(128, toLE(stateElem(stateMatrixPtr, 1)))),
-                    or(shl(64, toLE(stateElem(stateMatrixPtr, 2))), toLE(stateElem(stateMatrixPtr, 3)))
-                )
+            hash_ := or(
+                or(shl(192, toLE(stateElem(stateMatrixPtr, 0))), shl(128, toLE(stateElem(stateMatrixPtr, 1)))),
+                or(shl(64, toLE(stateElem(stateMatrixPtr, 2))), toLE(stateElem(stateMatrixPtr, 3)))
+            )
         }
     }
 

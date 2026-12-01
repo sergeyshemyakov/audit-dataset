@@ -4,7 +4,6 @@ pragma solidity =0.7.6;
 import "./interfaces/IKatanaV3Pool.sol";
 
 import "./libraries/LowGasSafeMath.sol";
-
 import "./libraries/Oracle.sol";
 import "./libraries/Position.sol";
 import "./libraries/SafeCast.sol";
@@ -13,7 +12,6 @@ import "./libraries/TickBitmap.sol";
 
 import "./libraries/FixedPoint128.sol";
 import "./libraries/FullMath.sol";
-
 import "./libraries/LiquidityMath.sol";
 import "./libraries/SqrtPriceMath.sol";
 import "./libraries/SwapMath.sol";
@@ -23,7 +21,6 @@ import "./libraries/TransferHelper.sol";
 import "./interfaces/IERC20Minimal.sol";
 import "./interfaces/IKatanaV3Factory.sol";
 import "./interfaces/IKatanaV3PoolDeployer.sol";
-
 import "./interfaces/callback/IKatanaV3FlashCallback.sol";
 import "./interfaces/callback/IKatanaV3MintCallback.sol";
 import "./interfaces/callback/IKatanaV3SwapCallback.sol";
@@ -185,21 +182,13 @@ contract KatanaV3Pool is IKatanaV3Pool {
             Tick.Info storage lower = ticks[tickLower];
             Tick.Info storage upper = ticks[tickUpper];
             bool initializedLower;
-            (tickCumulativeLower, secondsPerLiquidityOutsideLowerX128, secondsOutsideLower, initializedLower) = (
-                lower.tickCumulativeOutside,
-                lower.secondsPerLiquidityOutsideX128,
-                lower.secondsOutside,
-                lower.initialized
-            );
+            (tickCumulativeLower, secondsPerLiquidityOutsideLowerX128, secondsOutsideLower, initializedLower) =
+            (lower.tickCumulativeOutside, lower.secondsPerLiquidityOutsideX128, lower.secondsOutside, lower.initialized);
             require(initializedLower);
 
             bool initializedUpper;
-            (tickCumulativeUpper, secondsPerLiquidityOutsideUpperX128, secondsOutsideUpper, initializedUpper) = (
-                upper.tickCumulativeOutside,
-                upper.secondsPerLiquidityOutsideX128,
-                upper.secondsOutside,
-                upper.initialized
-            );
+            (tickCumulativeUpper, secondsPerLiquidityOutsideUpperX128, secondsOutsideUpper, initializedUpper) =
+            (upper.tickCumulativeOutside, upper.secondsPerLiquidityOutsideX128, upper.secondsOutside, upper.initialized);
             require(initializedUpper);
         }
 
@@ -433,10 +422,7 @@ contract KatanaV3Pool is IKatanaV3Pool {
         require(amount > 0);
         (, int256 amount0Int, int256 amount1Int) = _modifyPosition(
             ModifyPositionParams({
-                owner: recipient,
-                tickLower: tickLower,
-                tickUpper: tickUpper,
-                liquidityDelta: int256(amount).toInt128()
+                owner: recipient, tickLower: tickLower, tickUpper: tickUpper, liquidityDelta: int256(amount).toInt128()
             })
         );
 
@@ -509,7 +495,7 @@ contract KatanaV3Pool is IKatanaV3Pool {
 
         if (amount0 > 0 || amount1 > 0) {
             (position.tokensOwed0, position.tokensOwed1) =
-                (position.tokensOwed0 + uint128(amount0), position.tokensOwed1 + uint128(amount1));
+            (position.tokensOwed0 + uint128(amount0), position.tokensOwed1 + uint128(amount1));
         }
 
         emit Burn(msg.sender, tickLower, tickUpper, amount, amount0, amount1);
@@ -723,7 +709,7 @@ contract KatanaV3Pool is IKatanaV3Pool {
                 slot0Start.observationCardinalityNext
             );
             (slot0.sqrtPriceX96, slot0.tick, slot0.observationIndex, slot0.observationCardinality) =
-                (state.sqrtPriceX96, state.tick, observationIndex, observationCardinality);
+            (state.sqrtPriceX96, state.tick, observationIndex, observationCardinality);
         } else {
             // otherwise just update the price
             slot0.sqrtPriceX96 = state.sqrtPriceX96;

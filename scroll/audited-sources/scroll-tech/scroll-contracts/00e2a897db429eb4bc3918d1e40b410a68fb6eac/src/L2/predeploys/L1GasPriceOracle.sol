@@ -8,22 +8,18 @@ import {OwnableBase} from "../../libraries/common/OwnableBase.sol";
 import {IL1GasPriceOracle} from "./IL1GasPriceOracle.sol";
 
 contract L1GasPriceOracle is OwnableBase, IL1GasPriceOracle {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when owner updates whitelist contract.
     /// @param _oldWhitelist The address of old whitelist contract.
     /// @param _newWhitelist The address of new whitelist contract.
     event UpdateWhitelist(address _oldWhitelist, address _newWhitelist);
 
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when the blob fee scalar exceed `MAX_BLOB_SCALAR`.
     error ErrExceedMaxBlobScalar();
@@ -54,11 +50,9 @@ contract L1GasPriceOracle is OwnableBase, IL1GasPriceOracle {
     /// @dev Thrown when we enable Feynman fork after Feynman fork.
     error ErrAlreadyInFeynmanFork();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @dev The precision used in the scalar.
     uint256 private constant PRECISION = 1e9;
@@ -95,11 +89,9 @@ contract L1GasPriceOracle is OwnableBase, IL1GasPriceOracle {
     /// The value should not exceed 10^9 * 1e9 normally.
     uint256 private constant MAX_PENALTY_FACTOR = 10 ** 9 * PRECISION;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @inheritdoc IL1GasPriceOracle
     uint256 public l1BaseFee;
@@ -134,11 +126,10 @@ contract L1GasPriceOracle is OwnableBase, IL1GasPriceOracle {
     /// @notice Indicates whether the network has gone through the Feynman upgrade.
     bool public isFeynman;
 
-    /**
-     *
+    /*************
      * Modifiers *
-     *
-     */
+     *************/
+
     modifier onlyWhitelistedSender() {
         if (!whitelist.isSenderAllowed(msg.sender)) {
             revert ErrCallerNotWhitelisted();
@@ -146,20 +137,17 @@ contract L1GasPriceOracle is OwnableBase, IL1GasPriceOracle {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _owner) {
         _transferOwnership(_owner);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1GasPriceOracle
     function getL1Fee(bytes memory _data) external view override returns (uint256) {
@@ -182,11 +170,9 @@ contract L1GasPriceOracle is OwnableBase, IL1GasPriceOracle {
         }
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1GasPriceOracle
     function setL1BaseFee(uint256 _l1BaseFee) external override onlyWhitelistedSender {
@@ -208,11 +194,9 @@ contract L1GasPriceOracle is OwnableBase, IL1GasPriceOracle {
         emit L1BlobBaseFeeUpdated(_l1BlobBaseFee);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Allows the owner to modify the overhead.
     /// @param _overhead New overhead
@@ -314,11 +298,9 @@ contract L1GasPriceOracle is OwnableBase, IL1GasPriceOracle {
         isFeynman = true;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to computes the amount of L1 gas used for a transaction before Curie fork.
     ///   The `_data` is the RLP-encoded transaction with signature. And we also reserve additional
@@ -365,7 +347,8 @@ contract L1GasPriceOracle is OwnableBase, IL1GasPriceOracle {
     /// @return L1 fee that should be paid for the tx
     function _getL1FeeFeynman(bytes memory _data) private view returns (uint256) {
         // We have bounded the value of `commitScalar`, `blobScalar`, and `penalty`, the whole expression won't overflow.
-        return ((commitScalar * l1BaseFee + blobScalar * l1BlobBaseFee) * _data.length * penaltyFactor) / PRECISION
-            / PRECISION;
+        return
+            ((commitScalar * l1BaseFee + blobScalar * l1BlobBaseFee) * _data.length * penaltyFactor) / PRECISION
+                / PRECISION;
     }
 }

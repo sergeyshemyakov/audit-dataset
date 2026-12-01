@@ -9,22 +9,19 @@ import {iOVM_BaseCrossDomainMessenger} from "../../iOVM/bridge/iOVM_BaseCrossDom
  * @title OVM_BaseCrossDomainMessenger
  */
 contract OVM_BaseCrossDomainMessenger is iOVM_BaseCrossDomainMessenger {
-    /**
-     *
+    /**********************
      * Contract Variables *
-     *
-     */
+     **********************/
+
     mapping(bytes32 => bool) public relayedMessages;
     mapping(bytes32 => bool) public successfulMessages;
     mapping(bytes32 => bool) public sentMessages;
     uint256 public messageNonce;
     address public xDomainMessageSender;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Sends a cross domain message to the target messenger.
@@ -41,11 +38,9 @@ contract OVM_BaseCrossDomainMessenger is iOVM_BaseCrossDomainMessenger {
         sentMessages[keccak256(xDomainCalldata)] = true;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Generates the correct cross domain calldata for a message.

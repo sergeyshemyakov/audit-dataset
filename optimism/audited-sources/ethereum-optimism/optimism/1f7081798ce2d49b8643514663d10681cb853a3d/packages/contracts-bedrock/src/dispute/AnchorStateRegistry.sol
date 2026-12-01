@@ -5,7 +5,6 @@ import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.s
 import {ISemver} from "src/universal/ISemver.sol";
 
 import {IAnchorStateRegistry} from "src/dispute/interfaces/IAnchorStateRegistry.sol";
-
 import {IDisputeGame} from "src/dispute/interfaces/IDisputeGame.sol";
 import {IDisputeGameFactory} from "src/dispute/interfaces/IDisputeGameFactory.sol";
 import {IFaultDisputeGame} from "src/dispute/interfaces/IFaultDisputeGame.sol";

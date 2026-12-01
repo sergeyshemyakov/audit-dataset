@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 import "../extensions/GatewayV2.sol";
-
 import "../extensions/MinimumWithdrawal.sol";
 import "../extensions/governance/GatewayGovernance.sol";
 import "../interfaces/IERC20Mintable.sol";

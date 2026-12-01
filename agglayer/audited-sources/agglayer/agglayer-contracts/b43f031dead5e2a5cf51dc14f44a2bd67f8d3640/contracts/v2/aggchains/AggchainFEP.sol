@@ -488,9 +488,7 @@ contract AggchainFEP is AggchainBase {
 
         l2Outputs.push(
             OutputProposal({
-                outputRoot: _outputRoot,
-                timestamp: uint128(block.timestamp),
-                l2BlockNumber: uint128(_l2BlockNumber)
+                outputRoot: _outputRoot, timestamp: uint128(block.timestamp), l2BlockNumber: uint128(_l2BlockNumber)
             })
         );
     }

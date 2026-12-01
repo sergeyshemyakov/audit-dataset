@@ -18,11 +18,9 @@ import {iOVM_SafetyChecker} from "../../iOVM/execution/iOVM_SafetyChecker.sol";
  * Runtime target: EVM
  */
 contract OVM_SafetyChecker is iOVM_SafetyChecker {
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Returns whether or not all of the provided bytecode is safe.
@@ -105,8 +103,8 @@ contract OVM_SafetyChecker is iOVM_SafetyChecker {
                         }
                         // skip PUSHed bytes
                         if ((1 << opNum) & opcodePushMask == 0) {
-                            _pc += (opNum - 0x5f);
-                        } // opNum-0x5f = PUSHed bytes (PUSH1 is 0x60)
+                            _pc += (opNum - 0x5f); // opNum-0x5f = PUSHed bytes (PUSH1 is 0x60)
+                        }
                     } while (_pc < codeLength);
                     // opNum is 0x5b, so we don't continue here since the pc++ is fine
                 } else if (opNum == 0x33) {

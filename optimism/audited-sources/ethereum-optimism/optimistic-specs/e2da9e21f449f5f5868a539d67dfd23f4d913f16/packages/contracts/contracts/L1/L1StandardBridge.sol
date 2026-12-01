@@ -11,11 +11,10 @@ import {Lib_PredeployAddresses} from "@eth-optimism/contracts/libraries/constant
  * and listening to it for newly finalized withdrawals.
  */
 contract L1StandardBridge is StandardBridge {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event ETHDepositInitiated(address indexed _from, address indexed _to, uint256 _amount, bytes _data);
 
     event ETHWithdrawalFinalized(address indexed _from, address indexed _to, uint256 _amount, bytes _data);
@@ -38,11 +37,9 @@ contract L1StandardBridge is StandardBridge {
         bytes _data
     );
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @dev initialize the L1StandardBridge with the address of the
@@ -161,11 +158,10 @@ contract L1StandardBridge is StandardBridge {
         finalizeBridgeERC20(_l1Token, _l2Token, _from, _to, _amount, _data);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
+
     function _initiateETHDeposit(address _from, address _to, uint32 _minGasLimit, bytes memory _data) internal {
         emit ETHDepositInitiated(_from, _to, msg.value, _data);
         _initiateBridgeETH(_from, _to, msg.value, _minGasLimit, _data);

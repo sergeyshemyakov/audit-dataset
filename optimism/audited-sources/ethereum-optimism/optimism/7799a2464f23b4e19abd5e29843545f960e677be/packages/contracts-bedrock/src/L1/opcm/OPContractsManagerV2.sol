@@ -2,27 +2,22 @@
 pragma solidity 0.8.15;
 
 // Contracts
-
 import {IOPContractsManagerMigrator} from "interfaces/L1/opcm/IOPContractsManagerMigrator.sol";
 import {OPContractsManagerUtilsCaller} from "src/L1/opcm/OPContractsManagerUtilsCaller.sol";
 
 // Libraries
-
 import {GameType, GameTypes, Proposal} from "src/dispute/lib/Types.sol";
 import {Blueprint} from "src/libraries/Blueprint.sol";
-
 import {Constants} from "src/libraries/Constants.sol";
 import {DevFeatures} from "src/libraries/DevFeatures.sol";
 import {Features} from "src/libraries/Features.sol";
 import {SemverComp} from "src/libraries/SemverComp.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IL1CrossDomainMessenger} from "interfaces/L1/IL1CrossDomainMessenger.sol";
 import {IL1ERC721Bridge} from "interfaces/L1/IL1ERC721Bridge.sol";
 import {IL1StandardBridge} from "interfaces/L1/IL1StandardBridge.sol";
-
 import {IOPContractsManagerStandardValidator} from "interfaces/L1/IOPContractsManagerStandardValidator.sol";
 import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal2.sol";
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
@@ -35,7 +30,6 @@ import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
-
 import {IOptimismMintableERC20Factory} from "interfaces/universal/IOptimismMintableERC20Factory.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
@@ -221,8 +215,7 @@ contract OPContractsManagerV2 is ISemver, OPContractsManagerUtilsCaller {
         IOPContractsManagerUtils.ExtraInstruction[] memory instructions =
             new IOPContractsManagerUtils.ExtraInstruction[](1);
         instructions[0] = IOPContractsManagerUtils.ExtraInstruction({
-            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY,
-            data: Constants.PERMIT_ALL_CONTRACTS_INSTRUCTION
+            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY, data: Constants.PERMIT_ALL_CONTRACTS_INSTRUCTION
         });
 
         // Load the chain contracts.
@@ -308,9 +301,8 @@ contract OPContractsManagerV2 is ISemver, OPContractsManagerUtilsCaller {
         _onlyDelegateCall();
 
         // Delegatecall to the migrator contract.
-        (bool success, bytes memory result) = address(opcmMigrator).delegatecall(
-            abi.encodeCall(IOPContractsManagerMigrator.setInteropDisputeGames, (_input))
-        );
+        (bool success, bytes memory result) = address(opcmMigrator)
+            .delegatecall(abi.encodeCall(IOPContractsManagerMigrator.setInteropDisputeGames, (_input)));
         if (!success) {
             assembly {
                 revert(add(result, 0x20), mload(result))
@@ -446,10 +438,7 @@ contract OPContractsManagerV2 is ISemver, OPContractsManagerUtilsCaller {
 
         // Set up the deploy args once, keeps the code cleaner.
         IOPContractsManagerUtils.ProxyDeployArgs memory proxyDeployArgs = IOPContractsManagerUtils.ProxyDeployArgs({
-            proxyAdmin: proxyAdmin,
-            addressManager: addressManager,
-            l2ChainId: _l2ChainId,
-            saltMixer: _saltMixer
+            proxyAdmin: proxyAdmin, addressManager: addressManager, l2ChainId: _l2ChainId, saltMixer: _saltMixer
         });
 
         // Now also load the portal, which contains the last few contract references. We do this
@@ -720,10 +709,8 @@ contract OPContractsManagerV2 is ISemver, OPContractsManagerUtilsCaller {
         // An initial anchor must have a nonzero root and leave room for a uint64 successor.
         if (
             _isInitialDeployment
-                && (
-                    _cfg.startingAnchorRoot.root.raw() == bytes32(0)
-                        || _cfg.startingAnchorRoot.l2SequenceNumber >= type(uint64).max
-                )
+                && (_cfg.startingAnchorRoot.root.raw() == bytes32(0)
+                    || _cfg.startingAnchorRoot.l2SequenceNumber >= type(uint64).max)
         ) {
             revert OPContractsManagerV2_InvalidGameConfigs();
         }
@@ -974,9 +961,8 @@ contract OPContractsManagerV2 is ISemver, OPContractsManagerUtilsCaller {
             // NOTE: If the game is disabled, we'll set the implementation to address(0) and the
             // arguments to bytes(""), disabling the game.
             _cts.disputeGameFactory.setImplementation(_cfg.disputeGameConfigs[i].gameType, gameImpl, gameArgs);
-            _cts.disputeGameFactory.setInitBond(
-                _cfg.disputeGameConfigs[i].gameType, _cfg.disputeGameConfigs[i].initBond
-            );
+            _cts.disputeGameFactory
+                .setInitBond(_cfg.disputeGameConfigs[i].gameType, _cfg.disputeGameConfigs[i].initBond);
         }
 
         // SUPER_CANNON has been retired from OPCMv2's deploy/upgrade allow-list. Some chains may

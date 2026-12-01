@@ -3,8 +3,9 @@ pragma solidity 0.8.16;
 
 import {L2ArbitrumGovernor} from "./../../L2ArbitrumGovernor.sol";
 import {IL2AddressRegistry} from "./../address-registries/L2AddressRegistryInterfaces.sol";
-import {GovernorVotesQuorumFractionUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol";
+import {
+    GovernorVotesQuorumFractionUpgradeable
+} from "@openzeppelin/contracts-upgradeable/governance/extensions/GovernorVotesQuorumFractionUpgradeable.sol";
 import {ProxyAdmin} from "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
 import {TransparentUpgradeableProxy} from "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
 
@@ -80,33 +81,41 @@ contract ActivateDvpQuorumAction {
         govProxyAdmin.upgrade(TransparentUpgradeableProxy(coreGov), newGovernorImpl);
 
         // 4. Set the new quorum numerator for the core governor
-        L2ArbitrumGovernor(coreGov).relay(
-            coreGov,
-            0,
-            abi.encodeCall(GovernorVotesQuorumFractionUpgradeable.updateQuorumNumerator, (newCoreQuorumNumerator))
-        );
+        L2ArbitrumGovernor(coreGov)
+            .relay(
+                coreGov,
+                0,
+                abi.encodeCall(GovernorVotesQuorumFractionUpgradeable.updateQuorumNumerator, (newCoreQuorumNumerator))
+            );
 
         // 5. Set the quorum min/max for the core governor
-        L2ArbitrumGovernor(coreGov).relay(
-            coreGov, 0, abi.encodeCall(L2ArbitrumGovernor.setQuorumMinAndMax, (coreMinimumQuorum, coreMaximumQuorum))
-        );
+        L2ArbitrumGovernor(coreGov)
+            .relay(
+                coreGov,
+                0,
+                abi.encodeCall(L2ArbitrumGovernor.setQuorumMinAndMax, (coreMinimumQuorum, coreMaximumQuorum))
+            );
 
         // 6. Upgrade the treasury governor contract
         address payable treasuryGov = payable(address(IL2AddressRegistry(l2AddressRegistry).treasuryGov()));
         govProxyAdmin.upgrade(TransparentUpgradeableProxy(treasuryGov), newGovernorImpl);
 
         // 7. Set the new quorum numerator for the treasury governor
-        L2ArbitrumGovernor(treasuryGov).relay(
-            treasuryGov,
-            0,
-            abi.encodeCall(GovernorVotesQuorumFractionUpgradeable.updateQuorumNumerator, (newTreasuryQuorumNumerator))
-        );
+        L2ArbitrumGovernor(treasuryGov)
+            .relay(
+                treasuryGov,
+                0,
+                abi.encodeCall(
+                    GovernorVotesQuorumFractionUpgradeable.updateQuorumNumerator, (newTreasuryQuorumNumerator)
+                )
+            );
 
         // 8. Set the quorum min/max for the treasury governor
-        L2ArbitrumGovernor(treasuryGov).relay(
-            treasuryGov,
-            0,
-            abi.encodeCall(L2ArbitrumGovernor.setQuorumMinAndMax, (treasuryMinimumQuorum, treasuryMaximumQuorum))
-        );
+        L2ArbitrumGovernor(treasuryGov)
+            .relay(
+                treasuryGov,
+                0,
+                abi.encodeCall(L2ArbitrumGovernor.setQuorumMinAndMax, (treasuryMinimumQuorum, treasuryMaximumQuorum))
+            );
     }
 }

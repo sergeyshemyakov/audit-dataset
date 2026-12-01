@@ -3,10 +3,8 @@ pragma solidity ^0.8.9;
 
 import "../../interfaces/IDataLayrServiceManager.sol";
 import "../../interfaces/IEigenLayrDelegation.sol";
-
 import "../../interfaces/IInvestmentManager.sol";
 import "../../interfaces/IServiceManager.sol";
-
 import "../../permissions/RepositoryAccess.sol";
 import "../EphemeralKeyRegistry.sol";
 import "./DataLayrBombVerifier.sol";

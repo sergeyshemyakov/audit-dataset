@@ -21,7 +21,6 @@ pragma solidity ^0.8.0;
 import "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol";
 
 import "./IRollupCore.sol";
-
 import "./IRollupCore.sol";
 import "./Node.sol";
 import "./RollupEventBridge.sol";

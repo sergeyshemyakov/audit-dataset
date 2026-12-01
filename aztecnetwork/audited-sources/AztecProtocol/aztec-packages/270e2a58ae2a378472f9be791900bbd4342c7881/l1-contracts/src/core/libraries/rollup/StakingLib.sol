@@ -3,7 +3,6 @@
 pragma solidity >=0.8.27;
 
 import {IStakingCore} from "@aztec/core/interfaces/IStaking.sol";
-
 import {Errors} from "@aztec/core/libraries/Errors.sol";
 import {DepositArgs, StakingQueue, StakingQueueLib} from "@aztec/core/libraries/StakingQueue.sol";
 import {Epoch, TimeLib, Timestamp} from "@aztec/core/libraries/TimeLib.sol";
@@ -12,7 +11,6 @@ import {
     StakingQueueConfig,
     StakingQueueConfigLib
 } from "@aztec/core/libraries/compressed-data/StakingQueueConfig.sol";
-
 import {AttesterConfig, GSE, IGSECore} from "@aztec/governance/GSE.sol";
 import {Governance} from "@aztec/governance/Governance.sol";
 import {Proposal} from "@aztec/governance/interfaces/IGovernance.sol";
@@ -288,9 +286,8 @@ library StakingLib {
         uint256 amount = store.gse.ACTIVATION_THRESHOLD();
 
         store.stakingAsset.transferFrom(msg.sender, address(this), amount);
-        store.entryQueue.enqueue(
-            _attester, _withdrawer, _publicKeyInG1, _publicKeyInG2, _proofOfPossession, _moveWithLatestRollup
-        );
+        store.entryQueue
+            .enqueue(_attester, _withdrawer, _publicKeyInG1, _publicKeyInG2, _proofOfPossession, _moveWithLatestRollup);
         emit IStakingCore.ValidatorQueued(_attester, _withdrawer);
     }
 
@@ -336,17 +333,18 @@ library StakingLib {
         store.stakingAsset.approve(address(store.gse), amount * numToDequeue);
         for (uint256 i = 0; i < numToDequeue; i++) {
             DepositArgs memory args = store.entryQueue.dequeue();
-            (bool success, bytes memory data) = address(store.gse).call(
-                abi.encodeWithSelector(
-                    IGSECore.deposit.selector,
-                    args.attester,
-                    args.withdrawer,
-                    args.publicKeyInG1,
-                    args.publicKeyInG2,
-                    args.proofOfPossession,
-                    args.moveWithLatestRollup
-                )
-            );
+            (bool success, bytes memory data) = address(store.gse)
+                .call(
+                    abi.encodeWithSelector(
+                        IGSECore.deposit.selector,
+                        args.attester,
+                        args.withdrawer,
+                        args.publicKeyInG1,
+                        args.publicKeyInG2,
+                        args.proofOfPossession,
+                        args.moveWithLatestRollup
+                    )
+                );
             if (success) {
                 emit IStakingCore.Deposit(
                     args.attester,

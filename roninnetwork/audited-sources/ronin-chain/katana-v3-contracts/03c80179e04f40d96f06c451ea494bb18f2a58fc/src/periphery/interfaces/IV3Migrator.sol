@@ -3,7 +3,6 @@ pragma solidity >=0.7.5;
 pragma abicoder v2;
 
 import "./IMulticall.sol";
-
 import "./IPoolInitializer.sol";
 import "./ISelfPermit.sol";
 

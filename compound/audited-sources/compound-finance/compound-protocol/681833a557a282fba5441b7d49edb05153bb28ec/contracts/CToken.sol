@@ -1,12 +1,10 @@
 pragma solidity ^0.5.8;
 
 import "./ComptrollerInterface.sol";
-
 import "./EIP20Interface.sol";
 import "./EIP20NonStandardInterface.sol";
 import "./ErrorReporter.sol";
 import "./Exponential.sol";
-
 import "./InterestRateModel.sol";
 import "./ReentrancyGuard.sol";
 
@@ -39,6 +37,7 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
     /**
      * @notice Maximum borrow rate that can ever be applied (.0005% / block)
      */
+
     uint256 internal constant borrowRateMaxMantissa = 0.0005e16;
 
     /**
@@ -126,9 +125,7 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
      */
     mapping(address => BorrowSnapshot) internal accountBorrows;
 
-    /**
-     * Market Events **
-     */
+    /*** Market Events ***/
 
     /**
      * @notice Event emitted when interest is accrued
@@ -164,9 +161,7 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
         address liquidator, address borrower, uint256 repayAmount, address cTokenCollateral, uint256 seizeTokens
     );
 
-    /**
-     * Admin Events **
-     */
+    /*** Admin Events ***/
 
     /**
      * @notice Event emitted when pendingAdmin is changed
@@ -596,7 +591,9 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
         uint256 borrowRateMantissa;
         uint256 currentBlockNumber;
         uint256 blockDelta;
+
         Exp simpleInterestFactor;
+
         uint256 interestAccumulated;
         uint256 totalBorrowsNew;
         uint256 totalReservesNew;
@@ -772,16 +769,18 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
          */
         (vars.mathErr, vars.totalSupplyNew) = addUInt(totalSupply, vars.mintTokens);
         if (vars.mathErr != MathError.NO_ERROR) {
-            return failOpaque(
-                Error.MATH_ERROR, FailureInfo.MINT_NEW_TOTAL_SUPPLY_CALCULATION_FAILED, uint256(vars.mathErr)
-            );
+            return
+                failOpaque(
+                    Error.MATH_ERROR, FailureInfo.MINT_NEW_TOTAL_SUPPLY_CALCULATION_FAILED, uint256(vars.mathErr)
+                );
         }
 
         (vars.mathErr, vars.accountTokensNew) = addUInt(accountTokens[minter], vars.mintTokens);
         if (vars.mathErr != MathError.NO_ERROR) {
-            return failOpaque(
-                Error.MATH_ERROR, FailureInfo.MINT_NEW_ACCOUNT_BALANCE_CALCULATION_FAILED, uint256(vars.mathErr)
-            );
+            return
+                failOpaque(
+                    Error.MATH_ERROR, FailureInfo.MINT_NEW_ACCOUNT_BALANCE_CALCULATION_FAILED, uint256(vars.mathErr)
+                );
         }
 
         /////////////////////////
@@ -890,9 +889,10 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
             (vars.mathErr, vars.redeemAmount) =
                 mulScalarTruncate(Exp({mantissa: vars.exchangeRateMantissa}), redeemTokensIn);
             if (vars.mathErr != MathError.NO_ERROR) {
-                return failOpaque(
-                    Error.MATH_ERROR, FailureInfo.REDEEM_EXCHANGE_TOKENS_CALCULATION_FAILED, uint256(vars.mathErr)
-                );
+                return
+                    failOpaque(
+                        Error.MATH_ERROR, FailureInfo.REDEEM_EXCHANGE_TOKENS_CALCULATION_FAILED, uint256(vars.mathErr)
+                    );
             }
         } else {
             /*
@@ -904,9 +904,10 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
             (vars.mathErr, vars.redeemTokens) =
                 divScalarByExpTruncate(redeemAmountIn, Exp({mantissa: vars.exchangeRateMantissa}));
             if (vars.mathErr != MathError.NO_ERROR) {
-                return failOpaque(
-                    Error.MATH_ERROR, FailureInfo.REDEEM_EXCHANGE_AMOUNT_CALCULATION_FAILED, uint256(vars.mathErr)
-                );
+                return
+                    failOpaque(
+                        Error.MATH_ERROR, FailureInfo.REDEEM_EXCHANGE_AMOUNT_CALCULATION_FAILED, uint256(vars.mathErr)
+                    );
             }
 
             vars.redeemAmount = redeemAmountIn;
@@ -930,16 +931,18 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
          */
         (vars.mathErr, vars.totalSupplyNew) = subUInt(totalSupply, vars.redeemTokens);
         if (vars.mathErr != MathError.NO_ERROR) {
-            return failOpaque(
-                Error.MATH_ERROR, FailureInfo.REDEEM_NEW_TOTAL_SUPPLY_CALCULATION_FAILED, uint256(vars.mathErr)
-            );
+            return
+                failOpaque(
+                    Error.MATH_ERROR, FailureInfo.REDEEM_NEW_TOTAL_SUPPLY_CALCULATION_FAILED, uint256(vars.mathErr)
+                );
         }
 
         (vars.mathErr, vars.accountTokensNew) = subUInt(accountTokens[redeemer], vars.redeemTokens);
         if (vars.mathErr != MathError.NO_ERROR) {
-            return failOpaque(
-                Error.MATH_ERROR, FailureInfo.REDEEM_NEW_ACCOUNT_BALANCE_CALCULATION_FAILED, uint256(vars.mathErr)
-            );
+            return
+                failOpaque(
+                    Error.MATH_ERROR, FailureInfo.REDEEM_NEW_ACCOUNT_BALANCE_CALCULATION_FAILED, uint256(vars.mathErr)
+                );
         }
 
         /* Fail gracefully if protocol has insufficient cash */
@@ -1029,9 +1032,10 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
          */
         (vars.mathErr, vars.accountBorrows) = borrowBalanceStoredInternal(borrower);
         if (vars.mathErr != MathError.NO_ERROR) {
-            return failOpaque(
-                Error.MATH_ERROR, FailureInfo.BORROW_ACCUMULATED_BALANCE_CALCULATION_FAILED, uint256(vars.mathErr)
-            );
+            return
+                failOpaque(
+                    Error.MATH_ERROR, FailureInfo.BORROW_ACCUMULATED_BALANCE_CALCULATION_FAILED, uint256(vars.mathErr)
+                );
         }
 
         (vars.mathErr, vars.accountBorrowsNew) = addUInt(vars.accountBorrows, borrowAmount);
@@ -1045,9 +1049,10 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
 
         (vars.mathErr, vars.totalBorrowsNew) = addUInt(totalBorrows, borrowAmount);
         if (vars.mathErr != MathError.NO_ERROR) {
-            return failOpaque(
-                Error.MATH_ERROR, FailureInfo.BORROW_NEW_TOTAL_BALANCE_CALCULATION_FAILED, uint256(vars.mathErr)
-            );
+            return
+                failOpaque(
+                    Error.MATH_ERROR, FailureInfo.BORROW_NEW_TOTAL_BALANCE_CALCULATION_FAILED, uint256(vars.mathErr)
+                );
         }
 
         /////////////////////////
@@ -1382,9 +1387,7 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
         return uint256(Error.NO_ERROR);
     }
 
-    /**
-     * Admin Functions **
-     */
+    /*** Admin Functions ***/
 
     /**
      * @notice Begins transfer of admin rights. The newPendingAdmin must call `_acceptAdmin` to finalize the transfer.
@@ -1623,9 +1626,7 @@ contract CToken is EIP20Interface, Exponential, TokenErrorReporter, ReentrancyGu
         return uint256(Error.NO_ERROR);
     }
 
-    /**
-     * Safe Token **
-     */
+    /*** Safe Token ***/
 
     /**
      * @notice Gets balance of this contract in terms of the underlying

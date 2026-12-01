@@ -3,7 +3,6 @@ pragma solidity ^0.5.3;
 import "../baklava/Freezable.sol";
 import "../common/FixidityLib.sol";
 import "../common/Initializable.sol";
-
 import "../common/UsingRegistry.sol";
 import "./interfaces/IExchange.sol";
 import "./interfaces/IReserve.sol";
@@ -309,9 +308,9 @@ contract Exchange is IExchange, Initializable, Ownable, UsingRegistry, Reentranc
     }
 
     /*
-    * Checks conditions required for bucket updates.
-    * @return Whether or not buckets should be updated.
-    */
+     * Checks conditions required for bucket updates.
+     * @return Whether or not buckets should be updated.
+     */
     function shouldUpdateBuckets() private view returns (bool) {
         ISortedOracles sortedOracles = ISortedOracles(registry.getAddressForOrDie(SORTED_ORACLES_REGISTRY_ID));
         (bool isReportExpired,) = sortedOracles.isOldestReportExpired(stable);

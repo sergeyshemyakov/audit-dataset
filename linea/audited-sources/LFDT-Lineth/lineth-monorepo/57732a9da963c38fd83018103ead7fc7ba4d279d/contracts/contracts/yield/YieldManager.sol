@@ -3,17 +3,15 @@ pragma solidity 0.8.33;
 
 import {ErrorUtils} from "../lib/ErrorUtils.sol";
 import {Math256} from "../lib/Math256.sol";
-
 import {PermissionsManager} from "../lib/PermissionsManager.sol";
 import {YieldManagerPauseManager} from "../lib/YieldManagerPauseManager.sol";
-
-import {TransientStorageReentrancyGuardUpgradeable} from
-    "../messageService/l1/TransientStorageReentrancyGuardUpgradeable.sol";
+import {
+    TransientStorageReentrancyGuardUpgradeable
+} from "../messageService/l1/TransientStorageReentrancyGuardUpgradeable.sol";
 import {YieldManagerStorageLayout} from "./YieldManagerStorageLayout.sol";
 import {ILineaRollupYieldExtension} from "./interfaces/ILineaRollupYieldExtension.sol";
 import {IYieldManager} from "./interfaces/IYieldManager.sol";
 import {IYieldProvider} from "./interfaces/IYieldProvider.sol";
-
 import {ProgressOssificationResult, YieldProviderRegistration} from "./interfaces/YieldTypes.sol";
 import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol";
 
@@ -204,8 +202,8 @@ contract YieldManager is
     {
         YieldManagerStorage storage $ = _getYieldManagerStorage();
         cachedL1MessageServiceBalance = L1_MESSAGE_SERVICE.balance;
-        totalSystemBalance =
-            cachedL1MessageServiceBalance + address(this).balance + $.userFundsInYieldProvidersTotal - _amountToSubtract;
+        totalSystemBalance = cachedL1MessageServiceBalance + address(this).balance + $.userFundsInYieldProvidersTotal
+            - _amountToSubtract;
     }
 
     /**
@@ -582,8 +580,9 @@ contract YieldManager is
         onlyRole(YIELD_REPORTER_ROLE)
         returns (uint256 newReportedYield, uint256 outstandingNegativeYield)
     {
-        bytes memory data =
-            _delegatecallYieldProvider(_yieldProvider, abi.encodeCall(IYieldProvider.reportYield, (_yieldProvider)));
+        bytes memory data = _delegatecallYieldProvider(
+            _yieldProvider, abi.encodeCall(IYieldProvider.reportYield, (_yieldProvider))
+        );
         (newReportedYield, outstandingNegativeYield) = abi.decode(data, (uint256, uint256));
         YieldProviderStorage storage $$ = _getYieldProviderStorage(_yieldProvider);
         $$.userFunds += newReportedYield;

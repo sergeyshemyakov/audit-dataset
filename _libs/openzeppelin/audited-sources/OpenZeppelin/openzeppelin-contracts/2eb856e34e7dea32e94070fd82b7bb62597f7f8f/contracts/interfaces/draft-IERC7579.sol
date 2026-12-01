@@ -72,9 +72,7 @@ interface IERC7579Hook is IERC7579Module {
      *
      * MAY return arbitrary data in the `hookData` return value
      */
-    function preCheck(address msgSender, uint256 value, bytes calldata msgData)
-        external
-        returns (bytes memory hookData);
+    function preCheck(address msgSender, uint256 value, bytes calldata msgData) external returns (bytes memory hookData);
 
     /**
      * @dev Called by the smart account after execution

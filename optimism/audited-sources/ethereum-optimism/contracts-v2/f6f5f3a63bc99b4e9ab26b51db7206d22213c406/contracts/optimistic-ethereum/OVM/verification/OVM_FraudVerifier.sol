@@ -7,7 +7,6 @@ import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
 import {Lib_AddressResolver} from "../../libraries/resolver/Lib_AddressResolver.sol";
 
 /* Interface Imports */
-
 import {iOVM_CanonicalTransactionChain} from "../../iOVM/chain/iOVM_CanonicalTransactionChain.sol";
 import {iOVM_StateCommitmentChain} from "../../iOVM/chain/iOVM_StateCommitmentChain.sol";
 import {iOVM_ExecutionManager} from "../../iOVM/execution/iOVM_ExecutionManager.sol";
@@ -21,26 +20,22 @@ import {iOVM_StateTransitionerFactory} from "../../iOVM/verification/iOVM_StateT
 import {OVM_FraudContributor} from "./OVM_FraudContributor.sol";
 
 contract OVM_FraudVerifier is OVM_FraudContributor, iOVM_FraudVerifier, Lib_AddressResolver {
-    /**
-     *
+    /*******************************************
      * Contract Variables: Contract References *
-     *
-     */
+     *******************************************/
+
     iOVM_StateCommitmentChain internal ovmStateCommitmentChain;
     iOVM_CanonicalTransactionChain internal ovmCanonicalTransactionChain;
 
-    /**
-     *
+    /*******************************************
      * Contract Variables: Internal Accounting *
-     *
-     */
+     *******************************************/
+
     mapping(bytes32 => iOVM_StateTransitioner) internal transitioners;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -51,11 +46,9 @@ contract OVM_FraudVerifier is OVM_FraudContributor, iOVM_FraudVerifier, Lib_Addr
         ovmBondManager = iOVM_BondManager(resolve("OVM_BondManager"));
     }
 
-    /**
-     *
+    /***************************************
      * Public Functions: Transition Status *
-     *
-     */
+     ***************************************/
 
     /**
      * Retrieves the state transitioner for a given root.
@@ -71,11 +64,9 @@ contract OVM_FraudVerifier is OVM_FraudContributor, iOVM_FraudVerifier, Lib_Addr
         return transitioners[_preStateRoot];
     }
 
-    /**
-     *
+    /****************************************
      * Public Functions: Fraud Verification *
-     *
-     */
+     ****************************************/
 
     /**
      * Begins the fraud verification process.
@@ -112,12 +103,13 @@ contract OVM_FraudVerifier is OVM_FraudContributor, iOVM_FraudVerifier, Lib_Addr
             "Invalid transaction inclusion proof."
         );
 
-        transitioners[_preStateRoot] = iOVM_StateTransitionerFactory(resolve("OVM_StateTransitionerFactory")).create(
-            address(libAddressManager),
-            _preStateRootProof.index,
-            _preStateRoot,
-            Lib_OVMCodec.hashTransaction(_transaction)
-        );
+        transitioners[_preStateRoot] = iOVM_StateTransitionerFactory(resolve("OVM_StateTransitionerFactory"))
+            .create(
+                address(libAddressManager),
+                _preStateRootProof.index,
+                _preStateRoot,
+                Lib_OVMCodec.hashTransaction(_transaction)
+            );
     }
 
     /**
@@ -168,11 +160,9 @@ contract OVM_FraudVerifier is OVM_FraudContributor, iOVM_FraudVerifier, Lib_Addr
         ovmBondManager.finalize(_preStateRoot, _postStateRootBatchHeader.batchIndex, publisher, timestamp);
     }
 
-    /**
-     *
+    /************************************
      * Internal Functions: Verification *
-     *
-     */
+     ************************************/
 
     /**
      * Checks whether a transitioner already exists for a given pre-state root.

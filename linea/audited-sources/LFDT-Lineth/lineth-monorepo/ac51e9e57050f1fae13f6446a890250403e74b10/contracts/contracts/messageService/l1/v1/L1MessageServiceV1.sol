@@ -3,7 +3,6 @@ pragma solidity 0.8.26;
 
 import {IMessageService} from "../../../interfaces/IMessageService.sol";
 import {LineaRollupPauseManager} from "../../../lib/LineaRollupPauseManager.sol";
-
 import {MessageHashing} from "../../lib/MessageHashing.sol";
 import {RateLimiter} from "../../lib/RateLimiter.sol";
 import {TransientStorageHelpers} from "../../lib/TransientStorageHelpers.sol";

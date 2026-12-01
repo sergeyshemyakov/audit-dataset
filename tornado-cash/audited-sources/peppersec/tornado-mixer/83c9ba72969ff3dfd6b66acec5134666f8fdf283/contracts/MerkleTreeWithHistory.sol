@@ -49,7 +49,7 @@ contract MerkleTreeWithHistory {
     }
 
     /**
-     * @dev Hash 2 tree leaves, returns MiMC(_left, _right)
+     *   @dev Hash 2 tree leaves, returns MiMC(_left, _right)
      */
     function hashLeftRight(bytes32 _left, bytes32 _right) public pure returns (bytes32) {
         require(uint256(_left) < FIELD_SIZE, "_left should be inside the field");
@@ -92,7 +92,7 @@ contract MerkleTreeWithHistory {
     }
 
     /**
-     * @dev Whether the root is present in the root history
+     *   @dev Whether the root is present in the root history
      */
     function isKnownRoot(bytes32 _root) public view returns (bool) {
         if (_root == 0) {
@@ -112,7 +112,7 @@ contract MerkleTreeWithHistory {
     }
 
     /**
-     * @dev Returns the last root
+     *   @dev Returns the last root
      */
     function getLastRoot() public view returns (bytes32) {
         return roots[currentRootIndex];

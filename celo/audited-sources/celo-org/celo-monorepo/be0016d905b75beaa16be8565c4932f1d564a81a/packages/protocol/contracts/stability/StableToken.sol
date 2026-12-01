@@ -8,7 +8,6 @@ import "../baklava/Freezable.sol";
 import "../common/CalledByVm.sol";
 import "../common/FixidityLib.sol";
 import "../common/Initializable.sol";
-
 import "../common/UsingPrecompiles.sol";
 import "../common/UsingRegistry.sol";
 import "../common/interfaces/ICeloToken.sol";

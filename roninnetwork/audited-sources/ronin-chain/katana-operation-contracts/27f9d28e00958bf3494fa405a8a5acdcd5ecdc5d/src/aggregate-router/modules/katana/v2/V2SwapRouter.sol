@@ -8,7 +8,6 @@ import {KatanaImmutables} from "../KatanaImmutables.sol";
 import {KatanaV2Library} from "./KatanaV2Library.sol";
 import {IKatanaGovernance} from "@katana/v3-contracts/external/interfaces/IKatanaGovernance.sol";
 import {IKatanaV2Pair} from "@katana/v3-contracts/periphery/interfaces/IKatanaV2Pair.sol";
-
 import {ERC20} from "solmate/tokens/ERC20.sol";
 
 /// @title Router for Katana v2 Trades
@@ -97,8 +96,9 @@ abstract contract V2SwapRouter is KatanaImmutables, Permit2Payments {
         address[] calldata path,
         address payer
     ) internal {
-        (uint256 amountIn, address firstPair) =
-            KatanaV2Library.getAmountInMultihop(KATANA_V2_FACTORY, KATANA_V2_PAIR_INIT_CODE_HASH, amountOut, path);
+        (uint256 amountIn, address firstPair) = KatanaV2Library.getAmountInMultihop(
+            KATANA_V2_FACTORY, KATANA_V2_PAIR_INIT_CODE_HASH, amountOut, path
+        );
         if (amountIn > amountInMaximum) {
             revert V2TooMuchRequested();
         }

@@ -26,7 +26,6 @@ import {
 import "./IBridge.sol";
 import "./IInboxBase.sol";
 import "./ISequencerInbox.sol";
-
 import "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/utils/StorageSlotUpgradeable.sol";
@@ -320,11 +319,7 @@ abstract contract AbsInbox is DelegateCallAware, PausableUpgradeable, IInboxBase
         virtual
         returns (uint256);
 
-    function calculateRetryableSubmissionFee(uint256 dataLength, uint256 baseFee)
-        public
-        view
-        virtual
-        returns (uint256);
+    function calculateRetryableSubmissionFee(uint256 dataLength, uint256 baseFee) public view virtual returns (uint256);
 
     /// @notice get amount of ETH/token to mint on child chain based on provided value.
     ///         In case of ETH-based rollup this amount will always equal the provided

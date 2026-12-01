@@ -3,18 +3,15 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {LibString} from "@solady/utils/LibString.sol";
-
 import {LibGameArgs} from "src/dispute/lib/LibGameArgs.sol";
 import {Claim, GameType, GameTypes} from "src/dispute/lib/Types.sol";
 import {Features} from "src/libraries/Features.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IOPContractsManagerStandardValidator} from "interfaces/L1/IOPContractsManagerStandardValidator.sol";
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IOPContractsManagerMigrationValidator} from "interfaces/L1/opcm/IOPContractsManagerMigrationValidator.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IBigStepper} from "interfaces/dispute/IBigStepper.sol";
@@ -24,7 +21,6 @@ import {IFaultDisputeGame} from "interfaces/dispute/IFaultDisputeGame.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
 import {IProxyAdminOwnedBase} from "interfaces/universal/IProxyAdminOwnedBase.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
-
 import {
     DisputeGameConfig,
     DisputeGameImplementation,
@@ -73,7 +69,9 @@ contract OPContractsManagerMigrationValidator {
         return validateMigrationWithOverrides(
             _input,
             _allowFailure,
-            IOPContractsManagerStandardValidator.ValidationOverrides({l1PAOMultisig: address(0), challenger: address(0)}),
+            IOPContractsManagerStandardValidator.ValidationOverrides({
+                l1PAOMultisig: address(0), challenger: address(0)
+            }),
             _impls,
             _cfg
         );
@@ -207,8 +205,9 @@ contract OPContractsManagerMigrationValidator {
         _errors =
             internalRequire(address(_dgf.gameImpls(GameTypes.SUPER_CANNON_KONA)) != address(0), "MIG-DGF-20", _errors);
         _errors = internalRequire(address(_dgf.gameImpls(GameTypes.CANNON)) == address(0), "MIG-DGF-30", _errors);
-        _errors =
-            internalRequire(address(_dgf.gameImpls(GameTypes.PERMISSIONED_CANNON)) == address(0), "MIG-DGF-40", _errors);
+        _errors = internalRequire(
+            address(_dgf.gameImpls(GameTypes.PERMISSIONED_CANNON)) == address(0), "MIG-DGF-40", _errors
+        );
         _errors = internalRequire(address(_dgf.gameImpls(GameTypes.CANNON_KONA)) == address(0), "MIG-DGF-50", _errors);
         // TODO(#20030): Once SUPER_CANNON is disabled in migrator, re-add check that SUPER_CANNON == address(0).
         // _errors =
@@ -301,25 +300,28 @@ contract OPContractsManagerMigrationValidator {
         IOPContractsManagerMigrationValidator.SharedImplementations memory _impls,
         IOPContractsManagerMigrationValidator.SharedConfig memory _cfg
     ) private view returns (string memory) {
-        return _impls.standardValidatorUtils.assertValidDisputeGame(
-            DisputeGameValidationArgs({
-                errors: _errors,
-                sysCfg: _p.sysCfg,
-                game: _readSharedSuperGameImpl(_gameType, _gameImplAddr, _gameArgs),
-                absolutePrestate: _p.expectedPrestate,
-                l2ChainID: 0,
-                admin: _p.proxyAdmin,
-                gameType: _gameType,
-                errorPrefix: _p.prefix
-            }),
-            DisputeGameImpls({
-                expectedGameImpl: _p.expectedGameImpl,
-                mipsImpl: _impls.mipsImpl,
-                delayedWETHImpl: _impls.delayedWETHImpl,
-                anchorStateRegistryImpl: _impls.anchorStateRegistryImpl
-            }),
-            DisputeGameConfig({l1PAOMultisig: _cfg.l1PAOMultisig, withdrawalDelaySeconds: _cfg.withdrawalDelaySeconds})
-        );
+        return _impls.standardValidatorUtils
+            .assertValidDisputeGame(
+                DisputeGameValidationArgs({
+                    errors: _errors,
+                    sysCfg: _p.sysCfg,
+                    game: _readSharedSuperGameImpl(_gameType, _gameImplAddr, _gameArgs),
+                    absolutePrestate: _p.expectedPrestate,
+                    l2ChainID: 0,
+                    admin: _p.proxyAdmin,
+                    gameType: _gameType,
+                    errorPrefix: _p.prefix
+                }),
+                DisputeGameImpls({
+                    expectedGameImpl: _p.expectedGameImpl,
+                    mipsImpl: _impls.mipsImpl,
+                    delayedWETHImpl: _impls.delayedWETHImpl,
+                    anchorStateRegistryImpl: _impls.anchorStateRegistryImpl
+                }),
+                DisputeGameConfig({
+                    l1PAOMultisig: _cfg.l1PAOMultisig, withdrawalDelaySeconds: _cfg.withdrawalDelaySeconds
+                })
+            );
     }
 
     /// @notice Reads the on-chain fields of a super game impl into a `DisputeGameImplementation`.

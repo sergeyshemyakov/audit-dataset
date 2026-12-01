@@ -9,7 +9,6 @@ import "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol";
 import {ETH_POS_BLOCK_TIME} from "../libraries/Constants.sol";
 import "../libraries/UUPSNotUpgradeable.sol";
 import {IRollupUser} from "./IRollupLogic.sol";
-
 import "./IRollupLogic.sol";
 import "./RollupCore.sol";
 

@@ -22,27 +22,19 @@ import {Abs_BaseCrossDomainMessenger} from "./Abs_BaseCrossDomainMessenger.sol";
  * Compiler used: optimistic-solc
  * Runtime target: OVM
  */
-contract OVM_L2CrossDomainMessenger is
-    iOVM_L2CrossDomainMessenger,
-    Abs_BaseCrossDomainMessenger,
-    Lib_AddressResolver
-{
-    /**
-     *
+contract OVM_L2CrossDomainMessenger is iOVM_L2CrossDomainMessenger, Abs_BaseCrossDomainMessenger, Lib_AddressResolver {
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
      */
     constructor(address _libAddressManager) Lib_AddressResolver(_libAddressManager) {}
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Relays a cross domain message to a contract.
@@ -87,21 +79,17 @@ contract OVM_L2CrossDomainMessenger is
         relayedMessages[relayId] = true;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Verifies that a received cross domain message is valid.
      * @return _valid Whether or not the message is valid.
      */
     function _verifyXDomainMessage() internal view returns (bool _valid) {
-        return (
-            iOVM_L1MessageSender(resolve("OVM_L1MessageSender")).getL1MessageSender()
-                == resolve("OVM_L1CrossDomainMessenger")
-        );
+        return (iOVM_L1MessageSender(resolve("OVM_L1MessageSender")).getL1MessageSender()
+                == resolve("OVM_L1CrossDomainMessenger"));
     }
 
     /**
@@ -112,7 +100,10 @@ contract OVM_L2CrossDomainMessenger is
     function _sendXDomainMessage(
         bytes memory _message,
         uint256 // _gasLimit
-    ) internal override {
+    )
+        internal
+        override
+    {
         iOVM_L2ToL1MessagePasser(resolve("OVM_L2ToL1MessagePasser")).passMessageToL1(_message);
     }
 }

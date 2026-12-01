@@ -2,6 +2,7 @@
 // For license information, see https://github.com/OffchainLabs/nitro-contracts/blob/main/LICENSE
 // SPDX-License-Identifier: BUSL-1.1
 //
+
 pragma solidity ^0.8.0;
 
 import "../rollup/IRollupCore.sol";
@@ -14,7 +15,6 @@ import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 /// and reclaim their stake when and if the assertion is confirmed.
 contract AssertionStakingPool {
     using SafeERC20 for IERC20;
-
     address public immutable rollup;
     bytes32 public immutable assertionHash;
     AssertionInputs public assertionInputs;

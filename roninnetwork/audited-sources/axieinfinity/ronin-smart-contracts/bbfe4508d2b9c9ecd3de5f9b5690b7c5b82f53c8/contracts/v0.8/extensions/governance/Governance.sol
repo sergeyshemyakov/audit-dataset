@@ -10,7 +10,6 @@ import "@openzeppelin/contracts/utils/Strings.sol";
 abstract contract Governance is SignatureConsumer {
     using Proposal for Proposal.ProposalDetail;
     using BridgeProposal for BridgeProposal.GlobalProposal;
-
     enum VoteStatus {
         Pending,
         Approved,
@@ -275,8 +274,7 @@ abstract contract Governance is SignatureConsumer {
             uint256 _weight = _getWeight(_signer);
             if (_weight > 0) {
                 _hasValidVotes = true;
-                if (
-                    _castVote(
+                if (_castVote(
                         _proposal,
                         _supports[_i],
                         _minimumForVoteWeight,
@@ -284,8 +282,7 @@ abstract contract Governance is SignatureConsumer {
                         _signer,
                         _sig,
                         _weight
-                    )
-                ) {
+                    )) {
                     return;
                 }
             }

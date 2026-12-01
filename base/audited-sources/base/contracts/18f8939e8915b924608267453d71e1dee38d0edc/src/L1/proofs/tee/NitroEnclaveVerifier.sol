@@ -9,7 +9,6 @@ import {
     ZkCoProcessorConfig,
     ZkCoProcessorType
 } from "interfaces/L1/proofs/tee/INitroEnclaveVerifier.sol";
-
 import {ISP1Verifier} from "interfaces/L1/proofs/zk/ISP1Verifier.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 import {IRiscZeroVerifier} from "lib/risc0-ethereum/contracts/src/IRiscZeroVerifier.sol";

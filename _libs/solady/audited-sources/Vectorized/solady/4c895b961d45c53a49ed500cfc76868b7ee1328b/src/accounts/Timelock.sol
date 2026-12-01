@@ -48,7 +48,6 @@ contract Timelock is ERC7821, EnumerableRoles {
         Waiting, // 1.
         Ready, // 2.
         Done // 3.
-
     }
 
     /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/

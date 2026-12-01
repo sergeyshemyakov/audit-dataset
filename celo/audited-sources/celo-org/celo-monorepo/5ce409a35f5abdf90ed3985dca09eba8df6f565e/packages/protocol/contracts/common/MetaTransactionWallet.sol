@@ -1,5 +1,4 @@
 pragma solidity ^0.5.13;
-
 import "openzeppelin-solidity/contracts/math/SafeMath.sol";
 import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 import "solidity-bytes-utils/contracts/BytesLib.sol";
@@ -50,11 +49,7 @@ contract MetaTransactionWallet is IMetaTransactionWallet, ICeloVersionedContract
     /**
      * @dev Fallback function allows to deposit ether.
      */
-    function() external payable {
-        if (msg.value > 0) {
-            emit Deposit(msg.sender, msg.value);
-        }
-    }
+    function() external payable;
 
     /**
      * @notice Returns the storage, major, minor, and patch version of the contract.

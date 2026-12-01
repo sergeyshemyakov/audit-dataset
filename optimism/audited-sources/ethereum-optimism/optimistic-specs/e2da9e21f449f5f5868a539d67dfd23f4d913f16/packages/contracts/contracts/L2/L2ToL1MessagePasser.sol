@@ -9,11 +9,9 @@ import {Burner} from "./Burner.sol";
  * TODO: should this be renamed to L2OptimismPortal?
  */
 contract L2ToL1MessagePasser {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /**
      * @notice Emitted any time a withdrawal is initiated.
@@ -38,11 +36,9 @@ contract L2ToL1MessagePasser {
      */
     event WithdrawerBalanceBurnt(uint256 indexed amount);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /**
      * @notice Includes the message hashes for all withdrawals
@@ -54,11 +50,9 @@ contract L2ToL1MessagePasser {
      */
     uint256 public nonce;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @notice Allow users to withdraw by sending ETH

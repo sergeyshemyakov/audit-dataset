@@ -12,7 +12,6 @@ import {
 } from "@aztec/governance/interfaces/IGovernance.sol";
 import {IPayload} from "@aztec/governance/interfaces/IPayload.sol";
 import {CheckpointedUintLib, Checkpoints} from "@aztec/governance/libraries/CheckpointedUintLib.sol";
-
 import {ConfigurationLib} from "@aztec/governance/libraries/ConfigurationLib.sol";
 import {Errors} from "@aztec/governance/libraries/Errors.sol";
 import {ProposalLib, VoteTabulationReturn} from "@aztec/governance/libraries/ProposalLib.sol";
@@ -631,12 +630,7 @@ contract Governance is IGovernance {
      * @param _user The address of the user.
      * @return The user's ballot with yea and nay votes.
      */
-    function getBallot(uint256 _proposalId, address _user)
-        external
-        view
-        override(IGovernance)
-        returns (Ballot memory)
-    {
+    function getBallot(uint256 _proposalId, address _user) external view override(IGovernance) returns (Ballot memory) {
         return ballots[_proposalId][_user].decompress();
     }
 
@@ -749,10 +743,7 @@ contract Governance is IGovernance {
         uint256 withdrawalId = withdrawalCount++;
 
         withdrawals[withdrawalId] = Withdrawal({
-            amount: _amount,
-            unlocksAt: Timestamp.wrap(block.timestamp) + _delay,
-            recipient: _to,
-            claimed: false
+            amount: _amount, unlocksAt: Timestamp.wrap(block.timestamp) + _delay, recipient: _to, claimed: false
         });
 
         emit WithdrawInitiated(withdrawalId, _to, _amount);

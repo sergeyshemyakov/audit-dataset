@@ -18,6 +18,7 @@ contract ERC721Enumerable is ERC165, ERC721, IERC721Enumerable {
     mapping(uint256 => uint256) private _allTokensIndex;
 
     bytes4 private constant _InterfaceId_ERC721Enumerable = 0x780e9d63;
+
     /**
      * 0x780e9d63 ===
      *   bytes4(keccak256('totalSupply()')) ^

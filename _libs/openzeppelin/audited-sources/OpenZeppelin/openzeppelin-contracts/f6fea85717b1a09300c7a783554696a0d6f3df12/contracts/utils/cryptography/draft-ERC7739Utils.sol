@@ -41,8 +41,9 @@ library ERC7739Utils {
         bytes32 contentsHash,
         string memory contentsDescr
     ) internal pure returns (bytes memory) {
-        return
-            abi.encodePacked(signature, appSeparator, contentsHash, contentsDescr, uint16(bytes(contentsDescr).length));
+        return abi.encodePacked(
+            signature, appSeparator, contentsHash, contentsDescr, uint16(bytes(contentsDescr).length)
+        );
     }
 
     /**

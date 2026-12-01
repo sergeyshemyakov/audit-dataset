@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
-
 import {Storage} from "src/libraries/Storage.sol";
 import {ISemver} from "src/universal/ISemver.sol";
 

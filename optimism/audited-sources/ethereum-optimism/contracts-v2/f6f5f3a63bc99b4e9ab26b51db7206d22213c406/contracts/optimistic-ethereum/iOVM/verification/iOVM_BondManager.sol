@@ -30,11 +30,9 @@ library Errors {
  * @title iOVM_BondManager
  */
 interface iOVM_BondManager {
-    /**
-     *
+    /*******************
      * Data Structures *
-     *
-     */
+     *******************/
 
     /// The lifecycle of a proposer's bond
     enum State {
@@ -67,11 +65,10 @@ interface iOVM_BondManager {
         mapping(address => uint256) gasSpent;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
+
     function recordGasSpent(bytes32 _preStateRoot, address _who, uint256 _gasSpent) external;
 
     function finalize(bytes32 _preStateRoot, uint256 _batchIndex, address _publisher, uint256 _timestamp) external;

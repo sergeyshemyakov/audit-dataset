@@ -11,7 +11,6 @@ import {
     ZkCoProcessorType
 } from "interfaces/L1/proofs/tee/INitroEnclaveVerifier.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
-
 import {GameType} from "src/libraries/bridge/Types.sol";
 import {OwnableManagedUpgradeable} from "src/universal/OwnableManagedUpgradeable.sol";
 import {EnumerableSetLib} from "src/vendor/EnumerableSetLib.sol";
@@ -27,7 +26,6 @@ import {EnumerableSetLib} from "src/vendor/EnumerableSetLib.sol";
 contract TEEProverRegistry is OwnableManagedUpgradeable, ISemver {
     using EnumerableSetLib for EnumerableSetLib.AddressSet;
     /// @notice Maximum age of an attestation document (60 minutes), in seconds.
-
     uint256 public constant MAX_AGE = 60 minutes;
 
     /// @notice Conversion factor from milliseconds to seconds.

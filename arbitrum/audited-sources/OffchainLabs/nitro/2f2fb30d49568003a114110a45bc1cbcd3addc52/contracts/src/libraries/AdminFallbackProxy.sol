@@ -94,8 +94,7 @@ contract AdminFallbackProxy is Proxy, DoubleLogicERC1967Upgrade {
      * All other addresses can interact with the `userLogic` functions
      */
     constructor(address adminLogic, bytes memory adminData, address userLogic, bytes memory userData, address adminAddr)
-        payable
-    {
+        payable {
         assert(_ADMIN_SLOT == bytes32(uint256(keccak256("eip1967.proxy.admin")) - 1));
         assert(_IMPLEMENTATION_SLOT == bytes32(uint256(keccak256("eip1967.proxy.implementation")) - 1));
         assert(

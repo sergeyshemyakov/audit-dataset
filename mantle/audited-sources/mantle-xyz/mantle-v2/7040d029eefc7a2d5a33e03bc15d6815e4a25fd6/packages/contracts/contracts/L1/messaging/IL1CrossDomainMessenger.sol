@@ -11,11 +11,10 @@ import {ICrossDomainMessenger} from "../../libraries/bridge/ICrossDomainMessenge
  * @title IL1CrossDomainMessenger
  */
 interface IL1CrossDomainMessenger is ICrossDomainMessenger {
-    /**
-     *
+    /*******************
      * Data Structures *
-     *
-     */
+     *******************/
+
     struct L2MessageInclusionProof {
         bytes32 stateRoot;
         Lib_OVMCodec.ChainBatchHeader stateRootBatchHeader;
@@ -24,11 +23,9 @@ interface IL1CrossDomainMessenger is ICrossDomainMessenger {
         bytes storageTrieWitness;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Relays a cross domain message to a contract.

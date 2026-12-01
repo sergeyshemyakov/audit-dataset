@@ -14,7 +14,7 @@ contract ERC1155Token {
     mapping(address => mapping(address => bool)) private _operatorApprovals;
 
     /**
-     * @dev Get the specified address' balance for token with specified ID.
+     *     @dev Get the specified address' balance for token with specified ID.
      *     @param owner The address of the token holder
      *     @param id ID of the token
      *     @return The owner's balance of the token type requested
@@ -25,7 +25,7 @@ contract ERC1155Token {
     }
 
     /**
-     * @dev Transfers `value` amount of an `id` from the `from` address to the `to` address specified.
+     *     @dev Transfers `value` amount of an `id` from the `from` address to the `to` address specified.
      *     Caller must be approved to manage the tokens being transferred out of the `from` account.
      *     If `to` is a smart contract, will call `onERC1155Received` on `to` and act appropriately.
      *     @param from Source address

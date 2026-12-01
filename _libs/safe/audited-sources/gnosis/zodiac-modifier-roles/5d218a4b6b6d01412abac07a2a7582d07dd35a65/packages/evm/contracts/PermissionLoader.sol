@@ -5,7 +5,6 @@ import "./WriteOnce.sol";
 import "@gnosis.pm/zodiac/contracts/core/Modifier.sol";
 
 import "./Core.sol";
-
 import "./ScopeConfig.sol";
 import "./Topology.sol";
 

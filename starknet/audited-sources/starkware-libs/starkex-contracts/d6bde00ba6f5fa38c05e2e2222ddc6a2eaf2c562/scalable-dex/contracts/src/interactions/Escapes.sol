@@ -7,13 +7,12 @@ import "../interfaces/MFreezable.sol";
 import "../interfaces/MStateRoot.sol";
 import "../interfaces/MTokens.sol";
 import "../interfaces/MUsers.sol";
-
 import "../interfaces/MWithdrawal.sol";
 import "../libraries/LibConstants.sol";
 import "../libraries/LibErrors.sol";
 
 /**
- * Escaping the exchange is the last resort for users that wish to withdraw their funds without
+ *   Escaping the exchange is the last resort for users that wish to withdraw their funds without
  *   relying on off-chain exchange services. The Escape functionality may only be invoked once the
  *   contract has become frozen. This will be as the result of an unserviced full withdraw request
  *   (see :sol:mod:`FullWithdrawals`). At that point, any escaper entity may perform an escape

@@ -2,7 +2,6 @@ pragma solidity 0.8.15;
 
 import {L2OutputOracle} from "../L1/L2OutputOracle.sol";
 import {OptimismPortal} from "../L1/OptimismPortal.sol";
-
 import {ResourceMetering} from "../L1/ResourceMetering.sol";
 import {SystemConfig} from "../L1/SystemConfig.sol";
 import {Constants} from "../libraries/Constants.sol";

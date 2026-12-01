@@ -108,7 +108,8 @@ library DelayBuffer {
     }
 
     function isValidBufferConfig(BufferConfig memory config) internal pure returns (bool) {
-        return config.threshold != 0 && config.max != 0 && config.replenishRateInBasis <= BASIS
-            && config.threshold <= config.max;
+        return
+            config.threshold != 0 && config.max != 0 && config.replenishRateInBasis <= BASIS
+                && config.threshold <= config.max;
     }
 }

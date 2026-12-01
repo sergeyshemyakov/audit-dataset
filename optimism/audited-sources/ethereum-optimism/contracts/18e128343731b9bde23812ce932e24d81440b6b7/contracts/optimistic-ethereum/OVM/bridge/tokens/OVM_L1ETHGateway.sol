@@ -19,25 +19,21 @@ import {Lib_AddressResolver} from "../../../libraries/resolver/Lib_AddressResolv
  * Runtime target: EVM
  */
 contract OVM_L1ETHGateway is iOVM_L1ETHGateway, OVM_CrossDomainEnabled, Lib_AddressResolver {
-    /**
-     *
+    /********************
      * Public Constants *
-     *
-     */
+     ********************/
+
     uint32 public constant override getFinalizeDepositL2Gas = 1200000;
 
-    /**
-     *
+    /********************************
      * External Contract References *
-     *
-     */
+     ********************************/
+
     address public ovmEth;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address manager for this OE deployment
@@ -51,11 +47,10 @@ contract OVM_L1ETHGateway is iOVM_L1ETHGateway, OVM_CrossDomainEnabled, Lib_Addr
         messenger = resolve("Proxy__OVM_L1CrossDomainMessenger"); // overrides OVM_CrossDomainEnabled constructor setting because resolve() is not yet accessible
     }
 
-    /**
-     *
+    /**************
      * Depositing *
-     *
-     */
+     **************/
+
     receive() external payable {
         _initiateDeposit(msg.sender, msg.sender);
     }
@@ -91,11 +86,9 @@ contract OVM_L1ETHGateway is iOVM_L1ETHGateway, OVM_CrossDomainEnabled, Lib_Addr
         emit DepositInitiated(_from, _to, msg.value);
     }
 
-    /**
-     *
+    /*************************
      * Cross-chain Functions *
-     *
-     */
+     *************************/
 
     /**
      * @dev Complete a withdrawal from L2 to L1, and credit funds to the recipient's balance of the
@@ -111,11 +104,9 @@ contract OVM_L1ETHGateway is iOVM_L1ETHGateway, OVM_CrossDomainEnabled, Lib_Addr
         emit WithdrawalFinalized(_to, _amount);
     }
 
-    /**
-     *
+    /**********************************
      * Internal Functions: Accounting *
-     *
-     */
+     **********************************/
 
     /**
      * @dev Internal accounting function for moving around L1 ETH.

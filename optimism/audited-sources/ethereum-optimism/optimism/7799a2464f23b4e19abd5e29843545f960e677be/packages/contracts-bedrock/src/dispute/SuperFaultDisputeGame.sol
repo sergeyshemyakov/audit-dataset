@@ -3,10 +3,8 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
-
 import {Clone} from "@solady/utils/Clone.sol";
 import {FixedPointMathLib} from "@solady/utils/FixedPointMathLib.sol";
-
 import {
     AlreadyInitialized,
     AnchorRootNotFound,
@@ -55,17 +53,14 @@ import {
     Timestamp,
     VMStatuses
 } from "src/dispute/lib/Types.sol";
-
 import {Encoding} from "src/libraries/Encoding.sol";
 import {Hashing} from "src/libraries/Hashing.sol";
 import {Types} from "src/libraries/Types.sol";
 
 // Interfaces
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IBigStepper, IPreimageOracle} from "interfaces/dispute/IBigStepper.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
-
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 

@@ -6,26 +6,20 @@ pragma experimental ABIEncoderV2;
  * @title iAbs_BaseCrossDomainMessenger
  */
 interface iAbs_BaseCrossDomainMessenger {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
     event SentMessage(bytes message);
     event RelayedMessage(bytes32 msgHash);
 
-    /**
-     *
+    /**********************
      * Contract Variables *
-     *
-     */
+     **********************/
     function xDomainMessageSender() external view returns (address);
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Sends a cross domain message to the target messenger.

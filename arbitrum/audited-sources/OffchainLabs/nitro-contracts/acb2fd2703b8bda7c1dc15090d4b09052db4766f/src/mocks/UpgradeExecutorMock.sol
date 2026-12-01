@@ -49,9 +49,8 @@ contract UpgradeExecutorMock is Initializable, AccessControlUpgradeable, Reentra
         nonReentrant
     {
         // OZ Address library check if the address is a contract and bubble up inner revert reason
-        address(upgrade).functionDelegateCall(
-            upgradeCallData, "UpgradeExecutor: inner delegate call failed without reason"
-        );
+        address(upgrade)
+            .functionDelegateCall(upgradeCallData, "UpgradeExecutor: inner delegate call failed without reason");
 
         emit UpgradeExecuted(upgrade, msg.value, upgradeCallData);
     }
@@ -65,9 +64,8 @@ contract UpgradeExecutorMock is Initializable, AccessControlUpgradeable, Reentra
         nonReentrant
     {
         // OZ Address library check if the address is a contract and bubble up inner revert reason
-        address(target).functionCallWithValue(
-            targetCallData, msg.value, "UpgradeExecutor: inner call failed without reason"
-        );
+        address(target)
+            .functionCallWithValue(targetCallData, msg.value, "UpgradeExecutor: inner call failed without reason");
 
         emit TargetCallExecuted(target, msg.value, targetCallData);
     }

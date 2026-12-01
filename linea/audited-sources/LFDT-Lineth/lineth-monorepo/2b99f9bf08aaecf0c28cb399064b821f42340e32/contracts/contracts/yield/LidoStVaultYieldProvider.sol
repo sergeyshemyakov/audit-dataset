@@ -2,12 +2,10 @@
 pragma solidity ^0.8.30;
 
 import {IGenericErrors} from "../interfaces/IGenericErrors.sol";
-
 import {IPermissionsManager} from "../interfaces/IPermissionsManager.sol";
 import {ErrorUtils} from "../lib/ErrorUtils.sol";
 import {Math256} from "../lib/Math256.sol";
 import {YieldProviderBase} from "./YieldProviderBase.sol";
-
 import {IValidatorContainerProofVerifier} from "./interfaces/IValidatorContainerProofVerifier.sol";
 import {ProgressOssificationResult, YieldProviderRegistration, YieldProviderVendor} from "./interfaces/YieldTypes.sol";
 import {ICommonVaultOperations} from "./interfaces/vendor/lido/ICommonVaultOperations.sol";

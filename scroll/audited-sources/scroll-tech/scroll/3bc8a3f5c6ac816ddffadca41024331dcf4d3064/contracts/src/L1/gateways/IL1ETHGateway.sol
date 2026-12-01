@@ -3,11 +3,9 @@
 pragma solidity ^0.8.0;
 
 interface IL1ETHGateway {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when ETH is withdrawn from L2 to L1 and transfer to recipient.
     /// @param from The address of sender in L2.
@@ -23,11 +21,9 @@ interface IL1ETHGateway {
     /// @param data The optional calldata passed to recipient in L2.
     event DepositETH(address indexed from, address indexed to, uint256 amount, bytes data);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Deposit ETH to caller's account in L2.
     /// @param amount The amount of ETH to be deposited.

@@ -22,22 +22,18 @@ import {Lib_SafeMathWrapper} from "../../libraries/wrappers/Lib_SafeMathWrapper.
 contract OVM_ECDSAContractAccount is iOVM_ECDSAContractAccount {
     using Lib_EIP155Tx for Lib_EIP155Tx.EIP155Tx;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     // TODO: should be the amount sufficient to cover the gas costs of all of the transactions up
     // to and including the CALL/CREATE which forms the entrypoint of the transaction.
     uint256 constant EXECUTION_VALIDATION_GAS_OVERHEAD = 25000;
     address constant ETH_ERC20_ADDRESS = 0x4200000000000000000000000000000000000006;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Executes a signed transaction.

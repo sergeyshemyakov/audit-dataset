@@ -4,7 +4,6 @@ pragma solidity ^0.8.4;
 import {L2AtomicTokenBridgeFactory, L2RuntimeCode, ProxyAdmin} from "../arbitrum/L2AtomicTokenBridgeFactory.sol";
 import {IInbox} from "@arbitrum/nitro-contracts/src/bridge/IInbox.sol";
 import {Initializable, OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
-
 import {TransparentUpgradeableProxy} from "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -139,17 +138,18 @@ contract L1TokenBridgeRetryableSender is Initializable, OwnableUpgradeable {
         uint256 retryableFee,
         bytes memory data
     ) internal {
-        IERC20Inbox(retryableParams.inbox).createRetryableTicket(
-            retryableParams.target,
-            0,
-            0,
-            retryableParams.excessFeeRefundAddress,
-            retryableParams.callValueRefundAddress,
-            retryableParams.maxGas,
-            retryableParams.gasPriceBid,
-            retryableFee,
-            data
-        );
+        IERC20Inbox(retryableParams.inbox)
+            .createRetryableTicket(
+                retryableParams.target,
+                0,
+                0,
+                retryableParams.excessFeeRefundAddress,
+                retryableParams.callValueRefundAddress,
+                retryableParams.maxGas,
+                retryableParams.gasPriceBid,
+                retryableFee,
+                data
+            );
     }
 }
 

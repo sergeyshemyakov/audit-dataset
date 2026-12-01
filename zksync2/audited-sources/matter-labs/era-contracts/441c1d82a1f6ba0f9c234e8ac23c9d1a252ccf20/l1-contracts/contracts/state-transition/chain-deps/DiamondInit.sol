@@ -1,0 +1,114 @@
+// SPDX-License-Identifier: MIT
+
+pragma solidity 0.8.28;
+
+import {IL1AssetRouter} from "../../bridge/asset-router/IL1AssetRouter.sol";
+import {
+    DEFAULT_BATCH_OVERHEAD_L1_GAS,
+    DEFAULT_MAX_L2_GAS_PER_BATCH,
+    DEFAULT_MAX_PUBDATA_PER_BATCH,
+    DEFAULT_MINIMAL_L2_GAS_PRICE,
+    DEFAULT_PRIORITY_TX_MAX_GAS_LIMIT,
+    DEFAULT_PRIORITY_TX_MAX_PUBDATA,
+    DEFAULT_PUBDATA_PRICING_MODE,
+    L2_TO_L1_LOG_SERIALIZE_SIZE
+} from "../../common/Config.sol";
+import {EmptyAssetId, ZeroAddress} from "../../common/L1ContractErrors.sol";
+import {L2_BRIDGEHUB_ADDR, L2_NATIVE_TOKEN_VAULT_ADDR} from "../../common/l2-helpers/L2ContractAddresses.sol";
+import {ChainBatchRootTree} from "../../common/libraries/ChainBatchRootTree.sol";
+import {IBridgehubBase} from "../../core/bridgehub/IBridgehubBase.sol";
+import {FeeParams} from "../../state-transition/chain-deps/ZKChainStorage.sol";
+import {IChainTypeManager} from "../IChainTypeManager.sol";
+import {IDiamondInit, InitializeData} from "../chain-interfaces/IDiamondInit.sol";
+import {IVerifier} from "../chain-interfaces/IVerifier.sol";
+import {Diamond} from "../libraries/Diamond.sol";
+import {PriorityQueue} from "../libraries/PriorityQueue.sol";
+import {PriorityTree} from "../libraries/PriorityTree.sol";
+import {ZKChainBase} from "./facets/ZKChainBase.sol";
+
+/// @author Matter Labs
+/// @dev The contract is used only once to initialize the diamond proxy.
+/// @dev The deployment process takes care of this contract's initialization.
+contract DiamondInit is ZKChainBase, IDiamondInit {
+    using PriorityTree for PriorityTree.Tree;
+    using PriorityQueue for PriorityQueue.Queue;
+
+    /// @dev Initialize the implementation to prevent any possibility of a Parity hack.
+    constructor() reentrancyGuardInitializer {}
+
+    /// @notice ZK chain diamond contract initialization
+    /// @return Magic 32 bytes, which indicates that the contract logic is expected to be used as a diamond proxy
+    /// initializer
+    function initialize(InitializeData calldata _initializeData)
+        public
+        virtual
+        reentrancyGuardInitializer
+        returns (bytes32)
+    {
+        if (_initializeData.admin == address(0)) {
+            revert ZeroAddress();
+        }
+        if (_initializeData.validatorTimelock == address(0)) {
+            revert ZeroAddress();
+        }
+        if (_initializeData.bridgehub == address(0)) {
+            revert ZeroAddress();
+        }
+        if (_initializeData.chainTypeManager == address(0)) {
+            revert ZeroAddress();
+        }
+        if (_initializeData.baseTokenAssetId == bytes32(0)) {
+            revert EmptyAssetId();
+        }
+
+        s.chainId = _initializeData.chainId;
+        s.bridgehub = _initializeData.bridgehub;
+        s.chainTypeManager = _initializeData.chainTypeManager;
+        if (_initializeData.bridgehub == L2_BRIDGEHUB_ADDR) {
+            s.nativeTokenVault = L2_NATIVE_TOKEN_VAULT_ADDR;
+        } else {
+            s.nativeTokenVault = address(
+                IL1AssetRouter(address(IBridgehubBase(_initializeData.bridgehub).assetRouter())).nativeTokenVault()
+            );
+        }
+        s.baseTokenAssetId = _initializeData.baseTokenAssetId;
+        s.protocolVersion = _initializeData.protocolVersion;
+
+        // Fetch verifier from CTM based on protocol version to keep CTM as the single source of truth
+        // and avoid including the verifier address in the diamond cut init calldata.
+        address verifier = IChainTypeManager(_initializeData.chainTypeManager)
+            .protocolVersionVerifier(_initializeData.protocolVersion);
+        if (verifier == address(0)) {
+            revert ZeroAddress();
+        }
+        s.verifier = IVerifier(verifier);
+        s.admin = _initializeData.admin;
+        s.validators[_initializeData.validatorTimelock] = true;
+
+        s.storedBatchHashes[0] = _initializeData.storedBatchZero;
+        s.priorityTxMaxGasLimit = DEFAULT_PRIORITY_TX_MAX_GAS_LIMIT;
+        s.priorityModeInfo.permissionlessValidator =
+            IChainTypeManager(_initializeData.chainTypeManager).PERMISSIONLESS_VALIDATOR();
+        s.feeParams = FeeParams({
+            pubdataPricingMode: DEFAULT_PUBDATA_PRICING_MODE,
+            batchOverheadL1Gas: DEFAULT_BATCH_OVERHEAD_L1_GAS,
+            maxPubdataPerBatch: DEFAULT_MAX_PUBDATA_PER_BATCH,
+            maxL2GasPerBatch: DEFAULT_MAX_L2_GAS_PER_BATCH,
+            priorityTxMaxPubdata: DEFAULT_PRIORITY_TX_MAX_PUBDATA,
+            minimalL2GasPrice: DEFAULT_MINIMAL_L2_GAS_PRICE
+        });
+        s.priorityTree.setup(s.__DEPRECATED_priorityQueue.getTotalPriorityTxs());
+        s.l2LogsRootHashes[0] = ChainBatchRootTree.genesisChainBatchRoot();
+        s.zksyncOS = true;
+
+        // All new chains track the total supply of their base token. Legacy chains upgraded in place
+        // are initialized through a separate upgrade path.
+        s.baseTokenHasTotalSupply = true;
+
+        // While this does not provide a protection in the production, it is needed for local testing
+        // Length of the L2Log encoding should not be equal to the length of other L2Logs' tree nodes preimages
+        assert(L2_TO_L1_LOG_SERIALIZE_SIZE != 2 * 32);
+
+        return Diamond.DIAMOND_INIT_SUCCESS_RETURN_VALUE;
+    }
+}

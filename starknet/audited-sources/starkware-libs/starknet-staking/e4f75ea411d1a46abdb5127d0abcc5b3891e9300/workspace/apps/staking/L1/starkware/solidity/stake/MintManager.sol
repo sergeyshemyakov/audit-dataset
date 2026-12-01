@@ -14,7 +14,7 @@ interface mintableToken {
 }
 
 /**
- * MintManager handles controlled token minting requests.
+ *   MintManager handles controlled token minting requests.
  *
  *   It regulates minting using per caller per token minting allowances.
  *   It assumes target token allows this contract to mint, and supports `mint(recipient, amount)` api.
@@ -30,7 +30,7 @@ contract MintManager is IMintManager, Identity, ProxySupportImpl, PeriodMintLimi
     event TokenMinterRevoked(address token, address minter);
 
     /**
-     * Modifier allowing caller addresses holding any of the roles:
+     *   Modifier allowing caller addresses holding any of the roles:
      *   SecurityAgent, SecurityAdmin or AppGovernor.
      */
     modifier onlySecurityRole() {
@@ -47,7 +47,7 @@ contract MintManager is IMintManager, Identity, ProxySupportImpl, PeriodMintLimi
     }
 
     /**
-     * Processes a mint request by deducting the specified amount from the sender's allowance and
+     *   Processes a mint request by deducting the specified amount from the sender's allowance and
      *   minting tokens, reverting if the allowance is insufficient.
      */
     function mintRequest(address token, uint256 amount) external {
@@ -65,14 +65,14 @@ contract MintManager is IMintManager, Identity, ProxySupportImpl, PeriodMintLimi
     }
 
     /**
-     * Returns the token's minting allowance for a specified account.
+     *   Returns the token's minting allowance for a specified account.
      */
     function mintingAllowance(address token, address account) external view returns (uint256) {
         return mintingAllowance(token)[account];
     }
 
     /**
-     * Sets the minting allowance for a specified account on a specified token to a given amount.
+     *   Sets the minting allowance for a specified account on a specified token to a given amount.
      *   Callable only by the token admin.
      */
     function setMintingAllowance(address token, address account, uint256 amount) external onlyTokenAdmin {
@@ -86,7 +86,7 @@ contract MintManager is IMintManager, Identity, ProxySupportImpl, PeriodMintLimi
     }
 
     /**
-     * Register an eligible token minter.
+     *   Register an eligible token minter.
      *   Callable only by the app governor.
      */
     function registerTokenMinter(address token, address minter) external onlyAppGovernor {
@@ -101,7 +101,7 @@ contract MintManager is IMintManager, Identity, ProxySupportImpl, PeriodMintLimi
     }
 
     /**
-     * Unegister an eligible token minter.
+     *   Unegister an eligible token minter.
      *   Callable only by the app governor or a security agent/admin.
      */
     function revokeTokenMinter(address token, address minter) external onlySecurityRole {
@@ -116,14 +116,14 @@ contract MintManager is IMintManager, Identity, ProxySupportImpl, PeriodMintLimi
     }
 
     /**
-     * Sets the allowance for a specified account to a zero amount, only callable by security agents.
+     *   Sets the allowance for a specified account to a zero amount, only callable by security agents.
      */
     function cancelMintingAllowance(address token, address account) external onlySecurityAgent {
         _setMintingAllowance(token, account, 0);
     }
 
     /**
-     * Storage variable access.
+     *   Storage variable access.
      *   Returns the token's minting allowance mapping.
      */
     function mintingAllowance(address token) internal pure returns (mapping(address => uint256) storage) {
@@ -132,7 +132,7 @@ contract MintManager is IMintManager, Identity, ProxySupportImpl, PeriodMintLimi
     }
 
     /**
-     * Storage variable access.
+     *   Storage variable access.
      *   Returns the token's registered minters mapping.
      */
     function registeredMinters(address token) internal pure returns (mapping(address => bool) storage) {

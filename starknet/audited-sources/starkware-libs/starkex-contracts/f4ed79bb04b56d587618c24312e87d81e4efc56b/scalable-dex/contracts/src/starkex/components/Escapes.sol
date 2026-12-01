@@ -2,7 +2,6 @@
 pragma solidity ^0.6.12;
 
 import "../../components/MainStorage.sol";
-
 import "../../interfaces/IFactRegistry.sol";
 import "../../interfaces/MAcceptModifications.sol";
 import "../../interfaces/MFreezable.sol";
@@ -10,7 +9,7 @@ import "../../interfaces/MStateRoot.sol";
 import "../../libraries/LibConstants.sol";
 
 /**
- * Escaping the exchange is the last resort for users that wish to withdraw their funds without
+ *   Escaping the exchange is the last resort for users that wish to withdraw their funds without
  *   relying on off-chain exchange services. The Escape functionality may only be invoked once the
  *   contract has become frozen. This will be as the result of an unserviced full withdraw request
  *   (see :sol:mod:`FullWithdrawals`). At that point, any escaper entity may perform an escape

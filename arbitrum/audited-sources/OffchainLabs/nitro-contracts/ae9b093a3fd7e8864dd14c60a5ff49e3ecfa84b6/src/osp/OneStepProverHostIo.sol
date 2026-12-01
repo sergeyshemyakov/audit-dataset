@@ -12,7 +12,6 @@ import "../state/MerkleProof.sol";
 import "../state/ModuleMemory.sol";
 import "../state/MultiStack.sol";
 import "../state/Value.sol";
-
 import "./ICustomDAProofValidator.sol";
 import "./IOneStepProver.sol";
 

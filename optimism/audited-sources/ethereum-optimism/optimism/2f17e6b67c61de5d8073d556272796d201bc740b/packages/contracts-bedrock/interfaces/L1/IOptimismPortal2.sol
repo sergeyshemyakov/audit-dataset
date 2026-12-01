@@ -87,10 +87,7 @@ interface IOptimismPortal2 {
         Types.OutputRootProof memory _outputRootProof,
         bytes[] memory _withdrawalProof
     ) external;
-    function provenWithdrawals(bytes32, address)
-        external
-        view
-        returns (IDisputeGame disputeGameProxy, uint64 timestamp); // nosemgrep
+    function provenWithdrawals(bytes32, address) external view returns (IDisputeGame disputeGameProxy, uint64 timestamp); // nosemgrep
     function respectedGameType() external view returns (GameType);
     function respectedGameTypeUpdatedAt() external view returns (uint64);
     function setGasPayingToken(address _token, uint8 _decimals, bytes32 _name, bytes32 _symbol) external;

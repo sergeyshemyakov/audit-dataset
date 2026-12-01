@@ -5,7 +5,6 @@ import {L1OrbitYbbCustomGateway} from "contracts/tokenbridge/ethereum/gateway/L1
 import {L1OrbitYbbERC20Gateway} from "contracts/tokenbridge/ethereum/gateway/L1OrbitYbbERC20Gateway.sol";
 import {L1YbbCustomGateway} from "contracts/tokenbridge/ethereum/gateway/L1YbbCustomGateway.sol";
 import {L1YbbERC20Gateway} from "contracts/tokenbridge/ethereum/gateway/L1YbbERC20Gateway.sol";
-
 import {ClonableBeaconProxy} from "contracts/tokenbridge/libraries/ClonableBeaconProxy.sol";
 import {MasterVault} from "contracts/tokenbridge/libraries/vault/MasterVault.sol";
 import {MasterVaultFactory} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";

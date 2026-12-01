@@ -2,7 +2,6 @@ pragma solidity 0.8.15;
 
 import {L1CrossDomainMessenger} from "../../L1/L1CrossDomainMessenger.sol";
 import {OptimismPortal} from "../../L1/OptimismPortal.sol";
-
 import {Constants} from "../../libraries/Constants.sol";
 import {Encoding} from "../../libraries/Encoding.sol";
 import {Hashing} from "../../libraries/Hashing.sol";
@@ -79,7 +78,8 @@ contract RelayActor is StdUtils {
         }
         try xdm.relayMessage{gas: gas, value: _ethValue}(
             Encoding.encodeVersionedNonce(0, _version), sender, target, _mntValue, _ethValue, minGasLimit, _message
-        ) {} catch {
+        ) {}
+        catch {
             // If any of these calls revert, set `reverted` to true to fail the invariant test.
             // NOTE: This is to get around forge's invariant fuzzer ignoring reverted calls
             // to this function.

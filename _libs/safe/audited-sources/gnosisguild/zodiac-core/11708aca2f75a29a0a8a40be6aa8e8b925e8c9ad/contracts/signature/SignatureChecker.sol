@@ -15,17 +15,17 @@ abstract contract SignatureChecker {
         bytes calldata data = msg.data;
 
         /*
-     * The idea is to extend `onlyModule` and provide signature checking
-     * without code changes to inheriting contracts (Modifiers).
-     *
-     * Since it's a generic mechanism, there is no way to conclusively
-     * identify the trailing bytes as a signature. We simply slice those
-     * and recover signer.
-     *
-     * As a result, we impose a minimum calldata length equal to a function
-     * selector plus salt, plus a signature (i.e., 4 + 32 + 65 bytes), any
-     * shorter and calldata it guaranteed to not contain a signature.
-     */
+         * The idea is to extend `onlyModule` and provide signature checking
+         * without code changes to inheriting contracts (Modifiers).
+         *
+         * Since it's a generic mechanism, there is no way to conclusively
+         * identify the trailing bytes as a signature. We simply slice those
+         * and recover signer.
+         *
+         * As a result, we impose a minimum calldata length equal to a function
+         * selector plus salt, plus a signature (i.e., 4 + 32 + 65 bytes), any
+         * shorter and calldata it guaranteed to not contain a signature.
+         */
         if (data.length < 4 + 32 + 65) {
             return (bytes32(0), address(0));
         }
@@ -36,17 +36,17 @@ abstract contract SignatureChecker {
         bytes32 salt = bytes32(data[end:]);
 
         /*
-     * When handling contract signatures:
-     *  v - is zero
-     *  r - contains the signer
-     *  s - contains the offset within calldata where the signer specific
-     *      signature is located
-     *
-     * We detect contract signatures by checking:
-     *  1- `v` is zero
-     *  2- `s` points within the buffer, is after selector, is before
-     *      salt and delimits a non-zero length buffer
-     */
+         * When handling contract signatures:
+         *  v - is zero
+         *  r - contains the signer
+         *  s - contains the offset within calldata where the signer specific
+         *      signature is located
+         *
+         * We detect contract signatures by checking:
+         *  1- `v` is zero
+         *  2- `s` points within the buffer, is after selector, is before
+         *      salt and delimits a non-zero length buffer
+         */
         if (v == 0) {
             uint256 start = uint256(s);
             if (start < 4 || start > end) {

@@ -7,11 +7,10 @@ import "../interfaces/MKeyGetters.sol";
 import "../interfaces/MOperator.sol";
 import "../interfaces/MTokenAssetData.sol";
 import "../interfaces/MTokenQuantization.sol";
-
 import "../interfaces/MTokens.sol";
 
 /**
- * For a user to perform a withdrawal operation from the Stark Exchange during normal operation
+ *   For a user to perform a withdrawal operation from the Stark Exchange during normal operation
  *   two calls are required:
  *
  *   1. A call to an offchain exchange API, requesting a withdrawal from a user account (vault).
@@ -83,7 +82,8 @@ contract Withdrawals is
     function withdrawTo(uint256 starkKey, uint256 assetType, address payable recipient)
         public
         isSenderStarkKey(starkKey)
-    // No notFrozen modifier: This function can always be used, even when frozen.
+        // No notFrozen modifier: This function can always be used, even when frozen.
+
     {
         require(!isMintableAssetType(assetType), "MINTABLE_ASSET_TYPE");
         uint256 assetId = assetType;
@@ -102,8 +102,10 @@ contract Withdrawals is
       Allows a user to withdraw accepted funds to its own account.
       This function can be called normally while frozen.
     */
-    function withdraw(uint256 starkKey, uint256 assetType) external 
-    // No notFrozen modifier: This function can always be used, even when frozen.
+    function withdraw(uint256 starkKey, uint256 assetType)
+        external
+        // No notFrozen modifier: This function can always be used, even when frozen.
+
     {
         withdrawTo(starkKey, assetType, msg.sender);
     }
@@ -115,7 +117,8 @@ contract Withdrawals is
     function withdrawNftTo(uint256 starkKey, uint256 assetType, uint256 tokenId, address recipient)
         public
         isSenderStarkKey(starkKey)
-    // No notFrozen modifier: This function can always be used, even when frozen.
+        // No notFrozen modifier: This function can always be used, even when frozen.
+
     {
         // Calculate assetId.
         uint256 assetId = calculateNftAssetId(assetType, tokenId);
@@ -134,8 +137,10 @@ contract Withdrawals is
       Allows a user to withdraw an accepted NFT to its own account.
       This function can be called normally while frozen.
     */
-    function withdrawNft(uint256 starkKey, uint256 assetType, uint256 tokenId) external 
-    // No notFrozen modifier: This function can always be used, even when frozen.
+    function withdrawNft(uint256 starkKey, uint256 assetType, uint256 tokenId)
+        external
+        // No notFrozen modifier: This function can always be used, even when frozen.
+
     {
         withdrawNftTo(starkKey, assetType, tokenId, msg.sender);
     }

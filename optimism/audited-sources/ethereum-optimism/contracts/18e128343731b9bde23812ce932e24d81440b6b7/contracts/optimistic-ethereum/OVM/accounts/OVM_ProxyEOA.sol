@@ -15,18 +15,15 @@ import {Lib_SafeExecutionManagerWrapper} from "../../libraries/wrappers/Lib_Safe
  * Runtime target: OVM
  */
 contract OVM_ProxyEOA {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
+
     bytes32 constant IMPLEMENTATION_KEY = 0xdeaddeaddeaddeaddeaddeaddeaddeaddeaddeaddeaddeaddeaddeaddeaddead;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _implementation Address of the initial implementation contract.
@@ -35,11 +32,10 @@ contract OVM_ProxyEOA {
         _setImplementation(_implementation);
     }
 
-    /**
-     *
+    /*********************
      * Fallback Function *
-     *
-     */
+     *********************/
+
     fallback() external {
         (bool success, bytes memory returndata) =
             Lib_SafeExecutionManagerWrapper.safeDELEGATECALL(gasleft(), getImplementation(), msg.data);
@@ -53,11 +49,9 @@ contract OVM_ProxyEOA {
         }
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Changes the implementation address.
@@ -80,11 +74,10 @@ contract OVM_ProxyEOA {
         return Lib_Bytes32Utils.toAddress(Lib_SafeExecutionManagerWrapper.safeSLOAD(IMPLEMENTATION_KEY));
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
+
     function _setImplementation(address _implementation) internal {
         Lib_SafeExecutionManagerWrapper.safeSSTORE(IMPLEMENTATION_KEY, Lib_Bytes32Utils.fromAddress(_implementation));
     }

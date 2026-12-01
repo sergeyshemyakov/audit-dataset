@@ -23,7 +23,6 @@ import "./facets/IRollupFacets.sol";
 
 import "../bridge/interfaces/IBridge.sol";
 import "../bridge/interfaces/IMessageProvider.sol";
-
 import "../libraries/Cloneable.sol";
 import "./INode.sol";
 

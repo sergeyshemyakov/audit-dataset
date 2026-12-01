@@ -233,12 +233,7 @@ contract CpuVerifier is
         ctx[MM_ECDSA__SIG_CONFIG_SHIFT_POINT_Y] = 0x3ca0cfe4b3bc6ddf346d49d06ea0ed34e621062c0e056c1d0405d266e10268a;
     }
 
-    function getPublicInputHash(uint256[] memory publicInput)
-        internal
-        pure
-        override
-        returns (bytes32 publicInputHash)
-    {
+    function getPublicInputHash(uint256[] memory publicInput) internal pure override returns (bytes32 publicInputHash) {
         // The initial seed consists of the first part of publicInput. Specifically, it does not
         // include the page products (which are only known later in the process, as they depend on
         // the values of z and alpha).
@@ -250,11 +245,7 @@ contract CpuVerifier is
         }
     }
 
-    function getCoefficients(uint256[] memory ctx)
-        internal
-        pure
-        returns (uint256[N_COEFFICIENTS] memory coefficients)
-    {
+    function getCoefficients(uint256[] memory ctx) internal pure returns (uint256[N_COEFFICIENTS] memory coefficients) {
         uint256 offset = 0x20 + MM_COEFFICIENTS * 0x20;
         assembly {
             coefficients := add(ctx, offset)
@@ -379,7 +370,9 @@ contract CpuVerifier is
             );
 
             require( // NOLINT: calls-loop.
-            memoryPageFactRegistry.isValid(factHash), "Memory page fact was not registered.");
+                memoryPageFactRegistry.isValid(factHash),
+                "Memory page fact was not registered."
+            );
         }
     }
 

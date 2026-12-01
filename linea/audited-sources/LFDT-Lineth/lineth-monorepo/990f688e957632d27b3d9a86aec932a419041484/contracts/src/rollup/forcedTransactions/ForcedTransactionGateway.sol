@@ -1,14 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0
 pragma solidity 0.8.33;
-
 import {IGenericErrors} from "../../interfaces/IGenericErrors.sol";
-
 import {FinalizedStateHashing} from "../../libraries/FinalizedStateHashing.sol";
 import {Mimc} from "../../libraries/Mimc.sol";
 import {IAcceptForcedTransactions} from "./interfaces/IAcceptForcedTransactions.sol";
 import {IAddressFilter} from "./interfaces/IAddressFilter.sol";
 import {IForcedTransactionGateway} from "./interfaces/IForcedTransactionGateway.sol";
-
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 
 import {LibRLP} from "solady/src/utils/LibRLP.sol";

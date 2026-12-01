@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
-
 import {IProxyAdminOwnedBase} from "interfaces/universal/IProxyAdminOwnedBase.sol";
 import {IReinitializableBase} from "interfaces/universal/IReinitializableBase.sol";
 import {Claim, GameId, GameType, Hash, Timestamp} from "src/dispute/lib/Types.sol";

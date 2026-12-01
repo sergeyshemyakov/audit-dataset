@@ -4,7 +4,6 @@ pragma solidity 0.8.16;
 import "../../../address-registries/L1AddressRegistry.sol";
 import "@arbitrum/nitro-contracts/src/osp/IOneStepProofEntry.sol";
 import "@arbitrum/nitro-contracts/src/precompiles/ArbSys.sol";
-
 import "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
 import "@openzeppelin/contracts/utils/Address.sol";
 

@@ -60,8 +60,9 @@ contract SafeWebAuthnSignerProxy {
         // seems to be compiled in its own compilation unit anyway, so it does not affect
         // optimizations to the rest of the contracts (in particular, {SafeWebAuthnSignerFactory}).
         // solhint-disable-next-line no-inline-assembly
-        assembly {
-            /* ("memory-safe") */
+        assembly 
+        /* ("memory-safe") */
+        {
             // Forward the call to the singleton implementation. We append the configuration to the
             // calldata instead of having the singleton implementation read it from storage. This is
             // both more gas efficient and required for ERC-4337 compatibility. Note that we append
@@ -76,7 +77,9 @@ contract SafeWebAuthnSignerProxy {
 
             let success := delegatecall(gas(), singleton, ptr, add(calldatasize(), 0x56), 0, 0)
             returndatacopy(ptr, 0x00, returndatasize())
-            if success { return(ptr, returndatasize()) }
+            if success {
+                return(ptr, returndatasize())
+            }
             revert(ptr, returndatasize())
         }
     }

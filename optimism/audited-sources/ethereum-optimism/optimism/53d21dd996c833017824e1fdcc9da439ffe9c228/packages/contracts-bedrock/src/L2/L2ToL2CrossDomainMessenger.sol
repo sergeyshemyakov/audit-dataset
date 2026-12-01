@@ -8,7 +8,6 @@ import {Predeploys} from "src/libraries/Predeploys.sol";
 import {TransientReentrancyAware} from "src/libraries/TransientContext.sol";
 
 // Interfaces
-
 import {ICrossL2Inbox, Identifier} from "interfaces/L2/ICrossL2Inbox.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 

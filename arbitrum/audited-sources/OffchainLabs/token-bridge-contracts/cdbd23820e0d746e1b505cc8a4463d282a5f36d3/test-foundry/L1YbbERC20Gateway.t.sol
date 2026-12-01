@@ -2,11 +2,9 @@
 pragma solidity ^0.8.0;
 
 import {UpgradeableBeacon} from "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {L1GatewayRouter} from "contracts/tokenbridge/ethereum/gateway/L1GatewayRouter.sol";
 import {L1YbbERC20Gateway} from "contracts/tokenbridge/ethereum/gateway/L1YbbERC20Gateway.sol";
-
 import {BeaconProxyFactory, ClonableBeaconProxy} from "contracts/tokenbridge/libraries/ClonableBeaconProxy.sol";
 import {GatewayMessageHandler} from "contracts/tokenbridge/libraries/gateway/GatewayMessageHandler.sol";
 import {IGatewayRouter} from "contracts/tokenbridge/libraries/gateway/IGatewayRouter.sol";
@@ -14,7 +12,6 @@ import {ITokenGateway} from "contracts/tokenbridge/libraries/gateway/ITokenGatew
 import {MasterVault} from "contracts/tokenbridge/libraries/vault/MasterVault.sol";
 import {MasterVaultFactory} from "contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
 import {MasterVaultRoles} from "contracts/tokenbridge/libraries/vault/MasterVaultRoles.sol";
-
 import {InboxMock} from "contracts/tokenbridge/test/InboxMock.sol";
 import {TestERC20} from "contracts/tokenbridge/test/TestERC20.sol";
 import "forge-std/Test.sol";

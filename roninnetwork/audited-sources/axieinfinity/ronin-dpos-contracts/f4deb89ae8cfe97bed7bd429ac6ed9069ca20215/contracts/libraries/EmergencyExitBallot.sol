@@ -18,17 +18,17 @@ library EmergencyExitBallot {
         uint256 _expiredAt
     ) internal pure returns (bytes32 digest) {
         /*
-     * return
-     *   keccak256(
-     *     abi.encode(
-     *       EMERGENCY_EXIT_BALLOT_TYPEHASH,
-     *       _consensusAddress,
-     *       _recipientAfterUnlockedFund,
-     *       _requestedAt,
-     *       _expiredAt
-     *     )
-     *   );
-     */
+         * return
+         *   keccak256(
+         *     abi.encode(
+         *       EMERGENCY_EXIT_BALLOT_TYPEHASH,
+         *       _consensusAddress,
+         *       _recipientAfterUnlockedFund,
+         *       _requestedAt,
+         *       _expiredAt
+         *     )
+         *   );
+         */
         assembly {
             let ptr := mload(0x40)
             mstore(ptr, EMERGENCY_EXIT_BALLOT_TYPEHASH)

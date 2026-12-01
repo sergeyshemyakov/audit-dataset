@@ -2,11 +2,9 @@
 pragma solidity 0.8.33;
 
 import {IGenericErrors} from "../interfaces/IGenericErrors.sol";
-
 import {ErrorUtils} from "../libraries/ErrorUtils.sol";
 import {Math256} from "../libraries/Math256.sol";
 import {IPermissionsManager} from "../security/access/interfaces/IPermissionsManager.sol";
-
 import {IValidatorContainerProofVerifier} from "../yield/interfaces/IValidatorContainerProofVerifier.sol";
 import {
     ProgressOssificationResult,
@@ -16,7 +14,6 @@ import {
 import {ICommonVaultOperations} from "../yield/interfaces/vendor/lido/ICommonVaultOperations.sol";
 import {IDashboard} from "../yield/interfaces/vendor/lido/IDashboard.sol";
 import {IStakingVault} from "../yield/interfaces/vendor/lido/IStakingVault.sol";
-
 import {PendingPartialWithdrawal} from "../yield/libs/vendor/lido/BeaconTypes.sol";
 import {YieldProviderBase} from "./YieldProviderBase.sol";
 import {IStETH} from "./interfaces/vendor/lido/IStETH.sol";
@@ -374,7 +371,7 @@ contract LidoStVaultYieldProvider is YieldProviderBase, IGenericErrors {
 
         uint256 totalPendingWithdrawalsGwei;
         PendingPartialWithdrawal[] memory pendingWithdrawals =
-            witness.pendingPartialWithdrawalsWitness.pendingPartialWithdrawals;
+        witness.pendingPartialWithdrawalsWitness.pendingPartialWithdrawals;
         uint256 length = pendingWithdrawals.length;
         for (uint256 i = 0; i < length;) {
             if (pendingWithdrawals[i].validatorIndex == _validatorIndex) {

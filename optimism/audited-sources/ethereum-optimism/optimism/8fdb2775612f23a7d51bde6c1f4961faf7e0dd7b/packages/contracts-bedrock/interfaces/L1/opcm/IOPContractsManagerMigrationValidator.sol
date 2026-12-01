@@ -2,11 +2,8 @@
 pragma solidity ^0.8.0;
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
-
 import {IOPContractsManagerStandardValidator} from "interfaces/L1/IOPContractsManagerStandardValidator.sol";
-
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IStandardValidatorUtils} from "interfaces/L1/opcm/IStandardValidatorUtils.sol";

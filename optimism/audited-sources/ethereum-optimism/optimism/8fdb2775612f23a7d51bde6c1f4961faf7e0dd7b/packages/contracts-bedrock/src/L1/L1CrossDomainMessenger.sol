@@ -2,18 +2,15 @@
 pragma solidity 0.8.15;
 
 // Contracts
-
 import {CrossDomainMessenger} from "src/universal/CrossDomainMessenger.sol";
 import {ProxyAdminOwnedBase} from "src/universal/ProxyAdminOwnedBase.sol";
 import {ReinitializableBase} from "src/universal/ReinitializableBase.sol";
 
 // Libraries
-
 import "src/libraries/GasConstants.sol" as GasConstants;
 import {Predeploys} from "src/libraries/Predeploys.sol";
 
 // Interfaces
-
 import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
@@ -131,11 +128,7 @@ contract L1CrossDomainMessenger is CrossDomainMessenger, ProxyAdminOwnedBase, Re
     /// @inheritdoc CrossDomainMessenger
     function _sendMessage(address _to, uint64 _gasLimit, uint256 _value, bytes memory _data) internal override {
         portal.depositTransaction{value: _value}({
-            _to: _to,
-            _value: _value,
-            _gasLimit: _gasLimit,
-            _isCreation: false,
-            _data: _data
+            _to: _to, _value: _value, _gasLimit: _gasLimit, _isCreation: false, _data: _data
         });
     }
 

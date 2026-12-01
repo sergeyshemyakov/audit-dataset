@@ -720,10 +720,7 @@ contract Governance is IGovernance {
         uint256 withdrawalId = withdrawalCount++;
 
         withdrawals[withdrawalId] = Withdrawal({
-            amount: _amount,
-            unlocksAt: Timestamp.wrap(block.timestamp) + _delay,
-            recipient: _to,
-            claimed: false
+            amount: _amount, unlocksAt: Timestamp.wrap(block.timestamp) + _delay, recipient: _to, claimed: false
         });
 
         emit WithdrawInitiated(withdrawalId, _to, _amount);

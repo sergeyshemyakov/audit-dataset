@@ -5,7 +5,6 @@ import {IEscapeHatch} from "@aztec/core/interfaces/IEscapeHatch.sol";
 import {IInstance} from "@aztec/core/interfaces/IInstance.sol";
 import {IRollupCore} from "@aztec/core/interfaces/IRollup.sol";
 import {IValidatorSelectionCore} from "@aztec/core/interfaces/IValidatorSelection.sol";
-
 import {IGSECore} from "@aztec/governance/GSE.sol";
 import {Configuration, IGovernance} from "@aztec/governance/Governance.sol";
 import {IPayload} from "@aztec/governance/interfaces/IPayload.sol";
@@ -85,18 +84,15 @@ contract AlphaPayload is IPayload {
         IPayload.Action[] memory res = new IPayload.Action[](6);
 
         res[0] = Action({
-            target: address(REGISTRY),
-            data: abi.encodeWithSelector(IRegistry.addRollup.selector, address(ROLLUP))
+            target: address(REGISTRY), data: abi.encodeWithSelector(IRegistry.addRollup.selector, address(ROLLUP))
         });
 
         res[1] = Action({
-            target: address(ROLLUP.getGSE()),
-            data: abi.encodeWithSelector(IGSECore.addRollup.selector, address(ROLLUP))
+            target: address(ROLLUP.getGSE()), data: abi.encodeWithSelector(IGSECore.addRollup.selector, address(ROLLUP))
         });
 
         res[2] = Action({
-            target: address(ROLLUP),
-            data: abi.encodeWithSelector(IRollupCore.setRewardsClaimable.selector, true)
+            target: address(ROLLUP), data: abi.encodeWithSelector(IRollupCore.setRewardsClaimable.selector, true)
         });
 
         // Note: Adding the escape hatch here ensures that only when the payload is executed will it be possible
@@ -120,8 +116,7 @@ contract AlphaPayload is IPayload {
         config.executionDelay = Timestamp.wrap(30 days);
 
         res[5] = Action({
-            target: address(GOVERNANCE),
-            data: abi.encodeWithSelector(IGovernance.updateConfiguration.selector, config)
+            target: address(GOVERNANCE), data: abi.encodeWithSelector(IGovernance.updateConfiguration.selector, config)
         });
 
         return res;

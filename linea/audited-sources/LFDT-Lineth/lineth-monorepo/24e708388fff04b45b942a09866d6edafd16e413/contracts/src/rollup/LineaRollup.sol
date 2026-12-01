@@ -5,11 +5,9 @@ import {InitializationVersionCheck} from "../common/InitializationVersionCheck.s
 import {IGenericErrors} from "../interfaces/IGenericErrors.sol";
 import {ClaimMessageV1} from "../messaging/l1/v1/ClaimMessageV1.sol";
 import {LineaRollupBase} from "./LineaRollupBase.sol";
-
 import {LineaRollupYieldExtension} from "./LineaRollupYieldExtension.sol";
 import {LivenessRecovery} from "./LivenessRecovery.sol";
 import {Eip4844BlobAcceptor} from "./dataAvailability/Eip4844BlobAcceptor.sol";
-
 import {IAddressFilter} from "./forcedTransactions/interfaces/IAddressFilter.sol";
 import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol";
 
@@ -45,8 +43,9 @@ contract LineaRollup is
         address _livenessRecoveryOperator,
         address _yieldManager
     ) external onlyInitializedVersion(0) reinitializer(9) {
-        bytes32 genesisShnarf =
-            _computeShnarf(EMPTY_HASH, EMPTY_HASH, _initializationData.initialStateRootHash, EMPTY_HASH, EMPTY_HASH);
+        bytes32 genesisShnarf = _computeShnarf(
+            EMPTY_HASH, EMPTY_HASH, _initializationData.initialStateRootHash, EMPTY_HASH, EMPTY_HASH
+        );
 
         _blobShnarfExists[genesisShnarf] = SHNARF_EXISTS_DEFAULT_VALUE;
 

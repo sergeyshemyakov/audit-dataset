@@ -521,9 +521,9 @@ contract RollupCore is IRollupCore {
             // Ensure that the assertion doesn't read past the end of the current inbox
             require(assertion.afterState.inboxCount <= memoryFrame.currentInboxSize, "INBOX_PAST_END");
             // Insure inbox tip after assertion is included in a sequencer-inbox batch and return inbox acc; this gives replay protection against the state of the inbox
-            (memoryFrame.sequencerBatchEnd, memoryFrame.sequencerBatchAcc) = inputDataFrame
-                .sequencerInbox
-                .proveInboxContainsMessage(sequencerBatchProof, assertion.afterState.inboxCount);
+            (memoryFrame.sequencerBatchEnd, memoryFrame.sequencerBatchAcc) =
+                inputDataFrame.sequencerInbox
+                    .proveInboxContainsMessage(sequencerBatchProof, assertion.afterState.inboxCount);
         }
 
         {
@@ -545,13 +545,14 @@ contract RollupCore is IRollupCore {
             }
 
             memoryFrame.node = INode(
-                inputDataFrame.nodeFactory.createNode(
-                    RollupLib.stateHash(assertion.afterState),
-                    RollupLib.challengeRoot(assertion, memoryFrame.executionHash, block.number),
-                    RollupLib.confirmHash(assertion),
-                    inputDataFrame.prevNode,
-                    memoryFrame.deadlineBlock
-                )
+                inputDataFrame.nodeFactory
+                    .createNode(
+                        RollupLib.stateHash(assertion.afterState),
+                        RollupLib.challengeRoot(assertion, memoryFrame.executionHash, block.number),
+                        RollupLib.confirmHash(assertion),
+                        inputDataFrame.prevNode,
+                        memoryFrame.deadlineBlock
+                    )
             );
         }
 
@@ -565,9 +566,8 @@ contract RollupCore is IRollupCore {
             require(newNodeHash == expectedNodeHash, "UNEXPECTED_NODE_HASH");
 
             nodeCreated(memoryFrame.node, newNodeHash);
-            inputDataFrame.rollupEventBridge.nodeCreated(
-                nodeNum, inputDataFrame.prevNode, memoryFrame.deadlineBlock, msg.sender
-            );
+            inputDataFrame.rollupEventBridge
+                .nodeCreated(nodeNum, inputDataFrame.prevNode, memoryFrame.deadlineBlock, msg.sender);
         }
 
         emit NodeCreated(

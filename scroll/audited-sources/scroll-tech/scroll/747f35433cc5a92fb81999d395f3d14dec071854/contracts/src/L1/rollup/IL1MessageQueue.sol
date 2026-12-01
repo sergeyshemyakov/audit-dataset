@@ -3,11 +3,9 @@
 pragma solidity ^0.8.16;
 
 interface IL1MessageQueue {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when a new L1 => L2 transaction is appended to the queue.
     /// @param sender The address of account who initiates the transaction.
@@ -40,20 +38,16 @@ interface IL1MessageQueue {
     /// @param _newMaxGasLimit The new max gas limit.
     event UpdateMaxGasLimit(uint256 _oldMaxGasLimit, uint256 _newMaxGasLimit);
 
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when the given address is `address(0)`.
     error ErrorZeroAddress();
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice The start index of all pending inclusion messages.
     function pendingQueueIndex() external view returns (uint256);
@@ -98,11 +92,9 @@ interface IL1MessageQueue {
     /// @param queueIndex The queue index of the message to check.
     function isMessageDropped(uint256 queueIndex) external view returns (bool);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Append a L1 to L2 message into this contract.
     /// @param target The address of target contract to call in L2.

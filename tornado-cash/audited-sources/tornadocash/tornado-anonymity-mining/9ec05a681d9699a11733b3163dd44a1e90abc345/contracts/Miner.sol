@@ -6,7 +6,6 @@ pragma experimental ABIEncoderV2;
 import "./TornadoTrees.sol";
 import "./interfaces/IRewardSwap.sol";
 import "./interfaces/IVerifier.sol";
-
 import "@openzeppelin/contracts/math/SafeMath.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "torn-token/contracts/ENS.sol";
@@ -244,14 +243,14 @@ contract Miner is EnsResolve {
     // ------VIEW-------
 
     /**
-     * @dev Whether the root is present in the root history
+     *   @dev Whether the root is present in the root history
      */
     function isKnownAccountRoot(bytes32 _root, uint256 index) public view returns (bool) {
         return _root != 0 && accountRoots[index % ACCOUNT_ROOT_HISTORY_SIZE] == _root;
     }
 
     /**
-     * @dev Returns the last root
+     *   @dev Returns the last root
      */
     function getLastAccountRoot() public view returns (bytes32) {
         return accountRoots[accountCount % ACCOUNT_ROOT_HISTORY_SIZE];

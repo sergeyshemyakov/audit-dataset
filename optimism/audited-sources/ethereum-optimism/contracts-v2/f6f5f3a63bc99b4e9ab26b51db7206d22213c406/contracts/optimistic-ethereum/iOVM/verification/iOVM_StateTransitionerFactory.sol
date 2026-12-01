@@ -8,11 +8,10 @@ import {iOVM_StateTransitioner} from "./iOVM_StateTransitioner.sol";
  * @title iOVM_StateTransitionerFactory
  */
 interface iOVM_StateTransitionerFactory {
-    /**
-     *
+    /***************************************
      * Public Functions: Contract Creation *
-     *
-     */
+     ***************************************/
+
     function create(
         address _proxyManager,
         uint256 _stateTransitionIndex,

@@ -16,11 +16,9 @@ import {ScrollGatewayBase} from "../../libraries/gateway/ScrollGatewayBase.sol";
 /// @dev The ETH are not held in the gateway. The ETH will be sent to the `L2ScrollMessenger` contract.
 /// On finalizing deposit, the Ether will be transfered from `L2ScrollMessenger`, then transfer to recipient.
 contract L2ETHGateway is Initializable, ScrollGatewayBase, IL2ETHGateway {
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Initialize the storage of L2ETHGateway.
     /// @param _counterpart The address of L1ETHGateway in L2.
@@ -31,11 +29,9 @@ contract L2ETHGateway is Initializable, ScrollGatewayBase, IL2ETHGateway {
         ScrollGatewayBase._initialize(_counterpart, _router, _messenger);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ETHGateway
     function withdrawETH(uint256 _amount, uint256 _gasLimit) external payable override {
@@ -72,11 +68,10 @@ contract L2ETHGateway is Initializable, ScrollGatewayBase, IL2ETHGateway {
         emit FinalizeDepositETH(_from, _to, _amount, _data);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
+
     function _withdraw(address _to, uint256 _amount, bytes memory _data, uint256 _gasLimit) internal nonReentrant {
         require(msg.value > 0, "withdraw zero eth");
 

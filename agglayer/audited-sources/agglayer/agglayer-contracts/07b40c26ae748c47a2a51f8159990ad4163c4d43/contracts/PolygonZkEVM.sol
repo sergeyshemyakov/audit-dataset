@@ -2,11 +2,9 @@
 pragma solidity ^0.8.20;
 
 import "./interfaces/IPolygonZkEVMBridge.sol";
-
 import "./interfaces/IPolygonZkEVMErrors.sol";
 import "./interfaces/IPolygonZkEVMGlobalExitRoot.sol";
 import "./interfaces/IVerifierRollup.sol";
-
 import "./lib/EmergencyManager.sol";
 import "@openzeppelin/contracts-upgradeable4/access/OwnableUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable4/token/ERC20/utils/SafeERC20Upgradeable.sol";
@@ -938,11 +936,7 @@ contract PolygonZkEVM is OwnableUpgradeable, EmergencyManager, IPolygonZkEVMErro
      * @notice Allows anyone to sequence forced Batches if the trusted sequencer has not done so in the timeout period
      * @param batches Struct array which holds the necessary data to append force batches
      */
-    function sequenceForceBatches(ForcedBatchData[] calldata batches)
-        external
-        isForceBatchAllowed
-        ifNotEmergencyState
-    {
+    function sequenceForceBatches(ForcedBatchData[] calldata batches) external isForceBatchAllowed ifNotEmergencyState {
         uint256 batchesNum = batches.length;
 
         if (batchesNum == 0) {

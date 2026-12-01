@@ -16,11 +16,9 @@ import {Lib_SafeExecutionManagerWrapper} from "../../libraries/wrappers/Lib_Safe
 contract OVM_ECDSAContractAccount is iOVM_ECDSAContractAccount {
     address constant ETH_ERC20_ADDRESS = 0x4200000000000000000000000000000000000006;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Executes a signed transaction.
@@ -46,7 +44,8 @@ contract OVM_ECDSAContractAccount is iOVM_ECDSAContractAccount {
         // account abstraction even though the user isn't a contract.
         // Need to make sure that the transaction nonce is right and bump it if so.
         Lib_SafeExecutionManagerWrapper.safeREQUIRE(
-            Lib_ECDSAUtils.recover(_transaction, isEthSign, _v, _r, _s) == Lib_SafeExecutionManagerWrapper.safeADDRESS(),
+            Lib_ECDSAUtils.recover(_transaction, isEthSign, _v, _r, _s)
+                == Lib_SafeExecutionManagerWrapper.safeADDRESS(),
             "Signature provided for EOA transaction execution is invalid."
         );
 

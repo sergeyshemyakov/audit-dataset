@@ -301,9 +301,7 @@ contract Comp is EIP20Interface {
 
     function getChainId() internal pure returns (uint256) {
         uint256 chainId;
-        assembly {
-            chainId := chainid()
-        }
+        assembly { chainId := chainid() }
         return chainId;
     }
 }

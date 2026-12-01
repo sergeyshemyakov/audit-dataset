@@ -3,7 +3,6 @@
 pragma solidity ^0.8.13;
 
 import "../AccessControlDefaultAdminRules.sol";
-
 import "./AccessManaged.sol";
 import "./IAuthority.sol";
 

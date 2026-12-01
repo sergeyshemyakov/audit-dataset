@@ -7,6 +7,7 @@ import "../../../contracts/common/interfaces/IEpochManager.sol";
 /**
  * @title A mock EpochManager for testing.
  */
+
 contract MockEpochManager is IEpochManager {
     enum EpochProcessStatus {
         NotStarted,

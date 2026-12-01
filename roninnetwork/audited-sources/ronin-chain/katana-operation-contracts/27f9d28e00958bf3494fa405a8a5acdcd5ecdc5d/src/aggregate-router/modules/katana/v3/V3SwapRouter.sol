@@ -2,18 +2,15 @@
 pragma solidity ^0.8.17;
 
 import {Constants} from "../../../libraries/Constants.sol";
-
 import {Constants} from "../../../libraries/Constants.sol";
 import {Permit2Payments} from "../../Permit2Payments.sol";
 import {KatanaImmutables} from "../KatanaImmutables.sol";
 import {BytesLib} from "./BytesLib.sol";
 import {V3Path} from "./V3Path.sol";
-
 import {IKatanaV3Pool} from "@katana/v3-contracts/core/interfaces/IKatanaV3Pool.sol";
 import {IKatanaV3SwapCallback} from "@katana/v3-contracts/core/interfaces/callback/IKatanaV3SwapCallback.sol";
 import {SafeCast} from "@katana/v3-contracts/core/libraries/SafeCast.sol";
 import {IKatanaGovernance} from "@katana/v3-contracts/external/interfaces/IKatanaGovernance.sol";
-
 import {ERC20} from "solmate/tokens/ERC20.sol";
 
 /// @title Router for Katana v3 Trades
@@ -44,8 +41,8 @@ abstract contract V3SwapRouter is KatanaImmutables, Permit2Payments, IKatanaV3Sw
 
     function katanaV3SwapCallback(int256 amount0Delta, int256 amount1Delta, bytes calldata data) external {
         if (amount0Delta <= 0 && amount1Delta <= 0) {
-            revert V3InvalidSwap();
-        } // swaps entirely within 0-liquidity regions are not supported
+            revert V3InvalidSwap(); // swaps entirely within 0-liquidity regions are not supported
+        }
         (, address payer) = abi.decode(data, (bytes, address));
         bytes calldata path = data.toBytes(0);
 
@@ -177,13 +174,14 @@ abstract contract V3SwapRouter is KatanaImmutables, Permit2Payments, IKatanaV3Sw
 
         zeroForOne = isExactIn ? tokenIn < tokenOut : tokenOut < tokenIn;
 
-        (amount0Delta, amount1Delta) = IKatanaV3Pool(computePoolAddress(tokenIn, tokenOut, fee)).swap(
-            recipient,
-            zeroForOne,
-            amount,
-            (zeroForOne ? MIN_SQRT_RATIO + 1 : MAX_SQRT_RATIO - 1),
-            abi.encode(path, payer)
-        );
+        (amount0Delta, amount1Delta) = IKatanaV3Pool(computePoolAddress(tokenIn, tokenOut, fee))
+            .swap(
+                recipient,
+                zeroForOne,
+                amount,
+                (zeroForOne ? MIN_SQRT_RATIO + 1 : MAX_SQRT_RATIO - 1),
+                abi.encode(path, payer)
+            );
     }
 
     function computePoolAddress(address tokenA, address tokenB, uint24 fee) private view returns (address pool) {

@@ -8,7 +8,6 @@ import {WETH98} from "src/universal/WETH98.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";
 
 // Interfaces
-
 import {IL1Block} from "interfaces/L2/IL1Block.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 

@@ -1068,6 +1068,569 @@
           }
         }
       ]
+    },
+    {
+      "id": "openzeppelin-compound-audit-2019-08",
+      "report_file": "openzeppelin-compound-audit-2019-08.md",
+      "title": "Compound Audit",
+      "description": "OpenZeppelin audit of a listed subset of the compound-protocol contracts (CToken, CErc20, CEther, Comptroller, Unitroller, the interest rate model and their math, storage, interface and error-reporting contracts) at commit f385d71; the Price Oracle system was not reviewed. Two high severity issues were found (Interest-Free Loans, Counterproductive Incentives) and no fix review is reported.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "OpenZeppelin",
+      "report_date": "2019-08-23",
+      "repositories": [
+        {
+          "id": "compound-finance/compound-protocol",
+          "url": "https://github.com/compound-finance/compound-protocol"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "compound-finance/compound-protocol",
+          "paths": {
+            "contracts/CarefulMath.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/CarefulMath.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/CErc20.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/CErc20.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/CEther.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/CEther.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/Comptroller.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/Comptroller.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "Counterproductive Incentives"
+                  ]
+                }
+              ]
+            },
+            "contracts/ComptrollerInterface.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/ComptrollerInterface.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/ComptrollerStorage.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/ComptrollerStorage.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/CToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/CToken.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "Interest-Free Loans"
+                  ]
+                }
+              ]
+            },
+            "contracts/EIP20Interface.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/EIP20Interface.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/EIP20NonStandardInterface.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/EIP20NonStandardInterface.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/ErrorReporter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/ErrorReporter.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Exponential.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/Exponential.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/InterestRateModel.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/InterestRateModel.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/Maximillion.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/Maximillion.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/ReentrancyGuard.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/ReentrancyGuard.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/Unitroller.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/Unitroller.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/WhitePaperInterestRateModel.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/WhitePaperInterestRateModel.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/AnchorPriceOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/AnchorPriceOracle.sol"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            },
+            "contracts/PriceOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/PriceOracle.sol"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            },
+            "contracts/PriceOracleProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/PriceOracleProxy.sol"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            },
+            "contracts/SimplePriceOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/SimplePriceOracle.sol"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "openzeppelin-compound-mcd-dsr-integration-2020-02",
+      "report_file": "openzeppelin-compound-mcd-dsr-integration-2020-02.md",
+      "title": "Compound Finance (MCD and DSR Integration Audit)",
+      "description": "OpenZeppelin diff audit of the contracts added or changed in the contracts directory between commits bcf0bc7 and 9ea64dd of compound-protocol, which integrate Multi-collateral DAI and the DAI Savings Rate: the new CDaiDelegate and DAIInterestRateModel files and the changes to JumpRateModel. Maker's contracts were not audited and no critical or high severity issues were found.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "OpenZeppelin",
+      "report_date": "2020-02-09",
+      "repositories": [
+        {
+          "id": "compound-finance/compound-protocol",
+          "url": "https://github.com/compound-finance/compound-protocol"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "compound-finance/compound-protocol",
+          "paths": {
+            "contracts/JumpRateModel.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9ea64ddd166a78b264ba8006f688880085eeed13",
+                    "timestamp": "2019-12-06T20:31:13Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/9ea64ddd166a78b264ba8006f688880085eeed13/contracts/JumpRateModel.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/CDaiDelegate.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9ea64ddd166a78b264ba8006f688880085eeed13",
+                    "timestamp": "2019-12-06T20:31:13Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/9ea64ddd166a78b264ba8006f688880085eeed13/contracts/CDaiDelegate.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/DAIInterestRateModel.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9ea64ddd166a78b264ba8006f688880085eeed13",
+                    "timestamp": "2019-12-06T20:31:13Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/9ea64ddd166a78b264ba8006f688880085eeed13/contracts/DAIInterestRateModel.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "openzeppelin-compound-tether-integration-2020-04",
+      "report_file": "openzeppelin-compound-tether-integration-2020-04.md",
+      "title": "Compound: Tether Integration Audit",
+      "description": "OpenZeppelin audit of the patch at commit 65e870f (cited in Compound's private compound-protocol-alpha repository; the same commit is served by the public compound-protocol repository) that adds USDT to PriceOracleProxy, changes PriceOracle and SimplePriceOracle, and applies gas optimizations to CToken and CErc20Delegator. No critical or high severity issues were found.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "OpenZeppelin",
+      "report_date": "2020-04-26",
+      "repositories": [
+        {
+          "id": "compound-finance/compound-protocol",
+          "url": "https://github.com/compound-finance/compound-protocol"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "compound-finance/compound-protocol",
+          "paths": {
+            "contracts/PriceOracleProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "65e870f7f45dca0a7a3a70209da9c5aec9d27c13",
+                    "timestamp": "2020-04-13T17:12:33Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/65e870f7f45dca0a7a3a70209da9c5aec9d27c13/contracts/PriceOracleProxy.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/PriceOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "65e870f7f45dca0a7a3a70209da9c5aec9d27c13",
+                    "timestamp": "2020-04-13T17:12:33Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/65e870f7f45dca0a7a3a70209da9c5aec9d27c13/contracts/PriceOracle.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/SimplePriceOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "65e870f7f45dca0a7a3a70209da9c5aec9d27c13",
+                    "timestamp": "2020-04-13T17:12:33Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/65e870f7f45dca0a7a3a70209da9c5aec9d27c13/contracts/SimplePriceOracle.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/CToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "65e870f7f45dca0a7a3a70209da9c5aec9d27c13",
+                    "timestamp": "2020-04-13T17:12:33Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/65e870f7f45dca0a7a3a70209da9c5aec9d27c13/contracts/CToken.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/CErc20Delegator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "65e870f7f45dca0a7a3a70209da9c5aec9d27c13",
+                    "timestamp": "2020-04-13T17:12:33Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/65e870f7f45dca0a7a3a70209da9c5aec9d27c13/contracts/CErc20Delegator.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "openzeppelin-compound-comp-distribution-system-2020-05",
+      "report_file": "openzeppelin-compound-comp-distribution-system-2020-05.md",
+      "title": "Compound COMP Distribution System Audit",
+      "description": "OpenZeppelin audit of the code related to the new COMP distribution system at commit a303a32 (cited in Compound's private compound-protocol-alpha repository; the same commit is served by the public compound-protocol repository), mostly in Comptroller.sol and ComptrollerStorage.sol, with one note that also concerns the new Dripper contract. No critical, high, medium or low severity issues were found.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "OpenZeppelin",
+      "report_date": "2020-05-22",
+      "repositories": [
+        {
+          "id": "compound-finance/compound-protocol",
+          "url": "https://github.com/compound-finance/compound-protocol"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "compound-finance/compound-protocol",
+          "paths": {
+            "contracts/Comptroller.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a303a3259286869d0a4aae967d7cb9e55db39c37",
+                    "timestamp": "2020-05-08T23:18:12Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/a303a3259286869d0a4aae967d7cb9e55db39c37/contracts/Comptroller.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/ComptrollerStorage.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a303a3259286869d0a4aae967d7cb9e55db39c37",
+                    "timestamp": "2020-05-08T23:18:12Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/a303a3259286869d0a4aae967d7cb9e55db39c37/contracts/ComptrollerStorage.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Flywheel/Dripper.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a303a3259286869d0a4aae967d7cb9e55db39c37",
+                    "timestamp": "2020-05-08T23:18:12Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/a303a3259286869d0a4aae967d7cb9e55db39c37/contracts/Flywheel/Dripper.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

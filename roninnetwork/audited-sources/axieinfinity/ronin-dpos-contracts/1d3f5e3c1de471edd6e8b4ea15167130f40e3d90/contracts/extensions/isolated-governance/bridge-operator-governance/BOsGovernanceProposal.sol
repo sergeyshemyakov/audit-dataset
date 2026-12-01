@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 import "../../../extensions/isolated-governance/IsolatedGovernance.sol";
-
 import "../../../interfaces/IRoninGovernanceAdmin.sol";
 import "../../../interfaces/consumers/SignatureConsumer.sol";
 import "../../../libraries/BridgeOperatorsBallot.sol";

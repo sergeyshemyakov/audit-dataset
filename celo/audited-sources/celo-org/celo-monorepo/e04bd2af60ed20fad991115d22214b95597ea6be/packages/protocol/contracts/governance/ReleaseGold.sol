@@ -7,7 +7,6 @@ import "openzeppelin-solidity/contracts/utils/Address.sol";
 import "./interfaces/IReleaseGold.sol";
 
 import "../common/FixidityLib.sol";
-
 import "../common/Initializable.sol";
 import "../common/UsingRegistry.sol";
 import "../common/libraries/ReentrancyGuard.sol";
@@ -164,7 +163,7 @@ contract ReleaseGold is UsingRegistry, ReentrancyGuard, IReleaseGold, Initializa
             || address(this).balance >= releaseSchedule.amountReleasedPerPeriod.mul(releaseSchedule.numReleasePeriods);
     }
 
-    function() external payable {}
+    function() external payable;
 
     /**
      * @notice Wrapper function for stable token transfer function.
@@ -446,9 +445,8 @@ contract ReleaseGold is UsingRegistry, ReentrancyGuard, IReleaseGold, Initializa
 
         if (
             block.timestamp
-                >= releaseSchedule.releaseStartTime.add(
-                    releaseSchedule.numReleasePeriods.mul(releaseSchedule.releasePeriod)
-                )
+                >= releaseSchedule.releaseStartTime
+                .add(releaseSchedule.numReleasePeriods.mul(releaseSchedule.releasePeriod))
         ) {
             return totalBalance;
         }

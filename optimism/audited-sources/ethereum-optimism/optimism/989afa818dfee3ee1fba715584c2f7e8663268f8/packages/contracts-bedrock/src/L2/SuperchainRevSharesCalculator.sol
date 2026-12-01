@@ -5,7 +5,6 @@ pragma solidity 0.8.25;
 import {Predeploys} from "src/libraries/Predeploys.sol";
 
 // Interfaces
-
 import {ISharesCalculator} from "interfaces/L2/ISharesCalculator.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";

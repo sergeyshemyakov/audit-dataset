@@ -40,7 +40,6 @@ abstract contract BatcherConfidential is ReentrancyGuardTransient, IERC7984Recei
         Dispatched, // Batch has been dispatched but not yet finalized
         Finalized, // Batch is complete, users can claim their tokens
         Canceled // Batch is canceled, users can claim their refund
-
     }
 
     /// @dev Enum representing the outcome of a route execution in {_executeRoute}.
@@ -48,7 +47,6 @@ abstract contract BatcherConfidential is ReentrancyGuardTransient, IERC7984Recei
         Complete, // Route execution is complete. Full balance of underlying {toToken} is assigned to the batch.
         Partial, // Route execution is incomplete and will be called again. Intermediate steps *must* not result in underlying {toToken} being transferred into the batcher.
         Cancel // Route execution failed. Batch is canceled. Underlying {fromToken} is rewrapped.
-
     }
 
     struct Batch {
@@ -202,8 +200,9 @@ abstract contract BatcherConfidential is ReentrancyGuardTransient, IERC7984Recei
         bytes32 unwrapRequestId_ = unwrapRequestId(batchId);
         // finalize unwrap call will fail if already called by this contract or by anyone else
         try IERC7984ERC20Wrapper(fromToken()).finalizeUnwrap(unwrapRequestId_, unwrapAmountCleartext, decryptionProof) {
-            // No need to validate input since `finalizeUnwrap` request succeeded
-        } catch {
+        // No need to validate input since `finalizeUnwrap` request succeeded
+        }
+        catch {
             // Must validate input since `finalizeUnwrap` request failed
             bytes32[] memory handles = new bytes32[](1);
             handles[0] = euint64.unwrap(fromToken().unwrapAmount(unwrapRequestId_));

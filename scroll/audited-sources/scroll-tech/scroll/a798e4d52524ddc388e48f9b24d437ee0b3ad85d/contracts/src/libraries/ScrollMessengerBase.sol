@@ -17,22 +17,18 @@ abstract contract ScrollMessengerBase is
     ReentrancyGuardUpgradeable,
     IScrollMessenger
 {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when owner updates fee vault contract.
     /// @param _oldFeeVault The address of old fee vault contract.
     /// @param _newFeeVault The address of new fee vault contract.
     event UpdateFeeVault(address _oldFeeVault, address _newFeeVault);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice See {IScrollMessenger-xDomainMessageSender}
     address public override xDomainMessageSender;
@@ -46,11 +42,10 @@ abstract contract ScrollMessengerBase is
     /// @dev The storage slots for future usage.
     uint256[47] private __gap;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier notInExecution() {
         require(
             xDomainMessageSender == ScrollConstants.DEFAULT_XDOMAIN_MESSAGE_SENDER, "Message is already in execution"
@@ -58,11 +53,10 @@ abstract contract ScrollMessengerBase is
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     function __ScrollMessengerBase_init(address _counterpart, address _feeVault) internal onlyInitializing {
         OwnableUpgradeable.__Ownable_init();
         PausableUpgradeable.__Pausable_init();
@@ -80,11 +74,9 @@ abstract contract ScrollMessengerBase is
     // make sure only owner can send ether to messenger to avoid possible user fund loss.
     receive() external payable onlyOwner {}
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update fee vault contract.
     /// @dev This function can only called by contract owner.
@@ -107,11 +99,9 @@ abstract contract ScrollMessengerBase is
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to generate the correct cross domain calldata for a message.
     /// @param _sender Message sender address.

@@ -51,7 +51,6 @@ import "../libraries/ArbitrumChecker.sol";
 import "../libraries/DelegateCallAware.sol";
 import {GasRefundEnabled} from "../libraries/GasRefundEnabled.sol";
 import {IGasRefunder} from "../libraries/IGasRefunder.sol";
-
 import "./DelayBuffer.sol";
 import {IERC20Bridge} from "./IERC20Bridge.sol";
 
@@ -560,11 +559,9 @@ contract SequencerInbox is DelegateCallAware, GasRefundEnabled, ISequencerInbox 
                 // delayedAcc of the 1st new delayed message
                 bytes32 delayedAcc = bridge.delayedInboxAccs(totalDelayedMessagesRead);
                 // validate delayProof against the delayed accumulator
-                if (
-                    !Messages.isValidDelayedAccPreimage(
+                if (!Messages.isValidDelayedAccPreimage(
                         delayedAcc, delayProof.beforeDelayedAcc, delayProof.delayedMessage
-                    )
-                ) {
+                    )) {
                     revert InvalidDelayedAccPreimage();
                 }
                 buffer.update(delayProof.delayedMessage.blockNumber);
@@ -809,7 +806,8 @@ contract SequencerInbox is DelegateCallAware, GasRefundEnabled, ISequencerInbox 
     function _setMaxTimeVariation(ISequencerInbox.MaxTimeVariation memory maxTimeVariation_) internal {
         if (
             maxTimeVariation_.delayBlocks > type(uint64).max || maxTimeVariation_.futureBlocks > type(uint64).max
-                || maxTimeVariation_.delaySeconds > type(uint64).max || maxTimeVariation_.futureSeconds > type(uint64).max
+                || maxTimeVariation_.delaySeconds > type(uint64).max
+                || maxTimeVariation_.futureSeconds > type(uint64).max
         ) {
             revert BadMaxTimeVariation();
         }

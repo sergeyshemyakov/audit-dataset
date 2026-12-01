@@ -33,7 +33,6 @@ import "../../libraries/Whitelist.sol";
 contract L1CustomGateway is L1ArbitrumExtendedGateway, ICustomGateway {
     using Address for address;
     // stores addresses of L2 tokens to be used
-
     mapping(address => address) public override l1ToL2Token;
     // owner is able to force add custom mappings
     address public owner;

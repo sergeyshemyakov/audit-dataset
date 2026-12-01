@@ -6,7 +6,6 @@ import {ConfigurableCaller, Messenger_Initializer, Reverter} from "./CommonTest.
 import {L2OutputOracle_Initializer} from "./L2OutputOracle.t.sol";
 
 /* Libraries */
-
 import {Encoding} from "../libraries/Encoding.sol";
 import {Hashing} from "../libraries/Hashing.sol";
 import {Predeploys} from "../libraries/Predeploys.sol";

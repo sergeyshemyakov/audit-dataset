@@ -5,7 +5,7 @@ import "../libraries/LibConstants.sol";
 import "./MainStorage.sol";
 
 /**
- * A Verifier contract is an implementation of a STARK verifier that the exchange service sends
+ *   A Verifier contract is an implementation of a STARK verifier that the exchange service sends
  *   STARK proofs to. In addition, the exchange contract can call a verifier to check if a valid proof
  *   has been accepted for a given state transition (typically described as a hash on the public input
  *   of the assumed proof).

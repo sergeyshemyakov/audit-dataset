@@ -157,7 +157,11 @@ contract L1GatewayRouter is WhitelistConsumer, L1ArbitrumMessenger, GatewayRoute
         uint256, /* _gasPriceBid */
         uint256, /* _maxSubmissionCost */
         address /* _creditBackAddress */
-    ) public payable returns (uint256) {
+    )
+        public
+        payable
+        returns (uint256)
+    {
         revert("SELF_REGISTRATION_DISABLED");
         /*
         require(

@@ -5,7 +5,6 @@ import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 
 import "../common/FixidityLib.sol";
 import "../common/Initializable.sol";
-
 import "../common/UsingPrecompiles.sol";
 import "../common/UsingRegistry.sol";
 import "../common/interfaces/ICeloToken.sol";
@@ -16,15 +15,7 @@ import "./interfaces/IStableToken.sol";
  * @title An ERC20 compliant token with adjustable supply.
  */
 // solhint-disable-next-line max-line-length
-contract StableToken is
-    IStableToken,
-    IERC20Token,
-    ICeloToken,
-    Ownable,
-    Initializable,
-    UsingRegistry,
-    UsingPrecompiles
-{
+contract StableToken is IStableToken, IERC20Token, ICeloToken, Ownable, Initializable, UsingRegistry, UsingPrecompiles {
     using FixidityLib for FixidityLib.Fraction;
     using SafeMath for uint256;
 

@@ -5,7 +5,6 @@ import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {ICrossDomainMessenger} from "interfaces/universal/ICrossDomainMessenger.sol";
-
 import {IProxyAdminOwnedBase} from "interfaces/universal/IProxyAdminOwnedBase.sol";
 
 interface IL1CrossDomainMessenger is ICrossDomainMessenger, IProxyAdminOwnedBase {

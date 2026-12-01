@@ -542,6 +542,54 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 | <a href="https://github.com/celo-org/staked-celo/blob/a3c350a23ed3aade246a2bb0a93ec53a7607a5be/contracts/Account.sol"><code>a3c350a23ed3aade246a2bb0a93ec53a7607a5be</code></a> | November 6, 2024 | <code>contracts/Account.sol</code><br><code>contracts/DefaultStrategy.sol</code><br><code>contracts/GroupHealth.sol</code><br><code>contracts/Managed.sol</code><br><code>contracts/Manager.sol</code><br><code>contracts/Pausable.sol</code><br><code>contracts/SpecificGroupStrategy.sol</code> |
 | <a href="https://github.com/celo-org/staked-celo/blob/9c85724899f1f0185d9d57bbd8e602e1b6a7f710/contracts/Account.sol"><code>9c85724899f1f0185d9d57bbd8e602e1b6a7f710</code></a> | December 15, 2025 | <code>contracts/Account.sol</code><br><code>contracts/DefaultStrategy.sol</code><br><code>contracts/GroupHealth.sol</code><br><code>contracts/Managed.sol</code><br><code>contracts/Manager.sol</code><br><code>contracts/SpecificGroupStrategy.sol</code> |
 
+## NM-0679 Celo-Hokulea Integration Security Review
+
+- Report: [nethermind-celo-hokulea-integration-2025-11.md](<reports/nethermind-celo-hokulea-integration-2025-11.md>)
+- Auditor: Nethermind Security
+- Date: 2025-11-25
+- Description: Nethermind security review of Celo&#x27;s EigenDA Hokulea integration: op-succinct PR 572 (EigenDA support), the diff of celo-org/op-succinct against upstream (Celo types, fault dispute game deployment scripts, prover configuration) and the transfer precompile of celo-kona. Covers the initial commits and the final commits containing the fixes; no High or Critical findings were reported.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/succinctlabs/op-succinct"><code>succinctlabs/op-succinct</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/fault-proof/src/proposer.rs"><code>b62d805e71838a2ab1dce25876e8617e20bc8673</code></a> | September 12, 2025 | <code>fault-proof/src/proposer.rs</code> (other)<br><code>programs/range/eigenda/Cargo.toml</code> (zk)<br><code>programs/range/eigenda/src/main.rs</code> (zk)<br><code>scripts/prove/bin/agg.rs</code> (other)<br><code>scripts/prove/src/lib.rs</code> (other)<br><code>utils/build/src/lib.rs</code> (other)<br><code>scripts/utils/bin/cost_estimator.rs</code> (other)<br><code>utils/client/src/client.rs</code> (zk)<br><code>utils/client/src/witness/mod.rs</code> (zk)<br><code>utils/eigenda/client/Cargo.toml</code> (zk)<br><code>utils/eigenda/client/src/executor.rs</code> (zk)<br><code>utils/eigenda/client/src/lib.rs</code> (zk)<br><code>utils/eigenda/host/Cargo.toml</code> (other)<br><code>utils/eigenda/host/src/host.rs</code> (other)<br><code>utils/eigenda/host/src/lib.rs</code> (other)<br><code>utils/eigenda/host/src/witness_generator.rs</code> (other)<br><code>utils/elfs/src/lib.rs</code> (other)<br><code>utils/host/Cargo.toml</code> (other)<br><code>utils/host/src/host.rs</code> (other)<br><code>utils/proof/Cargo.toml</code> (other)<br><code>utils/proof/src/lib.rs</code> (other)<br><code>validity/Cargo.toml</code> (other)<br><code>validity/Dockerfile.eigenda</code> (other)<br><code>validity/src/proof_requester.rs</code> (other) |
+
+### Repository: <a href="https://github.com/celo-org/op-succinct"><code>celo-org/op-succinct</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/contracts/script/fp/ConfigureDeploymentSafe.s.sol"><code>54657eb0e9ba100915808bb1c0fb72bb575eafbf</code></a> | October 7, 2025 | <code>contracts/script/fp/ConfigureDeploymentSafe.s.sol</code><br><code>contracts/script/fp/DeployOPSuccinctFDG.s.sol</code><br><code>contracts/script/fp/UpgradeOPSuccinctFDG.s.sol</code><br><code>contracts/test/helpers/JSONDecoder.sol</code><br><code>fault-proof/bin/proposer.rs</code> (other)<br><code>fault-proof/src/config.rs</code> (other)<br><code>fault-proof/src/lib.rs</code> (other)<br><code>fault-proof/src/proposer.rs</code> (other)<br><code>fault-proof/tests/common/env.rs</code> (other)<br><code>fault-proof/tests/common/process.rs</code> (other)<br><code>programs/range/utils/src/lib.rs</code> (zk)<br><code>scripts/prove/bin/multi.rs</code> (other)<br><code>scripts/utils/bin/cost_estimator.rs</code> (other)<br><code>scripts/utils/bin/fetch_fault_dispute_game_config.rs</code> (other)<br><code>utils/celestia/client/src/executor.rs</code> (zk)<br><code>utils/client/src/boot.rs</code> (zk)<br><code>utils/client/src/client.rs</code> (zk)<br><code>utils/client/src/witness/executor.rs</code> (zk)<br><code>utils/eigenda/client/src/executor.rs</code> (zk)<br><code>utils/eigenda/host/src/host.rs</code> (other)<br><code>utils/eigenda/host/src/witness_generator.rs</code> (other)<br><code>utils/ethereum/client/src/executor.rs</code> (zk)<br><code>utils/ethereum/host/src/host.rs</code> (other)<br><code>utils/host/src/fetcher.rs</code> (other)<br><code>utils/host/src/host.rs</code> (other)<br><code>utils/host/src/witness_generation/traits.rs</code> (other) |
+| <a href="https://github.com/celo-org/op-succinct/blob/fb8a7766f699af5f04c381b54156906dfd240936/programs/range/utils/src/lib.rs"><code>fb8a7766f699af5f04c381b54156906dfd240936</code></a> | October 20, 2025 | <code>programs/range/utils/src/lib.rs</code> (zk)<br><code>programs/range/eigenda/src/main.rs</code> (zk) |
+
+### Repository: <a href="https://github.com/celo-org/celo-kona"><code>celo-org/celo-kona</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/celo-org/celo-kona/blob/0a5129b4d58f4d878c96852de843fa813fe84113/crates/celo-revm/src/precompiles/transfer.rs"><code>0a5129b4d58f4d878c96852de843fa813fe84113</code></a> | October 7, 2025 | <code>crates/celo-revm/src/precompiles/transfer.rs</code> (zk) |
+| <a href="https://github.com/celo-org/celo-kona/blob/a90700bd2853d8f10b7f292b5efe3a2a5b0e1320/crates/celo-revm/src/precompiles/transfer.rs"><code>a90700bd2853d8f10b7f292b5efe3a2a5b0e1320</code></a> | October 14, 2025 | <code>crates/celo-revm/src/precompiles/transfer.rs</code> (zk) |
+
+## Celo Security Assessment
+
+- Report: [trail-of-bits-celo-security-assessment-2019-09.md](<reports/trail-of-bits-celo-security-assessment-2019-09.md>)
+- Auditor: Trail of Bits
+- Date: 2019-09-12
+- Description: Trail of Bits security assessment of the Celo blockchain, covering the governance, stability and common smart contracts of celo-monorepo and the Istanbul BFT consensus implementation of celo-blockchain (a geth fork). The report lists 35 findings, 20 of them High severity, and contains no fix review.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/celo-org/celo-monorepo"><code>celo-org/celo-monorepo</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/common/Proxy.sol"><code>4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d</code></a> | August 7, 2019 | <code>packages/protocol/contracts/common/Proxy.sol</code><br><code>packages/protocol/contracts/common/MultiSig.sol</code><br><code>packages/protocol/contracts/governance/Governance.sol</code><br><code>packages/protocol/contracts/common/GoldToken.sol</code><br><code>packages/protocol/contracts/stability/StableToken.sol</code><br><code>packages/protocol/contracts/governance/BondedDeposits.sol</code><br><code>packages/protocol/contracts/governance/Validators.sol</code><br><code>packages/protocol/contracts/governance/LinkedList.sol</code><br><code>packages/protocol/contracts/common/Signatures.sol</code><br><code>packages/protocol/contracts/identity/Escrow.sol</code><br><code>packages/protocol/contracts/identity/Attestations.sol</code><br><code>packages/protocol/contracts/stability/SortedOracles.sol</code><br><code>packages/protocol/contracts/stability/SortedFractionMedianList.sol</code><br><code>packages/protocol/contracts/stability/Exchange.sol</code><br><code>packages/protocol/contracts/stability/Reserve.sol</code><br><code>packages/protocol/contracts/common/FractionUtil.sol</code> |
+
+### Repository: <a href="https://github.com/celo-org/celo-blockchain"><code>celo-org/celo-blockchain</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/celo-org/celo-blockchain/blob/8360bec4be3881e28462e7ed246c4c3fc02b3e87/core/vm/contracts.go"><code>8360bec4be3881e28462e7ed246c4c3fc02b3e87</code></a> | August 29, 2019 | <code>core/vm/contracts.go</code> (other)<br><code>consensus/istanbul/core/core.go</code> (other)<br><code>consensus/istanbul/core/handler.go</code> (other)<br><code>consensus/istanbul/core/backlog.go</code> (other)<br><code>consensus/istanbul/core/roundchange.go</code> (other)<br><code>consensus/istanbul/core/preprepare.go</code> (other)<br><code>contract_comm/random/random.go</code> (other) |
+
 ## Irrelevant reports
 
 ### Celo Oracle Client Security Review (Letter of Attestation)

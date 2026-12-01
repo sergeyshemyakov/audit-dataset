@@ -3,11 +3,9 @@ pragma solidity ^0.8.20;
 
 import {BalanceDelta, BalanceDeltaLibrary, toBalanceDelta} from "../types/BalanceDelta.sol";
 import {Slot0} from "../types/Slot0.sol";
-
 import {CustomRevert} from "./CustomRevert.sol";
 import {FixedPoint128} from "./FixedPoint128.sol";
 import {FullMath} from "./FullMath.sol";
-
 import {LPFeeLibrary} from "./LPFeeLibrary.sol";
 import {LiquidityMath} from "./LiquidityMath.sol";
 import {Position} from "./Position.sol";
@@ -224,8 +222,10 @@ library Pool {
                 // right, when we'll need _more_ currency0 (it's becoming more valuable) so user must provide it
                 delta = toBalanceDelta(
                     SqrtPriceMath.getAmount0Delta(
-                        TickMath.getSqrtPriceAtTick(tickLower), TickMath.getSqrtPriceAtTick(tickUpper), liquidityDelta
-                    ).toInt128(),
+                            TickMath.getSqrtPriceAtTick(tickLower),
+                            TickMath.getSqrtPriceAtTick(tickUpper),
+                            liquidityDelta
+                        ).toInt128(),
                     0
                 );
             } else if (tick < tickUpper) {
@@ -243,8 +243,10 @@ library Pool {
                 delta = toBalanceDelta(
                     0,
                     SqrtPriceMath.getAmount1Delta(
-                        TickMath.getSqrtPriceAtTick(tickLower), TickMath.getSqrtPriceAtTick(tickUpper), liquidityDelta
-                    ).toInt128()
+                            TickMath.getSqrtPriceAtTick(tickLower),
+                            TickMath.getSqrtPriceAtTick(tickUpper),
+                            liquidityDelta
+                        ).toInt128()
                 );
             }
         }

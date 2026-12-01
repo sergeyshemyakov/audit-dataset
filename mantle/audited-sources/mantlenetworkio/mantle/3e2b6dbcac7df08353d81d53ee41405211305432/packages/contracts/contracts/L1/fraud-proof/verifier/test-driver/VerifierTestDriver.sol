@@ -19,7 +19,6 @@
 pragma solidity ^0.8.0;
 
 import "../IVerifier.sol";
-
 import "../libraries/EVMTypesLib.sol";
 import "../libraries/Params.sol";
 import "../libraries/VerificationContext.sol";
@@ -92,8 +91,9 @@ contract VerifierTestDriver {
         bytes32 currStateHash,
         bytes calldata proof
     ) external view returns (bytes32) {
-        VerificationContext.Context memory ctx =
-            VerificationContext.Context(sequencerAddress, timestamp, number, origin, transaction, bytes32(0), txHash);
+        VerificationContext.Context memory ctx = VerificationContext.Context(
+            sequencerAddress, timestamp, number, origin, transaction, bytes32(0), txHash
+        );
         bytes32 res = getVerifier(verifier).verifyOneStepProof(ctx, currStateHash, proof);
         return res;
     }

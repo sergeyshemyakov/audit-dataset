@@ -54,8 +54,7 @@ interface IRollupProcessor {
         bytes32 s
     ) external;
 
-    function offchainData(uint256 rollupId, uint256 chunk, uint256 totalChunks, bytes calldata offchainTxData)
-        external;
+    function offchainData(uint256 rollupId, uint256 chunk, uint256 totalChunks, bytes calldata offchainTxData) external;
 
     function processAsyncDefiInteraction(uint256 interactionNonce) external returns (bool);
 

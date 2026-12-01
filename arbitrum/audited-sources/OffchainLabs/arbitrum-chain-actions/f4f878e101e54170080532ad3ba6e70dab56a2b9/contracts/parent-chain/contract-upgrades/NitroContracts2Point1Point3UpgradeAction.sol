@@ -67,8 +67,7 @@ contract NitroContracts2Point1Point3UpgradeAction {
 
         // upgrade the sequencer inbox
         proxyAdmin.upgrade({
-            proxy: TransparentUpgradeableProxy(payable((sequencerInbox))),
-            implementation: newSequencerInboxImpl
+            proxy: TransparentUpgradeableProxy(payable((sequencerInbox))), implementation: newSequencerInboxImpl
         });
 
         // upgrade the inbox

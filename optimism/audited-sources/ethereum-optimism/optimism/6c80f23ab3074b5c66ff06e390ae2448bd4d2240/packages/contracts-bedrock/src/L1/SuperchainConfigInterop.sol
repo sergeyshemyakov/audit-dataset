@@ -5,13 +5,11 @@ pragma solidity 0.8.15;
 import {SuperchainConfig} from "src/L1/SuperchainConfig.sol";
 
 // Libraries
-
 import {EnumerableSet} from "@openzeppelin/contracts/utils/structs/EnumerableSet.sol";
 import {Storage} from "src/libraries/Storage.sol";
 import {Unauthorized} from "src/libraries/errors/CommonErrors.sol";
 
 // Interfaces
-
 import {IOptimismPortalInterop} from "interfaces/L1/IOptimismPortalInterop.sol";
 import {ISharedLockbox} from "interfaces/L1/ISharedLockbox.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";

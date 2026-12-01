@@ -30,11 +30,10 @@ contract TokenAssetData is MainStorage, LibConstants, MTokenAssetData {
     */
     function extractTokenSelector(bytes memory assetInfo) internal pure override returns (bytes4 selector) {
         assembly {
-            selector :=
-                and(
-                    0xffffffff00000000000000000000000000000000000000000000000000000000,
-                    mload(add(assetInfo, SELECTOR_OFFSET))
-                )
+            selector := and(
+                0xffffffff00000000000000000000000000000000000000000000000000000000,
+                mload(add(assetInfo, SELECTOR_OFFSET))
+            )
         }
     }
 

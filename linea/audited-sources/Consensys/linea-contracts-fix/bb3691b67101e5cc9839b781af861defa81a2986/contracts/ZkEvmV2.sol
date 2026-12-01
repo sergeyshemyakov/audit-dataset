@@ -4,7 +4,6 @@ pragma solidity ^0.8.19;
 import {IPlonkVerifier} from "./interfaces/IPlonkVerifier.sol";
 import {IZkEvmV2} from "./interfaces/IZkEvmV2.sol";
 import {L1MessageService} from "./messageService/l1/L1MessageService.sol";
-
 import {CodecV2} from "./messageService/lib/Codec.sol";
 import {TransactionDecoder} from "./messageService/lib/TransactionDecoder.sol";
 import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol";
@@ -86,10 +85,7 @@ contract ZkEvmV2 is IZkEvmV2, Initializable, AccessControlUpgradeable, L1Message
      * @param _proofType The proof type being set/updated.
      *
      */
-    function setVerifierAddress(address _newVerifierAddress, uint256 _proofType)
-        external
-        onlyRole(DEFAULT_ADMIN_ROLE)
-    {
+    function setVerifierAddress(address _newVerifierAddress, uint256 _proofType) external onlyRole(DEFAULT_ADMIN_ROLE) {
         if (_newVerifierAddress == address(0)) {
             revert ZeroAddressNotAllowed();
         }
@@ -260,8 +256,8 @@ contract ZkEvmV2 is IZkEvmV2, Initializable, AccessControlUpgradeable, L1Message
 
         for (uint256 i; i < _batchReceptionIndices.length;) {
             _updateL1L2MessageStatusToReceived(
-                TransactionDecoder.decodeTransaction(_transactions[_batchReceptionIndices[i]])._extractXDomainAddHashes(
-                )
+                TransactionDecoder.decodeTransaction(_transactions[_batchReceptionIndices[i]])
+                    ._extractXDomainAddHashes()
             );
 
             unchecked {

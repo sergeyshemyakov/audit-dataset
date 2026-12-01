@@ -6,7 +6,7 @@ import "../PerpetualConstants.sol";
 import "../components/PerpetualStorage.sol";
 
 /**
- * Configuration contract facilitates storing system configuration hashes.
+ *   Configuration contract facilitates storing system configuration hashes.
  *   A configuration item hash can be stored only once, and cannot be altered or removed.
  *
  *   If there is a need for a configuration change (not addition of new one),

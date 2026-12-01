@@ -7,7 +7,6 @@ import {
     ErrUnauthorized,
     RoleAccess
 } from "../../extensions/bridge-operator-governance/BridgeManager.sol";
-
 import {
     CoreGovernance,
     GlobalCoreGovernance,
@@ -39,7 +38,9 @@ contract RoninBridgeManager is BridgeManager, GovernanceProposal, GlobalGovernan
         payable
         CoreGovernance(expiryDuration)
         GlobalCoreGovernance(targetOptions, targets)
-        BridgeManager(num, denom, roninChainId, bridgeContract, callbackRegisters, bridgeOperators, governors, voteWeights)
+        BridgeManager(
+            num, denom, roninChainId, bridgeContract, callbackRegisters, bridgeOperators, governors, voteWeights
+        )
     {}
 
     /**

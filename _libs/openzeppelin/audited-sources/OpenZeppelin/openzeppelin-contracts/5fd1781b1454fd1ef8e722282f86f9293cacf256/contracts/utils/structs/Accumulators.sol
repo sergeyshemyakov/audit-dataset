@@ -105,7 +105,11 @@ library Accumulators {
         assembly ("memory-safe") {
             result := mload(0x40)
             let ptr := add(result, 0x20)
-            for { let it := mload(self) } iszero(iszero(it)) { it := mload(it) } {
+            for {
+                let it := mload(self)
+            } iszero(iszero(it)) {
+                it := mload(it)
+            } {
                 let slice := mload(add(it, 0x20))
                 let offset := and(slice, shr(128, not(0)))
                 let length := shr(128, slice)

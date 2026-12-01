@@ -2,7 +2,6 @@
 pragma solidity 0.8.33;
 
 import {ClaimMessageV1} from "../messaging/l1/v1/ClaimMessageV1.sol";
-
 import {IPermissionsManager} from "../security/access/interfaces/IPermissionsManager.sol";
 import {IPauseManager} from "../security/pausing/interfaces/IPauseManager.sol";
 import {LineaRollupBase} from "./LineaRollupBase.sol";
@@ -43,8 +42,9 @@ contract LineaRollup is
         address _livenessRecoveryOperator,
         address _yieldManager
     ) external initializer {
-        bytes32 genesisShnarf =
-            _computeShnarf(EMPTY_HASH, EMPTY_HASH, _initializationData.initialStateRootHash, EMPTY_HASH, EMPTY_HASH);
+        bytes32 genesisShnarf = _computeShnarf(
+            EMPTY_HASH, EMPTY_HASH, _initializationData.initialStateRootHash, EMPTY_HASH, EMPTY_HASH
+        );
 
         _blobShnarfExists[genesisShnarf] = SHNARF_EXISTS_DEFAULT_VALUE;
 

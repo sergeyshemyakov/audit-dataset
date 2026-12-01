@@ -57,10 +57,7 @@ interface IOutbox {
      * check
      * @param _leafId - The unique id of the message leaf
      */
-    function hasMessageBeenConsumedAtCheckpoint(uint256 _checkpointNumber, uint256 _leafId)
-        external
-        view
-        returns (bool);
+    function hasMessageBeenConsumedAtCheckpoint(uint256 _checkpointNumber, uint256 _leafId) external view returns (bool);
     // docs:end:outbox_has_message_been_consumed_at_checkpoint_and_index
 
     /**

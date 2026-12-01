@@ -29,7 +29,6 @@ library RLP {
     enum ItemType {
         Data, // Single data value
         List // List of RLP encoded items
-
     }
 
     /**
@@ -42,11 +41,10 @@ library RLP {
     /// @dev Prefix for list items (0xC0)
     uint8 internal constant LONG_OFFSET = 0xC0;
 
-    /**
-     *
+    /****************************************************************************************************************
      *                                              ENCODING - ENCODER                                              *
-     *
-     */
+     ****************************************************************************************************************/
+
     struct Encoder {
         Accumulators.Accumulator acc;
     }
@@ -104,11 +102,9 @@ library RLP {
         return self;
     }
 
-    /**
-     *
+    /****************************************************************************************************************
      *                                             ENCODING - TO BYTES                                              *
-     *
-     */
+     ****************************************************************************************************************/
 
     /**
      * @dev Encode a boolean as RLP.
@@ -205,11 +201,9 @@ library RLP {
         }
     }
 
-    /**
-     *
+    /****************************************************************************************************************
      *                               DECODING - READ FROM AN RLP ENCODED MEMORY SLICE                               *
-     *
-     */
+     ****************************************************************************************************************/
 
     /// @dev Decode an RLP encoded bool. See {encode-bool}
     function readBool(Memory.Slice item) internal pure returns (bool) {
@@ -284,11 +278,9 @@ library RLP {
         }
     }
 
-    /**
-     *
+    /****************************************************************************************************************
      *                                            DECODING - FROM BYTES                                             *
-     *
-     */
+     ****************************************************************************************************************/
 
     /// @dev Decode an RLP encoded bool from bytes. See {readBool}
     function decodeBool(bytes memory item) internal pure returns (bool) {

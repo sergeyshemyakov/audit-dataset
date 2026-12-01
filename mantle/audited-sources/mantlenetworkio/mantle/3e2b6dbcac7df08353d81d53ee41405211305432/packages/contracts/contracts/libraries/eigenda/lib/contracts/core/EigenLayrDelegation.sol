@@ -8,7 +8,6 @@ import "@openzeppelin-upgrades/contracts/access/OwnableUpgradeable.sol";
 import "@openzeppelin-upgrades/contracts/proxy/utils/Initializable.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-
 import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 
 // TODO: verify that limitation on undelegating from slashed operators is sufficient
@@ -207,23 +206,22 @@ contract EigenLayrDelegation is Initializable, OwnableUpgradeable, EigenLayrDele
         bytes32[1] memory returnData;
         // actually make the call
         assembly {
-            success :=
-                call(
-                    // gas provided to this context
-                    LOW_LEVEL_GAS_BUDGET,
-                    // address to call
-                    dt,
-                    // value in wei for call
-                    0,
-                    // memory location to copy for calldata
-                    lowLevelCalldata,
-                    // length of memory to copy for calldata
-                    mload(lowLevelCalldata),
-                    // memory location to copy return data
-                    returnData,
-                    // byte size of return data to copy to memory
-                    32
-                )
+            success := call(
+                // gas provided to this context
+                LOW_LEVEL_GAS_BUDGET,
+                // address to call
+                dt,
+                // value in wei for call
+                0,
+                // memory location to copy for calldata
+                lowLevelCalldata,
+                // length of memory to copy for calldata
+                mload(lowLevelCalldata),
+                // memory location to copy return data
+                returnData,
+                // byte size of return data to copy to memory
+                32
+            )
         }
         // if the call fails, we emit a special event rather than reverting
         if (!success) {
@@ -255,23 +253,22 @@ contract EigenLayrDelegation is Initializable, OwnableUpgradeable, EigenLayrDele
         bytes32[1] memory returnData;
         // actually make the call
         assembly {
-            success :=
-                call(
-                    // gas provided to this context
-                    LOW_LEVEL_GAS_BUDGET,
-                    // address to call
-                    dt,
-                    // value in wei for call
-                    0,
-                    // memory location to copy for calldata
-                    lowLevelCalldata,
-                    // length of memory to copy for calldata
-                    mload(lowLevelCalldata),
-                    // memory location to copy return data
-                    returnData,
-                    // byte size of return data to copy to memory
-                    32
-                )
+            success := call(
+                // gas provided to this context
+                LOW_LEVEL_GAS_BUDGET,
+                // address to call
+                dt,
+                // value in wei for call
+                0,
+                // memory location to copy for calldata
+                lowLevelCalldata,
+                // length of memory to copy for calldata
+                mload(lowLevelCalldata),
+                // memory location to copy return data
+                returnData,
+                // byte size of return data to copy to memory
+                32
+            )
         }
         // if the call fails, we emit a special event rather than reverting
         if (!success) {

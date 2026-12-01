@@ -4,8 +4,9 @@ pragma solidity =0.8.16;
 
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {IERC721Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC721/IERC721Upgradeable.sol";
-import {ERC721HolderUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC721/utils/ERC721HolderUpgradeable.sol";
+import {
+    ERC721HolderUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC721/utils/ERC721HolderUpgradeable.sol";
 
 import {IL2ERC721Gateway} from "../../L2/gateways/IL2ERC721Gateway.sol";
 import {IL1ScrollMessenger} from "../IL1ScrollMessenger.sol";
@@ -28,31 +29,26 @@ contract L1ERC721Gateway is
     IL1ERC721Gateway,
     IMessageDropCallback
 {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when token mapping for ERC721 token is updated.
     /// @param _l1Token The address of ERC721 token in layer 1.
     /// @param _l1Token The address of corresponding ERC721 token in layer 2.
     event UpdateTokenMapping(address _l1Token, address _l2Token);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from l1 token address to l2 token address for ERC721 NFT.
     mapping(address => address) public tokenMapping;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -67,11 +63,9 @@ contract L1ERC721Gateway is
         ScrollGatewayBase._initialize(_counterpart, address(0), _messenger);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1ERC721Gateway
     function depositERC721(address _token, uint256 _tokenId, uint256 _gasLimit) external payable override {
@@ -79,11 +73,7 @@ contract L1ERC721Gateway is
     }
 
     /// @inheritdoc IL1ERC721Gateway
-    function depositERC721(address _token, address _to, uint256 _tokenId, uint256 _gasLimit)
-        external
-        payable
-        override
-    {
+    function depositERC721(address _token, address _to, uint256 _tokenId, uint256 _gasLimit) external payable override {
         _depositERC721(_token, _to, _tokenId, _gasLimit);
     }
 
@@ -160,11 +150,9 @@ contract L1ERC721Gateway is
         }
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update layer 2 to layer 2 token mapping.
     /// @param _l1Token The address of ERC721 token in layer 1.
@@ -177,11 +165,9 @@ contract L1ERC721Gateway is
         emit UpdateTokenMapping(_l1Token, _l2Token);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to deposit ERC721 NFT to layer 2.
     /// @param _token The address of ERC721 NFT in layer 1.

@@ -10,11 +10,9 @@ import {iL1ChugSplashDeployer} from "../../chugsplash/interfaces/iL1ChugSplashDe
  *      working on a generalized version of this but this is good enough for the moment.
  */
 contract ChugSplashDictator is iL1ChugSplashDeployer {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     // slither-disable-next-line constable-states
     bool public isUpgrading = true;
@@ -28,11 +26,10 @@ contract ChugSplashDictator is iL1ChugSplashDeployer {
     bytes32 public mantleAddressSlotKey;
     bytes32 public mantleAddressSlotVal;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(
         L1ChugSplashProxy _target,
         address _finalOwner,
@@ -55,11 +52,10 @@ contract ChugSplashDictator is iL1ChugSplashDeployer {
         mantleAddressSlotVal = _mantleAddressSlotVal;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
+
     function doActions(bytes memory _code) external {
         require(keccak256(_code) == codeHash, "ChugSplashDictator: Incorrect code hash.");
 

@@ -15,6 +15,7 @@ contract ERC721Metadata is ERC165, ERC721, IERC721Metadata {
     mapping(uint256 => string) private _tokenURIs;
 
     bytes4 private constant InterfaceId_ERC721Metadata = 0x5b5e139f;
+
     /**
      * 0x5b5e139f ===
      *   bytes4(keccak256('name()')) ^

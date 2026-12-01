@@ -2,10 +2,10 @@
 
 pragma solidity 0.8.30;
 
-import {AccessControlEnumerableUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/access/extensions/AccessControlEnumerableUpgradeable.sol";
+import {
+    AccessControlEnumerableUpgradeable
+} from "@openzeppelin/contracts-upgradeable/access/extensions/AccessControlEnumerableUpgradeable.sol";
 import {ReentrancyGuardUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardUpgradeable.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Address} from "@openzeppelin/contracts/utils/Address.sol";
@@ -23,11 +23,9 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
     using EnumerableSet for EnumerableSet.AddressSet;
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when a new encryption key is registered
     /// @param keyId The ID of the new encryption key
@@ -56,11 +54,9 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
     /// @param amountUSDC The amount of USDC transferred
     event USDCTransferred(uint256 indexed nonce, bytes encryptedReceiver, uint256 keyId, uint256 amountUSDC);
 
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when the amount is invalid
     error ErrorInvalidAmount();
@@ -89,11 +85,9 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
     /// @dev Thrown when the swap failed
     error ErrorSwapFailed();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The role required to register new encryption keys
     bytes32 public constant KEY_MANAGER_ROLE = keccak256("KEY_MANAGER_ROLE");
@@ -107,11 +101,9 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
     /// @notice The maximum fee percentage
     uint256 private constant MAX_FEE_PERCENTAGE = 1e17; // 10%
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @notice A struct representing an encrypted receiver
     /// @param receiver The encrypted receiver
@@ -121,11 +113,9 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
         uint256 keyId;
     }
 
-    /**
-     *
+    /***********************
      * Immutable Variables *
-     *
-     */
+     ***********************/
 
     /// @notice The address of the USDC token
     address public immutable USDC;
@@ -142,11 +132,9 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
     /// @notice The address of the private gateway in cloak.
     address public immutable counterpart;
 
-    /**
-     *
+    /*********************
      * Storage Variables *
-     *
-     */
+     *********************/
 
     /// @notice The nonce of the private gateway scroll contract.
     uint256 public nonce;
@@ -172,11 +160,9 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
     /// @notice The max fee amount of the private gateway scroll contract.
     uint256 public maxFeeAmount;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @custom:oz-upgrades-unsafe-allow constructor
     /// @dev This constructor is used to initialize the immutable variables
@@ -216,11 +202,9 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
     /// @notice Receive function for ETH
     receive() external payable {}
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice Returns the latest encryption key
     /// @return keyId The ID of the latest encryption key
@@ -269,11 +253,9 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
         }
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Transfers USDC to the encrypted receivers
     /// @param amount The amount of USDC to transfer
@@ -337,11 +319,9 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
         _transferUSDC(usdcAmount, usxReceiver, usdcReceiver);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Registers a new encryption key
     /// @param _key The new encryption key to register
@@ -416,11 +396,9 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to update the minimum amount of USDC to transfer
     /// @param newMinUSDCAmount The new minimum amount of USDC to transfer
@@ -481,23 +459,23 @@ contract PrivateGatewayScroll is AccessControlEnumerableUpgradeable, ReentrancyG
 
         // 3. approve and deposit USDC to the L1 ERC20 gateway validium
         IERC20(USDC).forceApprove(erc20Gateway, amount);
-        IL1ERC20GatewayValidium(erc20Gateway).depositERC20(
-            USDC, usdcReceiver.receiver, amount, GAS_LIMIT, usdcReceiver.keyId
-        );
+        IL1ERC20GatewayValidium(erc20Gateway)
+            .depositERC20(USDC, usdcReceiver.receiver, amount, GAS_LIMIT, usdcReceiver.keyId);
 
         // 4. increment the nonce
         uint256 nextNonce = nonce + 1;
         nonce = nextNonce;
 
         // 5. send message to the L1 ERC20 gateway validium
-        IScrollMessengerValidium(messenger).sendMessage(
-            counterpart,
-            0,
-            abi.encodeCall(
-                PrivateGatewayCloak.confirmDeposit, (nextNonce, usxReceiver.receiver, usxReceiver.keyId, amount)
-            ),
-            GAS_LIMIT
-        );
+        IScrollMessengerValidium(messenger)
+            .sendMessage(
+                counterpart,
+                0,
+                abi.encodeCall(
+                    PrivateGatewayCloak.confirmDeposit, (nextNonce, usxReceiver.receiver, usxReceiver.keyId, amount)
+                ),
+                GAS_LIMIT
+            );
 
         emit USDCTransferred(nextNonce, usxReceiver.receiver, usxReceiver.keyId, amount);
     }

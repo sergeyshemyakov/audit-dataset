@@ -4,7 +4,6 @@ pragma experimental ABIEncoderV2;
 
 /* Library Imports */
 import {Lib_OVMCodec} from "../../../libraries/codec/Lib_OVMCodec.sol";
-
 import {Lib_AddressManager} from "../../../libraries/resolver/Lib_AddressManager.sol";
 import {Lib_AddressResolver} from "../../../libraries/resolver/Lib_AddressResolver.sol";
 import {Lib_SecureMerkleTrie} from "../../../libraries/trie/Lib_SecureMerkleTrie.sol";
@@ -27,16 +26,10 @@ import {Abs_BaseCrossDomainMessenger} from "./Abs_BaseCrossDomainMessenger.sol";
  * Compiler used: solc
  * Runtime target: EVM
  */
-contract OVM_L1CrossDomainMessenger is
-    iOVM_L1CrossDomainMessenger,
-    Abs_BaseCrossDomainMessenger,
-    Lib_AddressResolver
-{
-    /**
-     *
+contract OVM_L1CrossDomainMessenger is iOVM_L1CrossDomainMessenger, Abs_BaseCrossDomainMessenger, Lib_AddressResolver {
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * Pass a default zero address to the address resolver. This will be updated when initialized.
@@ -52,11 +45,9 @@ contract OVM_L1CrossDomainMessenger is
         xDomainMsgSender = DEFAULT_XDOMAIN_SENDER;
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /**
      * Modifier to enforce that, if configured, only the OVM_L2MessageRelayer contract may successfully call a method.
@@ -69,11 +60,9 @@ contract OVM_L1CrossDomainMessenger is
         _;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Relays a cross domain message to a contract.
@@ -129,11 +118,9 @@ contract OVM_L1CrossDomainMessenger is
         _sendXDomainMessage(xDomainCalldata, _gasLimit);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Verifies that the given message is valid.
@@ -158,12 +145,10 @@ contract OVM_L1CrossDomainMessenger is
         iOVM_StateCommitmentChain ovmStateCommitmentChain =
             iOVM_StateCommitmentChain(resolve("OVM_StateCommitmentChain"));
 
-        return (
-            ovmStateCommitmentChain.insideFraudProofWindow(_proof.stateRootBatchHeader) == false
+        return (ovmStateCommitmentChain.insideFraudProofWindow(_proof.stateRootBatchHeader) == false
                 && ovmStateCommitmentChain.verifyStateCommitment(
                     _proof.stateRoot, _proof.stateRootBatchHeader, _proof.stateRootProof
-                )
-        );
+                ));
     }
 
     /**
@@ -202,8 +187,7 @@ contract OVM_L1CrossDomainMessenger is
      * @param _gasLimit OVM gas limit for the message.
      */
     function _sendXDomainMessage(bytes memory _message, uint256 _gasLimit) internal override {
-        iOVM_CanonicalTransactionChain(resolve("OVM_CanonicalTransactionChain")).enqueue(
-            resolve("OVM_L2CrossDomainMessenger"), _gasLimit, _message
-        );
+        iOVM_CanonicalTransactionChain(resolve("OVM_CanonicalTransactionChain"))
+            .enqueue(resolve("OVM_L2CrossDomainMessenger"), _gasLimit, _message);
     }
 }

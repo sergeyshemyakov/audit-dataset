@@ -33,6 +33,7 @@ contract NoteRegistry is IAZTEC {
     struct Note {
         // `status` uses the IAZTEC.NoteStatus enum to track the lifecycle of a note.
         uint8 status;
+
         // `createdOn` logs the timestamp of the block that created this note. There are a few
         // use cases that require measuring the age of a note, (e.g. interest rate computations).
         // These lifetime are relevant on timescales of days/months, the 900-ish seconds that a miner
@@ -40,9 +41,11 @@ contract NoteRegistry is IAZTEC {
         // We store `createdOn` in 5 bytes of data - just in case this contract is still around in 2038 :)
         // This kicks the 'year 2038' problem down the road by about 400 years
         uint40 createdOn;
+
         // `destroyedOn` logs the timestamp of the block that destroys this note in a transaction.
         // Default value is 0x0000000000 for notes that have not been spent.
         uint40 destroyedOn;
+
         // The owner of the note
         address owner;
     }
@@ -159,9 +162,8 @@ contract NoteRegistry is IAZTEC {
                 require(publicApprovals >= uint256(-publicValue), "public owner has not validated a transfer of tokens");
                 // TODO: redundant step
                 registry.publicApprovals[publicOwner][proofHash] = publicApprovals.sub(uint256(-publicValue));
-                registry.linkedToken.transferFrom(
-                    publicOwner, address(this), uint256(-publicValue).mul(registry.scalingFactor)
-                );
+                registry.linkedToken
+                    .transferFrom(publicOwner, address(this), uint256(-publicValue).mul(registry.scalingFactor));
             } else {
                 registry.totalSupply = registry.totalSupply.sub(uint256(publicValue));
                 registry.linkedToken.transfer(publicOwner, uint256(publicValue).mul(registry.scalingFactor));

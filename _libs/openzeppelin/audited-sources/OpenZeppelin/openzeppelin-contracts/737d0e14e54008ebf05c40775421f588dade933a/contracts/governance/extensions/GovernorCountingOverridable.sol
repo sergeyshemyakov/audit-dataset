@@ -113,7 +113,12 @@ abstract contract GovernorCountingOverridable is GovernorVotes {
         uint8 support,
         uint256 totalWeight,
         bytes memory /*params*/
-    ) internal virtual override returns (uint256) {
+    )
+        internal
+        virtual
+        override
+        returns (uint256)
+    {
         ProposalVote storage proposalVote = _proposalVotes[proposalId];
 
         if (support > uint8(VoteType.Abstain)) {

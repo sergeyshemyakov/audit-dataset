@@ -46,9 +46,7 @@ interface IInvestmentManager {
      * @param token is the ERC20 token in which the investment is to be made,
      * @param amount is the amount of token to be invested in the strategy by the depositor
      */
-    function depositIntoStrategy(IInvestmentStrategy strategy, IERC20 token, uint256 amount)
-        external
-        returns (uint256);
+    function depositIntoStrategy(IInvestmentStrategy strategy, IERC20 token, uint256 amount) external returns (uint256);
 
     /**
      * @notice accounts for all the ETH on msg.sender's EigenPod in the InvestmentManager

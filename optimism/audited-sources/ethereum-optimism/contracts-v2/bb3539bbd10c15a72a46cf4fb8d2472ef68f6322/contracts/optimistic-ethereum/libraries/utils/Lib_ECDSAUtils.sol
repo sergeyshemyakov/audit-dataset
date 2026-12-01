@@ -5,11 +5,9 @@ pragma solidity ^0.7.0;
  * @title Lib_ECDSAUtils
  */
 library Lib_ECDSAUtils {
-    /**
-     *
+    /**************************************
      * Internal Functions: ECDSA Recovery *
-     *
-     */
+     **************************************/
 
     /**
      * Recovers a signed address given a message and signature.
@@ -37,11 +35,9 @@ library Lib_ECDSAUtils {
         return getNativeMessageHash(_message);
     }
 
-    /**
-     *
+    /*************************************
      * Private Functions: ECDSA Recovery *
-     *
-     */
+     *************************************/
 
     /**
      * Gets the native message hash (simple keccak256) for a message.

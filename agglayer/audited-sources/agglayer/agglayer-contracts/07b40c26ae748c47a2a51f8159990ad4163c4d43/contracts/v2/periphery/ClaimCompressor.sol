@@ -269,9 +269,9 @@ contract ClaimCompressor {
             let currentCalldataPointer := add(compressedClaimCallsOffset, _CONSTANT_VARIABLES_LENGTH)
 
             for {
-                // initialization block, empty
+            // initialization block, empty
             } lt(currentCalldataPointer, add(compressedClaimCallsOffset, compressedClaimCallsLen)) {
-                // after iteration block, empty
+            // after iteration block, empty
             } {
                 // loop block, non empty ;)
 
@@ -338,14 +338,13 @@ contract ClaimCompressor {
                 memPointer := add(memPointer, mul(32, 32))
 
                 // load lastDifferentLevelRollup
-                smtProofBytesToCopy :=
-                    mul(
-                        shr(
-                            248, // 256 - 8(lastDifferentLevelRollup) = 248
-                            calldataload(currentCalldataPointer)
-                        ),
-                        32
-                    )
+                smtProofBytesToCopy := mul(
+                    shr(
+                        248, // 256 - 8(lastDifferentLevelRollup) = 248
+                        calldataload(currentCalldataPointer)
+                    ),
+                    32
+                )
 
                 // Add 1 byte of lastDifferentLevelRollup
                 currentCalldataPointer := add(currentCalldataPointer, 1)
@@ -474,7 +473,9 @@ contract ClaimCompressor {
                 let totalLenCall :=
                     add(_CONSTANT_BYTES_PER_CLAIM, add(metadataLen, mod(sub(32, mod(metadataLen, 32)), 32)))
 
-                if lt(gas(), 2500000) { revert(0, 0) }
+                if lt(gas(), 2500000) {
+                    revert(0, 0)
+                }
 
                 // SHould i limit the gas TODO of the call
                 let success :=

@@ -87,7 +87,7 @@ interface IPreimageOracle {
     function proposalMetadata(address, uint256) external view returns (LPPMetaData);
     function proposalParts(address, uint256) external view returns (bytes32);
     function proposals(uint256) external view returns (address claimant, uint256 uuid); // nosemgrep:
-        // sol-style-return-arg-fmt
+    // sol-style-return-arg-fmt
     function readPreimage(bytes32 _key, uint256 _offset) external view returns (bytes32 dat_, uint256 datLen_);
     function squeezeLPP(
         address _claimant,

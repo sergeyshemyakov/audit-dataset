@@ -69,9 +69,7 @@ contract Crowdsale {
     /**
      * @dev fallback function ***DO NOT OVERRIDE***
      */
-    function() external payable {
-        buyTokens(msg.sender);
-    }
+    function() external payable;
 
     /**
      * @return the token being sold.

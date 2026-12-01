@@ -10,12 +10,10 @@ import {Constants} from "src/libraries/Constants.sol";
 import {Features} from "src/libraries/Features.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal2.sol";
 import {IOptimismPortalInterop} from "interfaces/L1/IOptimismPortalInterop.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IOPContractsManagerContainer} from "interfaces/L1/opcm/IOPContractsManagerContainer.sol";
 import {IOPContractsManagerUtils} from "interfaces/L1/opcm/IOPContractsManagerUtils.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
@@ -23,7 +21,6 @@ import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
-
 import {GameType, Proposal} from "src/dispute/lib/Types.sol";
 
 /// @title OPContractsManagerMigrator
@@ -105,8 +102,7 @@ contract OPContractsManagerMigrator is OPContractsManagerUtilsCaller {
         IOPContractsManagerUtils.ExtraInstruction[] memory extraInstructions =
             new IOPContractsManagerUtils.ExtraInstruction[](1);
         extraInstructions[0] = IOPContractsManagerUtils.ExtraInstruction({
-            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY,
-            data: bytes(Constants.PERMIT_ALL_CONTRACTS_INSTRUCTION)
+            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY, data: bytes(Constants.PERMIT_ALL_CONTRACTS_INSTRUCTION)
         });
 
         // Deploy the new ETHLockbox.

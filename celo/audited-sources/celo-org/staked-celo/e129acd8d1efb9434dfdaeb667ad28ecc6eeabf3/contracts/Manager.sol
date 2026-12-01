@@ -7,7 +7,6 @@ import "@openzeppelin/contracts/utils/structs/EnumerableSet.sol";
 import "./common/UUPSOwnableUpgradeable.sol";
 import "./common/UsingRegistryUpgradeable.sol";
 import "./interfaces/IAccount.sol";
-
 import "./interfaces/IDefaultStrategy.sol";
 import "./interfaces/IGroupHealth.sol";
 import "./interfaces/ISpecificGroupStrategy.sol";
@@ -587,8 +586,9 @@ contract Manager is UUPSOwnableUpgradeable, UsingRegistryUpgradeable {
         uint256[] memory withdrawalsPerGroup;
 
         if (strategy != address(0)) {
-            (groupsWithdrawn, withdrawalsPerGroup) =
-                specificGroupStrategy.generateWithdrawalVoteDistribution(strategy, celoAmount, stCeloAmount, isTransfer);
+            (groupsWithdrawn, withdrawalsPerGroup) = specificGroupStrategy.generateWithdrawalVoteDistribution(
+                strategy, celoAmount, stCeloAmount, isTransfer
+            );
         } else {
             (groupsWithdrawn, withdrawalsPerGroup) = defaultStrategy.generateWithdrawalVoteDistribution(celoAmount);
         }

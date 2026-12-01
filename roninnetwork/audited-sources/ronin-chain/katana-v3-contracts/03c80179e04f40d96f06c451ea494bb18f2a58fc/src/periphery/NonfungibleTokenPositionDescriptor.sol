@@ -9,7 +9,6 @@ import "./interfaces/IERC20Metadata.sol";
 import "./interfaces/INonfungiblePositionManager.sol";
 import "./interfaces/INonfungibleTokenPositionDescriptor.sol";
 import "./libraries/ChainId.sol";
-
 import "./libraries/NFTDescriptor.sol";
 import "./libraries/PoolAddress.sol";
 import "./libraries/TokenRatioSortOrder.sol";

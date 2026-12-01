@@ -2,14 +2,14 @@
 pragma solidity ^0.8.9;
 
 import "../contracts/interfaces/IEigenPod.sol";
-
 import "./Deployer.t.sol";
 import "./utils/BeaconChainUtils.sol";
 
 contract EigenPodTests is BeaconChainProofUtils, DSTest {
     using BytesLib for bytes;
 
-    bytes pubkey = hex"88347ed1c492eedc97fc8c506a35d44d81f27a0c7a1c661b35913cfd15256c0cccbd34a83341f505c7de2983292f2cab";
+    bytes pubkey =
+        hex"88347ed1c492eedc97fc8c506a35d44d81f27a0c7a1c661b35913cfd15256c0cccbd34a83341f505c7de2983292f2cab";
 
     //hash tree root of list of validators
     bytes32 validatorTreeRoot;
@@ -189,8 +189,9 @@ contract EigenPodTests is BeaconChainProofUtils, DSTest {
         bytes memory signature,
         bytes32 depositDataRoot
     ) public {
-        (beaconStateMerkleProof, validatorContainerFields, validatorMerkleProof, validatorTreeRoot, validatorRoot) =
-            getInitialDepositProof();
+        (
+            beaconStateMerkleProof, validatorContainerFields, validatorMerkleProof, validatorTreeRoot, validatorRoot
+        ) = getInitialDepositProof();
 
         cheats.startPrank(podOwner);
         eigenPodManager.stake(pubkey, signature, depositDataRoot);
@@ -269,3 +270,4 @@ contract EigenPodTests is BeaconChainProofUtils, DSTest {
         require(podOwnerSharesBefore - podOwnerSharesAfter == balance, "delegation shares not updated correctly");
     }
 }
+

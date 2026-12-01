@@ -829,10 +829,7 @@ contract TallySlashingProposer is EIP712 {
     /**
      * @notice Process all votes and populate the tally matrix
      */
-    function _processVotes(RoundData memory _roundData, uint256[] memory tallyMatrix, uint256 voteCount)
-        internal
-        view
-    {
+    function _processVotes(RoundData memory _roundData, uint256[] memory tallyMatrix, uint256 voteCount) internal view {
         SlashRound roundNumber = _roundData.roundNumber;
         uint256 voteLength = COMMITTEE_SIZE * ROUND_SIZE_IN_EPOCHS / 4;
 
@@ -958,8 +955,7 @@ contract TallySlashingProposer is EIP712 {
 
                         // Record the slashing action
                         actions[actionCount] = SlashAction({
-                            validator: _committees[epochIndex][i % COMMITTEE_SIZE],
-                            slashAmount: slashAmount
+                            validator: _committees[epochIndex][i % COMMITTEE_SIZE], slashAmount: slashAmount
                         });
                         ++actionCount;
 

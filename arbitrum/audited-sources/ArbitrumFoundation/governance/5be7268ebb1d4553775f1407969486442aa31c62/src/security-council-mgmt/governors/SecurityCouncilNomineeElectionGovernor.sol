@@ -325,7 +325,11 @@ contract SecurityCouncilNomineeElectionGovernor is
         uint256[] memory, /* values */
         bytes[] memory callDatas,
         bytes32 /*descriptionHash*/
-    ) internal virtual override {
+    )
+        internal
+        virtual
+        override
+    {
         // we can only execute when the vetting deadline has passed
         uint256 vettingDeadline = proposalVettingDeadline(proposalId);
         if (block.number <= vettingDeadline) {
@@ -460,9 +464,7 @@ contract SecurityCouncilNomineeElectionGovernor is
     /// @dev    This function is deprecated because contenders should only be EOA's that can produce signatures.
     ///         If a security council member's address is not an EOA, then they may be unable to sign on all relevant chains.
     function addContender(uint256) external pure {
-        revert Deprecated(
-            "addContender(uint256 proposalId) has been deprecated. Use addContender(uint256 proposalId, bytes calldata signature) instead"
-        );
+        revert Deprecated("addContender(uint256 proposalId) has been deprecated. Use addContender(uint256 proposalId, bytes calldata signature) instead");
     }
 
     /**

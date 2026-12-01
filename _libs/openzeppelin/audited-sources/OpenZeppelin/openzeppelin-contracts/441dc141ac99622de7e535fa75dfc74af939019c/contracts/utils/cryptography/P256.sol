@@ -131,8 +131,8 @@ library P256 {
         uint256 ry2 = addmod(mulmod(addmod(mulmod(rx, rx, p), A, p), rx, p), B, p); // weierstrass equation y² = x³ + a.x + b
         uint256 ry = Math.modExp(ry2, P1DIV4, p); // This formula for sqrt work because P ≡ 3 (mod 4)
         if (mulmod(ry, ry, p) != ry2) {
-            return (0, 0);
-        } // Sanity check
+            return (0, 0); // Sanity check
+        }
         if (ry % 2 != v) {
             ry = p - ry;
         }
@@ -219,13 +219,17 @@ library P256 {
                 let hh := mulmod(h, h, p) // h²
 
                 // x' = r²-h³-2*u1*h²
-                rx :=
-                    addmod(addmod(mulmod(r, r, p), sub(p, mulmod(h, hh, p)), p), sub(p, mulmod(2, mulmod(u1, hh, p), p)), p)
+                rx := addmod(
+                    addmod(mulmod(r, r, p), sub(p, mulmod(h, hh, p)), p),
+                    sub(p, mulmod(2, mulmod(u1, hh, p), p)),
+                    p
+                )
                 // y' = r*(u1*h²-x')-s1*h³
-                ry :=
-                    addmod(
-                        mulmod(r, addmod(mulmod(u1, hh, p), sub(p, rx), p), p), sub(p, mulmod(s1, mulmod(h, hh, p), p)), p
-                    )
+                ry := addmod(
+                    mulmod(r, addmod(mulmod(u1, hh, p), sub(p, rx), p), p),
+                    sub(p, mulmod(s1, mulmod(h, hh, p), p)),
+                    p
+                )
                 // z' = h*z1*z2
                 rz := mulmod(h, mulmod(z1, z2, p), p)
             }

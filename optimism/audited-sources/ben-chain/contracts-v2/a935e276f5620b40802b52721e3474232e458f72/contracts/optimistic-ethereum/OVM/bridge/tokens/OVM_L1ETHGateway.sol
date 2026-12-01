@@ -9,7 +9,6 @@ import {iOVM_L2DepositedToken} from "../../../iOVM/bridge/tokens/iOVM_L2Deposite
 
 /* Library Imports */
 import {OVM_CrossDomainEnabled} from "../../../libraries/bridge/OVM_CrossDomainEnabled.sol";
-
 import {Lib_AddressManager} from "../../../libraries/resolver/Lib_AddressManager.sol";
 import {Lib_AddressResolver} from "../../../libraries/resolver/Lib_AddressResolver.sol";
 
@@ -21,34 +20,28 @@ import {Lib_AddressResolver} from "../../../libraries/resolver/Lib_AddressResolv
  * Runtime target: EVM
  */
 contract OVM_L1ETHGateway is iOVM_L1ETHGateway, OVM_CrossDomainEnabled, Lib_AddressResolver {
-    /**
-     *
+    /********************
      * Public Constants *
-     *
-     */
+     ********************/
+
     uint32 public constant override getFinalizeDepositL2Gas = 1200000;
 
-    /**
-     *
+    /********************************
      * External Contract References *
-     *
-     */
+     ********************************/
+
     address public ovmEth;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     // This contract lives behind a proxy, so the constructor parameters will go unused.
     constructor() public OVM_CrossDomainEnabled(address(0)) Lib_AddressResolver(address(0)) {}
 
-    /**
-     *
+    /******************
      * Initialization *
-     *
-     */
+     ******************/
 
     /**
      * @param _libAddressManager Address manager for this OE deployment
@@ -61,11 +54,10 @@ contract OVM_L1ETHGateway is iOVM_L1ETHGateway, OVM_CrossDomainEnabled, Lib_Addr
         messenger = resolve("Proxy__OVM_L1CrossDomainMessenger");
     }
 
-    /**
-     *
+    /**************
      * Depositing *
-     *
-     */
+     **************/
+
     receive() external payable {
         _initiateDeposit(msg.sender, msg.sender);
     }
@@ -101,11 +93,9 @@ contract OVM_L1ETHGateway is iOVM_L1ETHGateway, OVM_CrossDomainEnabled, Lib_Addr
         emit DepositInitiated(_from, _to, msg.value);
     }
 
-    /**
-     *
+    /*************************
      * Cross-chain Functions *
-     *
-     */
+     *************************/
 
     /**
      * @dev Complete a withdrawal from L2 to L1, and credit funds to the recipient's balance of the
@@ -121,11 +111,9 @@ contract OVM_L1ETHGateway is iOVM_L1ETHGateway, OVM_CrossDomainEnabled, Lib_Addr
         emit WithdrawalFinalized(_to, _amount);
     }
 
-    /**
-     *
+    /**********************************
      * Internal Functions: Accounting *
-     *
-     */
+     **********************************/
 
     /**
      * @dev Internal accounting function for moving around L1 ETH.

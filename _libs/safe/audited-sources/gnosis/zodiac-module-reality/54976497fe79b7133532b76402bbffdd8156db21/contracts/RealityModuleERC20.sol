@@ -29,8 +29,9 @@ contract RealityModuleERC20 is RealityModule {
 
     function askQuestion(string memory question, uint256 nonce) internal override returns (bytes32) {
         // Ask the question with a starting time of 0, so that it can be immediately answered
-        return RealitioV3ERC20(address(oracle)).askQuestionWithMinBondERC20(
-            template, question, questionArbitrator, questionTimeout, 0, nonce, minimumBond, 0
-        );
+        return RealitioV3ERC20(address(oracle))
+            .askQuestionWithMinBondERC20(
+                template, question, questionArbitrator, questionTimeout, 0, nonce, minimumBond, 0
+            );
     }
 }

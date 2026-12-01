@@ -32,18 +32,13 @@ contract CErc20 is CToken {
         string memory symbol_,
         uint8 decimals_,
         address payable admin_
-    )
-        public
-        CToken(comptroller_, interestRateModel_, initialExchangeRateMantissa_, name_, symbol_, decimals_, admin_)
-    {
+    ) public CToken(comptroller_, interestRateModel_, initialExchangeRateMantissa_, name_, symbol_, decimals_, admin_) {
         // Set underlying
         underlying = underlying_;
         EIP20Interface(underlying).totalSupply(); // Sanity check the underlying
     }
 
-    /**
-     * User Interface **
-     */
+    /*** User Interface ***/
 
     /**
      * @notice Sender supplies assets into the market and receives cTokens in exchange
@@ -118,9 +113,7 @@ contract CErc20 is CToken {
         return liquidateBorrowInternal(borrower, repayAmount, cTokenCollateral);
     }
 
-    /**
-     * Safe Token **
-     */
+    /*** Safe Token ***/
 
     /**
      * @notice Gets balance of this contract in terms of the underlying

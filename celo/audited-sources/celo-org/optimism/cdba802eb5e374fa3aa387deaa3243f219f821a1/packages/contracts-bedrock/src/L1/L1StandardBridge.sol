@@ -8,7 +8,6 @@ import {StandardBridge} from "src/universal/StandardBridge.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";
 
 // Interfaces
-
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {ICrossDomainMessenger} from "interfaces/universal/ICrossDomainMessenger.sol";
@@ -101,8 +100,7 @@ contract L1StandardBridge is StandardBridge, ISemver {
         superchainConfig = _superchainConfig;
         systemConfig = _systemConfig;
         __StandardBridge_init({
-            _messenger: _messenger,
-            _otherBridge: StandardBridge(payable(Predeploys.L2_STANDARD_BRIDGE))
+            _messenger: _messenger, _otherBridge: StandardBridge(payable(Predeploys.L2_STANDARD_BRIDGE))
         });
     }
 

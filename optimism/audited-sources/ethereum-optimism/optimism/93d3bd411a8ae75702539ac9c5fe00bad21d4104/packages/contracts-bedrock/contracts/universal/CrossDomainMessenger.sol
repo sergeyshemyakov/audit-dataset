@@ -267,11 +267,11 @@ abstract contract CrossDomainMessenger is OwnableUpgradeable, PausableUpgradeabl
     function baseGas(bytes calldata _message, uint32 _minGasLimit) public pure returns (uint32) {
         return
         // Dynamic overhead
-        ((_minGasLimit * MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR) / MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR)
-        // Calldata overhead
-        + (uint32(_message.length) * MIN_GAS_CALLDATA_OVERHEAD)
-        // Constant overhead
-        + MIN_GAS_CONSTANT_OVERHEAD;
+        ((_minGasLimit * MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR) / MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR) + 
+            // Calldata overhead
+            (uint32(_message.length) * MIN_GAS_CALLDATA_OVERHEAD) + 
+            // Constant overhead
+            MIN_GAS_CONSTANT_OVERHEAD;
     }
 
     /**

@@ -4,10 +4,8 @@ pragma solidity 0.8.15;
 import {Burn} from "../libraries/Burn.sol";
 import {Encoding} from "../libraries/Encoding.sol";
 import {Hashing} from "../libraries/Hashing.sol";
-
 import {Predeploys} from "../libraries/Predeploys.sol";
 import {Types} from "../libraries/Types.sol";
-
 import {OptimismMintableERC20} from "../universal/OptimismMintableERC20.sol";
 import {Semver} from "../universal/Semver.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";

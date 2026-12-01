@@ -3,12 +3,10 @@ pragma solidity 0.8.25;
 
 // Libraries
 import {Predeploys} from "src/libraries/Predeploys.sol";
-
 import {SafeCall} from "src/libraries/SafeCall.sol";
 import {Types} from "src/libraries/Types.sol";
 
 // Interfaces
-
 import {IFeeVault} from "interfaces/L2/IFeeVault.sol";
 import {ISharesCalculator} from "interfaces/L2/ISharesCalculator.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";

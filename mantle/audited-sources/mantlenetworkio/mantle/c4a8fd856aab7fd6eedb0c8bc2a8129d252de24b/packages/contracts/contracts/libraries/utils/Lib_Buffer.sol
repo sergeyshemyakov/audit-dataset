@@ -8,18 +8,16 @@ pragma solidity ^0.8.9;
  * overwritable "extra data" field so we can store more information with a single SSTORE.
  */
 library Lib_Buffer {
-    /**
-     *
+    /*************
      * Libraries *
-     *
-     */
+     *************/
+
     using Lib_Buffer for Buffer;
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct Buffer {
         bytes32 context;
         mapping(uint256 => bytes32) buf;
@@ -34,11 +32,9 @@ library Lib_Buffer {
         bytes27 extraData;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Pushes a single element to the buffer.

@@ -136,7 +136,11 @@ contract BridgeL2SovereignChainPessimistic is PolygonZkEVMBridgeV2Pessimistic, I
         IBasePolygonZkEVMGlobalExitRoot, //_globalExitRootManager
         address, //_polygonRollupManager
         bytes memory //_gasTokenMetadata
-    ) external override(IPolygonZkEVMBridgeV2Pessimistic, PolygonZkEVMBridgeV2Pessimistic) initializer {
+    )
+        external
+        override(IPolygonZkEVMBridgeV2Pessimistic, PolygonZkEVMBridgeV2Pessimistic)
+        initializer
+    {
         revert InvalidInitializeFunction();
     }
 
@@ -163,7 +167,8 @@ contract BridgeL2SovereignChainPessimistic is PolygonZkEVMBridgeV2Pessimistic, I
     ) external onlyBridgeManager {
         if (
             originNetworks.length != originTokenAddresses.length
-                || originNetworks.length != sovereignTokenAddresses.length || originNetworks.length != isNotMintable.length
+                || originNetworks.length != sovereignTokenAddresses.length
+                || originNetworks.length != isNotMintable.length
         ) {
             revert InputArraysLengthMismatch();
         }
@@ -248,10 +253,7 @@ contract BridgeL2SovereignChainPessimistic is PolygonZkEVMBridgeV2Pessimistic, I
      * @param sovereignWETHTokenAddress Address of the sovereign weth token
      * @param isNotMintable Flag to indicate if the wrapped token is not mintable
      */
-    function setSovereignWETHAddress(address sovereignWETHTokenAddress, bool isNotMintable)
-        external
-        onlyBridgeManager
-    {
+    function setSovereignWETHAddress(address sovereignWETHTokenAddress, bool isNotMintable) external onlyBridgeManager {
         if (gasTokenAddress == address(0)) {
             revert WETHRemappingNotSupportedOnGasTokenNetworks();
         }
@@ -273,9 +275,9 @@ contract BridgeL2SovereignChainPessimistic is PolygonZkEVMBridgeV2Pessimistic, I
         }
 
         // Check current token mapped is proposed updatedTokenAddress
-        address currentTokenAddress = tokenInfoToWrappedToken[keccak256(
-            abi.encodePacked(legacyTokenInfo.originNetwork, legacyTokenInfo.originTokenAddress)
-        )];
+        address currentTokenAddress = tokenInfoToWrappedToken[
+            keccak256(abi.encodePacked(legacyTokenInfo.originNetwork, legacyTokenInfo.originTokenAddress))
+        ];
 
         if (currentTokenAddress == legacyTokenAddress) {
             revert TokenAlreadyUpdated();
@@ -444,9 +446,8 @@ contract BridgeL2SovereignChainPessimistic is PolygonZkEVMBridgeV2Pessimistic, I
             // the following transferFrom should be fail. This prevents DoS attacks from using a signature
             // before the smartcontract call
             /* solhint-disable avoid-low-level-calls */
-            address(token).call(
-                abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s)
-            );
+            address(token)
+                .call(abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s));
         }
     }
 

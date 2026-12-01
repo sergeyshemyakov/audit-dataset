@@ -2,7 +2,6 @@
 pragma solidity ^0.8.15;
 
 import {Asn1Decode, Asn1Ptr, LibAsn1Ptr} from "./Asn1Decode.sol";
-
 import {ICertManager} from "./ICertManager.sol";
 import {IP384Verifier} from "./IP384Verifier.sol";
 import {LibBytes} from "./LibBytes.sol";
@@ -368,8 +367,9 @@ contract CertManager is ICertManager {
 
         _verifyCertSignatureWithHints(certificate, tbsCertPtr, parent.pubKey, signatureHints);
 
-        cert =
-            VerifiedCert({ca: ca, notAfter: notAfter, maxPathLen: maxPathLen, subjectHash: subjectHash, pubKey: pubKey});
+        cert = VerifiedCert({
+            ca: ca, notAfter: notAfter, maxPathLen: maxPathLen, subjectHash: subjectHash, pubKey: pubKey
+        });
     }
 
     /// @dev Derives the (issuer, serial) revocation identity from a parsed certificate. The serial is
@@ -701,11 +701,7 @@ contract CertManager is ICertManager {
         }
         bytes memory pubKey = packed.slice(0x31, packed.length - 0x31);
         return VerifiedCert({
-            ca: ca != 0,
-            notAfter: notAfter,
-            maxPathLen: maxPathLen,
-            subjectHash: subjectHash,
-            pubKey: pubKey
+            ca: ca != 0, notAfter: notAfter, maxPathLen: maxPathLen, subjectHash: subjectHash, pubKey: pubKey
         });
     }
 }

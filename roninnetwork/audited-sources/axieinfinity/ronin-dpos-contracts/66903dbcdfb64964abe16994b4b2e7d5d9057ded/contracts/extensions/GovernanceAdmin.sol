@@ -4,7 +4,6 @@ pragma solidity ^0.8.0;
 import "../extensions/collections/HasBridgeContract.sol";
 import "../extensions/collections/HasRoninTrustedOrganizationContract.sol";
 import "../extensions/sequential-governance/CoreGovernance.sol";
-
 import "../interfaces/IRoninTrustedOrganization.sol";
 
 abstract contract GovernanceAdmin is CoreGovernance, HasRoninTrustedOrganizationContract, HasBridgeContract {
@@ -117,13 +116,14 @@ abstract contract GovernanceAdmin is CoreGovernance, HasRoninTrustedOrganization
      * @dev Override `CoreGovernance-_getMinimumVoteWeight`.
      */
     function _getMinimumVoteWeight() internal view virtual override returns (uint256) {
-        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract().staticcall(
-            abi.encodeWithSelector(
-                // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
-                0x4bb5274a,
-                abi.encodeWithSelector(IQuorum.minimumVoteWeight.selector)
-            )
-        );
+        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract()
+            .staticcall(
+                abi.encodeWithSelector(
+                    // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
+                    0x4bb5274a,
+                    abi.encodeWithSelector(IQuorum.minimumVoteWeight.selector)
+                )
+            );
         require(_success, "GovernanceAdmin: proxy call `minimumVoteWeight()` failed");
         return abi.decode(_returndata, (uint256));
     }
@@ -132,13 +132,14 @@ abstract contract GovernanceAdmin is CoreGovernance, HasRoninTrustedOrganization
      * @dev Override `CoreGovernance-_getTotalWeights`.
      */
     function _getTotalWeights() internal view virtual override returns (uint256) {
-        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract().staticcall(
-            abi.encodeWithSelector(
-                // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
-                0x4bb5274a,
-                abi.encodeWithSelector(IRoninTrustedOrganization.totalWeights.selector)
-            )
-        );
+        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract()
+            .staticcall(
+                abi.encodeWithSelector(
+                    // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
+                    0x4bb5274a,
+                    abi.encodeWithSelector(IRoninTrustedOrganization.totalWeights.selector)
+                )
+            );
         require(_success, "GovernanceAdmin: proxy call `totalWeights()` failed");
         return abi.decode(_returndata, (uint256));
     }

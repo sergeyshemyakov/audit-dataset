@@ -1,5 +1,4 @@
 pragma solidity ^0.5.0;
-
 import "./DutchXBaseModule.sol";
 import "./DutchXInterface.sol";
 import "./DutchXTokenInterface.sol";

@@ -48,7 +48,11 @@ contract L2WethGateway is L2ArbitrumGateway {
         address, /* _to */
         uint256 _amount,
         bytes memory /* deployData */
-    ) internal override returns (bool shouldHalt) {
+    )
+        internal
+        override
+        returns (bool shouldHalt)
+    {
         // it is assumed that the custom token is deployed in the L2 before deposits are made
         // trigger withdrawal
         // this codepath should only be hit if the system is setup incorrectly

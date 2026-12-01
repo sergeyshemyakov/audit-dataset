@@ -2,7 +2,6 @@
 pragma solidity 0.8.25;
 
 // Contracts
-
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
 import {ProxyAdminOwnedBase} from "src/L1/ProxyAdminOwnedBase.sol";
 
@@ -10,7 +9,6 @@ import {ProxyAdminOwnedBase} from "src/L1/ProxyAdminOwnedBase.sol";
 import {Constants} from "src/libraries/Constants.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";

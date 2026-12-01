@@ -7,7 +7,6 @@ import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 import "../common/Blockable.sol";
 import "../common/FixidityLib.sol";
 import "../common/Initializable.sol";
-
 import "../common/Permissioned.sol";
 import "../common/PrecompilesOverride.sol";
 import "../common/UsingRegistry.sol";
@@ -378,16 +377,17 @@ contract Election is
         // Iterate in reverse order to hopefully optimize removing pending votes before active votes
         // And to attempt to preserve `account`'s earliest votes (assuming earliest = prefered)
         for (uint256 i = info.groups.length; i > 0; i = i.sub(1)) {
-            info.remainingValue = info.remainingValue.sub(
-                _decrementVotes(
-                    account,
-                    info.groups[i.sub(1)],
-                    info.remainingValue,
-                    lessers[i.sub(1)],
-                    greaters[i.sub(1)],
-                    indices[i.sub(1)]
-                )
-            );
+            info.remainingValue = info.remainingValue
+                .sub(
+                    _decrementVotes(
+                        account,
+                        info.groups[i.sub(1)],
+                        info.remainingValue,
+                        lessers[i.sub(1)],
+                        greaters[i.sub(1)],
+                        indices[i.sub(1)]
+                    )
+                );
             if (info.remainingValue == 0) {
                 break;
             }
@@ -540,9 +540,8 @@ contract Election is
             FixidityLib.wrap(validators.getValidatorGroupSlashingMultiplier(group));
 
         FixidityLib.Fraction memory score = FixidityLib.wrap(groupScore);
-        return FixidityLib.newFixed(totalEpochRewards).multiply(votePortion).multiply(score).multiply(
-            slashingMultiplier
-        ).fromFixed();
+        return FixidityLib.newFixed(totalEpochRewards).multiply(votePortion).multiply(score)
+            .multiply(slashingMultiplier).fromFixed();
     }
 
     /**
@@ -724,13 +723,13 @@ contract Election is
         }
         return res;
     }
+
     /**
      * @notice Returns the pending votes for `group` made by `account`.
      * @param group The address of the validator group.
      * @param account The address of the voting account.
      * @return The pending votes for `group` made by `account`.
      */
-
     function getPendingVotesForGroupByAccount(address group, address account) public view returns (uint256) {
         return votes.pending.forGroup[group].byAccount[account].value;
     }
@@ -931,8 +930,8 @@ contract Election is
                 // If there are already n elected members in a group, the votes for the next member
                 // are total votes of group divided by n+1
                 votesForNextMember[groupIndex] = FixidityLib.newFixed(
-                    votes.total.eligible.getValue(electionGroups[groupIndex])
-                ).divide(FixidityLib.newFixed(numMembersElected[groupIndex].add(1)));
+                        votes.total.eligible.getValue(electionGroups[groupIndex])
+                    ).divide(FixidityLib.newFixed(numMembersElected[groupIndex].add(1)));
             }
             Heap.heapifyDown(keys, votesForNextMember);
         }

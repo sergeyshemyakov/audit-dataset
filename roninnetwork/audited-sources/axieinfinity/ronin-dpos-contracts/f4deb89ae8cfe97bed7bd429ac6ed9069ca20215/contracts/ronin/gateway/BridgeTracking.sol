@@ -3,13 +3,10 @@
 pragma solidity ^0.8.9;
 
 import "../../extensions/collections/HasContracts.sol";
-
 import {IBridgeManager} from "../../interfaces/bridge/IBridgeManager.sol";
-
 import {IBridgeReward} from "../../interfaces/bridge/IBridgeReward.sol";
 import {IBridgeSlash} from "../../interfaces/bridge/IBridgeSlash.sol";
 import "../../interfaces/bridge/IBridgeTracking.sol";
-
 import {IRoninValidatorSet} from "../../interfaces/validator/IRoninValidatorSet.sol";
 import {HasBridgeDeprecated, HasValidatorDeprecated} from "../../utils/DeprecatedSlots.sol";
 import "@openzeppelin/contracts/proxy/utils/Initializable.sol";

@@ -5,8 +5,7 @@ pragma solidity >=0.8.4 <0.8.11;
 interface IRollupProcessor {
     function defiBridgeProxy() external view returns (address);
 
-    function processRollup(bytes calldata proofData, bytes calldata signatures, bytes calldata offchainTxData)
-        external;
+    function processRollup(bytes calldata proofData, bytes calldata signatures, bytes calldata offchainTxData) external;
 
     function depositPendingFunds(uint256 assetId, uint256 amount, address owner, bytes32 proofHash) external payable;
 

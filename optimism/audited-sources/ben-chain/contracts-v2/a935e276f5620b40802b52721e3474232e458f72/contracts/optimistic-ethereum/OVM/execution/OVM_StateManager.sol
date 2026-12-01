@@ -19,22 +19,20 @@ import {iOVM_StateManager} from "../../iOVM/execution/iOVM_StateManager.sol";
  * Runtime target: EVM
  */
 contract OVM_StateManager is iOVM_StateManager {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
+
     bytes32 internal constant EMPTY_ACCOUNT_STORAGE_ROOT =
         0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421;
     bytes32 internal constant EMPTY_ACCOUNT_CODE_HASH =
         0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470;
     bytes32 internal constant STORAGE_XOR_VALUE = 0xFEEDFACECAFEBEEFFEEDFACECAFEBEEFFEEDFACECAFEBEEFFEEDFACECAFEBEEF;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     address public override owner;
     address public override ovmExecutionManager;
     mapping(address => Lib_OVMCodec.Account) internal accounts;
@@ -44,11 +42,9 @@ contract OVM_StateManager is iOVM_StateManager {
     uint256 internal totalUncommittedAccounts;
     uint256 internal totalUncommittedContractStorage;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _owner Address of the owner of this contract.
@@ -57,11 +53,9 @@ contract OVM_StateManager is iOVM_StateManager {
         owner = _owner;
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /**
      * Simple authentication, this contract should only be accessible to the owner (which is expected to be the State Transitioner during `PRE_EXECUTION`
@@ -76,11 +70,9 @@ contract OVM_StateManager is iOVM_StateManager {
         _;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Checks whether a given address is allowed to modify this contract.
@@ -279,11 +271,9 @@ contract OVM_StateManager is iOVM_StateManager {
         return itemStates[item] >= ItemState.ITEM_COMMITTED;
     }
 
-    /**
-     *
+    /************************************
      * Public Functions: Storage Access *
-     *
-     */
+     ************************************/
 
     /**
      * Changes a contract storage slot value.
@@ -419,11 +409,9 @@ contract OVM_StateManager is iOVM_StateManager {
         return itemStates[item] >= ItemState.ITEM_COMMITTED;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Generates a unique hash for an address.

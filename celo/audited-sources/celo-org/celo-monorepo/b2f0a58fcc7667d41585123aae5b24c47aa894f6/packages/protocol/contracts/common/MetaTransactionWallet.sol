@@ -1,5 +1,4 @@
 pragma solidity ^0.5.13;
-
 import "openzeppelin-solidity/contracts/math/SafeMath.sol";
 import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 import "solidity-bytes-utils/contracts/BytesLib.sol";
@@ -30,7 +29,7 @@ contract MetaTransactionWallet is IMetaTransactionWallet, ICeloVersionedContract
     /**
      * @dev Fallback function allows to deposit ether.
      */
-    function() external payable {}
+    function() external payable;
 
     /**
      * @notice Returns the storage, major, minor, and patch version of the contract.
@@ -99,8 +98,9 @@ contract MetaTransactionWallet is IMetaTransactionWallet, ICeloVersionedContract
         view
         returns (bytes32)
     {
-        bytes32 structHash =
-            keccak256(abi.encode(EIP712_EXECUTE_META_TRANSACTION_TYPEHASH, destination, value, keccak256(data), _nonce));
+        bytes32 structHash = keccak256(
+            abi.encode(EIP712_EXECUTE_META_TRANSACTION_TYPEHASH, destination, value, keccak256(data), _nonce)
+        );
         return keccak256(abi.encodePacked("\x19\x01", eip712DomainSeparator, structHash));
     }
 

@@ -22,7 +22,6 @@ import {OwnableManagedUpgradeable} from "lib/op-enclave/contracts/src/OwnableMan
 contract TEEProverRegistry is OwnableManagedUpgradeable, ISemver {
     using EnumerableSetLib for EnumerableSetLib.AddressSet;
     /// @notice Maximum age of an attestation document (60 minutes), in seconds.
-
     uint256 public constant MAX_AGE = 60 minutes;
 
     /// @notice Conversion factor from milliseconds to seconds.

@@ -45,22 +45,23 @@ contract UniswapFlashLoan is IUniswapV3FlashCallback, QuarkScript {
         // Reorder token0, token1 to ensure token1 > token0
         if (payload.token0 > payload.token1) {
             (payload.token0, payload.token1, payload.amount0, payload.amount1) =
-                (payload.token1, payload.token0, payload.amount1, payload.amount0);
+            (payload.token1, payload.token0, payload.amount1, payload.amount0);
         }
-        IUniswapV3Pool(PoolAddress.computeAddress(UniswapFactoryAddress.getAddress(), poolKey)).flash(
-            address(this),
-            payload.amount0,
-            payload.amount1,
-            abi.encode(
-                FlashLoanCallbackPayload({
-                    amount0: payload.amount0,
-                    amount1: payload.amount1,
-                    poolKey: poolKey,
-                    callContract: payload.callContract,
-                    callData: payload.callData
-                })
-            )
-        );
+        IUniswapV3Pool(PoolAddress.computeAddress(UniswapFactoryAddress.getAddress(), poolKey))
+            .flash(
+                address(this),
+                payload.amount0,
+                payload.amount1,
+                abi.encode(
+                    FlashLoanCallbackPayload({
+                        amount0: payload.amount0,
+                        amount1: payload.amount1,
+                        poolKey: poolKey,
+                        callContract: payload.callContract,
+                        callData: payload.callData
+                    })
+                )
+            );
     }
 
     /**

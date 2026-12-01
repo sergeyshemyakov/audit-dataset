@@ -16,7 +16,6 @@ library GlobalProposal {
         BridgeSlash, // 3
         BridgeTracking, // 4
         PauseEnforcer // 5
-
     }
 
     struct GlobalProposalDetail {
@@ -51,20 +50,20 @@ library GlobalProposal {
         }
 
         /*
-     * return
-     *   keccak256(
-     *     abi.encode(
-     *       TYPE_HASH,
-     *       proposal.nonce,
-     *       proposal.expiryTimestamp,
-     *       proposal.executor,
-     *       targetsHash,
-     *       valuesHash,
-     *       calldatasHash,
-     *       gasAmountsHash
-     *     )
-     *   );
-     */
+         * return
+         *   keccak256(
+         *     abi.encode(
+         *       TYPE_HASH,
+         *       proposal.nonce,
+         *       proposal.expiryTimestamp,
+         *       proposal.executor,
+         *       targetsHash,
+         *       valuesHash,
+         *       calldatasHash,
+         *       gasAmountsHash
+         *     )
+         *   );
+         */
         assembly {
             let ptr := mload(0x40)
             mstore(ptr, TYPE_HASH)

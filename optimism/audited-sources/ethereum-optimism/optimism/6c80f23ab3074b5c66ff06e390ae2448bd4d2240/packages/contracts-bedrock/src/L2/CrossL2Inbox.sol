@@ -5,7 +5,6 @@ pragma solidity 0.8.25;
 import {Predeploys} from "src/libraries/Predeploys.sol";
 
 // Interfaces
-
 import {IL1BlockInterop} from "interfaces/L2/IL1BlockInterop.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 

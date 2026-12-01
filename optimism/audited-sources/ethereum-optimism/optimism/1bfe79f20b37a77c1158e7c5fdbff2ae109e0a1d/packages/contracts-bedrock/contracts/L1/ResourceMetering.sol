@@ -103,14 +103,11 @@ abstract contract ResourceMetering is Initializable {
                 newBaseFee = SignedMath.min(
                     SignedMath.max(
                         int256(
-                            (
-                                newBaseFee
-                                    * (
-                                        FixedPointMathLib.powWad(
-                                            1e18 - (1e18 / BASE_FEE_MAX_CHANGE_DENOMINATOR), int256((blockDiff - 1) * 1e18)
-                                        )
-                                    )
-                            ) / 1e18
+                            (newBaseFee
+                                    * (FixedPointMathLib.powWad(
+                                            1e18 - (1e18 / BASE_FEE_MAX_CHANGE_DENOMINATOR),
+                                            int256((blockDiff - 1) * 1e18)
+                                        ))) / 1e18
                         ),
                         int256(MINIMUM_BASE_FEE)
                     ),

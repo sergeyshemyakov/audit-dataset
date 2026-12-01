@@ -52,10 +52,7 @@ interface IValidators {
 
     function getValidatorScoreParameters() external view returns (uint256, uint256);
 
-    function getMembershipHistory(address)
-        external
-        view
-        returns (uint256[] memory, address[] memory, uint256, uint256);
+    function getMembershipHistory(address) external view returns (uint256[] memory, address[] memory, uint256, uint256);
 
     function calculateEpochScore(uint256) external view returns (uint256);
 
@@ -67,10 +64,7 @@ interface IValidators {
 
     function getValidatorBlsPublicKeyFromSigner(address) external view returns (bytes memory);
 
-    function getValidator(address account)
-        external
-        view
-        returns (bytes memory, bytes memory, address, uint256, address);
+    function getValidator(address account) external view returns (bytes memory, bytes memory, address, uint256, address);
 
     function getValidatorGroup(address)
         external
@@ -90,9 +84,7 @@ interface IValidators {
     // only registered contract
     function updateEcdsaPublicKey(address, address, bytes calldata) external returns (bool);
 
-    function updatePublicKeys(address, address, bytes calldata, bytes calldata, bytes calldata)
-        external
-        returns (bool);
+    function updatePublicKeys(address, address, bytes calldata, bytes calldata, bytes calldata) external returns (bool);
 
     function getValidatorLockedGoldRequirements() external view returns (uint256, uint256);
 

@@ -50,8 +50,8 @@ library FractionUtil {
      */
     function add(Fraction memory x, Fraction memory y) internal pure returns (Fraction memory) {
         return Fraction(
-            x.numerator.mul(y.denominator).add(y.numerator.mul(x.denominator)), x.denominator.mul(y.denominator)
-        ).reduce();
+                x.numerator.mul(y.denominator).add(y.numerator.mul(x.denominator)), x.denominator.mul(y.denominator)
+            ).reduce();
     }
 
     /**
@@ -63,8 +63,8 @@ library FractionUtil {
     function sub(Fraction memory x, Fraction memory y) internal pure returns (Fraction memory) {
         require(isGreaterThanOrEqualTo(x, y));
         return Fraction(
-            x.numerator.mul(y.denominator).sub(y.numerator.mul(x.denominator)), x.denominator.mul(y.denominator)
-        ).reduce();
+                x.numerator.mul(y.denominator).sub(y.numerator.mul(x.denominator)), x.denominator.mul(y.denominator)
+            ).reduce();
     }
 
     /**

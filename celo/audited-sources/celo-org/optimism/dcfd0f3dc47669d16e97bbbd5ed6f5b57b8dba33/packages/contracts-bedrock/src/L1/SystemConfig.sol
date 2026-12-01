@@ -6,13 +6,11 @@ import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/Own
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
 // Libraries
-
 import {Constants} from "src/libraries/Constants.sol";
 import {GasPayingToken, IGasToken} from "src/libraries/GasPayingToken.sol";
 import {Storage} from "src/libraries/Storage.sol";
 
 // Interfaces
-
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
@@ -322,12 +320,8 @@ contract SystemConfig is OwnableUpgradeable, ISemver, IGasToken {
 
             // Set the gas paying token in storage and in the OptimismPortal.
             GasPayingToken.set({_token: _token, _decimals: GAS_PAYING_TOKEN_DECIMALS, _name: name, _symbol: symbol});
-            IOptimismPortal2(payable(optimismPortal())).setGasPayingToken({
-                _token: _token,
-                _decimals: GAS_PAYING_TOKEN_DECIMALS,
-                _name: name,
-                _symbol: symbol
-            });
+            IOptimismPortal2(payable(optimismPortal()))
+                .setGasPayingToken({_token: _token, _decimals: GAS_PAYING_TOKEN_DECIMALS, _name: name, _symbol: symbol});
         }
     }
 

@@ -16,9 +16,7 @@ contract BreakInvariantBounty is PullPayment, Ownable {
     /**
      * @dev Fallback function allowing the contract to receive funds, if they haven't already been claimed.
      */
-    function() external payable {
-        require(!_claimed);
-    }
+    function() external payable;
 
     /**
      * @dev Determine if the bounty was claimed.

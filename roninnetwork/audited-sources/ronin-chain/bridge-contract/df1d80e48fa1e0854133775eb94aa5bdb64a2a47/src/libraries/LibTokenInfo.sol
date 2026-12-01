@@ -62,7 +62,6 @@ library LibTokenInfo {
      *        HASH
      *
      */
-
     // keccak256("TokenInfo(uint8 erc,uint256 id,uint256 quantity)");
     bytes32 public constant INFO_TYPE_HASH_SINGLE = 0x1e2b74b2a792d5c0f0b6e59b037fa9d43d84fbb759337f0112fcc15ca414fc8d;
 

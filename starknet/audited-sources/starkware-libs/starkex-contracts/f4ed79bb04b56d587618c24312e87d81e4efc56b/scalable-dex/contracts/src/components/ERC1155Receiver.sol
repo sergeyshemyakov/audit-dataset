@@ -14,7 +14,7 @@ import "../tokens/ERC1155/IERC1155Receiver.sol";
 */
 contract ERC1155Receiver is IERC1155Receiver {
     /**
-     * Handles the receipt of a single ERC1155 token type.
+     *   Handles the receipt of a single ERC1155 token type.
      *   @param `operator` The address which called `safeTransferFrom` function
      *   @param `from` The address which previously owned the token
      *   @param `id` The identifier of the token which is being transferred
@@ -32,12 +32,16 @@ contract ERC1155Receiver is IERC1155Receiver {
         uint256, // id
         uint256, // value
         bytes calldata // data
-    ) external override returns (bytes4) {
+    )
+        external
+        override
+        returns (bytes4)
+    {
         return (operator == address(this) ? this.onERC1155Received.selector : bytes4(0));
     }
 
     /**
-     * Handles the receipt of multiple ERC1155 token types.
+     *   Handles the receipt of multiple ERC1155 token types.
      *   @param `operator` The address which called `safeBatchTransferFrom` function
      *   @param `from` The address which previously owned the token
      *   @param `ids` The identifier of the token which is being transferred
@@ -57,7 +61,11 @@ contract ERC1155Receiver is IERC1155Receiver {
         uint256[] calldata, // ids
         uint256[] calldata, // values
         bytes calldata // data
-    ) external override returns (bytes4) {
+    )
+        external
+        override
+        returns (bytes4)
+    {
         return (operator == address(this) ? this.onERC1155BatchReceived.selector : bytes4(0));
     }
 }

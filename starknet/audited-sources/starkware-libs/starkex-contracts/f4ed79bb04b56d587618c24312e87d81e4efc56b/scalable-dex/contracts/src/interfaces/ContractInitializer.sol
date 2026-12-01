@@ -2,7 +2,7 @@
 pragma solidity ^0.6.12;
 
 /**
- * Interface for contract initialization.
+ *   Interface for contract initialization.
  *   The functions it exposes are the app specific parts of the contract initialization,
  *   and are called by the ProxySupport contract that implement the generic part of behind-proxy
  *   initialization.

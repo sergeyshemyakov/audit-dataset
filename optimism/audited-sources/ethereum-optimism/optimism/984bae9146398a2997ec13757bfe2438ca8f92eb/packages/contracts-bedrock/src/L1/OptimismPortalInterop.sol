@@ -5,7 +5,6 @@ pragma solidity 0.8.15;
 import {OptimismPortal2} from "src/L1/OptimismPortal2.sol";
 
 // Libraries
-
 import {Constants} from "src/libraries/Constants.sol";
 import {Unauthorized} from "src/libraries/PortalErrors.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";

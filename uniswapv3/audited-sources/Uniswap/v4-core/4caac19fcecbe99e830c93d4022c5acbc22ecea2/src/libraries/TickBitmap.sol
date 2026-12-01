@@ -17,12 +17,11 @@ library TickBitmap {
         // compressed = tick / tickSpacing;
         // if (tick < 0 && tick % tickSpacing != 0) compressed--;
         assembly {
-            compressed :=
-                sub(
-                    sdiv(tick, tickSpacing),
-                    // if (tick < 0 && tick % tickSpacing != 0) then tick % tickSpacing < 0, vice versa
-                    slt(smod(tick, tickSpacing), 0)
-                )
+            compressed := sub(
+                sdiv(tick, tickSpacing),
+                // if (tick < 0 && tick % tickSpacing != 0) then tick % tickSpacing < 0, vice versa
+                slt(smod(tick, tickSpacing), 0)
+            )
         }
     }
 

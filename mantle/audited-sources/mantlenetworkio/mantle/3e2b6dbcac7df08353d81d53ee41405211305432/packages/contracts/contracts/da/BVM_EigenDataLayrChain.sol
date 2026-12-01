@@ -3,7 +3,6 @@ pragma solidity ^0.8.9;
 
 import {BN254} from "../libraries/eigenda/BN254.sol";
 import {DataLayrDisclosureLogic} from "../libraries/eigenda/DataLayrDisclosureLogic.sol";
-
 import {Parser} from "../libraries/eigenda/Parse.sol";
 import {IDataLayrServiceManager} from "../libraries/eigenda/lib/contracts/interfaces/IDataLayrServiceManager.sol";
 import {DataStoreUtils} from "../libraries/eigenda/lib/contracts/libraries/DataStoreUtils.sol";
@@ -257,9 +256,8 @@ contract BVM_EigenDataLayrChain is OwnableUpgradeable, ReentrancyGuardUpgradeabl
         require(msg.sender == sequencer, "Only the sequencer can store data");
         require(block.number - blockNumber < BLOCK_STALE_MEASURE, "stakes taken from too long ago");
         uint32 dataStoreId = IDataLayrServiceManager(dataManageAddress).taskNumber();
-        IDataLayrServiceManager(dataManageAddress).initDataStore(
-            msg.sender, address(this), duration, blockNumber, totalOperatorsIndex, header
-        );
+        IDataLayrServiceManager(dataManageAddress)
+            .initDataStore(msg.sender, address(this), duration, blockNumber, totalOperatorsIndex, header);
         dataStoreIdToL2RollUpBlock[dataStoreId] =
             BatchRollupBlock({startL2BlockNumber: startL2Block, endBL2BlockNumber: endL2Block, isReRollup: isReRollup});
         dataStoreIdToRollupStoreNumber[dataStoreId] = DATA_STORE_INITIALIZED_BUT_NOT_CONFIRMED;
@@ -352,9 +350,9 @@ contract BVM_EigenDataLayrChain is OwnableUpgradeable, ReentrancyGuardUpgradeabl
             "RollupStore must be committed and unconfirmed"
         );
         require(
-            IDataLayrServiceManager(dataManageAddress).getDataStoreHashesForDurationAtTimestamp(
-                searchData.duration, searchData.timestamp, searchData.index
-            ) == DataStoreUtils.computeDataStoreHash(searchData.metadata),
+            IDataLayrServiceManager(dataManageAddress)
+                .getDataStoreHashesForDurationAtTimestamp(searchData.duration, searchData.timestamp, searchData.index)
+            == DataStoreUtils.computeDataStoreHash(searchData.metadata),
             "metadata preimage is incorrect"
         );
         require(

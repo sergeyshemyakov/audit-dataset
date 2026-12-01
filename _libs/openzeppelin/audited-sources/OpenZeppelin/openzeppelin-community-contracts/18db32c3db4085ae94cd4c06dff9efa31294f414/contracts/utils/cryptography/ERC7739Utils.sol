@@ -47,8 +47,9 @@ library ERC7739Utils {
         bytes32 contentsHash,
         string memory contentsDescr
     ) internal pure returns (bytes memory) {
-        return
-            abi.encodePacked(signature, appSeparator, contentsHash, contentsDescr, uint16(bytes(contentsDescr).length));
+        return abi.encodePacked(
+            signature, appSeparator, contentsHash, contentsDescr, uint16(bytes(contentsDescr).length)
+        );
     }
 
     /**
@@ -117,7 +118,9 @@ library ERC7739Utils {
     ) internal pure returns (bytes32 result) {
         return bytes(contentsTypeName).length == 0
             ? bytes32(0)
-            : keccak256(abi.encodePacked(typedDataSignTypehash(contentsTypeName, contentsType), contentsHash, domainBytes));
+            : keccak256(
+                abi.encodePacked(typedDataSignTypehash(contentsTypeName, contentsType), contentsHash, domainBytes)
+            );
     }
 
     /**

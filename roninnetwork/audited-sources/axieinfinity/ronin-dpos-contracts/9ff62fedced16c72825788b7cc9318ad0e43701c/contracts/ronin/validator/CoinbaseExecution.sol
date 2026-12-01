@@ -10,10 +10,8 @@ import "../../extensions/collections/HasStakingVestingContract.sol";
 import "../../interfaces/validator/ICoinbaseExecution.sol";
 import "../../libraries/EnumFlags.sol";
 import "../../libraries/Math.sol";
-
 import "../../precompile-usages/PCUPickValidatorSet.sol";
 import "../../precompile-usages/PCUSortValidators.sol";
-
 import "./CandidateManager.sol";
 import "./EmergencyExit.sol";
 import "./storage-fragments/CommonStorage.sol";

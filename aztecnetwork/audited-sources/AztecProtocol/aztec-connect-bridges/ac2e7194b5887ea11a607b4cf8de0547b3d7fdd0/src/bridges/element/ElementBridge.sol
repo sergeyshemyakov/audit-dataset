@@ -4,14 +4,12 @@ pragma solidity >=0.6.10 <=0.8.10;
 pragma experimental ABIEncoderV2;
 
 import {IERC20, IERC20Permit} from "../../interfaces/IERC20Permit.sol";
-
 import {IRollupProcessor} from "../../interfaces/IRollupProcessor.sol";
 import {MinHeap} from "./MinHeap.sol";
 import {IDeploymentValidator} from "./interfaces/IDeploymentValidator.sol";
 import {IPool} from "./interfaces/IPool.sol";
 import {ITranche} from "./interfaces/ITranche.sol";
 import {IAsset, IVault, PoolSpecialization} from "./interfaces/IVault.sol";
-
 import {IWrappedPosition} from "./interfaces/IWrappedPosition.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
@@ -23,6 +21,7 @@ import {AztecTypes} from "../../aztec/AztecTypes.sol";
  * @title Element Bridge
  * @dev Smart contract responsible for depositing, managing and redeeming Defi interactions with the Element protocol
  */
+
 contract ElementBridge is IDefiBridge {
     using MinHeap for MinHeap.MinHeapData;
 
@@ -201,9 +200,7 @@ contract ElementBridge is IDefiBridge {
     /// @param _convergentPool The pool's address
     /// @param _wrappedPosition The element wrapped position contract's address
     /// @param _expiry The expiry of the tranche being configured
-    function registerConvergentPoolAddress(address _convergentPool, address _wrappedPosition, uint64 _expiry)
-        external
-    {
+    function registerConvergentPoolAddress(address _convergentPool, address _wrappedPosition, uint64 _expiry) external {
         checkAndStorePoolSpecification(_convergentPool, _wrappedPosition, _expiry);
     }
 
@@ -452,24 +449,25 @@ contract ElementBridge is IDefiBridge {
         // execute the swap on balancer
         address inputAsset = inputAssetA.erc20Address;
 
-        uint256 principalTokensAmount = IVault(balancerAddress).swap(
-            IVault.SingleSwap({
-                poolId: pool.poolId,
-                kind: IVault.SwapKind.GIVEN_IN,
-                assetIn: IAsset(inputAsset),
-                assetOut: IAsset(pool.trancheAddress),
-                amount: totalInputValue,
-                userData: "0x00"
-            }),
-            IVault.FundManagement({
-                sender: address(this), // the bridge has already received the tokens from the rollup so it owns totalInputValue of inputAssetA
-                fromInternalBalance: false,
-                recipient: payable(address(this)),
-                toInternalBalance: false
-            }),
-            totalInputValue,
-            block.timestamp
-        );
+        uint256 principalTokensAmount = IVault(balancerAddress)
+            .swap(
+                IVault.SingleSwap({
+                    poolId: pool.poolId,
+                    kind: IVault.SwapKind.GIVEN_IN,
+                    assetIn: IAsset(inputAsset),
+                    assetOut: IAsset(pool.trancheAddress),
+                    amount: totalInputValue,
+                    userData: "0x00"
+                }),
+                IVault.FundManagement({
+                    sender: address(this), // the bridge has already received the tokens from the rollup so it owns totalInputValue of inputAssetA
+                    fromInternalBalance: false,
+                    recipient: payable(address(this)),
+                    toInternalBalance: false
+                }),
+                totalInputValue,
+                block.timestamp
+            );
         // store the tranche that underpins our interaction, the expiry and the number of received tokens against the nonce
         Interaction storage newInteraction = interactions[interactionNonce];
         newInteraction.expiry = trancheExpiry;
@@ -516,8 +514,9 @@ contract ElementBridge is IDefiBridge {
             try IRollupProcessor(rollupProcessor).processAsyncDefiInteraction{gas: gasForFinalise}(nonce) returns (
                 bool interactionCompleted
             ) {
-                // no need to do anything here, we just need to know that the call didn't throw
-            } catch {
+            // no need to do anything here, we just need to know that the call didn't throw
+            }
+            catch {
                 break;
             }
         }

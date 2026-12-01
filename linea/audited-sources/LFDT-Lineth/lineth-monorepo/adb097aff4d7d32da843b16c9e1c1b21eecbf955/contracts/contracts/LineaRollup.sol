@@ -9,12 +9,12 @@ import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/acce
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 
 import {Utils} from "./lib/Utils.sol";
+
 /**
  * @title Contract to manage cross-chain messaging on L1, L2 data submission, and rollup proof verification.
  * @author ConsenSys Software Inc.
  * @custom:security-contact security-report@linea.build
  */
-
 contract LineaRollup is
     Initializable,
     AccessControlUpgradeable,
@@ -519,10 +519,10 @@ contract LineaRollup is
 
         if (
             _computeLastFinalizedState(
-                _finalizationData.lastFinalizedL1RollingHashMessageNumber,
-                _finalizationData.lastFinalizedL1RollingHash,
-                _finalizationData.lastFinalizedTimestamp
-            ) != currentFinalizedState
+                    _finalizationData.lastFinalizedL1RollingHashMessageNumber,
+                    _finalizationData.lastFinalizedL1RollingHash,
+                    _finalizationData.lastFinalizedTimestamp
+                ) != currentFinalizedState
         ) {
             revert FinalizationStateIncorrect(
                 _computeLastFinalizedState(
@@ -618,7 +618,9 @@ contract LineaRollup is
 
         bytes4 errorSelector = ILineaRollup.FirstByteIsNotZero.selector;
         assembly {
-            for { let i := _data.length } gt(i, 0) {} {
+            for {
+                let i := _data.length
+            } gt(i, 0) {} {
                 i := sub(i, 0x20)
                 let chunk := calldataload(add(_data.offset, i))
                 if iszero(iszero(and(chunk, 0xFF00000000000000000000000000000000000000000000000000000000000000))) {
@@ -626,10 +628,11 @@ contract LineaRollup is
                     mstore(ptr, errorSelector)
                     revert(ptr, 0x4)
                 }
-                compressedDataComputedY :=
-                    addmod(
-                        mulmod(compressedDataComputedY, _dataEvaluationPoint, BLS_CURVE_MODULUS), chunk, BLS_CURVE_MODULUS
-                    )
+                compressedDataComputedY := addmod(
+                    mulmod(compressedDataComputedY, _dataEvaluationPoint, BLS_CURVE_MODULUS),
+                    chunk,
+                    BLS_CURVE_MODULUS
+                )
             }
         }
     }

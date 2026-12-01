@@ -2,10 +2,8 @@
 pragma solidity ^0.8.16;
 
 import "./DistributionInterval.sol";
-
 import "nitro-contracts/src/bridge/IInbox.sol";
 import "nitro-contracts/src/libraries/AddressAliasHelper.sol";
-
 import "openzeppelin-contracts/contracts/token/ERC20/IERC20.sol";
 import "openzeppelin-contracts/contracts/utils/Address.sol";
 

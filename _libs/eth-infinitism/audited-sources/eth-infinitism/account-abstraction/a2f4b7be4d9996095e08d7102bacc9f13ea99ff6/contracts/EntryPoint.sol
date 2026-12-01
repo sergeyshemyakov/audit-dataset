@@ -435,3 +435,4 @@ contract EntryPoint is StakeManager {
         senderStorageCells[0] = cell;
     }
 }
+

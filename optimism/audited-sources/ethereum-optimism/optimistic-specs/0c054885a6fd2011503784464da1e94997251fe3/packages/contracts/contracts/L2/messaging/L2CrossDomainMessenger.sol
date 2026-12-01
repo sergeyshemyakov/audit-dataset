@@ -3,14 +3,12 @@ pragma solidity ^0.8.9;
 
 // solhint-disable max-line-length
 /* Library Imports */
-
 import {Lib_BedrockPredeployAddresses} from "../../libraries/Lib_BedrockPredeployAddresses.sol";
 import {Lib_CrossDomainUtils} from "@eth-optimism/contracts/libraries/bridge/Lib_CrossDomainUtils.sol";
 import {Lib_DefaultValues} from "@eth-optimism/contracts/libraries/constants/Lib_DefaultValues.sol";
 import {AddressAliasHelper} from "@eth-optimism/contracts/standards/AddressAliasHelper.sol";
 
 /* Interface Imports */
-
 import {Withdrawer} from "../Withdrawer.sol";
 import {IL2CrossDomainMessenger} from "@eth-optimism/contracts/L2/messaging/IL2CrossDomainMessenger.sol";
 
@@ -23,11 +21,10 @@ import {IL2CrossDomainMessenger} from "@eth-optimism/contracts/L2/messaging/IL2C
  *
  */
 contract L2CrossDomainMessenger is IL2CrossDomainMessenger {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     mapping(bytes32 => bool) public relayedMessages;
     mapping(bytes32 => bool) public successfulMessages;
     mapping(bytes32 => bool) public sentMessages;
@@ -35,20 +32,18 @@ contract L2CrossDomainMessenger is IL2CrossDomainMessenger {
     address internal xDomainMsgSender = Lib_DefaultValues.DEFAULT_XDOMAIN_SENDER;
     address public l1CrossDomainMessenger;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _l1CrossDomainMessenger) {
         l1CrossDomainMessenger = _l1CrossDomainMessenger;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
+
     function xDomainMessageSender() external view returns (address) {
         require(xDomainMsgSender != Lib_DefaultValues.DEFAULT_XDOMAIN_SENDER, "xDomainMessageSender is not set");
         return xDomainMsgSender;
@@ -82,9 +77,8 @@ contract L2CrossDomainMessenger is IL2CrossDomainMessenger {
         }
 
         // Actually send the message.
-        Withdrawer(Lib_BedrockPredeployAddresses.WITHDRAWER).initiateWithdrawal(
-            l1CrossDomainMessenger, _gasLimit, _message
-        );
+        Withdrawer(Lib_BedrockPredeployAddresses.WITHDRAWER)
+            .initiateWithdrawal(l1CrossDomainMessenger, _gasLimit, _message);
     }
 
     /**

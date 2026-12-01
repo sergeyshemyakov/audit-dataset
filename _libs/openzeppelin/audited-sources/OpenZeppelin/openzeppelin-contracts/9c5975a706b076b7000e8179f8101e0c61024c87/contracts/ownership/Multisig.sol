@@ -24,3 +24,4 @@ contract Multisig {
     function execute(address _to, uint256 _value, bytes _data) external returns (bytes32);
     function confirm(bytes32 _h) returns (bool);
 }
+

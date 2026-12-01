@@ -15,7 +15,6 @@ contract RollupAdminFacet is RollupBase, IRollupAdmin {
      * Functions are only to reach this facet if the caller is the owner
      * so there is no need for a redundant onlyOwner check
      */
-
     /**
      * @notice Add a contract authorized to put messages into this rollup's inbox
      * @param _outbox Outbox contract to add

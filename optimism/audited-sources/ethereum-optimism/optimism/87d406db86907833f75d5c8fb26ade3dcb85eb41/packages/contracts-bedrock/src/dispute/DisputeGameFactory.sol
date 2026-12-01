@@ -3,18 +3,15 @@ pragma solidity 0.8.15;
 
 // Contracts
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
-
 import {ProxyAdminOwnedBase} from "src/L1/ProxyAdminOwnedBase.sol";
 import {ReinitializableBase} from "src/universal/ReinitializableBase.sol";
 
 // Libraries
 import {LibClone} from "@solady/utils/LibClone.sol";
-
 import {GameAlreadyExists, IncorrectBondAmount, NoImplementation} from "src/dispute/lib/Errors.sol";
 import {Claim, GameId, GameType, Hash, LibGameId, Timestamp} from "src/dispute/lib/Types.sol";
 
 // Interfaces
-
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 
@@ -192,9 +189,10 @@ contract DisputeGameFactory is ProxyAdminOwnedBase, ReinitializableBase, Ownable
             // │ [88 + n, 88 + n + m) │ Implementation args (opaque)        │
             // └──────────────────────┴─────────────────────────────────────┘
             proxy_ = IDisputeGame(
-                address(impl).clone(
-                    abi.encodePacked(msg.sender, _rootClaim, parentHash, _gameType, _extraData, gameArgs[_gameType])
-                )
+                address(impl)
+                    .clone(
+                        abi.encodePacked(msg.sender, _rootClaim, parentHash, _gameType, _extraData, gameArgs[_gameType])
+                    )
             );
         }
         proxy_.initialize{value: msg.value}();
@@ -269,11 +267,7 @@ contract DisputeGameFactory is ProxyAdminOwnedBase, ReinitializableBase, Ownable
                 bytes memory extraData = IDisputeGame(proxy).extraData();
                 Claim rootClaim = IDisputeGame(proxy).rootClaim();
                 games_[games_.length - 1] = GameSearchResult({
-                    index: i,
-                    metadata: id,
-                    timestamp: timestamp,
-                    rootClaim: rootClaim,
-                    extraData: extraData
+                    index: i, metadata: id, timestamp: timestamp, rootClaim: rootClaim, extraData: extraData
                 });
                 if (games_.length >= _n) {
                     break;

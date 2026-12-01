@@ -51,19 +51,19 @@ library GlobalProposal {
         }
 
         /*
-     * return
-     *   keccak256(
-     *     abi.encode(
-     *       TYPE_HASH,
-     *       _proposal.nonce,
-     *       _proposal.expiryTimestamp,
-     *       _targetsHash,
-     *       _valuesHash,
-     *       _calldatasHash,
-     *       _gasAmountsHash
-     *     )
-     *   );
-     */
+         * return
+         *   keccak256(
+         *     abi.encode(
+         *       TYPE_HASH,
+         *       _proposal.nonce,
+         *       _proposal.expiryTimestamp,
+         *       _targetsHash,
+         *       _valuesHash,
+         *       _calldatasHash,
+         *       _gasAmountsHash
+         *     )
+         *   );
+         */
         assembly {
             let ptr := mload(0x40)
             mstore(ptr, TYPE_HASH)

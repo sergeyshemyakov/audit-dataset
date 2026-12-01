@@ -4,11 +4,9 @@ pragma solidity ^0.8.16;
 
 /// @title The interface for the ERC1155 cross chain gateway in layer 1.
 interface IL1ERC1155Gateway {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when the ERC1155 NFT is transfered to recipient in layer 1.
     /// @param _l1Token The address of ERC1155 NFT in layer 1.
@@ -88,11 +86,9 @@ interface IL1ERC1155Gateway {
     /// @param amounts The list of amount of token refunded.
     event BatchRefundERC1155(address indexed token, address indexed recipient, uint256[] tokenIds, uint256[] amounts);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice Deposit some ERC1155 NFT to caller's account on layer 2.
     /// @param _token The address of ERC1155 NFT in layer 1.

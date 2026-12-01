@@ -18,11 +18,9 @@ import {IL1GatewayRouter} from "./IL1GatewayRouter.sol";
 contract L1GatewayRouter is OwnableUpgradeable, IL1GatewayRouter {
     using SafeERC20Upgradeable for IERC20Upgradeable;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The address of L1ETHGateway.
     address public ethGateway;
@@ -37,11 +35,10 @@ contract L1GatewayRouter is OwnableUpgradeable, IL1GatewayRouter {
     /// @notice The address of gateway in current execution context.
     address public gatewayInContext;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier onlyNotInContext() {
         require(gatewayInContext == address(0), "Only not in context");
         _;
@@ -52,11 +49,10 @@ contract L1GatewayRouter is OwnableUpgradeable, IL1GatewayRouter {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -80,11 +76,9 @@ contract L1GatewayRouter is OwnableUpgradeable, IL1GatewayRouter {
         }
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function getL2ERC20Address(address _l1Address) external view override returns (address) {
@@ -105,11 +99,9 @@ contract L1GatewayRouter is OwnableUpgradeable, IL1GatewayRouter {
         return _gateway;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1GatewayRouter
     /// @dev All the gateways should have reentrancy guard to prevent potential attack though this function.
@@ -121,11 +113,9 @@ contract L1GatewayRouter is OwnableUpgradeable, IL1GatewayRouter {
         return _amount;
     }
 
-    /**
-     *
+    /*************************************************
      * Public Mutating Functions from L1ERC20Gateway *
-     *
-     */
+     *************************************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function depositERC20(address _token, uint256 _amount, uint256 _gasLimit) external payable override {
@@ -169,11 +159,9 @@ contract L1GatewayRouter is OwnableUpgradeable, IL1GatewayRouter {
         revert("should never be called");
     }
 
-    /**
-     *
+    /***********************************************
      * Public Mutating Functions from L1ETHGateway *
-     *
-     */
+     ***********************************************/
 
     /// @inheritdoc IL1ETHGateway
     function depositETH(uint256 _amount, uint256 _gasLimit) external payable override {
@@ -206,11 +194,9 @@ contract L1GatewayRouter is OwnableUpgradeable, IL1GatewayRouter {
         revert("should never be called");
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @inheritdoc IL1GatewayRouter
     function setETHGateway(address _newEthGateway) external onlyOwner {

@@ -7,7 +7,6 @@ import "../common/CalledByVm.sol";
 import "../common/FixidityLib.sol";
 import "../common/Freezable.sol";
 import "../common/Initializable.sol";
-
 import "../common/UsingPrecompiles.sol";
 import "../common/UsingRegistry.sol";
 import "../common/interfaces/ICeloVersionedContract.sol";
@@ -341,9 +340,8 @@ contract EpochRewards is
         FixidityLib.Fraction memory remainingToTargetRatio =
             FixidityLib.newFixed(remainingSupply).divide(FixidityLib.newFixed(targetRemainingSupply));
         if (remainingToTargetRatio.gt(FixidityLib.fixed1())) {
-            FixidityLib.Fraction memory delta = remainingToTargetRatio.subtract(FixidityLib.fixed1()).multiply(
-                rewardsMultiplierParams.adjustmentFactors.underspend
-            );
+            FixidityLib.Fraction memory delta = remainingToTargetRatio.subtract(FixidityLib.fixed1())
+                .multiply(rewardsMultiplierParams.adjustmentFactors.underspend);
             FixidityLib.Fraction memory multiplier = FixidityLib.fixed1().add(delta);
             if (multiplier.lt(rewardsMultiplierParams.max)) {
                 return multiplier;
@@ -351,9 +349,8 @@ contract EpochRewards is
                 return rewardsMultiplierParams.max;
             }
         } else if (remainingToTargetRatio.lt(FixidityLib.fixed1())) {
-            FixidityLib.Fraction memory delta = FixidityLib.fixed1().subtract(remainingToTargetRatio).multiply(
-                rewardsMultiplierParams.adjustmentFactors.overspend
-            );
+            FixidityLib.Fraction memory delta = FixidityLib.fixed1().subtract(remainingToTargetRatio)
+                .multiply(rewardsMultiplierParams.adjustmentFactors.overspend);
             if (delta.lt(FixidityLib.fixed1())) {
                 return FixidityLib.fixed1().subtract(delta);
             } else {
@@ -391,9 +388,9 @@ contract EpochRewards is
         uint256 targetTotalEpochPaymentsInGold = getTargetTotalEpochPaymentsInGold();
         uint256 targetGoldSupplyIncrease = targetEpochRewards.add(targetTotalEpochPaymentsInGold);
         // increase /= (1 - fraction) st the final community reward is fraction * increase
-        targetGoldSupplyIncrease = FixidityLib.newFixed(targetGoldSupplyIncrease).divide(
-            FixidityLib.newFixed(1).subtract(communityRewardFraction).subtract(carbonOffsettingFraction)
-        ).fromFixed();
+        targetGoldSupplyIncrease = FixidityLib.newFixed(targetGoldSupplyIncrease)
+            .divide(FixidityLib.newFixed(1).subtract(communityRewardFraction).subtract(carbonOffsettingFraction))
+            .fromFixed();
         return targetGoldSupplyIncrease;
     }
 
@@ -491,9 +488,8 @@ contract EpochRewards is
             FixidityLib.newFixed(targetVoterReward).multiply(rewardsMultiplier).fromFixed(),
             FixidityLib.newFixed(targetGoldSupplyIncrease).multiply(communityRewardFraction).multiply(rewardsMultiplier)
                 .fromFixed(),
-            FixidityLib.newFixed(targetGoldSupplyIncrease).multiply(carbonOffsettingFraction).multiply(
-                rewardsMultiplier
-            ).fromFixed()
+            FixidityLib.newFixed(targetGoldSupplyIncrease).multiply(carbonOffsettingFraction)
+                .multiply(rewardsMultiplier).fromFixed()
         );
     }
 }

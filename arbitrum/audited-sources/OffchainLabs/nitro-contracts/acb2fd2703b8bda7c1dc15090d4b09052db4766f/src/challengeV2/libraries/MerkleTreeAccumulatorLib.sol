@@ -366,10 +366,7 @@ library MerkleTreeAccumulatorLib {
     /// @param leaf     The leaf preimage to prove inclusion - will be hashed in here before checking inclusion
     /// @param index    The index of the leaf in the tree
     /// @param proof    The path from the leaf to the root
-    function verifyInclusionProof(bytes32 rootHash, bytes32 leaf, uint256 index, bytes32[] memory proof)
-        internal
-        pure
-    {
+    function verifyInclusionProof(bytes32 rootHash, bytes32 leaf, uint256 index, bytes32[] memory proof) internal pure {
         bytes32 calculatedRoot = MerkleLib.calculateRoot(proof, index, keccak256(abi.encodePacked(leaf)));
         require(rootHash == calculatedRoot, "Invalid inclusion proof");
     }

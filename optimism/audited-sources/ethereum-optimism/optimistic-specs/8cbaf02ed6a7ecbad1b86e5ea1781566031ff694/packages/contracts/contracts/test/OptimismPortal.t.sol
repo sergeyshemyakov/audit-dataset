@@ -184,10 +184,7 @@ contract OptimismPortal_Test is CommonTest {
 
     function test_cannotVerifyRecentWithdrawal() external {
         WithdrawalVerifier.OutputRootProof memory outputRootProof = WithdrawalVerifier.OutputRootProof({
-            version: bytes32(0),
-            stateRoot: bytes32(0),
-            withdrawerStorageRoot: bytes32(0),
-            latestBlockhash: bytes32(0)
+            version: bytes32(0), stateRoot: bytes32(0), withdrawerStorageRoot: bytes32(0), latestBlockhash: bytes32(0)
         });
 
         vm.expectRevert("Proposal is not yet finalized.");
@@ -196,10 +193,7 @@ contract OptimismPortal_Test is CommonTest {
 
     function test_invalidWithdrawalProof() external {
         WithdrawalVerifier.OutputRootProof memory outputRootProof = WithdrawalVerifier.OutputRootProof({
-            version: bytes32(0),
-            stateRoot: bytes32(0),
-            withdrawerStorageRoot: bytes32(0),
-            latestBlockhash: bytes32(0)
+            version: bytes32(0), stateRoot: bytes32(0), withdrawerStorageRoot: bytes32(0), latestBlockhash: bytes32(0)
         });
 
         vm.warp(oracle.nextTimestamp() + op.FINALIZATION_PERIOD());

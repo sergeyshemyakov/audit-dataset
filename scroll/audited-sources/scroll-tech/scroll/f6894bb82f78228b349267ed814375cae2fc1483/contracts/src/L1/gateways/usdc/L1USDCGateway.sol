@@ -18,11 +18,9 @@ import {L1ERC20Gateway} from "../L1ERC20Gateway.sol";
 /// @notice The `L1USDCGateway` contract is used to deposit `USDC` token in layer 1 and
 /// finalize withdraw `USDC` from layer 2, before USDC become native in layer 2.
 contract L1USDCGateway is L1ERC20Gateway, IUSDCBurnableSourceBridge {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of L1 USDC address.
     // solhint-disable-next-line var-name-mixedcase
@@ -31,11 +29,9 @@ contract L1USDCGateway is L1ERC20Gateway, IUSDCBurnableSourceBridge {
     /// @notice The address of L2 USDC address.
     address public immutable l2USDC;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The address of caller from Circle.
     address public circleCaller;
@@ -52,11 +48,10 @@ contract L1USDCGateway is L1ERC20Gateway, IUSDCBurnableSourceBridge {
     /// @dev Only deposited USDC will count. Accidentally transferred USDC will be ignored.
     uint256 public totalBridgedUSDC;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _l1USDC, address _l2USDC) {
         _disableInitializers();
 
@@ -73,22 +68,18 @@ contract L1USDCGateway is L1ERC20Gateway, IUSDCBurnableSourceBridge {
         ScrollGatewayBase._initialize(_counterpart, _router, _messenger);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function getL2ERC20Address(address) public view override returns (address) {
         return l2USDC;
     }
 
-    /**
-     *
+    /*******************************
      * Public Restricted Functions *
-     *
-     */
+     *******************************/
 
     /// @inheritdoc IUSDCBurnableSourceBridge
     function burnAllLockedUSDC() external override {
@@ -119,11 +110,9 @@ contract L1USDCGateway is L1ERC20Gateway, IUSDCBurnableSourceBridge {
         withdrawPaused = _paused;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L1ERC20Gateway
     function _beforeFinalizeWithdrawERC20(

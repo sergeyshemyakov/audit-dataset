@@ -3,19 +3,16 @@ pragma solidity 0.8.15;
 
 // Contracts
 import {OwnableUpgradeable} from "lib/openzeppelin-contracts-upgradeable/contracts/access/OwnableUpgradeable.sol";
-
 import {ProxyAdminOwnedBase} from "src/universal/ProxyAdminOwnedBase.sol";
 import {ReinitializableBase} from "src/universal/ReinitializableBase.sol";
 
 // Libraries
 import {LibClone} from "lib/solady/src/utils/LibClone.sol";
-
 import {GameAlreadyExists, IncorrectBondAmount, NoImplementation} from "src/libraries/bridge/Errors.sol";
 import {Claim, GameId, LibGameId, Timestamp} from "src/libraries/bridge/LibUDT.sol";
 import {GameType, Hash} from "src/libraries/bridge/Types.sol";
 
 // Interfaces
-
 import {IDisputeGame} from "interfaces/L1/proofs/IDisputeGame.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 
@@ -224,9 +221,10 @@ contract DisputeGameFactory is ProxyAdminOwnedBase, ReinitializableBase, Ownable
             // │ [84, 84 + n)         │ Extra data (opaque)                 │
             // └──────────────────────┴─────────────────────────────────────┘
             proxy_ = IDisputeGame(
-                address(impl).cloneDeterministic(
-                    abi.encodePacked(msg.sender, _rootClaim, parentHash, _extraData), Hash.unwrap(uuid)
-                )
+                address(impl)
+                    .cloneDeterministic(
+                        abi.encodePacked(msg.sender, _rootClaim, parentHash, _extraData), Hash.unwrap(uuid)
+                    )
             );
         } else {
             // Clone the implementation contract and initialize it with the given parameters.
@@ -243,10 +241,11 @@ contract DisputeGameFactory is ProxyAdminOwnedBase, ReinitializableBase, Ownable
             // │ [88 + n, 88 + n + m) │ Implementation args (opaque)        │
             // └──────────────────────┴─────────────────────────────────────┘
             proxy_ = IDisputeGame(
-                address(impl).cloneDeterministic(
-                    abi.encodePacked(msg.sender, _rootClaim, parentHash, _gameType, _extraData, implArgs),
-                    Hash.unwrap(uuid)
-                )
+                address(impl)
+                    .cloneDeterministic(
+                        abi.encodePacked(msg.sender, _rootClaim, parentHash, _gameType, _extraData, implArgs),
+                        Hash.unwrap(uuid)
+                    )
             );
         }
     }
@@ -304,11 +303,7 @@ contract DisputeGameFactory is ProxyAdminOwnedBase, ReinitializableBase, Ownable
                 bytes memory extraData = IDisputeGame(proxy).extraData();
                 Claim rootClaim = IDisputeGame(proxy).rootClaim();
                 games_[games_.length - 1] = GameSearchResult({
-                    index: i,
-                    metadata: id,
-                    timestamp: timestamp,
-                    rootClaim: rootClaim,
-                    extraData: extraData
+                    index: i, metadata: id, timestamp: timestamp, rootClaim: rootClaim, extraData: extraData
                 });
                 if (games_.length >= _n) {
                     break;

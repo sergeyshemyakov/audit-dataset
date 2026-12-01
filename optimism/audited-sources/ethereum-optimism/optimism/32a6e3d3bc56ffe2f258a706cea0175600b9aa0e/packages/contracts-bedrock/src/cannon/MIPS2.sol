@@ -2,15 +2,15 @@
 pragma solidity 0.8.15;
 
 import {IPreimageOracle} from "./interfaces/IPreimageOracle.sol";
-
 import {
-    InvalidMemoryProof, InvalidRMWInstruction, InvalidSecondMemoryProof
+    InvalidMemoryProof,
+    InvalidRMWInstruction,
+    InvalidSecondMemoryProof
 } from "src/cannon/libraries/CannonErrors.sol";
 import {MIPSInstructions as ins} from "src/cannon/libraries/MIPSInstructions.sol";
 import {MIPSMemory} from "src/cannon/libraries/MIPSMemory.sol";
 import {MIPSState as st} from "src/cannon/libraries/MIPSState.sol";
 import {MIPSSyscalls as sys} from "src/cannon/libraries/MIPSSyscalls.sol";
-
 import {VMStatuses} from "src/dispute/lib/Types.sol";
 import {ISemver} from "src/universal/interfaces/ISemver.sol";
 
@@ -484,11 +484,9 @@ contract MIPS2 is ISemver {
                     }
                     uint32 effAddr = a1 & 0xFFffFFfc;
                     // First verify the effAddr path
-                    if (
-                        !MIPSMemory.isValidProof(
+                    if (!MIPSMemory.isValidProof(
                             state.memRoot, effAddr, MIPSMemory.memoryProofOffset(MEM_PROOF_OFFSET, 1)
-                        )
-                    ) {
+                        )) {
                         revert InvalidMemoryProof();
                     }
                     // Recompute the new root after updating effAddr
@@ -496,11 +494,9 @@ contract MIPS2 is ISemver {
                         MIPSMemory.writeMem(effAddr, MIPSMemory.memoryProofOffset(MEM_PROOF_OFFSET, 1), secs);
                     handleMemoryUpdate(state, effAddr);
                     // Verify the second memory proof against the newly computed root
-                    if (
-                        !MIPSMemory.isValidProof(
+                    if (!MIPSMemory.isValidProof(
                             state.memRoot, effAddr + 4, MIPSMemory.memoryProofOffset(MEM_PROOF_OFFSET, 2)
-                        )
-                    ) {
+                        )) {
                         revert InvalidSecondMemoryProof();
                     }
                     state.memRoot =

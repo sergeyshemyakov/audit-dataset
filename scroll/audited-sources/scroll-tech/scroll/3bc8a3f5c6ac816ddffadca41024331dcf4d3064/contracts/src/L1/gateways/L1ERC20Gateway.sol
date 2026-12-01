@@ -7,11 +7,9 @@ import {IL1ERC20Gateway} from "./IL1ERC20Gateway.sol";
 // solhint-disable no-empty-blocks
 
 abstract contract L1ERC20Gateway is IL1ERC20Gateway {
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function depositERC20(address _token, uint256 _amount, uint256 _gasLimit) external payable override {
@@ -32,11 +30,9 @@ abstract contract L1ERC20Gateway is IL1ERC20Gateway {
         _deposit(_token, _to, _amount, _data, _gasLimit);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to do all the deposit operations.
     ///

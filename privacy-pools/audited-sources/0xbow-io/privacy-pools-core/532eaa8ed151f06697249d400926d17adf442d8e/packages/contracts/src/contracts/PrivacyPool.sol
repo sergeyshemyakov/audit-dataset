@@ -80,7 +80,7 @@ abstract contract PrivacyPool is State, IPrivacyPool {
     {}
 
     /*///////////////////////////////////////////////////////////////
-                             USER METHODS 
+                               USER METHODS
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPrivacyPool
@@ -168,7 +168,7 @@ abstract contract PrivacyPool is State, IPrivacyPool {
     }
 
     /*///////////////////////////////////////////////////////////////
-                             WIND DOWN
+                               WIND DOWN
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPrivacyPool
@@ -185,7 +185,7 @@ abstract contract PrivacyPool is State, IPrivacyPool {
     }
 
     /*///////////////////////////////////////////////////////////////
-                          ASSET OVERRIDES
+                            ASSET OVERRIDES
     //////////////////////////////////////////////////////////////*/
 
     /**

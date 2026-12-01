@@ -7,6 +7,7 @@ pragma solidity ^0.8.9;
  * @notice See the Dankrad's excellent article for an intro to Proofs of Custody:
  * https://dankradfeist.de/ethereum/2021/09/30/proofs-of-custody.html.
  */
+
 interface IEphemeralKeyRegistry {
     /**
      * @notice Used by operator to post their first ephemeral key hash via BLSRegistry (on registration).

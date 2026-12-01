@@ -195,3 +195,4 @@ interface IEntryPoint is IStakeManager {
 
     error ExecutionResult(uint256 preOpGas, uint256 paid, uint64 validAfter, uint64 validBefore);
 }
+

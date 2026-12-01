@@ -8,7 +8,6 @@ import {PermissionsManager} from "../security/access/PermissionsManager.sol";
 import {IPlonkVerifier} from "../verifiers/interfaces/IPlonkVerifier.sol";
 import {ZkEvmV2} from "./ZkEvmV2.sol";
 import {IProvideShnarf} from "./dataAvailability/interfaces/IProvideShnarf.sol";
-
 import {IAcceptForcedTransactions} from "./forcedTransactions/interfaces/IAcceptForcedTransactions.sol";
 import {IAddressFilter} from "./forcedTransactions/interfaces/IAddressFilter.sol";
 import {ILineaRollupBase} from "./interfaces/ILineaRollupBase.sol";
@@ -213,7 +212,8 @@ abstract contract LineaRollupBase is
             uint256 forcedTransactionFeeAmount
         )
     {
-        uint256 previousForcedTransactionNumber = nextForcedTransactionNumber - 1;
+        uint256 previousForcedTransactionNumber =
+            nextForcedTransactionNumber - 1;
         unchecked {
             finalizedState = currentFinalizedState;
             previousForcedTransactionRollingHash = forcedTransactionRollingHashes[previousForcedTransactionNumber];
@@ -424,21 +424,21 @@ abstract contract LineaRollupBase is
         /// @dev Post upgrade the most common case will be the 5 fields post first finalization.
         if (
             FinalizedStateHashing._computeLastFinalizedState(
-                _finalizationData.lastFinalizedL1RollingHashMessageNumber,
-                _finalizationData.lastFinalizedL1RollingHash,
-                _finalizationData.lastFinalizedForcedTransactionNumber,
-                _finalizationData.lastFinalizedForcedTransactionRollingHash,
-                _finalizationData.lastFinalizedTimestamp
-            ) != lastFinalizedState
+                    _finalizationData.lastFinalizedL1RollingHashMessageNumber,
+                    _finalizationData.lastFinalizedL1RollingHash,
+                    _finalizationData.lastFinalizedForcedTransactionNumber,
+                    _finalizationData.lastFinalizedForcedTransactionRollingHash,
+                    _finalizationData.lastFinalizedTimestamp
+                ) != lastFinalizedState
         ) {
             /// @dev This is temporary and will be removed in the next upgrade and exists here for an initial zero-downtime migration.
             /// @dev Note: if this clause fails after first finalization post upgrade, the 5 fields are actually what is expected in the lastFinalizedState.
             if (
                 FinalizedStateHashing._computeLastFinalizedState(
-                    _finalizationData.lastFinalizedL1RollingHashMessageNumber,
-                    _finalizationData.lastFinalizedL1RollingHash,
-                    _finalizationData.lastFinalizedTimestamp
-                ) != lastFinalizedState
+                        _finalizationData.lastFinalizedL1RollingHashMessageNumber,
+                        _finalizationData.lastFinalizedL1RollingHash,
+                        _finalizationData.lastFinalizedTimestamp
+                    ) != lastFinalizedState
             ) {
                 revert FinalizationStateIncorrect(
                     lastFinalizedState,
@@ -684,6 +684,7 @@ abstract contract LineaRollupBase is
              * The second memory pointer and free pointer are offset by 0x20 to temporarily hash the array outside the scope of working memory,
              * as we need the space left for the array hash to be stored at 0x1e0.
              */
+
             let mPtrMerkleRoot := add(mPtr, 0x200)
             let merkleRootsLengthLocation := add(_finalizationData, calldataload(add(_finalizationData, 0x220)))
             let merkleRootsLen := calldataload(merkleRootsLengthLocation)

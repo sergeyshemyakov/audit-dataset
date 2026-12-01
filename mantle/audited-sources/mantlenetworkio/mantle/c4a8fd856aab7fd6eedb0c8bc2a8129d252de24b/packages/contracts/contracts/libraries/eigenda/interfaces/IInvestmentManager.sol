@@ -42,9 +42,7 @@ interface IInvestmentManager {
      * @dev The `msg.sender` must have previously approved this contract to transfer at least `amount` of `token` on their behalf.
      * @dev Cannot be called by an address that is 'frozen' (this function will revert if the `msg.sender` is frozen).
      */
-    function depositIntoStrategy(IInvestmentStrategy strategy, IERC20 token, uint256 amount)
-        external
-        returns (uint256);
+    function depositIntoStrategy(IInvestmentStrategy strategy, IERC20 token, uint256 amount) external returns (uint256);
 
     /**
      * @notice Deposits `amount` of beaconchain ETH into this contract on behalf of `staker`

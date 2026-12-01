@@ -179,7 +179,7 @@ contract EIP4337Manager is IAccount, GnosisSafeStorage, Executor {
             address module = modules[i];
             try EIP4337Fallback(module).eip4337manager() returns (address _manager) {
                 return (prev, _manager);
-            }
+            } 
                 // solhint-disable-next-line no-empty-blocks
                 catch {}
             prev = module;

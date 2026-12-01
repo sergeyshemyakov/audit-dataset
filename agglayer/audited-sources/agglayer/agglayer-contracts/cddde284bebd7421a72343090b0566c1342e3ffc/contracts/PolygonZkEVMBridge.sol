@@ -6,7 +6,6 @@ import "./interfaces/IBasePolygonZkEVMGlobalExitRoot.sol";
 import "./interfaces/IBridgeMessageReceiver.sol";
 import "./interfaces/IPolygonZkEVMBridge.sol";
 import "./lib/DepositContract.sol";
-
 import "./lib/EmergencyManager.sol";
 import "./lib/GlobalExitRootLib.sol";
 import "./lib/TokenWrapped.sol";
@@ -520,8 +519,7 @@ contract PolygonZkEVMBridge is DepositContract, EmergencyManager, IPolygonZkEVMB
             // Verify merkle proof using mainnet exit root
             claimRoot = mainnetExitRoot;
         }
-        if (
-            !verifyMerkleProof(
+        if (!verifyMerkleProof(
                 getLeafValue(
                     leafType,
                     originNetwork,
@@ -534,8 +532,7 @@ contract PolygonZkEVMBridge is DepositContract, EmergencyManager, IPolygonZkEVMB
                 smtProof,
                 index,
                 claimRoot
-            )
-        ) {
+            )) {
             revert InvalidSmtProof();
         }
     }
@@ -644,9 +641,8 @@ contract PolygonZkEVMBridge is DepositContract, EmergencyManager, IPolygonZkEVMB
             // the following transferFrom should be fail. This prevents DoS attacks from using a signature
             // before the smartcontract call
             /* solhint-disable avoid-low-level-calls */
-            address(token).call(
-                abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s)
-            );
+            address(token)
+                .call(abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s));
         }
     }
 

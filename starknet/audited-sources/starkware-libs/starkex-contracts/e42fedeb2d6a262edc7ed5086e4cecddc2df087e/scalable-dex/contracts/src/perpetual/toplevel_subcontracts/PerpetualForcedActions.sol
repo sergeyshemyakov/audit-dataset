@@ -7,7 +7,6 @@ import "../../components/MainGovernance.sol";
 import "../../interfaces/SubContractor.sol";
 import "../interactions/ForcedTradeActionState.sol";
 import "../interactions/ForcedTrades.sol";
-
 import "../interactions/ForcedWithdrawalActionState.sol";
 import "../interactions/ForcedWithdrawals.sol";
 
@@ -21,7 +20,12 @@ contract PerpetualForcedActions is
     ForcedWithdrawals,
     ForcedWithdrawalActionState
 {
-    function initialize(bytes calldata /* data */ ) external override {
+    function initialize(
+        bytes calldata /* data */
+    )
+        external
+        override
+    {
         revert("NOT_IMPLEMENTED");
     }
 

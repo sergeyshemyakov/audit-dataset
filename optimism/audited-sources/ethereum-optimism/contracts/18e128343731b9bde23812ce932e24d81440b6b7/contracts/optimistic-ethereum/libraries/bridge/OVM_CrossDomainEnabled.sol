@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: MIT
 pragma solidity >0.5.0 <0.8.0;
 /* Interface Imports */
-
 import {iAbs_BaseCrossDomainMessenger} from "../../iOVM/bridge/messaging/iAbs_BaseCrossDomainMessenger.sol";
 
 /**
@@ -15,20 +14,16 @@ contract OVM_CrossDomainEnabled {
     // Messenger contract used to send and recieve messages from the other domain.
     address public messenger;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
     constructor(address _messenger) {
         messenger = _messenger;
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /**
      * @notice Enforces that the modified function is only callable by a specific cross-domain account.
@@ -45,11 +40,9 @@ contract OVM_CrossDomainEnabled {
         _;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Gets the messenger, usually from storage.  This function is exposed in case a child contract needs to override.

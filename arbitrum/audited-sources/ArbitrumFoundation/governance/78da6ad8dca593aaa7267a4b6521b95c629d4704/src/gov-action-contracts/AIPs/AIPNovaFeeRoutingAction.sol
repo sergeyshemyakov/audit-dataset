@@ -74,12 +74,13 @@ contract AIPNovaFeeRoutingAction {
         newL1SurplusRecipients[0] = novaToL1Router;
 
         // preserve current weights, update recipients
-        IRewardDistributor(novaL1SurplusFeeDistr).distributeAndUpdateRecipients({
-            currentRecipients: currentNovaL1SurplusRecipients,
-            currentWeights: currentNovaL1SurplusWeights,
-            newRecipients: newL1SurplusRecipients,
-            newWeights: currentNovaL1SurplusWeights
-        });
+        IRewardDistributor(novaL1SurplusFeeDistr)
+            .distributeAndUpdateRecipients({
+                currentRecipients: currentNovaL1SurplusRecipients,
+                currentWeights: currentNovaL1SurplusWeights,
+                newRecipients: newL1SurplusRecipients,
+                newWeights: currentNovaL1SurplusWeights
+            });
 
         // L2 surplus: replace only recipient (timelock alias) with the router
         address[] memory currentNovaL2SurplusRecipients = new address[](1);
@@ -92,12 +93,13 @@ contract AIPNovaFeeRoutingAction {
         newL2SurplusRecipients[0] = novaToL1Router;
 
         // preserve current weights, update recipients
-        IRewardDistributor(novaL2SurplusFeeDistr).distributeAndUpdateRecipients({
-            currentRecipients: currentNovaL2SurplusRecipients,
-            currentWeights: novaL2SurplusWeights,
-            newRecipients: newL2SurplusRecipients,
-            newWeights: novaL2SurplusWeights
-        });
+        IRewardDistributor(novaL2SurplusFeeDistr)
+            .distributeAndUpdateRecipients({
+                currentRecipients: currentNovaL2SurplusRecipients,
+                currentWeights: novaL2SurplusWeights,
+                newRecipients: newL2SurplusRecipients,
+                newWeights: novaL2SurplusWeights
+            });
 
         // L2 base: replace first recipient (timelock alias) with router; keep other recipients the same.
         address[] memory currentNovaL2BaseRecipients = new address[](7);
@@ -125,12 +127,13 @@ contract AIPNovaFeeRoutingAction {
         currentNovaL2BaseWeights[6] = novaL2BaseWeight6;
 
         // preserve current weights, update recipients
-        IRewardDistributor(novaL2BaseFeeDistr).distributeAndUpdateRecipients({
-            currentRecipients: currentNovaL2BaseRecipients,
-            currentWeights: currentNovaL2BaseWeights,
-            newRecipients: newNovaL2BaseRecipients,
-            newWeights: currentNovaL2BaseWeights
-        });
+        IRewardDistributor(novaL2BaseFeeDistr)
+            .distributeAndUpdateRecipients({
+                currentRecipients: currentNovaL2BaseRecipients,
+                currentWeights: currentNovaL2BaseWeights,
+                newRecipients: newNovaL2BaseRecipients,
+                newWeights: currentNovaL2BaseWeights
+            });
     }
 
     function _fundDistributor(address recipient) internal {

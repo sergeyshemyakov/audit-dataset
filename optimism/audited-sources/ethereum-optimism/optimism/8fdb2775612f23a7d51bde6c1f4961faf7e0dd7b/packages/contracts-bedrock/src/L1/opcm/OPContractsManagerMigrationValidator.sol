@@ -3,19 +3,16 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {LibString} from "@solady/utils/LibString.sol";
-
 import {LibGameArgs} from "src/dispute/lib/LibGameArgs.sol";
 import {Claim, GameType, GameTypes, Proposal} from "src/dispute/lib/Types.sol";
 import {Features} from "src/libraries/Features.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IOPContractsManagerStandardValidator} from "interfaces/L1/IOPContractsManagerStandardValidator.sol";
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IOPContractsManagerMigrationValidator} from "interfaces/L1/opcm/IOPContractsManagerMigrationValidator.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IBigStepper} from "interfaces/dispute/IBigStepper.sol";
@@ -25,7 +22,6 @@ import {IFaultDisputeGame} from "interfaces/dispute/IFaultDisputeGame.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
 import {IProxyAdminOwnedBase} from "interfaces/universal/IProxyAdminOwnedBase.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
-
 import {
     DisputeGameConfig,
     DisputeGameImplementation,
@@ -84,7 +80,9 @@ contract OPContractsManagerMigrationValidator {
         return validateMigrationWithOverrides(
             _input,
             _allowFailure,
-            IOPContractsManagerStandardValidator.ValidationOverrides({l1PAOMultisig: address(0), challenger: address(0)}),
+            IOPContractsManagerStandardValidator.ValidationOverrides({
+                l1PAOMultisig: address(0), challenger: address(0)
+            }),
             _impls,
             _cfg
         );
@@ -207,13 +205,15 @@ contract OPContractsManagerMigrationValidator {
         view
         returns (string memory)
     {
-        _errors =
-            internalRequire(address(_dgf.gameImpls(GameTypes.SUPER_PERMISSIONED)) != address(0), "MIG-DGF-10", _errors);
+        _errors = internalRequire(
+            address(_dgf.gameImpls(GameTypes.SUPER_PERMISSIONED)) != address(0), "MIG-DGF-10", _errors
+        );
         _errors =
             internalRequire(address(_dgf.gameImpls(GameTypes.SUPER_CANNON_KONA)) != address(0), "MIG-DGF-20", _errors);
         _errors = internalRequire(address(_dgf.gameImpls(GameTypes.CANNON)) == address(0), "MIG-DGF-30", _errors);
-        _errors =
-            internalRequire(address(_dgf.gameImpls(GameTypes.PERMISSIONED_CANNON)) == address(0), "MIG-DGF-40", _errors);
+        _errors = internalRequire(
+            address(_dgf.gameImpls(GameTypes.PERMISSIONED_CANNON)) == address(0), "MIG-DGF-40", _errors
+        );
         _errors = internalRequire(address(_dgf.gameImpls(GameTypes.CANNON_KONA)) == address(0), "MIG-DGF-50", _errors);
         _errors = internalRequire(address(_dgf.gameImpls(GameTypes.SUPER_CANNON)) == address(0), "MIG-DGF-60", _errors);
         return _errors;
@@ -317,24 +317,24 @@ contract OPContractsManagerMigrationValidator {
         LibGameArgs.SuperPermissionedGameArgs memory _gameArgs,
         IOPContractsManagerMigrationValidator.SharedImplementations memory _impls
     ) private view returns (string memory) {
-        return _impls.standardValidatorUtils.assertValidSuperPermissionedDisputeGame(
-            SuperPermissionedDisputeGameValidationArgs({
-                errors: _errors,
-                sysCfg: _p.sysCfg,
-                game: SuperPermissionedDisputeGameImplementation({
-                    gameAddress: _gameImplAddr,
-                    asr: IAnchorStateRegistry(_gameArgs.anchorStateRegistry),
-                    proposer: _gameArgs.proposer
+        return _impls.standardValidatorUtils
+            .assertValidSuperPermissionedDisputeGame(
+                SuperPermissionedDisputeGameValidationArgs({
+                    errors: _errors,
+                    sysCfg: _p.sysCfg,
+                    game: SuperPermissionedDisputeGameImplementation({
+                        gameAddress: _gameImplAddr,
+                        asr: IAnchorStateRegistry(_gameArgs.anchorStateRegistry),
+                        proposer: _gameArgs.proposer
+                    }),
+                    admin: _p.proxyAdmin,
+                    expectedProposer: _p.proposer,
+                    errorPrefix: _p.prefix
                 }),
-                admin: _p.proxyAdmin,
-                expectedProposer: _p.proposer,
-                errorPrefix: _p.prefix
-            }),
-            SuperPermissionedDisputeGameImpls({
-                expectedGameImpl: _p.expectedGameImpl,
-                anchorStateRegistryImpl: _impls.anchorStateRegistryImpl
-            })
-        );
+                SuperPermissionedDisputeGameImpls({
+                    expectedGameImpl: _p.expectedGameImpl, anchorStateRegistryImpl: _impls.anchorStateRegistryImpl
+                })
+            );
     }
 
     /// @notice Builds the struct payloads and calls `standardValidatorUtils.assertValidDisputeGame`.
@@ -346,25 +346,28 @@ contract OPContractsManagerMigrationValidator {
         IOPContractsManagerMigrationValidator.SharedImplementations memory _impls,
         IOPContractsManagerMigrationValidator.SharedConfig memory _cfg
     ) private view returns (string memory) {
-        return _impls.standardValidatorUtils.assertValidDisputeGame(
-            DisputeGameValidationArgs({
-                errors: _errors,
-                sysCfg: _p.sysCfg,
-                game: _readSharedSuperGameImpl(GameTypes.SUPER_CANNON_KONA, _gameImplAddr, _gameArgs),
-                absolutePrestate: _p.expectedPrestate,
-                l2ChainID: 0,
-                admin: _p.proxyAdmin,
-                gameType: GameTypes.SUPER_CANNON_KONA,
-                errorPrefix: _p.prefix
-            }),
-            DisputeGameImpls({
-                expectedGameImpl: _p.expectedGameImpl,
-                mipsImpl: _impls.mipsImpl,
-                delayedWETHImpl: _impls.delayedWETHImpl,
-                anchorStateRegistryImpl: _impls.anchorStateRegistryImpl
-            }),
-            DisputeGameConfig({l1PAOMultisig: _cfg.l1PAOMultisig, withdrawalDelaySeconds: _cfg.withdrawalDelaySeconds})
-        );
+        return _impls.standardValidatorUtils
+            .assertValidDisputeGame(
+                DisputeGameValidationArgs({
+                    errors: _errors,
+                    sysCfg: _p.sysCfg,
+                    game: _readSharedSuperGameImpl(GameTypes.SUPER_CANNON_KONA, _gameImplAddr, _gameArgs),
+                    absolutePrestate: _p.expectedPrestate,
+                    l2ChainID: 0,
+                    admin: _p.proxyAdmin,
+                    gameType: GameTypes.SUPER_CANNON_KONA,
+                    errorPrefix: _p.prefix
+                }),
+                DisputeGameImpls({
+                    expectedGameImpl: _p.expectedGameImpl,
+                    mipsImpl: _impls.mipsImpl,
+                    delayedWETHImpl: _impls.delayedWETHImpl,
+                    anchorStateRegistryImpl: _impls.anchorStateRegistryImpl
+                }),
+                DisputeGameConfig({
+                    l1PAOMultisig: _cfg.l1PAOMultisig, withdrawalDelaySeconds: _cfg.withdrawalDelaySeconds
+                })
+            );
     }
 
     /// @notice Reads the on-chain fields of a super game impl into a `DisputeGameImplementation`.
@@ -518,8 +521,9 @@ contract OPContractsManagerMigrationValidator {
         // nothing here.
         bool hasRetiredLockbox = address(legacyLockbox) != address(0) && legacyLockbox != _sharedLockbox;
         if (hasRetiredLockbox) {
-            _errors =
-                internalRequire(address(legacyLockbox).balance == 0, string.concat("MIG-CHAIN-", _idx, "-160"), _errors);
+            _errors = internalRequire(
+                address(legacyLockbox).balance == 0, string.concat("MIG-CHAIN-", _idx, "-160"), _errors
+            );
         }
         _errors = internalRequire(
             !_superchainConfig.paused(address(portal)), string.concat("MIG-CHAIN-", _idx, "-170"), _errors
@@ -544,8 +548,9 @@ contract OPContractsManagerMigrationValidator {
         IOPContractsManagerMigrationValidator.MigrationValidationInput memory _input,
         SharedContracts memory _shared
     ) internal view returns (string memory) {
-        _errors =
-            internalRequire(_shared.asr == address(_input.expectedShared.anchorStateRegistry), "MIG-SHARED-10", _errors);
+        _errors = internalRequire(
+            _shared.asr == address(_input.expectedShared.anchorStateRegistry), "MIG-SHARED-10", _errors
+        );
         _errors = internalRequire(
             address(_shared.lockbox) == address(_input.expectedShared.ethLockbox), "MIG-SHARED-20", _errors
         );

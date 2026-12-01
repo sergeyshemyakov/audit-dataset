@@ -27,7 +27,7 @@ abstract contract FallbackManager is SelfAuthorized, IFallbackManager {
 
             If the fallback method is triggered, the fallback handler appends the msg.sender address to the calldata and calls the fallback handler.
             A potential attacker could call a Safe with the 3 bytes signature of a withdraw function. Since 3 bytes do not create a valid signature,
-            the call would end in a fallback handler. Since it appends the msg.sender address to the calldata, the attacker could craft an address 
+            the call would end in a fallback handler. Since it appends the msg.sender address to the calldata, the attacker could craft an address
             where the first 3 bytes of the previous calldata + the first byte of the address make up a valid function signature. The subsequent call would result in unsanctioned access to Safe's internal protected methods.
             For some reason, solidity matches the first 4 bytes of the calldata to a function signature, regardless if more data follow these 4 bytes.
         */
@@ -68,7 +68,9 @@ abstract contract FallbackManager is SelfAuthorized, IFallbackManager {
 
             let handler := sload(FALLBACK_HANDLER_STORAGE_SLOT)
 
-            if iszero(handler) { return(0, 0) }
+            if iszero(handler) {
+                return(0, 0)
+            }
 
             let ptr := mload(0x40)
             calldatacopy(ptr, 0, calldatasize())
@@ -81,7 +83,9 @@ abstract contract FallbackManager is SelfAuthorized, IFallbackManager {
             let success := call(gas(), handler, 0, ptr, add(calldatasize(), 20), 0, 0)
 
             returndatacopy(ptr, 0, returndatasize())
-            if iszero(success) { revert(ptr, returndatasize()) }
+            if iszero(success) {
+                revert(ptr, returndatasize())
+            }
             return(ptr, returndatasize())
         }
         /* solhint-enable no-inline-assembly */

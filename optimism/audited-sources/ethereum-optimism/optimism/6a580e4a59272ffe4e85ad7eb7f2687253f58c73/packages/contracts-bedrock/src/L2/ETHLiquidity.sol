@@ -5,7 +5,6 @@ pragma solidity 0.8.15;
 import {SafeSend} from "src/universal/SafeSend.sol";
 
 // Libraries
-
 import {Predeploys} from "src/libraries/Predeploys.sol";
 import {Unauthorized} from "src/libraries/errors/CommonErrors.sol";
 

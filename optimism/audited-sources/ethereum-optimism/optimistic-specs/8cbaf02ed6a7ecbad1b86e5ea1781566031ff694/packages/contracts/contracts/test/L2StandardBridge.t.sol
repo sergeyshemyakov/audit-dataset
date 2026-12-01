@@ -86,3 +86,4 @@ contract L2StandardBridge_Test is Bridge_Initializer {
         L2Bridge.finalizeDeposit(address(L1Token), address(L2Token), alice, alice, 100, hex"");
     }
 }
+

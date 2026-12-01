@@ -4,12 +4,10 @@ pragma solidity ^0.8.9;
 // solhint-disable max-line-length
 
 /* Library Imports */
-
 import {CrossDomainHashing} from "../libraries/Lib_CrossDomainHashing.sol";
 import {Lib_DefaultValues} from "@eth-optimism/contracts/libraries/constants/Lib_DefaultValues.sol";
 
 /* External Imports */
-
 import {ExcessivelySafeCall} from "../libraries/ExcessivelySafeCall.sol";
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {PausableUpgradeable} from "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol";
@@ -22,29 +20,25 @@ import {ReentrancyGuardUpgradeable} from "@openzeppelin/contracts-upgradeable/se
  * @dev The CrossDomainMessenger contract delivers messages between two layers.
  */
 abstract contract CrossDomainMessenger is OwnableUpgradeable, PausableUpgradeable, ReentrancyGuardUpgradeable {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event SentMessage(address indexed target, address sender, bytes message, uint256 messageNonce, uint256 gasLimit);
 
     event RelayedMessage(bytes32 indexed msgHash);
 
     event FailedRelayedMessage(bytes32 indexed msgHash);
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
+
     uint16 public constant MESSAGE_VERSION = 1;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     // blockedMessages in old L1CrossDomainMessenger
     bytes32 internal REMOVED_VARIABLE_SPACER_1;
@@ -70,11 +64,9 @@ abstract contract CrossDomainMessenger is OwnableUpgradeable, PausableUpgradeabl
     /// @notice Blocked system addresses that cannot be called (for security reasons).
     mapping(address => bool) public blockedSystemAddresses;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Pause relaying.
@@ -136,8 +128,9 @@ abstract contract CrossDomainMessenger is OwnableUpgradeable, PausableUpgradeabl
         uint256 _minGasLimit,
         bytes calldata _message
     ) external payable nonReentrant whenNotPaused {
-        bytes32 versionedHash =
-            CrossDomainHashing.getVersionedHash(_nonce, _sender, _target, _value, _minGasLimit, _message);
+        bytes32 versionedHash = CrossDomainHashing.getVersionedHash(
+            _nonce, _sender, _target, _value, _minGasLimit, _message
+        );
 
         if (_isSystemMessageSender()) {
             // Should never happen.
@@ -170,11 +163,10 @@ abstract contract CrossDomainMessenger is OwnableUpgradeable, PausableUpgradeabl
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
+
     function _isSystemMessageSender() internal view virtual returns (bool);
 
     function _sendMessage(address _to, uint64 _gasLimit, uint256 _value, bytes memory _data) internal virtual;

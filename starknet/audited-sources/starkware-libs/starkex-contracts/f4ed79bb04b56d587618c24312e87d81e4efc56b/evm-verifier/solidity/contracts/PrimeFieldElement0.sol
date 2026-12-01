@@ -69,7 +69,9 @@ contract PrimeFieldElement0 {
             mstore(add(p, 0x80), exponent) // Exponent.
             mstore(add(p, 0xa0), modulus) // Modulus.
             // Call modexp precompile.
-            if iszero(staticcall(gas(), 0x05, p, 0xc0, p, 0x20)) { revert(0, 0) }
+            if iszero(staticcall(gas(), 0x05, p, 0xc0, p, 0x20)) {
+                revert(0, 0)
+            }
             res := mload(p)
         }
     }

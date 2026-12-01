@@ -2,20 +2,17 @@
 pragma solidity ^0.8.9;
 
 /* Interface Imports */
-
 import {IL2ERC20Bridge} from "./IL2ERC20Bridge.sol";
 import {IL1ERC20Bridge} from "@eth-optimism/contracts/L1/messaging/IL1ERC20Bridge.sol";
 import {IL1StandardBridge} from "@eth-optimism/contracts/L1/messaging/IL1StandardBridge.sol";
 
 /* Library Imports */
-
 import {Lib_BedrockPredeployAddresses} from "../../libraries/Lib_BedrockPredeployAddresses.sol";
 import {Lib_PredeployAddresses} from "@eth-optimism/contracts/libraries/constants/Lib_PredeployAddresses.sol";
 import {AddressAliasHelper} from "@eth-optimism/contracts/standards/AddressAliasHelper.sol";
 import {ERC165Checker} from "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol";
 
 /* Contract Imports */
-
 import {Withdrawer} from "../Withdrawer.sol";
 import {IL2StandardERC20} from "@eth-optimism/contracts/standards/IL2StandardERC20.sol";
 
@@ -29,18 +26,15 @@ import {IL2StandardERC20} from "@eth-optimism/contracts/standards/IL2StandardERC
  * bridge to release L1 funds.
  */
 contract L2StandardBridge is IL2ERC20Bridge {
-    /**
-     *
+    /********************************
      * External Contract References *
-     *
-     */
+     ********************************/
+
     address public l1TokenBridge;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _l1TokenBridge Address of the L1 bridge deployed to the main chain.
@@ -49,11 +43,9 @@ contract L2StandardBridge is IL2ERC20Bridge {
         l1TokenBridge = _l1TokenBridge;
     }
 
-    /**
-     *
+    /***************
      * Withdrawing *
-     *
-     */
+     ***************/
 
     /**
      * @inheritdoc IL2ERC20Bridge
@@ -111,11 +103,9 @@ contract L2StandardBridge is IL2ERC20Bridge {
         Withdrawer(Lib_BedrockPredeployAddresses.WITHDRAWER).initiateWithdrawal(l1TokenBridge, _l1Gas, message);
     }
 
-    /**
-     *
+    /************************************
      * Cross-chain Function: Depositing *
-     *
-     */
+     ************************************/
 
     /**
      * @inheritdoc IL2ERC20Bridge

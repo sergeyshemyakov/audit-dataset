@@ -1,5 +1,4 @@
 pragma solidity ^0.5.13;
-
 import "openzeppelin-solidity/contracts/ownership/Ownable.sol";
 
 import "./ExternalCall.sol";

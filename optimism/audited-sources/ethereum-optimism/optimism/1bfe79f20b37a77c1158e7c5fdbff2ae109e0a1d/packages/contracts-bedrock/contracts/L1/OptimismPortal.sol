@@ -5,7 +5,6 @@ import {Hashing} from "../libraries/Hashing.sol";
 import {SafeCall} from "../libraries/SafeCall.sol";
 import {Types} from "../libraries/Types.sol";
 import {SecureMerkleTrie} from "../libraries/trie/SecureMerkleTrie.sol";
-
 import {Semver} from "../universal/Semver.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
 import {L2OutputOracle} from "./L2OutputOracle.sol";
@@ -190,9 +189,7 @@ contract OptimismPortal is Initializable, ResourceMetering, Semver {
         // can be proved multiple times and thus overwrite a previously stored `ProvenWithdrawal`,
         // but this is safe due to the replay check in `finalizeWithdrawalTransaction`.
         provenWithdrawals[withdrawalHash] = ProvenWithdrawal({
-            outputRoot: outputRoot,
-            timestamp: uint128(block.timestamp),
-            l2BlockNumber: uint128(_l2BlockNumber)
+            outputRoot: outputRoot, timestamp: uint128(block.timestamp), l2BlockNumber: uint128(_l2BlockNumber)
         });
 
         // Emit a `WithdrawalProven` event.

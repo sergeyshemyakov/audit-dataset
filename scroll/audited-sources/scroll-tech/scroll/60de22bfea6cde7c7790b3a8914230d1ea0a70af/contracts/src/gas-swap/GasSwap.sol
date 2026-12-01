@@ -6,7 +6,6 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {ERC2771Context} from "@openzeppelin/contracts/metatx/ERC2771Context.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/security/ReentrancyGuard.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {IERC20Permit} from "@openzeppelin/contracts/token/ERC20/extensions/draft-IERC20Permit.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -17,11 +16,9 @@ import {Context} from "@openzeppelin/contracts/utils/Context.sol";
 contract GasSwap is ERC2771Context, Ownable, ReentrancyGuard {
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when the fee ratio is updated.
     /// @param feeRatio The new fee ratio, multiplied by 1e18.
@@ -32,20 +29,17 @@ contract GasSwap is ERC2771Context, Ownable, ReentrancyGuard {
     /// @param status The status updated.
     event UpdateApprovedTarget(address target, bool status);
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @dev The fee precision.
     uint256 private constant PRECISION = 1e18;
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct PermitData {
         // The address of token to spend.
         address token;
@@ -68,11 +62,9 @@ contract GasSwap is ERC2771Context, Ownable, ReentrancyGuard {
         uint256 minOutput;
     }
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Keep track whether an address is approved.
     mapping(address => bool) public approvedTargets;
@@ -80,18 +72,16 @@ contract GasSwap is ERC2771Context, Ownable, ReentrancyGuard {
     /// @notice The fee ratio charged for each swap, multiplied by 1e18.
     uint256 public feeRatio;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address trustedForwarder) ERC2771Context(trustedForwarder) {}
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
+
     receive() external payable {}
 
     /// @notice Swap some token for ether.
@@ -102,9 +92,8 @@ contract GasSwap is ERC2771Context, Ownable, ReentrancyGuard {
         address _sender = _msgSender();
 
         // do permit
-        IERC20Permit(_permit.token).permit(
-            _sender, address(this), _permit.value, _permit.deadline, _permit.v, _permit.r, _permit.s
-        );
+        IERC20Permit(_permit.token)
+            .permit(_sender, address(this), _permit.value, _permit.deadline, _permit.v, _permit.r, _permit.s);
 
         // transfer token
         IERC20(_permit.token).safeTransferFrom(_sender, address(this), _permit.value);
@@ -136,11 +125,9 @@ contract GasSwap is ERC2771Context, Ownable, ReentrancyGuard {
         }
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Withdraw stucked tokens.
     /// @param _token The address of token to withdraw. Use `address(0)` if you want to withdraw Ether.
@@ -171,11 +158,9 @@ contract GasSwap is ERC2771Context, Ownable, ReentrancyGuard {
         emit UpdateApprovedTarget(_target, _status);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc Context
     function _msgData() internal view virtual override(Context, ERC2771Context) returns (bytes calldata) {

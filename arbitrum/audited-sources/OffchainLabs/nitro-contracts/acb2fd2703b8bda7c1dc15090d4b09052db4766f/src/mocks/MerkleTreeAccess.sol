@@ -47,10 +47,7 @@ contract MerkleTreeAccess {
         return MerkleTreeAccumulatorLib.verifyPrefixProof(preRoot, preSize, postRoot, postSize, preExpansion, proof);
     }
 
-    function verifyInclusionProof(bytes32 rootHash, bytes32 leaf, uint256 index, bytes32[] memory proof)
-        external
-        pure
-    {
+    function verifyInclusionProof(bytes32 rootHash, bytes32 leaf, uint256 index, bytes32[] memory proof) external pure {
         MerkleTreeAccumulatorLib.verifyInclusionProof(rootHash, leaf, index, proof);
     }
 }

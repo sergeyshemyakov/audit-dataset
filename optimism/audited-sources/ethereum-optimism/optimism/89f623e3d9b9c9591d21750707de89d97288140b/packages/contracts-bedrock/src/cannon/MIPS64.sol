@@ -2,20 +2,19 @@
 pragma solidity 0.8.15;
 
 // Libraries
-
 import {
-    InvalidMemoryProof, InvalidRMWInstruction, InvalidSecondMemoryProof
+    InvalidMemoryProof,
+    InvalidRMWInstruction,
+    InvalidSecondMemoryProof
 } from "src/cannon/libraries/CannonErrors.sol";
 import {MIPS64Arch as arch} from "src/cannon/libraries/MIPS64Arch.sol";
 import {MIPS64Instructions as ins} from "src/cannon/libraries/MIPS64Instructions.sol";
 import {MIPS64Memory} from "src/cannon/libraries/MIPS64Memory.sol";
 import {MIPS64State as st} from "src/cannon/libraries/MIPS64State.sol";
 import {MIPS64Syscalls as sys} from "src/cannon/libraries/MIPS64Syscalls.sol";
-
 import {VMStatuses} from "src/dispute/lib/Types.sol";
 
 // Interfaces
-
 import {IPreimageOracle} from "interfaces/cannon/IPreimageOracle.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 
@@ -568,11 +567,9 @@ contract MIPS64 is ISemver {
                     }
                     uint64 effAddr = a1 & arch.ADDRESS_MASK;
                     // First verify the effAddr path
-                    if (
-                        !MIPS64Memory.isValidProof(
+                    if (!MIPS64Memory.isValidProof(
                             state.memRoot, effAddr, MIPS64Memory.memoryProofOffset(MEM_PROOF_OFFSET, 1)
-                        )
-                    ) {
+                        )) {
                         revert InvalidMemoryProof();
                     }
                     // Recompute the new root after updating effAddr
@@ -580,11 +577,9 @@ contract MIPS64 is ISemver {
                         MIPS64Memory.writeMem(effAddr, MIPS64Memory.memoryProofOffset(MEM_PROOF_OFFSET, 1), secs);
                     handleMemoryUpdate(state, effAddr);
                     // Verify the second memory proof against the newly computed root
-                    if (
-                        !MIPS64Memory.isValidProof(
+                    if (!MIPS64Memory.isValidProof(
                             state.memRoot, effAddr + 8, MIPS64Memory.memoryProofOffset(MEM_PROOF_OFFSET, 2)
-                        )
-                    ) {
+                        )) {
                         revert InvalidSecondMemoryProof();
                     }
                     state.memRoot =

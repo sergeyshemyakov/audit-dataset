@@ -4,8 +4,9 @@ pragma solidity =0.8.16;
 
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {IERC721Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC721/IERC721Upgradeable.sol";
-import {ERC721HolderUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC721/utils/ERC721HolderUpgradeable.sol";
+import {
+    ERC721HolderUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC721/utils/ERC721HolderUpgradeable.sol";
 
 import {IL1ERC721Gateway} from "../../L1/gateways/IL1ERC721Gateway.sol";
 import {IScrollGateway, ScrollGatewayBase} from "../../libraries/gateway/ScrollGatewayBase.sol";
@@ -21,11 +22,9 @@ import {IL2ERC721Gateway} from "./IL2ERC721Gateway.sol";
 ///
 /// This will be changed if we have more specific scenarios.
 contract L2ERC721Gateway is OwnableUpgradeable, ERC721HolderUpgradeable, ScrollGatewayBase, IL2ERC721Gateway {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when token mapping for ERC721 token is updated.
     /// @param l2Token The address of corresponding ERC721 token in layer 2.
@@ -33,21 +32,17 @@ contract L2ERC721Gateway is OwnableUpgradeable, ERC721HolderUpgradeable, ScrollG
     /// @param newL1Token The address of the new corresponding ERC721 token in layer 1.
     event UpdateTokenMapping(address indexed l2Token, address indexed oldL1Token, address indexed newL1Token);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from layer 2 token address to layer 1 token address for ERC721 NFT.
     // solhint-disable-next-line var-name-mixedcase
     mapping(address => address) public tokenMapping;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
     constructor() {
         _disableInitializers();
     }
@@ -59,11 +54,9 @@ contract L2ERC721Gateway is OwnableUpgradeable, ERC721HolderUpgradeable, ScrollG
         ScrollGatewayBase._initialize(_counterpart, address(0), _messenger);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ERC721Gateway
     function withdrawERC721(address _token, uint256 _tokenId, uint256 _gasLimit) external payable override {
@@ -130,11 +123,9 @@ contract L2ERC721Gateway is OwnableUpgradeable, ERC721HolderUpgradeable, ScrollG
         emit FinalizeBatchDepositERC721(_l1Token, _l2Token, _from, _to, _tokenIds);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update layer 2 to layer 1 token mapping.
     /// @param _l2Token The address of corresponding ERC721 token in layer 2.
@@ -148,11 +139,9 @@ contract L2ERC721Gateway is OwnableUpgradeable, ERC721HolderUpgradeable, ScrollG
         emit UpdateTokenMapping(_l2Token, _oldL1Token, _l1Token);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to withdraw ERC721 NFT to layer 1.
     /// @param _token The address of ERC721 NFT in layer 2.
@@ -205,8 +194,9 @@ contract L2ERC721Gateway is OwnableUpgradeable, ERC721HolderUpgradeable, ScrollG
         }
 
         // 2. Generate message passed to L1ERC721Gateway.
-        bytes memory _message =
-            abi.encodeCall(IL1ERC721Gateway.finalizeBatchWithdrawERC721, (_l1Token, _token, msg.sender, _to, _tokenIds));
+        bytes memory _message = abi.encodeCall(
+            IL1ERC721Gateway.finalizeBatchWithdrawERC721, (_l1Token, _token, msg.sender, _to, _tokenIds)
+        );
 
         // 3. Send message to L2ScrollMessenger.
         IL2ScrollMessenger(messenger).sendMessage{value: msg.value}(counterpart, 0, _message, _gasLimit);

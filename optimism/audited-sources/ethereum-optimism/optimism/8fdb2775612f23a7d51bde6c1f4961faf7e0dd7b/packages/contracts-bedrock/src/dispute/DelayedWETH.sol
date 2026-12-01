@@ -3,13 +3,11 @@ pragma solidity 0.8.15;
 
 // Contracts
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
-
 import {ProxyAdminOwnedBase} from "src/universal/ProxyAdminOwnedBase.sol";
 import {ReinitializableBase} from "src/universal/ReinitializableBase.sol";
 import {WETH98} from "src/universal/WETH98.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";

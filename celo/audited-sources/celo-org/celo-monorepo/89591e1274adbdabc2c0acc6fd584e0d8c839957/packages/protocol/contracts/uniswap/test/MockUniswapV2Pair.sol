@@ -81,8 +81,8 @@ contract MockUniswapV2Pair is IUniswapV2Pair, UniswapV2ERC20 {
 
         _update(balance0, balance1, _reserve0, _reserve1);
         if (feeOn) {
-            kLast = uint256(reserve0).mul(reserve1);
-        } // reserve0 and reserve1 are up-to-date
+            kLast = uint256(reserve0).mul(reserve1); // reserve0 and reserve1 are up-to-date
+        }
         emit Mint(msg.sender, amount0, amount1);
     }
 
@@ -108,8 +108,8 @@ contract MockUniswapV2Pair is IUniswapV2Pair, UniswapV2ERC20 {
 
         _update(balance0, balance1, _reserve0, _reserve1);
         if (feeOn) {
-            kLast = uint256(reserve0).mul(reserve1);
-        } // reserve0 and reserve1 are up-to-date
+            kLast = uint256(reserve0).mul(reserve1); // reserve0 and reserve1 are up-to-date
+        }
         emit Burn(msg.sender, amount0, amount1, to);
     }
 
@@ -127,11 +127,11 @@ contract MockUniswapV2Pair is IUniswapV2Pair, UniswapV2ERC20 {
             address _token1 = token1;
             require(to != _token0 && to != _token1, "UniswapV2: INVALID_TO");
             if (amount0Out > 0) {
-                _safeTransfer(_token0, to, amount0Out);
-            } // optimistically transfer tokens
+                _safeTransfer(_token0, to, amount0Out); // optimistically transfer tokens
+            }
             if (amount1Out > 0) {
-                _safeTransfer(_token1, to, amount1Out);
-            } // optimistically transfer tokens
+                _safeTransfer(_token1, to, amount1Out); // optimistically transfer tokens
+            }
             if (data.length > 0) {
                 IUniswapV2Callee(to).uniswapV2Call(msg.sender, amount0Out, amount1Out, data);
             }

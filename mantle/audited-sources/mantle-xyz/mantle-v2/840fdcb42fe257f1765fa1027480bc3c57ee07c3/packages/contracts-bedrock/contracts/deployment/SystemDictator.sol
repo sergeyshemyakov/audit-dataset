@@ -6,12 +6,10 @@ import {L1ERC721Bridge} from "../L1/L1ERC721Bridge.sol";
 import {L1StandardBridge} from "../L1/L1StandardBridge.sol";
 import {L2OutputOracle} from "../L1/L2OutputOracle.sol";
 import {OptimismPortal} from "../L1/OptimismPortal.sol";
-
 import {ResourceMetering} from "../L1/ResourceMetering.sol";
 import {SystemConfig} from "../L1/SystemConfig.sol";
 import {AddressManager} from "../legacy/AddressManager.sol";
 import {L1ChugSplashProxy} from "../legacy/L1ChugSplashProxy.sol";
-
 import {Constants} from "../libraries/Constants.sol";
 import {OptimismMintableERC20Factory} from "../universal/OptimismMintableERC20Factory.sol";
 import {Proxy} from "../universal/Proxy.sol";
@@ -221,38 +219,36 @@ contract SystemDictator is OwnableUpgradeable {
         config.globalConfig.proxyAdmin.setAddressManager(config.globalConfig.addressManager);
 
         // Set the L1CrossDomainMessenger to the RESOLVED proxy type.
-        config.globalConfig.proxyAdmin.setProxyType(
-            config.proxyAddressConfig.l1CrossDomainMessengerProxy, ProxyAdmin.ProxyType.RESOLVED
-        );
+        config.globalConfig.proxyAdmin
+            .setProxyType(config.proxyAddressConfig.l1CrossDomainMessengerProxy, ProxyAdmin.ProxyType.RESOLVED);
 
         // Set the implementation name for the L1CrossDomainMessenger.
-        config.globalConfig.proxyAdmin.setImplementationName(
-            config.proxyAddressConfig.l1CrossDomainMessengerProxy, "BVM_L1CrossDomainMessenger"
-        );
+        config.globalConfig.proxyAdmin
+            .setImplementationName(config.proxyAddressConfig.l1CrossDomainMessengerProxy, "BVM_L1CrossDomainMessenger");
 
         // Set the L1StandardBridge to the CHUGSPLASH proxy type.
-        config.globalConfig.proxyAdmin.setProxyType(
-            config.proxyAddressConfig.l1StandardBridgeProxy, ProxyAdmin.ProxyType.CHUGSPLASH
-        );
+        config.globalConfig.proxyAdmin
+            .setProxyType(config.proxyAddressConfig.l1StandardBridgeProxy, ProxyAdmin.ProxyType.CHUGSPLASH);
 
         // Upgrade and initialize the SystemConfig so the Sequencer can start up.
-        config.globalConfig.proxyAdmin.upgradeAndCall(
-            payable(config.proxyAddressConfig.systemConfigProxy),
-            address(config.implementationAddressConfig.systemConfigImpl),
-            abi.encodeCall(
-                SystemConfig.initialize,
-                (
-                    config.systemConfigConfig.owner,
-                    config.systemConfigConfig.overhead,
-                    config.systemConfigConfig.scalar,
-                    config.systemConfigConfig.batcherHash,
-                    config.systemConfigConfig.gasLimit,
-                    config.systemConfigConfig.baseFee,
-                    config.systemConfigConfig.unsafeBlockSigner,
-                    config.systemConfigConfig.resourceConfig
+        config.globalConfig.proxyAdmin
+            .upgradeAndCall(
+                payable(config.proxyAddressConfig.systemConfigProxy),
+                address(config.implementationAddressConfig.systemConfigImpl),
+                abi.encodeCall(
+                    SystemConfig.initialize,
+                    (
+                        config.systemConfigConfig.owner,
+                        config.systemConfigConfig.overhead,
+                        config.systemConfigConfig.scalar,
+                        config.systemConfigConfig.batcherHash,
+                        config.systemConfigConfig.gasLimit,
+                        config.systemConfigConfig.baseFee,
+                        config.systemConfigConfig.unsafeBlockSigner,
+                        config.systemConfigConfig.resourceConfig
+                    )
                 )
-            )
-        );
+            );
     }
 
     /**
@@ -313,14 +309,12 @@ contract SystemDictator is OwnableUpgradeable {
         config.globalConfig.addressManager.transferOwnership(address(config.globalConfig.proxyAdmin));
 
         // Transfer ownership of the L1StandardBridge to the ProxyAdmin.
-        L1ChugSplashProxy(payable(config.proxyAddressConfig.l1StandardBridgeProxy)).setOwner(
-            address(config.globalConfig.proxyAdmin)
-        );
+        L1ChugSplashProxy(payable(config.proxyAddressConfig.l1StandardBridgeProxy))
+            .setOwner(address(config.globalConfig.proxyAdmin));
 
         // Transfer ownership of the L1ERC721Bridge to the ProxyAdmin.
-        Proxy(payable(config.proxyAddressConfig.l1ERC721BridgeProxy)).changeAdmin(
-            address(config.globalConfig.proxyAdmin)
-        );
+        Proxy(payable(config.proxyAddressConfig.l1ERC721BridgeProxy))
+            .changeAdmin(address(config.globalConfig.proxyAdmin));
     }
 
     /**
@@ -331,38 +325,42 @@ contract SystemDictator is OwnableUpgradeable {
         require(dynamicConfigSet, "SystemDictator: dynamic oracle config is not yet initialized");
 
         // Upgrade and initialize the L2OutputOracle.
-        config.globalConfig.proxyAdmin.upgradeAndCall(
-            payable(config.proxyAddressConfig.l2OutputOracleProxy),
-            address(config.implementationAddressConfig.l2OutputOracleImpl),
-            abi.encodeCall(
-                L2OutputOracle.initialize,
-                (
-                    l2OutputOracleDynamicConfig.l2OutputOracleStartingBlockNumber,
-                    l2OutputOracleDynamicConfig.l2OutputOracleStartingTimestamp
+        config.globalConfig.proxyAdmin
+            .upgradeAndCall(
+                payable(config.proxyAddressConfig.l2OutputOracleProxy),
+                address(config.implementationAddressConfig.l2OutputOracleImpl),
+                abi.encodeCall(
+                    L2OutputOracle.initialize,
+                    (
+                        l2OutputOracleDynamicConfig.l2OutputOracleStartingBlockNumber,
+                        l2OutputOracleDynamicConfig.l2OutputOracleStartingTimestamp
+                    )
                 )
-            )
-        );
+            );
 
         // Upgrade and initialize the OptimismPortal.
-        config.globalConfig.proxyAdmin.upgradeAndCall(
-            payable(config.proxyAddressConfig.optimismPortalProxy),
-            address(config.implementationAddressConfig.optimismPortalImpl),
-            abi.encodeCall(OptimismPortal.initialize, (optimismPortalDynamicConfig))
-        );
+        config.globalConfig.proxyAdmin
+            .upgradeAndCall(
+                payable(config.proxyAddressConfig.optimismPortalProxy),
+                address(config.implementationAddressConfig.optimismPortalImpl),
+                abi.encodeCall(OptimismPortal.initialize, (optimismPortalDynamicConfig))
+            );
 
         // Upgrade the L1CrossDomainMessenger.
-        config.globalConfig.proxyAdmin.upgrade(
-            payable(config.proxyAddressConfig.l1CrossDomainMessengerProxy),
-            address(config.implementationAddressConfig.l1CrossDomainMessengerImpl)
-        );
+        config.globalConfig.proxyAdmin
+            .upgrade(
+                payable(config.proxyAddressConfig.l1CrossDomainMessengerProxy),
+                address(config.implementationAddressConfig.l1CrossDomainMessengerImpl)
+            );
 
         // Try to initialize the L1CrossDomainMessenger, only fail if it's already been initialized.
         try L1CrossDomainMessenger(config.proxyAddressConfig.l1CrossDomainMessengerProxy).initialize() {
-            // L1CrossDomainMessenger is the one annoying edge case difference between existing
-            // networks and fresh networks because in existing networks it'll already be
-            // initialized but in fresh networks it won't be. Try/catch is the easiest and most
-            // consistent way to handle this because initialized() is not exposed publicly.
-        } catch Error(string memory reason) {
+        // L1CrossDomainMessenger is the one annoying edge case difference between existing
+        // networks and fresh networks because in existing networks it'll already be
+        // initialized but in fresh networks it won't be. Try/catch is the easiest and most
+        // consistent way to handle this because initialized() is not exposed publicly.
+        }
+        catch Error(string memory reason) {
             require(
                 keccak256(abi.encodePacked(reason)) == keccak256("Initializable: contract is already initialized"),
                 string.concat("SystemDictator: unexpected error initializing L1XDM: ", reason)
@@ -372,29 +370,33 @@ contract SystemDictator is OwnableUpgradeable {
         }
 
         // Transfer ETH from the L1StandardBridge to the OptimismPortal.
-        config.globalConfig.proxyAdmin.upgradeAndCall(
-            payable(config.proxyAddressConfig.l1StandardBridgeProxy),
-            address(config.implementationAddressConfig.portalSenderImpl),
-            abi.encodeCall(PortalSender.donate, ())
-        );
+        config.globalConfig.proxyAdmin
+            .upgradeAndCall(
+                payable(config.proxyAddressConfig.l1StandardBridgeProxy),
+                address(config.implementationAddressConfig.portalSenderImpl),
+                abi.encodeCall(PortalSender.donate, ())
+            );
 
         // Upgrade the L1StandardBridge (no initializer).
-        config.globalConfig.proxyAdmin.upgrade(
-            payable(config.proxyAddressConfig.l1StandardBridgeProxy),
-            address(config.implementationAddressConfig.l1StandardBridgeImpl)
-        );
+        config.globalConfig.proxyAdmin
+            .upgrade(
+                payable(config.proxyAddressConfig.l1StandardBridgeProxy),
+                address(config.implementationAddressConfig.l1StandardBridgeImpl)
+            );
 
         // Upgrade the OptimismMintableERC20Factory (no initializer).
-        config.globalConfig.proxyAdmin.upgrade(
-            payable(config.proxyAddressConfig.optimismMintableERC20FactoryProxy),
-            address(config.implementationAddressConfig.optimismMintableERC20FactoryImpl)
-        );
+        config.globalConfig.proxyAdmin
+            .upgrade(
+                payable(config.proxyAddressConfig.optimismMintableERC20FactoryProxy),
+                address(config.implementationAddressConfig.optimismMintableERC20FactoryImpl)
+            );
 
         // Upgrade the L1ERC721Bridge (no initializer).
-        config.globalConfig.proxyAdmin.upgrade(
-            payable(config.proxyAddressConfig.l1ERC721BridgeProxy),
-            address(config.implementationAddressConfig.l1ERC721BridgeImpl)
-        );
+        config.globalConfig.proxyAdmin
+            .upgrade(
+                payable(config.proxyAddressConfig.l1ERC721BridgeProxy),
+                address(config.implementationAddressConfig.l1ERC721BridgeImpl)
+            );
     }
 
     /**
@@ -429,14 +431,12 @@ contract SystemDictator is OwnableUpgradeable {
             config.globalConfig.addressManager.transferOwnership(address(config.globalConfig.finalOwner));
 
             // Transfer ownership of the L1StandardBridge to the final owner.
-            L1ChugSplashProxy(payable(config.proxyAddressConfig.l1StandardBridgeProxy)).setOwner(
-                address(config.globalConfig.finalOwner)
-            );
+            L1ChugSplashProxy(payable(config.proxyAddressConfig.l1StandardBridgeProxy))
+                .setOwner(address(config.globalConfig.finalOwner));
 
             // Transfer ownership of the L1ERC721Bridge to the final owner.
-            Proxy(payable(config.proxyAddressConfig.l1ERC721BridgeProxy)).changeAdmin(
-                address(config.globalConfig.finalOwner)
-            );
+            Proxy(payable(config.proxyAddressConfig.l1ERC721BridgeProxy))
+                .changeAdmin(address(config.globalConfig.finalOwner));
         }
 
         // Mark the deployment as finalized.

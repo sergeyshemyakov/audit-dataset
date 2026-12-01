@@ -5,11 +5,9 @@ pragma solidity >0.5.0 <0.8.0;
  * @title iOVM_ChainStorageContainer
  */
 interface iOVM_ChainStorageContainer {
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Sets the container's global metadata field. We're using `bytes27` here because we use five

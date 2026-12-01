@@ -2,31 +2,24 @@
 pragma solidity 0.8.15;
 
 /* Testing utilities */
-
 import {L1CrossDomainMessenger} from "../L1/L1CrossDomainMessenger.sol";
 import {L1ERC721Bridge} from "../L1/L1ERC721Bridge.sol";
 import {L1StandardBridge} from "../L1/L1StandardBridge.sol";
 import {L2OutputOracle} from "../L1/L2OutputOracle.sol";
-
 import {OptimismPortal} from "../L1/OptimismPortal.sol";
-
 import {ResourceMetering} from "../L1/ResourceMetering.sol";
 import {SystemConfig} from "../L1/SystemConfig.sol";
-
 import {BVM_ETH} from "../L2/BVM_ETH.sol";
 import {L2CrossDomainMessenger} from "../L2/L2CrossDomainMessenger.sol";
 import {L2ERC721Bridge} from "../L2/L2ERC721Bridge.sol";
 import {L2StandardBridge} from "../L2/L2StandardBridge.sol";
 import {L2ToL1MessagePasser} from "../L2/L2ToL1MessagePasser.sol";
-
 import {AddressManager} from "../legacy/AddressManager.sol";
 import {L1ChugSplashProxy} from "../legacy/L1ChugSplashProxy.sol";
 import {IL1ChugSplashDeployer} from "../legacy/L1ChugSplashProxy.sol";
 import {LegacyERC20MNT} from "../legacy/LegacyERC20MNT.sol";
-
 import {LegacyMintableERC20} from "../legacy/LegacyMintableERC20.sol";
 import {ResolvedDelegateProxy} from "../legacy/ResolvedDelegateProxy.sol";
-
 import {Constants} from "../libraries/Constants.sol";
 import {Predeploys} from "../libraries/Predeploys.sol";
 import {Types} from "../libraries/Types.sol";
@@ -34,12 +27,10 @@ import {L1MantleToken} from "../local/TestMantleToken.sol";
 import {OptimismMintableERC20} from "../universal/OptimismMintableERC20.sol";
 import {OptimismMintableERC20Factory} from "../universal/OptimismMintableERC20Factory.sol";
 import {OptimismMintableERC721Factory} from "../universal/OptimismMintableERC721Factory.sol";
-
 import {Proxy} from "../universal/Proxy.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 import {StdStorage, StdUtils, Test, stdStorage} from "forge-std/Test.sol";
 
@@ -185,7 +176,6 @@ contract MNTToken_Initializer is L2OutputOracle_Initializer {
 contract BVMETH_Initializer is MNTToken_Initializer {
     // Test target
     BVM_ETH internal l2ETH;
-
     using stdStorage for StdStorage;
 
     function setUp() public virtual override {
@@ -223,11 +213,7 @@ contract Portal_Initializer is BVMETH_Initializer {
         });
 
         opImpl = new OptimismPortal({
-            _l2Oracle: oracle,
-            _guardian: guardian,
-            _paused: true,
-            _config: systemConfig,
-            _l1MNT: address(l1MNT)
+            _l2Oracle: oracle, _guardian: guardian, _paused: true, _config: systemConfig, _l1MNT: address(l1MNT)
         });
 
         Proxy proxy = new Proxy(multisig);
@@ -709,8 +695,12 @@ contract CallerCaller {
         emit WhatHappened(success, returndata);
         assembly {
             switch success
-            case 0 { revert(add(returndata, 0x20), mload(returndata)) }
-            default { return(add(returndata, 0x20), mload(returndata)) }
+            case 0 {
+                revert(add(returndata, 0x20), mload(returndata))
+            }
+            default {
+                return(add(returndata, 0x20), mload(returndata))
+            }
         }
     }
 }
@@ -734,8 +724,12 @@ contract ConfigurableCaller {
             emit WhatHappened(success, returndata);
             assembly {
                 switch success
-                case 0 { revert(add(returndata, 0x20), mload(returndata)) }
-                default { return(add(returndata, 0x20), mload(returndata)) }
+                case 0 {
+                    revert(add(returndata, 0x20), mload(returndata))
+                }
+                default {
+                    return(add(returndata, 0x20), mload(returndata))
+                }
             }
         }
     }

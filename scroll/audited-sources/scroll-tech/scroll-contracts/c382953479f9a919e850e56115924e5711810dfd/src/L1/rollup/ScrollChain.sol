@@ -20,11 +20,9 @@ import {IScrollChain} from "./IScrollChain.sol";
 /// @title ScrollChain
 /// @notice This contract maintains data for the Scroll rollup.
 contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when the given account is not EOA account.
     error ErrorAccountIsNotEOA();
@@ -125,11 +123,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
     /// @dev Thrown when finalize v4/v5, v5/v6, v4/v5/v6 batches in the same bundle.
     error ErrorFinalizePreAndPostEuclidBatchInOneBundle();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @dev Address of the point evaluation precompile used for EIP-4844 blob verification.
     address internal constant POINT_EVALUATION_PRECOMPILE_ADDR = address(0x0A);
@@ -148,11 +144,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
     /// @notice The address of RollupVerifier.
     address public immutable verifier;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The maximum number of transactions allowed in each chunk.
     uint256 public maxNumTxInChunk;
@@ -184,11 +178,10 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
     /// @notice The index of first Euclid batch.
     uint256 public initialEuclidBatchIndex;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier OnlySequencer() {
         // @note In the decentralized mode, it should be only called by a list of validator.
         if (!isSequencer[_msgSender()]) {
@@ -204,11 +197,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Constructor for `ScrollChain` implementation contract.
     ///
@@ -244,22 +235,18 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         emit UpdateMaxNumTxInChunk(0, _maxNumTxInChunk);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IScrollChain
     function isBatchFinalized(uint256 _batchIndex) external view override returns (bool) {
         return _batchIndex <= lastFinalizedBatchIndex;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Import layer 2 genesis block
     /// @param _batchHeader The header of the genesis batch.
@@ -381,9 +368,8 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         // `getL1MessagePopped` codes are the same in V0~V6
         uint256 l1MessagePoppedFirstBatch = BatchHeaderV0Codec.getL1MessagePopped(firstBatchPtr);
         unchecked {
-            IL1MessageQueue(messageQueue).resetPoppedCrossDomainMessage(
-                _totalL1MessagesPoppedOverallFirstBatch - l1MessagePoppedFirstBatch
-            );
+            IL1MessageQueue(messageQueue)
+                .resetPoppedCrossDomainMessage(_totalL1MessagesPoppedOverallFirstBatch - l1MessagePoppedFirstBatch);
         }
     }
 
@@ -456,11 +442,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         emit FinalizeBatch(batchIndex, committedBatches[batchIndex], postStateRoot, withdrawRoot);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Add an account to the sequencer list.
     /// @param _account The address of account to add.
@@ -524,11 +508,9 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to do common checks before actual batch committing.
     /// @param _parentBatchHeader The parent batch header in calldata.
@@ -1027,8 +1009,12 @@ contract ScrollChain is OwnableUpgradeable, PausableUpgradeable, IScrollChain {
                 }
                 assembly {
                     switch isCalldata
-                    case 1 { bitmap := calldataload(bitmapPtr) }
-                    default { bitmap := mload(bitmapPtr) }
+                    case 1 {
+                        bitmap := calldataload(bitmapPtr)
+                    }
+                    default {
+                        bitmap := mload(bitmapPtr)
+                    }
                     bitmapPtr := add(bitmapPtr, 0x20)
                 }
                 IL1MessageQueue(messageQueue).popCrossDomainMessage(startIndex, _count, bitmap);

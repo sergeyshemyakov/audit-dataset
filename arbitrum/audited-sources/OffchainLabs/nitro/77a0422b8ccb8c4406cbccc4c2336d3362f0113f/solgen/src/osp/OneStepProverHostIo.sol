@@ -7,7 +7,6 @@ import "../bridge/Messages.sol";
 import "../state/Deserialize.sol";
 import "../state/Machine.sol";
 import "../state/Value.sol";
-
 import "./IOneStepProver.sol";
 
 contract OneStepProverHostIo is IOneStepProver {
@@ -212,10 +211,7 @@ contract OneStepProverHostIo is IOneStepProver {
             require(proof[proofOffset] == 0, "UNKNOWN_INBOX_PROOF");
             proofOffset++;
 
-            function(ExecutionContext calldata, uint64, bytes calldata)
-                internal
-                view
-                returns (bool) inboxValidate;
+            function(ExecutionContext calldata, uint64, bytes calldata) internal view returns (bool) inboxValidate;
 
             bool success;
             if (inst.argumentData == Instructions.INBOX_INDEX_SEQUENCER) {
@@ -294,13 +290,9 @@ contract OneStepProverHostIo is IOneStepProver {
 
         uint16 opcode = inst.opcode;
 
-        function(
-            ExecutionContext calldata,
-            Machine memory,
-            Module memory,
-            Instruction calldata,
-            bytes calldata
-        ) internal view impl;
+        function(ExecutionContext calldata, Machine memory, Module memory, Instruction calldata, bytes calldata)
+            internal
+            view impl;
 
         if (opcode >= Instructions.GET_GLOBAL_STATE_BYTES32 && opcode <= Instructions.SET_GLOBAL_STATE_U64) {
             impl = executeGlobalStateAccess;

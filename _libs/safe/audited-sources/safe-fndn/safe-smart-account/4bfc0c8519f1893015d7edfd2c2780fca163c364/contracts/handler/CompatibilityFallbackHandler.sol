@@ -66,7 +66,10 @@ contract CompatibilityFallbackHandler is DefaultCallbackHandler, ISignatureValid
     function simulate(
         address targetContract, // solhint-disable-line no-unused-var
         bytes calldata calldataPayload // solhint-disable-line no-unused-var
-    ) public returns (bytes memory response) {
+    )
+        public
+        returns (bytes memory response)
+    {
         // solhint-disable-next-line no-inline-assembly
         assembly {
             let internalCalldata := mload(0x40)
@@ -112,7 +115,9 @@ contract CompatibilityFallbackHandler is DefaultCallbackHandler, ISignatureValid
             mstore(0x40, add(response, responseSize))
             returndatacopy(response, 0x20, responseSize)
 
-            if iszero(mload(0x00)) { revert(add(response, 0x20), mload(response)) }
+            if iszero(mload(0x00)) {
+                revert(add(response, 0x20), mload(response))
+            }
         }
     }
 }

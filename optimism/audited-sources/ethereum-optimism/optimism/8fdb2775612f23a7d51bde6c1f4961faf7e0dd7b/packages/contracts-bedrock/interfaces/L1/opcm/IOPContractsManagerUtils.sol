@@ -8,7 +8,6 @@ import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
-
 import {Claim, Duration, GameType} from "src/dispute/lib/Types.sol";
 
 interface IOPContractsManagerUtils {

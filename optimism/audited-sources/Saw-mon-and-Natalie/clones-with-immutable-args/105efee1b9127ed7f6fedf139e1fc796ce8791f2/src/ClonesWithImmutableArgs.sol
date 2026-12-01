@@ -110,7 +110,9 @@ library ClonesWithImmutableArgs {
             let dataPtr := add(data, ONE_WORD)
 
             for {} true {} {
-                if lt(counter, ONE_WORD) { break }
+                if lt(counter, ONE_WORD) {
+                    break
+                }
 
                 mstore(copyPtr, mload(dataPtr))
 

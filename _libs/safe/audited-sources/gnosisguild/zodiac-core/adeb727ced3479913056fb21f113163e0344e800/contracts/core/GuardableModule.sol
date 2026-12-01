@@ -2,7 +2,6 @@
 pragma solidity >=0.7.0 <0.9.0;
 
 import {Guardable} from "../guard/Guardable.sol";
-
 import {IAvatar} from "../interfaces/IAvatar.sol";
 import {IModuleGuard} from "../interfaces/IGuard.sol";
 import {Module} from "./Module.sol";

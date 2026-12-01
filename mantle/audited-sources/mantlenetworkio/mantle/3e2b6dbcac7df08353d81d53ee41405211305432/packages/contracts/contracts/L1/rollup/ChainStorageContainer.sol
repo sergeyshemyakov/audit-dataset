@@ -2,7 +2,6 @@
 pragma solidity ^0.8.9;
 
 /* Library Imports */
-
 import {Lib_AddressResolver} from "../../libraries/resolver/Lib_AddressResolver.sol";
 import {Lib_Buffer} from "../../libraries/utils/Lib_Buffer.sol";
 
@@ -22,26 +21,22 @@ import {IChainStorageContainer} from "./IChainStorageContainer.sol";
  *
  */
 contract ChainStorageContainer is IChainStorageContainer, Lib_AddressResolver {
-    /**
-     *
+    /*************
      * Libraries *
-     *
-     */
+     *************/
+
     using Lib_Buffer for Lib_Buffer.Buffer;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     string public owner;
     Lib_Buffer.Buffer internal buffer;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -51,21 +46,18 @@ contract ChainStorageContainer is IChainStorageContainer, Lib_AddressResolver {
         owner = _owner;
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier onlyOwner() {
         require(msg.sender == resolve(owner), "ChainStorageContainer: Function can only be called by the owner.");
         _;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @inheritdoc IChainStorageContainer

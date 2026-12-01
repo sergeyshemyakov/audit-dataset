@@ -5,7 +5,6 @@ pragma solidity ^0.8.24;
 
 import {SignatureChecker} from "../../utils/cryptography/SignatureChecker.sol";
 import {SafeCast} from "../../utils/math/SafeCast.sol";
-
 import {Governor, IGovernor} from "../Governor.sol";
 import {VotesExtended} from "../utils/VotesExtended.sol";
 import {GovernorVotes} from "./GovernorVotes.sol";
@@ -112,7 +111,12 @@ abstract contract GovernorCountingOverridable is GovernorVotes {
         uint8 support,
         uint256 totalWeight,
         bytes memory /*params*/
-    ) internal virtual override returns (uint256) {
+    )
+        internal
+        virtual
+        override
+        returns (uint256)
+    {
         ProposalVote storage proposalVote = _proposalVotes[proposalId];
 
         if (support > uint8(VoteType.Abstain)) {

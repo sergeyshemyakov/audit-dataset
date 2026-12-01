@@ -94,8 +94,8 @@ contract FflonkVerifier {
     uint16 constant pEval_t1w = 704; // T_1(xi omega)
     uint16 constant pEval_t2w = 736; // T_2(xi omega)
     uint16 constant pEval_inv = 768; // inv(batch) sent by the prover to avoid any inverse calculation to save gas,
-        // we check the correctness of the inv(batch) by computing batch
-        // and checking inv(batch) * batch == 1
+    // we check the correctness of the inv(batch) by computing batch
+    // and checking inv(batch) * batch == 1
 
     // Memory data
     // Challenges
@@ -302,7 +302,11 @@ contract FflonkVerifier {
                 mstore(add(pMem, pH3w3_2), mulmod(mload(add(pMem, pH3w3_0)), w3_2, q))
 
                 let xin :=
-                    mulmod(mulmod(mload(add(pMem, pH2w3_0)), mload(add(pMem, pH2w3_0)), q), mload(add(pMem, pH2w3_0)), q)
+                    mulmod(
+                        mulmod(mload(add(pMem, pH2w3_0)), mload(add(pMem, pH2w3_0)), q),
+                        mload(add(pMem, pH2w3_0)),
+                        q
+                    )
                 mstore(add(pMem, pXi), xin)
 
                 // Compute xi^n
@@ -535,32 +539,29 @@ contract FflonkVerifier {
                 t2 := mulmod(t2, evalZ, q)
 
                 //Let's use t1 as a temporal variable to save one local
-                t1 :=
+                t1 := addmod(
+                    mload(add(pProof, pEval_a)),
+                    addmod(mulmod(mload(add(pMem, pBeta)), mload(add(pProof, pEval_s1)), q), gamma, q),
+                    q
+                )
+                t1 := mulmod(
+                    t1,
                     addmod(
-                        mload(add(pProof, pEval_a)),
-                        addmod(mulmod(mload(add(pMem, pBeta)), mload(add(pProof, pEval_s1)), q), gamma, q),
+                        mload(add(pProof, pEval_b)),
+                        addmod(mulmod(mload(add(pMem, pBeta)), mload(add(pProof, pEval_s2)), q), gamma, q),
                         q
-                    )
-                t1 :=
-                    mulmod(
-                        t1,
-                        addmod(
-                            mload(add(pProof, pEval_b)),
-                            addmod(mulmod(mload(add(pMem, pBeta)), mload(add(pProof, pEval_s2)), q), gamma, q),
-                            q
-                        ),
+                    ),
+                    q
+                )
+                t1 := mulmod(
+                    t1,
+                    addmod(
+                        mload(add(pProof, pEval_c)),
+                        addmod(mulmod(mload(add(pMem, pBeta)), mload(add(pProof, pEval_s3)), q), gamma, q),
                         q
-                    )
-                t1 :=
-                    mulmod(
-                        t1,
-                        addmod(
-                            mload(add(pProof, pEval_c)),
-                            addmod(mulmod(mload(add(pMem, pBeta)), mload(add(pProof, pEval_s3)), q), gamma, q),
-                            q
-                        ),
-                        q
-                    )
+                    ),
+                    q
+                )
                 t1 := mulmod(t1, evalZw, q)
 
                 t2 := addmod(t2, mod(sub(q, t1), q), q)
@@ -698,7 +699,9 @@ contract FflonkVerifier {
                     addmod(
                         mload(add(pMem, pR0)),
                         addmod(
-                            mulmod(quotient1, mload(add(pMem, pR1)), q), mulmod(quotient2, mload(add(pMem, pR2)), q), q
+                            mulmod(quotient1, mload(add(pMem, pR1)), q),
+                            mulmod(quotient2, mload(add(pMem, pR2)), q),
+                            q
                         ),
                         q
                     )

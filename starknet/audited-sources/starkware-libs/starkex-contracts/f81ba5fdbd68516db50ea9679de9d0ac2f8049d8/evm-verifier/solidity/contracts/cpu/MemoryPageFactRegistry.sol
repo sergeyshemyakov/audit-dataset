@@ -57,7 +57,11 @@ contract MemoryPageFactRegistry is FactRegistry, MemoryPageFactRegistryConstants
 
             // Each value of memoryPairs is a pair: (address, value).
             let lastPtr := add(memoryPtr, mul(memorySize, 0x40))
-            for { let ptr := memoryPtr } lt(ptr, lastPtr) { ptr := add(ptr, 0x40) } {
+            for {
+                let ptr := memoryPtr
+            } lt(ptr, lastPtr) {
+                ptr := add(ptr, 0x40)
+            } {
                 // Compute address + alpha * value.
                 let address_value_lin_comb :=
                     addmod(
@@ -74,15 +78,14 @@ contract MemoryPageFactRegistry is FactRegistry, MemoryPageFactRegistryConstants
                 prod := mulmod(prod, add(z, sub(prime, address_value_lin_comb)), prime)
             }
 
-            memoryHash :=
-                keccak256(
-                    memoryPtr,
-                    mul(
-                        // 0x20 * 2.
-                        0x40,
-                        memorySize
-                    )
+            memoryHash := keccak256(
+                memoryPtr,
+                mul(
+                    // 0x20 * 2.
+                    0x40,
+                    memorySize
                 )
+            )
         }
 
         factHash = keccak256(abi.encodePacked(REGULAR_PAGE, prime, memorySize, z, alpha, prod, memoryHash, uint256(0)));
@@ -121,52 +124,50 @@ contract MemoryPageFactRegistry is FactRegistry, MemoryPageFactRegistryConstants
             // batch.
             let addr := add(startAddr, 7)
             let lastAddr := add(startAddr, nValues)
-            for {} lt(addr, lastAddr) { addr := add(addr, 8) } {
+            for {} lt(addr, lastAddr) {
+                addr := add(addr, 8)
+            } {
                 // Compute the product of (lin_comb - z) instead of (z - lin_comb), since we're
                 // doing an even number of iterations, the result is the same.
-                prod :=
+                prod := mulmod(
+                    prod,
                     mulmod(
-                        prod,
-                        mulmod(
-                            add(add(sub(addr, 7), mulmod(mload(valuesPtr), alpha, prime)), minus_z),
-                            add(add(sub(addr, 6), mulmod(mload(add(valuesPtr, 0x20)), alpha, prime)), minus_z),
-                            prime
-                        ),
+                        add(add(sub(addr, 7), mulmod(mload(valuesPtr), alpha, prime)), minus_z),
+                        add(add(sub(addr, 6), mulmod(mload(add(valuesPtr, 0x20)), alpha, prime)), minus_z),
                         prime
-                    )
+                    ),
+                    prime
+                )
 
-                prod :=
+                prod := mulmod(
+                    prod,
                     mulmod(
-                        prod,
-                        mulmod(
-                            add(add(sub(addr, 5), mulmod(mload(add(valuesPtr, 0x40)), alpha, prime)), minus_z),
-                            add(add(sub(addr, 4), mulmod(mload(add(valuesPtr, 0x60)), alpha, prime)), minus_z),
-                            prime
-                        ),
+                        add(add(sub(addr, 5), mulmod(mload(add(valuesPtr, 0x40)), alpha, prime)), minus_z),
+                        add(add(sub(addr, 4), mulmod(mload(add(valuesPtr, 0x60)), alpha, prime)), minus_z),
                         prime
-                    )
+                    ),
+                    prime
+                )
 
-                prod :=
+                prod := mulmod(
+                    prod,
                     mulmod(
-                        prod,
-                        mulmod(
-                            add(add(sub(addr, 3), mulmod(mload(add(valuesPtr, 0x80)), alpha, prime)), minus_z),
-                            add(add(sub(addr, 2), mulmod(mload(add(valuesPtr, 0xa0)), alpha, prime)), minus_z),
-                            prime
-                        ),
+                        add(add(sub(addr, 3), mulmod(mload(add(valuesPtr, 0x80)), alpha, prime)), minus_z),
+                        add(add(sub(addr, 2), mulmod(mload(add(valuesPtr, 0xa0)), alpha, prime)), minus_z),
                         prime
-                    )
+                    ),
+                    prime
+                )
 
-                prod :=
+                prod := mulmod(
+                    prod,
                     mulmod(
-                        prod,
-                        mulmod(
-                            add(add(sub(addr, 1), mulmod(mload(add(valuesPtr, 0xc0)), alpha, prime)), minus_z),
-                            add(add(addr, mulmod(mload(add(valuesPtr, 0xe0)), alpha, prime)), minus_z),
-                            prime
-                        ),
+                        add(add(sub(addr, 1), mulmod(mload(add(valuesPtr, 0xc0)), alpha, prime)), minus_z),
+                        add(add(addr, mulmod(mload(add(valuesPtr, 0xe0)), alpha, prime)), minus_z),
                         prime
-                    )
+                    ),
+                    prime
+                )
 
                 valuesPtr := add(valuesPtr, 0x100)
             }
@@ -174,7 +175,9 @@ contract MemoryPageFactRegistry is FactRegistry, MemoryPageFactRegistryConstants
             // Handle leftover.
             // Translate addr to the beginning of the last incomplete batch.
             addr := sub(addr, 7)
-            for {} lt(addr, lastAddr) { addr := add(addr, 1) } {
+            for {} lt(addr, lastAddr) {
+                addr := add(addr, 1)
+            } {
                 let address_value_lin_comb := addmod(addr, mulmod(mload(valuesPtr), alpha, prime), prime)
                 prod := mulmod(prod, add(z, sub(prime, address_value_lin_comb)), prime)
                 valuesPtr := add(valuesPtr, 0x20)

@@ -254,13 +254,17 @@ abstract contract StarkVerifier is MemoryMap, MemoryAccessUtils, VerifierChannel
                 mstore(add(p, 0x80), exponent) // Exponent.
                 mstore(add(p, 0xa0), modulus) // Modulus.
                 // Call modexp precompile.
-                if iszero(staticcall(gas(), 0x05, p, 0xc0, p, 0x20)) { revert(0, 0) }
+                if iszero(staticcall(gas(), 0x05, p, 0xc0, p, 0x20)) {
+                    revert(0, 0)
+                }
                 res := mload(p)
             }
 
             let PRIME := 0x800000000000011000000000000000000000000000000000000000000000001
 
-            for {} lt(friQueue, friQueueEnd) { friQueue := add(friQueue, 0x60) } {
+            for {} lt(friQueue, friQueueEnd) {
+                friQueue := add(friQueue, 0x60)
+            } {
                 let queryIdx := mload(friQueue)
                 // Adjust queryIdx, see comment in function description.
                 let adjustedQueryIdx := add(queryIdx, evalDomainSize)
@@ -313,7 +317,9 @@ abstract contract StarkVerifier is MemoryMap, MemoryAccessUtils, VerifierChannel
             let proofPtr := mload(channelPtr)
             let merklePtr := merkleQueuePtr
 
-            for {} lt(friQueue, friQueueEnd) { friQueue := add(friQueue, 0x60) } {
+            for {} lt(friQueue, friQueueEnd) {
+                friQueue := add(friQueue, 0x60)
+            } {
                 let merkleLeaf := and(keccak256(proofPtr, rowSize), lhashMask)
                 if eq(rowSize, 0x20) {
                     // If a leaf contains only 1 field element we don't hash it.
@@ -327,7 +333,9 @@ abstract contract StarkVerifier is MemoryMap, MemoryAccessUtils, VerifierChannel
 
                 // Copy query responses to proofData array.
                 // This array will be sent to the OODS contract.
-                for { let proofDataChunk_end := add(proofPtr, rowSize) } lt(proofPtr, proofDataChunk_end) {
+                for {
+                    let proofDataChunk_end := add(proofPtr, rowSize)
+                } lt(proofPtr, proofDataChunk_end) {
                     proofPtr := add(proofPtr, 0x20)
                 } {
                     mstore(proofDataPtr, mload(proofPtr))
@@ -392,7 +400,12 @@ abstract contract StarkVerifier is MemoryMap, MemoryAccessUtils, VerifierChannel
             // Call the OODS contract.
             if iszero(
                 staticcall(
-                    not(0), oodsAddress, ctx, mul(add(mload(ctx), 1), 0x20), /*sizeof(ctx)*/ friQueue, returnDataSize
+                    not(0),
+                    oodsAddress,
+                    ctx,
+                    mul(add(mload(ctx), 1), 0x20), /*sizeof(ctx)*/
+                    friQueue,
+                    returnDataSize
                 )
             ) {
                 returndatacopy(0, 0, returndatasize())
@@ -426,7 +439,11 @@ abstract contract StarkVerifier is MemoryMap, MemoryAccessUtils, VerifierChannel
             // Make sure all the values are valid field elements.
             let length := mul(friLastLayerDegBound, 0x20)
             let lastLayerEnd := add(lastLayerPtr, length)
-            for { let coefsPtr := lastLayerPtr } lt(coefsPtr, lastLayerEnd) { coefsPtr := add(coefsPtr, 0x20) } {
+            for {
+                let coefsPtr := lastLayerPtr
+            } lt(coefsPtr, lastLayerEnd) {
+                coefsPtr := add(coefsPtr, 0x20)
+            } {
                 badInput := or(badInput, gt(mload(coefsPtr), primeMinusOne))
             }
 

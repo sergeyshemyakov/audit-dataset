@@ -100,7 +100,9 @@ contract FriStatementVerifier is MemoryMap, MemoryAccessUtils, VerifierChannel, 
 
             // Verify statement is registered.
             require( // NOLINT: calls-loop.
-            friStatementContract.isValid(keccak256(abi.encodePacked(dataToHash))), "INVALIDATED_FRI_STATEMENT");
+                friStatementContract.isValid(keccak256(abi.encodePacked(dataToHash))),
+                "INVALIDATED_FRI_STATEMENT"
+            );
 
             inputLayerHash = outputLayerHash;
 

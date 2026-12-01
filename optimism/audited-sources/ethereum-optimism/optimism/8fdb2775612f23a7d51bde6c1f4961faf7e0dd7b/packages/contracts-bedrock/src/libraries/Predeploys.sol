@@ -260,7 +260,9 @@ library Predeploys {
         // ────────────────────────────────────────────────────────────────
         records_[0] = PredeployRecord({
             proxy: L2_CROSS_DOMAIN_MESSENGER,
-            variants: _variants("L2CrossDomainMessenger", "L2CrossDomainMessenger.sol:L2CrossDomainMessenger", 3_129_000),
+            variants: _variants(
+                "L2CrossDomainMessenger", "L2CrossDomainMessenger.sol:L2CrossDomainMessenger", 3_129_000
+            ),
             devFeatureGate: bytes32(0),
             isCustomGasToken: false,
             isInterop: false,
@@ -297,7 +299,9 @@ library Predeploys {
         records_[4] = PredeployRecord({
             proxy: OPTIMISM_MINTABLE_ERC20_FACTORY,
             variants: _variants(
-                "OptimismMintableERC20Factory", "OptimismMintableERC20Factory.sol:OptimismMintableERC20Factory", 4_193_000
+                "OptimismMintableERC20Factory",
+                "OptimismMintableERC20Factory.sol:OptimismMintableERC20Factory",
+                4_193_000
             ),
             devFeatureGate: bytes32(0),
             isCustomGasToken: false,

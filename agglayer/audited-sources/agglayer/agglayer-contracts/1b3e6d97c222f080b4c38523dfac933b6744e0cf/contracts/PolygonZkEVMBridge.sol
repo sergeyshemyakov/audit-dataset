@@ -6,7 +6,6 @@ import "./interfaces/IBridgeMessageReceiver.sol";
 import "./interfaces/IPolygonZkEVMBridge.sol";
 import "./interfaces/IPolygonZkEVMGlobalExitRoot.sol";
 import "./lib/DepositContract.sol";
-
 import "./lib/EmergencyManager.sol";
 import "./lib/TokenWrapped.sol";
 import "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
@@ -558,9 +557,8 @@ contract PolygonZkEVMBridge is DepositContract, EmergencyManager, IPolygonZkEVMB
             // the following transferFrom should be fail. This prevents DoS attacks from using a signature
             // before the smartcontract call
             /* solhint-disable avoid-low-level-calls */
-            address(token).call(
-                abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s)
-            );
+            address(token)
+                .call(abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s));
         }
     }
 }

@@ -8,9 +8,7 @@ abstract contract MForcedWithdrawalActionState {
         virtual
         returns (bytes32);
 
-    function clearForcedWithdrawalRequest(uint256 starkKey, uint256 vaultId, uint256 quantizedAmount)
-        internal
-        virtual;
+    function clearForcedWithdrawalRequest(uint256 starkKey, uint256 vaultId, uint256 quantizedAmount) internal virtual;
 
     // NOLINTNEXTLINE: external-function.
     function getForcedWithdrawalRequest(uint256 starkKey, uint256 vaultId, uint256 quantizedAmount)

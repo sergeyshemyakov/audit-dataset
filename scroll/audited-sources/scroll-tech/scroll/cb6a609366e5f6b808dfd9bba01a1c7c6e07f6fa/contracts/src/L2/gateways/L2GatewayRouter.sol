@@ -18,11 +18,9 @@ import {IL2GatewayRouter} from "./IL2GatewayRouter.sol";
 /// @dev One can also use this contract to query L1/L2 token address mapping.
 /// In the future, ERC-721 and ERC-1155 tokens will be added to the router too.
 contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The address of L2ETHGateway.
     address public ethGateway;
@@ -36,11 +34,10 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
 
     // @todo: add ERC721/ERC1155 Gateway mapping.
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     function initialize(address _ethGateway, address _defaultERC20Gateway) external initializer {
         OwnableUpgradeable.__Ownable_init();
 
@@ -56,11 +53,9 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
         }
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function getL2ERC20Address(address) external pure override returns (address) {
@@ -87,11 +82,9 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
         return _gateway;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function withdrawERC20(address _token, uint256 _amount, uint256 _gasLimit) external payable override {
@@ -158,11 +151,9 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
         revert("should never be called");
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the address of ETH gateway contract.
     /// @dev This function should only be called by contract owner.

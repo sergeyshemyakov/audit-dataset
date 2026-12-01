@@ -9,7 +9,6 @@ import {Lib_MerkleUtils} from "../../libraries/utils/Lib_MerkleUtils.sol";
 import {Lib_RingBuffer, iRingBufferOverwriter} from "../../libraries/utils/Lib_RingBuffer.sol";
 
 /* Interface Imports */
-
 import {iOVM_CanonicalTransactionChain} from "../../iOVM/chain/iOVM_CanonicalTransactionChain.sol";
 import {iOVM_StateCommitmentChain} from "../../iOVM/chain/iOVM_StateCommitmentChain.sol";
 import {iOVM_BondManager} from "../../iOVM/verification/iOVM_BondManager.sol";
@@ -21,19 +20,17 @@ import {iOVM_FraudVerifier} from "../../iOVM/verification/iOVM_FraudVerifier.sol
 contract OVM_StateCommitmentChain is iOVM_StateCommitmentChain, iRingBufferOverwriter, Lib_AddressResolver {
     using Lib_RingBuffer for Lib_RingBuffer.RingBuffer;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
+
     uint256 public constant FRAUD_PROOF_WINDOW = 7 days;
     uint256 public constant SEQUENCER_PUBLISH_WINDOW = 30 minutes;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     uint256 internal lastDeletableIndex;
     uint256 internal lastDeletableTimestamp;
     Lib_RingBuffer.RingBuffer internal batches;
@@ -41,11 +38,9 @@ contract OVM_StateCommitmentChain is iOVM_StateCommitmentChain, iRingBufferOverw
     iOVM_FraudVerifier internal ovmFraudVerifier;
     iOVM_BondManager internal ovmBondManager;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -58,11 +53,9 @@ contract OVM_StateCommitmentChain is iOVM_StateCommitmentChain, iRingBufferOverw
         batches.init(16, Lib_OVMCodec.RING_BUFFER_SCC_BATCHES, iRingBufferOverwriter(address(this)));
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @inheritdoc iOVM_StateCommitmentChain
@@ -205,11 +198,9 @@ contract OVM_StateCommitmentChain is iOVM_StateCommitmentChain, iRingBufferOverw
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Parses the batch context from the extra data.
@@ -224,8 +215,10 @@ contract OVM_StateCommitmentChain is iOVM_StateCommitmentChain, iRingBufferOverw
         assembly {
             extraData := shr(40, extraData)
             totalElements := and(extraData, 0x000000000000000000000000000000000000000000000000000000FFFFFFFFFF)
-            lastSequencerTimestamp :=
-                shr(40, and(extraData, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000))
+            lastSequencerTimestamp := shr(
+                40,
+                and(extraData, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000)
+            )
         }
 
         return (totalElements, lastSequencerTimestamp);

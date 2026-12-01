@@ -20,12 +20,10 @@ pragma solidity ^0.8.0;
 
 import "../../libraries/BytesLib.sol";
 import "../IVerifier.sol";
-
 import "../libraries/GasTable.sol";
 import "../libraries/OneStepProof.sol";
 import "../libraries/Params.sol";
 import "../libraries/VerificationContext.sol";
-
 import "../libraries/VerifierHelper.sol";
 
 contract InvalidOpVerifier is IVerifier {

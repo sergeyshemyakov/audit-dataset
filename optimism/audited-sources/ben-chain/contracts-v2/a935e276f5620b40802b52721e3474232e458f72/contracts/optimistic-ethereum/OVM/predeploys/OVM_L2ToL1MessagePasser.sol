@@ -15,18 +15,15 @@ import {iOVM_L2ToL1MessagePasser} from "../../iOVM/predeploys/iOVM_L2ToL1Message
  * Runtime target: EVM
  */
 contract OVM_L2ToL1MessagePasser is iOVM_L2ToL1MessagePasser {
-    /**
-     *
+    /**********************
      * Contract Variables *
-     *
-     */
+     **********************/
+
     mapping(bytes32 => bool) public sentMessages;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Passes a message to L1.

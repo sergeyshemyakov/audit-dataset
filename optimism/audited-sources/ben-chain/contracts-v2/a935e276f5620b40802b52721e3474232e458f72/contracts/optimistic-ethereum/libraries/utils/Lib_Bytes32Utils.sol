@@ -5,11 +5,9 @@ pragma solidity >0.5.0 <0.8.0;
  * @title Lib_Byte32Utils
  */
 library Lib_Bytes32Utils {
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Converts a bytes32 value to a boolean. Anything non-zero will be converted to "true."
@@ -58,7 +56,9 @@ library Lib_Bytes32Utils {
         assembly {
             // Figure out how many leading zero bytes to remove.
             let shift := 0
-            for { let i := 0 } and(lt(i, 32), eq(byte(i, _in), 0)) { i := add(i, 1) } { shift := add(shift, 1) }
+            for { let i := 0 } and(lt(i, 32), eq(byte(i, _in), 0)) { i := add(i, 1) } {
+                shift := add(shift, 1)
+            }
 
             // Reserve some space for our output and fix the free memory pointer.
             out := mload(0x40)

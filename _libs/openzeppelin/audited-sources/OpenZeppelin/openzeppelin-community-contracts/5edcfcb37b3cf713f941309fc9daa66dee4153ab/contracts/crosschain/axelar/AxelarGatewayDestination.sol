@@ -84,14 +84,15 @@ abstract contract AxelarGatewayDestination is IERC7786GatewayDestinationPassive,
         );
 
         // Active mode
-        bytes4 result = IERC7786Receiver(receiver.parseAddress()).executeMessage(
-            address(0), // not needed in active mode
-            new bytes(0), // not needed in active mode
-            sourceChain,
-            sender,
-            payload,
-            attributes
-        );
+        bytes4 result = IERC7786Receiver(receiver.parseAddress())
+            .executeMessage(
+                address(0), // not needed in active mode
+                new bytes(0), // not needed in active mode
+                sourceChain,
+                sender,
+                payload,
+                attributes
+            );
         require(result == IERC7786Receiver.executeMessage.selector, ReceiverExecutionFailed());
     }
 }

@@ -3,7 +3,6 @@ pragma solidity ^0.8.9;
 
 import "../interfaces/IQuorumRegistry.sol";
 import "../interfaces/IServiceManager.sol";
-
 import "../libraries/BLS.sol";
 import "../libraries/BytesLib.sol";
 import "./Repository.sol";

@@ -8,7 +8,6 @@ import "../state/Deserialize.sol";
 import "../state/Machine.sol";
 import "../state/Module.sol";
 import "../state/Value.sol";
-
 import "./IOneStepProver.sol";
 
 contract OneStepProver0 is IOneStepProver {

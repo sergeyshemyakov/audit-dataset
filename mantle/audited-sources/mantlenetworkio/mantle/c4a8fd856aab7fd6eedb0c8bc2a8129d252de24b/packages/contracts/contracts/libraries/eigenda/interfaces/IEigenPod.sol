@@ -2,7 +2,6 @@
 pragma solidity ^0.8.9;
 
 import "../libraries/BeaconChainProofs.sol";
-
 import "./IBeaconChainOracle.sol";
 import "./IEigenPodManager.sol";
 
@@ -10,13 +9,13 @@ import "./IEigenPodManager.sol";
  * @title Interface for solo staking pods that have their withdrawal credentials pointed to EigenLayer.
  * @author Layr Labs, Inc.
  */
+
 interface IEigenPod {
     enum VALIDATOR_STATUS {
         INACTIVE, // doesnt exist
         ACTIVE, // staked on ethpos and withdrawal credentials are pointed to the EigenPod
         OVERCOMMITTED, // proven to be overcommitted to EigenLayer
         WITHDRAWN // withdrawn from the Beacon Chain
-
     }
 
     // this struct keeps track of PartialWithdrawalClaims

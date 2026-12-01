@@ -24,11 +24,9 @@ import {L1ERC20Gateway} from "./L1ERC20Gateway.sol";
 contract L1WETHGateway is Initializable, ScrollGatewayBase, L1ERC20Gateway {
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of L2 WETH address.
     address public immutable l2WETH;
@@ -37,11 +35,10 @@ contract L1WETHGateway is Initializable, ScrollGatewayBase, L1ERC20Gateway {
     // solhint-disable-next-line var-name-mixedcase
     address public immutable WETH;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _WETH, address _l2WETH) {
         WETH = _WETH;
         l2WETH = _l2WETH;
@@ -60,22 +57,18 @@ contract L1WETHGateway is Initializable, ScrollGatewayBase, L1ERC20Gateway {
         require(msg.sender == WETH, "only WETH");
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function getL2ERC20Address(address) public view override returns (address) {
         return l2WETH;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function finalizeWithdrawERC20(
@@ -98,11 +91,9 @@ contract L1WETHGateway is Initializable, ScrollGatewayBase, L1ERC20Gateway {
         emit FinalizeWithdrawERC20(_l1Token, _l2Token, _from, _to, _amount, _data);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L1ERC20Gateway
     function _deposit(address _token, address _to, uint256 _amount, bytes memory _data, uint256 _gasLimit)

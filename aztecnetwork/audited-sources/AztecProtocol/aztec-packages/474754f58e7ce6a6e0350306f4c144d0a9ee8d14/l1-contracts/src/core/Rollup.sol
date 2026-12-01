@@ -133,11 +133,7 @@ contract Rollup is IStaking, IValidatorSelection, IRollup, RollupCore {
      * @return The committee commitment for the given timestamp
      * @return The committee size for the given timestamp
      */
-    function getCommitteeCommitmentAt(Timestamp _ts)
-        external
-        override(IValidatorSelection)
-        returns (bytes32, uint256)
-    {
+    function getCommitteeCommitmentAt(Timestamp _ts) external override(IValidatorSelection) returns (bytes32, uint256) {
         return ValidatorOperationsExtLib.getCommitteeCommitmentAt(getEpochAt(_ts));
     }
 

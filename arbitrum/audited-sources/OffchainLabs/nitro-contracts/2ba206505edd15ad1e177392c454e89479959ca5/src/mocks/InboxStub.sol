@@ -8,7 +8,6 @@ import "../bridge/IBridge.sol";
 import "../bridge/IInbox.sol";
 
 import "../bridge/Messages.sol";
-
 import {
     L1MessageType_L2FundedByL1,
     L1MessageType_submitRetryableTx,

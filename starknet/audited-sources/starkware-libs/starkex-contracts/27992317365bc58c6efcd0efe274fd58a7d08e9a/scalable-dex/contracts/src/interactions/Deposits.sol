@@ -7,12 +7,11 @@ import "../interfaces/MKeyGetters.sol";
 import "../interfaces/MOperator.sol";
 import "../interfaces/MTokenAssetData.sol";
 import "../interfaces/MTokenQuantization.sol";
-
 import "../interfaces/MTokens.sol";
 import "../libraries/LibConstants.sol";
 
 /**
- * For a user to perform a deposit to the contract two calls need to take place:
+ *   For a user to perform a deposit to the contract two calls need to take place:
  *
  *   1. A call to an ERC20 contract, authorizing this contract to transfer funds on behalf of the user.
  *   2. A call to :sol:func:`deposit` indicating the starkKey, amount, asset type and target vault ID to which to send the deposit.
@@ -40,6 +39,7 @@ import "../libraries/LibConstants.sol";
  *
  *   Calling depositCancel and depositReclaim can only be done via an ethKey that is associated with
  *   that vault's starkKey. This is enforced by the contract.
+ *
  */
 contract Deposits is
     MainStorage,
@@ -149,7 +149,10 @@ contract Deposits is
     }
 
     function deposit( // NOLINT: locked-ether.
-    uint256 starkKey, uint256 assetType, uint256 vaultId)
+        uint256 starkKey,
+        uint256 assetType,
+        uint256 vaultId
+    )
         external
         payable
     {
@@ -157,8 +160,11 @@ contract Deposits is
         deposit(starkKey, assetType, vaultId, toQuantized(assetType, msg.value));
     }
 
-    function depositCancel(uint256 starkKey, uint256 assetId, uint256 vaultId) external isSenderStarkKey(starkKey) 
-    // No notFrozen modifier: This function can always be used, even when frozen.
+    function depositCancel(uint256 starkKey, uint256 assetId, uint256 vaultId)
+        external
+        isSenderStarkKey(starkKey)
+        // No notFrozen modifier: This function can always be used, even when frozen.
+
     {
         require(vaultId <= MAX_VAULT_ID, "OUT_OF_RANGE_VAULT_ID");
 
@@ -170,8 +176,11 @@ contract Deposits is
         emit LogDepositCancel(starkKey, vaultId, assetId);
     }
 
-    function depositReclaim(uint256 starkKey, uint256 assetId, uint256 vaultId) external isSenderStarkKey(starkKey) 
-    // No notFrozen modifier: This function can always be used, even when frozen.
+    function depositReclaim(uint256 starkKey, uint256 assetId, uint256 vaultId)
+        external
+        isSenderStarkKey(starkKey)
+        // No notFrozen modifier: This function can always be used, even when frozen.
+
     {
         require(vaultId <= MAX_VAULT_ID, "OUT_OF_RANGE_VAULT_ID");
         uint256 assetType = assetId;
@@ -201,7 +210,8 @@ contract Deposits is
     function depositNftReclaim(uint256 starkKey, uint256 assetType, uint256 vaultId, uint256 tokenId)
         external
         isSenderStarkKey(starkKey)
-    // No notFrozen modifier: This function can always be used, even when frozen.
+        // No notFrozen modifier: This function can always be used, even when frozen.
+
     {
         require(vaultId <= MAX_VAULT_ID, "OUT_OF_RANGE_VAULT_ID");
 

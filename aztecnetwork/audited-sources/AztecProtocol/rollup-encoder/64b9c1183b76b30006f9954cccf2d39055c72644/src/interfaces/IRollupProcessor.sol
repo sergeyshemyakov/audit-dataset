@@ -30,9 +30,7 @@ interface IRollupProcessor {
 
     function approveProof(bytes32 _proofHash) external;
 
-    function depositPendingFunds(uint256 _assetId, uint256 _amount, address _owner, bytes32 _proofHash)
-        external
-        payable;
+    function depositPendingFunds(uint256 _assetId, uint256 _amount, address _owner, bytes32 _proofHash) external payable;
 
     function offchainData(uint256 _rollupId, uint256 _chunk, uint256 _totalChunks, bytes calldata _offchainTxData)
         external;

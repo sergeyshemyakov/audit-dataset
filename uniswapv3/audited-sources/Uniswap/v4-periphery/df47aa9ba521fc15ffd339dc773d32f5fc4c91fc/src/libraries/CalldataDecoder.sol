@@ -213,11 +213,7 @@ library CalldataDecoder {
     }
 
     /// @dev equivalent to: abi.decode(params, (Currency, uint256)) in calldata
-    function decodeCurrencyAndUint256(bytes calldata params)
-        internal
-        pure
-        returns (Currency currency, uint256 amount)
-    {
+    function decodeCurrencyAndUint256(bytes calldata params) internal pure returns (Currency currency, uint256 amount) {
         assembly ("memory-safe") {
             currency := calldataload(params.offset)
             amount := calldataload(add(params.offset, 0x20))

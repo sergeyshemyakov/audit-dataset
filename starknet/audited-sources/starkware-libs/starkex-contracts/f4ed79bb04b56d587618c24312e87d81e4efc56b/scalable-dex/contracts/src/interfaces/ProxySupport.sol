@@ -7,7 +7,7 @@ import "./BlockDirectCall.sol";
 import "./ContractInitializer.sol";
 
 /**
- * This contract contains the code commonly needed for a contract to be deployed behind
+ *   This contract contains the code commonly needed for a contract to be deployed behind
  *   an upgradability proxy.
  *   It perform the required semantics of the proxy pattern,
  *   but in a generic manner.

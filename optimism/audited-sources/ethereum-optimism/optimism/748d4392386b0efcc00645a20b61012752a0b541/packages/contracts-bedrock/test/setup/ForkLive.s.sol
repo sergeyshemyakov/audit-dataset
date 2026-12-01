@@ -8,31 +8,26 @@ import {stdToml} from "forge-std/StdToml.sol";
 import {DelegateCaller} from "test/mocks/Callers.sol";
 
 // Scripts
-
 import {Deploy} from "scripts/deploy/Deploy.s.sol";
 import {Deployer} from "scripts/deploy/Deployer.sol";
 import {Config} from "scripts/libraries/Config.sol";
 
 // Libraries
-
 import {LibString} from "@solady/utils/LibString.sol";
 import {Claim, GameTypes} from "src/dispute/lib/Types.sol";
 import {EIP1967Helper} from "test/mocks/EIP1967Helper.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IOPContractsManager} from "interfaces/L1/IOPContractsManager.sol";
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {IFaultDisputeGame} from "interfaces/dispute/IFaultDisputeGame.sol";
 import {IPermissionedDisputeGame} from "interfaces/dispute/IPermissionedDisputeGame.sol";
-
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
 
@@ -222,27 +217,33 @@ contract ForkLive is Deployer {
         ISuperchainConfig superchainConfig = ISuperchainConfig(artifacts.mustGetAddress("SuperchainConfigProxy"));
         address superchainPAO = IProxyAdmin(EIP1967Helper.getAdmin(address(superchainConfig))).owner();
         vm.etch(superchainPAO, vm.getDeployedCode("test/mocks/Callers.sol:DelegateCaller"));
-        DelegateCaller(superchainPAO).dcForward(
-            address(0x026b2F158255Beac46c1E7c6b8BbF29A4b6A7B76),
-            abi.encodeCall(IOPContractsManager.upgrade, (new IOPContractsManager.OpChainConfig[](0)))
-        );
+        DelegateCaller(superchainPAO)
+            .dcForward(
+                address(0x026b2F158255Beac46c1E7c6b8BbF29A4b6A7B76),
+                abi.encodeCall(IOPContractsManager.upgrade, (new IOPContractsManager.OpChainConfig[](0)))
+            );
 
         // Start by doing Upgrade 13.
-        DelegateCaller(upgrader).dcForward(
-            address(0x026b2F158255Beac46c1E7c6b8BbF29A4b6A7B76), abi.encodeCall(IOPContractsManager.upgrade, (opChains))
-        );
+        DelegateCaller(upgrader)
+            .dcForward(
+                address(0x026b2F158255Beac46c1E7c6b8BbF29A4b6A7B76),
+                abi.encodeCall(IOPContractsManager.upgrade, (opChains))
+            );
 
         // Then do Upgrade 14.
-        DelegateCaller(upgrader).dcForward(
-            address(0x3A1f523a4bc09cd344A2745a108Bb0398288094F), abi.encodeCall(IOPContractsManager.upgrade, (opChains))
-        );
+        DelegateCaller(upgrader)
+            .dcForward(
+                address(0x3A1f523a4bc09cd344A2745a108Bb0398288094F),
+                abi.encodeCall(IOPContractsManager.upgrade, (opChains))
+            );
 
         // Like with Upgrade 13, we need to first call U16 from the Superchain ProxyAdmin owner to
         // trigger the upgrade of the SuperchainConfig contract.
         vm.etch(superchainPAO, vm.getDeployedCode("test/mocks/Callers.sol:DelegateCaller"));
-        DelegateCaller(superchainPAO).dcForward(
-            address(opcm), abi.encodeCall(IOPContractsManager.upgrade, (new IOPContractsManager.OpChainConfig[](0)))
-        );
+        DelegateCaller(superchainPAO)
+            .dcForward(
+                address(opcm), abi.encodeCall(IOPContractsManager.upgrade, (new IOPContractsManager.OpChainConfig[](0)))
+            );
 
         // Then do the final upgrade.
         DelegateCaller(upgrader).dcForward(address(opcm), abi.encodeCall(IOPContractsManager.upgrade, (opChains)));

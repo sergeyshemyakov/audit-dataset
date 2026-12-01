@@ -6,11 +6,9 @@ pragma solidity ^0.8.9;
  * @author Bakaoh (with modifications)
  */
 library Lib_RLPWriter {
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * RLP encodes a byte string.
@@ -77,11 +75,9 @@ library Lib_RLPWriter {
         return encoded;
     }
 
-    /**
-     *
+    /*********************
      * Private Functions *
-     *
-     */
+     *********************/
 
     /**
      * Encode the first byte, followed by the `len` in binary form if `length` is more than 55.

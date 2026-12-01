@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 import {SafeCall} from "../libraries/SafeCall.sol";
-
 import {CrossDomainMessenger} from "./CrossDomainMessenger.sol";
 import {ILegacyMintableERC20, IOptimismMintableERC20} from "./IOptimismMintableERC20.sol";
 import {OptimismMintableERC20} from "./OptimismMintableERC20.sol";

@@ -1,10 +1,11 @@
 pragma solidity 0.4.19;
-
 import "./Extension.sol";
+
 
 /// @title Gnosis Safe - A multisignature wallet with support for confirmations using signed messages based on ERC191.
 /// @author Stefan George - <stefan@gnosis.pm>
 contract GnosisSafe {
+
     event ContractCreation(address newContract);
 
     string public constant NAME = "Gnosis Safe";
@@ -17,11 +18,11 @@ contract GnosisSafe {
     Extension[] public extensions;
 
     // isOwner mapping allows to check if an address is a Safe owner.
-    mapping(address => bool) public isOwner;
+    mapping (address => bool) public isOwner;
     // isExtension mapping allows to check if an extension was whitelisted.
-    mapping(address => bool) public isExtension;
+    mapping (address => bool) public isExtension;
     // isConfirmed mapping allows to check if a transaction was confirmed by an owner via a confirm transaction.
-    mapping(address => mapping(bytes32 => bool)) public isConfirmed;
+    mapping (address => mapping (bytes32 => bool)) public isConfirmed;
 
     enum Operation {
         Call,
@@ -35,14 +36,21 @@ contract GnosisSafe {
     }
 
     /// @dev Fallback function accepts Ether transactions.
-    function() external payable {}
+    function ()
+        external
+        payable
+    {
+
+    }
 
     /// @dev Constructor function triggers setup function.
     /// @param _owners List of Safe owners.
     /// @param _threshold Number of required confirmations for a Safe transaction.
     /// @param to Contract address for optional delegate call.
     /// @param data Data payload for optional delegate call.
-    function GnosisSafe(address[] _owners, uint8 _threshold, address to, bytes data) public {
+    function GnosisSafe(address[] _owners, uint8 _threshold, address to, bytes data)
+        public
+    {
         setup(_owners, _threshold, to, data);
     }
 
@@ -51,7 +59,9 @@ contract GnosisSafe {
     /// @param _threshold Number of required confirmations for a Safe transaction.
     /// @param to Contract address for optional delegate call.
     /// @param data Data payload for optional delegate call.
-    function setup(address[] _owners, uint8 _threshold, address to, bytes data) public {
+    function setup(address[] _owners, uint8 _threshold, address to, bytes data)
+        public
+    {
         // Threshold can only be 0 at initialization.
         // Check ensures that setup function can only be called once.
         require(threshold == 0);
@@ -71,15 +81,17 @@ contract GnosisSafe {
         threshold = _threshold;
         // If a to address is set, an additional delegate call is executed.
         // This call allows further contract setup steps, like adding an extension.
-        if (to != 0) {
+        if (to != 0)
             // Setup has to complete successfully or transaction fails.
             require(executeDelegateCall(to, data));
-        }
     }
 
     /// @dev Allows to upgrade the contract. This can only be done via a Safe transaction.
     /// @param _masterCopy New contract address.
-    function changeMasterCopy(GnosisSafe _masterCopy) public onlyWallet {
+    function changeMasterCopy(GnosisSafe _masterCopy)
+        public
+        onlyWallet
+    {
         // Master copy address cannot be null.
         require(address(_masterCopy) != 0);
         masterCopy = _masterCopy;
@@ -89,7 +101,10 @@ contract GnosisSafe {
     ///      This can only be done via a Safe transaction.
     /// @param owner New owner address.
     /// @param _threshold New threshold.
-    function addOwner(address owner, uint8 _threshold) public onlyWallet {
+    function addOwner(address owner, uint8 _threshold)
+        public
+        onlyWallet
+    {
         // Owner address cannot be null.
         require(owner != 0);
         // No duplicate owners allowed.
@@ -97,9 +112,8 @@ contract GnosisSafe {
         owners.push(owner);
         isOwner[owner] = true;
         // Change threshold if threshold was changed.
-        if (threshold != _threshold) {
+        if (threshold != _threshold)
             changeThreshold(_threshold);
-        }
     }
 
     /// @dev Allows to remove an owner from the Safe and update the threshold at the same time.
@@ -107,7 +121,10 @@ contract GnosisSafe {
     /// @param ownerIndex Array index position of owner address to be removed.
     /// @param owner Owner address to be removed.
     /// @param _threshold New threshold.
-    function removeOwner(uint256 ownerIndex, address owner, uint8 _threshold) public onlyWallet {
+    function removeOwner(uint256 ownerIndex, address owner, uint8 _threshold)
+        public
+        onlyWallet
+    {
         // Only allow to remove an owner, if threshold can still be reached.
         require(owners.length - 1 >= _threshold);
         // Validate owner address corresponds to owner index.
@@ -116,9 +133,8 @@ contract GnosisSafe {
         owners[ownerIndex] = owners[owners.length - 1];
         owners.length--;
         // Change threshold if threshold was changed.
-        if (threshold != _threshold) {
+        if (threshold != _threshold)
             changeThreshold(_threshold);
-        }
     }
 
     /// @dev Allows to replace an owner from the Safe with another address.
@@ -126,7 +142,10 @@ contract GnosisSafe {
     /// @param oldOwnerIndex Array index position of owner address to be replaced.
     /// @param oldOwner Owner address to be replaced.
     /// @param newOwner New owner address.
-    function replaceOwner(uint256 oldOwnerIndex, address oldOwner, address newOwner) public onlyWallet {
+    function replaceOwner(uint256 oldOwnerIndex, address oldOwner, address newOwner)
+        public
+        onlyWallet
+    {
         // Owner address cannot be null.
         require(newOwner != 0);
         // No duplicate owners allowed.
@@ -134,14 +153,17 @@ contract GnosisSafe {
         // Validate owner address corresponds to owner index.
         require(owners[oldOwnerIndex] == oldOwner);
         isOwner[oldOwner] = false;
-        isOwner[newOwner] = true;
+        isOwner[newOwner] =  true;
         owners[oldOwnerIndex] = newOwner;
     }
 
     /// @dev Allows to update the number of required confirmations by Safe owners.
     ///      This can only be done via a Safe transaction.
     /// @param _threshold New threshold.
-    function changeThreshold(uint8 _threshold) public onlyWallet {
+    function changeThreshold(uint8 _threshold)
+        public
+        onlyWallet
+    {
         // Validate that threshold is smaller than numbr of owners.
         require(_threshold <= owners.length);
         // There has to be at least one Safe owner.
@@ -152,7 +174,10 @@ contract GnosisSafe {
     /// @dev Allows to add an extension to the whitelist.
     ///      This can only be done via a Safe transaction.
     /// @param extension Extension to be whitelisted.
-    function addExtension(Extension extension) public onlyWallet {
+    function addExtension(Extension extension)
+        public
+        onlyWallet
+    {
         // Extension address cannot be null.
         require(address(extension) != 0);
         // Extension cannot be added twice.
@@ -165,7 +190,10 @@ contract GnosisSafe {
     ///      This can only be done via a Safe transaction.
     /// @param extensionIndex Array index position of extension to be removed from whitelist.
     /// @param extension Extension to be removed.
-    function removeExtension(uint256 extensionIndex, Extension extension) public onlyWallet {
+    function removeExtension(uint256 extensionIndex, Extension extension)
+        public
+        onlyWallet
+    {
         // Validate extension address corresponds to extension index.
         require(extensions[extensionIndex] == extension);
         isExtension[extension] = false;
@@ -180,7 +208,9 @@ contract GnosisSafe {
     /// @param data Data payload.
     /// @param operation Operation type.
     /// @param _nonce Transaction nonce.
-    function confirmTransaction(address to, uint256 value, bytes data, Operation operation, uint256 _nonce) public {
+    function confirmTransaction(address to, uint256 value, bytes data, Operation operation, uint256 _nonce)
+        public
+    {
         // Only Safe owners are allowed to confirm Safe transactions.
         require(isOwner[msg.sender]);
         bytes32 transactionHash = getTransactionHash(to, value, data, operation, nonce);
@@ -199,17 +229,9 @@ contract GnosisSafe {
     /// @param s Array of signature S values sorted by owner addresses.
     /// @param _owners List of Safe owners confirming via regular transactions sorted by owner addresses.
     /// @param indices List of indeces of Safe owners confirming via regular transactions.
-    function executeTransaction(
-        address to,
-        uint256 value,
-        bytes data,
-        Operation operation,
-        uint8[] v,
-        bytes32[] r,
-        bytes32[] s,
-        address[] _owners,
-        uint256[] indices
-    ) public {
+    function executeTransaction(address to, uint256 value, bytes data, Operation operation, uint8[] v, bytes32[] r, bytes32[] s, address[] _owners, uint256[] indices)
+        public
+    {
         bytes32 transactionHash = getTransactionHash(to, value, data, operation, nonce);
         // There cannot be an owner with address 0.
         address lastOwner = address(0);
@@ -225,9 +247,8 @@ contract GnosisSafe {
                 j += 1;
             }
             // Check confirmations done with signed messages.
-            else {
-                currentOwner = ecrecover(transactionHash, v[i - j], r[i - j], s[i - j]);
-            }
+            else
+                currentOwner = ecrecover(transactionHash, v[i-j], r[i-j], s[i-j]);
             require(isOwner[currentOwner]);
             require(currentOwner > lastOwner);
             lastOwner = currentOwner;
@@ -235,9 +256,8 @@ contract GnosisSafe {
         // Delete storage to receive refunds.
         if (_owners.length > 0) {
             for (i = 0; i < _owners.length; i++) {
-                if (msg.sender != _owners[i]) {
+                if (msg.sender != _owners[i])
                     isConfirmed[_owners[i]][transactionHash] = false;
-                }
             }
         }
         // Increase nonce and execute transaction.
@@ -251,7 +271,9 @@ contract GnosisSafe {
     /// @param data Data payload of extension transaction.
     /// @param operation Operation type of extension transaction.
     /// @param extension Extension address of extension transaction.
-    function executeExtension(address to, uint256 value, bytes data, Operation operation, Extension extension) public {
+    function executeExtension(address to, uint256 value, bytes data, Operation operation, Extension extension)
+        public
+    {
         // Only whitelisted extensions are allowed.
         require(isExtension[extension]);
         // Extension has to confirm transaction.
@@ -260,31 +282,42 @@ contract GnosisSafe {
         execute(to, value, data, operation);
     }
 
-    function execute(address to, uint256 value, bytes data, Operation operation) internal {
-        if (operation == Operation.Call) {
+    function execute(address to, uint256 value, bytes data, Operation operation)
+        internal
+    {
+        if (operation == Operation.Call)
             require(executeCall(to, value, data));
-        } else if (operation == Operation.DelegateCall) {
+        else if (operation == Operation.DelegateCall)
             require(executeDelegateCall(to, data));
-        } else {
+        else {
             address newContract = executeCreate(data);
             require(newContract != 0);
             ContractCreation(newContract);
         }
     }
 
-    function executeCall(address to, uint256 value, bytes data) internal returns (bool success) {
+    function executeCall(address to, uint256 value, bytes data)
+        internal
+        returns (bool success)
+    {
         assembly {
             success := call(not(0), to, value, add(data, 0x20), mload(data), 0, 0)
         }
     }
 
-    function executeDelegateCall(address to, bytes data) internal returns (bool success) {
+    function executeDelegateCall(address to, bytes data)
+        internal
+        returns (bool success)
+    {
         assembly {
             success := delegatecall(not(0), to, add(data, 0x20), mload(data), 0, 0)
         }
     }
 
-    function executeCreate(bytes data) internal returns (address newContract) {
+    function executeCreate(bytes data)
+        internal
+        returns (address newContract)
+    {
         assembly {
             newContract := create(0, add(data, 0x20), mload(data))
         }
@@ -302,38 +335,53 @@ contract GnosisSafe {
         view
         returns (bytes32)
     {
-        return keccak256(bytes1(0x19), this, to, value, data, operation, _nonce);
+        return keccak256(byte(0x19), this, to, value, data, operation, _nonce);
     }
 
     /// @dev Returns array of owners.
     /// @return Array of Safe owners.
-    function getOwners() public view returns (address[]) {
+    function getOwners()
+        public
+        view
+        returns (address[])
+    {
         return owners;
     }
 
     /// @dev Returns array of extensions.
     /// @return Array of extensions.
-    function getExtensions() public view returns (Extension[]) {
+    function getExtensions()
+        public
+        view
+        returns (Extension[])
+    {
         return extensions;
     }
 
     /// @dev Returns a the count of owners that have confirmed the given transaction.
     /// @param transactionHash Safe transaction hash.
-    function getConfirmationCount(bytes32 transactionHash) public view returns (uint256 confirmationCount) {
-        for (uint256 i = 0; i < owners.length; i++) {
-            if (isConfirmed[owners[i]][transactionHash]) {
+    function getConfirmationCount(bytes32 transactionHash)
+        public
+        view
+        returns (uint confirmationCount)
+    {
+        for (uint i = 0; i < owners.length; i++) {
+            if (isConfirmed[owners[i]][transactionHash])
                 confirmationCount++;
-            }
         }
     }
 
     /// @dev Returns a list of owners that have confirmed the given transaction.
     /// @param transactionHash Safe transaction hash.
-    function getConfirmingOwners(bytes32 transactionHash) public view returns (address[] confirmingOwners) {
-        uint256 confirmationCount = getConfirmationCount(transactionHash);
+    function getConfirmingOwners(bytes32 transactionHash)
+        public
+        view
+        returns (address[] confirmingOwners)
+    {
+        uint confirmationCount = getConfirmationCount(transactionHash);
         confirmingOwners = new address[](confirmationCount);
         confirmationCount = 0;
-        for (uint256 i = 0; i < owners.length; i++) {
+        for (uint i = 0; i < owners.length; i++) {
             if (isConfirmed[owners[i]][transactionHash]) {
                 confirmingOwners[confirmationCount] = owners[i];
                 confirmationCount++;

@@ -21,13 +21,11 @@ pragma solidity ^0.8.0;
 import "../../libraries/BytesLib.sol";
 import "../../libraries/MPT.sol";
 import "../IVerifier.sol";
-
 import "../libraries/EVMTypesLib.sol";
 import "../libraries/GasTable.sol";
 import "../libraries/OneStepProof.sol";
 import "../libraries/Params.sol";
 import "../libraries/VerificationContext.sol";
-
 import "../libraries/VerifierHelper.sol";
 
 contract CallOpVerifier is IVerifier {
@@ -105,13 +103,11 @@ contract CallOpVerifier is IVerifier {
 
     function verifyOpCREATE(uint64 offset, OneStepProof.StateProof memory stateProof, bytes calldata encoded)
         internal
-        pure
-    {}
+        pure {}
 
     function verifyOpCALL(uint64 offset, OneStepProof.StateProof memory stateProof, bytes calldata encoded)
         internal
-        pure
-    {}
+        pure {}
 
     function verifyOpRETURN(
         VerificationContext.Context memory ctx,
@@ -122,23 +118,19 @@ contract CallOpVerifier is IVerifier {
 
     function verifyOpCALLCODE(uint64 offset, OneStepProof.StateProof memory stateProof, bytes calldata encoded)
         internal
-        pure
-    {}
+        pure {}
 
     function verifyOpDELEGATECALL(uint64 offset, OneStepProof.StateProof memory stateProof, bytes calldata encoded)
         internal
-        pure
-    {}
+        pure {}
 
     function verifyOpCREATE2(uint64 offset, OneStepProof.StateProof memory stateProof, bytes calldata encoded)
         internal
-        pure
-    {}
+        pure {}
 
     function verifyOpSTATICCALL(uint64 offset, OneStepProof.StateProof memory stateProof, bytes calldata encoded)
         internal
-        pure
-    {}
+        pure {}
 
     function verifyOpREVERT(
         VerificationContext.Context memory ctx,

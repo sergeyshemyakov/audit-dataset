@@ -47,8 +47,7 @@ abstract contract GovernanceProposal is CoreGovernance {
             uint256 _weight = _getWeight(_signer);
             if (_weight > 0) {
                 _hasValidVotes = true;
-                if (
-                    _castVote(
+                if (_castVote(
                         _proposal,
                         _supports[_i],
                         _minimumForVoteWeight,
@@ -56,8 +55,7 @@ abstract contract GovernanceProposal is CoreGovernance {
                         _signer,
                         _sig,
                         _weight
-                    )
-                ) {
+                    )) {
                     return;
                 }
             }
@@ -144,8 +142,9 @@ abstract contract GovernanceProposal is CoreGovernance {
         address _roninTrustedOrganizationContract,
         address _gatewayContract
     ) internal {
-        Proposal.ProposalDetail memory _proposal =
-            _globalProposal.into_proposal_detail(_roninTrustedOrganizationContract, _gatewayContract);
+        Proposal.ProposalDetail memory _proposal = _globalProposal.into_proposal_detail(
+            _roninTrustedOrganizationContract, _gatewayContract
+        );
         bytes32 _globalProposalHash = _globalProposal.hash();
         require(vote[0][_proposal.nonce].hash == _proposal.hash(), "GovernanceAdmin: cast vote for invalid proposal");
         _castVotesBySignatures(

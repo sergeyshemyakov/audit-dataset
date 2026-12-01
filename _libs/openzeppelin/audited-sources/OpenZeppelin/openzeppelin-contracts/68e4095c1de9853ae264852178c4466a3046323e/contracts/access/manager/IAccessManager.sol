@@ -102,10 +102,7 @@ interface IAccessManager {
      * NOTE: This function does not report the permissions of the admin functions in the manager itself. These are defined by the
      * {AccessManager} documentation.
      */
-    function canCall(address caller, address target, bytes4 selector)
-        external
-        view
-        returns (bool allowed, uint32 delay);
+    function canCall(address caller, address target, bytes4 selector) external view returns (bool allowed, uint32 delay);
 
     /**
      * @dev Expiration delay for scheduled proposals. Defaults to 1 week.

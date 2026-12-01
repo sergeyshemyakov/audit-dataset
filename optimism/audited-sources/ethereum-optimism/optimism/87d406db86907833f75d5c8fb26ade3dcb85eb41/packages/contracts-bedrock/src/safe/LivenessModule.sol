@@ -3,7 +3,6 @@ pragma solidity 0.8.15;
 
 // Safe
 import {Safe} from "safe-contracts/Safe.sol";
-
 import {OwnerManager} from "safe-contracts/base/OwnerManager.sol";
 import {Enum} from "safe-contracts/common/Enum.sol";
 
@@ -165,9 +164,7 @@ contract LivenessModule is ISemver {
 
             // We now attempt remove the owner from the safe.
             _removeOwner({
-                _prevOwner: _previousOwners[i],
-                _ownerToRemove: _ownersToRemove[i],
-                _newOwnersCount: ownersCount
+                _prevOwner: _previousOwners[i], _ownerToRemove: _ownersToRemove[i], _newOwnersCount: ownersCount
             });
 
             // when all owners are removed and the sole owner is the fallback owner, the

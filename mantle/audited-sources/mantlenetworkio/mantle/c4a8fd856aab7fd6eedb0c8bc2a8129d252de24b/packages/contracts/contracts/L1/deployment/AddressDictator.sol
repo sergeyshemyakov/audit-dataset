@@ -10,30 +10,26 @@ import {Lib_AddressManager} from "../../libraries/resolver/Lib_AddressManager.so
  *      AddressManager to a hot wallet or hardware wallet.
  */
 contract AddressDictator {
-    /**
-     *
+    /*********
      * Types *
-     *
-     */
+     *********/
+
     struct NamedAddress {
         string name;
         address addr;
     }
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     Lib_AddressManager public manager;
     address public finalOwner;
     NamedAddress[] namedAddresses;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _manager Address of the AddressManager contract.
@@ -52,11 +48,9 @@ contract AddressDictator {
         }
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Called to finalize the transfer, this function is callable by anyone, but will only result in
@@ -82,11 +76,9 @@ contract AddressDictator {
         manager.transferOwnership(finalOwner);
     }
 
-    /**
-     *
+    /******************
      * View Functions *
-     *
-     */
+     ******************/
 
     /**
      * Returns the full namedAddresses array.

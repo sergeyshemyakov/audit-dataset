@@ -127,7 +127,7 @@ contract ReleaseGold is UsingRegistry, ReentrancyGuard, IReleaseGold, Initializa
         _;
     }
 
-    function() external payable {} // solhint-disable no-empty-blocks
+    function() external payable; // solhint-disable no-empty-blocks
 
     /**
      * @notice A constructor for initialising a new instance of a Releasing Schedule contract.
@@ -366,9 +366,8 @@ contract ReleaseGold is UsingRegistry, ReentrancyGuard, IReleaseGold, Initializa
 
         if (
             block.timestamp
-                >= releaseSchedule.releaseStartTime.add(
-                    releaseSchedule.numReleasePeriods.mul(releaseSchedule.releasePeriod)
-                )
+                >= releaseSchedule.releaseStartTime
+                .add(releaseSchedule.numReleasePeriods.mul(releaseSchedule.releasePeriod))
         ) {
             return totalBalance;
         }

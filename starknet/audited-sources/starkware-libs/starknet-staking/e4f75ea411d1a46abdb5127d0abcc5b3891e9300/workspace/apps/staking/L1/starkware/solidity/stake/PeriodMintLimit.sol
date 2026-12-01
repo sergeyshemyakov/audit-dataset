@@ -9,7 +9,7 @@ uint256 constant PERIOD_MINT_CAP = 6_500_000 * 10 ** 18;
 uint256 constant MINTING_PERIOD_DURATION = 1 weeks;
 
 /**
- * PeriodMintLimit limits the amount of minted token in a period.
+ *   PeriodMintLimit limits the amount of minted token in a period.
  */
 abstract contract PeriodMintLimit {
     // Named storage slot tags.

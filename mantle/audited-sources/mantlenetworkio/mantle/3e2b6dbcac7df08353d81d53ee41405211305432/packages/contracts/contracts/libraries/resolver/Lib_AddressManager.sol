@@ -8,25 +8,21 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
  * @title Lib_AddressManager
  */
 contract Lib_AddressManager is Ownable {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event AddressSet(string indexed _name, address _newAddress, address _oldAddress);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     mapping(bytes32 => address) private addresses;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Changes the address associated with a particular name.
@@ -50,11 +46,9 @@ contract Lib_AddressManager is Ownable {
         return addresses[_getNameHash(_name)];
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Computes the hash of a name.

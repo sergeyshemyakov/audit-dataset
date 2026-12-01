@@ -9,11 +9,10 @@ import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
  * @title iOVM_StateManager
  */
 interface iOVM_StateManager {
-    /**
-     *
+    /*******************
      * Data Structures *
-     *
-     */
+     *******************/
+
     enum ItemState {
         ITEM_UNTOUCHED,
         ITEM_LOADED,
@@ -21,27 +20,24 @@ interface iOVM_StateManager {
         ITEM_COMMITTED
     }
 
-    /**
-     *
+    /***************************
      * Public Functions: Misc *
-     *
-     */
+     ***************************/
+
     function isAuthenticated(address _address) external view returns (bool);
 
-    /**
-     *
+    /***************************
      * Public Functions: Setup *
-     *
-     */
+     ***************************/
+
     function owner() external view returns (address _owner);
     function ovmExecutionManager() external view returns (address _ovmExecutionManager);
     function setExecutionManager(address _ovmExecutionManager) external;
 
-    /**
-     *
+    /************************************
      * Public Functions: Account Access *
-     *
-     */
+     ************************************/
+
     function putAccount(address _address, Lib_OVMCodec.Account memory _account) external;
     function putEmptyAccount(address _address) external;
     function getAccount(address _address) external view returns (Lib_OVMCodec.Account memory _account);
@@ -61,11 +57,10 @@ interface iOVM_StateManager {
     function wasAccountChanged(address _address) external view returns (bool);
     function wasAccountCommitted(address _address) external view returns (bool);
 
-    /**
-     *
+    /************************************
      * Public Functions: Storage Access *
-     *
-     */
+     ************************************/
+
     function putContractStorage(address _contract, bytes32 _key, bytes32 _value) external;
     function getContractStorage(address _contract, bytes32 _key) external view returns (bytes32 _value);
     function hasContractStorage(address _contract, bytes32 _key) external view returns (bool _exists);
@@ -75,9 +70,7 @@ interface iOVM_StateManager {
     function testAndSetContractStorageChanged(address _contract, bytes32 _key)
         external
         returns (bool _wasContractStorageAlreadyChanged);
-    function commitContractStorage(address _contract, bytes32 _key)
-        external
-        returns (bool _wasContractStorageCommitted);
+    function commitContractStorage(address _contract, bytes32 _key) external returns (bool _wasContractStorageCommitted);
     function incrementTotalUncommittedContractStorage() external;
     function getTotalUncommittedContractStorage() external view returns (uint256 _total);
     function wasContractStorageChanged(address _contract, bytes32 _key) external view returns (bool);

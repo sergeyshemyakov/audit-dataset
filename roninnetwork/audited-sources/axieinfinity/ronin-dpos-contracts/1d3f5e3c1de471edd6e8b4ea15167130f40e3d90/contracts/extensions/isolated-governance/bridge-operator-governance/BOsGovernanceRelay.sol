@@ -3,7 +3,6 @@ pragma solidity ^0.8.0;
 
 import "../../../extensions/isolated-governance/IsolatedGovernance.sol";
 import "../../../interfaces/consumers/SignatureConsumer.sol";
-
 import "../../../libraries/AddressArrayUtils.sol";
 import "../../../libraries/BridgeOperatorsBallot.sol";
 
@@ -38,10 +37,8 @@ abstract contract BOsGovernanceRelay is SignatureConsumer, IsolatedGovernance {
         bytes32 _domainSeperator
     ) internal {
         require(
-            (
-                _ballot.period >= _lastSyncedBridgeOperatorSetInfo.period
-                    && _ballot.epoch > _lastSyncedBridgeOperatorSetInfo.epoch
-            ),
+            (_ballot.period >= _lastSyncedBridgeOperatorSetInfo.period
+                    && _ballot.epoch > _lastSyncedBridgeOperatorSetInfo.epoch),
             "BOsGovernanceRelay: query for outdated bridge operator set"
         );
         BridgeOperatorsBallot.verifyBallot(_ballot);

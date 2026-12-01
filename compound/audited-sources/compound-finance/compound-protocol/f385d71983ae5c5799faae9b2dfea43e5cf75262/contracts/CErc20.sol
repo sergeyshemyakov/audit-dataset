@@ -37,9 +37,7 @@ contract CErc20 is CToken {
         EIP20Interface(underlying).totalSupply(); // Sanity check the underlying
     }
 
-    /**
-     * User Interface **
-     */
+    /*** User Interface ***/
 
     /**
      * @notice Sender supplies assets into the market and receives cTokens in exchange
@@ -114,9 +112,7 @@ contract CErc20 is CToken {
         return liquidateBorrowInternal(borrower, repayAmount, cTokenCollateral);
     }
 
-    /**
-     * Safe Token **
-     */
+    /*** Safe Token ***/
 
     /**
      * @notice Gets balance of this contract in terms of the underlying

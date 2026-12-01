@@ -7,7 +7,6 @@ import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.s
 
 import {IBridgeManager} from "../../interfaces/bridge/IBridgeManager.sol";
 import {AddressArrayUtils} from "../../libraries/AddressArrayUtils.sol";
-
 import {TUint256Slot} from "../../types/Types.sol";
 import "../../utils/CommonErrors.sol";
 import {ContractType} from "../../utils/ContractType.sol";
@@ -289,10 +288,9 @@ abstract contract BridgeManager is IBridgeManager, BridgeManagerQuorum, BridgeMa
             }
 
             // Check not yet added operators
-            addeds[i] = (
-                $._governorWeight[iGovernor] + $._governorWeight[iOperator] + $._operatorWeight[iOperator]
-                    + $._operatorWeight[iGovernor]
-            ) == 0;
+            addeds[i] =
+                ($._governorWeight[iGovernor] + $._governorWeight[iOperator] + $._operatorWeight[iOperator]
+                            + $._operatorWeight[iGovernor]) == 0;
 
             // Only add the valid operator
             if (addeds[i]) {

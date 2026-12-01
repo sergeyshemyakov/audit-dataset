@@ -6,7 +6,6 @@ import {Gateway} from "fhevm/gateway/lib/Gateway.sol";
 import {TFHE, ebool, einput, euint64} from "fhevm/lib/TFHE.sol";
 
 import {IConfidentialFungibleToken} from "../interfaces/IConfidentialFungibleToken.sol";
-
 import {TFHESafeMath} from "../utils/TFHESafeMath.sol";
 import {ConfidentialFungibleTokenUtils} from "./utils/ConfidentialFungibleTokenUtils.sol";
 

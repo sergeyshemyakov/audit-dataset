@@ -1,25 +1,22 @@
 // SPDX-License-Identifier: AGPL-3.0
 pragma solidity 0.8.33;
-
 import {IGenericErrors} from "../../interfaces/IGenericErrors.sol";
-
 import {FinalizedStateHashing} from "../../libraries/FinalizedStateHashing.sol";
 import {Mimc} from "../../libraries/Mimc.sol";
 import {IAcceptForcedTransactions} from "./interfaces/IAcceptForcedTransactions.sol";
 import {IAddressFilter} from "./interfaces/IAddressFilter.sol";
 import {IForcedTransactionGateway} from "./interfaces/IForcedTransactionGateway.sol";
-
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
 
 import {LibRLP} from "solady/src/utils/LibRLP.sol";
 
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
+
 /**
  * @title Contract to manage forced transactions on L1.
  * @author Consensys Software Inc.
  * @custom:security-contact security-report@linea.build
  */
-
 contract ForcedTransactionGateway is AccessControl, IForcedTransactionGateway {
     using Mimc for *;
     using LibRLP for *;
@@ -192,8 +189,8 @@ contract ForcedTransactionGateway is AccessControl, IForcedTransactionGateway {
         uint256 blockNumberDeadline;
         unchecked {
             /// @dev Converts elapsed time since last finalization to L2 blocks using the configured block time.
-            blockNumberDeadline = currentFinalizedL2BlockNumber
-                + (block.timestamp - _lastFinalizedState.timestamp) / L2_BLOCK_DURATION_SECONDS + L2_BLOCK_BUFFER;
+            blockNumberDeadline = currentFinalizedL2BlockNumber + (block.timestamp - _lastFinalizedState.timestamp)
+                / L2_BLOCK_DURATION_SECONDS + L2_BLOCK_BUFFER;
         }
 
         if (blockNumberDeadline <= previousForcedTransactionBlockDeadline) {

@@ -95,9 +95,9 @@ contract CpuConstraintPoly {
             let PRIME := 0x800000000000011000000000000000000000000000000000000000000000001
             // Copy input from calldata to memory.
             calldatacopy(0x0, 0x0, /*Input data size*/ 0x2bc0)
-            let point /*oods_point*/ := mload(0x460)
+            let point := /*oods_point*/ mload(0x460)
             function expmod(base, exponent, modulus) -> result {
-                let p /*expmod_context*/ := 0x3fe0
+                let p := /*expmod_context*/ 0x3fe0
                 mstore(p, 0x20) // Length of Base.
                 mstore(add(p, 0x20), 0x20) // Length of Exponent.
                 mstore(add(p, 0x40), 0x20) // Length of Modulus.
@@ -105,7 +105,9 @@ contract CpuConstraintPoly {
                 mstore(add(p, 0x80), exponent) // Exponent.
                 mstore(add(p, 0xa0), modulus) // Modulus.
                 // Call modexp precompile.
-                if iszero(staticcall(not(0), 0x05, p, 0xc0, p, 0x20)) { revert(0, 0) }
+                if iszero(staticcall(not(0), 0x05, p, 0xc0, p, 0x20)) {
+                    revert(0, 0)
+                }
                 result := mload(p)
             }
             {
@@ -157,7 +159,9 @@ contract CpuConstraintPoly {
                 mstore(
                     0x3240,
                     expmod( /*trace_generator*/
-                        mload(0x440), mul(16, sub(div( /*trace_length*/ mload(0x80), 16), 1)), PRIME
+                        mload(0x440),
+                        mul(16, sub(div( /*trace_length*/ mload(0x80), 16), 1)),
+                        PRIME
                     )
                 )
 
@@ -165,7 +169,9 @@ contract CpuConstraintPoly {
                 mstore(
                     0x3260,
                     expmod( /*trace_generator*/
-                        mload(0x440), mul(2, sub(div( /*trace_length*/ mload(0x80), 2), 1)), PRIME
+                        mload(0x440),
+                        mul(2, sub(div( /*trace_length*/ mload(0x80), 2), 1)),
+                        PRIME
                     )
                 )
 
@@ -173,7 +179,9 @@ contract CpuConstraintPoly {
                 mstore(
                     0x3280,
                     expmod( /*trace_generator*/
-                        mload(0x440), mul(4, sub(div( /*trace_length*/ mload(0x80), 4), 1)), PRIME
+                        mload(0x440),
+                        mul(4, sub(div( /*trace_length*/ mload(0x80), 4), 1)),
+                        PRIME
                     )
                 )
 
@@ -181,7 +189,9 @@ contract CpuConstraintPoly {
                 mstore(
                     0x32a0,
                     expmod( /*trace_generator*/
-                        mload(0x440), mul(8, sub(div( /*trace_length*/ mload(0x80), 8), 1)), PRIME
+                        mload(0x440),
+                        mul(8, sub(div( /*trace_length*/ mload(0x80), 8), 1)),
+                        PRIME
                     )
                 )
 
@@ -204,7 +214,9 @@ contract CpuConstraintPoly {
                 mstore(
                     0x3320,
                     expmod( /*trace_generator*/
-                        mload(0x440), mul(512, sub(div( /*trace_length*/ mload(0x80), 512), 1)), PRIME
+                        mload(0x440),
+                        mul(512, sub(div( /*trace_length*/ mload(0x80), 512), 1)),
+                        PRIME
                     )
                 )
 
@@ -212,7 +224,9 @@ contract CpuConstraintPoly {
                 mstore(
                     0x3340,
                     expmod( /*trace_generator*/
-                        mload(0x440), mul(256, sub(div( /*trace_length*/ mload(0x80), 256), 1)), PRIME
+                        mload(0x440),
+                        mul(256, sub(div( /*trace_length*/ mload(0x80), 256), 1)),
+                        PRIME
                     )
                 )
 
@@ -226,7 +240,9 @@ contract CpuConstraintPoly {
                 mstore(
                     0x3380,
                     expmod( /*trace_generator*/
-                        mload(0x440), mul(32768, sub(div( /*trace_length*/ mload(0x80), 32768), 1)), PRIME
+                        mload(0x440),
+                        mul(32768, sub(div( /*trace_length*/ mload(0x80), 32768), 1)),
+                        PRIME
                     )
                 )
 
@@ -240,7 +256,9 @@ contract CpuConstraintPoly {
                 mstore(
                     0x33c0,
                     expmod( /*trace_generator*/
-                        mload(0x440), mul(1024, sub(div( /*trace_length*/ mload(0x80), 1024), 1)), PRIME
+                        mload(0x440),
+                        mul(1024, sub(div( /*trace_length*/ mload(0x80), 1024), 1)),
+                        PRIME
                     )
                 )
 
@@ -335,8 +353,7 @@ contract CpuConstraintPoly {
                 // domains[1] = point^(trace_length / 16) - trace_generator^(15 * trace_length / 16).
                 mstore(
                     0x35e0,
-                    addmod(
-                        /*point^(trace_length / 16)*/
+                    addmod( /*point^(trace_length / 16)*/
                         mload(0x30c0),
                         sub(PRIME, /*trace_generator^(15 * trace_length / 16)*/ mload(0x3220)),
                         PRIME
@@ -404,8 +421,7 @@ contract CpuConstraintPoly {
                 // domains[12] = point^(trace_length / 256) - trace_generator^(255 * trace_length / 256).
                 mstore(
                     0x3740,
-                    addmod(
-                        /*point^(trace_length / 256)*/
+                    addmod( /*point^(trace_length / 256)*/
                         mload(0x3140),
                         sub(PRIME, /*trace_generator^(255 * trace_length / 256)*/ mload(0x32c0)),
                         PRIME
@@ -416,8 +432,7 @@ contract CpuConstraintPoly {
                 // domains[13] = point^(trace_length / 256) - trace_generator^(63 * trace_length / 64).
                 mstore(
                     0x3760,
-                    addmod(
-                        /*point^(trace_length / 256)*/
+                    addmod( /*point^(trace_length / 256)*/
                         mload(0x3140),
                         sub(PRIME, /*trace_generator^(63 * trace_length / 64)*/ mload(0x32e0)),
                         PRIME
@@ -428,8 +443,7 @@ contract CpuConstraintPoly {
                 // domains[14] = point^(trace_length / 512) - trace_generator^(trace_length / 2).
                 mstore(
                     0x3780,
-                    addmod(
-                        /*point^(trace_length / 512)*/
+                    addmod( /*point^(trace_length / 512)*/
                         mload(0x3160),
                         sub(PRIME, /*trace_generator^(trace_length / 2)*/ mload(0x3300)),
                         PRIME
@@ -463,8 +477,7 @@ contract CpuConstraintPoly {
                 // domains[19] = point^(trace_length / 16384) - trace_generator^(255 * trace_length / 256).
                 mstore(
                     0x3820,
-                    addmod(
-                        /*point^(trace_length / 16384)*/
+                    addmod( /*point^(trace_length / 16384)*/
                         mload(0x31a0),
                         sub(PRIME, /*trace_generator^(255 * trace_length / 256)*/ mload(0x32c0)),
                         PRIME
@@ -480,8 +493,7 @@ contract CpuConstraintPoly {
                 // domains[21] = point^(trace_length / 32768) - trace_generator^(255 * trace_length / 256).
                 mstore(
                     0x3860,
-                    addmod(
-                        /*point^(trace_length / 32768)*/
+                    addmod( /*point^(trace_length / 32768)*/
                         mload(0x31e0),
                         sub(PRIME, /*trace_generator^(255 * trace_length / 256)*/ mload(0x32c0)),
                         PRIME
@@ -492,8 +504,7 @@ contract CpuConstraintPoly {
                 // domains[22] = point^(trace_length / 32768) - trace_generator^(251 * trace_length / 256).
                 mstore(
                     0x3880,
-                    addmod(
-                        /*point^(trace_length / 32768)*/
+                    addmod( /*point^(trace_length / 32768)*/
                         mload(0x31e0),
                         sub(PRIME, /*trace_generator^(251 * trace_length / 256)*/ mload(0x3360)),
                         PRIME
@@ -504,8 +515,7 @@ contract CpuConstraintPoly {
                 // domains[23] = point^(trace_length / 16384) - trace_generator^(251 * trace_length / 256).
                 mstore(
                     0x38a0,
-                    addmod(
-                        /*point^(trace_length / 16384)*/
+                    addmod( /*point^(trace_length / 16384)*/
                         mload(0x31a0),
                         sub(PRIME, /*trace_generator^(251 * trace_length / 256)*/ mload(0x3360)),
                         PRIME
@@ -525,7 +535,9 @@ contract CpuConstraintPoly {
                 mstore(
                     0x3900,
                     addmod(
-                        point, sub(PRIME, /*trace_generator^(32768 * (trace_length / 32768 - 1))*/ mload(0x3380)), PRIME
+                        point,
+                        sub(PRIME, /*trace_generator^(32768 * (trace_length / 32768 - 1))*/ mload(0x3380)),
+                        PRIME
                     )
                 )
 
@@ -533,8 +545,7 @@ contract CpuConstraintPoly {
                 // domains[27] = point^(trace_length / 1024) - trace_generator^(3 * trace_length / 4).
                 mstore(
                     0x3920,
-                    addmod(
-                        /*point^(trace_length / 1024)*/
+                    addmod( /*point^(trace_length / 1024)*/
                         mload(0x3200),
                         sub(PRIME, /*trace_generator^(3 * trace_length / 4)*/ mload(0x33a0)),
                         PRIME
@@ -550,7 +561,9 @@ contract CpuConstraintPoly {
                 mstore(
                     0x3960,
                     addmod(
-                        point, sub(PRIME, /*trace_generator^(1024 * (trace_length / 1024 - 1))*/ mload(0x33c0)), PRIME
+                        point,
+                        sub(PRIME, /*trace_generator^(1024 * (trace_length / 1024 - 1))*/ mload(0x33c0)),
+                        PRIME
                     )
                 )
 
@@ -561,146 +574,127 @@ contract CpuConstraintPoly {
                         mulmod(
                             mulmod(
                                 mulmod(
-                                    addmod(
-                                        /*point^(trace_length / 1024)*/
+                                    addmod( /*point^(trace_length / 1024)*/
                                         mload(0x3200),
                                         sub(PRIME, /*trace_generator^(trace_length / 64)*/ mload(0x33e0)),
                                         PRIME
                                     ),
-                                    addmod(
-                                        /*point^(trace_length / 1024)*/
+                                    addmod( /*point^(trace_length / 1024)*/
                                         mload(0x3200),
                                         sub(PRIME, /*trace_generator^(trace_length / 32)*/ mload(0x3400)),
                                         PRIME
                                     ),
                                     PRIME
                                 ),
-                                addmod(
-                                    /*point^(trace_length / 1024)*/
+                                addmod( /*point^(trace_length / 1024)*/
                                     mload(0x3200),
                                     sub(PRIME, /*trace_generator^(3 * trace_length / 64)*/ mload(0x3420)),
                                     PRIME
                                 ),
                                 PRIME
                             ),
-                            addmod(
-                                /*point^(trace_length / 1024)*/
+                            addmod( /*point^(trace_length / 1024)*/
                                 mload(0x3200),
                                 sub(PRIME, /*trace_generator^(trace_length / 16)*/ mload(0x3440)),
                                 PRIME
                             ),
                             PRIME
                         )
-                    domain :=
+                    domain := mulmod(
+                        domain,
                         mulmod(
-                            domain,
                             mulmod(
                                 mulmod(
-                                    mulmod(
-                                        addmod(
-                                            /*point^(trace_length / 1024)*/
-                                            mload(0x3200),
-                                            sub(PRIME, /*trace_generator^(5 * trace_length / 64)*/ mload(0x3460)),
-                                            PRIME
-                                        ),
-                                        addmod(
-                                            /*point^(trace_length / 1024)*/
-                                            mload(0x3200),
-                                            sub(PRIME, /*trace_generator^(3 * trace_length / 32)*/ mload(0x3480)),
-                                            PRIME
-                                        ),
+                                    addmod( /*point^(trace_length / 1024)*/
+                                        mload(0x3200),
+                                        sub(PRIME, /*trace_generator^(5 * trace_length / 64)*/ mload(0x3460)),
                                         PRIME
                                     ),
-                                    addmod(
-                                        /*point^(trace_length / 1024)*/
+                                    addmod( /*point^(trace_length / 1024)*/
                                         mload(0x3200),
-                                        sub(PRIME, /*trace_generator^(7 * trace_length / 64)*/ mload(0x34a0)),
+                                        sub(PRIME, /*trace_generator^(3 * trace_length / 32)*/ mload(0x3480)),
                                         PRIME
                                     ),
                                     PRIME
                                 ),
-                                addmod(
-                                    /*point^(trace_length / 1024)*/
+                                addmod( /*point^(trace_length / 1024)*/
                                     mload(0x3200),
-                                    sub(PRIME, /*trace_generator^(trace_length / 8)*/ mload(0x34c0)),
+                                    sub(PRIME, /*trace_generator^(7 * trace_length / 64)*/ mload(0x34a0)),
                                     PRIME
                                 ),
                                 PRIME
                             ),
+                            addmod( /*point^(trace_length / 1024)*/
+                                mload(0x3200),
+                                sub(PRIME, /*trace_generator^(trace_length / 8)*/ mload(0x34c0)),
+                                PRIME
+                            ),
                             PRIME
-                        )
-                    domain :=
+                        ),
+                        PRIME
+                    )
+                    domain := mulmod(
+                        domain,
                         mulmod(
-                            domain,
                             mulmod(
                                 mulmod(
-                                    mulmod(
-                                        addmod(
-                                            /*point^(trace_length / 1024)*/
-                                            mload(0x3200),
-                                            sub(PRIME, /*trace_generator^(9 * trace_length / 64)*/ mload(0x34e0)),
-                                            PRIME
-                                        ),
-                                        addmod(
-                                            /*point^(trace_length / 1024)*/
-                                            mload(0x3200),
-                                            sub(PRIME, /*trace_generator^(5 * trace_length / 32)*/ mload(0x3500)),
-                                            PRIME
-                                        ),
+                                    addmod( /*point^(trace_length / 1024)*/
+                                        mload(0x3200),
+                                        sub(PRIME, /*trace_generator^(9 * trace_length / 64)*/ mload(0x34e0)),
                                         PRIME
                                     ),
-                                    addmod(
-                                        /*point^(trace_length / 1024)*/
+                                    addmod( /*point^(trace_length / 1024)*/
                                         mload(0x3200),
-                                        sub(PRIME, /*trace_generator^(11 * trace_length / 64)*/ mload(0x3520)),
+                                        sub(PRIME, /*trace_generator^(5 * trace_length / 32)*/ mload(0x3500)),
                                         PRIME
                                     ),
                                     PRIME
                                 ),
-                                addmod(
-                                    /*point^(trace_length / 1024)*/
+                                addmod( /*point^(trace_length / 1024)*/
                                     mload(0x3200),
-                                    sub(PRIME, /*trace_generator^(3 * trace_length / 16)*/ mload(0x3540)),
+                                    sub(PRIME, /*trace_generator^(11 * trace_length / 64)*/ mload(0x3520)),
                                     PRIME
                                 ),
                                 PRIME
                             ),
+                            addmod( /*point^(trace_length / 1024)*/
+                                mload(0x3200),
+                                sub(PRIME, /*trace_generator^(3 * trace_length / 16)*/ mload(0x3540)),
+                                PRIME
+                            ),
                             PRIME
-                        )
-                    domain :=
+                        ),
+                        PRIME
+                    )
+                    domain := mulmod(
+                        domain,
                         mulmod(
-                            domain,
                             mulmod(
                                 mulmod(
-                                    mulmod(
-                                        addmod(
-                                            /*point^(trace_length / 1024)*/
-                                            mload(0x3200),
-                                            sub(PRIME, /*trace_generator^(13 * trace_length / 64)*/ mload(0x3560)),
-                                            PRIME
-                                        ),
-                                        addmod(
-                                            /*point^(trace_length / 1024)*/
-                                            mload(0x3200),
-                                            sub(PRIME, /*trace_generator^(7 * trace_length / 32)*/ mload(0x3580)),
-                                            PRIME
-                                        ),
+                                    addmod( /*point^(trace_length / 1024)*/
+                                        mload(0x3200),
+                                        sub(PRIME, /*trace_generator^(13 * trace_length / 64)*/ mload(0x3560)),
                                         PRIME
                                     ),
-                                    addmod(
-                                        /*point^(trace_length / 1024)*/
+                                    addmod( /*point^(trace_length / 1024)*/
                                         mload(0x3200),
-                                        sub(PRIME, /*trace_generator^(15 * trace_length / 64)*/ mload(0x35a0)),
+                                        sub(PRIME, /*trace_generator^(7 * trace_length / 32)*/ mload(0x3580)),
                                         PRIME
                                     ),
                                     PRIME
                                 ),
-                                /*domains[28]*/
-                                mload(0x3940),
+                                addmod( /*point^(trace_length / 1024)*/
+                                    mload(0x3200),
+                                    sub(PRIME, /*trace_generator^(15 * trace_length / 64)*/ mload(0x35a0)),
+                                    PRIME
+                                ),
                                 PRIME
-                            ),
+                            ), /*domains[28]*/
+                            mload(0x3940),
                             PRIME
-                        )
+                        ),
+                        PRIME
+                    )
                     mstore(0x3980, domain)
                 }
             }
@@ -795,9 +789,10 @@ contract CpuConstraintPoly {
                 let productsToValuesOffset := 0x320
                 let prod := 1
                 let partialProductEndPtr := 0x3cc0
-                for { let partialProductPtr := 0x39a0 } lt(partialProductPtr, partialProductEndPtr) {
-                    partialProductPtr := add(partialProductPtr, 0x20)
-                } {
+                for { let partialProductPtr := 0x39a0 } lt(partialProductPtr, partialProductEndPtr) { partialProductPtr := add(
+                    partialProductPtr,
+                    0x20
+                ) } {
                     mstore(partialProductPtr, prod)
                     // prod *= d_{i}.
                     prod := mulmod(prod, mload(add(partialProductPtr, productsToValuesOffset)), PRIME)
@@ -840,8 +835,7 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_0 = column0_row0 - (column0_row1 + column0_row1).
                     let val :=
-                        addmod(
-                            /*column0_row0*/
+                        addmod( /*column0_row0*/
                             mload(0x1600),
                             sub(PRIME, addmod( /*column0_row1*/ mload(0x1620), /*column0_row1*/ mload(0x1620), PRIME)),
                             PRIME
@@ -852,8 +846,7 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_2 = column0_row2 - (column0_row3 + column0_row3).
                     let val :=
-                        addmod(
-                            /*column0_row2*/
+                        addmod( /*column0_row2*/
                             mload(0x1640),
                             sub(PRIME, addmod( /*column0_row3*/ mload(0x1660), /*column0_row3*/ mload(0x1660), PRIME)),
                             PRIME
@@ -864,8 +857,7 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_4 = column0_row4 - (column0_row5 + column0_row5).
                     let val :=
-                        addmod(
-                            /*column0_row4*/
+                        addmod( /*column0_row4*/
                             mload(0x1680),
                             sub(PRIME, addmod( /*column0_row5*/ mload(0x16a0), /*column0_row5*/ mload(0x16a0), PRIME)),
                             PRIME
@@ -876,8 +868,7 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_3 = column0_row3 - (column0_row4 + column0_row4).
                     let val :=
-                        addmod(
-                            /*column0_row3*/
+                        addmod( /*column0_row3*/
                             mload(0x1660),
                             sub(PRIME, addmod( /*column0_row4*/ mload(0x1680), /*column0_row4*/ mload(0x1680), PRIME)),
                             PRIME
@@ -893,14 +884,11 @@ contract CpuConstraintPoly {
                             sub(
                                 PRIME,
                                 addmod(
-                                    addmod(
-                                        /*intermediate_value/cpu/decode/opcode_rc/bit_2*/
-                                        mload(0x2be0),
-                                        /*intermediate_value/cpu/decode/opcode_rc/bit_4*/
+                                    addmod( /*intermediate_value/cpu/decode/opcode_rc/bit_2*/
+                                        mload(0x2be0), /*intermediate_value/cpu/decode/opcode_rc/bit_4*/
                                         mload(0x2c00),
                                         PRIME
-                                    ),
-                                    /*intermediate_value/cpu/decode/opcode_rc/bit_3*/
+                                    ), /*intermediate_value/cpu/decode/opcode_rc/bit_3*/
                                     mload(0x2c20),
                                     PRIME
                                 )
@@ -913,8 +901,7 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_5 = column0_row5 - (column0_row6 + column0_row6).
                     let val :=
-                        addmod(
-                            /*column0_row5*/
+                        addmod( /*column0_row5*/
                             mload(0x16a0),
                             sub(PRIME, addmod( /*column0_row6*/ mload(0x16c0), /*column0_row6*/ mload(0x16c0), PRIME)),
                             PRIME
@@ -925,8 +912,7 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_6 = column0_row6 - (column0_row7 + column0_row7).
                     let val :=
-                        addmod(
-                            /*column0_row6*/
+                        addmod( /*column0_row6*/
                             mload(0x16c0),
                             sub(PRIME, addmod( /*column0_row7*/ mload(0x16e0), /*column0_row7*/ mload(0x16e0), PRIME)),
                             PRIME
@@ -937,10 +923,12 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_9 = column0_row9 - (column0_row10 + column0_row10).
                     let val :=
-                        addmod(
-                            /*column0_row9*/
+                        addmod( /*column0_row9*/
                             mload(0x1720),
-                            sub(PRIME, addmod( /*column0_row10*/ mload(0x1740), /*column0_row10*/ mload(0x1740), PRIME)),
+                            sub(
+                                PRIME,
+                                addmod( /*column0_row10*/ mload(0x1740), /*column0_row10*/ mload(0x1740), PRIME)
+                            ),
                             PRIME
                         )
                     mstore(0x2ca0, val)
@@ -954,14 +942,11 @@ contract CpuConstraintPoly {
                             sub(
                                 PRIME,
                                 addmod(
-                                    addmod(
-                                        /*intermediate_value/cpu/decode/opcode_rc/bit_5*/
-                                        mload(0x2c60),
-                                        /*intermediate_value/cpu/decode/opcode_rc/bit_6*/
+                                    addmod( /*intermediate_value/cpu/decode/opcode_rc/bit_5*/
+                                        mload(0x2c60), /*intermediate_value/cpu/decode/opcode_rc/bit_6*/
                                         mload(0x2c80),
                                         PRIME
-                                    ),
-                                    /*intermediate_value/cpu/decode/opcode_rc/bit_9*/
+                                    ), /*intermediate_value/cpu/decode/opcode_rc/bit_9*/
                                     mload(0x2ca0),
                                     PRIME
                                 )
@@ -974,8 +959,7 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_7 = column0_row7 - (column0_row8 + column0_row8).
                     let val :=
-                        addmod(
-                            /*column0_row7*/
+                        addmod( /*column0_row7*/
                             mload(0x16e0),
                             sub(PRIME, addmod( /*column0_row8*/ mload(0x1700), /*column0_row8*/ mload(0x1700), PRIME)),
                             PRIME
@@ -986,8 +970,7 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_8 = column0_row8 - (column0_row9 + column0_row9).
                     let val :=
-                        addmod(
-                            /*column0_row8*/
+                        addmod( /*column0_row8*/
                             mload(0x1700),
                             sub(PRIME, addmod( /*column0_row9*/ mload(0x1720), /*column0_row9*/ mload(0x1720), PRIME)),
                             PRIME
@@ -1003,14 +986,11 @@ contract CpuConstraintPoly {
                             sub(
                                 PRIME,
                                 addmod(
-                                    addmod(
-                                        /*intermediate_value/cpu/decode/opcode_rc/bit_7*/
-                                        mload(0x2ce0),
-                                        /*intermediate_value/cpu/decode/opcode_rc/bit_8*/
+                                    addmod( /*intermediate_value/cpu/decode/opcode_rc/bit_7*/
+                                        mload(0x2ce0), /*intermediate_value/cpu/decode/opcode_rc/bit_8*/
                                         mload(0x2d00),
                                         PRIME
-                                    ),
-                                    /*intermediate_value/cpu/decode/opcode_rc/bit_9*/
+                                    ), /*intermediate_value/cpu/decode/opcode_rc/bit_9*/
                                     mload(0x2ca0),
                                     PRIME
                                 )
@@ -1023,10 +1003,12 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_12 = column0_row12 - (column0_row13 + column0_row13).
                     let val :=
-                        addmod(
-                            /*column0_row12*/
+                        addmod( /*column0_row12*/
                             mload(0x1780),
-                            sub(PRIME, addmod( /*column0_row13*/ mload(0x17a0), /*column0_row13*/ mload(0x17a0), PRIME)),
+                            sub(
+                                PRIME,
+                                addmod( /*column0_row13*/ mload(0x17a0), /*column0_row13*/ mload(0x17a0), PRIME)
+                            ),
                             PRIME
                         )
                     mstore(0x2d40, val)
@@ -1035,10 +1017,12 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_13 = column0_row13 - (column0_row14 + column0_row14).
                     let val :=
-                        addmod(
-                            /*column0_row13*/
+                        addmod( /*column0_row13*/
                             mload(0x17a0),
-                            sub(PRIME, addmod( /*column0_row14*/ mload(0x17c0), /*column0_row14*/ mload(0x17c0), PRIME)),
+                            sub(
+                                PRIME,
+                                addmod( /*column0_row14*/ mload(0x17c0), /*column0_row14*/ mload(0x17c0), PRIME)
+                            ),
                             PRIME
                         )
                     mstore(0x2d60, val)
@@ -1051,10 +1035,8 @@ contract CpuConstraintPoly {
                             1,
                             sub(
                                 PRIME,
-                                addmod(
-                                    /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
-                                    mload(0x2d40),
-                                    /*intermediate_value/cpu/decode/opcode_rc/bit_13*/
+                                addmod( /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
+                                    mload(0x2d40), /*intermediate_value/cpu/decode/opcode_rc/bit_13*/
                                     mload(0x2d60),
                                     PRIME
                                 )
@@ -1067,8 +1049,7 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_1 = column0_row1 - (column0_row2 + column0_row2).
                     let val :=
-                        addmod(
-                            /*column0_row1*/
+                        addmod( /*column0_row1*/
                             mload(0x1620),
                             sub(PRIME, addmod( /*column0_row2*/ mload(0x1640), /*column0_row2*/ mload(0x1640), PRIME)),
                             PRIME
@@ -1080,10 +1061,8 @@ contract CpuConstraintPoly {
                     // npc_reg_0 = column5_row0 + cpu__decode__opcode_rc__bit_2 + 1.
                     let val :=
                         addmod(
-                            addmod(
-                                /*column5_row0*/
-                                mload(0x1a80),
-                                /*intermediate_value/cpu/decode/opcode_rc/bit_2*/
+                            addmod( /*column5_row0*/
+                                mload(0x1a80), /*intermediate_value/cpu/decode/opcode_rc/bit_2*/
                                 mload(0x2be0),
                                 PRIME
                             ),
@@ -1096,10 +1075,12 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_10 = column0_row10 - (column0_row11 + column0_row11).
                     let val :=
-                        addmod(
-                            /*column0_row10*/
+                        addmod( /*column0_row10*/
                             mload(0x1740),
-                            sub(PRIME, addmod( /*column0_row11*/ mload(0x1760), /*column0_row11*/ mload(0x1760), PRIME)),
+                            sub(
+                                PRIME,
+                                addmod( /*column0_row11*/ mload(0x1760), /*column0_row11*/ mload(0x1760), PRIME)
+                            ),
                             PRIME
                         )
                     mstore(0x2de0, val)
@@ -1108,10 +1089,12 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_11 = column0_row11 - (column0_row12 + column0_row12).
                     let val :=
-                        addmod(
-                            /*column0_row11*/
+                        addmod( /*column0_row11*/
                             mload(0x1760),
-                            sub(PRIME, addmod( /*column0_row12*/ mload(0x1780), /*column0_row12*/ mload(0x1780), PRIME)),
+                            sub(
+                                PRIME,
+                                addmod( /*column0_row12*/ mload(0x1780), /*column0_row12*/ mload(0x1780), PRIME)
+                            ),
                             PRIME
                         )
                     mstore(0x2e00, val)
@@ -1120,10 +1103,12 @@ contract CpuConstraintPoly {
                 {
                     // cpu/decode/opcode_rc/bit_14 = column0_row14 - (column0_row15 + column0_row15).
                     let val :=
-                        addmod(
-                            /*column0_row14*/
+                        addmod( /*column0_row14*/
                             mload(0x17c0),
-                            sub(PRIME, addmod( /*column0_row15*/ mload(0x17e0), /*column0_row15*/ mload(0x17e0), PRIME)),
+                            sub(
+                                PRIME,
+                                addmod( /*column0_row15*/ mload(0x17e0), /*column0_row15*/ mload(0x17e0), PRIME)
+                            ),
                             PRIME
                         )
                     mstore(0x2e20, val)
@@ -1146,8 +1131,7 @@ contract CpuConstraintPoly {
                 {
                     // pedersen/hash0/ec_subset_sum/bit_0 = column3_row0 - (column3_row1 + column3_row1).
                     let val :=
-                        addmod(
-                            /*column3_row0*/
+                        addmod( /*column3_row0*/
                             mload(0x1920),
                             sub(PRIME, addmod( /*column3_row1*/ mload(0x1940), /*column3_row1*/ mload(0x1940), PRIME)),
                             PRIME
@@ -1159,14 +1143,16 @@ contract CpuConstraintPoly {
                     // pedersen/hash0/ec_subset_sum/bit_neg_0 = 1 - pedersen__hash0__ec_subset_sum__bit_0.
                     let val :=
                         addmod(
-                            1, sub(PRIME, /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/ mload(0x2e80)), PRIME
+                            1,
+                            sub(PRIME, /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/ mload(0x2e80)),
+                            PRIME
                         )
                     mstore(0x2ea0, val)
                 }
 
                 {
                     // rc_builtin/value0_0 = column7_row12.
-                    let val /*column7_row12*/ := mload(0x20c0)
+                    let val := /*column7_row12*/ mload(0x20c0)
                     mstore(0x2ec0, val)
                 }
 
@@ -1174,14 +1160,11 @@ contract CpuConstraintPoly {
                     // rc_builtin/value1_0 = rc_builtin__value0_0 * offset_size + column7_row44.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/rc_builtin/value0_0*/
-                                mload(0x2ec0),
-                                /*offset_size*/
+                            mulmod( /*intermediate_value/rc_builtin/value0_0*/
+                                mload(0x2ec0), /*offset_size*/
                                 mload(0xa0),
                                 PRIME
-                            ),
-                            /*column7_row44*/
+                            ), /*column7_row44*/
                             mload(0x21a0),
                             PRIME
                         )
@@ -1192,14 +1175,11 @@ contract CpuConstraintPoly {
                     // rc_builtin/value2_0 = rc_builtin__value1_0 * offset_size + column7_row76.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/rc_builtin/value1_0*/
-                                mload(0x2ee0),
-                                /*offset_size*/
+                            mulmod( /*intermediate_value/rc_builtin/value1_0*/
+                                mload(0x2ee0), /*offset_size*/
                                 mload(0xa0),
                                 PRIME
-                            ),
-                            /*column7_row76*/
+                            ), /*column7_row76*/
                             mload(0x2200),
                             PRIME
                         )
@@ -1210,14 +1190,11 @@ contract CpuConstraintPoly {
                     // rc_builtin/value3_0 = rc_builtin__value2_0 * offset_size + column7_row108.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/rc_builtin/value2_0*/
-                                mload(0x2f00),
-                                /*offset_size*/
+                            mulmod( /*intermediate_value/rc_builtin/value2_0*/
+                                mload(0x2f00), /*offset_size*/
                                 mload(0xa0),
                                 PRIME
-                            ),
-                            /*column7_row108*/
+                            ), /*column7_row108*/
                             mload(0x2260),
                             PRIME
                         )
@@ -1228,14 +1205,11 @@ contract CpuConstraintPoly {
                     // rc_builtin/value4_0 = rc_builtin__value3_0 * offset_size + column7_row140.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/rc_builtin/value3_0*/
-                                mload(0x2f20),
-                                /*offset_size*/
+                            mulmod( /*intermediate_value/rc_builtin/value3_0*/
+                                mload(0x2f20), /*offset_size*/
                                 mload(0xa0),
                                 PRIME
-                            ),
-                            /*column7_row140*/
+                            ), /*column7_row140*/
                             mload(0x22c0),
                             PRIME
                         )
@@ -1246,14 +1220,11 @@ contract CpuConstraintPoly {
                     // rc_builtin/value5_0 = rc_builtin__value4_0 * offset_size + column7_row172.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/rc_builtin/value4_0*/
-                                mload(0x2f40),
-                                /*offset_size*/
+                            mulmod( /*intermediate_value/rc_builtin/value4_0*/
+                                mload(0x2f40), /*offset_size*/
                                 mload(0xa0),
                                 PRIME
-                            ),
-                            /*column7_row172*/
+                            ), /*column7_row172*/
                             mload(0x2320),
                             PRIME
                         )
@@ -1264,14 +1235,11 @@ contract CpuConstraintPoly {
                     // rc_builtin/value6_0 = rc_builtin__value5_0 * offset_size + column7_row204.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/rc_builtin/value5_0*/
-                                mload(0x2f60),
-                                /*offset_size*/
+                            mulmod( /*intermediate_value/rc_builtin/value5_0*/
+                                mload(0x2f60), /*offset_size*/
                                 mload(0xa0),
                                 PRIME
-                            ),
-                            /*column7_row204*/
+                            ), /*column7_row204*/
                             mload(0x2380),
                             PRIME
                         )
@@ -1282,14 +1250,11 @@ contract CpuConstraintPoly {
                     // rc_builtin/value7_0 = rc_builtin__value6_0 * offset_size + column7_row236.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/rc_builtin/value6_0*/
-                                mload(0x2f80),
-                                /*offset_size*/
+                            mulmod( /*intermediate_value/rc_builtin/value6_0*/
+                                mload(0x2f80), /*offset_size*/
                                 mload(0xa0),
                                 PRIME
-                            ),
-                            /*column7_row236*/
+                            ), /*column7_row236*/
                             mload(0x23e0),
                             PRIME
                         )
@@ -1305,10 +1270,12 @@ contract CpuConstraintPoly {
                 {
                     // ecdsa/signature0/exponentiate_generator/bit_0 = column8_row34 - (column8_row162 + column8_row162).
                     let val :=
-                        addmod(
-                            /*column8_row34*/
+                        addmod( /*column8_row34*/
                             mload(0x26e0),
-                            sub(PRIME, addmod( /*column8_row162*/ mload(0x28a0), /*column8_row162*/ mload(0x28a0), PRIME)),
+                            sub(
+                                PRIME,
+                                addmod( /*column8_row162*/ mload(0x28a0), /*column8_row162*/ mload(0x28a0), PRIME)
+                            ),
                             PRIME
                         )
                     mstore(0x2fe0, val)
@@ -1320,8 +1287,7 @@ contract CpuConstraintPoly {
                         addmod(
                             1,
                             sub(
-                                PRIME,
-                                /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
+                                PRIME, /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
                                 mload(0x2fe0)
                             ),
                             PRIME
@@ -1332,10 +1298,12 @@ contract CpuConstraintPoly {
                 {
                     // ecdsa/signature0/exponentiate_key/bit_0 = column8_row12 - (column8_row76 + column8_row76).
                     let val :=
-                        addmod(
-                            /*column8_row12*/
+                        addmod( /*column8_row12*/
                             mload(0x2660),
-                            sub(PRIME, addmod( /*column8_row76*/ mload(0x27c0), /*column8_row76*/ mload(0x27c0), PRIME)),
+                            sub(
+                                PRIME,
+                                addmod( /*column8_row76*/ mload(0x27c0), /*column8_row76*/ mload(0x27c0), PRIME)
+                            ),
                             PRIME
                         )
                     mstore(0x3020, val)
@@ -1346,11 +1314,7 @@ contract CpuConstraintPoly {
                     let val :=
                         addmod(
                             1,
-                            sub(
-                                PRIME,
-                                /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/
-                                mload(0x3020)
-                            ),
+                            sub(PRIME, /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/ mload(0x3020)),
                             PRIME
                         )
                     mstore(0x3040, val)
@@ -1365,8 +1329,7 @@ contract CpuConstraintPoly {
                                     addmod(
                                         addmod(
                                             addmod(
-                                                addmod(
-                                                    /*column7_row1*/
+                                                addmod( /*column7_row1*/
                                                     mload(0x1f80),
                                                     mulmod( /*column7_row17*/ mload(0x2120), 2, PRIME),
                                                     PRIME
@@ -1403,49 +1366,53 @@ contract CpuConstraintPoly {
                                             addmod(
                                                 addmod(
                                                     mulmod( /*column7_row129*/
-                                                        mload(0x22a0), 340282366920938463463374607431768211456, PRIME
+                                                        mload(0x22a0),
+                                                        340282366920938463463374607431768211456,
+                                                        PRIME
                                                     ),
                                                     mulmod( /*column7_row145*/
-                                                        mload(0x22e0), 680564733841876926926749214863536422912, PRIME
+                                                        mload(0x22e0),
+                                                        680564733841876926926749214863536422912,
+                                                        PRIME
                                                     ),
                                                     PRIME
                                                 ),
                                                 mulmod( /*column7_row161*/
-                                                    mload(0x2300), 1361129467683753853853498429727072845824, PRIME
+                                                    mload(0x2300),
+                                                    1361129467683753853853498429727072845824,
+                                                    PRIME
                                                 ),
                                                 PRIME
                                             ),
                                             mulmod( /*column7_row177*/
-                                                mload(0x2340), 2722258935367507707706996859454145691648, PRIME
+                                                mload(0x2340),
+                                                2722258935367507707706996859454145691648,
+                                                PRIME
                                             ),
                                             PRIME
                                         ),
-                                        mulmod(
-                                            /*column7_row193*/
+                                        mulmod( /*column7_row193*/
                                             mload(0x2360),
                                             6277101735386680763835789423207666416102355444464034512896,
                                             PRIME
                                         ),
                                         PRIME
                                     ),
-                                    mulmod(
-                                        /*column7_row209*/
+                                    mulmod( /*column7_row209*/
                                         mload(0x23a0),
                                         12554203470773361527671578846415332832204710888928069025792,
                                         PRIME
                                     ),
                                     PRIME
                                 ),
-                                mulmod(
-                                    /*column7_row225*/
+                                mulmod( /*column7_row225*/
                                     mload(0x23c0),
                                     25108406941546723055343157692830665664409421777856138051584,
                                     PRIME
                                 ),
                                 PRIME
                             ),
-                            mulmod(
-                                /*column7_row241*/
+                            mulmod( /*column7_row241*/
                                 mload(0x2400),
                                 50216813883093446110686315385661331328818843555712276103168,
                                 PRIME
@@ -1459,10 +1426,8 @@ contract CpuConstraintPoly {
                     // Constraint expression for cpu/decode/opcode_rc/bit: cpu__decode__opcode_rc__bit_0 * cpu__decode__opcode_rc__bit_0 - cpu__decode__opcode_rc__bit_0.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/cpu/decode/opcode_rc/bit_0*/
-                                mload(0x2bc0),
-                                /*intermediate_value/cpu/decode/opcode_rc/bit_0*/
+                            mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_0*/
+                                mload(0x2bc0), /*intermediate_value/cpu/decode/opcode_rc/bit_0*/
                                 mload(0x2bc0),
                                 PRIME
                             ),
@@ -1483,7 +1448,7 @@ contract CpuConstraintPoly {
 
                 {
                     // Constraint expression for cpu/decode/opcode_rc/zero: column0_row0.
-                    let val /*column0_row0*/ := mload(0x1600)
+                    let val := /*column0_row0*/ mload(0x1600)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -1498,8 +1463,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/decode/opcode_rc_input: column5_row1 - (((column0_row0 * offset_size + column7_row4) * offset_size + column7_row8) * offset_size + column7_row0).
                     let val :=
-                        addmod(
-                            /*column5_row1*/
+                        addmod( /*column5_row1*/
                             mload(0x1aa0),
                             sub(
                                 PRIME,
@@ -1509,25 +1473,22 @@ contract CpuConstraintPoly {
                                             mulmod(
                                                 addmod(
                                                     mulmod( /*column0_row0*/
-                                                        mload(0x1600), /*offset_size*/ mload(0xa0), PRIME
-                                                    ),
-                                                    /*column7_row4*/
+                                                        mload(0x1600), /*offset_size*/
+                                                        mload(0xa0),
+                                                        PRIME
+                                                    ), /*column7_row4*/
                                                     mload(0x1fe0),
                                                     PRIME
-                                                ),
-                                                /*offset_size*/
+                                                ), /*offset_size*/
                                                 mload(0xa0),
                                                 PRIME
-                                            ),
-                                            /*column7_row8*/
+                                            ), /*column7_row8*/
                                             mload(0x2060),
                                             PRIME
-                                        ),
-                                        /*offset_size*/
+                                        ), /*offset_size*/
                                         mload(0xa0),
                                         PRIME
-                                    ),
-                                    /*column7_row0*/
+                                    ), /*column7_row0*/
                                     mload(0x1f60),
                                     PRIME
                                 )
@@ -1549,10 +1510,8 @@ contract CpuConstraintPoly {
                     // Constraint expression for cpu/decode/flag_op1_base_op0_bit: cpu__decode__flag_op1_base_op0_0 * cpu__decode__flag_op1_base_op0_0 - cpu__decode__flag_op1_base_op0_0.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/cpu/decode/flag_op1_base_op0_0*/
-                                mload(0x2c40),
-                                /*intermediate_value/cpu/decode/flag_op1_base_op0_0*/
+                            mulmod( /*intermediate_value/cpu/decode/flag_op1_base_op0_0*/
+                                mload(0x2c40), /*intermediate_value/cpu/decode/flag_op1_base_op0_0*/
                                 mload(0x2c40),
                                 PRIME
                             ),
@@ -1574,10 +1533,8 @@ contract CpuConstraintPoly {
                     // Constraint expression for cpu/decode/flag_res_op1_bit: cpu__decode__flag_res_op1_0 * cpu__decode__flag_res_op1_0 - cpu__decode__flag_res_op1_0.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/cpu/decode/flag_res_op1_0*/
-                                mload(0x2cc0),
-                                /*intermediate_value/cpu/decode/flag_res_op1_0*/
+                            mulmod( /*intermediate_value/cpu/decode/flag_res_op1_0*/
+                                mload(0x2cc0), /*intermediate_value/cpu/decode/flag_res_op1_0*/
                                 mload(0x2cc0),
                                 PRIME
                             ),
@@ -1599,10 +1556,8 @@ contract CpuConstraintPoly {
                     // Constraint expression for cpu/decode/flag_pc_update_regular_bit: cpu__decode__flag_pc_update_regular_0 * cpu__decode__flag_pc_update_regular_0 - cpu__decode__flag_pc_update_regular_0.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/cpu/decode/flag_pc_update_regular_0*/
-                                mload(0x2d20),
-                                /*intermediate_value/cpu/decode/flag_pc_update_regular_0*/
+                            mulmod( /*intermediate_value/cpu/decode/flag_pc_update_regular_0*/
+                                mload(0x2d20), /*intermediate_value/cpu/decode/flag_pc_update_regular_0*/
                                 mload(0x2d20),
                                 PRIME
                             ),
@@ -1624,10 +1579,8 @@ contract CpuConstraintPoly {
                     // Constraint expression for cpu/decode/fp_update_regular_bit: cpu__decode__fp_update_regular_0 * cpu__decode__fp_update_regular_0 - cpu__decode__fp_update_regular_0.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/cpu/decode/fp_update_regular_0*/
-                                mload(0x2d80),
-                                /*intermediate_value/cpu/decode/fp_update_regular_0*/
+                            mulmod( /*intermediate_value/cpu/decode/fp_update_regular_0*/
+                                mload(0x2d80), /*intermediate_value/cpu/decode/fp_update_regular_0*/
                                 mload(0x2d80),
                                 PRIME
                             ),
@@ -1654,26 +1607,25 @@ contract CpuConstraintPoly {
                                 PRIME,
                                 addmod(
                                     addmod(
-                                        mulmod(
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_0*/
-                                            mload(0x2bc0),
-                                            /*column7_row11*/
+                                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_0*/
+                                            mload(0x2bc0), /*column7_row11*/
                                             mload(0x20a0),
                                             PRIME
                                         ),
                                         mulmod(
                                             addmod(
                                                 1,
-                                                sub(PRIME, /*intermediate_value/cpu/decode/opcode_rc/bit_0*/ mload(0x2bc0)),
+                                                sub(
+                                                    PRIME, /*intermediate_value/cpu/decode/opcode_rc/bit_0*/
+                                                    mload(0x2bc0)
+                                                ),
                                                 PRIME
-                                            ),
-                                            /*column7_row3*/
+                                            ), /*column7_row3*/
                                             mload(0x1fc0),
                                             PRIME
                                         ),
                                         PRIME
-                                    ),
-                                    /*column7_row0*/
+                                    ), /*column7_row0*/
                                     mload(0x1f60),
                                     PRIME
                                 )
@@ -1700,26 +1652,25 @@ contract CpuConstraintPoly {
                                 PRIME,
                                 addmod(
                                     addmod(
-                                        mulmod(
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_1*/
-                                            mload(0x2da0),
-                                            /*column7_row11*/
+                                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_1*/
+                                            mload(0x2da0), /*column7_row11*/
                                             mload(0x20a0),
                                             PRIME
                                         ),
                                         mulmod(
                                             addmod(
                                                 1,
-                                                sub(PRIME, /*intermediate_value/cpu/decode/opcode_rc/bit_1*/ mload(0x2da0)),
+                                                sub(
+                                                    PRIME, /*intermediate_value/cpu/decode/opcode_rc/bit_1*/
+                                                    mload(0x2da0)
+                                                ),
                                                 PRIME
-                                            ),
-                                            /*column7_row3*/
+                                            ), /*column7_row3*/
                                             mload(0x1fc0),
                                             PRIME
                                         ),
                                         PRIME
-                                    ),
-                                    /*column7_row8*/
+                                    ), /*column7_row8*/
                                     mload(0x2060),
                                     PRIME
                                 )
@@ -1748,41 +1699,32 @@ contract CpuConstraintPoly {
                                     addmod(
                                         addmod(
                                             addmod(
-                                                mulmod(
-                                                    /*intermediate_value/cpu/decode/opcode_rc/bit_2*/
-                                                    mload(0x2be0),
-                                                    /*column5_row0*/
+                                                mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_2*/
+                                                    mload(0x2be0), /*column5_row0*/
                                                     mload(0x1a80),
                                                     PRIME
                                                 ),
-                                                mulmod(
-                                                    /*intermediate_value/cpu/decode/opcode_rc/bit_4*/
-                                                    mload(0x2c00),
-                                                    /*column7_row3*/
+                                                mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_4*/
+                                                    mload(0x2c00), /*column7_row3*/
                                                     mload(0x1fc0),
                                                     PRIME
                                                 ),
                                                 PRIME
                                             ),
-                                            mulmod(
-                                                /*intermediate_value/cpu/decode/opcode_rc/bit_3*/
-                                                mload(0x2c20),
-                                                /*column7_row11*/
+                                            mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_3*/
+                                                mload(0x2c20), /*column7_row11*/
                                                 mload(0x20a0),
                                                 PRIME
                                             ),
                                             PRIME
                                         ),
-                                        mulmod(
-                                            /*intermediate_value/cpu/decode/flag_op1_base_op0_0*/
-                                            mload(0x2c40),
-                                            /*column5_row5*/
+                                        mulmod( /*intermediate_value/cpu/decode/flag_op1_base_op0_0*/
+                                            mload(0x2c40), /*column5_row5*/
                                             mload(0x1b20),
                                             PRIME
                                         ),
                                         PRIME
-                                    ),
-                                    /*column7_row4*/
+                                    ), /*column7_row4*/
                                     mload(0x1fe0),
                                     PRIME
                                 )
@@ -1803,8 +1745,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/operands/ops_mul: column7_row7 - column5_row5 * column5_row13.
                     let val :=
-                        addmod(
-                            /*column7_row7*/
+                        addmod( /*column7_row7*/
                             mload(0x2040),
                             sub(PRIME, mulmod( /*column5_row5*/ mload(0x1b20), /*column5_row13*/ mload(0x1be0), PRIME)),
                             PRIME
@@ -1826,9 +1767,10 @@ contract CpuConstraintPoly {
                         addmod(
                             mulmod(
                                 addmod(
-                                    1, sub(PRIME, /*intermediate_value/cpu/decode/opcode_rc/bit_9*/ mload(0x2ca0)), PRIME
-                                ),
-                                /*column7_row15*/
+                                    1,
+                                    sub(PRIME, /*intermediate_value/cpu/decode/opcode_rc/bit_9*/ mload(0x2ca0)),
+                                    PRIME
+                                ), /*column7_row15*/
                                 mload(0x2100),
                                 PRIME
                             ),
@@ -1836,25 +1778,24 @@ contract CpuConstraintPoly {
                                 PRIME,
                                 addmod(
                                     addmod(
-                                        mulmod(
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_5*/
+                                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_5*/
                                             mload(0x2c60),
-                                            addmod( /*column5_row5*/ mload(0x1b20), /*column5_row13*/ mload(0x1be0), PRIME),
+                                            addmod( /*column5_row5*/
+                                                mload(0x1b20), /*column5_row13*/
+                                                mload(0x1be0),
+                                                PRIME
+                                            ),
                                             PRIME
                                         ),
-                                        mulmod(
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_6*/
-                                            mload(0x2c80),
-                                            /*column7_row7*/
+                                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_6*/
+                                            mload(0x2c80), /*column7_row7*/
                                             mload(0x2040),
                                             PRIME
                                         ),
                                         PRIME
                                     ),
-                                    mulmod(
-                                        /*intermediate_value/cpu/decode/flag_res_op1_0*/
-                                        mload(0x2cc0),
-                                        /*column5_row13*/
+                                    mulmod( /*intermediate_value/cpu/decode/flag_res_op1_0*/
+                                        mload(0x2cc0), /*column5_row13*/
                                         mload(0x1be0),
                                         PRIME
                                     ),
@@ -1877,15 +1818,12 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/update_registers/update_pc/tmp0: column8_row0 - cpu__decode__opcode_rc__bit_9 * column5_row9.
                     let val :=
-                        addmod(
-                            /*column8_row0*/
+                        addmod( /*column8_row0*/
                             mload(0x25e0),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*intermediate_value/cpu/decode/opcode_rc/bit_9*/
-                                    mload(0x2ca0),
-                                    /*column5_row9*/
+                                mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_9*/
+                                    mload(0x2ca0), /*column5_row9*/
                                     mload(0x1ba0),
                                     PRIME
                                 )
@@ -1907,8 +1845,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/update_registers/update_pc/tmp1: column8_row8 - column8_row0 * column7_row15.
                     let val :=
-                        addmod(
-                            /*column8_row8*/
+                        addmod( /*column8_row8*/
                             mload(0x2640),
                             sub(PRIME, mulmod( /*column8_row0*/ mload(0x25e0), /*column7_row15*/ mload(0x2100), PRIME)),
                             PRIME
@@ -1935,20 +1872,21 @@ contract CpuConstraintPoly {
                                         1,
                                         sub(PRIME, /*intermediate_value/cpu/decode/opcode_rc/bit_9*/ mload(0x2ca0)),
                                         PRIME
-                                    ),
-                                    /*column5_row16*/
+                                    ), /*column5_row16*/
                                     mload(0x1c00),
                                     PRIME
                                 ),
-                                mulmod(
-                                    /*column8_row0*/
+                                mulmod( /*column8_row0*/
                                     mload(0x25e0),
-                                    addmod(
-                                        /*column5_row16*/
+                                    addmod( /*column5_row16*/
                                         mload(0x1c00),
                                         sub(
                                             PRIME,
-                                            addmod( /*column5_row0*/ mload(0x1a80), /*column5_row13*/ mload(0x1be0), PRIME)
+                                            addmod( /*column5_row0*/
+                                                mload(0x1a80), /*column5_row13*/
+                                                mload(0x1be0),
+                                                PRIME
+                                            )
                                         ),
                                         PRIME
                                     ),
@@ -1960,24 +1898,19 @@ contract CpuConstraintPoly {
                                 PRIME,
                                 addmod(
                                     addmod(
-                                        mulmod(
-                                            /*intermediate_value/cpu/decode/flag_pc_update_regular_0*/
-                                            mload(0x2d20),
-                                            /*intermediate_value/npc_reg_0*/
+                                        mulmod( /*intermediate_value/cpu/decode/flag_pc_update_regular_0*/
+                                            mload(0x2d20), /*intermediate_value/npc_reg_0*/
                                             mload(0x2dc0),
                                             PRIME
                                         ),
-                                        mulmod(
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_7*/
-                                            mload(0x2ce0),
-                                            /*column7_row15*/
+                                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_7*/
+                                            mload(0x2ce0), /*column7_row15*/
                                             mload(0x2100),
                                             PRIME
                                         ),
                                         PRIME
                                     ),
-                                    mulmod(
-                                        /*intermediate_value/cpu/decode/opcode_rc/bit_8*/
+                                    mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_8*/
                                         mload(0x2d00),
                                         addmod( /*column5_row0*/ mload(0x1a80), /*column7_row15*/ mload(0x2100), PRIME),
                                         PRIME
@@ -2003,14 +1936,12 @@ contract CpuConstraintPoly {
                     // Constraint expression for cpu/update_registers/update_pc/pc_cond_positive: (column8_row8 - cpu__decode__opcode_rc__bit_9) * (column5_row16 - npc_reg_0).
                     let val :=
                         mulmod(
-                            addmod(
-                                /*column8_row8*/
+                            addmod( /*column8_row8*/
                                 mload(0x2640),
                                 sub(PRIME, /*intermediate_value/cpu/decode/opcode_rc/bit_9*/ mload(0x2ca0)),
                                 PRIME
                             ),
-                            addmod(
-                                /*column5_row16*/
+                            addmod( /*column5_row16*/
                                 mload(0x1c00),
                                 sub(PRIME, /*intermediate_value/npc_reg_0*/ mload(0x2dc0)),
                                 PRIME
@@ -2032,26 +1963,21 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/update_registers/update_ap/ap_update: column7_row19 - (column7_row3 + cpu__decode__opcode_rc__bit_10 * column7_row15 + cpu__decode__opcode_rc__bit_11 + cpu__decode__opcode_rc__bit_12 * 2).
                     let val :=
-                        addmod(
-                            /*column7_row19*/
+                        addmod( /*column7_row19*/
                             mload(0x2140),
                             sub(
                                 PRIME,
                                 addmod(
                                     addmod(
-                                        addmod(
-                                            /*column7_row3*/
+                                        addmod( /*column7_row3*/
                                             mload(0x1fc0),
-                                            mulmod(
-                                                /*intermediate_value/cpu/decode/opcode_rc/bit_10*/
-                                                mload(0x2de0),
-                                                /*column7_row15*/
+                                            mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_10*/
+                                                mload(0x2de0), /*column7_row15*/
                                                 mload(0x2100),
                                                 PRIME
                                             ),
                                             PRIME
-                                        ),
-                                        /*intermediate_value/cpu/decode/opcode_rc/bit_11*/
+                                        ), /*intermediate_value/cpu/decode/opcode_rc/bit_11*/
                                         mload(0x2e00),
                                         PRIME
                                     ),
@@ -2076,31 +2002,25 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/update_registers/update_fp/fp_update: column7_row27 - (cpu__decode__fp_update_regular_0 * column7_row11 + cpu__decode__opcode_rc__bit_13 * column5_row9 + cpu__decode__opcode_rc__bit_12 * (column7_row3 + 2)).
                     let val :=
-                        addmod(
-                            /*column7_row27*/
+                        addmod( /*column7_row27*/
                             mload(0x2160),
                             sub(
                                 PRIME,
                                 addmod(
                                     addmod(
-                                        mulmod(
-                                            /*intermediate_value/cpu/decode/fp_update_regular_0*/
-                                            mload(0x2d80),
-                                            /*column7_row11*/
+                                        mulmod( /*intermediate_value/cpu/decode/fp_update_regular_0*/
+                                            mload(0x2d80), /*column7_row11*/
                                             mload(0x20a0),
                                             PRIME
                                         ),
-                                        mulmod(
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_13*/
-                                            mload(0x2d60),
-                                            /*column5_row9*/
+                                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_13*/
+                                            mload(0x2d60), /*column5_row9*/
                                             mload(0x1ba0),
                                             PRIME
                                         ),
                                         PRIME
                                     ),
-                                    mulmod(
-                                        /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
+                                    mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
                                         mload(0x2d40),
                                         addmod( /*column7_row3*/ mload(0x1fc0), 2, PRIME),
                                         PRIME
@@ -2125,8 +2045,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/opcodes/call/push_fp: cpu__decode__opcode_rc__bit_12 * (column5_row9 - column7_row11).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
+                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
                             mload(0x2d40),
                             addmod( /*column5_row9*/ mload(0x1ba0), sub(PRIME, /*column7_row11*/ mload(0x20a0)), PRIME),
                             PRIME
@@ -2145,19 +2064,15 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/opcodes/call/push_pc: cpu__decode__opcode_rc__bit_12 * (column5_row5 - (column5_row0 + cpu__decode__opcode_rc__bit_2 + 1)).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
+                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
                             mload(0x2d40),
-                            addmod(
-                                /*column5_row5*/
+                            addmod( /*column5_row5*/
                                 mload(0x1b20),
                                 sub(
                                     PRIME,
                                     addmod(
-                                        addmod(
-                                            /*column5_row0*/
-                                            mload(0x1a80),
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_2*/
+                                        addmod( /*column5_row0*/
+                                            mload(0x1a80), /*intermediate_value/cpu/decode/opcode_rc/bit_2*/
                                             mload(0x2be0),
                                             PRIME
                                         ),
@@ -2183,10 +2098,13 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/opcodes/call/off0: cpu__decode__opcode_rc__bit_12 * (column7_row0 - half_offset_size).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
+                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
                             mload(0x2d40),
-                            addmod( /*column7_row0*/ mload(0x1f60), sub(PRIME, /*half_offset_size*/ mload(0xc0)), PRIME),
+                            addmod( /*column7_row0*/
+                                mload(0x1f60),
+                                sub(PRIME, /*half_offset_size*/ mload(0xc0)),
+                                PRIME
+                            ),
                             PRIME
                         )
 
@@ -2203,11 +2121,9 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/opcodes/call/off1: cpu__decode__opcode_rc__bit_12 * (column7_row8 - (half_offset_size + 1)).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
+                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
                             mload(0x2d40),
-                            addmod(
-                                /*column7_row8*/
+                            addmod( /*column7_row8*/
                                 mload(0x2060),
                                 sub(PRIME, addmod( /*half_offset_size*/ mload(0xc0), 1, PRIME)),
                                 PRIME
@@ -2228,16 +2144,13 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/opcodes/call/flags: cpu__decode__opcode_rc__bit_12 * (cpu__decode__opcode_rc__bit_12 + cpu__decode__opcode_rc__bit_12 + 1 + 1 - (cpu__decode__opcode_rc__bit_0 + cpu__decode__opcode_rc__bit_1 + 4)).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
+                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
                             mload(0x2d40),
                             addmod(
                                 addmod(
                                     addmod(
-                                        addmod(
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
-                                            mload(0x2d40),
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
+                                        addmod( /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
+                                            mload(0x2d40), /*intermediate_value/cpu/decode/opcode_rc/bit_12*/
                                             mload(0x2d40),
                                             PRIME
                                         ),
@@ -2250,10 +2163,8 @@ contract CpuConstraintPoly {
                                 sub(
                                     PRIME,
                                     addmod(
-                                        addmod(
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_0*/
-                                            mload(0x2bc0),
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_1*/
+                                        addmod( /*intermediate_value/cpu/decode/opcode_rc/bit_0*/
+                                            mload(0x2bc0), /*intermediate_value/cpu/decode/opcode_rc/bit_1*/
                                             mload(0x2da0),
                                             PRIME
                                         ),
@@ -2279,8 +2190,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/opcodes/ret/off0: cpu__decode__opcode_rc__bit_13 * (column7_row0 + 2 - half_offset_size).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/cpu/decode/opcode_rc/bit_13*/
+                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_13*/
                             mload(0x2d60),
                             addmod(
                                 addmod( /*column7_row0*/ mload(0x1f60), 2, PRIME),
@@ -2303,8 +2213,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/opcodes/ret/off2: cpu__decode__opcode_rc__bit_13 * (column7_row4 + 1 - half_offset_size).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/cpu/decode/opcode_rc/bit_13*/
+                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_13*/
                             mload(0x2d60),
                             addmod(
                                 addmod( /*column7_row4*/ mload(0x1fe0), 1, PRIME),
@@ -2327,24 +2236,19 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/opcodes/ret/flags: cpu__decode__opcode_rc__bit_13 * (cpu__decode__opcode_rc__bit_7 + cpu__decode__opcode_rc__bit_0 + cpu__decode__opcode_rc__bit_3 + cpu__decode__flag_res_op1_0 - 4).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/cpu/decode/opcode_rc/bit_13*/
+                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_13*/
                             mload(0x2d60),
                             addmod(
                                 addmod(
                                     addmod(
-                                        addmod(
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_7*/
-                                            mload(0x2ce0),
-                                            /*intermediate_value/cpu/decode/opcode_rc/bit_0*/
+                                        addmod( /*intermediate_value/cpu/decode/opcode_rc/bit_7*/
+                                            mload(0x2ce0), /*intermediate_value/cpu/decode/opcode_rc/bit_0*/
                                             mload(0x2bc0),
                                             PRIME
-                                        ),
-                                        /*intermediate_value/cpu/decode/opcode_rc/bit_3*/
+                                        ), /*intermediate_value/cpu/decode/opcode_rc/bit_3*/
                                         mload(0x2c20),
                                         PRIME
-                                    ),
-                                    /*intermediate_value/cpu/decode/flag_res_op1_0*/
+                                    ), /*intermediate_value/cpu/decode/flag_res_op1_0*/
                                     mload(0x2cc0),
                                     PRIME
                                 ),
@@ -2367,8 +2271,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for cpu/opcodes/assert_eq/assert_eq: cpu__decode__opcode_rc__bit_14 * (column5_row9 - column7_row15).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/cpu/decode/opcode_rc/bit_14*/
+                        mulmod( /*intermediate_value/cpu/decode/opcode_rc/bit_14*/
                             mload(0x2e20),
                             addmod( /*column5_row9*/ mload(0x1ba0), sub(PRIME, /*column7_row15*/ mload(0x2100)), PRIME),
                             PRIME
@@ -2475,18 +2378,14 @@ contract CpuConstraintPoly {
                             addmod(
                                 addmod(
                                     mulmod(
-                                        addmod(
-                                            /*memory/multi_column_perm/perm/interaction_elm*/
+                                        addmod( /*memory/multi_column_perm/perm/interaction_elm*/
                                             mload(0x160),
                                             sub(
                                                 PRIME,
-                                                addmod(
-                                                    /*column6_row0*/
+                                                addmod( /*column6_row0*/
                                                     mload(0x1ee0),
-                                                    mulmod(
-                                                        /*memory/multi_column_perm/hash_interaction_elm0*/
-                                                        mload(0x180),
-                                                        /*column6_row1*/
+                                                    mulmod( /*memory/multi_column_perm/hash_interaction_elm0*/
+                                                        mload(0x180), /*column6_row1*/
                                                         mload(0x1f00),
                                                         PRIME
                                                     ),
@@ -2494,19 +2393,15 @@ contract CpuConstraintPoly {
                                                 )
                                             ),
                                             PRIME
-                                        ),
-                                        /*column9_inter1_row0*/
+                                        ), /*column9_inter1_row0*/
                                         mload(0x2ac0),
                                         PRIME
-                                    ),
-                                    /*column5_row0*/
+                                    ), /*column5_row0*/
                                     mload(0x1a80),
                                     PRIME
                                 ),
-                                mulmod(
-                                    /*memory/multi_column_perm/hash_interaction_elm0*/
-                                    mload(0x180),
-                                    /*column5_row1*/
+                                mulmod( /*memory/multi_column_perm/hash_interaction_elm0*/
+                                    mload(0x180), /*column5_row1*/
                                     mload(0x1aa0),
                                     PRIME
                                 ),
@@ -2531,18 +2426,14 @@ contract CpuConstraintPoly {
                     let val :=
                         addmod(
                             mulmod(
-                                addmod(
-                                    /*memory/multi_column_perm/perm/interaction_elm*/
+                                addmod( /*memory/multi_column_perm/perm/interaction_elm*/
                                     mload(0x160),
                                     sub(
                                         PRIME,
-                                        addmod(
-                                            /*column6_row2*/
+                                        addmod( /*column6_row2*/
                                             mload(0x1f20),
-                                            mulmod(
-                                                /*memory/multi_column_perm/hash_interaction_elm0*/
-                                                mload(0x180),
-                                                /*column6_row3*/
+                                            mulmod( /*memory/multi_column_perm/hash_interaction_elm0*/
+                                                mload(0x180), /*column6_row3*/
                                                 mload(0x1f40),
                                                 PRIME
                                             ),
@@ -2550,26 +2441,21 @@ contract CpuConstraintPoly {
                                         )
                                     ),
                                     PRIME
-                                ),
-                                /*column9_inter1_row2*/
+                                ), /*column9_inter1_row2*/
                                 mload(0x2b00),
                                 PRIME
                             ),
                             sub(
                                 PRIME,
                                 mulmod(
-                                    addmod(
-                                        /*memory/multi_column_perm/perm/interaction_elm*/
+                                    addmod( /*memory/multi_column_perm/perm/interaction_elm*/
                                         mload(0x160),
                                         sub(
                                             PRIME,
-                                            addmod(
-                                                /*column5_row2*/
+                                            addmod( /*column5_row2*/
                                                 mload(0x1ac0),
-                                                mulmod(
-                                                    /*memory/multi_column_perm/hash_interaction_elm0*/
-                                                    mload(0x180),
-                                                    /*column5_row3*/
+                                                mulmod( /*memory/multi_column_perm/hash_interaction_elm0*/
+                                                    mload(0x180), /*column5_row3*/
                                                     mload(0x1ae0),
                                                     PRIME
                                                 ),
@@ -2577,8 +2463,7 @@ contract CpuConstraintPoly {
                                             )
                                         ),
                                         PRIME
-                                    ),
-                                    /*column9_inter1_row0*/
+                                    ), /*column9_inter1_row0*/
                                     mload(0x2ac0),
                                     PRIME
                                 )
@@ -2600,8 +2485,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for memory/multi_column_perm/perm/last: column9_inter1_row0 - memory/multi_column_perm/perm/public_memory_prod.
                     let val :=
-                        addmod(
-                            /*column9_inter1_row0*/
+                        addmod( /*column9_inter1_row0*/
                             mload(0x2ac0),
                             sub(PRIME, /*memory/multi_column_perm/perm/public_memory_prod*/ mload(0x1a0)),
                             PRIME
@@ -2621,10 +2505,8 @@ contract CpuConstraintPoly {
                     // Constraint expression for memory/diff_is_bit: memory__address_diff_0 * memory__address_diff_0 - memory__address_diff_0.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/memory/address_diff_0*/
-                                mload(0x2e40),
-                                /*intermediate_value/memory/address_diff_0*/
+                            mulmod( /*intermediate_value/memory/address_diff_0*/
+                                mload(0x2e40), /*intermediate_value/memory/address_diff_0*/
                                 mload(0x2e40),
                                 PRIME
                             ),
@@ -2679,7 +2561,7 @@ contract CpuConstraintPoly {
 
                 {
                     // Constraint expression for public_memory_addr_zero: column5_row2.
-                    let val /*column5_row2*/ := mload(0x1ac0)
+                    let val := /*column5_row2*/ mload(0x1ac0)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -2693,7 +2575,7 @@ contract CpuConstraintPoly {
 
                 {
                     // Constraint expression for public_memory_value_zero: column5_row3.
-                    let val /*column5_row3*/ := mload(0x1ae0)
+                    let val := /*column5_row3*/ mload(0x1ae0)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -2711,17 +2593,14 @@ contract CpuConstraintPoly {
                         addmod(
                             addmod(
                                 mulmod(
-                                    addmod(
-                                        /*rc16/perm/interaction_elm*/
+                                    addmod( /*rc16/perm/interaction_elm*/
                                         mload(0x1c0),
                                         sub(PRIME, /*column7_row2*/ mload(0x1fa0)),
                                         PRIME
-                                    ),
-                                    /*column9_inter1_row1*/
+                                    ), /*column9_inter1_row1*/
                                     mload(0x2ae0),
                                     PRIME
-                                ),
-                                /*column7_row0*/
+                                ), /*column7_row0*/
                                 mload(0x1f60),
                                 PRIME
                             ),
@@ -2744,26 +2623,22 @@ contract CpuConstraintPoly {
                     let val :=
                         addmod(
                             mulmod(
-                                addmod(
-                                    /*rc16/perm/interaction_elm*/
+                                addmod( /*rc16/perm/interaction_elm*/
                                     mload(0x1c0),
                                     sub(PRIME, /*column7_row6*/ mload(0x2020)),
                                     PRIME
-                                ),
-                                /*column9_inter1_row5*/
+                                ), /*column9_inter1_row5*/
                                 mload(0x2b40),
                                 PRIME
                             ),
                             sub(
                                 PRIME,
                                 mulmod(
-                                    addmod(
-                                        /*rc16/perm/interaction_elm*/
+                                    addmod( /*rc16/perm/interaction_elm*/
                                         mload(0x1c0),
                                         sub(PRIME, /*column7_row4*/ mload(0x1fe0)),
                                         PRIME
-                                    ),
-                                    /*column9_inter1_row1*/
+                                    ), /*column9_inter1_row1*/
                                     mload(0x2ae0),
                                     PRIME
                                 )
@@ -2785,8 +2660,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for rc16/perm/last: column9_inter1_row1 - rc16/perm/public_memory_prod.
                     let val :=
-                        addmod(
-                            /*column9_inter1_row1*/
+                        addmod( /*column9_inter1_row1*/
                             mload(0x2ae0),
                             sub(PRIME, /*rc16/perm/public_memory_prod*/ mload(0x1e0)),
                             PRIME
@@ -2806,10 +2680,8 @@ contract CpuConstraintPoly {
                     // Constraint expression for rc16/diff_is_bit: rc16__diff_0 * rc16__diff_0 - rc16__diff_0.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/rc16/diff_0*/
-                                mload(0x2e60),
-                                /*intermediate_value/rc16/diff_0*/
+                            mulmod( /*intermediate_value/rc16/diff_0*/
+                                mload(0x2e60), /*intermediate_value/rc16/diff_0*/
                                 mload(0x2e60),
                                 PRIME
                             ),
@@ -2862,17 +2734,14 @@ contract CpuConstraintPoly {
                         addmod(
                             addmod(
                                 mulmod(
-                                    addmod(
-                                        /*diluted_check/permutation/interaction_elm*/
+                                    addmod( /*diluted_check/permutation/interaction_elm*/
                                         mload(0x240),
                                         sub(PRIME, /*column7_row5*/ mload(0x2000)),
                                         PRIME
-                                    ),
-                                    /*column9_inter1_row7*/
+                                    ), /*column9_inter1_row7*/
                                     mload(0x2b60),
                                     PRIME
-                                ),
-                                /*column7_row1*/
+                                ), /*column7_row1*/
                                 mload(0x1f80),
                                 PRIME
                             ),
@@ -2895,26 +2764,22 @@ contract CpuConstraintPoly {
                     let val :=
                         addmod(
                             mulmod(
-                                addmod(
-                                    /*diluted_check/permutation/interaction_elm*/
+                                addmod( /*diluted_check/permutation/interaction_elm*/
                                     mload(0x240),
                                     sub(PRIME, /*column7_row13*/ mload(0x20e0)),
                                     PRIME
-                                ),
-                                /*column9_inter1_row15*/
+                                ), /*column9_inter1_row15*/
                                 mload(0x2ba0),
                                 PRIME
                             ),
                             sub(
                                 PRIME,
                                 mulmod(
-                                    addmod(
-                                        /*diluted_check/permutation/interaction_elm*/
+                                    addmod( /*diluted_check/permutation/interaction_elm*/
                                         mload(0x240),
                                         sub(PRIME, /*column7_row9*/ mload(0x2080)),
                                         PRIME
-                                    ),
-                                    /*column9_inter1_row7*/
+                                    ), /*column9_inter1_row7*/
                                     mload(0x2b60),
                                     PRIME
                                 )
@@ -2936,8 +2801,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for diluted_check/permutation/last: column9_inter1_row7 - diluted_check/permutation/public_memory_prod.
                     let val :=
-                        addmod(
-                            /*column9_inter1_row7*/
+                        addmod( /*column9_inter1_row7*/
                             mload(0x2b60),
                             sub(PRIME, /*diluted_check/permutation/public_memory_prod*/ mload(0x260)),
                             PRIME
@@ -2970,8 +2834,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for diluted_check/first_element: column7_row5 - diluted_check/first_elm.
                     let val :=
-                        addmod(
-                            /*column7_row5*/
+                        addmod( /*column7_row5*/
                             mload(0x2000),
                             sub(PRIME, /*diluted_check/first_elm*/ mload(0x280)),
                             PRIME
@@ -2990,22 +2853,21 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for diluted_check/step: column9_inter1_row11 - (column9_inter1_row3 * (1 + diluted_check/interaction_z * (column7_row13 - column7_row5)) + diluted_check/interaction_alpha * (column7_row13 - column7_row5) * (column7_row13 - column7_row5)).
                     let val :=
-                        addmod(
-                            /*column9_inter1_row11*/
+                        addmod( /*column9_inter1_row11*/
                             mload(0x2b80),
                             sub(
                                 PRIME,
                                 addmod(
-                                    mulmod(
-                                        /*column9_inter1_row3*/
+                                    mulmod( /*column9_inter1_row3*/
                                         mload(0x2b20),
                                         addmod(
                                             1,
-                                            mulmod(
-                                                /*diluted_check/interaction_z*/
+                                            mulmod( /*diluted_check/interaction_z*/
                                                 mload(0x2a0),
                                                 addmod( /*column7_row13*/
-                                                    mload(0x20e0), sub(PRIME, /*column7_row5*/ mload(0x2000)), PRIME
+                                                    mload(0x20e0),
+                                                    sub(PRIME, /*column7_row5*/ mload(0x2000)),
+                                                    PRIME
                                                 ),
                                                 PRIME
                                             ),
@@ -3014,16 +2876,19 @@ contract CpuConstraintPoly {
                                         PRIME
                                     ),
                                     mulmod(
-                                        mulmod(
-                                            /*diluted_check/interaction_alpha*/
+                                        mulmod( /*diluted_check/interaction_alpha*/
                                             mload(0x2c0),
                                             addmod( /*column7_row13*/
-                                                mload(0x20e0), sub(PRIME, /*column7_row5*/ mload(0x2000)), PRIME
+                                                mload(0x20e0),
+                                                sub(PRIME, /*column7_row5*/ mload(0x2000)),
+                                                PRIME
                                             ),
                                             PRIME
                                         ),
                                         addmod( /*column7_row13*/
-                                            mload(0x20e0), sub(PRIME, /*column7_row5*/ mload(0x2000)), PRIME
+                                            mload(0x20e0),
+                                            sub(PRIME, /*column7_row5*/ mload(0x2000)),
+                                            PRIME
                                         ),
                                         PRIME
                                     ),
@@ -3047,8 +2912,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for diluted_check/last: column9_inter1_row3 - diluted_check/final_cum_val.
                     let val :=
-                        addmod(
-                            /*column9_inter1_row3*/
+                        addmod( /*column9_inter1_row3*/
                             mload(0x2b20),
                             sub(PRIME, /*diluted_check/final_cum_val*/ mload(0x2e0)),
                             PRIME
@@ -3067,13 +2931,14 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/bit_unpacking/last_one_is_zero: column8_row82 * (column3_row0 - (column3_row1 + column3_row1)).
                     let val :=
-                        mulmod(
-                            /*column8_row82*/
+                        mulmod( /*column8_row82*/
                             mload(0x27e0),
-                            addmod(
-                                /*column3_row0*/
+                            addmod( /*column3_row0*/
                                 mload(0x1920),
-                                sub(PRIME, addmod( /*column3_row1*/ mload(0x1940), /*column3_row1*/ mload(0x1940), PRIME)),
+                                sub(
+                                    PRIME,
+                                    addmod( /*column3_row1*/ mload(0x1940), /*column3_row1*/ mload(0x1940), PRIME)
+                                ),
                                 PRIME
                             ),
                             PRIME
@@ -3092,17 +2957,14 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/bit_unpacking/zeroes_between_ones0: column8_row82 * (column3_row1 - 3138550867693340381917894711603833208051177722232017256448 * column3_row192).
                     let val :=
-                        mulmod(
-                            /*column8_row82*/
+                        mulmod( /*column8_row82*/
                             mload(0x27e0),
-                            addmod(
-                                /*column3_row1*/
+                            addmod( /*column3_row1*/
                                 mload(0x1940),
                                 sub(
                                     PRIME,
                                     mulmod(
-                                        3138550867693340381917894711603833208051177722232017256448,
-                                        /*column3_row192*/
+                                        3138550867693340381917894711603833208051177722232017256448, /*column3_row192*/
                                         mload(0x1960),
                                         PRIME
                                     )
@@ -3125,21 +2987,20 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/bit_unpacking/cumulative_bit192: column8_row82 - column4_row255 * (column3_row192 - (column3_row193 + column3_row193)).
                     let val :=
-                        addmod(
-                            /*column8_row82*/
+                        addmod( /*column8_row82*/
                             mload(0x27e0),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*column4_row255*/
+                                mulmod( /*column4_row255*/
                                     mload(0x1a60),
-                                    addmod(
-                                        /*column3_row192*/
+                                    addmod( /*column3_row192*/
                                         mload(0x1960),
                                         sub(
                                             PRIME,
                                             addmod( /*column3_row193*/
-                                                mload(0x1980), /*column3_row193*/ mload(0x1980), PRIME
+                                                mload(0x1980), /*column3_row193*/
+                                                mload(0x1980),
+                                                PRIME
                                             )
                                         ),
                                         PRIME
@@ -3163,11 +3024,9 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/bit_unpacking/zeroes_between_ones192: column4_row255 * (column3_row193 - 8 * column3_row196).
                     let val :=
-                        mulmod(
-                            /*column4_row255*/
+                        mulmod( /*column4_row255*/
                             mload(0x1a60),
-                            addmod(
-                                /*column3_row193*/
+                            addmod( /*column3_row193*/
                                 mload(0x1980),
                                 sub(PRIME, mulmod(8, /*column3_row196*/ mload(0x19a0), PRIME)),
                                 PRIME
@@ -3188,30 +3047,31 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/bit_unpacking/cumulative_bit196: column4_row255 - (column3_row251 - (column3_row252 + column3_row252)) * (column3_row196 - (column3_row197 + column3_row197)).
                     let val :=
-                        addmod(
-                            /*column4_row255*/
+                        addmod( /*column4_row255*/
                             mload(0x1a60),
                             sub(
                                 PRIME,
                                 mulmod(
-                                    addmod(
-                                        /*column3_row251*/
+                                    addmod( /*column3_row251*/
                                         mload(0x19e0),
                                         sub(
                                             PRIME,
                                             addmod( /*column3_row252*/
-                                                mload(0x1a00), /*column3_row252*/ mload(0x1a00), PRIME
+                                                mload(0x1a00), /*column3_row252*/
+                                                mload(0x1a00),
+                                                PRIME
                                             )
                                         ),
                                         PRIME
                                     ),
-                                    addmod(
-                                        /*column3_row196*/
+                                    addmod( /*column3_row196*/
                                         mload(0x19a0),
                                         sub(
                                             PRIME,
                                             addmod( /*column3_row197*/
-                                                mload(0x19c0), /*column3_row197*/ mload(0x19c0), PRIME
+                                                mload(0x19c0), /*column3_row197*/
+                                                mload(0x19c0),
+                                                PRIME
                                             )
                                         ),
                                         PRIME
@@ -3236,8 +3096,7 @@ contract CpuConstraintPoly {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/bit_unpacking/zeroes_between_ones196: (column3_row251 - (column3_row252 + column3_row252)) * (column3_row197 - 18014398509481984 * column3_row251).
                     let val :=
                         mulmod(
-                            addmod(
-                                /*column3_row251*/
+                            addmod( /*column3_row251*/
                                 mload(0x19e0),
                                 sub(
                                     PRIME,
@@ -3245,8 +3104,7 @@ contract CpuConstraintPoly {
                                 ),
                                 PRIME
                             ),
-                            addmod(
-                                /*column3_row197*/
+                            addmod( /*column3_row197*/
                                 mload(0x19c0),
                                 sub(PRIME, mulmod(18014398509481984, /*column3_row251*/ mload(0x19e0), PRIME)),
                                 PRIME
@@ -3267,11 +3125,9 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/booleanity_test: pedersen__hash0__ec_subset_sum__bit_0 * (pedersen__hash0__ec_subset_sum__bit_0 - 1).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/
+                        mulmod( /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/
                             mload(0x2e80),
-                            addmod(
-                                /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/
+                            addmod( /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/
                                 mload(0x2e80),
                                 sub(PRIME, 1),
                                 PRIME
@@ -3292,7 +3148,7 @@ contract CpuConstraintPoly {
 
                 {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/bit_extraction_end: column3_row0.
-                    let val /*column3_row0*/ := mload(0x1920)
+                    let val := /*column3_row0*/ mload(0x1920)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -3306,7 +3162,7 @@ contract CpuConstraintPoly {
 
                 {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/zeros_tail: column3_row0.
-                    let val /*column3_row0*/ := mload(0x1920)
+                    let val := /*column3_row0*/ mload(0x1920)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -3322,11 +3178,9 @@ contract CpuConstraintPoly {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/add_points/slope: pedersen__hash0__ec_subset_sum__bit_0 * (column2_row0 - pedersen__points__y) - column4_row0 * (column1_row0 - pedersen__points__x).
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/
+                            mulmod( /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/
                                 mload(0x2e80),
-                                addmod(
-                                    /*column2_row0*/
+                                addmod( /*column2_row0*/
                                     mload(0x18a0),
                                     sub(PRIME, /*periodic_column/pedersen/points/y*/ mload(0x20)),
                                     PRIME
@@ -3335,11 +3189,9 @@ contract CpuConstraintPoly {
                             ),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*column4_row0*/
+                                mulmod( /*column4_row0*/
                                     mload(0x1a40),
-                                    addmod(
-                                        /*column1_row0*/
+                                    addmod( /*column1_row0*/
                                         mload(0x1800),
                                         sub(PRIME, /*periodic_column/pedersen/points/x*/ mload(0x0)),
                                         PRIME
@@ -3368,18 +3220,14 @@ contract CpuConstraintPoly {
                             mulmod( /*column4_row0*/ mload(0x1a40), /*column4_row0*/ mload(0x1a40), PRIME),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/
+                                mulmod( /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/
                                     mload(0x2e80),
                                     addmod(
-                                        addmod(
-                                            /*column1_row0*/
-                                            mload(0x1800),
-                                            /*periodic_column/pedersen/points/x*/
+                                        addmod( /*column1_row0*/
+                                            mload(0x1800), /*periodic_column/pedersen/points/x*/
                                             mload(0x0),
                                             PRIME
-                                        ),
-                                        /*column1_row1*/
+                                        ), /*column1_row1*/
                                         mload(0x1820),
                                         PRIME
                                     ),
@@ -3404,19 +3252,19 @@ contract CpuConstraintPoly {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/add_points/y: pedersen__hash0__ec_subset_sum__bit_0 * (column2_row0 + column2_row1) - column4_row0 * (column1_row0 - column1_row1).
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/
+                            mulmod( /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_0*/
                                 mload(0x2e80),
                                 addmod( /*column2_row0*/ mload(0x18a0), /*column2_row1*/ mload(0x18c0), PRIME),
                                 PRIME
                             ),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*column4_row0*/
+                                mulmod( /*column4_row0*/
                                     mload(0x1a40),
                                     addmod( /*column1_row0*/
-                                        mload(0x1800), sub(PRIME, /*column1_row1*/ mload(0x1820)), PRIME
+                                        mload(0x1800),
+                                        sub(PRIME, /*column1_row1*/ mload(0x1820)),
+                                        PRIME
                                     ),
                                     PRIME
                                 )
@@ -3438,8 +3286,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/copy_point/x: pedersen__hash0__ec_subset_sum__bit_neg_0 * (column1_row1 - column1_row0).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_neg_0*/
+                        mulmod( /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_neg_0*/
                             mload(0x2ea0),
                             addmod( /*column1_row1*/ mload(0x1820), sub(PRIME, /*column1_row0*/ mload(0x1800)), PRIME),
                             PRIME
@@ -3459,8 +3306,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/ec_subset_sum/copy_point/y: pedersen__hash0__ec_subset_sum__bit_neg_0 * (column2_row1 - column2_row0).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_neg_0*/
+                        mulmod( /*intermediate_value/pedersen/hash0/ec_subset_sum/bit_neg_0*/
                             mload(0x2ea0),
                             addmod( /*column2_row1*/ mload(0x18c0), sub(PRIME, /*column2_row0*/ mload(0x18a0)), PRIME),
                             PRIME
@@ -3480,12 +3326,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/copy_point/x: column1_row256 - column1_row255.
                     let val :=
-                        addmod(
-                            /*column1_row256*/
-                            mload(0x1860),
-                            sub(PRIME, /*column1_row255*/ mload(0x1840)),
-                            PRIME
-                        )
+                        addmod( /*column1_row256*/ mload(0x1860), sub(PRIME, /*column1_row255*/ mload(0x1840)), PRIME)
 
                     // Numerator: point^(trace_length / 512) - trace_generator^(trace_length / 2).
                     // val *= domains[14].
@@ -3501,12 +3342,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/copy_point/y: column2_row256 - column2_row255.
                     let val :=
-                        addmod(
-                            /*column2_row256*/
-                            mload(0x1900),
-                            sub(PRIME, /*column2_row255*/ mload(0x18e0)),
-                            PRIME
-                        )
+                        addmod( /*column2_row256*/ mload(0x1900), sub(PRIME, /*column2_row255*/ mload(0x18e0)), PRIME)
 
                     // Numerator: point^(trace_length / 512) - trace_generator^(trace_length / 2).
                     // val *= domains[14].
@@ -3522,8 +3358,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/init/x: column1_row0 - pedersen/shift_point.x.
                     let val :=
-                        addmod(
-                            /*column1_row0*/
+                        addmod( /*column1_row0*/
                             mload(0x1800),
                             sub(PRIME, /*pedersen/shift_point.x*/ mload(0x300)),
                             PRIME
@@ -3542,8 +3377,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/hash0/init/y: column2_row0 - pedersen/shift_point.y.
                     let val :=
-                        addmod(
-                            /*column2_row0*/
+                        addmod( /*column2_row0*/
                             mload(0x18a0),
                             sub(PRIME, /*pedersen/shift_point.y*/ mload(0x320)),
                             PRIME
@@ -3577,8 +3411,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/input0_addr: column5_row518 - (column5_row134 + 1).
                     let val :=
-                        addmod(
-                            /*column5_row518*/
+                        addmod( /*column5_row518*/
                             mload(0x1da0),
                             sub(PRIME, addmod( /*column5_row134*/ mload(0x1c60), 1, PRIME)),
                             PRIME
@@ -3598,8 +3431,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/init_addr: column5_row6 - initial_pedersen_addr.
                     let val :=
-                        addmod(
-                            /*column5_row6*/
+                        addmod( /*column5_row6*/
                             mload(0x1b40),
                             sub(PRIME, /*initial_pedersen_addr*/ mload(0x340)),
                             PRIME
@@ -3618,12 +3450,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/input1_value0: column5_row263 - column3_row256.
                     let val :=
-                        addmod(
-                            /*column5_row263*/
-                            mload(0x1d00),
-                            sub(PRIME, /*column3_row256*/ mload(0x1a20)),
-                            PRIME
-                        )
+                        addmod( /*column5_row263*/ mload(0x1d00), sub(PRIME, /*column3_row256*/ mload(0x1a20)), PRIME)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -3638,8 +3465,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/input1_addr: column5_row262 - (column5_row6 + 1).
                     let val :=
-                        addmod(
-                            /*column5_row262*/
+                        addmod( /*column5_row262*/
                             mload(0x1ce0),
                             sub(PRIME, addmod( /*column5_row6*/ mload(0x1b40), 1, PRIME)),
                             PRIME
@@ -3658,12 +3484,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/output_value0: column5_row135 - column1_row511.
                     let val :=
-                        addmod(
-                            /*column5_row135*/
-                            mload(0x1c80),
-                            sub(PRIME, /*column1_row511*/ mload(0x1880)),
-                            PRIME
-                        )
+                        addmod( /*column5_row135*/ mload(0x1c80), sub(PRIME, /*column1_row511*/ mload(0x1880)), PRIME)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -3678,8 +3499,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for pedersen/output_addr: column5_row134 - (column5_row262 + 1).
                     let val :=
-                        addmod(
-                            /*column5_row134*/
+                        addmod( /*column5_row134*/
                             mload(0x1c60),
                             sub(PRIME, addmod( /*column5_row262*/ mload(0x1ce0), 1, PRIME)),
                             PRIME
@@ -3698,8 +3518,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for rc_builtin/value: rc_builtin__value7_0 - column5_row71.
                     let val :=
-                        addmod(
-                            /*intermediate_value/rc_builtin/value7_0*/
+                        addmod( /*intermediate_value/rc_builtin/value7_0*/
                             mload(0x2fa0),
                             sub(PRIME, /*column5_row71*/ mload(0x1c40)),
                             PRIME
@@ -3718,8 +3537,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for rc_builtin/addr_step: column5_row326 - (column5_row70 + 1).
                     let val :=
-                        addmod(
-                            /*column5_row326*/
+                        addmod( /*column5_row326*/
                             mload(0x1d20),
                             sub(PRIME, addmod( /*column5_row70*/ mload(0x1c20), 1, PRIME)),
                             PRIME
@@ -3739,12 +3557,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for rc_builtin/init_addr: column5_row70 - initial_rc_addr.
                     let val :=
-                        addmod(
-                            /*column5_row70*/
-                            mload(0x1c20),
-                            sub(PRIME, /*initial_rc_addr*/ mload(0x360)),
-                            PRIME
-                        )
+                        addmod( /*column5_row70*/ mload(0x1c20), sub(PRIME, /*initial_rc_addr*/ mload(0x360)), PRIME)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -3762,26 +3575,25 @@ contract CpuConstraintPoly {
                         addmod(
                             addmod(
                                 addmod(
-                                    addmod(
-                                        /*intermediate_value/ecdsa/signature0/doubling_key/x_squared*/
-                                        mload(0x2fc0),
-                                        /*intermediate_value/ecdsa/signature0/doubling_key/x_squared*/
+                                    addmod( /*intermediate_value/ecdsa/signature0/doubling_key/x_squared*/
+                                        mload(0x2fc0), /*intermediate_value/ecdsa/signature0/doubling_key/x_squared*/
                                         mload(0x2fc0),
                                         PRIME
-                                    ),
-                                    /*intermediate_value/ecdsa/signature0/doubling_key/x_squared*/
+                                    ), /*intermediate_value/ecdsa/signature0/doubling_key/x_squared*/
                                     mload(0x2fc0),
                                     PRIME
-                                ),
-                                /*ecdsa/sig_config.alpha*/
+                                ), /*ecdsa/sig_config.alpha*/
                                 mload(0x380),
                                 PRIME
                             ),
                             sub(
                                 PRIME,
                                 mulmod(
-                                    addmod( /*column8_row36*/ mload(0x2700), /*column8_row36*/ mload(0x2700), PRIME),
-                                    /*column8_row44*/
+                                    addmod( /*column8_row36*/
+                                        mload(0x2700), /*column8_row36*/
+                                        mload(0x2700),
+                                        PRIME
+                                    ), /*column8_row44*/
                                     mload(0x2720),
                                     PRIME
                                 )
@@ -3808,8 +3620,11 @@ contract CpuConstraintPoly {
                             sub(
                                 PRIME,
                                 addmod(
-                                    addmod( /*column8_row4*/ mload(0x2620), /*column8_row4*/ mload(0x2620), PRIME),
-                                    /*column8_row68*/
+                                    addmod( /*column8_row4*/
+                                        mload(0x2620), /*column8_row4*/
+                                        mload(0x2620),
+                                        PRIME
+                                    ), /*column8_row68*/
                                     mload(0x27a0),
                                     PRIME
                                 )
@@ -3835,11 +3650,12 @@ contract CpuConstraintPoly {
                             addmod( /*column8_row36*/ mload(0x2700), /*column8_row100*/ mload(0x2840), PRIME),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*column8_row44*/
+                                mulmod( /*column8_row44*/
                                     mload(0x2720),
                                     addmod( /*column8_row4*/
-                                        mload(0x2620), sub(PRIME, /*column8_row68*/ mload(0x27a0)), PRIME
+                                        mload(0x2620),
+                                        sub(PRIME, /*column8_row68*/ mload(0x27a0)),
+                                        PRIME
                                     ),
                                     PRIME
                                 )
@@ -3861,11 +3677,9 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/exponentiate_generator/booleanity_test: ecdsa__signature0__exponentiate_generator__bit_0 * (ecdsa__signature0__exponentiate_generator__bit_0 - 1).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
+                        mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
                             mload(0x2fe0),
-                            addmod(
-                                /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
+                            addmod( /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
                                 mload(0x2fe0),
                                 sub(PRIME, 1),
                                 PRIME
@@ -3886,7 +3700,7 @@ contract CpuConstraintPoly {
 
                 {
                     // Constraint expression for ecdsa/signature0/exponentiate_generator/bit_extraction_end: column8_row34.
-                    let val /*column8_row34*/ := mload(0x26e0)
+                    let val := /*column8_row34*/ mload(0x26e0)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -3900,7 +3714,7 @@ contract CpuConstraintPoly {
 
                 {
                     // Constraint expression for ecdsa/signature0/exponentiate_generator/zeros_tail: column8_row34.
-                    let val /*column8_row34*/ := mload(0x26e0)
+                    let val := /*column8_row34*/ mload(0x26e0)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -3916,11 +3730,9 @@ contract CpuConstraintPoly {
                     // Constraint expression for ecdsa/signature0/exponentiate_generator/add_points/slope: ecdsa__signature0__exponentiate_generator__bit_0 * (column8_row66 - ecdsa__generator_points__y) - column8_row98 * (column8_row2 - ecdsa__generator_points__x).
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
+                            mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
                                 mload(0x2fe0),
-                                addmod(
-                                    /*column8_row66*/
+                                addmod( /*column8_row66*/
                                     mload(0x2780),
                                     sub(PRIME, /*periodic_column/ecdsa/generator_points/y*/ mload(0x60)),
                                     PRIME
@@ -3929,11 +3741,9 @@ contract CpuConstraintPoly {
                             ),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*column8_row98*/
+                                mulmod( /*column8_row98*/
                                     mload(0x2820),
-                                    addmod(
-                                        /*column8_row2*/
+                                    addmod( /*column8_row2*/
                                         mload(0x2600),
                                         sub(PRIME, /*periodic_column/ecdsa/generator_points/x*/ mload(0x40)),
                                         PRIME
@@ -3962,18 +3772,14 @@ contract CpuConstraintPoly {
                             mulmod( /*column8_row98*/ mload(0x2820), /*column8_row98*/ mload(0x2820), PRIME),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
+                                mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
                                     mload(0x2fe0),
                                     addmod(
-                                        addmod(
-                                            /*column8_row2*/
-                                            mload(0x2600),
-                                            /*periodic_column/ecdsa/generator_points/x*/
+                                        addmod( /*column8_row2*/
+                                            mload(0x2600), /*periodic_column/ecdsa/generator_points/x*/
                                             mload(0x40),
                                             PRIME
-                                        ),
-                                        /*column8_row130*/
+                                        ), /*column8_row130*/
                                         mload(0x2880),
                                         PRIME
                                     ),
@@ -3998,19 +3804,19 @@ contract CpuConstraintPoly {
                     // Constraint expression for ecdsa/signature0/exponentiate_generator/add_points/y: ecdsa__signature0__exponentiate_generator__bit_0 * (column8_row66 + column8_row194) - column8_row98 * (column8_row2 - column8_row130).
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
+                            mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_0*/
                                 mload(0x2fe0),
                                 addmod( /*column8_row66*/ mload(0x2780), /*column8_row194*/ mload(0x28c0), PRIME),
                                 PRIME
                             ),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*column8_row98*/
+                                mulmod( /*column8_row98*/
                                     mload(0x2820),
                                     addmod( /*column8_row2*/
-                                        mload(0x2600), sub(PRIME, /*column8_row130*/ mload(0x2880)), PRIME
+                                        mload(0x2600),
+                                        sub(PRIME, /*column8_row130*/ mload(0x2880)),
+                                        PRIME
                                     ),
                                     PRIME
                                 )
@@ -4033,11 +3839,9 @@ contract CpuConstraintPoly {
                     // Constraint expression for ecdsa/signature0/exponentiate_generator/add_points/x_diff_inv: column8_row18 * (column8_row2 - ecdsa__generator_points__x) - 1.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*column8_row18*/
+                            mulmod( /*column8_row18*/
                                 mload(0x2680),
-                                addmod(
-                                    /*column8_row2*/
+                                addmod( /*column8_row2*/
                                     mload(0x2600),
                                     sub(PRIME, /*periodic_column/ecdsa/generator_points/x*/ mload(0x40)),
                                     PRIME
@@ -4062,10 +3866,13 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/exponentiate_generator/copy_point/x: ecdsa__signature0__exponentiate_generator__bit_neg_0 * (column8_row130 - column8_row2).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_neg_0*/
+                        mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_neg_0*/
                             mload(0x3000),
-                            addmod( /*column8_row130*/ mload(0x2880), sub(PRIME, /*column8_row2*/ mload(0x2600)), PRIME),
+                            addmod( /*column8_row130*/
+                                mload(0x2880),
+                                sub(PRIME, /*column8_row2*/ mload(0x2600)),
+                                PRIME
+                            ),
                             PRIME
                         )
 
@@ -4083,11 +3890,9 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/exponentiate_generator/copy_point/y: ecdsa__signature0__exponentiate_generator__bit_neg_0 * (column8_row194 - column8_row66).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_neg_0*/
+                        mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_generator/bit_neg_0*/
                             mload(0x3000),
-                            addmod(
-                                /*column8_row194*/
+                            addmod( /*column8_row194*/
                                 mload(0x28c0),
                                 sub(PRIME, /*column8_row66*/ mload(0x2780)),
                                 PRIME
@@ -4109,11 +3914,9 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/exponentiate_key/booleanity_test: ecdsa__signature0__exponentiate_key__bit_0 * (ecdsa__signature0__exponentiate_key__bit_0 - 1).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/
+                        mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/
                             mload(0x3020),
-                            addmod(
-                                /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/
+                            addmod( /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/
                                 mload(0x3020),
                                 sub(PRIME, 1),
                                 PRIME
@@ -4134,7 +3937,7 @@ contract CpuConstraintPoly {
 
                 {
                     // Constraint expression for ecdsa/signature0/exponentiate_key/bit_extraction_end: column8_row12.
-                    let val /*column8_row12*/ := mload(0x2660)
+                    let val := /*column8_row12*/ mload(0x2660)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -4148,7 +3951,7 @@ contract CpuConstraintPoly {
 
                 {
                     // Constraint expression for ecdsa/signature0/exponentiate_key/zeros_tail: column8_row12.
-                    let val /*column8_row12*/ := mload(0x2660)
+                    let val := /*column8_row12*/ mload(0x2660)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -4164,19 +3967,23 @@ contract CpuConstraintPoly {
                     // Constraint expression for ecdsa/signature0/exponentiate_key/add_points/slope: ecdsa__signature0__exponentiate_key__bit_0 * (column8_row52 - column8_row36) - column8_row28 * (column8_row20 - column8_row4).
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/
+                            mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/
                                 mload(0x3020),
-                                addmod( /*column8_row52*/ mload(0x2740), sub(PRIME, /*column8_row36*/ mload(0x2700)), PRIME),
+                                addmod( /*column8_row52*/
+                                    mload(0x2740),
+                                    sub(PRIME, /*column8_row36*/ mload(0x2700)),
+                                    PRIME
+                                ),
                                 PRIME
                             ),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*column8_row28*/
+                                mulmod( /*column8_row28*/
                                     mload(0x26c0),
                                     addmod( /*column8_row20*/
-                                        mload(0x26a0), sub(PRIME, /*column8_row4*/ mload(0x2620)), PRIME
+                                        mload(0x26a0),
+                                        sub(PRIME, /*column8_row4*/ mload(0x2620)),
+                                        PRIME
                                     ),
                                     PRIME
                                 )
@@ -4202,12 +4009,14 @@ contract CpuConstraintPoly {
                             mulmod( /*column8_row28*/ mload(0x26c0), /*column8_row28*/ mload(0x26c0), PRIME),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/
+                                mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/
                                     mload(0x3020),
                                     addmod(
-                                        addmod( /*column8_row20*/ mload(0x26a0), /*column8_row4*/ mload(0x2620), PRIME),
-                                        /*column8_row84*/
+                                        addmod( /*column8_row20*/
+                                            mload(0x26a0), /*column8_row4*/
+                                            mload(0x2620),
+                                            PRIME
+                                        ), /*column8_row84*/
                                         mload(0x2800),
                                         PRIME
                                     ),
@@ -4232,19 +4041,19 @@ contract CpuConstraintPoly {
                     // Constraint expression for ecdsa/signature0/exponentiate_key/add_points/y: ecdsa__signature0__exponentiate_key__bit_0 * (column8_row52 + column8_row116) - column8_row28 * (column8_row20 - column8_row84).
                     let val :=
                         addmod(
-                            mulmod(
-                                /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/
+                            mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_0*/
                                 mload(0x3020),
                                 addmod( /*column8_row52*/ mload(0x2740), /*column8_row116*/ mload(0x2860), PRIME),
                                 PRIME
                             ),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*column8_row28*/
+                                mulmod( /*column8_row28*/
                                     mload(0x26c0),
                                     addmod( /*column8_row20*/
-                                        mload(0x26a0), sub(PRIME, /*column8_row84*/ mload(0x2800)), PRIME
+                                        mload(0x26a0),
+                                        sub(PRIME, /*column8_row84*/ mload(0x2800)),
+                                        PRIME
                                     ),
                                     PRIME
                                 )
@@ -4267,10 +4076,13 @@ contract CpuConstraintPoly {
                     // Constraint expression for ecdsa/signature0/exponentiate_key/add_points/x_diff_inv: column8_row60 * (column8_row20 - column8_row4) - 1.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*column8_row60*/
+                            mulmod( /*column8_row60*/
                                 mload(0x2760),
-                                addmod( /*column8_row20*/ mload(0x26a0), sub(PRIME, /*column8_row4*/ mload(0x2620)), PRIME),
+                                addmod( /*column8_row20*/
+                                    mload(0x26a0),
+                                    sub(PRIME, /*column8_row4*/ mload(0x2620)),
+                                    PRIME
+                                ),
                                 PRIME
                             ),
                             sub(PRIME, 1),
@@ -4291,10 +4103,13 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/exponentiate_key/copy_point/x: ecdsa__signature0__exponentiate_key__bit_neg_0 * (column8_row84 - column8_row20).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_neg_0*/
+                        mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_neg_0*/
                             mload(0x3040),
-                            addmod( /*column8_row84*/ mload(0x2800), sub(PRIME, /*column8_row20*/ mload(0x26a0)), PRIME),
+                            addmod( /*column8_row84*/
+                                mload(0x2800),
+                                sub(PRIME, /*column8_row20*/ mload(0x26a0)),
+                                PRIME
+                            ),
                             PRIME
                         )
 
@@ -4312,11 +4127,9 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/exponentiate_key/copy_point/y: ecdsa__signature0__exponentiate_key__bit_neg_0 * (column8_row116 - column8_row52).
                     let val :=
-                        mulmod(
-                            /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_neg_0*/
+                        mulmod( /*intermediate_value/ecdsa/signature0/exponentiate_key/bit_neg_0*/
                             mload(0x3040),
-                            addmod(
-                                /*column8_row116*/
+                            addmod( /*column8_row116*/
                                 mload(0x2860),
                                 sub(PRIME, /*column8_row52*/ mload(0x2740)),
                                 PRIME
@@ -4338,8 +4151,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/init_gen/x: column8_row2 - ecdsa/sig_config.shift_point.x.
                     let val :=
-                        addmod(
-                            /*column8_row2*/
+                        addmod( /*column8_row2*/
                             mload(0x2600),
                             sub(PRIME, /*ecdsa/sig_config.shift_point.x*/ mload(0x3a0)),
                             PRIME
@@ -4358,13 +4170,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/init_gen/y: column8_row66 + ecdsa/sig_config.shift_point.y.
                     let val :=
-                        addmod(
-                            /*column8_row66*/
-                            mload(0x2780),
-                            /*ecdsa/sig_config.shift_point.y*/
-                            mload(0x3c0),
-                            PRIME
-                        )
+                        addmod( /*column8_row66*/ mload(0x2780), /*ecdsa/sig_config.shift_point.y*/ mload(0x3c0), PRIME)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -4379,8 +4185,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/init_key/x: column8_row20 - ecdsa/sig_config.shift_point.x.
                     let val :=
-                        addmod(
-                            /*column8_row20*/
+                        addmod( /*column8_row20*/
                             mload(0x26a0),
                             sub(PRIME, /*ecdsa/sig_config.shift_point.x*/ mload(0x3a0)),
                             PRIME
@@ -4399,8 +4204,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/init_key/y: column8_row52 - ecdsa/sig_config.shift_point.y.
                     let val :=
-                        addmod(
-                            /*column8_row52*/
+                        addmod( /*column8_row52*/
                             mload(0x2740),
                             sub(PRIME, /*ecdsa/sig_config.shift_point.y*/ mload(0x3c0)),
                             PRIME
@@ -4419,19 +4223,15 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/add_results/slope: column8_row32706 - (column8_row16372 + column8_row32738 * (column8_row32642 - column8_row16340)).
                     let val :=
-                        addmod(
-                            /*column8_row32706*/
+                        addmod( /*column8_row32706*/
                             mload(0x2a00),
                             sub(
                                 PRIME,
-                                addmod(
-                                    /*column8_row16372*/
+                                addmod( /*column8_row16372*/
                                     mload(0x2940),
-                                    mulmod(
-                                        /*column8_row32738*/
+                                    mulmod( /*column8_row32738*/
                                         mload(0x2a60),
-                                        addmod(
-                                            /*column8_row32642*/
+                                        addmod( /*column8_row32642*/
                                             mload(0x29c0),
                                             sub(PRIME, /*column8_row16340*/ mload(0x28e0)),
                                             PRIME
@@ -4462,8 +4262,11 @@ contract CpuConstraintPoly {
                             sub(
                                 PRIME,
                                 addmod(
-                                    addmod( /*column8_row32642*/ mload(0x29c0), /*column8_row16340*/ mload(0x28e0), PRIME),
-                                    /*column8_row16388*/
+                                    addmod( /*column8_row32642*/
+                                        mload(0x29c0), /*column8_row16340*/
+                                        mload(0x28e0),
+                                        PRIME
+                                    ), /*column8_row16388*/
                                     mload(0x2980),
                                     PRIME
                                 )
@@ -4488,11 +4291,9 @@ contract CpuConstraintPoly {
                             addmod( /*column8_row32706*/ mload(0x2a00), /*column8_row16420*/ mload(0x29a0), PRIME),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*column8_row32738*/
+                                mulmod( /*column8_row32738*/
                                     mload(0x2a60),
-                                    addmod(
-                                        /*column8_row32642*/
+                                    addmod( /*column8_row32642*/
                                         mload(0x29c0),
                                         sub(PRIME, /*column8_row16388*/ mload(0x2980)),
                                         PRIME
@@ -4517,11 +4318,9 @@ contract CpuConstraintPoly {
                     // Constraint expression for ecdsa/signature0/add_results/x_diff_inv: column8_row32658 * (column8_row32642 - column8_row16340) - 1.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*column8_row32658*/
+                            mulmod( /*column8_row32658*/
                                 mload(0x29e0),
-                                addmod(
-                                    /*column8_row32642*/
+                                addmod( /*column8_row32642*/
                                     mload(0x29c0),
                                     sub(PRIME, /*column8_row16340*/ mload(0x28e0)),
                                     PRIME
@@ -4546,20 +4345,16 @@ contract CpuConstraintPoly {
                     // Constraint expression for ecdsa/signature0/extract_r/slope: column8_row32756 + ecdsa/sig_config.shift_point.y - column8_row16348 * (column8_row32724 - ecdsa/sig_config.shift_point.x).
                     let val :=
                         addmod(
-                            addmod(
-                                /*column8_row32756*/
-                                mload(0x2a80),
-                                /*ecdsa/sig_config.shift_point.y*/
+                            addmod( /*column8_row32756*/
+                                mload(0x2a80), /*ecdsa/sig_config.shift_point.y*/
                                 mload(0x3c0),
                                 PRIME
                             ),
                             sub(
                                 PRIME,
-                                mulmod(
-                                    /*column8_row16348*/
+                                mulmod( /*column8_row16348*/
                                     mload(0x2900),
-                                    addmod(
-                                        /*column8_row32724*/
+                                    addmod( /*column8_row32724*/
                                         mload(0x2a20),
                                         sub(PRIME, /*ecdsa/sig_config.shift_point.x*/ mload(0x3a0)),
                                         PRIME
@@ -4588,14 +4383,11 @@ contract CpuConstraintPoly {
                             sub(
                                 PRIME,
                                 addmod(
-                                    addmod(
-                                        /*column8_row32724*/
-                                        mload(0x2a20),
-                                        /*ecdsa/sig_config.shift_point.x*/
+                                    addmod( /*column8_row32724*/
+                                        mload(0x2a20), /*ecdsa/sig_config.shift_point.x*/
                                         mload(0x3a0),
                                         PRIME
-                                    ),
-                                    /*column8_row12*/
+                                    ), /*column8_row12*/
                                     mload(0x2660),
                                     PRIME
                                 )
@@ -4617,11 +4409,9 @@ contract CpuConstraintPoly {
                     // Constraint expression for ecdsa/signature0/extract_r/x_diff_inv: column8_row32732 * (column8_row32724 - ecdsa/sig_config.shift_point.x) - 1.
                     let val :=
                         addmod(
-                            mulmod(
-                                /*column8_row32732*/
+                            mulmod( /*column8_row32732*/
                                 mload(0x2a40),
-                                addmod(
-                                    /*column8_row32724*/
+                                addmod( /*column8_row32724*/
                                     mload(0x2a20),
                                     sub(PRIME, /*ecdsa/sig_config.shift_point.x*/ mload(0x3a0)),
                                     PRIME
@@ -4683,8 +4473,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/signature0/q_on_curve/x_squared: column8_row32764 - column8_row4 * column8_row4.
                     let val :=
-                        addmod(
-                            /*column8_row32764*/
+                        addmod( /*column8_row32764*/
                             mload(0x2aa0),
                             sub(PRIME, mulmod( /*column8_row4*/ mload(0x2620), /*column8_row4*/ mload(0x2620), PRIME)),
                             PRIME
@@ -4709,13 +4498,18 @@ contract CpuConstraintPoly {
                                 PRIME,
                                 addmod(
                                     addmod(
-                                        mulmod( /*column8_row4*/ mload(0x2620), /*column8_row32764*/ mload(0x2aa0), PRIME),
+                                        mulmod( /*column8_row4*/
+                                            mload(0x2620), /*column8_row32764*/
+                                            mload(0x2aa0),
+                                            PRIME
+                                        ),
                                         mulmod( /*ecdsa/sig_config.alpha*/
-                                            mload(0x380), /*column8_row4*/ mload(0x2620), PRIME
+                                            mload(0x380), /*column8_row4*/
+                                            mload(0x2620),
+                                            PRIME
                                         ),
                                         PRIME
-                                    ),
-                                    /*ecdsa/sig_config.beta*/
+                                    ), /*ecdsa/sig_config.beta*/
                                     mload(0x3e0),
                                     PRIME
                                 )
@@ -4736,8 +4530,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/init_addr: column5_row390 - initial_ecdsa_addr.
                     let val :=
-                        addmod(
-                            /*column5_row390*/
+                        addmod( /*column5_row390*/
                             mload(0x1d40),
                             sub(PRIME, /*initial_ecdsa_addr*/ mload(0x400)),
                             PRIME
@@ -4756,8 +4549,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/message_addr: column5_row16774 - (column5_row390 + 1).
                     let val :=
-                        addmod(
-                            /*column5_row16774*/
+                        addmod( /*column5_row16774*/
                             mload(0x1e80),
                             sub(PRIME, addmod( /*column5_row390*/ mload(0x1d40), 1, PRIME)),
                             PRIME
@@ -4776,8 +4568,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/pubkey_addr: column5_row33158 - (column5_row16774 + 1).
                     let val :=
-                        addmod(
-                            /*column5_row33158*/
+                        addmod( /*column5_row33158*/
                             mload(0x1ec0),
                             sub(PRIME, addmod( /*column5_row16774*/ mload(0x1e80), 1, PRIME)),
                             PRIME
@@ -4797,12 +4588,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for ecdsa/message_value0: column5_row16775 - column8_row34.
                     let val :=
-                        addmod(
-                            /*column5_row16775*/
-                            mload(0x1ea0),
-                            sub(PRIME, /*column8_row34*/ mload(0x26e0)),
-                            PRIME
-                        )
+                        addmod( /*column5_row16775*/ mload(0x1ea0), sub(PRIME, /*column8_row34*/ mload(0x26e0)), PRIME)
 
                     // Numerator: 1.
                     // val *= 1.
@@ -4832,8 +4618,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for bitwise/init_var_pool_addr: column5_row198 - initial_bitwise_addr.
                     let val :=
-                        addmod(
-                            /*column5_row198*/
+                        addmod( /*column5_row198*/
                             mload(0x1ca0),
                             sub(PRIME, /*initial_bitwise_addr*/ mload(0x420)),
                             PRIME
@@ -4852,8 +4637,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for bitwise/step_var_pool_addr: column5_row454 - (column5_row198 + 1).
                     let val :=
-                        addmod(
-                            /*column5_row454*/
+                        addmod( /*column5_row454*/
                             mload(0x1d80),
                             sub(PRIME, addmod( /*column5_row198*/ mload(0x1ca0), 1, PRIME)),
                             PRIME
@@ -4873,8 +4657,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for bitwise/x_or_y_addr: column5_row902 - (column5_row966 + 1).
                     let val :=
-                        addmod(
-                            /*column5_row902*/
+                        addmod( /*column5_row902*/
                             mload(0x1de0),
                             sub(PRIME, addmod( /*column5_row966*/ mload(0x1e20), 1, PRIME)),
                             PRIME
@@ -4893,8 +4676,7 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for bitwise/next_var_pool_addr: column5_row1222 - (column5_row902 + 1).
                     let val :=
-                        addmod(
-                            /*column5_row1222*/
+                        addmod( /*column5_row1222*/
                             mload(0x1e60),
                             sub(PRIME, addmod( /*column5_row902*/ mload(0x1de0), 1, PRIME)),
                             PRIME
@@ -4915,10 +4697,8 @@ contract CpuConstraintPoly {
                     // Constraint expression for bitwise/partition: bitwise__sum_var_0_0 + bitwise__sum_var_8_0 - column5_row199.
                     let val :=
                         addmod(
-                            addmod(
-                                /*intermediate_value/bitwise/sum_var_0_0*/
-                                mload(0x3060),
-                                /*intermediate_value/bitwise/sum_var_8_0*/
+                            addmod( /*intermediate_value/bitwise/sum_var_0_0*/
+                                mload(0x3060), /*intermediate_value/bitwise/sum_var_8_0*/
                                 mload(0x3080),
                                 PRIME
                             ),
@@ -4939,10 +4719,12 @@ contract CpuConstraintPoly {
                 {
                     // Constraint expression for bitwise/or_is_and_plus_xor: column5_row903 - (column5_row711 + column5_row967).
                     let val :=
-                        addmod(
-                            /*column5_row903*/
+                        addmod( /*column5_row903*/
                             mload(0x1e00),
-                            sub(PRIME, addmod( /*column5_row711*/ mload(0x1dc0), /*column5_row967*/ mload(0x1e40), PRIME)),
+                            sub(
+                                PRIME,
+                                addmod( /*column5_row711*/ mload(0x1dc0), /*column5_row967*/ mload(0x1e40), PRIME)
+                            ),
                             PRIME
                         )
 
@@ -4964,8 +4746,11 @@ contract CpuConstraintPoly {
                             sub(
                                 PRIME,
                                 addmod(
-                                    addmod( /*column7_row769*/ mload(0x2520), /*column7_row513*/ mload(0x2460), PRIME),
-                                    /*column7_row513*/
+                                    addmod( /*column7_row769*/
+                                        mload(0x2520), /*column7_row513*/
+                                        mload(0x2460),
+                                        PRIME
+                                    ), /*column7_row513*/
                                     mload(0x2460),
                                     PRIME
                                 )

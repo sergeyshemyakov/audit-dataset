@@ -5,7 +5,6 @@ import "../extensions/GovernanceAdmin.sol";
 import "../extensions/TransparentUpgradeableProxyV2.sol";
 import "../extensions/isolated-governance/bridge-operator-governance/BOsGovernanceRelay.sol";
 import "../extensions/sequential-governance/GovernanceRelay.sol";
-
 import "../interfaces/IBridge.sol";
 import "@openzeppelin/contracts/access/AccessControlEnumerable.sol";
 
@@ -90,22 +89,24 @@ contract MainchainGovernanceAdmin is AccessControlEnumerable, GovernanceRelay, G
         Signature[] calldata _signatures
     ) external onlyRole(RELAYER_ROLE) {
         _relayVotesBySignatures(_ballot, _signatures, _getMinimumVoteWeight(), DOMAIN_SEPARATOR);
-        TransparentUpgradeableProxyV2(payable(bridgeContract())).functionDelegateCall(
-            abi.encodeWithSelector(_bridgeContract.replaceBridgeOperators.selector, _ballot.operators)
-        );
+        TransparentUpgradeableProxyV2(payable(bridgeContract()))
+            .functionDelegateCall(
+                abi.encodeWithSelector(_bridgeContract.replaceBridgeOperators.selector, _ballot.operators)
+            );
     }
 
     /**
      * @inheritdoc GovernanceRelay
      */
     function _sumWeights(address[] memory _governors) internal view virtual override returns (uint256) {
-        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract().staticcall(
-            abi.encodeWithSelector(
-                // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
-                0x4bb5274a,
-                abi.encodeWithSelector(IRoninTrustedOrganization.sumGovernorWeights.selector, _governors)
-            )
-        );
+        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract()
+            .staticcall(
+                abi.encodeWithSelector(
+                    // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
+                    0x4bb5274a,
+                    abi.encodeWithSelector(IRoninTrustedOrganization.sumGovernorWeights.selector, _governors)
+                )
+            );
         require(_success, "MainchainGovernanceAdmin: proxy call `sumGovernorWeights(address[])` failed");
         return abi.decode(_returndata, (uint256));
     }
@@ -114,13 +115,14 @@ contract MainchainGovernanceAdmin is AccessControlEnumerable, GovernanceRelay, G
      * @inheritdoc BOsGovernanceRelay
      */
     function _sumBridgeVoterWeights(address[] memory _governors) internal view virtual override returns (uint256) {
-        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract().staticcall(
-            abi.encodeWithSelector(
-                // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
-                0x4bb5274a,
-                abi.encodeWithSelector(IRoninTrustedOrganization.sumBridgeVoterWeights.selector, _governors)
-            )
-        );
+        (bool _success, bytes memory _returndata) = roninTrustedOrganizationContract()
+            .staticcall(
+                abi.encodeWithSelector(
+                    // TransparentUpgradeableProxyV2.functionDelegateCall.selector,
+                    0x4bb5274a,
+                    abi.encodeWithSelector(IRoninTrustedOrganization.sumBridgeVoterWeights.selector, _governors)
+                )
+            );
         require(_success, "MainchainGovernanceAdmin: proxy call `sumBridgeVoterWeights(address[])` failed");
         return abi.decode(_returndata, (uint256));
     }

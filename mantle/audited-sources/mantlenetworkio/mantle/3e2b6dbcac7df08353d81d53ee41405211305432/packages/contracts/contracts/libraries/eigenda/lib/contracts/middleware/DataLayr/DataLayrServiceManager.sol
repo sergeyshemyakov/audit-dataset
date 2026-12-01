@@ -11,7 +11,6 @@ import "../BLSSignatureChecker.sol";
 import "./DataLayrServiceManagerStorage.sol";
 
 import "../../libraries/BytesLib.sol";
-
 import "../../libraries/DataStoreUtils.sol";
 import "../../libraries/Merkle.sol";
 import "../../permissions/Pausable.sol";
@@ -31,7 +30,6 @@ import "hardhat/console.sol";
 contract DataLayrServiceManager is DataLayrServiceManagerStorage, BLSSignatureChecker, Pausable, DSTest {
     using BytesLib for bytes;
     // sanity checks. should always require *some* signatures, but never *all* signatures
-
     uint128 internal constant MIN_THRESHOLD_PERCENTAGE = 1;
     uint128 internal constant MAX_THRESHOLD_PERCENTAGE = 99;
 
@@ -310,10 +308,7 @@ contract DataLayrServiceManager is DataLayrServiceManagerStorage, BLSSignatureCh
         }
         console.log("dlsm:333333333333333333333333333333");
         IDataLayrServiceManager.DataStoreSearchData memory searchData = IDataLayrServiceManager.DataStoreSearchData({
-            duration: duration,
-            timestamp: block.timestamp,
-            index: index,
-            metadata: metadata
+            duration: duration, timestamp: block.timestamp, index: index, metadata: metadata
         });
         console.log("dlsm:444444444444444444444444444444");
         // emit event to represent initialization of data store
@@ -417,7 +412,8 @@ contract DataLayrServiceManager is DataLayrServiceManagerStorage, BLSSignatureCh
         bytes32 dsHash = DataStoreUtils.computeDataStoreHash(searchData.metadata);
 
         require(
-            dataStoreHashesForDurationAtTimestamp[searchData.duration][searchData.timestamp][searchData.index] == dsHash,
+            dataStoreHashesForDurationAtTimestamp[searchData.duration][searchData.timestamp][searchData.index]
+                == dsHash,
             "DataLayrServiceManager.confirmDataStore: provided calldata does not match corresponding stored hash from initDataStore"
         );
 
@@ -433,7 +429,7 @@ contract DataLayrServiceManager is DataLayrServiceManagerStorage, BLSSignatureCh
         // check that signatories own at least a threshold percentage of the two stake sets (i.e. eth & eigen) implying quorum has been achieved
         require(
             (signedTotals.signedStakeFirstQuorum * BIP_MULTIPLIER) / signedTotals.totalStakeFirstQuorum
-                >= quorumThresholdBasisPoints
+                    >= quorumThresholdBasisPoints
                 && (signedTotals.signedStakeSecondQuorum * BIP_MULTIPLIER) / signedTotals.totalStakeSecondQuorum
                     >= quorumThresholdBasisPoints,
             "DataLayrServiceManager.confirmDataStore: signatories do not own at least threshold percentage of both quorums"
@@ -471,10 +467,8 @@ contract DataLayrServiceManager is DataLayrServiceManagerStorage, BLSSignatureCh
         view
         returns (bool)
     {
-        return (
-            getDataStoreHashesForDurationAtTimestamp(duration, timestamp, index)
-                == DataStoreUtils.computeDataStoreHash(metadata)
-        );
+        return (getDataStoreHashesForDurationAtTimestamp(duration, timestamp, index)
+                == DataStoreUtils.computeDataStoreHash(metadata));
     }
 
     /// @notice Returns the hash of the `index`th DataStore with the specified `duration` at the specified UTC `timestamp`.
@@ -533,7 +527,8 @@ contract DataLayrServiceManager is DataLayrServiceManagerStorage, BLSSignatureCh
             DataStoreUtils.unpackDataStoreSearchData(packedDataStoreSearchData);
         bytes32 dsHash = DataStoreUtils.computeDataStoreHash(searchData.metadata);
         require(
-            dataStoreHashesForDurationAtTimestamp[searchData.duration][searchData.timestamp][searchData.index] == dsHash,
+            dataStoreHashesForDurationAtTimestamp[searchData.duration][searchData.timestamp][searchData.index]
+                == dsHash,
             "DataLayrServiceManager.stakeWithdrawalVerification: provided calldata does not match corresponding stored hash from (initDataStore)"
         );
 

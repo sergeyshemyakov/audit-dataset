@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 pragma solidity >=0.7.0 <0.9.0;
-
 import "../common/Enum.sol";
 import "../common/SelfAuthorized.sol";
 import "./Executor.sol";
@@ -161,13 +160,13 @@ abstract contract ModuleManager is SelfAuthorized, Executor {
         }
 
         /**
-         * Because of the argument validation we can assume that
-         *       the `currentModule` will always be either a module address
-         *       or sentinel address (aka the end). If we haven't reached the end
-         *       inside the loop, we need to set the next pointer to the last element
-         *       because it skipped over to the next module which is neither included
-         *       in the current page nor won't be included in the next one
-         *       if you pass it as a start.
+         *   Because of the argument validation we can assume that
+         *   the `currentModule` will always be either a module address
+         *   or sentinel address (aka the end). If we haven't reached the end
+         *   inside the loop, we need to set the next pointer to the last element
+         *   because it skipped over to the next module which is neither included
+         *   in the current page nor won't be included in the next one
+         *   if you pass it as a start.
          */
         if (next != SENTINEL_MODULES) {
             next = array[moduleCount - 1];

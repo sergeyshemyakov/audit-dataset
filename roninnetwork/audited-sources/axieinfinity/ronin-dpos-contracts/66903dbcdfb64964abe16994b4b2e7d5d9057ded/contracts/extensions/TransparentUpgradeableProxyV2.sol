@@ -26,8 +26,12 @@ contract TransparentUpgradeableProxyV2 is TransparentUpgradeableProxy {
             let _result := delegatecall(gas(), _addr, add(_data, 32), mload(_data), 0, 0)
             returndatacopy(0, 0, returndatasize())
             switch _result
-            case 0 { revert(0, returndatasize()) }
-            default { return(0, returndatasize()) }
+            case 0 {
+                revert(0, returndatasize())
+            }
+            default {
+                return(0, returndatasize())
+            }
         }
     }
 }

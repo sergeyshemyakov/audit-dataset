@@ -5,7 +5,7 @@ import "../../components/Tokens.sol";
 import "./PerpetualStorage.sol";
 
 /**
- * Extensin of the Tokens contract for StarkPerpetual.
+ *   Extensin of the Tokens contract for StarkPerpetual.
  *
  *   The change is that asset registration defines the system asset,
  *   and permitted only once.
@@ -13,11 +13,21 @@ import "./PerpetualStorage.sol";
 abstract contract PerpetualTokens is PerpetualStorage, Tokens {
     event LogSystemAssetType(uint256 assetType);
 
-    function registerToken(uint256, /* assetType */ bytes calldata /* assetInfo */ ) external override {
+    function registerToken(
+        uint256, /* assetType */
+        bytes calldata /* assetInfo */
+    )
+        external
+        override
+    {
         revert("UNSUPPORTED_FUNCTION");
     }
 
-    function registerToken(uint256, /* assetType */ bytes memory, /* assetInfo */ uint256 /* quantum */ )
+    function registerToken(
+        uint256, /* assetType */
+        bytes memory, /* assetInfo */
+        uint256 /* quantum */
+    )
         public
         override
     {

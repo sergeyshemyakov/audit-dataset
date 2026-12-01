@@ -125,8 +125,7 @@ interface ISecurityCouncilManager {
     /// @param newMemberAddress         The new member address to be rotated to
     /// @param memberElectionGovernor   The current member election governor - must have the COHORT_REPLACER_ROLE role
     /// @param signature                A signature from the new member address over the 712 rotateMember hash
-    function rotateMember(address newMemberAddress, address memberElectionGovernor, bytes calldata signature)
-        external;
+    function rotateMember(address newMemberAddress, address memberElectionGovernor, bytes calldata signature) external;
     /// @notice Get the hash to be signed for future member rotation
     /// @param from     The address that will be rotated out. This is included in the hash so that other members cant use this message to rotate their address
     /// @param nonce    The message nonce. Must be the from address's current rotationNonce
@@ -170,10 +169,7 @@ interface ISecurityCouncilManager {
     /// @return The new members to be added to the councils
     /// @return The address of the contract that will be called by the l2 timelock
     /// @return The data that will be called from the l2 timelock
-    function getScheduleUpdateInnerData(uint256 nonce)
-        external
-        view
-        returns (address[] memory, address, bytes memory);
+    function getScheduleUpdateInnerData(uint256 nonce) external view returns (address[] memory, address, bytes memory);
     /// @notice Generate the salt used in the timelocks when scheduling an update
     /// @param _members The new members to be added
     /// @param nonce    The manager nonce to make the salt unique - current nonce can be found by calling updateNonce

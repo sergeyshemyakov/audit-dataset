@@ -3,7 +3,6 @@ pragma solidity ^0.4.24;
 import "../crowdsale/distribution/RefundableCrowdsale.sol";
 import "../crowdsale/emission/MintedCrowdsale.sol";
 import "../crowdsale/validation/CappedCrowdsale.sol";
-
 import "../token/ERC20/ERC20Detailed.sol";
 import "../token/ERC20/ERC20Mintable.sol";
 

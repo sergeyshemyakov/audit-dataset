@@ -4,7 +4,6 @@ pragma solidity ^0.8.9;
 
 import "../../extensions/RONTransferHelper.sol";
 import "../../extensions/collections/HasContracts.sol";
-
 import "../../interfaces/IMaintenance.sol";
 import "../../interfaces/IRoninTrustedOrganization.sol";
 import "../../interfaces/IStakingVesting.sol";
@@ -12,7 +11,6 @@ import "../../interfaces/slash-indicator/ISlashIndicator.sol";
 import "../../interfaces/validator/ICoinbaseExecution.sol";
 import "../../libraries/EnumFlags.sol";
 import "../../libraries/Math.sol";
-
 import "../../precompile-usages/PCUPickValidatorSet.sol";
 import "../../precompile-usages/PCUSortValidators.sol";
 import {
@@ -21,7 +19,6 @@ import {
     HasSlashIndicatorDeprecated,
     HasStakingVestingDeprecated
 } from "../../utils/DeprecatedSlots.sol";
-
 import "./CandidateManager.sol";
 import {EmergencyExit} from "./EmergencyExit.sol";
 import "./storage-fragments/CommonStorage.sol";
@@ -73,10 +70,8 @@ abstract contract CoinbaseExecution is
         bool _requestForBlockProducer =
             isBlockProducer(msg.sender) && !_jailed(msg.sender) && !_miningRewardDeprecated(msg.sender, currentPeriod());
 
-        (, uint256 _blockProducerBonus,) = IStakingVesting(getContract(ContractType.STAKING_VESTING)).requestBonus({
-            _forBlockProducer: _requestForBlockProducer,
-            _forBridgeOperator: false
-        });
+        (, uint256 _blockProducerBonus,) = IStakingVesting(getContract(ContractType.STAKING_VESTING))
+            .requestBonus({_forBlockProducer: _requestForBlockProducer, _forBridgeOperator: false});
 
         // Deprecates reward for non-validator or slashed validator
         if (!_requestForBlockProducer) {
@@ -272,8 +267,8 @@ abstract contract CoinbaseExecution is
         _unsastifiedCandidates = _syncCandidateSet(_newPeriod);
         uint256[] memory _weights = IStaking(getContract(ContractType.STAKING)).getManyStakingTotals(_candidates);
         uint256[] memory _trustedWeights = IRoninTrustedOrganization(
-            getContract(ContractType.RONIN_TRUSTED_ORGANIZATION)
-        ).getConsensusWeights(_candidates);
+                getContract(ContractType.RONIN_TRUSTED_ORGANIZATION)
+            ).getConsensusWeights(_candidates);
         uint256 _newValidatorCount;
         (_newValidators, _newValidatorCount) = _pcPickValidatorSet(
             _candidates, _weights, _trustedWeights, _maxValidatorNumber, _maxPrioritizedValidatorNumber
@@ -337,9 +332,8 @@ abstract contract CoinbaseExecution is
      *
      */
     function _revampRoles(uint256 _newPeriod, uint256 _nextEpoch, address[] memory _currentValidators) private {
-        bool[] memory _maintainedList = IMaintenance(getContract(ContractType.MAINTENANCE)).checkManyMaintained(
-            _currentValidators, block.number + 1
-        );
+        bool[] memory _maintainedList = IMaintenance(getContract(ContractType.MAINTENANCE))
+            .checkManyMaintained(_currentValidators, block.number + 1);
 
         for (uint256 _i; _i < _currentValidators.length;) {
             address _validator = _currentValidators[_i];
@@ -365,8 +359,7 @@ abstract contract CoinbaseExecution is
      * @dev Override `CandidateManager-_isTrustedOrg`.
      */
     function _isTrustedOrg(address _consensusAddr) internal view override returns (bool) {
-        return IRoninTrustedOrganization(getContract(ContractType.RONIN_TRUSTED_ORGANIZATION)).getConsensusWeight(
-            _consensusAddr
-        ) > 0;
+        return IRoninTrustedOrganization(getContract(ContractType.RONIN_TRUSTED_ORGANIZATION))
+                .getConsensusWeight(_consensusAddr) > 0;
     }
 }

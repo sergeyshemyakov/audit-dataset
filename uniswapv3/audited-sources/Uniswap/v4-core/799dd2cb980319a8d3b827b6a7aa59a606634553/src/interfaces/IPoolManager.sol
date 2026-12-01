@@ -115,9 +115,7 @@ interface IPoolManager is IProtocolFees, IERC6909Claims, IExtsload, IExttload {
     /// @param sqrtPriceX96 The initial square root price
     /// @param hookData The data to pass through to the initialize hooks
     /// @return tick The initial tick of the pool
-    function initialize(PoolKey memory key, uint160 sqrtPriceX96, bytes calldata hookData)
-        external
-        returns (int24 tick);
+    function initialize(PoolKey memory key, uint160 sqrtPriceX96, bytes calldata hookData) external returns (int24 tick);
 
     struct ModifyLiquidityParams {
         // the lower and upper tick of the position

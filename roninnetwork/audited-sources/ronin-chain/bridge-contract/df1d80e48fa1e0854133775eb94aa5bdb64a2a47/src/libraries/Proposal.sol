@@ -42,13 +42,9 @@ library Proposal {
      * @dev Validates the proposal.
      */
     function validate(ProposalDetail memory proposal, uint256 maxExpiryDuration) internal view {
-        if (
-            !(
-                proposal.targets.length > 0 && proposal.targets.length == proposal.values.length
+        if (!(proposal.targets.length > 0 && proposal.targets.length == proposal.values.length
                     && proposal.targets.length == proposal.calldatas.length
-                    && proposal.targets.length == proposal.gasAmounts.length
-            )
-        ) {
+                    && proposal.targets.length == proposal.gasAmounts.length)) {
             revert ErrLengthMismatch(msg.sig);
         }
 
@@ -141,8 +137,11 @@ library Proposal {
                 revert ErrInsufficientGas(hash(proposal));
             }
 
-            (successCalls[i], returnDatas[i]) =
-                proposal.targets[i].call{value: proposal.values[i], gas: proposal.gasAmounts[i]}(proposal.calldatas[i]);
+            (successCalls[i], returnDatas[i]) = proposal.targets[i].call{
+                value: proposal.values[i], gas: proposal.gasAmounts[i]
+            }(
+                proposal.calldatas[i]
+            );
 
             if (!successCalls[i]) {
                 revert ErrLooseProposalInternallyRevert(i, returnDatas[i]);

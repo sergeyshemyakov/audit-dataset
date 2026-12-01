@@ -2,12 +2,10 @@
 pragma solidity 0.8.33;
 
 import {IGenericErrors} from "../interfaces/IGenericErrors.sol";
-
 import {IPermissionsManager} from "../interfaces/IPermissionsManager.sol";
 import {ErrorUtils} from "../lib/ErrorUtils.sol";
 import {Math256} from "../lib/Math256.sol";
 import {YieldProviderBase} from "./YieldProviderBase.sol";
-
 import {IValidatorContainerProofVerifier} from "./interfaces/IValidatorContainerProofVerifier.sol";
 import {ProgressOssificationResult, YieldProviderRegistration, YieldProviderVendor} from "./interfaces/YieldTypes.sol";
 import {ICommonVaultOperations} from "./interfaces/vendor/lido/ICommonVaultOperations.sol";
@@ -16,7 +14,6 @@ import {IStETH} from "./interfaces/vendor/lido/IStETH.sol";
 import {IStakingVault} from "./interfaces/vendor/lido/IStakingVault.sol";
 import {IVaultFactory} from "./interfaces/vendor/lido/IVaultFactory.sol";
 import {IVaultHub} from "./interfaces/vendor/lido/IVaultHub.sol";
-
 import {PendingPartialWithdrawal} from "./libs/vendor/lido/BeaconTypes.sol";
 
 /**
@@ -370,7 +367,7 @@ contract LidoStVaultYieldProvider is YieldProviderBase, IGenericErrors {
 
         uint256 totalPendingWithdrawalsGwei;
         PendingPartialWithdrawal[] memory pendingWithdrawals =
-            witness.pendingPartialWithdrawalsWitness.pendingPartialWithdrawals;
+        witness.pendingPartialWithdrawalsWitness.pendingPartialWithdrawals;
         uint256 length = pendingWithdrawals.length;
         for (uint256 i = 0; i < length;) {
             if (pendingWithdrawals[i].validatorIndex == _validatorIndex) {

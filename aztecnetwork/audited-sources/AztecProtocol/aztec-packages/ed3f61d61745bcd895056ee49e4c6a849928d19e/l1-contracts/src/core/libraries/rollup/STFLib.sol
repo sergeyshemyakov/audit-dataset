@@ -3,7 +3,6 @@
 pragma solidity >=0.8.27;
 
 import {GenesisState, IRollupCore, RollupStore} from "@aztec/core/interfaces/IRollup.sol";
-
 import {Errors} from "@aztec/core/libraries/Errors.sol";
 import {Epoch, Slot, TimeLib, Timestamp} from "@aztec/core/libraries/TimeLib.sol";
 import {
@@ -13,7 +12,6 @@ import {
 } from "@aztec/core/libraries/compressed-data/CheckpointLog.sol";
 import {ChainTipsLib, CompressedChainTips} from "@aztec/core/libraries/compressed-data/Tips.sol";
 import {CompressedFeeHeader, FeeHeader, FeeHeaderLib} from "@aztec/core/libraries/compressed-data/fees/FeeStructs.sol";
-
 import {CompressedSlot, CompressedTimeMath} from "@aztec/shared/libraries/CompressedTimeMath.sol";
 
 /**
@@ -122,20 +120,16 @@ library STFLib {
         RollupStore storage rollupStore = STFLib.getStorage();
         // Write to checkpoint 0's slot in the circular buffer
         rollupStore.tempCheckpointLogs[0] = TempCheckpointLog({
-            headerHash: bytes32(0),
-            blobCommitmentsHash: bytes32(0),
-            outHash: bytes32(0),
-            attestationsHash: bytes32(0),
-            payloadDigest: bytes32(0),
-            slotNumber: Slot.wrap(0),
-            feeHeader: FeeHeader({
-                excessMana: 0,
-                manaUsed: 0,
-                ethPerFeeAsset: _initialEthPerFeeAsset,
-                congestionCost: 0,
-                proverCost: 0
-            })
-        }).compress();
+                headerHash: bytes32(0),
+                blobCommitmentsHash: bytes32(0),
+                outHash: bytes32(0),
+                attestationsHash: bytes32(0),
+                payloadDigest: bytes32(0),
+                slotNumber: Slot.wrap(0),
+                feeHeader: FeeHeader({
+                    excessMana: 0, manaUsed: 0, ethPerFeeAsset: _initialEthPerFeeAsset, congestionCost: 0, proverCost: 0
+                })
+            }).compress();
     }
 
     /**

@@ -35,14 +35,19 @@ contract NomineeGovernorV2UpgradeActionTemplate {
 
     function perform() external {
         // upgrade implementation
-        ProxyAdmin(proxyAdmin).upgrade(
-            TransparentUpgradeableProxy(payable(nomineeElectionGovernorProxy)), newNomineeElectionGovernorImplementation
-        );
+        ProxyAdmin(proxyAdmin)
+            .upgrade(
+                TransparentUpgradeableProxy(payable(nomineeElectionGovernorProxy)),
+                newNomineeElectionGovernorImplementation
+            );
 
         // set the voting delay
-        SecurityCouncilNomineeElectionGovernor(payable(nomineeElectionGovernorProxy)).relay(
-            nomineeElectionGovernorProxy, 0, abi.encodeCall(GovernorSettingsUpgradeable.setVotingDelay, (votingDelay))
-        );
+        SecurityCouncilNomineeElectionGovernor(payable(nomineeElectionGovernorProxy))
+            .relay(
+                nomineeElectionGovernorProxy,
+                0,
+                abi.encodeCall(GovernorSettingsUpgradeable.setVotingDelay, (votingDelay))
+            );
 
         // set the new constitution hash
         IArbitrumDAOConstitution(constitution).setConstitutionHash(newConstitutionHash);

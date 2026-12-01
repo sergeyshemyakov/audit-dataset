@@ -3,7 +3,6 @@ pragma solidity >=0.5.0;
 
 import "./pool/IUniswapV3PoolActions.sol";
 import "./pool/IUniswapV3PoolDerivedState.sol";
-
 import "./pool/IUniswapV3PoolEvents.sol";
 import "./pool/IUniswapV3PoolImmutables.sol";
 import "./pool/IUniswapV3PoolOwnerActions.sol";

@@ -6,7 +6,6 @@ import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.s
 import {OptimismMintableERC20} from "src/universal/OptimismMintableERC20.sol";
 
 // Interfaces
-
 import {IOptimismERC20Factory} from "interfaces/L2/IOptimismERC20Factory.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 

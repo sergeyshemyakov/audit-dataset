@@ -24,12 +24,10 @@ import "../rollup/RollupLib.sol";
 import "../rollup/facets/RollupAdmin.sol";
 import "./Bridge.sol";
 import "./Inbox.sol";
-
 import {IArbOwner, INitroRollup, NitroReadyMagicNums} from "./NitroMigratorUtil.sol";
 import "./Old_Outbox/OldOutbox.sol";
 import "./Outbox.sol";
 import "./SequencerInbox.sol";
-
 import "@arbitrum/nitro-contracts/src/bridge/IBridge.sol" as INitroBridge;
 import "@arbitrum/nitro-contracts/src/bridge/IInbox.sol" as INitroInbox;
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
@@ -79,7 +77,6 @@ contract NitroMigrator is OwnableUpgradeable, IMessageProvider {
         Step2,
         Step3
     }
-
     NitroMigrationSteps public latestCompleteStep;
 
     function initialize() external initializer {
@@ -247,8 +244,7 @@ contract NitroMigrator is OwnableUpgradeable, IMessageProvider {
         INitroRollup.GlobalState memory emptyGlobalState;
         INitroRollup.NitroRollupAssertion memory assertion = INitroRollup.NitroRollupAssertion({
             beforeState: INitroRollup.ExecutionState({
-                globalState: emptyGlobalState,
-                machineStatus: INitroRollup.MachineStatus.FINISHED
+                globalState: emptyGlobalState, machineStatus: INitroRollup.MachineStatus.FINISHED
             }),
             afterState: INitroRollup.ExecutionState({
                 globalState: INitroRollup.GlobalState({bytes32Vals: newStateBytes32, u64Vals: newStateU64}),

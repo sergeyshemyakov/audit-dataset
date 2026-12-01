@@ -20,11 +20,9 @@ import {AddressAliasHelper} from "../../libraries/common/AddressAliasHelper.sol"
 contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
     using BitMapsUpgradeable for BitMapsUpgradeable.BitMap;
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when owner updates gas oracle contract.
     /// @param _oldGasOracle The address of old gas oracle contract.
@@ -41,11 +39,9 @@ contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
     /// @param _newMaxGasLimit The new max gas limit.
     event UpdateMaxGasLimit(uint256 _oldMaxGasLimit, uint256 _newMaxGasLimit);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The address of L1ScrollMessenger contract.
     address public messenger;
@@ -74,21 +70,19 @@ contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
     /// @dev The bitmap for skipped messages, where `skippedMessageBitmap[i]` keeps the bits from `[i*256, (i+1)*256)`.
     mapping(uint256 => uint256) private skippedMessageBitmap;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier onlyMessenger() {
         require(msg.sender == messenger, "Only callable by the L1ScrollMessenger");
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -109,11 +103,9 @@ contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
         maxGasLimit = _maxGasLimit;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1MessageQueue
     function nextCrossDomainMessageIndex() external view returns (uint256) {
@@ -288,11 +280,9 @@ contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
         return _isMessageSkipped(_queueIndex) && droppedMessageBitmap.get(_queueIndex);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1MessageQueue
     function appendCrossDomainMessage(address _target, uint256 _gasLimit, bytes calldata _data)
@@ -363,11 +353,9 @@ contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
         emit DropTransaction(_index);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the address of gas oracle.
     /// @dev This function can only called by contract owner.
@@ -399,11 +387,9 @@ contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
         emit UpdateMaxGasLimit(_oldMaxGasLimit, _newMaxGasLimit);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to queue a L1 transaction.
     /// @param _sender The address of sender who will initiate this transaction in L2.

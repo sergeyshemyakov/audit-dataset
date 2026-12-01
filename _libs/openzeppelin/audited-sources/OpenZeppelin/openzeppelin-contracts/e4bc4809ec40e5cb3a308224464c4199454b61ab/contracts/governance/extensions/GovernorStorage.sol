@@ -39,10 +39,7 @@ abstract contract GovernorStorage is Governor {
         // store
         _proposalIds.push(proposalId);
         _proposalDetails[proposalId] = ProposalDetails({
-            targets: targets,
-            values: values,
-            calldatas: calldatas,
-            descriptionHash: keccak256(bytes(description))
+            targets: targets, values: values, calldatas: calldatas, descriptionHash: keccak256(bytes(description))
         });
 
         return proposalId;

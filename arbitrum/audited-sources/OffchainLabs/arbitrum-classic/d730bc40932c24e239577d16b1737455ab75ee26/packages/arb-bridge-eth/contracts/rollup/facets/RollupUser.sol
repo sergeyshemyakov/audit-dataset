@@ -167,9 +167,9 @@ abstract contract AbsRollupUserFacet is RollupBase, IRollupUser {
             // Minimum size requirements: each assertion must satisfy either
             require(
                 // Consumes at least all inbox messages put into L1 inbox before your prev node’s L1 blocknum
-                assertion.afterState.inboxCount >= assertion.beforeState.inboxMaxCount
-                // Consumes AvmGas >=100% of speed limit for time since your prev node (based on difference in L1 blocknum)
-                || gasUsed >= timeSinceLastNode.mul(avmGasSpeedLimitPerBlock)
+                assertion.afterState.inboxCount >= assertion.beforeState.inboxMaxCount || 
+                    // Consumes AvmGas >=100% of speed limit for time since your prev node (based on difference in L1 blocknum)
+                    gasUsed >= timeSinceLastNode.mul(avmGasSpeedLimitPerBlock)
                     || assertion.afterState.sendCount.sub(assertion.beforeState.sendCount) == MAX_SEND_COUNT,
                 "TOO_SMALL"
             );
@@ -283,9 +283,10 @@ abstract contract AbsRollupUserFacet is RollupBase, IRollupUser {
         );
 
         // Calculate upper limit for allowed node proposal time:
-        uint256 commonEndTime = getNode(node1.prev()).firstChildBlock().add( // Dispute start: dispute timer for a node starts when its first child is created
-            node1.deadlineBlock().sub(proposedTimes[0]).add(extraChallengeTimeBlocks) // add dispute window to dispute start time
-        );
+        uint256 commonEndTime = getNode(node1.prev()).firstChildBlock()
+            .add( // Dispute start: dispute timer for a node starts when its first child is created
+                node1.deadlineBlock().sub(proposedTimes[0]).add(extraChallengeTimeBlocks) // add dispute window to dispute start time
+            );
         if (commonEndTime < proposedTimes[1]) {
             // The 2nd node was created too late; loses challenge automatically.
             completeChallengeImpl(stakers[0], stakers[1]);

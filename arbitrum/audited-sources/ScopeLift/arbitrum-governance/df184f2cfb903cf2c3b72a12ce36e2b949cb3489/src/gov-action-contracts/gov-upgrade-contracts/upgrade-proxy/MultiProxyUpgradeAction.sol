@@ -2,8 +2,9 @@
 pragma solidity 0.8.16;
 
 import {ProxyUpgradeAction} from "./ProxyUpgradeAction.sol";
-import {TimelockControllerUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/governance/TimelockControllerUpgradeable.sol";
+import {
+    TimelockControllerUpgradeable
+} from "@openzeppelin/contracts-upgradeable/governance/TimelockControllerUpgradeable.sol";
 import {ProxyAdmin} from "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
 import {TransparentUpgradeableProxy} from "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
 
@@ -48,15 +49,15 @@ contract MultiProxyUpgradeAction is ProxyUpgradeAction {
         perform(PROXY_ADMIN, payable(CORE_GOVERNOR_ADDRESS), NEW_GOVERNOR_IMPLEMENTATION_ADDRESS);
         perform(PROXY_ADMIN, payable(TREASURY_GOVERNOR_ADDRESS), NEW_GOVERNOR_IMPLEMENTATION_ADDRESS);
         require(
-            ProxyAdmin(payable(PROXY_ADMIN)).getProxyImplementation(
-                TransparentUpgradeableProxy(payable(CORE_GOVERNOR_ADDRESS))
-            ) == NEW_GOVERNOR_IMPLEMENTATION_ADDRESS,
+            ProxyAdmin(payable(PROXY_ADMIN))
+                .getProxyImplementation(TransparentUpgradeableProxy(payable(CORE_GOVERNOR_ADDRESS)))
+            == NEW_GOVERNOR_IMPLEMENTATION_ADDRESS,
             "MultiProxyUpgradeAction: Core Governor not upgraded"
         );
         require(
-            ProxyAdmin(payable(PROXY_ADMIN)).getProxyImplementation(
-                TransparentUpgradeableProxy(payable(TREASURY_GOVERNOR_ADDRESS))
-            ) == NEW_GOVERNOR_IMPLEMENTATION_ADDRESS,
+            ProxyAdmin(payable(PROXY_ADMIN))
+                .getProxyImplementation(TransparentUpgradeableProxy(payable(TREASURY_GOVERNOR_ADDRESS)))
+            == NEW_GOVERNOR_IMPLEMENTATION_ADDRESS,
             "MultiProxyUpgradeAction: Treasury Governor not upgraded"
         );
     }

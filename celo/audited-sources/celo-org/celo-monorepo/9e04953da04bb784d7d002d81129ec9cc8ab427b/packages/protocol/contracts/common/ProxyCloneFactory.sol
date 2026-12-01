@@ -11,7 +11,6 @@ import "./InitializableProxy.sol";
 contract ProxyCloneFactory is Ownable {
     // The address of the Proxy implementation to clone.
     address public proxyImplementationAddress;
-
     event ProxyCloneCreated(address proxyClone);
 
     /**

@@ -5,11 +5,10 @@ pragma solidity ^0.8.9;
  * @title IL2ERC20Bridge
  */
 interface IL2ERC20Bridge {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event WithdrawalInitiated(
         address indexed _l1Token,
         address indexed _l2Token,
@@ -37,11 +36,9 @@ interface IL2ERC20Bridge {
         bytes _data
     );
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @dev get the address of the corresponding L1 bridge contract.
@@ -72,11 +69,9 @@ interface IL2ERC20Bridge {
      */
     function withdrawTo(address _l2Token, address _to, uint256 _amount, uint32 _l1Gas, bytes calldata _data) external;
 
-    /**
-     *
+    /*************************
      * Cross-chain Functions *
-     *
-     */
+     *************************/
 
     /**
      * @dev Complete a deposit from L1 to L2, and credits funds to the recipient's balance of this

@@ -136,15 +136,14 @@ contract Common {
     {
         bool success;
         assembly {
-            success :=
-                staticcall(
-                    sub(gas, 2000),
-                    addr,
-                    add(input, 0x20), // location
-                    mload(input), // length
-                    add(output, 0x20), // location
-                    output_len // length
-                )
+            success := staticcall(
+                sub(gas, 2000),
+                addr,
+                add(input, 0x20), // location
+                mload(input), // length
+                add(output, 0x20), // location
+                output_len // length
+            )
             mstore(output, output_len)
         }
 

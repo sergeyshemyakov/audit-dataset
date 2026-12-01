@@ -129,6 +129,62 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/compound-finance/quark/blob/d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d/codejar/src/CodeJar.sol"><code>d67860fa8fc4e94cf54d3ee6931ca52c5d4ea07d</code></a> | December 22, 2023 | <code>codejar/src/CodeJar.sol</code><br><code>codejar/src/CodeJarStub.sol</code><br><code>quark-core/src/QuarkScript.sol</code><br><code>quark-core/src/QuarkStateManager.sol</code><br><code>quark-core/src/QuarkWallet.sol</code><br><code>quark-core/src/periphery/BatchExecutor.sol</code><br><code>quark-core-scripts/src/lib/UniswapFactoryAddress.sol</code><br><code>quark-core-scripts/src/Ethcall.sol</code><br><code>quark-core-scripts/src/Multicall.sol</code><br><code>quark-core-scripts/src/UniswapFlashLoan.sol</code><br><code>quark-core-scripts/src/UniswapFlashSwapExactOut.sol</code><br><code>quark-proxy/src/QuarkWalletProxyFactory.sol</code><br><code>quark-proxy/src/QuarkMinimalProxy.sol</code><br><code>terminal-scripts/src/interfaces/IComet.sol</code><br><code>terminal-scripts/src/interfaces/ICometRewards.sol</code><br><code>terminal-scripts/src/TerminalScript.sol</code> |
 | <a href="https://github.com/compound-finance/quark/blob/b2ab0d61425331f3a1c17e53cbb6875437f791c5/src/codejar/src/CodeJar.sol"><code>b2ab0d61425331f3a1c17e53cbb6875437f791c5</code></a> | March 15, 2024 | <code>src/codejar/src/CodeJar.sol</code><br><code>src/quark-core/src/QuarkScript.sol</code><br><code>src/quark-core/src/QuarkStateManager.sol</code><br><code>src/quark-core/src/QuarkWallet.sol</code><br><code>src/quark-core/src/periphery/BatchExecutor.sol</code><br><code>src/quark-core-scripts/src/lib/UniswapFactoryAddress.sol</code><br><code>src/quark-core-scripts/src/Ethcall.sol</code><br><code>src/quark-core-scripts/src/Multicall.sol</code><br><code>src/quark-core-scripts/src/UniswapFlashLoan.sol</code><br><code>src/quark-core-scripts/src/UniswapFlashSwapExactOut.sol</code><br><code>src/quark-proxy/src/QuarkWalletProxyFactory.sol</code><br><code>src/quark-proxy/src/QuarkMinimalProxy.sol</code> |
 
+## Compound Audit
+
+- Report: [openzeppelin-compound-audit-2019-08.md](<reports/openzeppelin-compound-audit-2019-08.md>)
+- Auditor: OpenZeppelin
+- Date: 2019-08-23
+- Description: OpenZeppelin audit of a listed subset of the compound-protocol contracts (CToken, CErc20, CEther, Comptroller, Unitroller, the interest rate model and their math, storage, interface and error-reporting contracts) at commit f385d71; the Price Oracle system was not reviewed. Two high severity issues were found (Interest-Free Loans, Counterproductive Incentives) and no fix review is reported.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/compound-finance/compound-protocol"><code>compound-finance/compound-protocol</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/CarefulMath.sol"><code>f385d71983ae5c5799faae9b2dfea43e5cf75262</code></a> | August 5, 2019 | <code>contracts/CarefulMath.sol</code><br><code>contracts/CErc20.sol</code><br><code>contracts/CEther.sol</code><br><code>contracts/Comptroller.sol</code><br><code>contracts/ComptrollerInterface.sol</code><br><code>contracts/ComptrollerStorage.sol</code><br><code>contracts/CToken.sol</code><br><code>contracts/EIP20Interface.sol</code><br><code>contracts/EIP20NonStandardInterface.sol</code><br><code>contracts/ErrorReporter.sol</code><br><code>contracts/Exponential.sol</code><br><code>contracts/InterestRateModel.sol</code><br><code>contracts/Maximillion.sol</code><br><code>contracts/ReentrancyGuard.sol</code><br><code>contracts/Unitroller.sol</code><br><code>contracts/WhitePaperInterestRateModel.sol</code><br><code>contracts/AnchorPriceOracle.sol</code> (explicitly not audited)<br><code>contracts/PriceOracle.sol</code> (explicitly not audited)<br><code>contracts/PriceOracleProxy.sol</code> (explicitly not audited)<br><code>contracts/SimplePriceOracle.sol</code> (explicitly not audited) |
+
+## Compound Finance (MCD and DSR Integration Audit)
+
+- Report: [openzeppelin-compound-mcd-dsr-integration-2020-02.md](<reports/openzeppelin-compound-mcd-dsr-integration-2020-02.md>)
+- Auditor: OpenZeppelin
+- Date: 2020-02-09
+- Description: OpenZeppelin diff audit of the contracts added or changed in the contracts directory between commits bcf0bc7 and 9ea64dd of compound-protocol, which integrate Multi-collateral DAI and the DAI Savings Rate: the new CDaiDelegate and DAIInterestRateModel files and the changes to JumpRateModel. Maker&#x27;s contracts were not audited and no critical or high severity issues were found.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/compound-finance/compound-protocol"><code>compound-finance/compound-protocol</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/compound-finance/compound-protocol/blob/9ea64ddd166a78b264ba8006f688880085eeed13/contracts/JumpRateModel.sol"><code>9ea64ddd166a78b264ba8006f688880085eeed13</code></a> | December 6, 2019 | <code>contracts/JumpRateModel.sol</code><br><code>contracts/CDaiDelegate.sol</code><br><code>contracts/DAIInterestRateModel.sol</code> |
+
+## Compound: Tether Integration Audit
+
+- Report: [openzeppelin-compound-tether-integration-2020-04.md](<reports/openzeppelin-compound-tether-integration-2020-04.md>)
+- Auditor: OpenZeppelin
+- Date: 2020-04-26
+- Description: OpenZeppelin audit of the patch at commit 65e870f (cited in Compound&#x27;s private compound-protocol-alpha repository; the same commit is served by the public compound-protocol repository) that adds USDT to PriceOracleProxy, changes PriceOracle and SimplePriceOracle, and applies gas optimizations to CToken and CErc20Delegator. No critical or high severity issues were found.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/compound-finance/compound-protocol"><code>compound-finance/compound-protocol</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/compound-finance/compound-protocol/blob/65e870f7f45dca0a7a3a70209da9c5aec9d27c13/contracts/PriceOracleProxy.sol"><code>65e870f7f45dca0a7a3a70209da9c5aec9d27c13</code></a> | April 13, 2020 | <code>contracts/PriceOracleProxy.sol</code><br><code>contracts/PriceOracle.sol</code><br><code>contracts/SimplePriceOracle.sol</code><br><code>contracts/CToken.sol</code><br><code>contracts/CErc20Delegator.sol</code> |
+
+## Compound COMP Distribution System Audit
+
+- Report: [openzeppelin-compound-comp-distribution-system-2020-05.md](<reports/openzeppelin-compound-comp-distribution-system-2020-05.md>)
+- Auditor: OpenZeppelin
+- Date: 2020-05-22
+- Description: OpenZeppelin audit of the code related to the new COMP distribution system at commit a303a32 (cited in Compound&#x27;s private compound-protocol-alpha repository; the same commit is served by the public compound-protocol repository), mostly in Comptroller.sol and ComptrollerStorage.sol, with one note that also concerns the new Dripper contract. No critical, high, medium or low severity issues were found.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/compound-finance/compound-protocol"><code>compound-finance/compound-protocol</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/compound-finance/compound-protocol/blob/a303a3259286869d0a4aae967d7cb9e55db39c37/contracts/Comptroller.sol"><code>a303a3259286869d0a4aae967d7cb9e55db39c37</code></a> | May 8, 2020 | <code>contracts/Comptroller.sol</code><br><code>contracts/ComptrollerStorage.sol</code><br><code>contracts/Flywheel/Dripper.sol</code> |
+
 ## Irrelevant reports
 
 ### Compound v2 Security Assessment

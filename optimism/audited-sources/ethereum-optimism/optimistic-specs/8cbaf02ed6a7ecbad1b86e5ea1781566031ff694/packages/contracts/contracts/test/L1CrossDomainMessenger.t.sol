@@ -6,7 +6,6 @@ import {Messenger_Initializer} from "./CommonTest.t.sol";
 import {L2OutputOracle_Initializer} from "./L2OutputOracle.t.sol";
 
 /* Libraries */
-
 import {WithdrawalVerifier} from "../libraries/Lib_WithdrawalVerifier.sol";
 import {Lib_CrossDomainUtils} from "@eth-optimism/contracts/libraries/bridge/Lib_CrossDomainUtils.sol";
 import {Lib_DefaultValues} from "@eth-optimism/contracts/libraries/constants/Lib_DefaultValues.sol";

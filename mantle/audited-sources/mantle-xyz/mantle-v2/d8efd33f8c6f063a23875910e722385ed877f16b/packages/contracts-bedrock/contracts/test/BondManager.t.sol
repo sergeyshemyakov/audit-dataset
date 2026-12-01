@@ -355,6 +355,7 @@ contract MockAttestationDisputeGame is IDisputeGame {
      * Initializable Functions
      * -------------------------------------------
      */
+
     function initialize() external {
         /* noop */
     }
@@ -364,6 +365,7 @@ contract MockAttestationDisputeGame is IDisputeGame {
      * IVersioned Functions
      * -------------------------------------------
      */
+
     function version() external pure returns (string memory _version) {
         return "0.1.0";
     }
@@ -373,6 +375,7 @@ contract MockAttestationDisputeGame is IDisputeGame {
      * IDisputeGame Functions
      * -------------------------------------------
      */
+
     function createdAt() external pure override returns (Timestamp _createdAt) {
         return Timestamp.wrap(uint64(0));
     }

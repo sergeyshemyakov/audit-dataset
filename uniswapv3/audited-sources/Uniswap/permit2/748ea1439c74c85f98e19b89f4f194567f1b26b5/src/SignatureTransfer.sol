@@ -4,7 +4,6 @@ pragma solidity 0.8.17;
 import {EIP712} from "./EIP712.sol";
 import {InvalidNonce, SignatureExpired} from "./PermitErrors.sol";
 import {ISignatureTransfer} from "./interfaces/ISignatureTransfer.sol";
-
 import {PermitHash} from "./libraries/PermitHash.sol";
 import {SignatureVerification} from "./libraries/SignatureVerification.sol";
 import {ERC20} from "solmate/tokens/ERC20.sol";

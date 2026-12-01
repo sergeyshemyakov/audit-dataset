@@ -28,7 +28,7 @@
           "path": "contracts/l1/L1Escrow.sol",
           "git_object": "e24ab4ed88490226e754349deb51c4e64f5fad99",
           "git_mode": "100644",
-          "sha256": "dca94f82c378d3964afb06f736f0b93c08d691890ac4c9ba24621983c0666121"
+          "sha256": "5a1d24003c730efe778ba2c741634e7df96574eeb91e4e2aff58cdb10c9c9373"
         }
       ]
     },
@@ -43,7 +43,7 @@
           "path": "contracts/l1/L1GovernanceRelay.sol",
           "git_object": "d96dd15d9f40a13f9d1938ef469101ba5b732895",
           "git_mode": "100644",
-          "sha256": "3b80ec3a776aa49489c692f4eeb61a04c747e38aa55065a9369b100dc8781e64"
+          "sha256": "7b8deeec9513a1caf8fcd6e991dbd13e97eefc043be7bd69306182879330e5bf"
         }
       ]
     },
@@ -88,7 +88,7 @@
           "path": "contracts/l1/L1DAIBridge.sol",
           "git_object": "aaf94ef2316e0fe3066af344df976f71753defe1",
           "git_mode": "100644",
-          "sha256": "1ab94ca030d9ceb84a73ef5d51dc01f2a9c138f322411d106bee3820163f38b2"
+          "sha256": "809dafc77788128f77f623b020e4aacf3b74bde104cb87e86facc18a068fd80b"
         }
       ]
     },
@@ -103,7 +103,7 @@
           "path": "contracts/l1/L1Escrow.sol",
           "git_object": "3cd8a00b4a1153102ebc7e8a1ad65e3400239f04",
           "git_mode": "100644",
-          "sha256": "44576b70c00778aa91d9bdc3070661939d7324447f092ef37226deebdf8e54f3"
+          "sha256": "8493fc765e720d8b7642fdd8f997b172bc102f596a7e95f6611419fb593e7e4f"
         }
       ]
     },
@@ -133,7 +133,7 @@
           "path": "contracts/l1/L1GovernanceRelay.sol",
           "git_object": "bd92bd5811cb519c3510d51aac1a2fdd4e282300",
           "git_mode": "100644",
-          "sha256": "9f2255e6d906e43baf8d16935cabbd062c0eac8bf41ee0def9ff0d5c66b98324"
+          "sha256": "cf7899760f3c0af8d3fa172267c023c90786e013871fa2886c7e6cf73490cba9"
         }
       ]
     },
@@ -148,7 +148,7 @@
           "path": "contracts/l1/L1DAIBridge.sol",
           "git_object": "2b7d9eb7b0734aac1e4ccf4ac877be8760dfcdb8",
           "git_mode": "100644",
-          "sha256": "87b1af3662629eec22589afeaf115e7a708547352d2be8741a68cf3d208498f6"
+          "sha256": "6b1756d052819b5f33ec02891175baa943f4c251852ab6fa551ed231613ca0db"
         }
       ]
     },
@@ -163,7 +163,7 @@
           "path": "contracts/l1/L1Escrow.sol",
           "git_object": "7fdbe70155414e03b364294386bc1c34db211a10",
           "git_mode": "100644",
-          "sha256": "6019329b17158aa50168a7330c22766db362dddf8fd24e66bd79e699bb6594ee"
+          "sha256": "35692d3a805ed9438817d283625ea97277146003180251ef2c245e9a233c7e2a"
         }
       ]
     },
@@ -193,7 +193,7 @@
           "path": "contracts/l1/L1GovernanceRelay.sol",
           "git_object": "97262155ddee7489d0fe658736ac1be0b84c3a85",
           "git_mode": "100644",
-          "sha256": "a40b2bce99d7552e97fe257b6c57a99625a16430fb9611bc0d5aa586ce908879"
+          "sha256": "60bba46721aa044482a860257eb92d183791607374b6751d93ced6c48bb19168"
         }
       ]
     },
@@ -208,7 +208,7 @@
           "path": "contracts/l1/L1DAIBridge.sol",
           "git_object": "fc68c8000e2b32629f6db28857d06a99e9ca40c6",
           "git_mode": "100644",
-          "sha256": "40d44782d76048208870fb370cc2b55773689d1aa418c5f1159b208c29dfb3f9"
+          "sha256": "9423153ea4a5929ba4569d353406dbae38b13b01f9c3f0dc09d6642d6d843f32"
         }
       ]
     },
@@ -223,7 +223,7 @@
           "path": "contracts/l1/L1Escrow.sol",
           "git_object": "7fdbe70155414e03b364294386bc1c34db211a10",
           "git_mode": "100644",
-          "sha256": "6019329b17158aa50168a7330c22766db362dddf8fd24e66bd79e699bb6594ee"
+          "sha256": "35692d3a805ed9438817d283625ea97277146003180251ef2c245e9a233c7e2a"
         }
       ]
     },
@@ -253,7 +253,7 @@
           "path": "contracts/l1/L1GovernanceRelay.sol",
           "git_object": "97262155ddee7489d0fe658736ac1be0b84c3a85",
           "git_mode": "100644",
-          "sha256": "a40b2bce99d7552e97fe257b6c57a99625a16430fb9611bc0d5aa586ce908879"
+          "sha256": "60bba46721aa044482a860257eb92d183791607374b6751d93ced6c48bb19168"
         }
       ]
     },
@@ -298,7 +298,7 @@
           "path": "contracts/l1/L1Escrow.sol",
           "git_object": "e24ab4ed88490226e754349deb51c4e64f5fad99",
           "git_mode": "100644",
-          "sha256": "dca94f82c378d3964afb06f736f0b93c08d691890ac4c9ba24621983c0666121"
+          "sha256": "5a1d24003c730efe778ba2c741634e7df96574eeb91e4e2aff58cdb10c9c9373"
         }
       ]
     },
@@ -313,7 +313,7 @@
           "path": "contracts/l1/L1GovernanceRelay.sol",
           "git_object": "3d303f128177eeaa0e436dc56c1af128abacf645",
           "git_mode": "100644",
-          "sha256": "2d8b667789497611357b8b317176a7eb594d459c13b347631458809becec5902"
+          "sha256": "ec01c3a308f450f3f856a3a11a36c9b2f7ff060159023fa5a75f1d6a686e34ab"
         }
       ]
     },
@@ -343,7 +343,7 @@
           "path": "contracts/l1/L1Escrow.sol",
           "git_object": "e24ab4ed88490226e754349deb51c4e64f5fad99",
           "git_mode": "100644",
-          "sha256": "dca94f82c378d3964afb06f736f0b93c08d691890ac4c9ba24621983c0666121"
+          "sha256": "5a1d24003c730efe778ba2c741634e7df96574eeb91e4e2aff58cdb10c9c9373"
         }
       ]
     },
@@ -358,7 +358,7 @@
           "path": "contracts/l1/L1GovernanceRelay.sol",
           "git_object": "d96dd15d9f40a13f9d1938ef469101ba5b732895",
           "git_mode": "100644",
-          "sha256": "3b80ec3a776aa49489c692f4eeb61a04c747e38aa55065a9369b100dc8781e64"
+          "sha256": "7b8deeec9513a1caf8fcd6e991dbd13e97eefc043be7bd69306182879330e5bf"
         }
       ]
     },
@@ -501,7 +501,7 @@
           "path": "common-contracts/src/libraries/Common.sol",
           "git_object": "affd8cbb45e3a133d1be030fa91d8fa8efface6c",
           "git_mode": "120000",
-          "sha256": "2f7ab0c794fdaf045dde1c685f8c248c9d9180ffaa7dc2adb0a4d4eb5caa04c2",
+          "sha256": "bc6e12e62480709cb24d793c4a1e15dd9d9a00115966ab29cfe4dc7c06ab4ca5",
           "symlink_chain": [
             {
               "path": "common-contracts/src/libraries/Common.sol",
@@ -517,13 +517,13 @@
           "path": "common-contracts/src/upgrade/CallProxy.sol",
           "git_object": "2e6dcff995a77c9360f8c8d32cb2d526cd956e14",
           "git_mode": "100644",
-          "sha256": "d77b93e571e587e94b731e3159904df24c03b94b5f3d188d8c46465b7031b3db"
+          "sha256": "444d9a5b4e59d644bd802c6e23c9bf61b5793d1d8d6c74ea86154b53477c749f"
         },
         {
           "path": "common-contracts/src/upgrade/Proxy.sol",
           "git_object": "f5aa81b073a625f88daa0f0d3e005dc86dec69e8",
           "git_mode": "120000",
-          "sha256": "e675af3727ef7ceec15e6c332d7ece80fb5d271115f9e6ee70d4a0ef38a1e488",
+          "sha256": "20dae6d12b9794e3f61238da8b5884f1c3b6f0344eb592979f7bd6fcb1ab5e8b",
           "symlink_chain": [
             {
               "path": "common-contracts/src/upgrade/Proxy.sol",
@@ -539,7 +539,7 @@
           "path": "common-contracts/src/upgrade/ProxyGovernance.sol",
           "git_object": "daee8bc046b2d7376be9dd11be94f5b5f8963e04",
           "git_mode": "120000",
-          "sha256": "25a1049f5da536421ffee75c749e4fdec6f7e9ee1ed3de5523bf9b16836f93e5",
+          "sha256": "5850d35b0ec17d3f381b6f4dd17038d3a45985c316f0b2b121a160067542da1c",
           "symlink_chain": [
             {
               "path": "common-contracts/src/upgrade/ProxyGovernance.sol",
@@ -571,7 +571,7 @@
           "path": "common-contracts/src/upgrade/StorageSlots.sol",
           "git_object": "cecfff129315b0b025fbc2e57a98ff3339fa712b",
           "git_mode": "120000",
-          "sha256": "f873cec56dffb8b509377c3589028a23f41108459d6a6c9616520c63c8a24e2b",
+          "sha256": "26f37074de49d69f3574eb5aafbaaf74ff05d7b9ff79991fd54072fefb6ea2c9",
           "symlink_chain": [
             {
               "path": "common-contracts/src/upgrade/StorageSlots.sol",
@@ -596,7 +596,7 @@
           "path": "evm-verifier/solidity/contracts/FriLayer.sol",
           "git_object": "dbc43680393946fe7ef83021e6d36d4253339cda",
           "git_mode": "100644",
-          "sha256": "f5185e73bca1679c7b7a19c3becff0b8768e82ac643dae2111ac0885fb12dd1a"
+          "sha256": "ad599499ee59e1c3195c8e0c67d024fb83f6b763bcc6fa1cee5c358bee571d9b"
         },
         {
           "path": "evm-verifier/solidity/contracts/FriStatementContract.sol",
@@ -608,7 +608,7 @@
           "path": "evm-verifier/solidity/contracts/HornerEvaluator.sol",
           "git_object": "4b96cd282841e71567f44307498cde4561933ed0",
           "git_mode": "100644",
-          "sha256": "2d6c4e13f2c2be0033ede8f5f91cbdc4ebdce4684db81740ad825da9482a442f"
+          "sha256": "2410f98ed825ae88da9b73b8a3d259d37fab3eeddd97547f524f374314e49b00"
         },
         {
           "path": "evm-verifier/solidity/contracts/IMerkleVerifier.sol",
@@ -626,7 +626,7 @@
           "path": "evm-verifier/solidity/contracts/MerkleStatementVerifier.sol",
           "git_object": "800a52239eb9eed184ffaf1631a120baa431c435",
           "git_mode": "100644",
-          "sha256": "84cddded4faa4ca5f074d798dfceb1da70a0195e3fc4956d0df73e9713c55a45"
+          "sha256": "4d16db9344da4671528e09201f96df92c1fe232ca7978aba158d3eda38062181"
         },
         {
           "path": "evm-verifier/solidity/contracts/MerkleVerifier.sol",
@@ -638,7 +638,7 @@
           "path": "evm-verifier/solidity/contracts/PrimeFieldElement0.sol",
           "git_object": "a8ee86f0cf0713581377d73c2f40cdca8fb80f60",
           "git_mode": "100644",
-          "sha256": "5ce7aebc1c3b83e85fcaffc5148530147d0edd7b7742495735a9cc0c5cf66ed8"
+          "sha256": "0bff4a1d56b06f646a5ec53443db8ef361a258647a8c08bdaa0125cd22b25923"
         },
         {
           "path": "evm-verifier/solidity/contracts/Prng.sol",
@@ -650,7 +650,7 @@
           "path": "evm-verifier/solidity/contracts/VerifierChannel.sol",
           "git_object": "aecb0eee8109d979256c81deac6ba943a72cb66d",
           "git_mode": "100644",
-          "sha256": "8d6bb68049614de68ac3d17323a6b7c46f504b1a050fba386dbad073a6e104ea"
+          "sha256": "b7c52af16d3983735ed1e13fa184672bf483ebe630338e70536d88f7eebd1894"
         },
         {
           "path": "evm-verifier/solidity/contracts/components/FactRegistry.sol",
@@ -702,7 +702,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/MemoryPageFactRegistry.sol",
           "git_object": "9180b5b08fcfec2e0cf0607c9a4b82ede684f04d",
           "git_mode": "100644",
-          "sha256": "71349cef0d0a6e81e81cc0d28a970f3fef1cb3069d07c364734e66069df1b7cd"
+          "sha256": "545f4edd9e9f375ebaa19b55fff23067858f62d9f38d463c777b4066cf4f8861"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/PageInfo.sol",
@@ -714,7 +714,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuConstraintPoly.sol",
           "git_object": "462935591c66017013056693245cc8d4de7394f1",
           "git_mode": "100644",
-          "sha256": "a219a0a8e4f7274cc63f9aa8ecce9ff1f5961f8dd759972bdc28ba626e341b5f"
+          "sha256": "849d3ed4ef64eaf0925c9a10009efc2a124efb85c36b88ea64bcc61f71bc50ba"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuFrilessVerifier.sol",
@@ -736,7 +736,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuOods.sol",
           "git_object": "b93b09c7afc67b4d39f23ca3a18f8b4e721f5771",
           "git_mode": "100644",
-          "sha256": "9bc202d580468643d8510eb5caaa3f7212422d51451a4c3825ed828f3bc2efb0"
+          "sha256": "a5df5114b6ef25d03e56f8e78cae542cdac4d215111127d4c1f7563e69e4f964"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuPublicInputOffsets.sol",
@@ -758,7 +758,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuVerifier.sol",
           "git_object": "a38b9ef67b0dbd0ad77aaaa24a9dcf4c149e3490",
           "git_mode": "120000",
-          "sha256": "1106c786b85fbe43756b95fe97cbbfa2d4da3dbb66387cff076970f20f237e38",
+          "sha256": "d9f792f5cc397833d0cfde8cc997e563ae121a1937fae30719535342a556a133",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuVerifier.sol",
@@ -790,7 +790,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/FriStatementVerifier.sol",
           "git_object": "24ae50943dd529e0ba2b6e7349f50a3432c31bdc",
           "git_mode": "120000",
-          "sha256": "837fedff06bed696c72b872354353f16c60e4ce42ff03013ed0aae8e2a03b77f",
+          "sha256": "d55326c4334799a7a6dad4e4e29b0c7bb20a73984f337d83313b069e2007f292",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/FriStatementVerifier.sol",
@@ -806,7 +806,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/LayoutSpecific.sol",
           "git_object": "bbc82d7599116254e0391677f8a1abec92229bc5",
           "git_mode": "100644",
-          "sha256": "d62ca0ee9b2508c922856149f6bb7e5c58797a01574629f00d6f757bad403e50"
+          "sha256": "f8af898c04bbce410d87ef18f87ad57bff26999de91ab79927a09ad3d4c8bd1e"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/MemoryAccessUtils.sol",
@@ -840,7 +840,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/StarkVerifier.sol",
           "git_object": "d82afaf58dc578af66c6773555a0d6f701e46f7c",
           "git_mode": "120000",
-          "sha256": "0694ac649e0a390f9aeb5fe388faca4dc151b9aafd5df9d1d78417535464adcb",
+          "sha256": "c43f9777b192a2d0ba8767ff2c8a7a229df53f24898ac37cdc121a521f5f00f4",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/StarkVerifier.sol",
@@ -856,7 +856,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuConstraintPoly.sol",
           "git_object": "2cca99bdb6a85088a553c6fef19486d2b6086eb0",
           "git_mode": "100644",
-          "sha256": "6d421d9265b36d87e012f5cb210b4680a41b4d84fc10ac79f749a2846760d9a7"
+          "sha256": "12580758556b6c2e019158c0ba73e83d6e3b162f357f20e44ca7543a9e556bc6"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuFrilessVerifier.sol",
@@ -878,7 +878,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuOods.sol",
           "git_object": "22cfa47eadf3c7b76870a6354e53cd43189ced11",
           "git_mode": "100644",
-          "sha256": "4ef67558c2864476d827d067a9361996b5d2cf2763c3a3d4aac3ac0b399d1293"
+          "sha256": "4db62fac23a81dde18c6e19b49ca3e03a89031fe4486a5de798c56364864058c"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuPublicInputOffsets.sol",
@@ -900,7 +900,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuVerifier.sol",
           "git_object": "a38b9ef67b0dbd0ad77aaaa24a9dcf4c149e3490",
           "git_mode": "120000",
-          "sha256": "1106c786b85fbe43756b95fe97cbbfa2d4da3dbb66387cff076970f20f237e38",
+          "sha256": "d9f792f5cc397833d0cfde8cc997e563ae121a1937fae30719535342a556a133",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuVerifier.sol",
@@ -932,7 +932,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/FriStatementVerifier.sol",
           "git_object": "24ae50943dd529e0ba2b6e7349f50a3432c31bdc",
           "git_mode": "120000",
-          "sha256": "837fedff06bed696c72b872354353f16c60e4ce42ff03013ed0aae8e2a03b77f",
+          "sha256": "d55326c4334799a7a6dad4e4e29b0c7bb20a73984f337d83313b069e2007f292",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/FriStatementVerifier.sol",
@@ -948,7 +948,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/LayoutSpecific.sol",
           "git_object": "bbc82d7599116254e0391677f8a1abec92229bc5",
           "git_mode": "100644",
-          "sha256": "d62ca0ee9b2508c922856149f6bb7e5c58797a01574629f00d6f757bad403e50"
+          "sha256": "f8af898c04bbce410d87ef18f87ad57bff26999de91ab79927a09ad3d4c8bd1e"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout1/MemoryAccessUtils.sol",
@@ -982,7 +982,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/StarkVerifier.sol",
           "git_object": "d82afaf58dc578af66c6773555a0d6f701e46f7c",
           "git_mode": "120000",
-          "sha256": "0694ac649e0a390f9aeb5fe388faca4dc151b9aafd5df9d1d78417535464adcb",
+          "sha256": "c43f9777b192a2d0ba8767ff2c8a7a229df53f24898ac37cdc121a521f5f00f4",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/StarkVerifier.sol",
@@ -998,7 +998,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuConstraintPoly.sol",
           "git_object": "48e88fc156e0db99c9aa77695120703f7539738c",
           "git_mode": "100644",
-          "sha256": "d28b2ac742ef7cd80a12957c80358d2f91d04b311c282dc04c31e6215722346c"
+          "sha256": "7ad488d6bce45ed8843bac7af1c6d88e54071e8e3a5ccc5ca8c2253c7598349e"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuFrilessVerifier.sol",
@@ -1020,7 +1020,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuOods.sol",
           "git_object": "c6ad966a1f960c178a11f49704dd9eef96261ff1",
           "git_mode": "100644",
-          "sha256": "4107a4f9a3b27338b4eb23c654708c17fc51ff5dc0d7a1e8277aa4d5341b43c1"
+          "sha256": "0e3f697bf9e4cf0e480ac5781c72b3d65d5903c2807c1d42637dd3e31cdd796b"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuPublicInputOffsets.sol",
@@ -1042,7 +1042,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuVerifier.sol",
           "git_object": "a38b9ef67b0dbd0ad77aaaa24a9dcf4c149e3490",
           "git_mode": "120000",
-          "sha256": "1106c786b85fbe43756b95fe97cbbfa2d4da3dbb66387cff076970f20f237e38",
+          "sha256": "d9f792f5cc397833d0cfde8cc997e563ae121a1937fae30719535342a556a133",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuVerifier.sol",
@@ -1074,7 +1074,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/FriStatementVerifier.sol",
           "git_object": "24ae50943dd529e0ba2b6e7349f50a3432c31bdc",
           "git_mode": "120000",
-          "sha256": "837fedff06bed696c72b872354353f16c60e4ce42ff03013ed0aae8e2a03b77f",
+          "sha256": "d55326c4334799a7a6dad4e4e29b0c7bb20a73984f337d83313b069e2007f292",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout2/FriStatementVerifier.sol",
@@ -1090,7 +1090,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/LayoutSpecific.sol",
           "git_object": "bbc82d7599116254e0391677f8a1abec92229bc5",
           "git_mode": "100644",
-          "sha256": "d62ca0ee9b2508c922856149f6bb7e5c58797a01574629f00d6f757bad403e50"
+          "sha256": "f8af898c04bbce410d87ef18f87ad57bff26999de91ab79927a09ad3d4c8bd1e"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout2/MemoryAccessUtils.sol",
@@ -1124,7 +1124,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/StarkVerifier.sol",
           "git_object": "d82afaf58dc578af66c6773555a0d6f701e46f7c",
           "git_mode": "120000",
-          "sha256": "0694ac649e0a390f9aeb5fe388faca4dc151b9aafd5df9d1d78417535464adcb",
+          "sha256": "c43f9777b192a2d0ba8767ff2c8a7a229df53f24898ac37cdc121a521f5f00f4",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout2/StarkVerifier.sol",
@@ -1140,7 +1140,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuConstraintPoly.sol",
           "git_object": "52488fe7107d26207d9721de9a24ff710b989300",
           "git_mode": "100644",
-          "sha256": "534c10ffaedeea33d0222a9daf45e7808342c3fb4f1593bdb893fe8a7b8ad0d4"
+          "sha256": "04349be984524db5335c3bdd483345f4f591d06d36a8b163427f4a69f63bfb6b"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuFrilessVerifier.sol",
@@ -1162,7 +1162,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuOods.sol",
           "git_object": "5a279584d3096def8a2403a6610db348f803d7ab",
           "git_mode": "100644",
-          "sha256": "8529047884b7bf2a266dcad4d5685df11aae39af303a9978cd941a446f0a973f"
+          "sha256": "a344b354d5d2fa9dd14ab3798788504935d5348df8f747e90d44be84d4a4070c"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuPublicInputOffsets.sol",
@@ -1174,7 +1174,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuVerifier.sol",
           "git_object": "a38b9ef67b0dbd0ad77aaaa24a9dcf4c149e3490",
           "git_mode": "120000",
-          "sha256": "1106c786b85fbe43756b95fe97cbbfa2d4da3dbb66387cff076970f20f237e38",
+          "sha256": "d9f792f5cc397833d0cfde8cc997e563ae121a1937fae30719535342a556a133",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuVerifier.sol",
@@ -1206,7 +1206,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/FriStatementVerifier.sol",
           "git_object": "24ae50943dd529e0ba2b6e7349f50a3432c31bdc",
           "git_mode": "120000",
-          "sha256": "837fedff06bed696c72b872354353f16c60e4ce42ff03013ed0aae8e2a03b77f",
+          "sha256": "d55326c4334799a7a6dad4e4e29b0c7bb20a73984f337d83313b069e2007f292",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout3/FriStatementVerifier.sol",
@@ -1222,7 +1222,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/LayoutSpecific.sol",
           "git_object": "3d1e5a2577b0f699c161915af8cce71570eaa0b9",
           "git_mode": "100644",
-          "sha256": "003ee3b8cdfa3e3a5e3b88e94cf4bcdcd095f13d2fcb8efffe957f632ab874ed"
+          "sha256": "35050c8156b00d11535d445705994d3aef3018383fefbd77daddab7030e00d73"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout3/MemoryAccessUtils.sol",
@@ -1256,7 +1256,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/StarkVerifier.sol",
           "git_object": "d82afaf58dc578af66c6773555a0d6f701e46f7c",
           "git_mode": "120000",
-          "sha256": "0694ac649e0a390f9aeb5fe388faca4dc151b9aafd5df9d1d78417535464adcb",
+          "sha256": "c43f9777b192a2d0ba8767ff2c8a7a229df53f24898ac37cdc121a521f5f00f4",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout3/StarkVerifier.sol",
@@ -1272,37 +1272,37 @@
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/EcdsaPointsXColumn.sol",
           "git_object": "3eba1f73abd2b0b4d336050955bece1ecac3b4b4",
           "git_mode": "100644",
-          "sha256": "bbc4192a34c63809f88dbc5074e2381c40f3d75eb09bd7de6398372778e8fd61"
+          "sha256": "dbde406afd9cdfc1468a53d46cce36ec0eb3652a1c294d773573fe152a686bb8"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/EcdsaPointsYColumn.sol",
           "git_object": "0993cbdb0b5922374671a65c97327e1f7f32b0ed",
           "git_mode": "100644",
-          "sha256": "5f45ada91dcad4c520907be5b76bc377331ee5016d87e29865d88dd3d86e0ffd"
+          "sha256": "30c2e27032ca3bce081cc5bdb5688f55bff7a808f36a601d837795d266445525"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/PedersenHashPointsXColumn.sol",
           "git_object": "32a16929a38d06efa4364f99fd564022050705db",
           "git_mode": "100644",
-          "sha256": "29a8102c1d2b38c0960f84193f3ac3352d95c22d7c01b070011e9de112a7cf34"
+          "sha256": "31312bed9846d130eec8eda0c6b51f75fb0c021eb1bf5b87f67c76f48ef784d0"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/PedersenHashPointsYColumn.sol",
           "git_object": "63d7bd5f0077eb5b9c3f648b9210f83cb3499c56",
           "git_mode": "100644",
-          "sha256": "bcd87004b4a957e5169ba2d61c172ced7f474c3dd07a87cb608d7d74d1915558"
+          "sha256": "64bdd6f572017660efaa564a9b45b1cf9691d9151f9a8952eca410f6ee4dd673"
         },
         {
           "path": "evm-verifier/solidity/contracts/gps/GpsOutputParser.sol",
           "git_object": "c1efae7bcf0f0a84c361eb23efce381114d81d05",
           "git_mode": "100644",
-          "sha256": "7305cd60025538821b50e7a1e75eccf445d4af4e065c28f1ba067ef1be8b19ca"
+          "sha256": "942c8cf1d6b1b0811922229cafa723ea7ff804ee2cbc159dcf2f6ceadc54fc24"
         },
         {
           "path": "evm-verifier/solidity/contracts/gps/GpsStatementVerifier.sol",
           "git_object": "d33376e7c9bc8761f67a7d121fb5d11facd76431",
           "git_mode": "100644",
-          "sha256": "c39a21501aa25c2478f5c27152ba4f25c081ab2af87bebb73f0fe477ea35f0f7"
+          "sha256": "3089f1e713dc60dffe5ef1f34c7b797346d904135b8db8ad4d6ffa8e40ba275b"
         },
         {
           "path": "evm-verifier/solidity/contracts/interfaces/IFactRegistry.sol",
@@ -1392,7 +1392,7 @@
           "path": "evm-verifier/solidity/contracts/FriLayer.sol",
           "git_object": "dbc43680393946fe7ef83021e6d36d4253339cda",
           "git_mode": "100644",
-          "sha256": "f5185e73bca1679c7b7a19c3becff0b8768e82ac643dae2111ac0885fb12dd1a"
+          "sha256": "ad599499ee59e1c3195c8e0c67d024fb83f6b763bcc6fa1cee5c358bee571d9b"
         }
       ]
     },
@@ -1437,7 +1437,7 @@
           "path": "evm-verifier/solidity/contracts/HornerEvaluator.sol",
           "git_object": "4b96cd282841e71567f44307498cde4561933ed0",
           "git_mode": "100644",
-          "sha256": "2d6c4e13f2c2be0033ede8f5f91cbdc4ebdce4684db81740ad825da9482a442f"
+          "sha256": "2410f98ed825ae88da9b73b8a3d259d37fab3eeddd97547f524f374314e49b00"
         }
       ]
     },
@@ -1497,7 +1497,7 @@
           "path": "evm-verifier/solidity/contracts/MerkleStatementVerifier.sol",
           "git_object": "800a52239eb9eed184ffaf1631a120baa431c435",
           "git_mode": "100644",
-          "sha256": "84cddded4faa4ca5f074d798dfceb1da70a0195e3fc4956d0df73e9713c55a45"
+          "sha256": "4d16db9344da4671528e09201f96df92c1fe232ca7978aba158d3eda38062181"
         }
       ]
     },
@@ -1527,7 +1527,7 @@
           "path": "evm-verifier/solidity/contracts/PrimeFieldElement0.sol",
           "git_object": "a8ee86f0cf0713581377d73c2f40cdca8fb80f60",
           "git_mode": "100644",
-          "sha256": "5ce7aebc1c3b83e85fcaffc5148530147d0edd7b7742495735a9cc0c5cf66ed8"
+          "sha256": "0bff4a1d56b06f646a5ec53443db8ef361a258647a8c08bdaa0125cd22b25923"
         }
       ]
     },
@@ -1572,7 +1572,7 @@
           "path": "evm-verifier/solidity/contracts/VerifierChannel.sol",
           "git_object": "aecb0eee8109d979256c81deac6ba943a72cb66d",
           "git_mode": "100644",
-          "sha256": "8d6bb68049614de68ac3d17323a6b7c46f504b1a050fba386dbad073a6e104ea"
+          "sha256": "b7c52af16d3983735ed1e13fa184672bf483ebe630338e70536d88f7eebd1894"
         }
       ]
     },
@@ -1662,7 +1662,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/MemoryPageFactRegistry.sol",
           "git_object": "9180b5b08fcfec2e0cf0607c9a4b82ede684f04d",
           "git_mode": "100644",
-          "sha256": "71349cef0d0a6e81e81cc0d28a970f3fef1cb3069d07c364734e66069df1b7cd"
+          "sha256": "545f4edd9e9f375ebaa19b55fff23067858f62d9f38d463c777b4066cf4f8861"
         }
       ]
     },
@@ -1692,7 +1692,7 @@
           "path": "evm-verifier/solidity/contracts/gps/GpsOutputParser.sol",
           "git_object": "c1efae7bcf0f0a84c361eb23efce381114d81d05",
           "git_mode": "100644",
-          "sha256": "7305cd60025538821b50e7a1e75eccf445d4af4e065c28f1ba067ef1be8b19ca"
+          "sha256": "942c8cf1d6b1b0811922229cafa723ea7ff804ee2cbc159dcf2f6ceadc54fc24"
         }
       ]
     },
@@ -1707,7 +1707,7 @@
           "path": "evm-verifier/solidity/contracts/gps/GpsStatementVerifier.sol",
           "git_object": "d33376e7c9bc8761f67a7d121fb5d11facd76431",
           "git_mode": "100644",
-          "sha256": "c39a21501aa25c2478f5c27152ba4f25c081ab2af87bebb73f0fe477ea35f0f7"
+          "sha256": "3089f1e713dc60dffe5ef1f34c7b797346d904135b8db8ad4d6ffa8e40ba275b"
         }
       ]
     },
@@ -1755,25 +1755,25 @@
           "path": "scalable-dex/contracts/src/components/AvailabilityVerifiers.sol",
           "git_object": "6263cb7b6e7f2c5a2648d96db08d9e474be9c81a",
           "git_mode": "100644",
-          "sha256": "8ecad7335f1146bf541e07358986de55d3f21d207d17d91e7d0f2b54cd19948b"
+          "sha256": "292298f6da5c88431d72af2dba7be986065373277d84c7408f15796fd30ccfe6"
         },
         {
           "path": "scalable-dex/contracts/src/components/ECDSA.sol",
           "git_object": "457c513e82ccdfc893827183a17ac911f2a5d8f7",
           "git_mode": "100644",
-          "sha256": "8ae9855fd854602fc245d652e67130d65f4bc2462e7574f1ec1addb05b529fb7"
+          "sha256": "719a1b6381dfbaa63270ffbe448b43a8c861b945cce53018024198e3ca4764f2"
         },
         {
           "path": "scalable-dex/contracts/src/components/ERC721Receiver.sol",
           "git_object": "a29568cc3de5f4d697ce2d42b844f0d52cb14968",
           "git_mode": "100644",
-          "sha256": "f84da5eb18def91e16ef645ef9252bb0c96c480ef045f2552b27364bfea17f96"
+          "sha256": "d7e53a0b0d804c858ce77a1773e17b1a1cc10443dfe9cc053eabe021f7dcbeca"
         },
         {
           "path": "scalable-dex/contracts/src/components/EcTableContract.sol",
           "git_object": "9103d7199104c0a244c355a1a1893182163f58f9",
           "git_mode": "100644",
-          "sha256": "113c0d7389f15c7759e1be7fd1ac2a7e2ef510f675d474b57e4b0c57fa89b1a2"
+          "sha256": "d5b6c0c1f6e32d675763c57cc06de221aaa0bc3607d9c964dd60a7e3898ff171"
         },
         {
           "path": "scalable-dex/contracts/src/components/FactRegistry.sol",
@@ -1815,7 +1815,7 @@
           "path": "scalable-dex/contracts/src/components/MainGovernance.sol",
           "git_object": "043e10d06258b5cedee71b6156f636e45e4ff980",
           "git_mode": "100644",
-          "sha256": "e6f0cb4755145ca241d6de338a5b0a808ed170cea3c1b41b74831ab7cfb5d80f"
+          "sha256": "2c7f2458243b4fd33bdb6c0487a4763a60e729676f9d245d6c7fd902d35ce824"
         },
         {
           "path": "scalable-dex/contracts/src/components/MainStorage.sol",
@@ -1839,37 +1839,37 @@
           "path": "scalable-dex/contracts/src/components/Operator.sol",
           "git_object": "2a9a628c988bb56abf3f84d3c0b8ec32b5aa0edf",
           "git_mode": "100644",
-          "sha256": "b394fa8c4ae3ef0903ebccfd9b58351d3c6892b1ee62b204e4eac3e83aa96dd6"
+          "sha256": "ddf7b8cf722723f1c2b96e7ba62696689b32432cb1e98a6244969a8eb644815f"
         },
         {
           "path": "scalable-dex/contracts/src/components/PedersenMerkleVerifier.sol",
           "git_object": "b16a30c70dc929b29ab94ff28e8ff4241f49a007",
           "git_mode": "100644",
-          "sha256": "bdcfaba609c172c4b768dc218b94701aa022869153e91d493b811c7b89da24bd"
+          "sha256": "9161cac19e7b3639bfbff99c1d15af8b2a330a26be6775b5dcd5f69e41aeb0a0"
         },
         {
           "path": "scalable-dex/contracts/src/components/TokenRegister.sol",
           "git_object": "1ab1370f20885dcfa8f92e7e7ff63049e5059d2d",
           "git_mode": "100644",
-          "sha256": "dfc537510a5039012515195d43ac594a0f75f5b2e40282c561311730755766cd"
+          "sha256": "899256bc87cd4dc626d3c0ad6a5da684319a2f174850a42d14ae75da10a182c3"
         },
         {
           "path": "scalable-dex/contracts/src/components/TokenTransfers.sol",
           "git_object": "4cb887cca6d9ae272cff9086a52914f26a1355f9",
           "git_mode": "100644",
-          "sha256": "e72b9d98174285f668dc4bdc886260055aee35f718f6aadde9da4a9306bd69bb"
+          "sha256": "7eb143dd0df4d96fe1ba4deeee8148280335f61ddf46298b9fc1f52758368198"
         },
         {
           "path": "scalable-dex/contracts/src/components/Users.sol",
           "git_object": "f4e76f89b2897f821ef1b6d28e5197669ee0593f",
           "git_mode": "100644",
-          "sha256": "ef58d1db3edef5a09334966135db0ee6aa0d01debde77a4a92bca91aff8c3080"
+          "sha256": "2a432270786fa82e4c04cc6534f5e8bc486e0ceb62791e94cf3d2f20d6217071"
         },
         {
           "path": "scalable-dex/contracts/src/components/Verifiers.sol",
           "git_object": "ae3c7897fa9c24251e27874c7c2b7027d87eaf16",
           "git_mode": "100644",
-          "sha256": "b8d04731193cd162fd294e08c0a31966205d468e7b64a2a1226936b8d1318891"
+          "sha256": "033e1ab219c23904667dd5d52d07664951d0b90e559cea6aa6708fc67b1937dc"
         },
         {
           "path": "scalable-dex/contracts/src/components/VerifyFactChain.sol",
@@ -1887,7 +1887,7 @@
           "path": "scalable-dex/contracts/src/interactions/Deposits.sol",
           "git_object": "356fb47781666591edd59971b29e672d4eff0c32",
           "git_mode": "100644",
-          "sha256": "25b9dc797a978156fca05b0bb888364275bcba11c018d29a156bfea693b3fb8e"
+          "sha256": "e2b6d6b13c2aaf6b0b3a2f7fe98f30d3067490fb0d8f2967b0b0b73b0c725ee9"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/StateRoot.sol",
@@ -1899,7 +1899,7 @@
           "path": "scalable-dex/contracts/src/interactions/TokenAssetData.sol",
           "git_object": "031e196b82732c24a76fb9db3054c14cc2d3445a",
           "git_mode": "100644",
-          "sha256": "54e570760d62942dc93240b102255808367941f3d3f841107d5e6765ef8ec2a5"
+          "sha256": "32f3152a42ed430cd5adec05e06135605147e5f4a08f9d6dbbcb2df83dc37dcd"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/TokenQuantization.sol",
@@ -1911,7 +1911,7 @@
           "path": "scalable-dex/contracts/src/interactions/Withdrawals.sol",
           "git_object": "b4a31ab4a1ab189e2dee1e34805e07ab879b3750",
           "git_mode": "100644",
-          "sha256": "c5698ae613cb75b718c88272cb70c0568a92a819c968ac519ccc1501dfdc61e4"
+          "sha256": "bf94fb1a5ca79f587bace70684b410b5bda390ae94ba64af773699a39fb44983"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/BlockDirectCall.sol",
@@ -1965,7 +1965,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MAcceptModifications.sol",
           "git_object": "36c796f03dab284ca386c1ba9cbecd18a58b5b32",
           "git_mode": "100644",
-          "sha256": "e4395bff1a18affe95208734a2c31d32b65644b83c95de368eae7fd245f35054"
+          "sha256": "f6aa9569bfd146e9c1a8881cbdedd91608b4f1d8717135a005d81113e24605b1"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/MApprovalChain.sol",
@@ -1977,7 +1977,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MDeposits.sol",
           "git_object": "26cc7ab97c4b0b02c616f47eb54ea94612e3ea82",
           "git_mode": "100644",
-          "sha256": "5920c6f1caec5819c352f56a09ee88c793aa7f0186f0f9203ef4838785305fe4"
+          "sha256": "cde9256dd22f85bac55344dffbb0b3786e9fa4268d4e9cb32130d83b6e4ce880"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/MFreezable.sol",
@@ -2037,7 +2037,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MainDispatcherBase.sol",
           "git_object": "5e08d8233f6e85adf9fc0d7a6558ac49ddc38723",
           "git_mode": "100644",
-          "sha256": "c467450a9b122f3662714a61d1bb7cb60edc8f184b199b14390f82d7e5e0ec6c"
+          "sha256": "fe44f592a5db43531067d817972d62e103e276b14e8e72b45dcd38b72a472c73"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/SubContractor.sol",
@@ -2049,7 +2049,7 @@
           "path": "scalable-dex/contracts/src/libraries/Common.sol",
           "git_object": "a6bdf088cf3ac952b6449625c256ab31da9b6a6e",
           "git_mode": "100644",
-          "sha256": "2f7ab0c794fdaf045dde1c685f8c248c9d9180ffaa7dc2adb0a4d4eb5caa04c2"
+          "sha256": "bc6e12e62480709cb24d793c4a1e15dd9d9a00115966ab29cfe4dc7c06ab4ca5"
         },
         {
           "path": "scalable-dex/contracts/src/libraries/LibConstants.sol",
@@ -2079,19 +2079,19 @@
           "path": "scalable-dex/contracts/src/perpetual/components/Configuration.sol",
           "git_object": "aec5b6642fe3d1123c5eee4fc1a278cbefbbc7e0",
           "git_mode": "100644",
-          "sha256": "e8066cfc3c964abf52b1d05a232139fed055eb3525c6f0cf098e512b72d50a05"
+          "sha256": "0304761c0f7eade480bb33c66d10c49d6cd2de4a767ee0b8af9b1cecbda75090"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualEscapeVerifier.sol",
           "git_object": "6fa98e15c67c6a842164d06647c6024db0fd574c",
           "git_mode": "100644",
-          "sha256": "0d8409c17ab3df936acfcf441995187e100a391a1ae03a781e47c054763311f0"
+          "sha256": "cf5d48bc069b477be6f8698d30e7638b6365a9ac911c5b7356a4f1623a71394d"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualEscapes.sol",
           "git_object": "572a336d4f9f8f01d1f17e30c3e1066c03c10c00",
           "git_mode": "100644",
-          "sha256": "9979cb595a2862f3798a46d0087edb200e61024163728076599b9e12133912be"
+          "sha256": "2a2e4204323d79dfd6981538f6dfabefde43882740d3667b24b09bc27c7e647d"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualStorage.sol",
@@ -2103,19 +2103,19 @@
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualTokenRegister.sol",
           "git_object": "c422d19b0ec7e139795e6986b0ee9d41f3ab53c8",
           "git_mode": "100644",
-          "sha256": "9d3ce977f625ded78547e0b3d7147753c574dbfa736d783e42794c99aedd6861"
+          "sha256": "f9053cf46d52a456e37d810b1a992d0ec5fdc4fa5a24f162c1f56cd635a04e2a"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/UpdatePerpetualState.sol",
           "git_object": "01cc4bd4046b529e9c37ab074895f1c358b0a5e8",
           "git_mode": "100644",
-          "sha256": "a34d519679d2c2b627cc7c8cb0edb71d9ae9cb8ba04642e8534b7b1209a00dbf"
+          "sha256": "31c31397a2038641db71f102b4cf9a32dbbfb7acba0bbe0aadddbf99765c17ab"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/interactions/ForcedTradeActionState.sol",
           "git_object": "83c1a5df4db0a6f270f2233a7e16efef1a3ea9aa",
           "git_mode": "100644",
-          "sha256": "52dc0b3b4ae03da8069fd00541fa04d61939db7f3f80a7d7ddb5f498ff14ccba"
+          "sha256": "e3127d63af853f4d879d82dbfdbb998d4ae3eaa03d7e15056e65165ddc82d265"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/interactions/ForcedTrades.sol",
@@ -2145,13 +2145,13 @@
           "path": "scalable-dex/contracts/src/perpetual/interfaces/MForcedWithdrawalActionState.sol",
           "git_object": "239592d4383bcfc88c0b3d3a540bee8eb8193fd3",
           "git_mode": "100644",
-          "sha256": "baec9469ffaba04a3fafbe2c125c160d87a72b3403677227ee10411d4eccfdce"
+          "sha256": "53d8ffe27fa3b5befed641122fb79afbac30abf8dafc204b0075d61ca8a98316"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualForcedActions.sol",
           "git_object": "b378392349781d7e1b4b71438abb502eccbf6a88",
           "git_mode": "100644",
-          "sha256": "6013f8516bb780f4855a15b1b53fd16a6f9cc9139f66b47422041e0408d9b6b6"
+          "sha256": "2f8e791df03dc331dec3174d03e3f3276ebbafb02ebb8f1cc63b3048cc449f80"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualState.sol",
@@ -2163,7 +2163,7 @@
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualTokensAndRamping.sol",
           "git_object": "e5dcf735bca370dfee01f41bed4f879b4d9077c3",
           "git_mode": "100644",
-          "sha256": "f13dfa62b8e54c7d4b57cf72c3ca5a45ee6bbfd8d6224c4c534c864a5940e154"
+          "sha256": "a5fb95d16720fb2e391b014c23c19ea8b24e9f512d4d58bbc2ff47edfa35a603"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/PublicInputOffsets.sol",
@@ -2187,13 +2187,13 @@
           "path": "scalable-dex/contracts/src/starkex/components/EscapeVerifier.sol",
           "git_object": "5b63500d5a8e288c029b63767d1d49ba2e6f5861",
           "git_mode": "100644",
-          "sha256": "3b4caccbb6fe056b8ba1b28f21697698989629b63cdf9f455672d5299e980324"
+          "sha256": "0d106ee348512baf0857a5d808119fc7b0fa8737415a27f2b43e22da10c38592"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/components/Escapes.sol",
           "git_object": "9d7bf7fc21a2a4c82a5f4cc17b76fcea4619ac3e",
           "git_mode": "100644",
-          "sha256": "e7e59bf524e9fbadfe118c43846ac0a8f5290e55e26236bceaad7349aa8faeda"
+          "sha256": "47aeab2f249e4820285e4d77c85987f697c12d4ad362828a16e159c901d6c68e"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/components/OrderRegistry.sol",
@@ -2223,7 +2223,7 @@
           "path": "scalable-dex/contracts/src/starkex/interactions/FullWithdrawals.sol",
           "git_object": "4d2ebaee8a69dec0dcd40ce54636f331f2dd4086",
           "git_mode": "100644",
-          "sha256": "517ee2f2b2d3d003f41553647531b03ca2b5247ff17f3473ffe8a5611cf7413f"
+          "sha256": "c84835c711d0a47ddf3b3f11ee06b560ba4997dd81802c6d98401e179784a3cb"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/interactions/StarkExForcedActionState.sol",
@@ -2235,7 +2235,7 @@
           "path": "scalable-dex/contracts/src/starkex/interactions/UpdateState.sol",
           "git_object": "b76d0b9d9d2c7580170109e19c6c516de3c5a821",
           "git_mode": "100644",
-          "sha256": "a3d76e976ba8c3182950a7cc35c02560592b6ece1de8306b78d65486d0d6aecc"
+          "sha256": "b9a4dcc4865f2bc6fcf3b77a1fbfdf924c4c4fd6cf55516ee24da39822a767bb"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/interfaces/MStarkExForcedActionState.sol",
@@ -2253,7 +2253,7 @@
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/ForcedActions.sol",
           "git_object": "82e0d0cdadc5d9f4d3bdb52d522e8e1a62ba896b",
           "git_mode": "100644",
-          "sha256": "d1d2a76fe059bfb378c3caddf650ec97bf72413e88b10da605b40f99a3d93e6d"
+          "sha256": "68564200705773d751015636c7dbfe854d01c55b55cfd57de1600b0571b5af87"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/OnchainVaults.sol",
@@ -2265,7 +2265,7 @@
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/ProxyUtils.sol",
           "git_object": "8c75b620b8ba6984d2d32d0fe7cab37de909f8a8",
           "git_mode": "100644",
-          "sha256": "ec546a349c417c237ca37414613eef0fe1da21e77e3758c2f78a3715b3f5b824"
+          "sha256": "78e7a80d70a649a1c0113fc2b44bb00647b702531bf0908b5f046b64a439535c"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/StarkExState.sol",
@@ -2277,13 +2277,13 @@
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/TokensAndRamping.sol",
           "git_object": "d1322b280cba06a3f2c9b3e3cf3e15123fd862e7",
           "git_mode": "100644",
-          "sha256": "589bb77a6610b4de0461b4cb088d3c959be022d07c96c65800722061903eb81f"
+          "sha256": "41f72839f6040fb6d7a27de350f7da6077569af197babdf6404579a5639a9bc6"
         },
         {
           "path": "scalable-dex/contracts/src/third_party/EllipticCurve.sol",
           "git_object": "2fca994f2bceb4df06050669a8ac11dc0c88d0ed",
           "git_mode": "100644",
-          "sha256": "b1a43fd9a0c50dccc57f4ad1ac45289fc2f427d1aeb494be31e8eec714030d00"
+          "sha256": "ec0bd17633fc21c07b276d21f0dc254a2aa3c7ab4d9c435ccc473d35e97e52a9"
         },
         {
           "path": "scalable-dex/contracts/src/tokens/ERC20/IERC20.sol",
@@ -2295,7 +2295,7 @@
           "path": "scalable-dex/contracts/src/tokens/ERC721/IERC721.sol",
           "git_object": "f9107c1b96badad4be595e98a416dffd8c8cb558",
           "git_mode": "100644",
-          "sha256": "217c1715e2830da7cf43bfab401a6202f8a32d082b53970bd51d563efb2e8925"
+          "sha256": "f59ad83142129926c9f63d0493f7a3ff16763ba644ba3dea71dc086bf74f859c"
         },
         {
           "path": "scalable-dex/contracts/src/tokens/ERC721/IERC721Receiver.sol",
@@ -2307,19 +2307,19 @@
           "path": "scalable-dex/contracts/src/toplevel_subcontracts/AllVerifiers.sol",
           "git_object": "77618a6d2ddd899785608d157cce74139f3a689a",
           "git_mode": "100644",
-          "sha256": "77c59046cd0cba42c12b116f1091062d826aa31bc44c53e36286bc6d1538a54c"
+          "sha256": "7f7e5b0a290f2890d9184a3039287a6d643fa599472be3497c77e5a9d082025b"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/Proxy.sol",
           "git_object": "edbdfad2f3895ce49478c6bdbbb0667bdfd9325a",
           "git_mode": "100644",
-          "sha256": "e675af3727ef7ceec15e6c332d7ece80fb5d271115f9e6ee70d4a0ef38a1e488"
+          "sha256": "20dae6d12b9794e3f61238da8b5884f1c3b6f0344eb592979f7bd6fcb1ab5e8b"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/ProxyGovernance.sol",
           "git_object": "3b61a15f8276e44ef6953e8ecc34b8bce059f753",
           "git_mode": "100644",
-          "sha256": "25a1049f5da536421ffee75c749e4fdec6f7e9ee1ed3de5523bf9b16836f93e5"
+          "sha256": "5850d35b0ec17d3f381b6f4dd17038d3a45985c316f0b2b121a160067542da1c"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/ProxyStorage.sol",
@@ -2331,13 +2331,13 @@
           "path": "scalable-dex/contracts/src/upgrade/StorageSlots.sol",
           "git_object": "af915b368ad07cc1cc42447fe9de30c9af617681",
           "git_mode": "100644",
-          "sha256": "f873cec56dffb8b509377c3589028a23f41108459d6a6c9616520c63c8a24e2b"
+          "sha256": "26f37074de49d69f3574eb5aafbaaf74ff05d7b9ff79991fd54072fefb6ea2c9"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/eic/ChangeVerifiersExternalInitializer.sol",
           "git_object": "ffaaf1881085062b2392a72ed32458c29c472d2c",
           "git_mode": "100644",
-          "sha256": "80a9dc04ac974039e0fb4e4a906f3e3a18bfb29f20c94bc082a58c38411df06a"
+          "sha256": "e58db65c1f99a1d41d8c8d20e77bedf551e085942600c440a021dd8e3c74d9da"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/eic/ModifyConfigurationDelayExternalInitializer.sol",
@@ -2355,7 +2355,7 @@
           "path": "scalable-dex/contracts/src/upgrade/eic/ReplaceEscapeVerifierExternalInitializer.sol",
           "git_object": "0415f1e80c70f9d4cd32e3ff2c0573a96406c097",
           "git_mode": "100644",
-          "sha256": "27d2e455e85a7b126af8d13f82990f97c489e9e69c60ae9f30148a3eba8b9e10"
+          "sha256": "8b01d9e0e067270232e9c0763cc1be7a61bce0030900365b2142602b4db7d43f"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/eic/UpdatePerpetualConfigExternalInitializer.sol",
@@ -2367,13 +2367,13 @@
           "path": "scalable-dex/contracts/src/upgrade/eic/V1toV3ExternalInitializer.sol",
           "git_object": "8ad89296a0f92e8eb4176b8a2f50d7ec0b26fa1f",
           "git_mode": "100644",
-          "sha256": "679436936d6922f62fa143ffb1102e0dc1823f9913847f51601472d35a267387"
+          "sha256": "e6e649f2a50ab878d030f82a7ed6cf3682b794e4730cdffe82d51defa30254c6"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/eic/V2toV3ChangesExternalInitializer.sol",
           "git_object": "ffc29a6ead9b4916d8b0d61256aa034bbbb49996",
           "git_mode": "100644",
-          "sha256": "03322af47446c2ae3671f7171e14d65d711c91b8859e6b57faec721ce9fdf311"
+          "sha256": "c620e6bfbd477083cce5ba88a60e468f9cb6c033a2c2320a7b528780ec86a078"
         }
       ]
     },
@@ -2404,7 +2404,7 @@
           "path": "evm-verifier/solidity/contracts/FriLayer.sol",
           "git_object": "83e3989f5c81d30ba59c5f358bc9720deaf5c124",
           "git_mode": "100644",
-          "sha256": "002528c5a7c3eda3c5ee64cddb79eb00eb6df7c187ff7e5093089aa298de0a09"
+          "sha256": "2822c7aa7eaf9f284d208e407ad26dd295c9be60034a4a33b447da2dfb9dffcc"
         },
         {
           "path": "evm-verifier/solidity/contracts/FriStatementContract.sol",
@@ -2416,13 +2416,13 @@
           "path": "evm-verifier/solidity/contracts/HornerEvaluator.sol",
           "git_object": "9d2360202edbcf6892b84eda2a45de1a9e236bf3",
           "git_mode": "100644",
-          "sha256": "012bc91682146cec4911b5aa8373a7c880bdd14716666f9943b7e7eae272c5ba"
+          "sha256": "2f91c68c96dfd43c63cd4346df057026df50b835f2980316a4416fd8a48c61eb"
         },
         {
           "path": "evm-verifier/solidity/contracts/IMerkleVerifier.sol",
           "git_object": "54184db671d23ca49d96c7e22a4270ce996f4607",
           "git_mode": "100644",
-          "sha256": "0adfef419815f49cd14a0e49a3d6b8b04675b0d2bf8ba7157bb3ba95beb9dfbc"
+          "sha256": "a3c0609f9932a412cfdd11654b33f21f136df160d89d9150866f23c398238d96"
         },
         {
           "path": "evm-verifier/solidity/contracts/MerkleStatementContract.sol",
@@ -2434,7 +2434,7 @@
           "path": "evm-verifier/solidity/contracts/MerkleStatementVerifier.sol",
           "git_object": "034959ee899bcf34c20c07e85e5efb4f18bab710",
           "git_mode": "100644",
-          "sha256": "fc80afbad91e36b47d78f5d84a1f30776dc07c92456ec95b7e747d35466b3061"
+          "sha256": "435b2a82152e60040bd781aa78dbb7ce906f228d92c455dbd47aa30cdb838e40"
         },
         {
           "path": "evm-verifier/solidity/contracts/MerkleVerifier.sol",
@@ -2446,13 +2446,13 @@
           "path": "evm-verifier/solidity/contracts/PrimeFieldElement0.sol",
           "git_object": "5b1b0591ea74eaf8890c47877b0c15b721932407",
           "git_mode": "100644",
-          "sha256": "de8ad935d50fb3259558e317b8d9d6a8d436bd8ae39d74a77ceab528efaf0622"
+          "sha256": "30566ebd27afa610fca629911239315a580c847bd915793cb6d43781e18648c8"
         },
         {
           "path": "evm-verifier/solidity/contracts/Prng.sol",
           "git_object": "0381f182059df249ef47005f86c35ed44fb77603",
           "git_mode": "100644",
-          "sha256": "a8d3900a8c1d1ffe5d84fdfbd3866cebd7bb72a6375a8ce3ac48479b9a073cfc"
+          "sha256": "40b85b3bb4dc4cbda2a7886d437d046738afd5104a10055f40e376b4d57151a2"
         },
         {
           "path": "evm-verifier/solidity/contracts/VerifierChannel.sol",
@@ -2488,13 +2488,13 @@
           "path": "evm-verifier/solidity/contracts/cpu/MemoryPageFactRegistry.sol",
           "git_object": "e77c4f2c38094a8f10b2232bdf5376855eca8123",
           "git_mode": "100644",
-          "sha256": "0ee7afd6f78ead54a1313191c0ffa04f427ad1f689741af9af2e9a34e4af3f01"
+          "sha256": "fa46d82e5b19e8270710ab1ab13b392dbe4001a3a6cb5e322af16e228ef2513a"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuConstraintPoly.sol",
           "git_object": "ccf54321a68241d0e610dbfb23f5e975cd0ca024",
           "git_mode": "100644",
-          "sha256": "aafbdaaa80afd7cbe2778bc9acf0088859a2ba0c1ddfb663c6a8dff782d46bfa"
+          "sha256": "bbae72bc6a4fa35a565d4e64eef3976be9a4ef359c5c88d197f5b8f1acc18c61"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuFrilessVerifier.sol",
@@ -2516,13 +2516,13 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuOods.sol",
           "git_object": "700d0277a218ad82686199038e0e0eb2d005608e",
           "git_mode": "100644",
-          "sha256": "16ec3fcd65e669c06582aff495449ea79f87fcf203ccaee0b02fb157d92550e2"
+          "sha256": "584aee27d4209647ec867453bc25dc54dc0398307e48cfbcc4954268b17bde7c"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuVerifier.sol",
           "git_object": "a38b9ef67b0dbd0ad77aaaa24a9dcf4c149e3490",
           "git_mode": "120000",
-          "sha256": "dff444feff2d0b4fb40d4b1e3b412c36c6563f4babb19d601d87f33f7ef2030f",
+          "sha256": "a8b584473cbca5b9866ecb0ace8e009223dde290066a923659be0507f0c47d78",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuVerifier.sol",
@@ -2554,7 +2554,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/FriStatementVerifier.sol",
           "git_object": "24ae50943dd529e0ba2b6e7349f50a3432c31bdc",
           "git_mode": "120000",
-          "sha256": "0f7897742115cf7f255fdeda3c2e5cf99d96733af98f98589012b3b0f385307f",
+          "sha256": "59ea3c90865b1a20dd518ef7e8c1cec3c3bdf1a6078b90dd8cf90367f44556c0",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/FriStatementVerifier.sol",
@@ -2598,7 +2598,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/StarkVerifier.sol",
           "git_object": "d82afaf58dc578af66c6773555a0d6f701e46f7c",
           "git_mode": "120000",
-          "sha256": "71e3b16ca8b46790748305ae98cc0534510d1eaaa9f65a9d2e2366f1ffc544f6",
+          "sha256": "08361fdac622110b445bd8915704737dad978bc51d185f94d9a0eda1a059d4c8",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/StarkVerifier.sol",
@@ -2614,7 +2614,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuConstraintPoly.sol",
           "git_object": "6626cd8b4288793f1905049361608f060c6ad9d1",
           "git_mode": "100644",
-          "sha256": "5ea63735e74719c6db0438d1f1987b4129b7e50dbe7ddede91c2cc154eaddc39"
+          "sha256": "408ad0c57768427b8b2bbef9bdb6c16e2d44e854aedaeb481714b73b1e7e5aa6"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuFrilessVerifier.sol",
@@ -2636,13 +2636,13 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuOods.sol",
           "git_object": "401e770863e28db9f6c450b2034b34cd606d3664",
           "git_mode": "100644",
-          "sha256": "d3429aa32c72d106b898ed177345cb5f3e09c73ffb7b6b1268619ffc5768bd24"
+          "sha256": "a1dfdf67a61939e987f5d4c456c5814c0ad016918ad6c9ae70ecb92bf52814c2"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuVerifier.sol",
           "git_object": "a38b9ef67b0dbd0ad77aaaa24a9dcf4c149e3490",
           "git_mode": "120000",
-          "sha256": "dff444feff2d0b4fb40d4b1e3b412c36c6563f4babb19d601d87f33f7ef2030f",
+          "sha256": "a8b584473cbca5b9866ecb0ace8e009223dde290066a923659be0507f0c47d78",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuVerifier.sol",
@@ -2674,7 +2674,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/FriStatementVerifier.sol",
           "git_object": "24ae50943dd529e0ba2b6e7349f50a3432c31bdc",
           "git_mode": "120000",
-          "sha256": "0f7897742115cf7f255fdeda3c2e5cf99d96733af98f98589012b3b0f385307f",
+          "sha256": "59ea3c90865b1a20dd518ef7e8c1cec3c3bdf1a6078b90dd8cf90367f44556c0",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/FriStatementVerifier.sol",
@@ -2718,7 +2718,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/StarkVerifier.sol",
           "git_object": "d82afaf58dc578af66c6773555a0d6f701e46f7c",
           "git_mode": "120000",
-          "sha256": "71e3b16ca8b46790748305ae98cc0534510d1eaaa9f65a9d2e2366f1ffc544f6",
+          "sha256": "08361fdac622110b445bd8915704737dad978bc51d185f94d9a0eda1a059d4c8",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/StarkVerifier.sol",
@@ -2734,37 +2734,37 @@
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/EcdsaPointsXColumn.sol",
           "git_object": "d38a66b2582c51938a5e261538ff3deeccd2da70",
           "git_mode": "100644",
-          "sha256": "276c397e5c9513fa2b5a8f50c441412fd0fe694549e2c9424acf4178ff7ee66b"
+          "sha256": "297f17c3d91f81e24d49bce85d225350b87bb523007ba8327b03cf6a756e6bfa"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/EcdsaPointsYColumn.sol",
           "git_object": "382d6c339f7931949c720141b17d24589c399c8b",
           "git_mode": "100644",
-          "sha256": "52e6991f1b2e4a01d7848bd728207315562f7056d642ab8472abd4287e11b0e7"
+          "sha256": "e8392c54d7fffea90b67f7a5d1485761f13b8d2c8a5fed6753f8a3df853ce644"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/PedersenHashPointsXColumn.sol",
           "git_object": "520c6a0716842b9279f63db47dd0040a597e3d2d",
           "git_mode": "100644",
-          "sha256": "b69ae81265cb97387eae55a77f098d00b16e5643445c023e565369521a5f6c36"
+          "sha256": "74f0ec9bd8fba9bb43423a00bc36ebb7d8ba7eaeefe5dba6742e0aa9c148e44b"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/PedersenHashPointsYColumn.sol",
           "git_object": "988f5727da5b996d325f896ba2f139050c77a1b8",
           "git_mode": "100644",
-          "sha256": "59ade371fc9e91f30294d081f77eb4d473e74e0395fc1ba1d521f5ee41ff9700"
+          "sha256": "79dbbab97c2728b2e18d5a6d03be6738efd584775798c766ec899e20aba4ffd4"
         },
         {
           "path": "evm-verifier/solidity/contracts/gps/GpsOutputParser.sol",
           "git_object": "7e4bc533341669c8824350fd70f6256ee7745568",
           "git_mode": "100644",
-          "sha256": "05100cfa07badc499305d3aaf4d9ecee6877c7928329f8100b0868807a0ce61a"
+          "sha256": "ee658fa52716d274f2fc6a4b3b3e06841ed7dc5769d6da2ec6cf489663b6130c"
         },
         {
           "path": "evm-verifier/solidity/contracts/gps/GpsStatementVerifier.sol",
           "git_object": "c1b09c96305fdc35d8b19bfab4965c86913fe3c1",
           "git_mode": "100644",
-          "sha256": "c3611faf869dfd90b71e85a3468fc212c2ba285ca82653e82dd41c9635ad4cd5"
+          "sha256": "ade83dbec6a4409c7a1036ec0d43c60ce385ef6555a7a6767effd99601a593f1"
         },
         {
           "path": "evm-verifier/solidity/contracts/interfaces/IFactRegistry.sol",
@@ -2833,7 +2833,7 @@
           "path": "scalable-dex/contracts/src/AllVerifiers.sol",
           "git_object": "1c54d2ce831edff589e96cca2e0ddaae8942f2f5",
           "git_mode": "100644",
-          "sha256": "4c01a1d4f6230d96509f7ec72d1eb1ed49027f369d0545b686a870619143f6a1"
+          "sha256": "fd76d88bb2a6163fed4b2aeaa5b64f22d58fad0a2f239f5b83dc1debe563485a"
         },
         {
           "path": "scalable-dex/contracts/src/FactRegistry.sol",
@@ -2863,7 +2863,7 @@
           "path": "scalable-dex/contracts/src/TokensAndRamping.sol",
           "git_object": "4276ae4a63cf138ec8d77d4ff1cb9840072afedd",
           "git_mode": "100644",
-          "sha256": "5d8a802b8f530c40f42a6aeadf78f75d2cd0f35ffc9c65aa4f01c73806812728"
+          "sha256": "73e17124069579e16778befb1d13ce4eb9c3824d4a1fe665184862f3edc57078"
         },
         {
           "path": "scalable-dex/contracts/src/committee/Committee.sol",
@@ -2881,25 +2881,25 @@
           "path": "scalable-dex/contracts/src/components/AvailabilityVerifiers.sol",
           "git_object": "d219ac9f0ac92931e52e43e1b1f9e56609d59503",
           "git_mode": "100644",
-          "sha256": "e029955604dd01183e45184266bb154a2ec8ccf92047bb81ef0cdb636ad2f5ac"
+          "sha256": "4322c8a423b9e4a773792938891e0a917c8ed32b7ff3ad55245de0239b20cdc4"
         },
         {
           "path": "scalable-dex/contracts/src/components/ERC721Receiver.sol",
           "git_object": "52141347cba99f3dd2cc61bfc830452df249e1a7",
           "git_mode": "100644",
-          "sha256": "900a1747b6bc3f4cba389e7bb5ac8c07f45483a1d212f697508dec66476aacf9"
+          "sha256": "5d59d3a11fc51778ada01ffd0ebc09b4f61965cb14f4911dcfa0d09c3136ac77"
         },
         {
           "path": "scalable-dex/contracts/src/components/EcTableContract.sol",
           "git_object": "8e94db916a9110a7d18873b43d8c2e4ca6652ac2",
           "git_mode": "100644",
-          "sha256": "ba6ebfda7ad2dbae660b14a6b1c4d495ef9949da1678e72db5c350cbea72668c"
+          "sha256": "b4c20d68b52db3b1d9c70fad55846a8987498d99864bfbed3c7bf31471e61942"
         },
         {
           "path": "scalable-dex/contracts/src/components/EscapeVerifier.sol",
           "git_object": "ad8bc221c2bc16f5f29ceba8ef9755d982c7fc85",
           "git_mode": "100644",
-          "sha256": "5e1a484aeb2c908afdeca8c1df3099771d776c9052e67e70256bdf94fb440581"
+          "sha256": "c613556a953100606d91f8a7368253fd092fb1906e4bf7acf3bd3b8bf8db6f8b"
         },
         {
           "path": "scalable-dex/contracts/src/components/Freezable.sol",
@@ -2929,37 +2929,37 @@
           "path": "scalable-dex/contracts/src/components/MainGovernance.sol",
           "git_object": "aaad45432148b809205c8f1ada7d20191de4bb56",
           "git_mode": "100644",
-          "sha256": "c548e51d1c5d21d5e52c540b80dd01dddc91e5a5b4a94f88b2bf49fa02703bee"
+          "sha256": "60d1f01e76c0cc569997a575cea95157feda98b66b3ce0a8d9b98fc08c32e5bd"
         },
         {
           "path": "scalable-dex/contracts/src/components/MainStorage.sol",
           "git_object": "6dcc8903099ae9a36b136bcbb35ab176818c8cf6",
           "git_mode": "100644",
-          "sha256": "cbbe480cf7318f1fb02f5aa4426d26475ad0beed5d62bfe43e9f1413b4357151"
+          "sha256": "f9d20c927a2cf3cd0ee90c335537fb77009162dc4f4be21f8beeb3b49fd58c05"
         },
         {
           "path": "scalable-dex/contracts/src/components/Operator.sol",
           "git_object": "f8f1a17b413ad8bfbc93738a097b69936d984daa",
           "git_mode": "100644",
-          "sha256": "9c9b241edc699493e58b46e30dba05b8b9d5dd145594181439b58a616babc4b3"
+          "sha256": "e48e5f8aea706ab8a5cdac9ce378beadd2bb054e8ecaa1b4a19181254dd481d4"
         },
         {
           "path": "scalable-dex/contracts/src/components/Tokens.sol",
           "git_object": "e53a68595b50aab5fbcbdcb621e9fae5be5beae9",
           "git_mode": "100644",
-          "sha256": "39431c28a558624b84ca8790f55234f211c6ec47f3535d7ceadb6a1e50c85bdb"
+          "sha256": "eaec313136f52178e835bdac8d9a6e69fbc21dba15c791877a8dd706fde711c6"
         },
         {
           "path": "scalable-dex/contracts/src/components/Users.sol",
           "git_object": "1395ba747840acdbf09a926ef44a38591174a538",
           "git_mode": "100644",
-          "sha256": "9c23c82494d0f33cf572e42b2e8bebe309404c1795960e6290c1c84b09fd7aea"
+          "sha256": "3844f55436987db388760667673b916c19c77ce258768c3121a4783571b6eb61"
         },
         {
           "path": "scalable-dex/contracts/src/components/Verifiers.sol",
           "git_object": "ccb0df57ce98dd98a5056d34185cbad123ac7752",
           "git_mode": "100644",
-          "sha256": "ebc4a5ca1e6e14784230e558ad6231fca9dbf08056b2fdae900ca019e41beee8"
+          "sha256": "7a5b6eb36d47e5e2d791f89bffe951e3982a26404c3b479e4d09944fac87b3aa"
         },
         {
           "path": "scalable-dex/contracts/src/components/VerifyFactChain.sol",
@@ -2977,19 +2977,19 @@
           "path": "scalable-dex/contracts/src/interactions/Deposits.sol",
           "git_object": "6fea91a4d3326a5e5dc7a0b30444912a465ecdb4",
           "git_mode": "100644",
-          "sha256": "6071f55a97ba4f8c3fb1b2b020fbcbdcabd44b18c6fdbca7d96a0559902bd79e"
+          "sha256": "125107388ae849dd9ed9d39691e5622cf0cd83f6a4504143fe0312aa79fd7eb7"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/Escapes.sol",
           "git_object": "6d5f03a2b1a509879bf10f466bb612c2951e63df",
           "git_mode": "100644",
-          "sha256": "248d877c966a955d8cfe998c067927a9e1e6105a54ff49d7151cb86c58f7812c"
+          "sha256": "245ddae15553bde6078a2af37e29f04a5d0f530c37c91a993b0b7c3bbc995b79"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/FullWithdrawals.sol",
           "git_object": "fbc08c92fe1486493fbeb06afc9d432f9d0ad02c",
           "git_mode": "100644",
-          "sha256": "0ea53803be75bda80114ee5748ebb95ffba02a3549edaff1fbef60dfd94f68e8"
+          "sha256": "5575868ca73f1b619147b7cc7dbab6f513cdb7c024f7480a305afcec266077d5"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/StateRoot.sol",
@@ -3001,7 +3001,7 @@
           "path": "scalable-dex/contracts/src/interactions/TokenAssetData.sol",
           "git_object": "e888c362198b9bce00d0a4074f1534d8aec3e9a5",
           "git_mode": "100644",
-          "sha256": "b0cbd17cba8a7592f6e6dd52913007e1f04c8f4d4a401ab2f4eeab8cf17ccc5c"
+          "sha256": "b46158845a37df4a5d969b44d055cd99ae96d31d30fba2e1aa93a6bc19202588"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/TokenQuantization.sol",
@@ -3013,13 +3013,13 @@
           "path": "scalable-dex/contracts/src/interactions/UpdateState.sol",
           "git_object": "429ed2d753dd0103bc69805e79d1ea44f26f4546",
           "git_mode": "100644",
-          "sha256": "7c09d1a9e1ea2a69c3783575842a919db14c47bb7a2d455efa6b35bdd4781293"
+          "sha256": "db5f688103046791f7b95539697af9decc553a34fb1ee8dbf69cf16c5aedd5e9"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/Withdrawals.sol",
           "git_object": "1e81b68ee2c15484a5b8df29044f5e66df8d8c36",
           "git_mode": "100644",
-          "sha256": "c91287532efe128bb93fd521c94c6c225db5ce8d233e74d160b0b529da88b036"
+          "sha256": "095f3cdd50999e2b8b95449126667c44e67d2922ac0a3e6da509d55ef96f16b3"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/ExternalInitializer.sol",
@@ -3103,7 +3103,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MStateRoot.sol",
           "git_object": "c7b232c3fac14d223e7fedc64a88c7a1b6795eec",
           "git_mode": "100644",
-          "sha256": "c7a0dfbc10e993d66277a0a0685057ba261cca31de652728f4068d9db5ac3b11"
+          "sha256": "8e57caf4a2c496d67766a1cff4d3d778d9fffa1cf24ffc719014c5e92be82dbd"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/MTokenAssetData.sol",
@@ -3127,7 +3127,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MainDispatcher.sol",
           "git_object": "b2f82f3e773db2a1d281e614208d99a0a72ad90a",
           "git_mode": "100644",
-          "sha256": "456ba353d3f6e3bfbcb8887796c18951524752fb5d21af8235199dd05b75b08c"
+          "sha256": "fd24636eef5262d7ce0e79ffefe82430f7c353cf660eeb11aad7c6da14522ccd"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/SubContractor.sol",
@@ -3163,7 +3163,7 @@
           "path": "scalable-dex/contracts/src/tokens/ERC721/IERC721.sol",
           "git_object": "53610e67c731e8a78e9cbc0a293b75ebbf5a526c",
           "git_mode": "100644",
-          "sha256": "ce0de22e3fe0d2258e6dd6a6e87778a594fbcfda0bde00f23f07cd130328cfe6"
+          "sha256": "4084b1095d7f7a6dfba56a95c97020971b1dc4d7b1ec51aacc37872a8280393a"
         },
         {
           "path": "scalable-dex/contracts/src/tokens/ERC721/IERC721Receiver.sol",
@@ -3175,19 +3175,19 @@
           "path": "scalable-dex/contracts/src/upgrade/ChangeVerifiersExternalInitializer.sol",
           "git_object": "f1697472e1e1cd4c9bca8f5e6a2284696ddb7c33",
           "git_mode": "100644",
-          "sha256": "54e1ce7049e4b8ab99f47fd80d988f30f3d276db8ce4f55702fbf86d37a1b3c8"
+          "sha256": "9b8fc4dd59c3f9caf1466ad9734d2a939483f3e92810162cb00fac8a1aa550e3"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/Proxy.sol",
           "git_object": "439aba0739120d93033f795d6450487a1d9d7484",
           "git_mode": "100644",
-          "sha256": "af1d49ba89b787dca559bc7ed41d8fa6184121719959e63c805d3fe80fc7895c"
+          "sha256": "ffe3bef6089d0b0b2cfeb4aa6f873e6523d727641dd80a4df6778c5896d055a4"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/ProxyGovernance.sol",
           "git_object": "c07093a3e8a5ae38ffa8461c5971fbd6eaa6a36c",
           "git_mode": "100644",
-          "sha256": "69e50094fb4da3ab8551be29503839270207d82169417ab7b77b10244030f243"
+          "sha256": "ec1b0a1fd7c8855e563503828186a019c437ad37e6b1d30769e0c8c669de2c18"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/ProxyStorage.sol",
@@ -3220,13 +3220,13 @@
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualEscapeVerifier.sol",
           "git_object": "9227d6124b5f800b3af7c635f9e7c6d96ffd9944",
           "git_mode": "100644",
-          "sha256": "266654f13b2775151d033fa02f1bc9511c0ae8f50804aa9be842944ea5082eac"
+          "sha256": "27797889f321dd3d00988a14fb7a1962c7922dde4b5951947f8dfbbea2f106e5"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualEscapes.sol",
           "git_object": "a24e781ef5c45ee351abf4878beb937a072b2d1b",
           "git_mode": "100644",
-          "sha256": "5b77c6ed6e92ee181b2464a43311cfd0d732c1343214514540093e8b943c919e"
+          "sha256": "873177f2eb2694b374c6784c5eaf6d4eb70cd6e9da6235f902406e27ae2e31c9"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualStorage.sol",
@@ -3238,19 +3238,19 @@
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualTokens.sol",
           "git_object": "44fa5559a88313f15f05bcc49477ca3a5b6e5d55",
           "git_mode": "100644",
-          "sha256": "9bea0a83fa1a5b02008e6d17b9635b07eec4bfb5aab74558b309791daa5a20da"
+          "sha256": "d9255a5c523ab4a5d52eb1fea1f3d1cc0e4b564f1cea97900143f972ab011188"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/UpdatePerpetualState.sol",
           "git_object": "77c0c5e05cb230e9cf92c3966e737e909f93660a",
           "git_mode": "100644",
-          "sha256": "9e8c26b15da2a763e144ec8f4f385f5bd368ba43d79d25f99eb394099e88c936"
+          "sha256": "9217a1856ac66d5c32b3e313cff389c8f0c650ad9892957a409d128b20b7e660"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualForcedActions.sol",
           "git_object": "ce4a27517c3a15eabf874591aa6442048a82e466",
           "git_mode": "100644",
-          "sha256": "a2924bf8219441b78698742392501b45a18e0817e9960bd6aca1965627ede2d4"
+          "sha256": "e9bd3e4b9e9efbbecd5464c13572fe48083df0ace2e0763fb32b0405af455033"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualState.sol",
@@ -3262,7 +3262,7 @@
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualTokensAndRamping.sol",
           "git_object": "11ce66c3275208396859da82e22f7039006ab833",
           "git_mode": "100644",
-          "sha256": "7912b32a3c9d2160bffdbc9718f5ad8ca80c1e6bc242b1a3871e10eee3929479"
+          "sha256": "e7f5a057051c2355ae1ca3122e6537386c8bcf0020b2460c3c1abea5dd6a0d4b"
         }
       ]
     },
@@ -3293,7 +3293,7 @@
           "path": "evm-verifier/solidity/contracts/FriLayer.sol",
           "git_object": "4f0be622c989c70640feedb70a3730b98f6164a9",
           "git_mode": "100644",
-          "sha256": "1aa306930900ce7ea563b4dd08d1ccb6c117f1ffc19bf8090a37fc4f05a7f2c1"
+          "sha256": "8a62800cd801694c18a2dcef1cc72affe548de5742520a62d6e2eb74562f74b0"
         },
         {
           "path": "evm-verifier/solidity/contracts/FriStatementContract.sol",
@@ -3305,13 +3305,13 @@
           "path": "evm-verifier/solidity/contracts/HornerEvaluator.sol",
           "git_object": "9d2360202edbcf6892b84eda2a45de1a9e236bf3",
           "git_mode": "100644",
-          "sha256": "012bc91682146cec4911b5aa8373a7c880bdd14716666f9943b7e7eae272c5ba"
+          "sha256": "2f91c68c96dfd43c63cd4346df057026df50b835f2980316a4416fd8a48c61eb"
         },
         {
           "path": "evm-verifier/solidity/contracts/IMerkleVerifier.sol",
           "git_object": "54184db671d23ca49d96c7e22a4270ce996f4607",
           "git_mode": "100644",
-          "sha256": "0adfef419815f49cd14a0e49a3d6b8b04675b0d2bf8ba7157bb3ba95beb9dfbc"
+          "sha256": "a3c0609f9932a412cfdd11654b33f21f136df160d89d9150866f23c398238d96"
         },
         {
           "path": "evm-verifier/solidity/contracts/MerkleStatementContract.sol",
@@ -3323,7 +3323,7 @@
           "path": "evm-verifier/solidity/contracts/MerkleStatementVerifier.sol",
           "git_object": "034959ee899bcf34c20c07e85e5efb4f18bab710",
           "git_mode": "100644",
-          "sha256": "fc80afbad91e36b47d78f5d84a1f30776dc07c92456ec95b7e747d35466b3061"
+          "sha256": "435b2a82152e60040bd781aa78dbb7ce906f228d92c455dbd47aa30cdb838e40"
         },
         {
           "path": "evm-verifier/solidity/contracts/MerkleVerifier.sol",
@@ -3335,13 +3335,13 @@
           "path": "evm-verifier/solidity/contracts/PrimeFieldElement0.sol",
           "git_object": "8dc68b7c915890e80e653f893b00578de8d467dc",
           "git_mode": "100644",
-          "sha256": "c4917607561bc719f9b42d0086c7a3ad9e75cdc42c3f79b99235e2284db41938"
+          "sha256": "697b9725d0db234473e8d2daf0e785d5322f5427bc538d5db223fc23da3c1e64"
         },
         {
           "path": "evm-verifier/solidity/contracts/Prng.sol",
           "git_object": "0381f182059df249ef47005f86c35ed44fb77603",
           "git_mode": "100644",
-          "sha256": "a8d3900a8c1d1ffe5d84fdfbd3866cebd7bb72a6375a8ce3ac48479b9a073cfc"
+          "sha256": "40b85b3bb4dc4cbda2a7886d437d046738afd5104a10055f40e376b4d57151a2"
         },
         {
           "path": "evm-verifier/solidity/contracts/VerifierChannel.sol",
@@ -3353,7 +3353,7 @@
           "path": "evm-verifier/solidity/contracts/dex/DexConstraintPoly.sol",
           "git_object": "7b8a745149e7ecb6c1c00a3344083d01f15278df",
           "git_mode": "100644",
-          "sha256": "15ab05073969b63f0b7de7246769994367ae8eafa13c1d2af056451e8089c3bf"
+          "sha256": "3735531aae28377cece4b589d875fbd14bdf75ebde50a3e0eb1f1d65a571013f"
         },
         {
           "path": "evm-verifier/solidity/contracts/dex/DexFrilessStatementVerifier.sol",
@@ -3383,7 +3383,7 @@
           "path": "evm-verifier/solidity/contracts/dex/DexOods.sol",
           "git_object": "427ed91cc8595e3c5a5da4498b9ae4bb2a1b15f9",
           "git_mode": "100644",
-          "sha256": "a1ad3ec278eb0127a1ab4ce1c1987f69038947cfd23d3cabd85cb82b68ff249f"
+          "sha256": "6c4576a35c78ae12250fa901bd50c0c0df5eda5a79b1ba5fc17dd48c938434d0"
         },
         {
           "path": "evm-verifier/solidity/contracts/dex/DexStatementVerifier.sol",
@@ -3395,7 +3395,7 @@
           "path": "evm-verifier/solidity/contracts/dex/DexVerifier.sol",
           "git_object": "36b13759b344458574911889a8a9c7284945c9af",
           "git_mode": "100644",
-          "sha256": "6adf458bc4579b127ac03969329244c119db2e7ce8e61f4ac85e590807c9b7ae"
+          "sha256": "2f39c8891b180ed961461dc1583df05fee1b07cfb211b61e238f425f0013ef5b"
         },
         {
           "path": "evm-verifier/solidity/contracts/dex/Fri.sol",
@@ -3479,7 +3479,7 @@
           "path": "evm-verifier/solidity/contracts/dex/StarkVerifier.sol",
           "git_object": "b0592f73edd6ee1532a267026bdfb29f51a38ee8",
           "git_mode": "120000",
-          "sha256": "c474e7f1dfda6c0e6d39f3672c253ebfb1670384432b25f6b1279babcfca09f9",
+          "sha256": "8a948ef215b399195739f88e5a2caf7f90c4228585c3ce70a6664c354f7e52ec",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/dex/StarkVerifier.sol",
@@ -3495,25 +3495,25 @@
           "path": "evm-verifier/solidity/contracts/dex/periodic_columns/DexEcdsaPointsXColumn.sol",
           "git_object": "dc3201458171802d7b79fbccf7de36652ad668b9",
           "git_mode": "100644",
-          "sha256": "7b0edbcd4406acbab74ae6dfdc56e251fe0a5790bb4d3d137bbcd2179a7e9cf3"
+          "sha256": "5db94287baf7d2528928021c51416ea2f1501ddad9e8d06b925815c5f7cfa1d6"
         },
         {
           "path": "evm-verifier/solidity/contracts/dex/periodic_columns/DexEcdsaPointsYColumn.sol",
           "git_object": "3c0a07ed110a5ca25229e03a16ca18dcde83c4ac",
           "git_mode": "100644",
-          "sha256": "237c889a624b8767d116e27cb85ec2a86b3b8e392e9bd11e66f032765ce4ab24"
+          "sha256": "defe457f66b06d13789eefa4482828580f0f5817c98de9d14eadd6167f3c6049"
         },
         {
           "path": "evm-verifier/solidity/contracts/dex/periodic_columns/DexHashPointsXColumn.sol",
           "git_object": "dda984cc952c6aedaa9edcc8aaf4d7ca692b1f29",
           "git_mode": "100644",
-          "sha256": "fc9e3ca398bf024bcc18e6c7f6cd5839a73d76d07823e38bab2e5cb86397bdcc"
+          "sha256": "f764e528a5876072b621c301b12dad1f878826e504eb03ad1255fec2b9d264d8"
         },
         {
           "path": "evm-verifier/solidity/contracts/dex/periodic_columns/DexHashPointsYColumn.sol",
           "git_object": "c384e6792703985364e4f14b7a492356ae8e55cd",
           "git_mode": "100644",
-          "sha256": "9de2f66d2cb355d3c6f922db7c39c1940cc1e157aaf02d1cecee48a8a7270a57"
+          "sha256": "8ab58b6881950d58fa8d31df6bcf5215fce1d627ced5b4765fc8c52bb0cda3ae"
         },
         {
           "path": "evm-verifier/solidity/contracts/interfaces/IFactRegistry.sol",
@@ -3612,25 +3612,25 @@
           "path": "scalable-dex/contracts/src/components/AvailabilityVerifiers.sol",
           "git_object": "71f405a4dbe103070403b9b05aaa6528a604335c",
           "git_mode": "100644",
-          "sha256": "af316a2fd9e42b2991bee0e8aa771890ed083266983b52a4483f204fe8d7d10a"
+          "sha256": "ab87cdef71fb574cbcb173f1c306286dda185ce971920ad0c2e6b60312199455"
         },
         {
           "path": "scalable-dex/contracts/src/components/EcTableContract.sol",
           "git_object": "8e94db916a9110a7d18873b43d8c2e4ca6652ac2",
           "git_mode": "100644",
-          "sha256": "ba6ebfda7ad2dbae660b14a6b1c4d495ef9949da1678e72db5c350cbea72668c"
+          "sha256": "b4c20d68b52db3b1d9c70fad55846a8987498d99864bfbed3c7bf31471e61942"
         },
         {
           "path": "scalable-dex/contracts/src/components/EscapeVerifier.sol",
           "git_object": "e0ced7907b93ab369400e0e386a80a1c4b9688a5",
           "git_mode": "100644",
-          "sha256": "a9af49812711ce2b7e75d3881b4321fab6379d5a66f250e4e365dda2d2de2bb9"
+          "sha256": "b041accca647d8a76ad150e12da18b3e5cb857dd75b25f935548b8406db90679"
         },
         {
           "path": "scalable-dex/contracts/src/components/Freezable.sol",
           "git_object": "34d1de305bf97f848c386cb49bb441e65642d288",
           "git_mode": "100644",
-          "sha256": "1d2b1af32b5c277ae3beff6288dd4ba68332176afdef04aabb5a3b99868504b2"
+          "sha256": "8b891df5d4cc7861794840e3f2bdd40e49d56dc58304babc9c9e652f1ed2010b"
         },
         {
           "path": "scalable-dex/contracts/src/components/Governance.sol",
@@ -3648,7 +3648,7 @@
           "path": "scalable-dex/contracts/src/components/MainGovernance.sol",
           "git_object": "aaad45432148b809205c8f1ada7d20191de4bb56",
           "git_mode": "100644",
-          "sha256": "c548e51d1c5d21d5e52c540b80dd01dddc91e5a5b4a94f88b2bf49fa02703bee"
+          "sha256": "60d1f01e76c0cc569997a575cea95157feda98b66b3ce0a8d9b98fc08c32e5bd"
         },
         {
           "path": "scalable-dex/contracts/src/components/MainStorage.sol",
@@ -3660,43 +3660,43 @@
           "path": "scalable-dex/contracts/src/components/Operator.sol",
           "git_object": "3d18611b1b1157426861c78fadb1a3ea2e999121",
           "git_mode": "100644",
-          "sha256": "1b8f34d1407a5dc0c1905c298f56a78607d087e5b72b74664cb1aceb8baec006"
+          "sha256": "ae82b89e2747f2ab7fa0d28e8028014b8c37f69e5d894f5ba5fd24a1bc1e36ad"
         },
         {
           "path": "scalable-dex/contracts/src/components/Tokens.sol",
           "git_object": "0f14fb8a31114e516fe0f91142d9ce276bfbe487",
           "git_mode": "100644",
-          "sha256": "1d93b51cf893f4d07e5d30207ccebcc4471edc07cb20be0361dbab44bf4e00b4"
+          "sha256": "241da8421dc9f1ca38fc00e70309ceda70f2f8e49fa9fa683f741a09e3ba1a7e"
         },
         {
           "path": "scalable-dex/contracts/src/components/Users.sol",
           "git_object": "103fc143d64d101abd743ce788cbda3a631e8ff9",
           "git_mode": "100644",
-          "sha256": "7581c66da790cb4f2d1c67b39f9a35ed5967a6d70973ef624e12afcf820e7866"
+          "sha256": "8ef172dbcd2b4fd30f26b0664a670a02d7b5d90dc0b9f0848555f3d2ac4a383b"
         },
         {
           "path": "scalable-dex/contracts/src/components/Verifiers.sol",
           "git_object": "5698153e2325509d818e887a78eb23c87afa7661",
           "git_mode": "100644",
-          "sha256": "74bd77526cd1fc182f588e24b40d5f5095588ca97b8683d39dcff1800d8cca29"
+          "sha256": "d2ab4f5703d5ea31d835fcc972f71a05c99d3220b1e27c174ced0f33d2d3b84e"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/Deposits.sol",
           "git_object": "efb79870eb70c4430db9579d77f2e476f03444b1",
           "git_mode": "100644",
-          "sha256": "620ea70db2979cb3eb310d97ef0e5a7be966ba720d54b698ec76ceae51886333"
+          "sha256": "0c785294e79b4e097eac3243ffadab51dddbf6f2ee2646423859503cf9437b0c"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/Escapes.sol",
           "git_object": "db19089a7f11a235142482e4c4e35abebdcc6f79",
           "git_mode": "100644",
-          "sha256": "23d1de045a81ec5c3076e45573026c96f15a62c8111356686cc11da02d935862"
+          "sha256": "b265035b8a970e0779dcfae109e933c8705de21aa04956c19cb5d2a1d91a5120"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/FullWithdrawals.sol",
           "git_object": "0b3a664c1a7f72516669b2c3bbc2f84d435f7be9",
           "git_mode": "100644",
-          "sha256": "ed82f04e49286eb8d22a082a3793321aee15ec7d7a8060022f53716182a550d8"
+          "sha256": "bde9c8417b012deb64e5bf8875f759c31c0768c147c5dcf01284cdf398ee0f18"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/StateRoot.sol",
@@ -3708,13 +3708,13 @@
           "path": "scalable-dex/contracts/src/interactions/UpdateState.sol",
           "git_object": "f6d9ebc444d29ee95e01cca4f0d8b1c4e09b4222",
           "git_mode": "100644",
-          "sha256": "c2998ae201d8144783e81347afb18450383d9ed5e4d4f9bc7de94baf5d6a04f4"
+          "sha256": "6a480f179f894b44732defd13d1135f55416d28f250811cfcd40a9f423ffb854"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/Withdrawals.sol",
           "git_object": "93189e074ae5f929f00c352707a227b784551f8d",
           "git_mode": "100644",
-          "sha256": "a0d106f2767b2a5330da2b4da7b5007d090bab4413f1f9fce30fcc50f47fb1f9"
+          "sha256": "3d732bd0f9c57419caa5d3afe64a60e4a676f40d0cc7d2f8e4bd18a795721bd9"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/IAvailabilityVerifier.sol",
@@ -3726,7 +3726,7 @@
           "path": "scalable-dex/contracts/src/interfaces/IDexStatementVerifier.sol",
           "git_object": "01a008a83d84b043a3f105e6fab6dfa36296da3b",
           "git_mode": "100644",
-          "sha256": "13d85f9a391829d19616200d2cfadc49365acbc99951253f7f0d7e3297d6a37c"
+          "sha256": "d63f78327f093a39197c7902636a87fbdf0a01b1928a5fbb3e47eda5f5f793fd"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/IFactRegistry.sol",
@@ -3828,13 +3828,13 @@
           "path": "scalable-dex/contracts/src/upgrade/Proxy.sol",
           "git_object": "0fd21e5339bdb98d1de6a473dc024c8c0eaaf23c",
           "git_mode": "100644",
-          "sha256": "71fdc8f823a4e3f20e14c8dbba756e92ef1fc552e284b914c549a8d7d1337588"
+          "sha256": "db6ed16078c0493e5b6a39f850c87a3d8224690a3277245a3e80c774e9748785"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/ProxyGovernance.sol",
           "git_object": "c07093a3e8a5ae38ffa8461c5971fbd6eaa6a36c",
           "git_mode": "100644",
-          "sha256": "69e50094fb4da3ab8551be29503839270207d82169417ab7b77b10244030f243"
+          "sha256": "ec1b0a1fd7c8855e563503828186a019c437ad37e6b1d30769e0c8c669de2c18"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/ProxyStorage.sol",
@@ -3903,7 +3903,7 @@
           "path": "common-contracts/src/interfaces/BlockDirectCall.sol",
           "git_object": "d3e512af7da0f04926b75bd2d2bdac08fe29bcf1",
           "git_mode": "120000",
-          "sha256": "41d8280213709a87959f2159ffeeadb0e957140ad6d8d9eab1bdf5d0497d316a",
+          "sha256": "674109a32cde28f61b8cb02de5eba795e2ec7595ba2e06c93520e40e0f34041e",
           "symlink_chain": [
             {
               "path": "common-contracts/src/interfaces/BlockDirectCall.sol",
@@ -3983,7 +3983,7 @@
           "path": "common-contracts/src/libraries/Common.sol",
           "git_object": "affd8cbb45e3a133d1be030fa91d8fa8efface6c",
           "git_mode": "120000",
-          "sha256": "8d9b54ad65031ca645a9958af0702db6f6bbf57bbe94c36bc010f1361ccf4a0d",
+          "sha256": "be19dc23b19b8f4b7bf1ad2b671d3a3241b90de7e54748af4aa3292745f9290d",
           "symlink_chain": [
             {
               "path": "common-contracts/src/libraries/Common.sol",
@@ -3999,13 +3999,13 @@
           "path": "common-contracts/src/upgrade/CallProxy.sol",
           "git_object": "f71076c7a56fa413a74d167134c2952ab6e29703",
           "git_mode": "100644",
-          "sha256": "9ca49974b155120321dd5e7fb27d9b97f933b09bdb2c3926adc1bb3eaf4c35d3"
+          "sha256": "6db3bfe9eab81bb49c4c31683be7584f9af2e206f5ab4a25df9eb1031dfea5b7"
         },
         {
           "path": "common-contracts/src/upgrade/Proxy.sol",
           "git_object": "f5aa81b073a625f88daa0f0d3e005dc86dec69e8",
           "git_mode": "120000",
-          "sha256": "e675af3727ef7ceec15e6c332d7ece80fb5d271115f9e6ee70d4a0ef38a1e488",
+          "sha256": "cd09fae59378bb8e3618e34b4cac3c99283f082854a0b1cae58b2c39d5e9c9fb",
           "symlink_chain": [
             {
               "path": "common-contracts/src/upgrade/Proxy.sol",
@@ -4021,7 +4021,7 @@
           "path": "common-contracts/src/upgrade/ProxyGovernance.sol",
           "git_object": "daee8bc046b2d7376be9dd11be94f5b5f8963e04",
           "git_mode": "120000",
-          "sha256": "25a1049f5da536421ffee75c749e4fdec6f7e9ee1ed3de5523bf9b16836f93e5",
+          "sha256": "5850d35b0ec17d3f381b6f4dd17038d3a45985c316f0b2b121a160067542da1c",
           "symlink_chain": [
             {
               "path": "common-contracts/src/upgrade/ProxyGovernance.sol",
@@ -4053,7 +4053,7 @@
           "path": "common-contracts/src/upgrade/StorageSlots.sol",
           "git_object": "cecfff129315b0b025fbc2e57a98ff3339fa712b",
           "git_mode": "120000",
-          "sha256": "f873cec56dffb8b509377c3589028a23f41108459d6a6c9616520c63c8a24e2b",
+          "sha256": "26f37074de49d69f3574eb5aafbaaf74ff05d7b9ff79991fd54072fefb6ea2c9",
           "symlink_chain": [
             {
               "path": "common-contracts/src/upgrade/StorageSlots.sol",
@@ -4078,7 +4078,7 @@
           "path": "evm-verifier/solidity/contracts/FriLayer.sol",
           "git_object": "addd5db090be7594e56ecbd7d82cc90c55ff7697",
           "git_mode": "100644",
-          "sha256": "115ec73c4e2ff474d75324640cb51784ee7c3a1bdd5860aa0f23cce33fde415f"
+          "sha256": "2f929628c855e1fe26b4a7064ae5a5162ff4f13fa7c42403addf982d29c14dd7"
         },
         {
           "path": "evm-verifier/solidity/contracts/FriStatementContract.sol",
@@ -4090,7 +4090,7 @@
           "path": "evm-verifier/solidity/contracts/HornerEvaluator.sol",
           "git_object": "4fd58ae958f4e1f94b2af152e65701129247df4f",
           "git_mode": "100644",
-          "sha256": "2d6c4e13f2c2be0033ede8f5f91cbdc4ebdce4684db81740ad825da9482a442f"
+          "sha256": "2410f98ed825ae88da9b73b8a3d259d37fab3eeddd97547f524f374314e49b00"
         },
         {
           "path": "evm-verifier/solidity/contracts/IMerkleVerifier.sol",
@@ -4108,7 +4108,7 @@
           "path": "evm-verifier/solidity/contracts/MerkleStatementVerifier.sol",
           "git_object": "23f5ba8544901e38a5dc50d22cb52eab689e9769",
           "git_mode": "100644",
-          "sha256": "84cddded4faa4ca5f074d798dfceb1da70a0195e3fc4956d0df73e9713c55a45"
+          "sha256": "9de1777395d34ba977ca5635b492e384d44e35eab574026d519686f37b4a45b1"
         },
         {
           "path": "evm-verifier/solidity/contracts/MerkleVerifier.sol",
@@ -4120,13 +4120,13 @@
           "path": "evm-verifier/solidity/contracts/PrimeFieldElement0.sol",
           "git_object": "41c82d151f319f1eb49303f19dcfb3b0bc7ec24a",
           "git_mode": "100644",
-          "sha256": "5ce7aebc1c3b83e85fcaffc5148530147d0edd7b7742495735a9cc0c5cf66ed8"
+          "sha256": "0bff4a1d56b06f646a5ec53443db8ef361a258647a8c08bdaa0125cd22b25923"
         },
         {
           "path": "evm-verifier/solidity/contracts/Prng.sol",
           "git_object": "6041d181e619e30dbb63860c6d6cdb4db267bec0",
           "git_mode": "100644",
-          "sha256": "228df37ccb630905758c64a6826f8d433829c642521e56f6ef1264cc1a897324"
+          "sha256": "fe56175d7d43be43e69a0784e4dd703cead7892b20438911f962891cea03e008"
         },
         {
           "path": "evm-verifier/solidity/contracts/VerifierChannel.sol",
@@ -4178,13 +4178,13 @@
           "path": "evm-verifier/solidity/contracts/cpu/MemoryPageFactRegistry.sol",
           "git_object": "4058c8b6af89e4f70330d20d4aa58b0854f2db2e",
           "git_mode": "100644",
-          "sha256": "bd5f63e160e7045f5ee36df6ab0e481a3032e0b38839d7cc813adb5e43226f3c"
+          "sha256": "3ecb078fa33916b3ec69b2199f0ab0533498261455b3d86f7a9cea223a00197e"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuConstraintPoly.sol",
           "git_object": "228ef60aa1e949511e7b2cae11d1fe5efa3b8bbf",
           "git_mode": "100644",
-          "sha256": "ec0a8c13b71ec1cbf00cdcbac4c954bd4a9eaad23c3d0aff634437840a799cf1"
+          "sha256": "f8d643a6707d40607c1abe32ed01aa46f9fbc6a085c74221c48207c0ec921f56"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuFrilessVerifier.sol",
@@ -4206,13 +4206,13 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuOods.sol",
           "git_object": "49fb0513576aabf504f492129d08e0255217806b",
           "git_mode": "100644",
-          "sha256": "05c8015beec93eb35e51875f34aa9a1d3266b36084cff6b70c77b293b13d21f1"
+          "sha256": "68354a97d136579453f760ac02a4c3b5c99b91574533021bc72f0451b557ba11"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuVerifier.sol",
           "git_object": "a38b9ef67b0dbd0ad77aaaa24a9dcf4c149e3490",
           "git_mode": "120000",
-          "sha256": "52b8ad61bee03c0f9f42d875109c43667a5d14daa5159ad6853d474330cc2b29",
+          "sha256": "8dbf7ce4d693039635cc22cf727063ab5ee7383ef6f13ad6bf38e0151864dcf5",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuVerifier.sol",
@@ -4244,7 +4244,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/FriStatementVerifier.sol",
           "git_object": "24ae50943dd529e0ba2b6e7349f50a3432c31bdc",
           "git_mode": "120000",
-          "sha256": "837fedff06bed696c72b872354353f16c60e4ce42ff03013ed0aae8e2a03b77f",
+          "sha256": "d55326c4334799a7a6dad4e4e29b0c7bb20a73984f337d83313b069e2007f292",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/FriStatementVerifier.sol",
@@ -4288,7 +4288,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/StarkVerifier.sol",
           "git_object": "d82afaf58dc578af66c6773555a0d6f701e46f7c",
           "git_mode": "120000",
-          "sha256": "1fa5bad2d2addeae3903f65fabfec321711f86e0c4c02ef017059f8b82c1e19e",
+          "sha256": "02351a42ee2db478f9d8805c627d69434886f7f36175bee95432ab8866f9dbbb",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/StarkVerifier.sol",
@@ -4304,7 +4304,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuConstraintPoly.sol",
           "git_object": "6aa323882609b42944dace63dfa11508bd3a9a39",
           "git_mode": "100644",
-          "sha256": "08a966695c3b541edfe8a587ca9768f9c54c05aa19ad71dc15ac43b93887780c"
+          "sha256": "9d32f88f3ce52537637e6a0f457fd613cebfdfa5b33483492ec0a27d5d688064"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuFrilessVerifier.sol",
@@ -4326,13 +4326,13 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuOods.sol",
           "git_object": "ea2a5b06f1a9216d1dea08bf17539c8a39173dc6",
           "git_mode": "100644",
-          "sha256": "df5efc865c7487137a0dc151eb25f7ab981b51351a36a2cfb2bd33cdfdbbb594"
+          "sha256": "5e512ad0d8f838df0f6316f64599ffa2a2822699c04e865b36138588432a1720"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuVerifier.sol",
           "git_object": "a38b9ef67b0dbd0ad77aaaa24a9dcf4c149e3490",
           "git_mode": "120000",
-          "sha256": "52b8ad61bee03c0f9f42d875109c43667a5d14daa5159ad6853d474330cc2b29",
+          "sha256": "8dbf7ce4d693039635cc22cf727063ab5ee7383ef6f13ad6bf38e0151864dcf5",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuVerifier.sol",
@@ -4364,7 +4364,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/FriStatementVerifier.sol",
           "git_object": "24ae50943dd529e0ba2b6e7349f50a3432c31bdc",
           "git_mode": "120000",
-          "sha256": "837fedff06bed696c72b872354353f16c60e4ce42ff03013ed0aae8e2a03b77f",
+          "sha256": "d55326c4334799a7a6dad4e4e29b0c7bb20a73984f337d83313b069e2007f292",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/FriStatementVerifier.sol",
@@ -4408,7 +4408,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/StarkVerifier.sol",
           "git_object": "d82afaf58dc578af66c6773555a0d6f701e46f7c",
           "git_mode": "120000",
-          "sha256": "1fa5bad2d2addeae3903f65fabfec321711f86e0c4c02ef017059f8b82c1e19e",
+          "sha256": "02351a42ee2db478f9d8805c627d69434886f7f36175bee95432ab8866f9dbbb",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/StarkVerifier.sol",
@@ -4424,7 +4424,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuConstraintPoly.sol",
           "git_object": "17fdae32be6b437825ccd003960e4c2fcaa53111",
           "git_mode": "100644",
-          "sha256": "35caa397ed51f50c0e6566d0ad5e7a581ba194d6f90ceb6fb5d4c4d9b4e24070"
+          "sha256": "b82e05f22413ca4f34ef7954a5212deb381b5011d556d7e1d52ddefa1ba3598e"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuFrilessVerifier.sol",
@@ -4446,13 +4446,13 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuOods.sol",
           "git_object": "6d9404672cf04a20583ee9c42115216b48eabaeb",
           "git_mode": "100644",
-          "sha256": "4cb3d25fd7ae9814b58ecefe652b4d3cc94d108fe2b9d1d42a5be155a738bae5"
+          "sha256": "99bfed48e198a07b38e0e12910fc5597b26f5feef3a94923bdb647cc08c99840"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuVerifier.sol",
           "git_object": "a38b9ef67b0dbd0ad77aaaa24a9dcf4c149e3490",
           "git_mode": "120000",
-          "sha256": "52b8ad61bee03c0f9f42d875109c43667a5d14daa5159ad6853d474330cc2b29",
+          "sha256": "8dbf7ce4d693039635cc22cf727063ab5ee7383ef6f13ad6bf38e0151864dcf5",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuVerifier.sol",
@@ -4484,7 +4484,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/FriStatementVerifier.sol",
           "git_object": "24ae50943dd529e0ba2b6e7349f50a3432c31bdc",
           "git_mode": "120000",
-          "sha256": "837fedff06bed696c72b872354353f16c60e4ce42ff03013ed0aae8e2a03b77f",
+          "sha256": "d55326c4334799a7a6dad4e4e29b0c7bb20a73984f337d83313b069e2007f292",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout2/FriStatementVerifier.sol",
@@ -4528,7 +4528,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/StarkVerifier.sol",
           "git_object": "d82afaf58dc578af66c6773555a0d6f701e46f7c",
           "git_mode": "120000",
-          "sha256": "1fa5bad2d2addeae3903f65fabfec321711f86e0c4c02ef017059f8b82c1e19e",
+          "sha256": "02351a42ee2db478f9d8805c627d69434886f7f36175bee95432ab8866f9dbbb",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout2/StarkVerifier.sol",
@@ -4544,37 +4544,37 @@
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/EcdsaPointsXColumn.sol",
           "git_object": "3eba1f73abd2b0b4d336050955bece1ecac3b4b4",
           "git_mode": "100644",
-          "sha256": "bbc4192a34c63809f88dbc5074e2381c40f3d75eb09bd7de6398372778e8fd61"
+          "sha256": "dbde406afd9cdfc1468a53d46cce36ec0eb3652a1c294d773573fe152a686bb8"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/EcdsaPointsYColumn.sol",
           "git_object": "0993cbdb0b5922374671a65c97327e1f7f32b0ed",
           "git_mode": "100644",
-          "sha256": "5f45ada91dcad4c520907be5b76bc377331ee5016d87e29865d88dd3d86e0ffd"
+          "sha256": "30c2e27032ca3bce081cc5bdb5688f55bff7a808f36a601d837795d266445525"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/PedersenHashPointsXColumn.sol",
           "git_object": "32a16929a38d06efa4364f99fd564022050705db",
           "git_mode": "100644",
-          "sha256": "29a8102c1d2b38c0960f84193f3ac3352d95c22d7c01b070011e9de112a7cf34"
+          "sha256": "31312bed9846d130eec8eda0c6b51f75fb0c021eb1bf5b87f67c76f48ef784d0"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/PedersenHashPointsYColumn.sol",
           "git_object": "63d7bd5f0077eb5b9c3f648b9210f83cb3499c56",
           "git_mode": "100644",
-          "sha256": "bcd87004b4a957e5169ba2d61c172ced7f474c3dd07a87cb608d7d74d1915558"
+          "sha256": "64bdd6f572017660efaa564a9b45b1cf9691d9151f9a8952eca410f6ee4dd673"
         },
         {
           "path": "evm-verifier/solidity/contracts/gps/GpsOutputParser.sol",
           "git_object": "55e0ddc37b5f6d235174c31b9614625f465fe403",
           "git_mode": "100644",
-          "sha256": "2dbb886c3369acb7af1f91005069ffd1c8c37fb8160c27b03fefd3a7d14a4c00"
+          "sha256": "641100a49be4a9a40a0a84528a348c1c13473ee96ca00a3eba50ec6012802c21"
         },
         {
           "path": "evm-verifier/solidity/contracts/gps/GpsStatementVerifier.sol",
           "git_object": "21e2bf4132ea5e31f9654e5e792440cf3a6066f0",
           "git_mode": "100644",
-          "sha256": "078f35d76f901de30f7b8d2480f8c06bf431f3b539f9b1a69c750be063deb683"
+          "sha256": "fb8dda7349d79f53d39e378e1977b1093b1f4a3a5109e217697479c17a378a7b"
         },
         {
           "path": "evm-verifier/solidity/contracts/interfaces/IFactRegistry.sol",
@@ -4661,13 +4661,13 @@
           "path": "scalable-dex/contracts/src/components/AvailabilityVerifiers.sol",
           "git_object": "bded2291f27a527b9fd75acd2d1d102a1939303e",
           "git_mode": "100644",
-          "sha256": "8ecad7335f1146bf541e07358986de55d3f21d207d17d91e7d0f2b54cd19948b"
+          "sha256": "292298f6da5c88431d72af2dba7be986065373277d84c7408f15796fd30ccfe6"
         },
         {
           "path": "scalable-dex/contracts/src/components/ERC721Receiver.sol",
           "git_object": "83155d7a8fdcaec57752c9381df2ed2baeb06f74",
           "git_mode": "100644",
-          "sha256": "d98b78a244bf2d7d2890c1d163f43ecd8bb57a2fd9f52b675090b4f2a66776b8"
+          "sha256": "d9566c22fe764172c54f1b097c4a2d978277a62afd36c02de8658144c24634bd"
         },
         {
           "path": "scalable-dex/contracts/src/components/EcTableContract.sol",
@@ -4715,13 +4715,13 @@
           "path": "scalable-dex/contracts/src/components/MainGovernance.sol",
           "git_object": "5dc66a13c430af867471e7abbcf6f8eb4f17e5dc",
           "git_mode": "100644",
-          "sha256": "e6f0cb4755145ca241d6de338a5b0a808ed170cea3c1b41b74831ab7cfb5d80f"
+          "sha256": "2c7f2458243b4fd33bdb6c0487a4763a60e729676f9d245d6c7fd902d35ce824"
         },
         {
           "path": "scalable-dex/contracts/src/components/MainStorage.sol",
           "git_object": "d0c58649ae444659819260ddcf2bc53c5c347184",
           "git_mode": "100644",
-          "sha256": "6ec769b8ba82e84d3c18c8646d79553a1a63df8d798838b6e58503cf0ae31f99"
+          "sha256": "b9192c5a1f8a61957092406b28713a7a7e5601a1a0c9adf849d86a39abf87662"
         },
         {
           "path": "scalable-dex/contracts/src/components/MessageRegistry.sol",
@@ -4739,37 +4739,37 @@
           "path": "scalable-dex/contracts/src/components/Operator.sol",
           "git_object": "872acfa698d617c00c2f3a9cf4b9c54210ef5bca",
           "git_mode": "100644",
-          "sha256": "b394fa8c4ae3ef0903ebccfd9b58351d3c6892b1ee62b204e4eac3e83aa96dd6"
+          "sha256": "ddf7b8cf722723f1c2b96e7ba62696689b32432cb1e98a6244969a8eb644815f"
         },
         {
           "path": "scalable-dex/contracts/src/components/PedersenMerkleVerifier.sol",
           "git_object": "38e08513258f3dd9e939addb574c378afe52df9a",
           "git_mode": "100644",
-          "sha256": "36a3daf3809cc2c005a55e4b8fc4bfcf13746d3726c937d5a2cc962cbe50efda"
+          "sha256": "588f504d29ffe1b4ba36cb22f305a94f139f61d727510e5cfeb90796fa79006a"
         },
         {
           "path": "scalable-dex/contracts/src/components/TokenRegister.sol",
           "git_object": "c389fcf30ce98025264f52949fa8f3511518eafb",
           "git_mode": "100644",
-          "sha256": "5c16a1b395839a83456fb43c5bcbd59ce72facd1cb1d5d1ea0e1300ad8eeff0b"
+          "sha256": "022765489ac409d782146939ddf1e54c38afdff6471c3e59635df6a26758f3cb"
         },
         {
           "path": "scalable-dex/contracts/src/components/TokenTransfers.sol",
           "git_object": "e338ccca53ded5f66edfe04b6ecc13b371eb372c",
           "git_mode": "100644",
-          "sha256": "fe75e8cc016e84becd1c353e9dd56c70c717b0cbe562d9901472f650d01b2f7d"
+          "sha256": "742257adcb4f3632b2a8925fa13d286afaa2a76c5739cfba4528600879dd2056"
         },
         {
           "path": "scalable-dex/contracts/src/components/Users.sol",
           "git_object": "d44f0052617fc5e896bde7529421badbc72e4b66",
           "git_mode": "100644",
-          "sha256": "3e97367c2fde555844b6a04db274ff6a2f1b9e86bdb7dbd748a8924e82f48daf"
+          "sha256": "340b9da36e3ee1c8f9f69dd63fda50bb5f3fffdd8df3aabe7586b89bf5b6c685"
         },
         {
           "path": "scalable-dex/contracts/src/components/Verifiers.sol",
           "git_object": "0d0108e509e5d138080637c73ecf098cf268424f",
           "git_mode": "100644",
-          "sha256": "b8d04731193cd162fd294e08c0a31966205d468e7b64a2a1226936b8d1318891"
+          "sha256": "033e1ab219c23904667dd5d52d07664951d0b90e559cea6aa6708fc67b1937dc"
         },
         {
           "path": "scalable-dex/contracts/src/components/VerifyFactChain.sol",
@@ -4787,13 +4787,13 @@
           "path": "scalable-dex/contracts/src/interactions/CompositeActions.sol",
           "git_object": "47f1fd0bd39b0a91c7bf6ae9b8903ef669e84efe",
           "git_mode": "100644",
-          "sha256": "74294e512e1fbf761245bffe71d1dd1b8a37cf4782c10e4cfbf4164d1cc1a703"
+          "sha256": "5d8b53ce734152a6378e75403a19a4d39e2a28c4ef56a2244d6cf3b37852f724"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/Deposits.sol",
           "git_object": "0b4217f861866e611f03fabf2b4e3aeb0c8bf4a5",
           "git_mode": "100644",
-          "sha256": "03563c1e567798571c472ecda9a8a4249a7876755aba27897100cc4436ec0c42"
+          "sha256": "ec685b3d6d8532d9c36e3f2642ce13983e01cbd8c9dcc9fcfc683940edeec721"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/StateRoot.sol",
@@ -4805,7 +4805,7 @@
           "path": "scalable-dex/contracts/src/interactions/TokenAssetData.sol",
           "git_object": "73eb72b35c9f38108b3ee9ae6d26807445f497bb",
           "git_mode": "100644",
-          "sha256": "54e570760d62942dc93240b102255808367941f3d3f841107d5e6765ef8ec2a5"
+          "sha256": "32f3152a42ed430cd5adec05e06135605147e5f4a08f9d6dbbcb2df83dc37dcd"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/TokenQuantization.sol",
@@ -4817,13 +4817,13 @@
           "path": "scalable-dex/contracts/src/interactions/Withdrawals.sol",
           "git_object": "b640dc789124d5380c7b697445b033c72bc2915f",
           "git_mode": "100644",
-          "sha256": "d53269bd94c6a20d89d11e3d2c09ac5c96fb25d09fc38f9427ca6f96bd6b6a17"
+          "sha256": "9894b1182351534e418763bf1eb4096c0dc827498889255f786b649306dd1315"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/BlockDirectCall.sol",
           "git_object": "30cbe705a78af0f6e82456aef648850de19a367d",
           "git_mode": "100644",
-          "sha256": "41d8280213709a87959f2159ffeeadb0e957140ad6d8d9eab1bdf5d0497d316a"
+          "sha256": "674109a32cde28f61b8cb02de5eba795e2ec7595ba2e06c93520e40e0f34041e"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/ExternalInitializer.sol",
@@ -4871,7 +4871,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MAcceptModifications.sol",
           "git_object": "11733b88da73a92227e29c227e04cfb82d279f1c",
           "git_mode": "100644",
-          "sha256": "d144a98deed1353abd425a7bf07e013339d7cd53a2de58ce07d34a8545b4c6c9"
+          "sha256": "fc133634df79853acb5a7a3f3507e61f8764f88fb4eade1343a059a3ddd4c160"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/MApprovalChain.sol",
@@ -4883,7 +4883,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MDeposits.sol",
           "git_object": "18f9be75a912ee8d3ef549140928627064fb287c",
           "git_mode": "100644",
-          "sha256": "56c97d1060fbbd1052cde88163f67e005739925c7fd93e0a764ed219de100d0c"
+          "sha256": "e41b25c54d1c93ca54db5829f93b20f6b9e4257da6998b975e1904d8fa9c399e"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/MFreezable.sol",
@@ -4913,7 +4913,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MStateRoot.sol",
           "git_object": "3d899914a3f5414342bc45b663971c3836fac2c7",
           "git_mode": "100644",
-          "sha256": "a8829873a5fb9fbd2118891d5bf1f81d5a300a50d0ef4f3d3e0ae23457a3f807"
+          "sha256": "e8ba71fcdae9c1f74ecd73782b6c3c0d608e1de07a7b98a83c99e9bc85aa13df"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/MTokenAssetData.sol",
@@ -4937,7 +4937,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MUsers.sol",
           "git_object": "664b21d3320ce9bf44300e1adbb132505e4a7c8c",
           "git_mode": "100644",
-          "sha256": "d87c235f8a4ac1930f831e31eb9adf2371fab50cd9f1ac91bd1f4d63bc3b9f42"
+          "sha256": "df7eb46a7764be89b8ed234e23d9bec18df0ffc1318e65e3647dd9ca1a9d04d5"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/MainDispatcher.sol",
@@ -4949,7 +4949,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MainDispatcherBase.sol",
           "git_object": "104f0034c1505c87288af77786e9c5faef1de1cb",
           "git_mode": "100644",
-          "sha256": "944167a0bdd037e6ea0c0d2b3242909b1acf2244ae089617e113c768b2a1e306"
+          "sha256": "0a6c11eb59ce21c7b8ffa72749b93bcba5b3810dc23921f26de612aa9c4d77a2"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/SubContractor.sol",
@@ -4961,7 +4961,7 @@
           "path": "scalable-dex/contracts/src/libraries/Common.sol",
           "git_object": "d6fd8a54a35328296a8137d88c78c2db79c8130f",
           "git_mode": "100644",
-          "sha256": "8d9b54ad65031ca645a9958af0702db6f6bbf57bbe94c36bc010f1361ccf4a0d"
+          "sha256": "be19dc23b19b8f4b7bf1ad2b671d3a3241b90de7e54748af4aa3292745f9290d"
         },
         {
           "path": "scalable-dex/contracts/src/libraries/LibConstants.sol",
@@ -4991,19 +4991,19 @@
           "path": "scalable-dex/contracts/src/perpetual/components/Configuration.sol",
           "git_object": "2bcc5357eeeb9f2c0f8762007c39ff9f422816e3",
           "git_mode": "100644",
-          "sha256": "e8066cfc3c964abf52b1d05a232139fed055eb3525c6f0cf098e512b72d50a05"
+          "sha256": "0304761c0f7eade480bb33c66d10c49d6cd2de4a767ee0b8af9b1cecbda75090"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualEscapeVerifier.sol",
           "git_object": "2b576b013a66231d5651b5d294f0b78a45ed4c2b",
           "git_mode": "100644",
-          "sha256": "deff4a892ddc750b64b69be4a2b172b555f477035a1ba8e9f086ba5090962268"
+          "sha256": "d767b88a8bbab2a7fb7465fb5ac04dc3e3fbddc72d0971d07286a6d1b402b886"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualEscapes.sol",
           "git_object": "26af0560d8365d7c8c14edfa0e92b256909ef3a9",
           "git_mode": "100644",
-          "sha256": "92b1dc37772d1dd1186a076bd16b7d1c21fa80389d608bb091e1bdd1ff629440"
+          "sha256": "2a2e4204323d79dfd6981538f6dfabefde43882740d3667b24b09bc27c7e647d"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualStorage.sol",
@@ -5015,19 +5015,19 @@
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualTokenRegister.sol",
           "git_object": "c422d19b0ec7e139795e6986b0ee9d41f3ab53c8",
           "git_mode": "100644",
-          "sha256": "9d3ce977f625ded78547e0b3d7147753c574dbfa736d783e42794c99aedd6861"
+          "sha256": "f9053cf46d52a456e37d810b1a992d0ec5fdc4fa5a24f162c1f56cd635a04e2a"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/UpdatePerpetualState.sol",
           "git_object": "a862308d353cfd7ee810bf43a82f95ed3db15d1d",
           "git_mode": "100644",
-          "sha256": "47a470a610b5362d9b7c1c3e1ff45bcbe91461482a9d4284dca0895b7de0e4bb"
+          "sha256": "e9b4737a66790c1f6a5d7936ad09dff226e90be5aacdf073ebda9d032eb42050"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/interactions/ForcedTradeActionState.sol",
           "git_object": "7cc73806dd338d7dba66d2241ffbde124c2fcda3",
           "git_mode": "100644",
-          "sha256": "52dc0b3b4ae03da8069fd00541fa04d61939db7f3f80a7d7ddb5f498ff14ccba"
+          "sha256": "e3127d63af853f4d879d82dbfdbb998d4ae3eaa03d7e15056e65165ddc82d265"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/interactions/ForcedTrades.sol",
@@ -5057,13 +5057,13 @@
           "path": "scalable-dex/contracts/src/perpetual/interfaces/MForcedWithdrawalActionState.sol",
           "git_object": "52899dad5c1a1f662d525811ae240f52bf4e9cba",
           "git_mode": "100644",
-          "sha256": "baec9469ffaba04a3fafbe2c125c160d87a72b3403677227ee10411d4eccfdce"
+          "sha256": "53d8ffe27fa3b5befed641122fb79afbac30abf8dafc204b0075d61ca8a98316"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualForcedActions.sol",
           "git_object": "b378392349781d7e1b4b71438abb502eccbf6a88",
           "git_mode": "100644",
-          "sha256": "6013f8516bb780f4855a15b1b53fd16a6f9cc9139f66b47422041e0408d9b6b6"
+          "sha256": "2f8e791df03dc331dec3174d03e3f3276ebbafb02ebb8f1cc63b3048cc449f80"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualState.sol",
@@ -5075,7 +5075,7 @@
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualTokensAndRamping.sol",
           "git_object": "c3369ba0c9d8c078082e78a2a4e1f9d8f5109527",
           "git_mode": "100644",
-          "sha256": "d218557a34c186e59dc935fd8ef5a8a8ac156697e26477562f78f231c863b676"
+          "sha256": "7289ea13a064da67c0cb8e8b87e4079161d5c14a52e156c8abefed8e9bdd4131"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/PublicInputOffsets.sol",
@@ -5099,13 +5099,13 @@
           "path": "scalable-dex/contracts/src/starkex/components/EscapeVerifier.sol",
           "git_object": "a9b5966ff9ba5423621b64d4e23e91e7e92e4817",
           "git_mode": "100644",
-          "sha256": "604a2e1b40232dd1acdcd97863bf4c13ed3395a134694a0817139185accaca0e"
+          "sha256": "d9398182820b575c62a34ed5d79931abf053f526a12a6e7cf86039309d5ea1da"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/components/Escapes.sol",
           "git_object": "bde3dc69e5b7c30a1098aad8a81b5b6b653422e5",
           "git_mode": "100644",
-          "sha256": "0ee20580792a68d0ccfbf229e043c8844ac8cb788c1fd430753267bf6eb07bf8"
+          "sha256": "47aeab2f249e4820285e4d77c85987f697c12d4ad362828a16e159c901d6c68e"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/components/OrderRegistry.sol",
@@ -5135,7 +5135,7 @@
           "path": "scalable-dex/contracts/src/starkex/interactions/FullWithdrawals.sol",
           "git_object": "536c198f22d7282329f7ddc8741a46a8cacb325d",
           "git_mode": "100644",
-          "sha256": "d4dfd8708d3ae278c2691e0279c273819366c69a28fcf7bfad4ae45ad5841497"
+          "sha256": "81953199c63dd734b82b16d92a800c215d9eaf23b5e5338a3042925653ba1c16"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/interactions/StarkExForcedActionState.sol",
@@ -5147,7 +5147,7 @@
           "path": "scalable-dex/contracts/src/starkex/interactions/UpdateState.sol",
           "git_object": "ec11a2e3adf33ca7db995ca9d891287920a07db3",
           "git_mode": "100644",
-          "sha256": "114d54ae04bd2e06b06c753d6ed3b129ed55ab2960850a874505adb274bb15c4"
+          "sha256": "57557deecddffe7ea50d02a2ce06dc6a38cc135974d070fdd8e33be2141a305c"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/interfaces/MStarkExForcedActionState.sol",
@@ -5165,7 +5165,7 @@
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/ForcedActions.sol",
           "git_object": "82e0d0cdadc5d9f4d3bdb52d522e8e1a62ba896b",
           "git_mode": "100644",
-          "sha256": "d1d2a76fe059bfb378c3caddf650ec97bf72413e88b10da605b40f99a3d93e6d"
+          "sha256": "68564200705773d751015636c7dbfe854d01c55b55cfd57de1600b0571b5af87"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/OnchainVaults.sol",
@@ -5177,13 +5177,13 @@
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/StarkExState.sol",
           "git_object": "7ae77f149ac110850471bdb81b7e9da734bbb81a",
           "git_mode": "100644",
-          "sha256": "010a810ea6683f6f7fb61bf341fa6d2f4e515a989cfd1957cc7432e36c478da8"
+          "sha256": "203cc87cec7e30ea553e6861834e1fc7e6d313687ebe10d6e6fd80007e1daa1a"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/TokensAndRamping.sol",
           "git_object": "d8e79e7efd8f039424a8a8aa20ad4c81a521de61",
           "git_mode": "100644",
-          "sha256": "d101390ef5d5150c7caaf04cfe7dbb071e0d4e497d86809fde7354be9425c591"
+          "sha256": "06117c5a934c83f68aa1abed011e3a322fa6f66ac56de83c40a9f0b389249d01"
         },
         {
           "path": "scalable-dex/contracts/src/tokens/ERC20/IERC20.sol",
@@ -5195,7 +5195,7 @@
           "path": "scalable-dex/contracts/src/tokens/ERC721/IERC721.sol",
           "git_object": "5551bead3c1218c5ac44c115e56b4095cc4145ce",
           "git_mode": "100644",
-          "sha256": "217c1715e2830da7cf43bfab401a6202f8a32d082b53970bd51d563efb2e8925"
+          "sha256": "f59ad83142129926c9f63d0493f7a3ff16763ba644ba3dea71dc086bf74f859c"
         },
         {
           "path": "scalable-dex/contracts/src/tokens/ERC721/IERC721Receiver.sol",
@@ -5207,19 +5207,19 @@
           "path": "scalable-dex/contracts/src/toplevel_subcontracts/AllVerifiers.sol",
           "git_object": "170ce0b82fa304281fc6a01776ef099a5251b1b4",
           "git_mode": "100644",
-          "sha256": "77c59046cd0cba42c12b116f1091062d826aa31bc44c53e36286bc6d1538a54c"
+          "sha256": "7f7e5b0a290f2890d9184a3039287a6d643fa599472be3497c77e5a9d082025b"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/Proxy.sol",
           "git_object": "ef8813abc6403689b7eed2675ab865a99ed61210",
           "git_mode": "100644",
-          "sha256": "e675af3727ef7ceec15e6c332d7ece80fb5d271115f9e6ee70d4a0ef38a1e488"
+          "sha256": "cd09fae59378bb8e3618e34b4cac3c99283f082854a0b1cae58b2c39d5e9c9fb"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/ProxyGovernance.sol",
           "git_object": "99e6c16e120726fe3e1edfa667703d23108280fc",
           "git_mode": "100644",
-          "sha256": "25a1049f5da536421ffee75c749e4fdec6f7e9ee1ed3de5523bf9b16836f93e5"
+          "sha256": "5850d35b0ec17d3f381b6f4dd17038d3a45985c316f0b2b121a160067542da1c"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/ProxyStorage.sol",
@@ -5231,13 +5231,13 @@
           "path": "scalable-dex/contracts/src/upgrade/StorageSlots.sol",
           "git_object": "c3a04a68fdbb87295767a15e42b596c9ed2b6b67",
           "git_mode": "100644",
-          "sha256": "f873cec56dffb8b509377c3589028a23f41108459d6a6c9616520c63c8a24e2b"
+          "sha256": "26f37074de49d69f3574eb5aafbaaf74ff05d7b9ff79991fd54072fefb6ea2c9"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/eic/ChangeVerifiersExternalInitializer.sol",
           "git_object": "afd76c0173b51b4c8a8820d67658f32bd088ac95",
           "git_mode": "100644",
-          "sha256": "80a9dc04ac974039e0fb4e4a906f3e3a18bfb29f20c94bc082a58c38411df06a"
+          "sha256": "e58db65c1f99a1d41d8c8d20e77bedf551e085942600c440a021dd8e3c74d9da"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/eic/ModifyConfigurationDelayExternalInitializer.sol",
@@ -5255,7 +5255,7 @@
           "path": "scalable-dex/contracts/src/upgrade/eic/ReplaceEscapeVerifierExternalInitializer.sol",
           "git_object": "153461233a16a7cbbf6bad5d31ebd86f7f391d70",
           "git_mode": "100644",
-          "sha256": "27d2e455e85a7b126af8d13f82990f97c489e9e69c60ae9f30148a3eba8b9e10"
+          "sha256": "8b01d9e0e067270232e9c0763cc1be7a61bce0030900365b2142602b4db7d43f"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/eic/UpdatePerpetualConfigExternalInitializer.sol",
@@ -5267,7 +5267,7 @@
           "path": "scalable-dex/contracts/src/upgrade/eic/V2toV3ChangesExternalInitializer.sol",
           "git_object": "cd3ed0ec04b68ba9256375a7d6eeb16404139307",
           "git_mode": "100644",
-          "sha256": "4cd8c9b6275915b06e658cd65a930d2f5afb4713cf53651b72e10732d1322c89"
+          "sha256": "d40502b7166aa66e434591a51e1e694bc8f5c0a4d8b93dfdcc6b2c43f6f2dff7"
         }
       ]
     },
@@ -5314,7 +5314,7 @@
           "path": "common-contracts/src/components/GovernanceStorage.sol",
           "git_object": "1235dab01e70315209e011f6775f1e3973da1f7b",
           "git_mode": "120000",
-          "sha256": "d0605787fef5865ec4c14f8f2b7b253a840623a3efdc082d55a4a809eaa8ff85",
+          "sha256": "934505e67f4eba1c043330c33ce776ffd4b537a991013b698b9d77664ebc46dc",
           "symlink_chain": [
             {
               "path": "common-contracts/src/components/GovernanceStorage.sol",
@@ -5346,7 +5346,7 @@
           "path": "common-contracts/src/interfaces/ContractInitializer.sol",
           "git_object": "e478895de2738d445a040980346899f0573cc074",
           "git_mode": "100644",
-          "sha256": "44f5c6da539eae7046200e91f9e0a2d45ed646a716858d62cebf4e24135e7fe5"
+          "sha256": "d733e8202c5984a71236e7a0d52a3db00be4dd8ca4c79f8bcfe228d0ea2238b0"
         },
         {
           "path": "common-contracts/src/interfaces/ExternalInitializer.sol",
@@ -5432,13 +5432,13 @@
           "path": "common-contracts/src/interfaces/ProxySupport.sol",
           "git_object": "6ac6cddc6ccbd8b32cf824bdf8b7df06aac25fa3",
           "git_mode": "100644",
-          "sha256": "c3f11c44326b4ce73ee58d0d8a98753ed0499530c65415ebcf23bc5846dd8afc"
+          "sha256": "fa7a21fe2c845b2b1b542ed7c3fcbf60ffdfe015189e6699aabeb958ec70bc4a"
         },
         {
           "path": "common-contracts/src/libraries/Common.sol",
           "git_object": "affd8cbb45e3a133d1be030fa91d8fa8efface6c",
           "git_mode": "120000",
-          "sha256": "84312490b3cdb342a9b2393b764d36a12d28c66519b2d7c4adb2b22c7f3f98d2",
+          "sha256": "a1a202a7c17bb5c034fb1f4625d3edd612943313e2a51671ed724d96baac34db",
           "symlink_chain": [
             {
               "path": "common-contracts/src/libraries/Common.sol",
@@ -5460,13 +5460,13 @@
           "path": "common-contracts/src/upgrade/CallProxy.sol",
           "git_object": "256c85aa20071c780c382d541adff9a04cc32e00",
           "git_mode": "100644",
-          "sha256": "691bc0920ab7a84a8b4a94f1bebb17a8284cc13b3c7447a5532374d84f352116"
+          "sha256": "9e2e5ea9a2ccc8e673292564ed793cb2cebd7707f1f5c6134e28d4bd6a507640"
         },
         {
           "path": "common-contracts/src/upgrade/Proxy.sol",
           "git_object": "f5aa81b073a625f88daa0f0d3e005dc86dec69e8",
           "git_mode": "120000",
-          "sha256": "fa8b4a9dbd07c2768684d10f3a085866040ac4e1eb7969819b897891dac916c2",
+          "sha256": "baa167f50871a8c8712876ae6c659371c2cc0440c0c190ba6e015630fbe43eb3",
           "symlink_chain": [
             {
               "path": "common-contracts/src/upgrade/Proxy.sol",
@@ -5482,7 +5482,7 @@
           "path": "common-contracts/src/upgrade/ProxyGovernance.sol",
           "git_object": "daee8bc046b2d7376be9dd11be94f5b5f8963e04",
           "git_mode": "120000",
-          "sha256": "03a37a1033dabce0fc2c7db2eb7106ff72df00f54a77bfb99abeb428e11a13e2",
+          "sha256": "90babd85485cb38db7d4737b0eeaf338a365986bcf71ca50d76a003bd6c4bab0",
           "symlink_chain": [
             {
               "path": "common-contracts/src/upgrade/ProxyGovernance.sol",
@@ -5514,7 +5514,7 @@
           "path": "common-contracts/src/upgrade/StorageSlots.sol",
           "git_object": "cecfff129315b0b025fbc2e57a98ff3339fa712b",
           "git_mode": "120000",
-          "sha256": "bbed2bb904220d3123e23543801e5ddd947e94675cd5012ca90a9a2f37681a0d",
+          "sha256": "1ab697d8a8a417af90e1819c306409eaff0dfb3fcb066aaffc2fcf46b8b5b004",
           "symlink_chain": [
             {
               "path": "common-contracts/src/upgrade/StorageSlots.sol",
@@ -5545,7 +5545,7 @@
           "path": "evm-verifier/solidity/contracts/FriLayer.sol",
           "git_object": "40f85639dd94264cb18d60a7c5162b5bf95dab4b",
           "git_mode": "100644",
-          "sha256": "1c755f6dc084af49d514b60c4344cc6f792d19eaef0eccfd56165090de8a39ad"
+          "sha256": "e71077d2d18380311b5d5e8df48abbfae7e1aa2d560fb7b985c3aa9855449d1f"
         },
         {
           "path": "evm-verifier/solidity/contracts/FriStatementContract.sol",
@@ -5557,19 +5557,19 @@
           "path": "evm-verifier/solidity/contracts/FriStatementVerifier.sol",
           "git_object": "e5d690a4288358858a8fcecb819003acb1329c68",
           "git_mode": "100644",
-          "sha256": "2ae88b201aaf09e0340b843c32697ded95bb1694584e6e593c7aa7d3a1725be5"
+          "sha256": "7476be5b368f4d6e7f91bfa2bbb3d8f2054a6a66fd8aa366dfaa159b2545f7fc"
         },
         {
           "path": "evm-verifier/solidity/contracts/FriTransform.sol",
           "git_object": "e71ea2ce6ff2af5a27e2184fe68ee55eacddacde",
           "git_mode": "100644",
-          "sha256": "b306cad441d0083b7d6d624a52726f712b75b6012900a118206b030e836318b4"
+          "sha256": "c75090ae9c883394e9d33a6cb2db5c5ded536b97a21228aa0704e80a9d2e46cf"
         },
         {
           "path": "evm-verifier/solidity/contracts/HornerEvaluator.sol",
           "git_object": "5f11d584fe21b6d5bd2bdf0031395cf0d7b29f73",
           "git_mode": "100644",
-          "sha256": "6dbfc66b693368508640da9720b6cb3c032883e17c0e3d0a050234c650d541ab"
+          "sha256": "cff9a28c265e935f92010fd81f94f6195c9ee3d8afe20c7fe63613d66e284246"
         },
         {
           "path": "evm-verifier/solidity/contracts/IMerkleVerifier.sol",
@@ -5593,7 +5593,7 @@
           "path": "evm-verifier/solidity/contracts/MerkleStatementVerifier.sol",
           "git_object": "f39fe15972733dde149c5a2db1a71c64ad57eecf",
           "git_mode": "100644",
-          "sha256": "f72e5b0b678b62f6ff98eb238cf5941e6f1c26d58f33e7b91e6d4139ff8aa1ad"
+          "sha256": "26c3a67e5968a0d9e2b0d9af0297a981508f54522843c706d842232cc3c37818"
         },
         {
           "path": "evm-verifier/solidity/contracts/MerkleVerifier.sol",
@@ -5605,7 +5605,7 @@
           "path": "evm-verifier/solidity/contracts/PrimeFieldElement0.sol",
           "git_object": "23962d98117f941b8d1b8cc04ed3f3d9404d191c",
           "git_mode": "100644",
-          "sha256": "ad370c58381b9daf8e243b496c415ed013858da9a34df36a4d84f4465c4992c3"
+          "sha256": "81e0b7f8069b737c0f9d0e309ca30aeb9d97d122ce165ae4548cd26f786da89d"
         },
         {
           "path": "evm-verifier/solidity/contracts/Prng.sol",
@@ -5617,13 +5617,13 @@
           "path": "evm-verifier/solidity/contracts/StarkVerifier.sol",
           "git_object": "07e9746d53415e5feeec351b9fc1959b48f34eb7",
           "git_mode": "100644",
-          "sha256": "788c41e4a7d2963d4abf07ed258b4f303a8e82e18e63ddf4f7f0e1f31a075a96"
+          "sha256": "7eb0146dd2425fb25d752f8ff79e90126ad67e3d550a2982082954c755ebbc90"
         },
         {
           "path": "evm-verifier/solidity/contracts/VerifierChannel.sol",
           "git_object": "1a2fdc7b54a49f37d89a8baba48f3f3ebf04ab6f",
           "git_mode": "100644",
-          "sha256": "93ea59ff9c05c727d5a2e642dd93649129e26b4970764c87e7400823d217ba67"
+          "sha256": "095d946884781a435eec1498316a0faf81151a980c74de35ade0fd04d00ed428"
         },
         {
           "path": "evm-verifier/solidity/contracts/components/FactRegistry.sol",
@@ -5675,13 +5675,13 @@
           "path": "evm-verifier/solidity/contracts/cpu/CpuVerifier.sol",
           "git_object": "0d3c5ad2c24c49caa10002fe647ad839a3777f17",
           "git_mode": "100644",
-          "sha256": "161d74a88354776aa80d4b158cf31e7563d27b511cf994471d3c6d88c238c300"
+          "sha256": "2cb78e53de013684868461e2a017c2ae7ffd2c2b6d530dd9c6d7949078e11fbc"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/MemoryPageFactRegistry.sol",
           "git_object": "f9a0a06f153298cadacaab9f405a977159d9e6e0",
           "git_mode": "100644",
-          "sha256": "c9f33c542495c5188395f57bd688e2aace161ec84e5010fb619dc2b7a5d05ddd"
+          "sha256": "00b1d84f472a3fc7e0a219564f5cb1a497446c9ac47f93cd195e55079fe5049a"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/PageInfo.sol",
@@ -5693,7 +5693,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuConstraintPoly.sol",
           "git_object": "afe7466d5faebd134f92f6c66fdbce813923e6fe",
           "git_mode": "100644",
-          "sha256": "fb3b4ec2e66c10c5a3b604096e18561f94dde5e47c8937286cfef7f22fc12cde"
+          "sha256": "e528661b2c9c560c1a9880fbf60c37bf5b3a6f68cd8127e910613adc4c1d1286"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuFrilessVerifier.sol",
@@ -5715,7 +5715,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuOods.sol",
           "git_object": "6c672cf3b05c01bd8b24070b34b9485cbad562f4",
           "git_mode": "100644",
-          "sha256": "0bb37050337f12f6ed2be5655685bc4a7206b927dda5038402f085f3bbdba85f"
+          "sha256": "eaf7ab2f28ce80431e79ef1a6469fda12b7e8686b7243154d9ad7364c1e636ed"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuPublicInputOffsets.sol",
@@ -5737,7 +5737,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuVerifier.sol",
           "git_object": "9634c0b2d319292ef9cdd5380f8f7efea95ae3d1",
           "git_mode": "120000",
-          "sha256": "161d74a88354776aa80d4b158cf31e7563d27b511cf994471d3c6d88c238c300",
+          "sha256": "2cb78e53de013684868461e2a017c2ae7ffd2c2b6d530dd9c6d7949078e11fbc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/CpuVerifier.sol",
@@ -5769,7 +5769,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/FriStatementVerifier.sol",
           "git_object": "0e03917563c22816bb87f6e710e1166e9b59d319",
           "git_mode": "120000",
-          "sha256": "2ae88b201aaf09e0340b843c32697ded95bb1694584e6e593c7aa7d3a1725be5",
+          "sha256": "7476be5b368f4d6e7f91bfa2bbb3d8f2054a6a66fd8aa366dfaa159b2545f7fc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/FriStatementVerifier.sol",
@@ -5785,7 +5785,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/LayoutSpecific.sol",
           "git_object": "35fb2c80cf9600de7e393d30d5ed17064390e0ac",
           "git_mode": "100644",
-          "sha256": "6d81c366222a3c1c9975f4a72508b5974d5566f4adfb5ef6a1b8abdafcb37d0e"
+          "sha256": "baefc2b675bf83f713c3bd314a02903e456478855c2cc5719306a4f98cd47a9a"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout0/MemoryAccessUtils.sol",
@@ -5819,7 +5819,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout0/StarkVerifier.sol",
           "git_object": "f218a31bec8222c5598f68e1b932c22e8cd7dc58",
           "git_mode": "120000",
-          "sha256": "788c41e4a7d2963d4abf07ed258b4f303a8e82e18e63ddf4f7f0e1f31a075a96",
+          "sha256": "7eb0146dd2425fb25d752f8ff79e90126ad67e3d550a2982082954c755ebbc90",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout0/StarkVerifier.sol",
@@ -5835,7 +5835,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuConstraintPoly.sol",
           "git_object": "a41b71f2d9410dae95b39fda6f4b94231edf72b6",
           "git_mode": "100644",
-          "sha256": "7f450b22ba682120967767a18a02eb2619b67fef342a103217b8ab597247ecf6"
+          "sha256": "a0799387f2b0a71b28d2ca70634d4da219536031f274879a86fd56b4dbefd31c"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuFrilessVerifier.sol",
@@ -5857,7 +5857,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuOods.sol",
           "git_object": "10ddae20309e100e3b5ad652a9496df713bc2e89",
           "git_mode": "100644",
-          "sha256": "f5f5249456671729e599a43db817dcf30bd80cb312470c73e935e4b0676eb029"
+          "sha256": "cc783b5b257be28ce10273f1d78dc1d8762bdc037ab8563515a0d56fda3a6895"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuPublicInputOffsets.sol",
@@ -5879,7 +5879,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuVerifier.sol",
           "git_object": "9634c0b2d319292ef9cdd5380f8f7efea95ae3d1",
           "git_mode": "120000",
-          "sha256": "161d74a88354776aa80d4b158cf31e7563d27b511cf994471d3c6d88c238c300",
+          "sha256": "2cb78e53de013684868461e2a017c2ae7ffd2c2b6d530dd9c6d7949078e11fbc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/CpuVerifier.sol",
@@ -5911,7 +5911,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/FriStatementVerifier.sol",
           "git_object": "0e03917563c22816bb87f6e710e1166e9b59d319",
           "git_mode": "120000",
-          "sha256": "2ae88b201aaf09e0340b843c32697ded95bb1694584e6e593c7aa7d3a1725be5",
+          "sha256": "7476be5b368f4d6e7f91bfa2bbb3d8f2054a6a66fd8aa366dfaa159b2545f7fc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/FriStatementVerifier.sol",
@@ -5927,7 +5927,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/LayoutSpecific.sol",
           "git_object": "35fb2c80cf9600de7e393d30d5ed17064390e0ac",
           "git_mode": "100644",
-          "sha256": "6d81c366222a3c1c9975f4a72508b5974d5566f4adfb5ef6a1b8abdafcb37d0e"
+          "sha256": "baefc2b675bf83f713c3bd314a02903e456478855c2cc5719306a4f98cd47a9a"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout1/MemoryAccessUtils.sol",
@@ -5961,7 +5961,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout1/StarkVerifier.sol",
           "git_object": "f218a31bec8222c5598f68e1b932c22e8cd7dc58",
           "git_mode": "120000",
-          "sha256": "788c41e4a7d2963d4abf07ed258b4f303a8e82e18e63ddf4f7f0e1f31a075a96",
+          "sha256": "7eb0146dd2425fb25d752f8ff79e90126ad67e3d550a2982082954c755ebbc90",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout1/StarkVerifier.sol",
@@ -5977,7 +5977,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuConstraintPoly.sol",
           "git_object": "ff8cee34e7abab79c8348a5ca608661e9b571de4",
           "git_mode": "100644",
-          "sha256": "c64ba1dadf3ad981e46d30e2da52217c1fe81606ecc5dd62d5892cb348e4ecb2"
+          "sha256": "e14750664eb95db0419c45a28b3f0b71c51dfef88b02327857a0903eeb2717c6"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuFrilessVerifier.sol",
@@ -5999,7 +5999,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuOods.sol",
           "git_object": "88362cd4bc7c5f76058052d73b6bafb25873973d",
           "git_mode": "100644",
-          "sha256": "bdab662cf4e8f40117363dcd4893c54bd57abb6e7c4942f8cd4a61c4605fb8a5"
+          "sha256": "59d6bae216482b1eb969e036d0cf1ae30c59324990c0fff0633b32ca888ef238"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuPublicInputOffsets.sol",
@@ -6021,7 +6021,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuVerifier.sol",
           "git_object": "9634c0b2d319292ef9cdd5380f8f7efea95ae3d1",
           "git_mode": "120000",
-          "sha256": "161d74a88354776aa80d4b158cf31e7563d27b511cf994471d3c6d88c238c300",
+          "sha256": "2cb78e53de013684868461e2a017c2ae7ffd2c2b6d530dd9c6d7949078e11fbc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout2/CpuVerifier.sol",
@@ -6053,7 +6053,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/FriStatementVerifier.sol",
           "git_object": "0e03917563c22816bb87f6e710e1166e9b59d319",
           "git_mode": "120000",
-          "sha256": "2ae88b201aaf09e0340b843c32697ded95bb1694584e6e593c7aa7d3a1725be5",
+          "sha256": "7476be5b368f4d6e7f91bfa2bbb3d8f2054a6a66fd8aa366dfaa159b2545f7fc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout2/FriStatementVerifier.sol",
@@ -6069,7 +6069,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/LayoutSpecific.sol",
           "git_object": "35fb2c80cf9600de7e393d30d5ed17064390e0ac",
           "git_mode": "100644",
-          "sha256": "6d81c366222a3c1c9975f4a72508b5974d5566f4adfb5ef6a1b8abdafcb37d0e"
+          "sha256": "baefc2b675bf83f713c3bd314a02903e456478855c2cc5719306a4f98cd47a9a"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout2/MemoryAccessUtils.sol",
@@ -6103,7 +6103,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout2/StarkVerifier.sol",
           "git_object": "f218a31bec8222c5598f68e1b932c22e8cd7dc58",
           "git_mode": "120000",
-          "sha256": "788c41e4a7d2963d4abf07ed258b4f303a8e82e18e63ddf4f7f0e1f31a075a96",
+          "sha256": "7eb0146dd2425fb25d752f8ff79e90126ad67e3d550a2982082954c755ebbc90",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout2/StarkVerifier.sol",
@@ -6119,7 +6119,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuConstraintPoly.sol",
           "git_object": "16e128e3f4daf26ed7397b71e2b5fc6816211852",
           "git_mode": "100644",
-          "sha256": "3ec2c20dd63292e71191ca7756567e05e66e67626e69a2ab6cca9231211146b0"
+          "sha256": "b238d869e79a86cd9bf826131395e7a1e16512b147fdb7c5df992aeecf37dc20"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuFrilessVerifier.sol",
@@ -6141,7 +6141,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuOods.sol",
           "git_object": "a4cfd615bd53ec0f83488cbcaeeea7388d913189",
           "git_mode": "100644",
-          "sha256": "56ecb6e2d0b3ad7d4747f5174a70b47f3a975184b7da366d922579a011bdbf5b"
+          "sha256": "efa4237a22e853b1f01d53853e7ad1c9f2ff4caa72e76a4da4134cef5509d795"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuPublicInputOffsets.sol",
@@ -6153,7 +6153,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuVerifier.sol",
           "git_object": "9634c0b2d319292ef9cdd5380f8f7efea95ae3d1",
           "git_mode": "120000",
-          "sha256": "161d74a88354776aa80d4b158cf31e7563d27b511cf994471d3c6d88c238c300",
+          "sha256": "2cb78e53de013684868461e2a017c2ae7ffd2c2b6d530dd9c6d7949078e11fbc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout3/CpuVerifier.sol",
@@ -6185,7 +6185,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/FriStatementVerifier.sol",
           "git_object": "0e03917563c22816bb87f6e710e1166e9b59d319",
           "git_mode": "120000",
-          "sha256": "2ae88b201aaf09e0340b843c32697ded95bb1694584e6e593c7aa7d3a1725be5",
+          "sha256": "7476be5b368f4d6e7f91bfa2bbb3d8f2054a6a66fd8aa366dfaa159b2545f7fc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout3/FriStatementVerifier.sol",
@@ -6201,7 +6201,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/LayoutSpecific.sol",
           "git_object": "e492231bf38c77aa34211d8963b46c9e56d25820",
           "git_mode": "100644",
-          "sha256": "25a5adcac3cbf7907a826154ced271b99af4d79d60ebb02be648d915a285a67f"
+          "sha256": "93e653d6fd3a370893d8b5b57d135ca9a91f0562771677f8ed51e73356a89622"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout3/MemoryAccessUtils.sol",
@@ -6235,7 +6235,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout3/StarkVerifier.sol",
           "git_object": "f218a31bec8222c5598f68e1b932c22e8cd7dc58",
           "git_mode": "120000",
-          "sha256": "788c41e4a7d2963d4abf07ed258b4f303a8e82e18e63ddf4f7f0e1f31a075a96",
+          "sha256": "7eb0146dd2425fb25d752f8ff79e90126ad67e3d550a2982082954c755ebbc90",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout3/StarkVerifier.sol",
@@ -6251,7 +6251,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout4/CpuConstraintPoly.sol",
           "git_object": "2f936d5cbaf5be64b6ea9bcd73b940772e596836",
           "git_mode": "100644",
-          "sha256": "44dac003245d47aab54989103191afa6cca068e7d9c90febfca1f901cb1af430"
+          "sha256": "8348e435d970c4918e58cfd32be0f7f0edb4d83ff16a14310c6748361342de73"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout4/CpuFrilessVerifier.sol",
@@ -6273,7 +6273,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout4/CpuOods.sol",
           "git_object": "1a512231aa963350182a590fafa2567733327fc3",
           "git_mode": "100644",
-          "sha256": "f40590c0ba2d850265d3d4fde5886d81a44a9f8be8c044fbfccac8db9dc8cc87"
+          "sha256": "645e2135b60e9a3cfdc083a5ba86cd27c56cdcc497f3bbdf7d02d0144290dd60"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout4/CpuPublicInputOffsets.sol",
@@ -6285,7 +6285,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout4/CpuVerifier.sol",
           "git_object": "9634c0b2d319292ef9cdd5380f8f7efea95ae3d1",
           "git_mode": "120000",
-          "sha256": "161d74a88354776aa80d4b158cf31e7563d27b511cf994471d3c6d88c238c300",
+          "sha256": "2cb78e53de013684868461e2a017c2ae7ffd2c2b6d530dd9c6d7949078e11fbc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout4/CpuVerifier.sol",
@@ -6317,7 +6317,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout4/FriStatementVerifier.sol",
           "git_object": "0e03917563c22816bb87f6e710e1166e9b59d319",
           "git_mode": "120000",
-          "sha256": "2ae88b201aaf09e0340b843c32697ded95bb1694584e6e593c7aa7d3a1725be5",
+          "sha256": "7476be5b368f4d6e7f91bfa2bbb3d8f2054a6a66fd8aa366dfaa159b2545f7fc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout4/FriStatementVerifier.sol",
@@ -6333,7 +6333,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout4/LayoutSpecific.sol",
           "git_object": "e492231bf38c77aa34211d8963b46c9e56d25820",
           "git_mode": "100644",
-          "sha256": "25a5adcac3cbf7907a826154ced271b99af4d79d60ebb02be648d915a285a67f"
+          "sha256": "93e653d6fd3a370893d8b5b57d135ca9a91f0562771677f8ed51e73356a89622"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout4/MemoryAccessUtils.sol",
@@ -6367,7 +6367,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout4/StarkVerifier.sol",
           "git_object": "f218a31bec8222c5598f68e1b932c22e8cd7dc58",
           "git_mode": "120000",
-          "sha256": "788c41e4a7d2963d4abf07ed258b4f303a8e82e18e63ddf4f7f0e1f31a075a96",
+          "sha256": "7eb0146dd2425fb25d752f8ff79e90126ad67e3d550a2982082954c755ebbc90",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout4/StarkVerifier.sol",
@@ -6383,7 +6383,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout5/CpuConstraintPoly.sol",
           "git_object": "79699dbbcba841dfee8a44d821f3a31f11eca518",
           "git_mode": "100644",
-          "sha256": "76173d341701e95f53f44a8e38709e5b81ec1398095e5ac377914d5a0b1f59da"
+          "sha256": "e56f86c5771af583e2d611add70caab55e3cc807037ee8a6d45e296f926d34d3"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout5/CpuFrilessVerifier.sol",
@@ -6405,7 +6405,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout5/CpuOods.sol",
           "git_object": "eae5077f0ec83479efae9566208e8dfaf668f3a0",
           "git_mode": "100644",
-          "sha256": "7214414c4a5593eed1f40e409d0efc6c369f61937b5f371e71cef0c8bf655888"
+          "sha256": "5a7b68ae4fda1be8428353074e2adb8c094a567eeb8f1c3328aa1b4a57a0e0b1"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout5/CpuPublicInputOffsets.sol",
@@ -6417,7 +6417,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout5/CpuVerifier.sol",
           "git_object": "9634c0b2d319292ef9cdd5380f8f7efea95ae3d1",
           "git_mode": "120000",
-          "sha256": "161d74a88354776aa80d4b158cf31e7563d27b511cf994471d3c6d88c238c300",
+          "sha256": "2cb78e53de013684868461e2a017c2ae7ffd2c2b6d530dd9c6d7949078e11fbc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout5/CpuVerifier.sol",
@@ -6449,7 +6449,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout5/FriStatementVerifier.sol",
           "git_object": "0e03917563c22816bb87f6e710e1166e9b59d319",
           "git_mode": "120000",
-          "sha256": "2ae88b201aaf09e0340b843c32697ded95bb1694584e6e593c7aa7d3a1725be5",
+          "sha256": "7476be5b368f4d6e7f91bfa2bbb3d8f2054a6a66fd8aa366dfaa159b2545f7fc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout5/FriStatementVerifier.sol",
@@ -6465,7 +6465,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout5/LayoutSpecific.sol",
           "git_object": "e492231bf38c77aa34211d8963b46c9e56d25820",
           "git_mode": "100644",
-          "sha256": "25a5adcac3cbf7907a826154ced271b99af4d79d60ebb02be648d915a285a67f"
+          "sha256": "93e653d6fd3a370893d8b5b57d135ca9a91f0562771677f8ed51e73356a89622"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout5/MemoryAccessUtils.sol",
@@ -6499,7 +6499,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout5/StarkVerifier.sol",
           "git_object": "f218a31bec8222c5598f68e1b932c22e8cd7dc58",
           "git_mode": "120000",
-          "sha256": "788c41e4a7d2963d4abf07ed258b4f303a8e82e18e63ddf4f7f0e1f31a075a96",
+          "sha256": "7eb0146dd2425fb25d752f8ff79e90126ad67e3d550a2982082954c755ebbc90",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout5/StarkVerifier.sol",
@@ -6515,7 +6515,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout6/CpuConstraintPoly.sol",
           "git_object": "b044fad6a133825aa5a0787f940f2645145d934b",
           "git_mode": "100644",
-          "sha256": "d042a3e6cdd27f484960f4e33e5a95e9fd4c147ddda915e1edad07886e20eb33"
+          "sha256": "24864d70fca5bd893ff653edc137abf731c49f9e6a36a259d92560b81a21deb0"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout6/CpuFrilessVerifier.sol",
@@ -6537,7 +6537,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout6/CpuOods.sol",
           "git_object": "caf20e704fd237ce4819cd9a6e8922a24924eae9",
           "git_mode": "100644",
-          "sha256": "cae9aa27290d00be0274ab1dd08565d6b5e2a11fcfed08c6b94f724051125182"
+          "sha256": "c2a954c57b0b3432901ff28f9bfec957826a35f138469d199d3a2fd59a5acce5"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout6/CpuPublicInputOffsets.sol",
@@ -6549,7 +6549,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout6/CpuVerifier.sol",
           "git_object": "9634c0b2d319292ef9cdd5380f8f7efea95ae3d1",
           "git_mode": "120000",
-          "sha256": "161d74a88354776aa80d4b158cf31e7563d27b511cf994471d3c6d88c238c300",
+          "sha256": "2cb78e53de013684868461e2a017c2ae7ffd2c2b6d530dd9c6d7949078e11fbc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout6/CpuVerifier.sol",
@@ -6581,7 +6581,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout6/FriStatementVerifier.sol",
           "git_object": "0e03917563c22816bb87f6e710e1166e9b59d319",
           "git_mode": "120000",
-          "sha256": "2ae88b201aaf09e0340b843c32697ded95bb1694584e6e593c7aa7d3a1725be5",
+          "sha256": "7476be5b368f4d6e7f91bfa2bbb3d8f2054a6a66fd8aa366dfaa159b2545f7fc",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout6/FriStatementVerifier.sol",
@@ -6597,7 +6597,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout6/LayoutSpecific.sol",
           "git_object": "e492231bf38c77aa34211d8963b46c9e56d25820",
           "git_mode": "100644",
-          "sha256": "25a5adcac3cbf7907a826154ced271b99af4d79d60ebb02be648d915a285a67f"
+          "sha256": "93e653d6fd3a370893d8b5b57d135ca9a91f0562771677f8ed51e73356a89622"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/layout6/MemoryAccessUtils.sol",
@@ -6631,7 +6631,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/layout6/StarkVerifier.sol",
           "git_object": "f218a31bec8222c5598f68e1b932c22e8cd7dc58",
           "git_mode": "120000",
-          "sha256": "788c41e4a7d2963d4abf07ed258b4f303a8e82e18e63ddf4f7f0e1f31a075a96",
+          "sha256": "7eb0146dd2425fb25d752f8ff79e90126ad67e3d550a2982082954c755ebbc90",
           "symlink_chain": [
             {
               "path": "evm-verifier/solidity/contracts/cpu/layout6/StarkVerifier.sol",
@@ -6647,37 +6647,37 @@
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/EcdsaPointsXColumn.sol",
           "git_object": "bedbfc1cc106f6000f1a5a22101030c875584080",
           "git_mode": "100644",
-          "sha256": "50d339943cd7276f3299f194385fe7600713b98add0717909c723519da8f3e2f"
+          "sha256": "69566011b64391a200c525c3695ffd499cc3bb4d67e907fb3063112f69ab88e5"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/EcdsaPointsYColumn.sol",
           "git_object": "61b6155d2296fbdcef69deeefd76312b17ede2e6",
           "git_mode": "100644",
-          "sha256": "23a93a5c5145ea90b5bdb58ae60b86fb837d14e8390027eb6ef20f4d754a7f2b"
+          "sha256": "1a9cc7f708feb3dc63ac8ad020189b2bc4a1839d866d255fa4a8d06e4749f523"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/PedersenHashPointsXColumn.sol",
           "git_object": "e3bfebc9540e0b304d4eed9f4c729b64665d4a8b",
           "git_mode": "100644",
-          "sha256": "536ba7d5b23df45996a7ab567454e0d08e49eabb1df3e70f27965a75857e9adf"
+          "sha256": "af4cbf4e3a803e4a65f21605d34a10dfcda2e40d1e1330d689a2d78fd72d3354"
         },
         {
           "path": "evm-verifier/solidity/contracts/cpu/periodic_columns/PedersenHashPointsYColumn.sol",
           "git_object": "97d873fe11a77358d0ee437aba8dea77c30848e8",
           "git_mode": "100644",
-          "sha256": "b5eb3bad886968200058025a230559b22e896be1c96261de6c79e9df95b868d5"
+          "sha256": "ae328a467d58a3724674f6c981c834f2c923e8fef18ddf5f681385c0a818ca8e"
         },
         {
           "path": "evm-verifier/solidity/contracts/gps/GpsOutputParser.sol",
           "git_object": "0c7fa4a6c4c3df1334ed07b376d3234b2c932c01",
           "git_mode": "100644",
-          "sha256": "2717c5396ecf9fbc44ea01804718a9a8e8fd3ee21cb9e11234b6523ac877d25f"
+          "sha256": "cb5f47a80b78654d9ace4e252811c27a397abcc81ab95add6907fd7f23f77995"
         },
         {
           "path": "evm-verifier/solidity/contracts/gps/GpsStatementVerifier.sol",
           "git_object": "9547bd6e9310804098a55d9dd047f18ed14d4114",
           "git_mode": "100644",
-          "sha256": "e075b42d67934edd0246b86003ce8cb680de226f59f220267d8b141aa168d1b1"
+          "sha256": "5e12574530926af05077319365f2e12b1c7c7cd93a5545958a827be5f4807dc3"
         },
         {
           "path": "evm-verifier/solidity/contracts/interfaces/IFactRegistry.sol",
@@ -6770,31 +6770,31 @@
           "path": "scalable-dex/contracts/src/components/AvailabilityVerifiers.sol",
           "git_object": "d86075ff2cb9adc22320bb14e4793129676cb4da",
           "git_mode": "100644",
-          "sha256": "2cbb13d1b9239ce01e0c7cf2c358da02dc0cfbf965915218dec9046b94769030"
+          "sha256": "f6351cab68e0a5562e8fbf0bb7df2fc05029569636ba43835fee409b5a20ab4e"
         },
         {
           "path": "scalable-dex/contracts/src/components/ECDSA.sol",
           "git_object": "8ccc253da59bbde1706ceaf129e912da4f738773",
           "git_mode": "100644",
-          "sha256": "cb6fc4bf176bdb7abc70f1ffdfcab9fdd569e3b550efbab56f632b78feaffe19"
+          "sha256": "c4068acedf89bb2cf1a188d6525011649fa2eaaebfebdf8b5ea778976e9ac7a0"
         },
         {
           "path": "scalable-dex/contracts/src/components/ERC1155Receiver.sol",
           "git_object": "cc8345c6c524968abebdf5dc282e7f8c14e6108f",
           "git_mode": "100644",
-          "sha256": "9f38b979d60d1be65f9ca3fdee1665ace71107a1f94046b76b343c2bae4baf98"
+          "sha256": "3bc1bec04583d76afc3f61b9a30df59bd7b8c68d635fb8da048d191f68ebda82"
         },
         {
           "path": "scalable-dex/contracts/src/components/ERC721Receiver.sol",
           "git_object": "22a6cbac8ed28efee7d78141342939fcef72bf49",
           "git_mode": "100644",
-          "sha256": "ef814a914d7b01977590f1bd5b0657aeb69cdb10427e1723447df15d54b94bfc"
+          "sha256": "1c8a24c3bf82af0e22d575a53cc13a7e606ad11ac38df3a7cf1aea4527aa8a98"
         },
         {
           "path": "scalable-dex/contracts/src/components/EcTableContract.sol",
           "git_object": "d5155404ac8f1d391d9d73e599a905708c04f0ad",
           "git_mode": "100644",
-          "sha256": "a8deb3b140df39fe250f6cca7b079e6c5eb62dd51ace51440180090c73aaf48e"
+          "sha256": "ab8a97bf154a681311962e80870f32a6a0a246f2441e2ea6342fd0c25f91d651"
         },
         {
           "path": "scalable-dex/contracts/src/components/FactRegistry.sol",
@@ -6824,7 +6824,7 @@
           "path": "scalable-dex/contracts/src/components/GovernanceStorage.sol",
           "git_object": "5c3d682823c85e440bcf5327b695ce556e3c0344",
           "git_mode": "100644",
-          "sha256": "d0605787fef5865ec4c14f8f2b7b253a840623a3efdc082d55a4a809eaa8ff85"
+          "sha256": "934505e67f4eba1c043330c33ce776ffd4b537a991013b698b9d77664ebc46dc"
         },
         {
           "path": "scalable-dex/contracts/src/components/GpsFactRegistryAdapter.sol",
@@ -6842,7 +6842,7 @@
           "path": "scalable-dex/contracts/src/components/MainGovernance.sol",
           "git_object": "9d73584127fa1d4fd867f3ffa619e92999250224",
           "git_mode": "100644",
-          "sha256": "f569b9625917558c181e802caa7e5f471ceeec1545dae75a17c13c4a37c8302d"
+          "sha256": "b2a4722c21517649dd888af471cf3561326e18af7e3277f2d9aa09f4be4489da"
         },
         {
           "path": "scalable-dex/contracts/src/components/MainStorage.sol",
@@ -6866,49 +6866,49 @@
           "path": "scalable-dex/contracts/src/components/Operator.sol",
           "git_object": "53708d0a6da56b113753294d2602cd4c8af733c9",
           "git_mode": "100644",
-          "sha256": "cd8d606756c642cec19bc2fe51ee8c81b911933493802608c802124bdad0ce96"
+          "sha256": "8d7b0c36c8875bfccdfbf1ad973a030bc346c17973a51f615fc1385c0538e4d3"
         },
         {
           "path": "scalable-dex/contracts/src/components/PedersenMerkleVerifier.sol",
           "git_object": "54c7408dedffb079511a1b20ae81a09c74f0ee20",
           "git_mode": "100644",
-          "sha256": "ed608323d4d631da971eda39c784730778213d6dfd743ddfa3f0867d9617a892"
+          "sha256": "34a625bc471d153a6dc27b34f5fc85ed27b21d8dace4b6e7d4611dce77fa8cdf"
         },
         {
           "path": "scalable-dex/contracts/src/components/StarkExOperator.sol",
           "git_object": "8df0e29e3541d54e0a2b3a7ad393f050a9b5756c",
           "git_mode": "100644",
-          "sha256": "85e01f43b92b2c13e602dd84ebf3593d1868fc98ec17962b311b40c0ce21851f"
+          "sha256": "2ee8231e102b6bf639c54d86648fe47858d210f800d2c33a5faa1632c3d0b13d"
         },
         {
           "path": "scalable-dex/contracts/src/components/TokenRegister.sol",
           "git_object": "bc2c937d3cf7d17ee7421f76b7e0b0933ad88081",
           "git_mode": "100644",
-          "sha256": "9978c80e2f6490c33d590dbc4fe734ef53c8c519e3b466aab33f47a798cd1aa5"
+          "sha256": "0b0d57a09c9459af667363f5d140b9a5c4a5f1df38d43594cce182ce828e1cba"
         },
         {
           "path": "scalable-dex/contracts/src/components/TokenTransfers.sol",
           "git_object": "0c55bfdb02839cfabab3b944bdd9eeba7eef24ad",
           "git_mode": "100644",
-          "sha256": "f08519c109de228ecbf11f75cc632c8e580f2a695df53026b64e8dc0c48ca7e2"
+          "sha256": "d8c0dc6ef2f58e6d76f183350cea2d72392517e125d8395d47550a9d97d575a1"
         },
         {
           "path": "scalable-dex/contracts/src/components/Users.sol",
           "git_object": "bc038a99227b7fcf5b86c779c2da287dd043086e",
           "git_mode": "100644",
-          "sha256": "49ff97b5ca031ae87539e4126ff5f7a6e93829a7f5fc9a505e4ecd7a31bd1918"
+          "sha256": "fcbe58613076298f480bc6d31471a32c3cbd8c1663009ddb19e634f4dac1dccb"
         },
         {
           "path": "scalable-dex/contracts/src/components/UsersV2.sol",
           "git_object": "66228edce94a571040014ee10d4f75cd1c7083bb",
           "git_mode": "100644",
-          "sha256": "9d0cd6626d20ab1621eec92661c266bf25ca6c037bce32ac8787100e402f3d0d"
+          "sha256": "9d32de1a69d6ab99bde5eaaaa0f8dacfbe65b008ffe5ee546bc49eb3a39e8f2d"
         },
         {
           "path": "scalable-dex/contracts/src/components/Verifiers.sol",
           "git_object": "c05ba0629874e008e2c1e8f15c68cfeec63fb285",
           "git_mode": "100644",
-          "sha256": "585fdac2d120c52947d8ba35a0410286b3c2656e24957f5448823229f83399e9"
+          "sha256": "8bb194284143dba854dbbb0a81414447026ea8f91978656fd26e433dff2d7293"
         },
         {
           "path": "scalable-dex/contracts/src/components/VerifyFactChain.sol",
@@ -6920,7 +6920,7 @@
           "path": "scalable-dex/contracts/src/cpu/MemoryPageFactRegistry.sol",
           "git_object": "f9a0a06f153298cadacaab9f405a977159d9e6e0",
           "git_mode": "100644",
-          "sha256": "c9f33c542495c5188395f57bd688e2aace161ec84e5010fb619dc2b7a5d05ddd"
+          "sha256": "00b1d84f472a3fc7e0a219564f5cb1a497446c9ac47f93cd195e55079fe5049a"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/AcceptModifications.sol",
@@ -6938,7 +6938,7 @@
           "path": "scalable-dex/contracts/src/interactions/Deposits.sol",
           "git_object": "9e18a27c86e0ce18e08a98bbe611b3760ce39ed4",
           "git_mode": "100644",
-          "sha256": "947d2f61ad706bf092cb86b754225ef6e3e5fa7d8cc2f68a2eb0f27dc4f02a3c"
+          "sha256": "9802a91b382fea5503b7d641d5f43bb1dc7a511ae625b364ba8079b8697fdb35"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/StateRoot.sol",
@@ -6950,7 +6950,7 @@
           "path": "scalable-dex/contracts/src/interactions/TokenAssetData.sol",
           "git_object": "34cd1315aebea4cebdc8485a4aee8b116b34250f",
           "git_mode": "100644",
-          "sha256": "27fdfd4695c82a7350299cd0c686971a5f25a9f39b0210e9b30ee0a8a4a8420a"
+          "sha256": "88ed8eaf3b9dd9b0842bc7225391f512d46ee9bae57802ee8cf9b67c934bfbb3"
         },
         {
           "path": "scalable-dex/contracts/src/interactions/TokenQuantization.sol",
@@ -6962,7 +6962,7 @@
           "path": "scalable-dex/contracts/src/interactions/Withdrawals.sol",
           "git_object": "6794d68ade84ff003b8274638ed8b6a538dcf6d3",
           "git_mode": "100644",
-          "sha256": "37494fa80131e21ad47762fd93fb68eaebeefcc5f597c711ea6db4701401613d"
+          "sha256": "cef6b362cb2c1ec018dcd578fd3300e6c40f20c5b6c6eff732532b67a6769af5"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/BlockDirectCall.sol",
@@ -6974,7 +6974,7 @@
           "path": "scalable-dex/contracts/src/interfaces/ContractInitializer.sol",
           "git_object": "e478895de2738d445a040980346899f0573cc074",
           "git_mode": "100644",
-          "sha256": "44f5c6da539eae7046200e91f9e0a2d45ed646a716858d62cebf4e24135e7fe5"
+          "sha256": "d733e8202c5984a71236e7a0d52a3db00be4dd8ca4c79f8bcfe228d0ea2238b0"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/ExternalInitializer.sol",
@@ -7028,7 +7028,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MAcceptModifications.sol",
           "git_object": "1b354e5819516d0277cce02cc346d0c82d8624e4",
           "git_mode": "100644",
-          "sha256": "7dff6eb861580d878a4bcee010152deff321055d5e2df6b32b4156b2329bf788"
+          "sha256": "7b59ff72ef34fbcdb803702a7c53bd585226265af8a9a0a9e86a0f88b3d29375"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/MApprovalChain.sol",
@@ -7040,7 +7040,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MDeposits.sol",
           "git_object": "4c5f0b9f8030c9cac4af31ee235747bf6520e78c",
           "git_mode": "100644",
-          "sha256": "c5a9a90591e4e476ab2a3ce507bf4304af1b12785ebf4db14d66ea2704b0dff7"
+          "sha256": "eaf938a110de6c7c6a702f17709301b4f5faf797ab51adc9c725a7bef7aa829a"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/MFreezable.sol",
@@ -7076,7 +7076,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MTokenAssetData.sol",
           "git_object": "02aee234c2e89be91ca740128e8568bc392f82a7",
           "git_mode": "100644",
-          "sha256": "50df8aec9d54d47ac86b8c259802a47ee743b3b23c03cce141bd3f634a06b481"
+          "sha256": "a016656fd10080dd0fa1fc4667fe0e534d0a7037a099b54341ecfaa894739bf8"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/MTokenQuantization.sol",
@@ -7094,7 +7094,7 @@
           "path": "scalable-dex/contracts/src/interfaces/MUsersV2.sol",
           "git_object": "1a5ef7800482690deb4379c95b263f9459ecd776",
           "git_mode": "100644",
-          "sha256": "8fda46848e62f617c25dfb838f04b12a2d2661c6ba29df71b234fcb9fa1bce68"
+          "sha256": "1da51990c8d1836f09a4a55b5486cdd0d1b79c8a70707221fb07b05eac5768a6"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/MainDispatcher.sol",
@@ -7106,13 +7106,13 @@
           "path": "scalable-dex/contracts/src/interfaces/MainDispatcherBase.sol",
           "git_object": "22e9ef76a6e6d709a6083ea0d02f4c17782b09f8",
           "git_mode": "100644",
-          "sha256": "283768d66b9053eddcf1b162eb99baca2bd841e1ab11ce96b1038eb367caa370"
+          "sha256": "6e575595775c06141b51a8761635594d0cdd3f70a7fbb7fdf2d622f5935d76e3"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/ProxySupport.sol",
           "git_object": "6ac6cddc6ccbd8b32cf824bdf8b7df06aac25fa3",
           "git_mode": "100644",
-          "sha256": "c3f11c44326b4ce73ee58d0d8a98753ed0499530c65415ebcf23bc5846dd8afc"
+          "sha256": "fa7a21fe2c845b2b1b542ed7c3fcbf60ffdfe015189e6699aabeb958ec70bc4a"
         },
         {
           "path": "scalable-dex/contracts/src/interfaces/SubContractor.sol",
@@ -7124,7 +7124,7 @@
           "path": "scalable-dex/contracts/src/libraries/Common.sol",
           "git_object": "af686c148a2e38192d5b4c0f10a433602797f8ca",
           "git_mode": "100644",
-          "sha256": "84312490b3cdb342a9b2393b764d36a12d28c66519b2d7c4adb2b22c7f3f98d2"
+          "sha256": "a1a202a7c17bb5c034fb1f4625d3edd612943313e2a51671ed724d96baac34db"
         },
         {
           "path": "scalable-dex/contracts/src/libraries/LibConstants.sol",
@@ -7166,19 +7166,19 @@
           "path": "scalable-dex/contracts/src/perpetual/components/Configuration.sol",
           "git_object": "1f5694b2984ba91ca37a2c1bb0f50598531bc2c1",
           "git_mode": "100644",
-          "sha256": "65f39f3c6b567c328d2fccf51d21d685b65bebd947fc92c5ea9511ec7928e8fd"
+          "sha256": "13137947af6fcd2563bd4bc2435891f52d21e6fa3f543808f421b98b197421aa"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualEscapeVerifier.sol",
           "git_object": "158650596d8fbc0d4db1cb611f022ecf15a8f168",
           "git_mode": "100644",
-          "sha256": "aa88127a44a433cad6da6c4d2945b1727c736fe90342a8a8e9b2d4754c8548ff"
+          "sha256": "4d8281729f428f7fb9c586509163fc5efa63bdc9cdd52cf45183a3abded666bb"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualEscapes.sol",
           "git_object": "ae67046395f590e755875b04bb17f0afbf4bfb8d",
           "git_mode": "100644",
-          "sha256": "4f9acb7ec5cab96009ab57e3fe73396c4df06a4b9df20a46e988599dcb570187"
+          "sha256": "fdf5b36d3cc11068fa231530ef523303029c4d0e62eee1afab8a4ed261122c27"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualStorage.sol",
@@ -7190,19 +7190,19 @@
           "path": "scalable-dex/contracts/src/perpetual/components/PerpetualTokenRegister.sol",
           "git_object": "8d05a7633f857b467042acb0c14c65745687ffa7",
           "git_mode": "100644",
-          "sha256": "e6e8412652dd173d00ecc8d189415250795a3a69abeeb5ec943e12a49cd8a17f"
+          "sha256": "067b3e54bd190b69a7cee74cab32ef723d700dcc3a413b88c2052f5fc111a805"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/components/UpdatePerpetualState.sol",
           "git_object": "73ad25d0af76639a60106eeb6a7fb8d314d75062",
           "git_mode": "100644",
-          "sha256": "13cda451f367597d58e027a4d11e64abacb10d8ff4e40c4b7b037a78678c81ad"
+          "sha256": "7c783591af9a46d8e7a78d08ce764607d4b9094635a8b28007b6c4aba8bc000b"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/interactions/ForcedTradeActionState.sol",
           "git_object": "205f7a86650034ddaa5f5954de17ec6ccfc3949b",
           "git_mode": "100644",
-          "sha256": "8ef4b6717fd33dd973d372f2eb4a4365d97c8f6805ffaf89f14d408e906ff3c9"
+          "sha256": "9516936a7f80181974595d8d47b8553a59a20886ea0c585e221ea89dc5ec4860"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/interactions/ForcedTrades.sol",
@@ -7232,13 +7232,13 @@
           "path": "scalable-dex/contracts/src/perpetual/interfaces/MForcedWithdrawalActionState.sol",
           "git_object": "158800eff53ea2623d7a01723d9be4820a61f3a7",
           "git_mode": "100644",
-          "sha256": "90ac5f4b3bccb43446f0830eba3b3e0d41a53c8b29b71b60d05f0d9e2dd8a63c"
+          "sha256": "8a8f697ceff3eaccdfe9e45a3931399294af3c25744a8de9334eb09ef40ecdfc"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualForcedActions.sol",
           "git_object": "fc19d352e0a02085ce5705396017727d70173204",
           "git_mode": "100644",
-          "sha256": "e6f989b6b56ff955051c18bfb2b8c3dfa7b86a593f310825f225814b739a59f5"
+          "sha256": "fa1004273ba48e4a2a9c0321a2c736f292bda2bfc05c78e2bc6775f479f5f94c"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualState.sol",
@@ -7250,13 +7250,13 @@
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualTokensAndRamping.sol",
           "git_object": "acae37278065745da77b7f7c775026da86a1c995",
           "git_mode": "100644",
-          "sha256": "cf302130202c0ba11cacc25244e60da4a8cbc6ab7dd8d3ae7e56f9cd2590d064"
+          "sha256": "f703614b8aa2a72eb3d75be52d6c53159b09019bf1a1114b12a005aa3c48e2aa"
         },
         {
           "path": "scalable-dex/contracts/src/perpetual/toplevel_subcontracts/PerpetualTokensAndRampingV2.sol",
           "git_object": "e99e25f1bf3c2e9f654106a61b8755ea19fc5b21",
           "git_mode": "100644",
-          "sha256": "29164f8376969bb6d8b46c0eb051728b99b511073b7c233ba3aa0b8a2fef9436"
+          "sha256": "8e8b92925c926aae11a41ece863475edf1ca6360d51bfbd32fb5ee27d0ef8e11"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/PublicInputOffsets.sol",
@@ -7280,13 +7280,13 @@
           "path": "scalable-dex/contracts/src/starkex/components/EscapeVerifier.sol",
           "git_object": "7fd9bd0500db929a5d5f13501d475f0126492bdc",
           "git_mode": "100644",
-          "sha256": "4f2ae12bccff6a7ab451054a146643928a9ae2b0db16792e885932ad672d9c59"
+          "sha256": "12f755bcebbf6ae656f1f8a6ffb8fff96d07e8c45234285923e87ebc13903a2c"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/components/Escapes.sol",
           "git_object": "6d907d332f47727bd3513f15ad6a5b1fac8cd1e2",
           "git_mode": "100644",
-          "sha256": "e0efcb7845b6dea9f6c70e355e08c57b45f6a78e8202ae1b146f3c40a806ff7a"
+          "sha256": "aff4dba7bc716b35634926862d714af22a203ddb2e04b413f84880cb0e8c3eb1"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/components/OrderRegistry.sol",
@@ -7316,7 +7316,7 @@
           "path": "scalable-dex/contracts/src/starkex/interactions/FullWithdrawals.sol",
           "git_object": "c48edf1c5caacb1326d4a0d2277b8aadfd7b40cf",
           "git_mode": "100644",
-          "sha256": "9d8b69bfa2613ff2e8023803c044ff0cab04b2dbdaf50904368dda0ff2a743ad"
+          "sha256": "01a5bc82f15c37b73d0d61dc9b9d8297ec2864a6af18481a8670d9b282600166"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/interactions/StarkExForcedActionState.sol",
@@ -7328,7 +7328,7 @@
           "path": "scalable-dex/contracts/src/starkex/interactions/UpdateState.sol",
           "git_object": "181b783aed1c37140d978900cfb4374643004d28",
           "git_mode": "100644",
-          "sha256": "c83e142ea403e1acd33a09dbcaaa660c100bf6e292d562aa3822a6f76691214b"
+          "sha256": "75e5a40a7c046b36e68db79b5057ab6c6d6d91c14bc275fce7a20c8f774d7d8f"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/interfaces/MStarkExForcedActionState.sol",
@@ -7346,7 +7346,7 @@
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/ForcedActions.sol",
           "git_object": "45f7392e2d8b59fe824625bf9a095b5c5dc940d5",
           "git_mode": "100644",
-          "sha256": "126acf8735ba1b76601da6bb994e0862e8bd109af7fbe55622e81fb4da1ec162"
+          "sha256": "3aa893975ffcf73eba992db066a761986be42e01afae5579f97b3e2926925333"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/OnchainVaults.sol",
@@ -7358,7 +7358,7 @@
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/ProxyUtils.sol",
           "git_object": "f9de806b5ee629ecbac0f8a079561e5a581dfc2f",
           "git_mode": "100644",
-          "sha256": "75c36d655e688e578d80398ca309a817b886f4f9bddca83f00e7012c9486ac11"
+          "sha256": "47ef328a0c46b3619aa234204a599d0441e28bca7e3f9f886fb0455a70b2983b"
         },
         {
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/StarkExState.sol",
@@ -7370,25 +7370,25 @@
           "path": "scalable-dex/contracts/src/starkex/toplevel_subcontracts/TokensAndRamping.sol",
           "git_object": "8ca4406c2cf1e7c2b5cfb2158f8e9229e78205ca",
           "git_mode": "100644",
-          "sha256": "467b27c79002f22f464959f2cc15becc546761d83c935a5e2ee202d3a1dba527"
+          "sha256": "c019d37dcfab04683bba3f2f74d3e6870253fdd67ce999d31f399c7e12bc9440"
         },
         {
           "path": "scalable-dex/contracts/src/third_party/EllipticCurve.sol",
           "git_object": "2fca994f2bceb4df06050669a8ac11dc0c88d0ed",
           "git_mode": "100644",
-          "sha256": "b1a43fd9a0c50dccc57f4ad1ac45289fc2f427d1aeb494be31e8eec714030d00"
+          "sha256": "ec0bd17633fc21c07b276d21f0dc254a2aa3c7ab4d9c435ccc473d35e97e52a9"
         },
         {
           "path": "scalable-dex/contracts/src/tokens/ERC1155/IERC1155.sol",
           "git_object": "4ebff30ccd3759277d7f172605524fafa3b98594",
           "git_mode": "100644",
-          "sha256": "4700750b8a2807d518da2c14fc3b2ef5aac03130c88df2e8421733fe203eeeee"
+          "sha256": "fff524550872eaa30fe91eeae84006dc1539aef75d9f6f97ecf2267c75ceac48"
         },
         {
           "path": "scalable-dex/contracts/src/tokens/ERC1155/IERC1155Receiver.sol",
           "git_object": "e0544e6e356cfc4dcdc2196af358ee625a1be868",
           "git_mode": "100644",
-          "sha256": "7c4f2d7584b85859c3a2a50e0552cf4da2dc7fee763a3f9a717e204cbe2ccb24"
+          "sha256": "fccacf7e1305c1f5571accc77769c6d9f02c11cbae5a86096a9b7976f08ae2eb"
         },
         {
           "path": "scalable-dex/contracts/src/tokens/ERC20/IERC20.sol",
@@ -7400,7 +7400,7 @@
           "path": "scalable-dex/contracts/src/tokens/ERC721/IERC721.sol",
           "git_object": "f7fbfcef6beda03aa28c946bbd782655ab25b037",
           "git_mode": "100644",
-          "sha256": "d0eede634fc1a94086974ab640143be004a2d84ef8a7056621420df68eb0d62b"
+          "sha256": "991b5801f5cabc70da63d1251402532fdaf87da54cd3af37c09a7058d1018dfb"
         },
         {
           "path": "scalable-dex/contracts/src/tokens/ERC721/IERC721Receiver.sol",
@@ -7412,19 +7412,19 @@
           "path": "scalable-dex/contracts/src/toplevel_subcontracts/AllVerifiers.sol",
           "git_object": "c331ba2dd486f58f83c7d3d8ca2f246fa8d0e841",
           "git_mode": "100644",
-          "sha256": "936e532fdfa87d8b26bfe872860075f3a62506dcd827102019efa38d5e2a3ed3"
+          "sha256": "8ad80b683e56d6f2b0c742fa1aed89449182db7087012516889ff142ae5f1f32"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/Proxy.sol",
           "git_object": "05e84dc27df6709c69ae0b3db31c21c76f2be14f",
           "git_mode": "100644",
-          "sha256": "fa8b4a9dbd07c2768684d10f3a085866040ac4e1eb7969819b897891dac916c2"
+          "sha256": "baa167f50871a8c8712876ae6c659371c2cc0440c0c190ba6e015630fbe43eb3"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/ProxyGovernance.sol",
           "git_object": "e31512a1d7fa5f5e36bd2d117d1e118438bb59d1",
           "git_mode": "100644",
-          "sha256": "03a37a1033dabce0fc2c7db2eb7106ff72df00f54a77bfb99abeb428e11a13e2"
+          "sha256": "90babd85485cb38db7d4737b0eeaf338a365986bcf71ca50d76a003bd6c4bab0"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/ProxyStorage.sol",
@@ -7436,13 +7436,13 @@
           "path": "scalable-dex/contracts/src/upgrade/StorageSlots.sol",
           "git_object": "8002760a7f77e451215f902ba70edd9386acf662",
           "git_mode": "100644",
-          "sha256": "bbed2bb904220d3123e23543801e5ddd947e94675cd5012ca90a9a2f37681a0d"
+          "sha256": "1ab697d8a8a417af90e1819c306409eaff0dfb3fcb066aaffc2fcf46b8b5b004"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/eic/ChangeVerifiersExternalInitializer.sol",
           "git_object": "f51ad813e3fad6620991eff2cba27b7f897306a2",
           "git_mode": "100644",
-          "sha256": "76f61b2dad7121d2b95c2f9dd071f1d5fdc66b938ce467777fb7bb6d914fbd6e"
+          "sha256": "e9b9a89fe949ece66b24e58304f2cbc0209aa3b8fe25613d10b22c8d1bbc8b39"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/eic/ChangeVerifiersZeroTimelockExternalInitializer.sol",
@@ -7466,7 +7466,7 @@
           "path": "scalable-dex/contracts/src/upgrade/eic/ReplaceEscapeVerifierExternalInitializer.sol",
           "git_object": "5fbea8024a503a41d7d1a0d7cd8f536da7050004",
           "git_mode": "100644",
-          "sha256": "f7c025e4c112ee4ea054781a8f50bb5e57970f864e1f8d86c1eaacbb5cfbe9ad"
+          "sha256": "1c0f05a733a18ef4ec58053b98b94a22c16d716a15e57f304119d5696f5b3090"
         },
         {
           "path": "scalable-dex/contracts/src/upgrade/eic/UpdatePerpetualConfigExternalInitializer.sol",
@@ -7478,7 +7478,7 @@
           "path": "scalable-dex/contracts/src/upgrade/eic/V3toV45ChangesExternalInitializer.sol",
           "git_object": "ec8e567af12a5e9e3c1690abedb0490934af3c00",
           "git_mode": "100644",
-          "sha256": "f3bca40053eb19ffed1146e2fb5e253c1f89dfa04f815442de614baeabe7c73e"
+          "sha256": "043c09479f4380331e931dbbde34a3a1574eed2f3f614b88fec9b56ab1aa9736"
         }
       ]
     },
@@ -7553,7 +7553,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/CpuVerifier.sol",
           "git_object": "ce4b37a10d799debb91f91da2c209ea0b674955c",
           "git_mode": "100644",
-          "sha256": "003226170b4ed06a402d24aa1d43825dd3463fe59e800c73a436a89c748fd806"
+          "sha256": "d86f98a04e96e81850c008e36a323ddc8705757d9b1b2c8343e012b8c7311c0e"
         }
       ]
     },
@@ -7568,7 +7568,7 @@
           "path": "evm-verifier/solidity/contracts/cpu/MemoryPageFactRegistry.sol",
           "git_object": "1b8edd1ef8fb7ba3c07b11120f7d3dc1177e5c3f",
           "git_mode": "100644",
-          "sha256": "33c3cb0addb40ad8509a98a6ba30d5f10aaf7256e59823fe0f003a308ee6c301"
+          "sha256": "cb102d1261ab9ed47dec0742aa762fce6a5f4b3a582224d49ec99b66810a3cca"
         }
       ]
     },
@@ -7613,7 +7613,7 @@
           "path": "evm-verifier/solidity/contracts/gps/GpsOutputParser.sol",
           "git_object": "e97d3a16a4454cf943572a808e8669b4743439c6",
           "git_mode": "100644",
-          "sha256": "8b12f6f503404d3e5ee3cce6f2f70d6a22a5d2cf035edf2cb175c59c8da8b7a0"
+          "sha256": "b5758ef89b46e7511b2f6e52251b04954760846ac938b3b15de7c8862d2397b1"
         }
       ]
     },
@@ -7628,7 +7628,7 @@
           "path": "evm-verifier/solidity/contracts/gps/GpsStatementVerifier.sol",
           "git_object": "588b00c8f5c2bb1088c46d721218b1858f128bd6",
           "git_mode": "100644",
-          "sha256": "72713346c8f30fae31f904592c8be13515907b282fe3faa21fcbbd7a505ab269"
+          "sha256": "1d195c8879a5383792e6f0b9ef9de7f719fcb4c6ee622fbf3d1784f0acb17a07"
         }
       ]
     },
@@ -7643,7 +7643,7 @@
           "path": "workspace/apps/staking/solidity/MintManager.sol",
           "git_object": "e367ccb94d751ee061c78be5f4370a3b71c25755",
           "git_mode": "100644",
-          "sha256": "e8b1571728a2e0ec0e2980743b8ca976e014f004a5a35f14110a5928a7f081fd"
+          "sha256": "ec7b567865393705c4707913b1b1f86dea1d0ec2bcc923823de0c658e9b1d2a9"
         }
       ]
     },
@@ -7664,19 +7664,19 @@
           "path": "workspace/apps/staking/L1/starkware/solidity/stake/MintManager.sol",
           "git_object": "7e0d5d4de604f40a2cf3538fd15967ad460942e7",
           "git_mode": "100644",
-          "sha256": "6ea4045adc7395eafadeedc4dc1ad5967551186a51a1bc1dc58245f683b6227c"
+          "sha256": "2530afd8c56a1d652b32b06ee6380da93e29f523be675faffdc0fd78ed6f129b"
         },
         {
           "path": "workspace/apps/staking/L1/starkware/solidity/stake/PeriodMintLimit.sol",
           "git_object": "edab0bc453e2ce73f382fb7caad0714f0f35dea2",
           "git_mode": "100644",
-          "sha256": "f6cf41c47bc8ff595fd2fba1238f9b5e7b85100f1ad42a432b7142cc82b0309c"
+          "sha256": "40b77b582c310c278ddc2a747a8218710467dc83edcd5ea3306c4d8806c219e0"
         },
         {
           "path": "workspace/apps/staking/L1/starkware/solidity/stake/RewardSupplier.sol",
           "git_object": "2e9c77c790a206c2114b68afe66aefa1caf0a59d",
           "git_mode": "100644",
-          "sha256": "7b71d69eb87c812ced6797f1767199f01b1aeb932c4aa792c974736552af0000"
+          "sha256": "bc9e6b80548aa27a0ee994a0ba6d4af914bb115106990c736d18b8b6aa7b16cf"
         },
         {
           "path": "workspace/apps/staking/L1/starkware/solidity/stake/RewardSupplierExternalInterfaces.sol",
@@ -7703,7 +7703,7 @@
           "path": "workspace/apps/staking/solidity/stake/MintManager.sol",
           "git_object": "17607eda0798e15d596abe9c89a67b4e435966a0",
           "git_mode": "100644",
-          "sha256": "3cd10816598b471ba30e0d605ab57e9dd1380b91fc5b1668a176c6e150af181e"
+          "sha256": "1e2f0306e8d98b8a7efeb6c5994d40fd31b9d6b2aec7067a79973ba19420bdef"
         }
       ]
     }

@@ -9,15 +9,12 @@ import "solidity-bytes-utils-8/contracts/BytesLib.sol";
 import "../../contracts/governance/interfaces/IValidators.sol";
 
 import "../../contracts/common/CalledByVm.sol";
-
 import "../../contracts/common/FixidityLib.sol";
 import "../../contracts/common/Initializable.sol";
-
 import "../../contracts/common/interfaces/ICeloVersionedContract.sol";
 import "../../contracts/common/libraries/ReentrancyGuard.sol";
 import "../common/PrecompilesOverride.sol";
 import "../common/UsingRegistry.sol";
-
 import "../common/interfaces/IStableToken.sol";
 import "../common/linkedlists/AddressLinkedList.sol";
 
@@ -1188,9 +1185,8 @@ contract Validators is
         // Both the validator and the group must maintain the minimum locked gold balance in order to
         // receive epoch payments.
         if (meetsAccountLockedGoldRequirements(account) && meetsAccountLockedGoldRequirements(group)) {
-            FixidityLib.Fraction memory totalPayment = FixidityLib.newFixed(maxPayment).multiply(
-                validators[account].score
-            ).multiply(groups[group].slashInfo.multiplier);
+            FixidityLib.Fraction memory totalPayment = FixidityLib.newFixed(maxPayment)
+                .multiply(validators[account].score).multiply(groups[group].slashInfo.multiplier);
             uint256 groupPayment = totalPayment.multiply(groups[group].commission).fromFixed();
             FixidityLib.Fraction memory remainingPayment =
                 FixidityLib.newFixed(totalPayment.fromFixed().sub(groupPayment));

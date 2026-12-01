@@ -33,15 +33,19 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
         11559732032986387107991004021392285783925812861821192530917403151452391805634;
     uint256 private constant G2_SRS_0_X_1 =
         10857046999023057135944570762232829481370756359578518086990519993285655852781;
-    uint256 private constant G2_SRS_0_Y_0 = 4082367875863433681332203403145435568316851327593401208105741076214120093531;
-    uint256 private constant G2_SRS_0_Y_1 = 8495653923123431417604973247489272438418190587263600148770280649306958101930;
+    uint256 private constant G2_SRS_0_Y_0 =
+        4082367875863433681332203403145435568316851327593401208105741076214120093531;
+    uint256 private constant G2_SRS_0_Y_1 =
+        8495653923123431417604973247489272438418190587263600148770280649306958101930;
 
     uint256 private constant G2_SRS_1_X_0 =
         15805639136721018565402881920352193254830339253282065586954346329754995870280;
     uint256 private constant G2_SRS_1_X_1 =
         19089565590083334368588890253123139704298730990782503769911324779715431555531;
-    uint256 private constant G2_SRS_1_Y_0 = 9779648407879205346559610309258181044130619080926897934572699915909528404984;
-    uint256 private constant G2_SRS_1_Y_1 = 6779728121489434657638426458390319301070371227460768374343986326751507916979;
+    uint256 private constant G2_SRS_1_Y_0 =
+        9779648407879205346559610309258181044130619080926897934572699915909528404984;
+    uint256 private constant G2_SRS_1_Y_1 =
+        6779728121489434657638426458390319301070371227460768374343986326751507916979;
 
     uint256 private constant G1_SRS_X = 14312776538779914388377568895031746459131577658076416373430523308756343304251;
     uint256 private constant G1_SRS_Y = 11763105256161367503191792604679297387056316997144156930871823008787082098465;
@@ -53,24 +57,35 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
         20520227692349320520856005386178695395514091625390032197217066424914820464641;
     uint256 private constant VK_OMEGA = 14940766826517323942636479241147756311199852622225275649687664389641784935947;
     uint256 private constant VK_QL_COM_X = 3767637989833674092151354229632559107224950590673664856842061399469467338879;
-    uint256 private constant VK_QL_COM_Y = 18545409996679466114224178746162553880737296402729089689774308937082946761979;
-    uint256 private constant VK_QR_COM_X = 17695083696096292739863947479309285121876115122027754616771640943170154880365;
-    uint256 private constant VK_QR_COM_Y = 18848792137060584485073656009873304591711473348092340750543309609927380557217;
-    uint256 private constant VK_QM_COM_X = 19254633954172656160276364845360694495419838651579149060453111119493783709110;
+    uint256 private constant VK_QL_COM_Y =
+        18545409996679466114224178746162553880737296402729089689774308937082946761979;
+    uint256 private constant VK_QR_COM_X =
+        17695083696096292739863947479309285121876115122027754616771640943170154880365;
+    uint256 private constant VK_QR_COM_Y =
+        18848792137060584485073656009873304591711473348092340750543309609927380557217;
+    uint256 private constant VK_QM_COM_X =
+        19254633954172656160276364845360694495419838651579149060453111119493783709110;
     uint256 private constant VK_QM_COM_Y = 3754968212794555693992404588204431907755436950393461523526335570307736307542;
     uint256 private constant VK_QO_COM_X = 5406300062356418594067419088824593563585032084905591722441567109355735073610;
-    uint256 private constant VK_QO_COM_Y = 10782414695040549646706468913781794882209258381887890407509684555513355143197;
+    uint256 private constant VK_QO_COM_Y =
+        10782414695040549646706468913781794882209258381887890407509684555513355143197;
     uint256 private constant VK_QK_COM_X = 309591480144351325314158474719361148480191595146291661238142838254651436989;
-    uint256 private constant VK_QK_COM_Y = 12063173869829536468830946547606069911666129778788708678515573607390482939756;
+    uint256 private constant VK_QK_COM_Y =
+        12063173869829536468830946547606069911666129778788708678515573607390482939756;
 
-    uint256 private constant VK_S1_COM_X = 12287072751694848944507699577006619791724925439540371477056092891137357229312;
+    uint256 private constant VK_S1_COM_X =
+        12287072751694848944507699577006619791724925439540371477056092891137357229312;
     uint256 private constant VK_S1_COM_Y = 2469356406782415219782253630635766217009619642857495098799013714324696399305;
 
-    uint256 private constant VK_S2_COM_X = 17261757720471042341269061128759148572672168808566386603388432325173708264418;
-    uint256 private constant VK_S2_COM_Y = 20976565876611279190744172824963243461988367679364518747954008723085439460611;
+    uint256 private constant VK_S2_COM_X =
+        17261757720471042341269061128759148572672168808566386603388432325173708264418;
+    uint256 private constant VK_S2_COM_Y =
+        20976565876611279190744172824963243461988367679364518747954008723085439460611;
 
-    uint256 private constant VK_S3_COM_X = 18758025488249277181117376239193628449359868741625564388668468130204669284937;
-    uint256 private constant VK_S3_COM_Y = 15566903578741238761792344329051427316196307361197991677131114502821508927172;
+    uint256 private constant VK_S3_COM_X =
+        18758025488249277181117376239193628449359868741625564388668468130204669284937;
+    uint256 private constant VK_S3_COM_Y =
+        15566903578741238761792344329051427316196307361197991677131114502821508927172;
 
     uint256 private constant VK_COSET_SHIFT = 5;
 
@@ -367,15 +382,23 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
 
             /// @param s actual number of public inputs
             function check_number_of_public_inputs(s) {
-                if iszero(eq(s, VK_NB_PUBLIC_INPUTS)) { error_nb_public_inputs() }
+                if iszero(eq(s, VK_NB_PUBLIC_INPUTS)) {
+                    error_nb_public_inputs()
+                }
             }
 
             /// Checks that the public inputs are < R_MOD.
             /// @param s number of public inputs
             /// @param p pointer to the public inputs array
             function check_inputs_size(s, p) {
-                for { let i } lt(i, s) { i := add(i, 1) } {
-                    if gt(calldataload(p), R_MOD_MINUS_ONE) { error_inputs_size() }
+                for {
+                    let i
+                } lt(i, s) {
+                    i := add(i, 1)
+                } {
+                    if gt(calldataload(p), R_MOD_MINUS_ONE) {
+                        error_inputs_size()
+                    }
                     p := add(p, 0x20)
                 }
             }
@@ -384,7 +407,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
             /// @param actual_proof_size size of the proof (not the expected size)
             function check_proof_size(actual_proof_size) {
                 let expected_proof_size := add(FIXED_PROOF_SIZE, mul(VK_NB_CUSTOM_GATES, 0x60))
-                if iszero(eq(actual_proof_size, expected_proof_size)) { error_proof_size() }
+                if iszero(eq(actual_proof_size, expected_proof_size)) {
+                    error_proof_size()
+                }
             }
 
             /// Checks if the multiple openings of the polynomials are < R_MOD.
@@ -393,33 +418,51 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
             function check_proof_openings_size(aproof) {
                 // PROOF_L_AT_ZETA
                 let p := add(aproof, PROOF_L_AT_ZETA)
-                if gt(calldataload(p), R_MOD_MINUS_ONE) { error_proof_openings_size() }
+                if gt(calldataload(p), R_MOD_MINUS_ONE) {
+                    error_proof_openings_size()
+                }
 
                 // PROOF_R_AT_ZETA
                 p := add(aproof, PROOF_R_AT_ZETA)
-                if gt(calldataload(p), R_MOD_MINUS_ONE) { error_proof_openings_size() }
+                if gt(calldataload(p), R_MOD_MINUS_ONE) {
+                    error_proof_openings_size()
+                }
 
                 // PROOF_O_AT_ZETA
                 p := add(aproof, PROOF_O_AT_ZETA)
-                if gt(calldataload(p), R_MOD_MINUS_ONE) { error_proof_openings_size() }
+                if gt(calldataload(p), R_MOD_MINUS_ONE) {
+                    error_proof_openings_size()
+                }
 
                 // PROOF_S1_AT_ZETA
                 p := add(aproof, PROOF_S1_AT_ZETA)
-                if gt(calldataload(p), R_MOD_MINUS_ONE) { error_proof_openings_size() }
+                if gt(calldataload(p), R_MOD_MINUS_ONE) {
+                    error_proof_openings_size()
+                }
 
                 // PROOF_S2_AT_ZETA
                 p := add(aproof, PROOF_S2_AT_ZETA)
-                if gt(calldataload(p), R_MOD_MINUS_ONE) { error_proof_openings_size() }
+                if gt(calldataload(p), R_MOD_MINUS_ONE) {
+                    error_proof_openings_size()
+                }
 
                 // PROOF_GRAND_PRODUCT_AT_ZETA_OMEGA
                 p := add(aproof, PROOF_GRAND_PRODUCT_AT_ZETA_OMEGA)
-                if gt(calldataload(p), R_MOD_MINUS_ONE) { error_proof_openings_size() }
+                if gt(calldataload(p), R_MOD_MINUS_ONE) {
+                    error_proof_openings_size()
+                }
 
                 // PROOF_OPENING_QCP_AT_ZETA
 
                 p := add(aproof, PROOF_OPENING_QCP_AT_ZETA)
-                for { let i := 0 } lt(i, VK_NB_CUSTOM_GATES) { i := add(i, 1) } {
-                    if gt(calldataload(p), R_MOD_MINUS_ONE) { error_proof_openings_size() }
+                for {
+                    let i := 0
+                } lt(i, VK_NB_CUSTOM_GATES) {
+                    i := add(i, 1)
+                } {
+                    if gt(calldataload(p), R_MOD_MINUS_ONE) {
+                        error_proof_openings_size()
+                    }
                     p := add(p, 0x20)
                 }
             }
@@ -488,7 +531,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
 
                 size := add(size, mul(VK_NB_CUSTOM_GATES, 0x40))
                 let l_success := staticcall(gas(), SHA2, add(mPtr, 0x1b), size, mPtr, 0x20) //0x1b -> 000.."gamma"
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
                 gamma_not_reduced := mload(mPtr)
                 mstore(add(state, STATE_GAMMA), mod(gamma_not_reduced, R_MOD))
             }
@@ -506,7 +551,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(mPtr, FS_BETA) // "beta"
                 mstore(add(mPtr, 0x20), gamma_not_reduced)
                 let l_success := staticcall(gas(), SHA2, add(mPtr, 0x1c), 0x24, mPtr, 0x20) //0x1b -> 000.."gamma"
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
                 beta_not_reduced := mload(mPtr)
                 mstore(add(state, STATE_BETA), mod(beta_not_reduced, R_MOD))
             }
@@ -539,7 +586,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 // [Z], the commitment to the grand product polynomial
                 calldatacopy(_mPtr, add(aproof, PROOF_GRAND_PRODUCT_COMMITMENT_X), 0x40)
                 let l_success := staticcall(gas(), SHA2, add(mPtr, 0x1b), full_size, mPtr, 0x20)
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
 
                 alpha_not_reduced := mload(mPtr)
                 mstore(add(state, STATE_ALPHA), mod(alpha_not_reduced, R_MOD))
@@ -559,7 +608,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(add(mPtr, 0x20), alpha_not_reduced)
                 calldatacopy(add(mPtr, 0x40), add(aproof, PROOF_H_0_COM_X), 0xc0)
                 let l_success := staticcall(gas(), SHA2, add(mPtr, 0x1c), 0xe4, mPtr, 0x20)
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
                 let zeta_not_reduced := mload(mPtr)
                 mstore(add(state, STATE_ZETA), mod(zeta_not_reduced, R_MOD))
             }
@@ -582,7 +633,11 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 batch_compute_lagranges_at_z(z, zpnmo, n, li)
 
                 let tmp := 0
-                for { let i := 0 } lt(i, n) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, n) {
+                    i := add(i, 1)
+                } {
                     tmp := mulmod(mload(li), calldataload(ins), R_MOD)
                     pi_wo_commit := addmod(pi_wo_commit, tmp, R_MOD)
                     li := add(li, 0x20)
@@ -600,7 +655,11 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
 
                 let _w := 1
                 let _mPtr := mPtr
-                for { let i := 0 } lt(i, n_pub) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, n_pub) {
+                    i := add(i, 1)
+                } {
                     mstore(_mPtr, addmod(z, sub(R_MOD, _w), R_MOD))
                     _w := mulmod(_w, VK_OMEGA, R_MOD)
                     _mPtr := add(_mPtr, 0x20)
@@ -608,7 +667,11 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 batch_invert(mPtr, n_pub, _mPtr)
                 _mPtr := mPtr
                 _w := 1
-                for { let i := 0 } lt(i, n_pub) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, n_pub) {
+                    i := add(i, 1)
+                } {
                     mstore(_mPtr, mulmod(mulmod(mload(_mPtr), zn, R_MOD), _w, R_MOD))
                     _mPtr := add(_mPtr, 0x20)
                     _w := mulmod(_w, VK_OMEGA, R_MOD)
@@ -622,7 +685,11 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
             function batch_invert(ins, nb_ins, mPtr) {
                 mstore(mPtr, 1)
                 let offset := 0
-                for { let i := 0 } lt(i, nb_ins) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, nb_ins) {
+                    i := add(i, 1)
+                } {
                     let prev := mload(add(mPtr, offset))
                     let cur := mload(add(ins, offset))
                     cur := mulmod(prev, cur, R_MOD)
@@ -632,7 +699,11 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 ins := add(ins, sub(offset, 0x20))
                 mPtr := add(mPtr, offset)
                 let inv := pow(mload(mPtr), sub(R_MOD, 2), add(mPtr, 0x20))
-                for { let i := 0 } lt(i, nb_ins) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, nb_ins) {
+                    i := add(i, 1)
+                } {
                     mPtr := sub(mPtr, 0x20)
                     let tmp := mload(ins)
                     let cur := mulmod(inv, mload(mPtr), R_MOD)
@@ -715,7 +786,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore8(add(mPtr, 0x8e), HASH_FR_SIZE_DOMAIN)
 
                 let l_success := staticcall(gas(), SHA2, mPtr, 0x8f, mPtr, 0x20)
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
 
                 let b0 := mload(mPtr)
 
@@ -737,7 +810,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
 
                 mstore8(add(mPtr, 0x2c), HASH_FR_SIZE_DOMAIN) // size domain
                 l_success := staticcall(gas(), SHA2, mPtr, 0x2d, mPtr, 0x20)
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
 
                 // b1 is located at mPtr. We store b2 at add(mPtr, 0x20)
 
@@ -762,7 +837,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
 
                 let offset := add(mPtr, 0x20)
                 l_success := staticcall(gas(), SHA2, offset, 0x2d, offset, 0x20)
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
 
                 // at this point we have mPtr = [ b1 || b2] where b1 is on 32byes and b2 in 16bytes.
                 // we interpret it as a big integer mod r in big endian (similar to regular decimal notation)
@@ -819,7 +896,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(add(mPtr, 0x100), mload(add(state, STATE_ZETA)))
                 mstore(add(mPtr, 0x120), mload(add(state, STATE_GAMMA_KZG)))
                 let random := staticcall(gas(), SHA2, mPtr, 0x140, mPtr, 0x20)
-                if iszero(random) { error_random_generation() }
+                if iszero(random) {
+                    error_random_generation()
+                }
                 random := mod(mload(mPtr), R_MOD) // use the same variable as we are one variable away from getting stack-too-deep error...
 
                 let folded_quotients := mPtr
@@ -840,7 +919,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(add(folded_evals_commit, 0x20), G1_SRS_Y)
                 mstore(add(folded_evals_commit, 0x40), mload(folded_evals))
                 let check_staticcall := staticcall(gas(), 7, folded_evals_commit, 0x60, folded_evals_commit, 0x40)
-                if iszero(check_staticcall) { error_verify() }
+                if iszero(check_staticcall) {
+                    error_verify()
+                }
 
                 let folded_evals_commit_y := add(folded_evals_commit, 0x20)
                 mstore(folded_evals_commit_y, sub(P_MOD, mload(folded_evals_commit_y)))
@@ -857,7 +938,10 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 let zeta_omega := mulmod(mload(add(state, STATE_ZETA)), VK_OMEGA, R_MOD)
                 random := mulmod(random, zeta_omega, R_MOD)
                 point_acc_mul_calldata(
-                    folded_points_quotients, add(aproof, PROOF_OPENING_AT_ZETA_OMEGA_X), random, mPtr
+                    folded_points_quotients,
+                    add(aproof, PROOF_OPENING_AT_ZETA_OMEGA_X),
+                    random,
+                    mPtr
                 )
 
                 point_add(folded_digests, folded_digests, folded_points_quotients, mPtr)
@@ -889,7 +973,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 let state := mload(0x40)
 
                 let l_success := staticcall(gas(), 8, mPtr, 0x180, 0x00, 0x20)
-                if iszero(l_success) { error_pairing() }
+                if iszero(l_success) {
+                    error_pairing()
+                }
                 let res_pairing := mload(0x00)
                 mstore(add(state, STATE_SUCCESS), res_pairing)
             }
@@ -912,7 +998,8 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(state_folded_digests, mload(add(state, STATE_LINEARISED_POLYNOMIAL_X)))
                 mstore(add(state, STATE_FOLDED_DIGESTS_Y), mload(add(state, STATE_LINEARISED_POLYNOMIAL_Y)))
                 mstore(
-                    add(state, STATE_FOLDED_CLAIMED_VALUES), mload(add(state, STATE_OPENING_LINEARISED_POLYNOMIAL_ZETA))
+                    add(state, STATE_FOLDED_CLAIMED_VALUES),
+                    mload(add(state, STATE_OPENING_LINEARISED_POLYNOMIAL_ZETA))
                 )
 
                 point_acc_mul_calldata(state_folded_digests, add(aproof, PROOF_L_COM_X), acc_gamma, mPtr)
@@ -1000,7 +1087,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 size_input := add(0x5, mul(size_input, 0x20)) // size in bytes: 15*32 bytes + 5 bytes for gamma
                 let check_staticcall :=
                     staticcall(gas(), SHA2, add(mPtr, start_input), size_input, add(state, STATE_GAMMA_KZG), 0x20)
-                if iszero(check_staticcall) { error_verify() }
+                if iszero(check_staticcall) {
+                    error_verify()
+                }
                 mstore(add(state, STATE_GAMMA_KZG), mod(mload(add(state, STATE_GAMMA_KZG)), R_MOD))
             }
 
@@ -1027,7 +1116,11 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 )
 
                 let rl :=
-                    mulmod(calldataload(add(aproof, PROOF_L_AT_ZETA)), calldataload(add(aproof, PROOF_R_AT_ZETA)), R_MOD)
+                    mulmod(
+                        calldataload(add(aproof, PROOF_L_AT_ZETA)),
+                        calldataload(add(aproof, PROOF_R_AT_ZETA)),
+                        R_MOD
+                    )
                 mstore(mPtr, VK_QM_COM_X)
                 mstore(add(mPtr, 0x20), VK_QM_COM_Y)
                 point_acc_mul(add(state, STATE_LINEARISED_POLYNOMIAL_X), mPtr, rl, add(mPtr, 0x40))
@@ -1052,7 +1145,11 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
 
                 let qcp_opening_at_zeta := add(aproof, PROOF_OPENING_QCP_AT_ZETA)
                 let bsb_commitments := add(aproof, PROOF_BSB_COMMITMENTS)
-                for { let i := 0 } lt(i, VK_NB_CUSTOM_GATES) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, VK_NB_CUSTOM_GATES) {
+                    i := add(i, 1)
+                } {
                     mstore(mPtr, calldataload(bsb_commitments))
                     mstore(add(mPtr, 0x20), calldataload(add(bsb_commitments, 0x20)))
                     point_acc_mul(
@@ -1145,14 +1242,23 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 let mPtr := add(mload(0x40), STATE_LAST_MEM)
                 let zeta_power_n_plus_two := pow(mload(add(state, STATE_ZETA)), n_plus_two, mPtr)
                 point_mul_calldata(
-                    add(state, STATE_FOLDED_H_X), add(aproof, PROOF_H_2_COM_X), zeta_power_n_plus_two, mPtr
+                    add(state, STATE_FOLDED_H_X),
+                    add(aproof, PROOF_H_2_COM_X),
+                    zeta_power_n_plus_two,
+                    mPtr
                 )
                 point_add_calldata(
-                    add(state, STATE_FOLDED_H_X), add(state, STATE_FOLDED_H_X), add(aproof, PROOF_H_1_COM_X), mPtr
+                    add(state, STATE_FOLDED_H_X),
+                    add(state, STATE_FOLDED_H_X),
+                    add(aproof, PROOF_H_1_COM_X),
+                    mPtr
                 )
                 point_mul(add(state, STATE_FOLDED_H_X), add(state, STATE_FOLDED_H_X), zeta_power_n_plus_two, mPtr)
                 point_add_calldata(
-                    add(state, STATE_FOLDED_H_X), add(state, STATE_FOLDED_H_X), add(aproof, PROOF_H_0_COM_X), mPtr
+                    add(state, STATE_FOLDED_H_X),
+                    add(state, STATE_FOLDED_H_X),
+                    add(aproof, PROOF_H_0_COM_X),
+                    mPtr
                 )
                 point_mul(
                     add(state, STATE_FOLDED_H_X),
@@ -1215,7 +1321,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(add(mPtr, 0x40), mload(q))
                 mstore(add(mPtr, 0x60), mload(add(q, 0x20)))
                 let l_success := staticcall(gas(), EC_ADD, mPtr, 0x80, dst, 0x40)
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             /// @param dst pointer storing the result
@@ -1228,7 +1336,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(add(mPtr, 0x40), calldataload(q))
                 mstore(add(mPtr, 0x60), calldataload(add(q, 0x20)))
                 let l_success := staticcall(gas(), EC_ADD, mPtr, 0x80, dst, 0x40)
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             /// @parma dst pointer storing the result
@@ -1240,7 +1350,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(add(mPtr, 0x20), mload(add(src, 0x20)))
                 mstore(add(mPtr, 0x40), s)
                 let l_success := staticcall(gas(), EC_MUL, mPtr, 0x60, dst, 0x40)
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             /// @parma dst pointer storing the result
@@ -1252,7 +1364,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(add(mPtr, 0x20), calldataload(add(src, 0x20)))
                 mstore(add(mPtr, 0x40), s)
                 let l_success := staticcall(gas(), EC_MUL, mPtr, 0x60, dst, 0x40)
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             /// @notice dst <- dst + [s]src (Elliptic curve)
@@ -1268,7 +1382,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(add(mPtr, 0x40), mload(dst))
                 mstore(add(mPtr, 0x60), mload(add(dst, 0x20)))
                 l_success := and(l_success, staticcall(gas(), EC_ADD, mPtr, 0x80, dst, 0x40))
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             /// @notice dst <- dst + [s]src (Elliptic curve)
@@ -1284,7 +1400,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(add(mPtr, 0x40), mload(dst))
                 mstore(add(mPtr, 0x60), mload(add(dst, 0x20)))
                 l_success := and(l_success, staticcall(gas(), EC_ADD, mPtr, 0x80, dst, 0x40))
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             /// @notice dst <- dst + src*s (Fr) dst,src are addresses, s is a value
@@ -1308,7 +1426,9 @@ contract PlonkVerifierForDataAggregation is IPlonkVerifier {
                 mstore(add(mPtr, 0x80), e)
                 mstore(add(mPtr, 0xa0), R_MOD)
                 let check_staticcall := staticcall(gas(), MOD_EXP, mPtr, 0xc0, mPtr, 0x20)
-                if eq(check_staticcall, 0) { error_mod_exp() }
+                if eq(check_staticcall, 0) {
+                    error_mod_exp()
+                }
                 res := mload(mPtr)
             }
         }

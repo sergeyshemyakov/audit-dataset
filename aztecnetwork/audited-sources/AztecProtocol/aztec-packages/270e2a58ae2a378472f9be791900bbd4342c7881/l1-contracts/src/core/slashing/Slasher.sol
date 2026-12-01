@@ -25,8 +25,9 @@ contract Slasher is ISlasher {
         uint256 _executionDelayInRounds,
         address _vetoer
     ) {
-        PROPOSER =
-            new SlashingProposer(_rollup, this, _quorumSize, _roundSize, _lifetimeInRounds, _executionDelayInRounds);
+        PROPOSER = new SlashingProposer(
+            _rollup, this, _quorumSize, _roundSize, _lifetimeInRounds, _executionDelayInRounds
+        );
         VETOER = _vetoer;
     }
 

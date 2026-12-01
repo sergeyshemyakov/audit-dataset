@@ -7,7 +7,6 @@ import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
 import {Lib_AddressResolver} from "../../libraries/resolver/Lib_AddressResolver.sol";
 
 /* Interface Imports */
-
 import {iOVM_CanonicalTransactionChain} from "../../iOVM/chain/iOVM_CanonicalTransactionChain.sol";
 import {iOVM_StateCommitmentChain} from "../../iOVM/chain/iOVM_StateCommitmentChain.sol";
 import {iOVM_BondManager} from "../../iOVM/verification/iOVM_BondManager.sol";
@@ -28,29 +27,24 @@ import {Abs_FraudContributor} from "./Abs_FraudContributor.sol";
  * Runtime target: EVM
  */
 contract OVM_FraudVerifier is Lib_AddressResolver, Abs_FraudContributor, iOVM_FraudVerifier {
-    /**
-     *
+    /*******************************************
      * Contract Variables: Internal Accounting *
-     *
-     */
+     *******************************************/
+
     mapping(bytes32 => iOVM_StateTransitioner) internal transitioners;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
      */
     constructor(address _libAddressManager) Lib_AddressResolver(_libAddressManager) {}
 
-    /**
-     *
+    /***************************************
      * Public Functions: Transition Status *
-     *
-     */
+     ***************************************/
 
     /**
      * Retrieves the state transitioner for a given root.
@@ -66,11 +60,9 @@ contract OVM_FraudVerifier is Lib_AddressResolver, Abs_FraudContributor, iOVM_Fr
         return transitioners[keccak256(abi.encodePacked(_preStateRoot, _txHash))];
     }
 
-    /**
-     *
+    /****************************************
      * Public Functions: Fraud Verification *
-     *
-     */
+     ****************************************/
 
     /**
      * Begins the fraud verification process.
@@ -180,11 +172,9 @@ contract OVM_FraudVerifier is Lib_AddressResolver, Abs_FraudContributor, iOVM_Fr
         emit FraudProofFinalized(_preStateRoot, _preStateRootProof.index, _txHash, msg.sender);
     }
 
-    /**
-     *
+    /************************************
      * Internal Functions: Verification *
-     *
-     */
+     ************************************/
 
     /**
      * Checks whether a transitioner already exists for a given pre-state root.
@@ -203,8 +193,8 @@ contract OVM_FraudVerifier is Lib_AddressResolver, Abs_FraudContributor, iOVM_Fr
      */
     function _deployTransitioner(bytes32 _preStateRoot, bytes32 _txHash, uint256 _stateTransitionIndex) internal {
         transitioners[keccak256(abi.encodePacked(_preStateRoot, _txHash))] = iOVM_StateTransitionerFactory(
-            resolve("OVM_StateTransitionerFactory")
-        ).create(address(libAddressManager), _stateTransitionIndex, _preStateRoot, _txHash);
+                resolve("OVM_StateTransitionerFactory")
+            ).create(address(libAddressManager), _stateTransitionIndex, _preStateRoot, _txHash);
     }
 
     /**
@@ -216,8 +206,8 @@ contract OVM_FraudVerifier is Lib_AddressResolver, Abs_FraudContributor, iOVM_Fr
         Lib_OVMCodec.ChainBatchHeader memory _postStateRootBatchHeader,
         bytes32 _preStateRoot
     ) internal {
-        iOVM_StateCommitmentChain ovmStateCommitmentChain =
-            iOVM_StateCommitmentChain(resolve("OVM_StateCommitmentChain"));
+        iOVM_StateCommitmentChain
+            ovmStateCommitmentChain = iOVM_StateCommitmentChain(resolve("OVM_StateCommitmentChain"));
         iOVM_BondManager ovmBondManager = iOVM_BondManager(resolve("OVM_BondManager"));
 
         // Delete the state batch.

@@ -5,11 +5,9 @@ pragma solidity ^0.8.9;
  * @title Lib_Byte32Utils
  */
 library Lib_Bytes32Utils {
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Converts a bytes32 value to a boolean. Anything non-zero will be converted to "true."

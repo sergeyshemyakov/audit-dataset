@@ -11,22 +11,18 @@ import {AddressAliasHelper} from "@eth-optimism/contracts/standards/AddressAlias
  * @notice Implements the logic for depositing from L1 to L2.
  */
 abstract contract DepositFeed is IDepositFeed {
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /**
      * @notice Error emitted on deposits which create a new contract with a non-zero target.
      */
     error NonZeroCreationTarget();
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /**
      * @notice Emitted when a Transaction is deposited from L1 to L2. The parameters of this
@@ -42,11 +38,9 @@ abstract contract DepositFeed is IDepositFeed {
         bytes data
     );
 
-    /**
-     *
+    /**********************
      * External Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Accepts deposits of ETH and data, and emits a TransactionDeposited event for use in

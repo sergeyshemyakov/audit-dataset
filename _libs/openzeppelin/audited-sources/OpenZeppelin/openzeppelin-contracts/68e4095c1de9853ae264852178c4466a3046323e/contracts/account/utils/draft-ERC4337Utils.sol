@@ -4,7 +4,6 @@
 pragma solidity ^0.8.20;
 
 import {IEntryPoint, PackedUserOperation} from "../../interfaces/draft-IERC4337.sol";
-
 import {Calldata} from "../../utils/Calldata.sol";
 import {Packing} from "../../utils/Packing.sol";
 import {Math} from "../../utils/math/Math.sol";
@@ -108,11 +107,7 @@ library ERC4337Utils {
     }
 
     /// @dev Variant of {packValidationData} that uses a boolean success flag instead of an aggregator address.
-    function packValidationData(bool sigSuccess, uint48 validAfter, uint48 validUntil)
-        internal
-        pure
-        returns (uint256)
-    {
+    function packValidationData(bool sigSuccess, uint48 validAfter, uint48 validUntil) internal pure returns (uint256) {
         return packValidationData(
             address(uint160(Math.ternary(sigSuccess, SIG_VALIDATION_SUCCESS, SIG_VALIDATION_FAILED))),
             validAfter,
@@ -163,11 +158,7 @@ library ERC4337Utils {
     }
 
     /// @dev Returns the aggregator of the `validationData` and whether it is out of time range.
-    function getValidationData(uint256 validationData)
-        internal
-        view
-        returns (address aggregator, bool outOfTimeRange)
-    {
+    function getValidationData(uint256 validationData) internal view returns (address aggregator, bool outOfTimeRange) {
         (address aggregator_, uint48 validAfter, uint48 validUntil, ValidationRange range) =
             parseValidationData(validationData);
         uint256 current = Math.ternary(range == ValidationRange.TIMESTAMP, block.timestamp, block.number);

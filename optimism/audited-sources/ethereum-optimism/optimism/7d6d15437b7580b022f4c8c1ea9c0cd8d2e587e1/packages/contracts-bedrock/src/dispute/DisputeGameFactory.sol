@@ -6,12 +6,10 @@ import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/Own
 
 // Libraries
 import {LibClone} from "@solady/utils/LibClone.sol";
-
 import {GameAlreadyExists, IncorrectBondAmount, NoImplementation} from "src/dispute/lib/Errors.sol";
 import {Claim, GameId, GameType, Hash, LibGameId, Timestamp} from "src/dispute/lib/Types.sol";
 
 // Interfaces
-
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 
@@ -232,11 +230,7 @@ contract DisputeGameFactory is OwnableUpgradeable, ISemver {
                 bytes memory extraData = IDisputeGame(proxy).extraData();
                 Claim rootClaim = IDisputeGame(proxy).rootClaim();
                 games_[games_.length - 1] = GameSearchResult({
-                    index: i,
-                    metadata: id,
-                    timestamp: timestamp,
-                    rootClaim: rootClaim,
-                    extraData: extraData
+                    index: i, metadata: id, timestamp: timestamp, rootClaim: rootClaim, extraData: extraData
                 });
                 if (games_.length >= _n) {
                     break;

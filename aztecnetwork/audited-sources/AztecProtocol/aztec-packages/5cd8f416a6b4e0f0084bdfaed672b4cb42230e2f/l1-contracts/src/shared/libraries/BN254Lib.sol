@@ -34,7 +34,6 @@ library BN254Lib {
      * Using structs would be more readable, but it would be more expensive to use them, particularly
      * when aggregating the public keys, since we need to convert to uint256[2] and uint256[4] anyway.
      */
-
     // See bn254_registration.test.ts and BLSKey.t.sol for tests which validate these constants.
     uint256 public constant BASE_FIELD_ORDER =
         21_888_242_871_839_275_222_246_405_745_257_275_088_696_311_157_297_823_662_689_037_894_645_226_208_583;
@@ -121,15 +120,14 @@ library BN254Lib {
         assembly {
             // call(gas, to, value, in, insize, out, outsize)
             // STATICCALL is 40 gas vs 700 gas for CALL
-            success :=
-                staticcall(
-                    sub(gas(), 2000),
-                    0x06, // precompile address
-                    input,
-                    0x80, // input size = 4 × 32 bytes
-                    output,
-                    0x40 // output size = 2 × 32 bytes
-                )
+            success := staticcall(
+                sub(gas(), 2000),
+                0x06, // precompile address
+                input,
+                0x80, // input size = 4 × 32 bytes
+                output,
+                0x40 // output size = 2 × 32 bytes
+            )
         }
 
         if (!success) {
@@ -148,15 +146,14 @@ library BN254Lib {
 
         bool success;
         assembly {
-            success :=
-                staticcall(
-                    sub(gas(), 2000),
-                    0x07, // precompile address
-                    input,
-                    0x60, // input size = 3 × 32 bytes
-                    output,
-                    0x40 // output size = 2 × 32 bytes
-                )
+            success := staticcall(
+                sub(gas(), 2000),
+                0x07, // precompile address
+                input,
+                0x60, // input size = 3 × 32 bytes
+                output,
+                0x40 // output size = 2 × 32 bytes
+            )
         }
         if (!success) {
             revert MulPointFail();
@@ -188,15 +185,14 @@ library BN254Lib {
         uint256[1] memory result;
         bool didCallSucceed;
         assembly {
-            didCallSucceed :=
-                staticcall(
-                    sub(gas(), 2000),
-                    8,
-                    input,
-                    0x180, // input size = 12 * 32 bytes
-                    result,
-                    0x20 // output size = 32 bytes
-                )
+            didCallSucceed := staticcall(
+                sub(gas(), 2000),
+                8,
+                input,
+                0x180, // input size = 12 * 32 bytes
+                result,
+                0x20 // output size = 32 bytes
+            )
         }
         require(didCallSucceed, PairingFail());
         return result[0] == 1;
@@ -242,11 +238,7 @@ library BN254Lib {
     }
 
     /// @notice γ = keccak(PK1, PK2, σ_init) mod Fr
-    function gammaOf(G1Point memory pk1, G2Point memory pk2, G1Point memory sigmaInit)
-        internal
-        pure
-        returns (uint256)
-    {
+    function gammaOf(G1Point memory pk1, G2Point memory pk2, G1Point memory sigmaInit) internal pure returns (uint256) {
         return uint256(keccak256(abi.encode(pk1.x, pk1.y, pk2.x0, pk2.x1, pk2.y0, pk2.y1, sigmaInit.x, sigmaInit.y)))
             % GROUP_ORDER;
     }

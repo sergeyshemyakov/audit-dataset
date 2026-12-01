@@ -172,12 +172,7 @@ contract CpuVerifier is StarkVerifier, MemoryPageFactRegistryConstants, LayoutSp
         layoutSpecificInit(ctx, publicInput);
     }
 
-    function getPublicInputHash(uint256[] memory publicInput)
-        internal
-        pure
-        override
-        returns (bytes32 publicInputHash)
-    {
+    function getPublicInputHash(uint256[] memory publicInput) internal pure override returns (bytes32 publicInputHash) {
         // The initial seed consists of the first part of publicInput. Specifically, it does not
         // include the page products (which are only known later in the process, as they depend on
         // the values of z and alpha).
@@ -249,7 +244,11 @@ contract CpuVerifier is StarkVerifier, MemoryPageFactRegistryConstants, LayoutSp
         assembly {
             let lastPtr := add(cumulativeProdsPtr, mul(nPublicMemoryPages, 0x20))
             res := 1
-            for { let ptr := cumulativeProdsPtr } lt(ptr, lastPtr) { ptr := add(ptr, 0x20) } {
+            for {
+                let ptr := cumulativeProdsPtr
+            } lt(ptr, lastPtr) {
+                ptr := add(ptr, 0x20)
+            } {
                 res := mulmod(res, mload(ptr), prime)
             }
         }
@@ -306,7 +305,9 @@ contract CpuVerifier is StarkVerifier, MemoryPageFactRegistryConstants, LayoutSp
             );
 
             require( // NOLINT: calls-loop.
-            memoryPageFactRegistry.isValid(factHash), "Memory page fact was not registered.");
+                memoryPageFactRegistry.isValid(factHash),
+                "Memory page fact was not registered."
+            );
         }
     }
 

@@ -178,7 +178,9 @@ contract Proxy {
             returndatacopy(0x0, 0x0, returndatasize())
 
             // Success == 0 means a revert. We'll revert too and pass the data up.
-            if iszero(success) { revert(0x0, returndatasize()) }
+            if iszero(success) {
+                revert(0x0, returndatasize())
+            }
 
             // Otherwise we'll just return and pass the data up.
             return(0x0, returndatasize())

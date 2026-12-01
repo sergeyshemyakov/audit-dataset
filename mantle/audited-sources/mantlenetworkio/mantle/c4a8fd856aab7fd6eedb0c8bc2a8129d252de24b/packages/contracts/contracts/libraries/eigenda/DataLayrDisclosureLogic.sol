@@ -25,7 +25,11 @@ library DataLayrDisclosureLogic {
     function getDataCommitmentAndMultirevealDegreeAndSymbolBreakdownFromHeader(
         // bytes calldata header
         bytes calldata header
-    ) internal pure returns (DataStoreKZGMetadata memory) {
+    )
+        internal
+        pure
+        returns (DataStoreKZGMetadata memory)
+    {
         // return x, y coordinate of overall data poly commitment
         // then return degree of multireveal polynomial
         BN254.G1Point memory point;
@@ -51,7 +55,11 @@ library DataLayrDisclosureLogic {
     function getNumSysFromHeader(
         // bytes calldata header
         bytes calldata header
-    ) internal pure returns (uint32) {
+    )
+        internal
+        pure
+        returns (uint32)
+    {
         uint32 numSys;
 
         assembly {
@@ -218,7 +226,7 @@ library DataLayrDisclosureLogic {
         }
 
         /**
-         * Doing pairing verification  e(Pi(s), Z_k(s)).e(C - I, -g2) == 1
+         *  Doing pairing verification  e(Pi(s), Z_k(s)).e(C - I, -g2) == 1
          */
         //get the commitment to the zero polynomial of multireveal degree
 
@@ -236,8 +244,9 @@ library DataLayrDisclosureLogic {
         MultiRevealProof calldata multiRevealProof,
         BN254.G2Point calldata polyEquivalenceProof
     ) internal view returns (bool) {
-        DataStoreKZGMetadata memory dskzgMetadata =
-            getDataCommitmentAndMultirevealDegreeAndSymbolBreakdownFromHeader(header);
+        DataStoreKZGMetadata memory dskzgMetadata = getDataCommitmentAndMultirevealDegreeAndSymbolBreakdownFromHeader(
+            header
+        );
 
         //verify pairing for the commitment to interpolating polynomial
         require(
@@ -384,8 +393,9 @@ library DataLayrDisclosureLogic {
             );
             //gammaShiftedEvaluationSum += gamma^i * Ii(r)
             uint256 eval = linearPolynomialEvaluation(polys[i], r);
-            gammaShiftedEvaluationSum = gammaShiftedEvaluationSum =
-                addmod(gammaShiftedEvaluationSum, mulmod(gammaAndGammaPower[1], eval, MODULUS), MODULUS);
+            gammaShiftedEvaluationSum = gammaShiftedEvaluationSum = addmod(
+                gammaShiftedEvaluationSum, mulmod(gammaAndGammaPower[1], eval, MODULUS), MODULUS
+            );
             // gammaPower = gamma^(i+1)
             gammaAndGammaPower[1] = mulmod(gammaAndGammaPower[0], gammaAndGammaPower[1], MODULUS);
         }

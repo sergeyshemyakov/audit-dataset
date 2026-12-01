@@ -4,22 +4,17 @@ pragma solidity 0.8.15;
 import {OutputOracle} from "./OutputOracle.sol";
 import {Portal} from "./Portal.sol";
 import {ResolvingProxyFactory} from "./ResolvingProxyFactory.sol";
-
 import {SystemConfigOwnable} from "./SystemConfigOwnable.sol";
-
 import {L1CrossDomainMessenger} from "@eth-optimism-bedrock/src/L1/L1CrossDomainMessenger.sol";
-
 import {L1ERC721Bridge} from "@eth-optimism-bedrock/src/L1/L1ERC721Bridge.sol";
 import {L1StandardBridge} from "@eth-optimism-bedrock/src/L1/L1StandardBridge.sol";
 import {L2OutputOracle} from "@eth-optimism-bedrock/src/L1/L2OutputOracle.sol";
 import {OptimismPortal} from "@eth-optimism-bedrock/src/L1/OptimismPortal.sol";
-
 import {ResourceMetering} from "@eth-optimism-bedrock/src/L1/ResourceMetering.sol";
 import {SystemConfig} from "@eth-optimism-bedrock/src/L1/SystemConfig.sol";
 import {IOptimismPortal} from "@eth-optimism-bedrock/src/L1/interfaces/IOptimismPortal.sol";
 import {ISuperchainConfig} from "@eth-optimism-bedrock/src/L1/interfaces/ISuperchainConfig.sol";
 import {ISystemConfig} from "@eth-optimism-bedrock/src/L1/interfaces/ISystemConfig.sol";
-
 import {Constants} from "@eth-optimism-bedrock/src/libraries/Constants.sol";
 import {Hashing} from "@eth-optimism-bedrock/src/libraries/Hashing.sol";
 import {Types} from "@eth-optimism-bedrock/src/libraries/Types.sol";
@@ -216,45 +211,49 @@ contract DeployChain is Ownable {
         DeployAddresses memory addresses,
         bool proofsEnabled
     ) internal {
-        OutputOracle(addresses.l2OutputOracle).initialize(
-            SystemConfigOwnable(addresses.systemConfig), hashes.configHash, hashes.genesisOutputRoot, proofsEnabled
-        );
+        OutputOracle(addresses.l2OutputOracle)
+            .initialize(
+                SystemConfigOwnable(addresses.systemConfig), hashes.configHash, hashes.genesisOutputRoot, proofsEnabled
+            );
 
-        Portal(payable(addresses.optimismPortal)).initialize(
-            OutputOracle(addresses.l2OutputOracle),
-            ISystemConfig(addresses.systemConfig),
-            ISuperchainConfig(superchainConfig)
-        );
+        Portal(payable(addresses.optimismPortal))
+            .initialize(
+                OutputOracle(addresses.l2OutputOracle),
+                ISystemConfig(addresses.systemConfig),
+                ISuperchainConfig(superchainConfig)
+            );
 
         SystemConfig.Addresses memory systemAddresses = _createSystemAddresses(addresses, gasConfig.gasToken);
 
-        SystemConfigOwnable(addresses.systemConfig).initialize({
-            _basefeeScalar: gasConfig.basefeeScalar,
-            _blobbasefeeScalar: gasConfig.blobbasefeeScalar,
-            _batcherHash: bytes32(uint256(uint160(addressConfig.batcher))),
-            _gasLimit: gasConfig.gasLimit,
-            _unsafeBlockSigner: addressConfig.unsafeBlockSigner,
-            _config: Constants.DEFAULT_RESOURCE_CONFIG(),
-            _batchInbox: batchInbox,
-            _proposer: addressConfig.proposer,
-            _addresses: systemAddresses
-        });
+        SystemConfigOwnable(addresses.systemConfig)
+            .initialize({
+                _basefeeScalar: gasConfig.basefeeScalar,
+                _blobbasefeeScalar: gasConfig.blobbasefeeScalar,
+                _batcherHash: bytes32(uint256(uint160(addressConfig.batcher))),
+                _gasLimit: gasConfig.gasLimit,
+                _unsafeBlockSigner: addressConfig.unsafeBlockSigner,
+                _config: Constants.DEFAULT_RESOURCE_CONFIG(),
+                _batchInbox: batchInbox,
+                _proposer: addressConfig.proposer,
+                _addresses: systemAddresses
+            });
 
-        L1CrossDomainMessenger(addresses.l1CrossDomainMessenger).initialize(
-            ISuperchainConfig(superchainConfig),
-            IOptimismPortal(payable(addresses.optimismPortal)),
-            ISystemConfig(addresses.systemConfig)
-        );
+        L1CrossDomainMessenger(addresses.l1CrossDomainMessenger)
+            .initialize(
+                ISuperchainConfig(superchainConfig),
+                IOptimismPortal(payable(addresses.optimismPortal)),
+                ISystemConfig(addresses.systemConfig)
+            );
 
-        L1StandardBridge(payable(addresses.l1StandardBridge)).initialize(
-            ICrossDomainMessenger(addresses.l1CrossDomainMessenger),
-            ISuperchainConfig(superchainConfig),
-            ISystemConfig(addresses.systemConfig)
-        );
+        L1StandardBridge(payable(addresses.l1StandardBridge))
+            .initialize(
+                ICrossDomainMessenger(addresses.l1CrossDomainMessenger),
+                ISuperchainConfig(superchainConfig),
+                ISystemConfig(addresses.systemConfig)
+            );
 
-        L1ERC721Bridge(addresses.l1ERC721Bridge).initialize(
-            ICrossDomainMessenger(addresses.l1CrossDomainMessenger), ISuperchainConfig(superchainConfig)
-        );
+        L1ERC721Bridge(addresses.l1ERC721Bridge)
+            .initialize(ICrossDomainMessenger(addresses.l1CrossDomainMessenger), ISuperchainConfig(superchainConfig));
 
         OptimismMintableERC20Factory(addresses.optimismMintableERC20Factory).initialize(addresses.l1StandardBridge);
     }

@@ -10,12 +10,10 @@ import {ITssRewardContract} from "../../L2/predeploys/iTssRewardContract.sol";
 import {CrossDomainEnabled} from "../../libraries/bridge/CrossDomainEnabled.sol";
 import {DelegationCallbackBase} from "../delegation/DelegationCallbackBase.sol";
 import {DelegationShareBase} from "../delegation/DelegationShareBase.sol";
-
 import {WhiteList} from "../delegation/WhiteListBase.sol";
 import {IDelegationShare} from "../delegation/interfaces/IDelegation.sol";
 import {IDelegation} from "../delegation/interfaces/IDelegation.sol";
 import {IDelegationManager} from "../delegation/interfaces/IDelegationManager.sol";
-
 import {TssDelegation} from "./delegation/TssDelegation.sol";
 import {TssDelegationManager} from "./delegation/TssDelegationManager.sol";
 
@@ -284,9 +282,10 @@ contract TssStakingSlashing is
             uint256 share = shares(stakerS[i]);
             uint256[] memory shareAmounts = new uint256[](1);
             shareAmounts[0] = deductedAmountShare * share / operatorShare;
-            TssDelegationManager(tssDelegationManagerContract).slashShares(
-                stakerS[i], regulatoryAccount, delegationShares, tokens, delegationShareIndexes, shareAmounts
-            );
+            TssDelegationManager(tssDelegationManagerContract)
+                .slashShares(
+                    stakerS[i], regulatoryAccount, delegationShares, tokens, delegationShareIndexes, shareAmounts
+                );
         }
     }
 
@@ -362,9 +361,8 @@ contract TssStakingSlashing is
             delegatedAddress: operator
         });
         withdrawals[msg.sender] = queuedWithdrawal;
-        bytes32 withdrawRoot = TssDelegationManager(tssDelegationManagerContract).queueWithdrawal(
-            msg.sender, delegationIndexes, delegationShares, tokens, sharesA, withdrawerAndNonce
-        );
+        bytes32 withdrawRoot = TssDelegationManager(tssDelegationManagerContract)
+            .queueWithdrawal(msg.sender, delegationIndexes, delegationShares, tokens, sharesA, withdrawerAndNonce);
         withdrawalRoots[msg.sender] = withdrawRoot;
         emit WithdrawQueue(msg.sender, sharesA[0]);
     }
@@ -372,9 +370,8 @@ contract TssStakingSlashing is
     function startWithdraw() external {
         require(withdrawalRoots[msg.sender] != bytes32(0), "msg sender must request withdraw first");
         bytes32 withdrawRoot = withdrawalRoots[msg.sender];
-        TssDelegationManager(tssDelegationManagerContract).startQueuedWithdrawalWaitingPeriod(
-            withdrawRoot, msg.sender, 0
-        );
+        TssDelegationManager(tssDelegationManagerContract)
+            .startQueuedWithdrawalWaitingPeriod(withdrawRoot, msg.sender, 0);
     }
 
     function canCompleteQueuedWithdrawal() external returns (bool) {

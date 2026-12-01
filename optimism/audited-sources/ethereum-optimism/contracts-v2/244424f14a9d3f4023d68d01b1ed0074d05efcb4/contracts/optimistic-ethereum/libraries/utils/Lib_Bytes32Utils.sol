@@ -5,11 +5,10 @@ pragma solidity ^0.7.0;
  * @title Lib_Byte32Utils
  */
 library Lib_Bytes32Utils {
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
+
     function toBool(bytes32 _in) internal pure returns (bool _out) {
         return _in != 0;
     }

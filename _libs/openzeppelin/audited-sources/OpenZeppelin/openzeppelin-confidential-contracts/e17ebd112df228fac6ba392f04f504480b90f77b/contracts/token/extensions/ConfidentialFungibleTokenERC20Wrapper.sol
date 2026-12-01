@@ -5,7 +5,6 @@ pragma solidity ^0.8.24;
 import {IERC1363Receiver} from "@openzeppelin/contracts/interfaces/IERC1363Receiver.sol";
 import {IERC20} from "@openzeppelin/contracts/interfaces/IERC20.sol";
 import {IERC20Metadata} from "@openzeppelin/contracts/interfaces/IERC20Metadata.sol";
-
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {SafeCast} from "@openzeppelin/contracts/utils/math/SafeCast.sol";
 import {Gateway} from "fhevm/gateway/lib/Gateway.sol";
@@ -74,7 +73,13 @@ abstract contract ConfidentialFungibleTokenERC20Wrapper is ConfidentialFungibleT
      * the address `from` (if no address is specified in `data`). This function refunds any excess tokens
      * sent beyond the nearest multiple of {rate}. See {wrap} from more details on wrapping tokens.
      */
-    function onTransferReceived(address, /*operator*/ address from, uint256 amount, bytes calldata data)
+    function onTransferReceived(
+        address,
+        /*operator*/
+        address from,
+        uint256 amount,
+        bytes calldata data
+    )
         public
         virtual
         returns (bytes4)

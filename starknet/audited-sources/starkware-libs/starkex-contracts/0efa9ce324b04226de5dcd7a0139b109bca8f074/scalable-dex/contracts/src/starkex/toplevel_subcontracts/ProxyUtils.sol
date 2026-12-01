@@ -9,7 +9,12 @@ import "../../upgrade/StorageSlots.sol";
 contract ProxyUtils is SubContractor, StorageSlots, ProxyGovernance, ProxyStorage {
     event ImplementationActivationRescheduled(address indexed implementation, uint256 updatedActivationTime);
 
-    function initialize(bytes calldata /* data */ ) external override {
+    function initialize(
+        bytes calldata /* data */
+    )
+        external
+        override
+    {
         revert("NOT_IMPLEMENTED");
     }
 

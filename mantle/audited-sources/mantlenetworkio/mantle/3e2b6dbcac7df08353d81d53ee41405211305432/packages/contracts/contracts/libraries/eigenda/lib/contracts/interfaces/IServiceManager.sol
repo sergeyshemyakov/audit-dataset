@@ -30,9 +30,7 @@ interface IServiceManager {
      * specified `unlockTime`.
      * @dev Function reverts if the verification fails.
      */
-    function stakeWithdrawalVerification(bytes calldata data, uint256 initTimestamp, uint256 unlockTime)
-        external
-        view;
+    function stakeWithdrawalVerification(bytes calldata data, uint256 initTimestamp, uint256 unlockTime) external view;
 
     /// @notice Returns the `latestTime` until which operators must serve.
     function latestTime() external view returns (uint32);

@@ -36,7 +36,6 @@ library TrieProof {
         EXTENSION_ODD, // 1 - Extension node with odd length path
         LEAF_EVEN, // 2 - Leaf node with even length path
         LEAF_ODD // 3 - Leaf node with odd length path
-
     }
 
     enum ProofError {
@@ -54,7 +53,6 @@ library TrieProof {
         UNKNOWN_NODE_PREFIX, // The node prefix is unknown
         UNPARSEABLE_NODE, // The node cannot be parsed from RLP encoding
         INVALID_PROOF // General failure during proof traversal
-
     }
 
     error TrieProofTraversalError(ProofError err);

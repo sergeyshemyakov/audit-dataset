@@ -61,7 +61,13 @@ abstract contract ConfidentialFungibleTokenERC20Wrapper is ConfidentialFungibleT
      * the address `from` (if no address is specified in `data`). This function refunds any excess tokens
      * sent beyond the nearest multiple of {rate}. See {wrap} from more details on wrapping tokens.
      */
-    function onTransferReceived(address, /*operator*/ address from, uint256 amount, bytes calldata data)
+    function onTransferReceived(
+        address,
+        /*operator*/
+        address from,
+        uint256 amount,
+        bytes calldata data
+    )
         public
         virtual
         returns (bytes4)

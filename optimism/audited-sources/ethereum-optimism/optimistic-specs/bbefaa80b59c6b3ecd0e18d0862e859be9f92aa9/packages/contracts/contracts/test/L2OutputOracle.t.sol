@@ -63,11 +63,9 @@ contract L2OutputOracleTest is L2OutputOracle_Initializer {
         oracle.appendL2Output(appendedOutput1, appendedTimestamp, 0, 0);
     }
 
-    /**
-     *
+    /****************
      * Getter Tests *
-     *
-     */
+     ****************/
 
     // Test: latestBlockTimestamp() should return the correct value
     function test_latestBlockTimestamp() external {
@@ -106,8 +104,8 @@ contract L2OutputOracleTest is L2OutputOracle_Initializer {
         expected = historicalTotalBlocks + 1 + (33 / l2BlockTime);
         assertEq(oracle.computeL2BlockNumber(argTimestamp), expected);
     }
-    // Test: computeL2BlockNumber() fails with a blockNumber from before the startingBlockTimestamp
 
+    // Test: computeL2BlockNumber() fails with a blockNumber from before the startingBlockTimestamp
     function testCannot_computePreHistoricalL2BlockNumber() external {
         bytes memory expectedError = "Timestamp prior to startingBlockTimestamp";
         uint256 argTimestamp = startingBlockTimestamp - 1;
@@ -115,11 +113,9 @@ contract L2OutputOracleTest is L2OutputOracle_Initializer {
         oracle.computeL2BlockNumber(argTimestamp);
     }
 
-    /**
-     *
+    /*****************************
      * Append Tests - Happy Path *
-     *
-     */
+     *****************************/
 
     // Test: appendL2Output succeeds when given valid input, and no block hash and number are
     // specified.
@@ -156,11 +152,9 @@ contract L2OutputOracleTest is L2OutputOracle_Initializer {
         oracle.appendL2Output(nonZeroHash, nextTimestamp, l1BlockHash, l1BlockNumber);
     }
 
-    /**
-     *
+    /***************************
      * Append Tests - Sad Path *
-     *
-     */
+     ***************************/
 
     // Test: appendL2Output fails if called by a party that is not the sequencer.
     function testCannot_appendOutputIfNotSequencer() external {
@@ -228,11 +222,10 @@ contract L2OutputOracleTest is L2OutputOracle_Initializer {
         oracle.appendL2Output(nonZeroHash, nextTimestamp, l1BlockHash, l1BlockNumber - 1);
     }
 
-    /**
-     *
+    /****************
      * Delete Tests *
-     *
-     */
+     ****************/
+
     event l2OutputDeleted(bytes32 indexed _l2Output, uint256 indexed _l2timestamp);
 
     function test_deleteL2Output() external {

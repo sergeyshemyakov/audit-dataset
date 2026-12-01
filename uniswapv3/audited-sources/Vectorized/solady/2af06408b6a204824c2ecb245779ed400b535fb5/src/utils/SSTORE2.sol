@@ -106,7 +106,9 @@ library SSTORE2 {
             mstore(add(data, gt(n, 0xfffe)), add(0xfe61000180600a3d393df300, shl(0x40, n)))
             if iszero(
                 mul( // The arguments of `mul` are evaluated last to first.
-                extcodesize(pointer), call(gas(), proxy, 0, add(data, 0x15), add(n, 0xb), codesize(), 0x00))
+                    extcodesize(pointer),
+                    call(gas(), proxy, 0, add(data, 0x15), add(n, 0xb), codesize(), 0x00)
+                )
             ) {
                 mstore(0x00, 0x30116425) // `DeploymentFailed()`.
                 revert(0x1c, 0x04)

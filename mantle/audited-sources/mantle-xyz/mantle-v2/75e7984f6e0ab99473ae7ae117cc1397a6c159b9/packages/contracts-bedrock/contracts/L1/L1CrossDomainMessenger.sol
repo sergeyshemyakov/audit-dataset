@@ -11,7 +11,6 @@ import {SafeCall} from "../libraries/SafeCall.sol";
 import {CrossDomainMessenger} from "../universal/CrossDomainMessenger.sol";
 import {Semver} from "../universal/Semver.sol";
 import {OptimismPortal} from "./OptimismPortal.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
@@ -27,16 +26,15 @@ contract L1CrossDomainMessenger is CrossDomainMessenger, Semver {
     /**
      * @notice Address of the OptimismPortal.
      */
-
     OptimismPortal public immutable PORTAL;
 
     address public immutable L1_MNT_ADDRESS;
+
     /**
      * @custom:semver 1.4.0
      *
      * @param _portal Address of the OptimismPortal contract on this network.
      */
-
     constructor(OptimismPortal _portal, address l1mnt)
         Semver(1, 5, 0)
         CrossDomainMessenger(Predeploys.L2_CROSS_DOMAIN_MESSENGER)

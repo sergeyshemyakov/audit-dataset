@@ -80,7 +80,7 @@ contract LidoBridge is IDefiBridge {
     }
 
     /**
-     * Convert ETH -> wstETH
+     *     Convert ETH -> wstETH
      */
     function wrapETH(uint256 inputValue, AztecTypes.AztecAsset calldata outputAsset)
         private
@@ -120,7 +120,7 @@ contract LidoBridge is IDefiBridge {
     }
 
     /**
-     * Convert wstETH to ETH
+     *     Convert wstETH to ETH
      */
     function unwrapETH(uint256 inputValue, AztecTypes.AztecAsset calldata outputAsset, uint256 interactionNonce)
         private

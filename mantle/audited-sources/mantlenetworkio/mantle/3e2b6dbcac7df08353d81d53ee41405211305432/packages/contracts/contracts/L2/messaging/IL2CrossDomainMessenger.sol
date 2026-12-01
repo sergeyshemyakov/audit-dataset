@@ -8,11 +8,9 @@ import {ICrossDomainMessenger} from "../../libraries/bridge/ICrossDomainMessenge
  * @title IL2CrossDomainMessenger
  */
 interface IL2CrossDomainMessenger is ICrossDomainMessenger {
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Relays a cross domain message to a contract.

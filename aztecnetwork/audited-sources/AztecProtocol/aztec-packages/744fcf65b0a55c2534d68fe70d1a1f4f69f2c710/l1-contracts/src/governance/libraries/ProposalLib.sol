@@ -130,11 +130,11 @@ library ProposalLib {
         uint256 requiredApprovalVotes = Math.mulDiv(votesCast, requiredApprovalVotesFraction, 1e18, Math.Rounding.Ceil);
 
         /*if (requiredApprovalVotes == 0) {
-      // It should be impossible to hit this case as `requiredApprovalVotesFraction` cannot be 0,
-      // and due to rounding up, only way to hit this would be if `votesCast = 0`,
-      // which is already handled as `votesCast >= votesNeeded` and `votesNeeded > 0`.
-      return (VoteTabulationReturn.Invalid, VoteTabulationInfo.YeaLimitEqZero);
-    }*/
+          // It should be impossible to hit this case as `requiredApprovalVotesFraction` cannot be 0,
+          // and due to rounding up, only way to hit this would be if `votesCast = 0`,
+          // which is already handled as `votesCast >= votesNeeded` and `votesNeeded > 0`.
+          return (VoteTabulationReturn.Invalid, VoteTabulationInfo.YeaLimitEqZero);
+        }*/
         if (requiredApprovalVotes > votesCast) {
             return (VoteTabulationReturn.Invalid, VoteTabulationInfo.YeaLimitGtVotesCast);
         }

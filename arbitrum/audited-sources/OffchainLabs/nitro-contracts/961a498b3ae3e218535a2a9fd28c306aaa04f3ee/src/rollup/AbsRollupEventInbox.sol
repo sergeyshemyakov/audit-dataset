@@ -5,12 +5,10 @@
 pragma solidity ^0.8.0;
 
 import "../bridge/IBridge.sol";
-
 import "../bridge/IDelayedMessageProvider.sol";
 import "../bridge/IEthBridge.sol";
 import "../libraries/ArbitrumChecker.sol";
 import "../libraries/DelegateCallAware.sol";
-
 import {AlreadyInit, HadZeroInit, RollupNotChanged} from "../libraries/Error.sol";
 import {INITIALIZATION_MSG_TYPE} from "../libraries/MessageTypes.sol";
 import "../precompiles/ArbGasInfo.sol";

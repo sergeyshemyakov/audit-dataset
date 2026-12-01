@@ -30,31 +30,26 @@ contract L1ERC1155Gateway is
     IL1ERC1155Gateway,
     IMessageDropCallback
 {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when token mapping for ERC1155 token is updated.
     /// @param _l1Token The address of ERC1155 token in layer 1.
     /// @param _l1Token The address of corresponding ERC1155 token in layer 2.
     event UpdateTokenMapping(address _l1Token, address _l2Token);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from l1 token address to l2 token address for ERC1155 NFT.
     mapping(address => address) public tokenMapping;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -70,11 +65,9 @@ contract L1ERC1155Gateway is
         ScrollGatewayBase._initialize(_counterpart, address(0), _messenger);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1ERC1155Gateway
     function depositERC1155(address _token, uint256 _tokenId, uint256 _amount, uint256 _gasLimit)
@@ -170,11 +163,9 @@ contract L1ERC1155Gateway is
         }
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update layer 2 to layer 2 token mapping.
     /// @param _l1Token The address of ERC1155 token in layer 1.
@@ -187,11 +178,9 @@ contract L1ERC1155Gateway is
         emit UpdateTokenMapping(_l1Token, _l2Token);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to deposit ERC1155 NFT to layer 2.
     /// @param _token The address of ERC1155 NFT in layer 1.

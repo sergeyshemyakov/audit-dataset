@@ -4,7 +4,6 @@ pragma solidity 0.8.15;
 import {Hashing} from "../libraries/Hashing.sol";
 import {Types} from "../libraries/Types.sol";
 import {SecureMerkleTrie} from "../libraries/trie/SecureMerkleTrie.sol";
-
 import {Semver} from "../universal/Semver.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
 import {L2OutputOracle} from "./L2OutputOracle.sol";

@@ -8,6 +8,7 @@ import "./IEigenPodManager.sol";
  * @title Interface for solo staking pods that have their withdrawal credentials pointed to EigenLayer.
  * @author Layr Labs, Inc.
  */
+
 interface IEigenPod {
     struct Validator {
         VALIDATOR_STATUS status;
@@ -17,7 +18,6 @@ interface IEigenPod {
     enum VALIDATOR_STATUS {
         INACTIVE, //doesnt exist
         ACTIVE //staked on ethpos and withdrawal credentials are pointed
-
     }
 
     /// @notice Used to initialize the pointers to contracts crucial to the pod's functionality, in beacon proxy construction from EigenPodManager

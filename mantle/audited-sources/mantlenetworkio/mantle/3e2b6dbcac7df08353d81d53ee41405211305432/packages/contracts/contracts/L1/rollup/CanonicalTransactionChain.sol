@@ -2,7 +2,6 @@
 pragma solidity ^0.8.9;
 
 /* Library Imports */
-
 import {Lib_BVMCodec} from "../../libraries/codec/Lib_BVMCodec.sol";
 import {Lib_AddressResolver} from "../../libraries/resolver/Lib_AddressResolver.sol";
 import {AddressAliasHelper} from "../../standards/AddressAliasHelper.sol";
@@ -21,11 +20,9 @@ import {IChainStorageContainer} from "./IChainStorageContainer.sol";
  *
  */
 contract CanonicalTransactionChain is ICanonicalTransactionChain, Lib_AddressResolver {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     // L2 tx gas-related
     uint256 public constant MIN_ROLLUP_TX_GAS = 100000;
@@ -50,26 +47,23 @@ contract CanonicalTransactionChain is ICanonicalTransactionChain, Lib_AddressRes
     // slither-disable-next-line unused-state
     uint256 internal constant BYTES_TILL_TX_DATA = 65;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     uint256 public maxTransactionGasLimit;
 
-    /**
-     *
+    /***************
      * Queue State *
-     *
-     */
+     ***************/
+
     uint40 private _nextQueueIndex; // index of the first queue element not yet included
     Lib_BVMCodec.QueueElement[] queueElements;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(
         address _libAddressManager,
         uint256 _maxTransactionGasLimit,
@@ -82,11 +76,9 @@ contract CanonicalTransactionChain is ICanonicalTransactionChain, Lib_AddressRes
         enqueueL2GasPrepaid = _l2GasDiscountDivisor * _enqueueGasCost;
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /**
      * Modifier to enforce that, if configured, only the Burn Admin may
@@ -97,11 +89,9 @@ contract CanonicalTransactionChain is ICanonicalTransactionChain, Lib_AddressRes
         _;
     }
 
-    /**
-     *
+    /*******************************
      * Authorized Setter Functions *
-     *
-     */
+     *******************************/
 
     /**
      * Allows the Burn Admin to update the parameters which determine the amount of gas to burn.
@@ -116,11 +106,9 @@ contract CanonicalTransactionChain is ICanonicalTransactionChain, Lib_AddressRes
         emit L2GasParamsUpdated(l2GasDiscountDivisor, enqueueGasCost, enqueueL2GasPrepaid);
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Accesses the batch storage container.
@@ -261,9 +249,7 @@ contract CanonicalTransactionChain is ICanonicalTransactionChain, Lib_AddressRes
 
         queueElements.push(
             Lib_BVMCodec.QueueElement({
-                transactionHash: transactionHash,
-                timestamp: uint40(block.timestamp),
-                blockNumber: uint40(block.number)
+                transactionHash: transactionHash, timestamp: uint40(block.timestamp), blockNumber: uint40(block.number)
             })
         );
         uint256 queueIndex = queueElements.length - 1;
@@ -359,11 +345,9 @@ contract CanonicalTransactionChain is ICanonicalTransactionChain, Lib_AddressRes
         _nextQueueIndex = nextQueueIndex;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Returns the BatchContext located at a particular index.
@@ -410,11 +394,15 @@ contract CanonicalTransactionChain is ICanonicalTransactionChain, Lib_AddressRes
         assembly {
             extraData := shr(40, extraData)
             totalElements := and(extraData, 0x000000000000000000000000000000000000000000000000000000FFFFFFFFFF)
-            nextQueueIndex :=
-                shr(40, and(extraData, 0x00000000000000000000000000000000000000000000FFFFFFFFFF0000000000))
+            nextQueueIndex := shr(
+                40,
+                and(extraData, 0x00000000000000000000000000000000000000000000FFFFFFFFFF0000000000)
+            )
             lastTimestamp := shr(80, and(extraData, 0x0000000000000000000000000000000000FFFFFFFFFF00000000000000000000))
-            lastBlockNumber :=
-                shr(120, and(extraData, 0x000000000000000000000000FFFFFFFFFF000000000000000000000000000000))
+            lastBlockNumber := shr(
+                120,
+                and(extraData, 0x000000000000000000000000FFFFFFFFFF000000000000000000000000000000)
+            )
         }
         // solhint-enable max-line-length
 

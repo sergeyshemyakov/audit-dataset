@@ -20,7 +20,6 @@ import "../../libraries/LibConstants.sol";
 */
 contract V3toV45ChangesExternalInitializer is ExternalInitializer, MainStorage, LibConstants {
     using Addresses for address;
-
     uint256 constant ENTRY_NOT_FOUND = uint256(~0);
 
     event OrderTreeMigration(

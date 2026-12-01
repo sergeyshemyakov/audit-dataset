@@ -12,7 +12,6 @@ import {EIP712} from "@openzeppelin/contracts-v5/utils/cryptography/EIP712.sol";
 import {ECDSA} from "@openzeppelin/contracts-v5/utils/cryptography/ECDSA.sol";
 
 // Interfaces
-
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 

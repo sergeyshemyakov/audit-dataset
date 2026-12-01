@@ -3,7 +3,6 @@ pragma solidity 0.8.16;
 
 import {Cohort} from "../Common.sol";
 import "./IElectionGovernor.sol";
-
 import "./ISecurityCouncilManager.sol";
 import "./ISecurityCouncilMemberElectionGovernor.sol";
 

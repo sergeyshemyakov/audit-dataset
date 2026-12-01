@@ -1,5 +1,4 @@
 pragma solidity ^0.5.0;
-
 import "../common/Enum.sol";
 
 /// @title Executor - A contract that can execute transactions

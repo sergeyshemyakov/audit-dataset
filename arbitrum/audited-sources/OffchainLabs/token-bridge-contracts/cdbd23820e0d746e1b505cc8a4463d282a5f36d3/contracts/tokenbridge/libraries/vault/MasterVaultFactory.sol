@@ -3,7 +3,6 @@
 pragma solidity ^0.8.0;
 
 import "../ClonableBeaconProxy.sol";
-
 import "../gateway/IGatewayRouter.sol";
 import "./IMasterVaultFactory.sol";
 import "./MasterVault.sol";

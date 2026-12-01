@@ -7,7 +7,6 @@ import {
     ErrUnauthorized,
     RoleAccess
 } from "../../extensions/bridge-operator-governance/BridgeManager.sol";
-
 import {
     CoreGovernance,
     GlobalCoreGovernance,

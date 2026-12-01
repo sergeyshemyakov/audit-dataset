@@ -5,12 +5,10 @@ pragma experimental ABIEncoderV2;
 /* Library Imports */
 import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
 import {Lib_AddressResolver} from "../../libraries/resolver/Lib_AddressResolver.sol";
-
 import {Lib_SecureMerkleTrie} from "../../libraries/trie/Lib_SecureMerkleTrie.sol";
 import {Lib_EthUtils} from "../../libraries/utils/Lib_EthUtils.sol";
 
 /* Interface Imports */
-
 import {iOVM_ExecutionManager} from "../../iOVM/execution/iOVM_ExecutionManager.sol";
 import {iOVM_StateManager} from "../../iOVM/execution/iOVM_StateManager.sol";
 import {iOVM_StateManagerFactory} from "../../iOVM/execution/iOVM_StateManagerFactory.sol";
@@ -24,41 +22,36 @@ import {OVM_FraudContributor} from "./OVM_FraudContributor.sol";
  * @title OVM_StateTransitioner
  */
 contract OVM_StateTransitioner is OVM_FraudContributor, iOVM_StateTransitioner, Lib_AddressResolver {
-    /**
-     *
+    /*******************
      * Data Structures *
-     *
-     */
+     *******************/
+
     enum TransitionPhase {
         PRE_EXECUTION,
         POST_EXECUTION,
         COMPLETE
     }
 
-    /**
-     *
+    /*******************************************
      * Contract Variables: Contract References *
-     *
-     */
+     *******************************************/
+
     iOVM_ExecutionManager internal ovmExecutionManager;
     iOVM_StateManager internal ovmStateManager;
 
-    /**
-     *
+    /*******************************************
      * Contract Variables: Internal Accounting *
-     *
-     */
+     *******************************************/
+
     bytes32 internal preStateRoot;
     bytes32 internal postStateRoot;
     TransitionPhase internal phase;
     uint256 internal stateTransitionIndex;
     bytes32 internal transactionHash;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -82,11 +75,9 @@ contract OVM_StateTransitioner is OVM_FraudContributor, iOVM_StateTransitioner, 
         ovmBondManager = iOVM_BondManager(resolve("OVM_BondManager"));
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /**
      * Checks that a function is only run during a specific phase.
@@ -97,11 +88,9 @@ contract OVM_StateTransitioner is OVM_FraudContributor, iOVM_StateTransitioner, 
         _;
     }
 
-    /**
-     *
+    /**********************************
      * Public Functions: State Access *
-     *
-     */
+     **********************************/
 
     /**
      * Retrieves the state root before execution.
@@ -127,11 +116,9 @@ contract OVM_StateTransitioner is OVM_FraudContributor, iOVM_StateTransitioner, 
         return phase == TransitionPhase.COMPLETE;
     }
 
-    /**
-     *
+    /***********************************
      * Public Functions: Pre-Execution *
-     *
-     */
+     ***********************************/
 
     /**
      * Allows a user to prove the initial state of a contract.
@@ -234,11 +221,9 @@ contract OVM_StateTransitioner is OVM_FraudContributor, iOVM_StateTransitioner, 
         ovmStateManager.putContractStorage(_ovmContractAddress, _key, _value);
     }
 
-    /**
-     *
+    /*******************************
      * Public Functions: Execution *
-     *
-     */
+     *******************************/
 
     /**
      * Executes the state transition.
@@ -265,11 +250,9 @@ contract OVM_StateTransitioner is OVM_FraudContributor, iOVM_StateTransitioner, 
         phase = TransitionPhase.POST_EXECUTION;
     }
 
-    /**
-     *
+    /************************************
      * Public Functions: Post-Execution *
-     *
-     */
+     ************************************/
 
     /**
      * Allows a user to commit the final state of a contract.
@@ -332,11 +315,9 @@ contract OVM_StateTransitioner is OVM_FraudContributor, iOVM_StateTransitioner, 
         ovmStateManager.putAccount(_ovmContractAddress, account);
     }
 
-    /**
-     *
+    /**********************************
      * Public Functions: Finalization *
-     *
-     */
+     **********************************/
 
     /**
      * Finalizes the transition process.

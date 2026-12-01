@@ -30,7 +30,6 @@ contract L1GovernanceRelay {
         wards[usr] = 0;
         emit Deny(usr);
     }
-
     modifier auth() {
         require(wards[msg.sender] == 1, "L1GovernanceRelay/not-authorized");
         _;

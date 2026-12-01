@@ -3,7 +3,6 @@ pragma solidity ^0.8.9;
 
 // import { ERC20 } from "solmate/tokens/ERC20.sol";
 // import { ERC20 } from "solmate/tokens/ERC20.sol";
-
 import "./IL2StandardERC20.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
@@ -17,9 +16,7 @@ contract L2StandardERC20 is IL2StandardERC20, ERC20 {
      * @param _name ERC20 name.
      * @param _symbol ERC20 symbol.
      */
-    constructor(address _l2Bridge, address _l1Token, string memory _name, string memory _symbol)
-        ERC20(_name, _symbol)
-    {
+    constructor(address _l2Bridge, address _l1Token, string memory _name, string memory _symbol) ERC20(_name, _symbol) {
         l1Token = _l1Token;
         l2Bridge = _l2Bridge;
     }

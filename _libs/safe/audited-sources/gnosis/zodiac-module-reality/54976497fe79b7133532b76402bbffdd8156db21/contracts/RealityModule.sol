@@ -56,8 +56,9 @@ abstract contract RealityModule is Module {
         uint256 bond,
         uint256 templateId
     ) {
-        bytes memory initParams =
-            abi.encode(_owner, _avatar, _target, _oracle, timeout, cooldown, expiration, bond, templateId);
+        bytes memory initParams = abi.encode(
+            _owner, _avatar, _target, _oracle, timeout, cooldown, expiration, bond, templateId
+        );
         setUp(initParams);
     }
 
@@ -192,7 +193,9 @@ abstract contract RealityModule is Module {
     function markProposalAsInvalid(
         string memory proposalId,
         bytes32[] memory txHashes // owner only is checked in markProposalAsInvalidByHash(bytes32)
-    ) public {
+    )
+        public
+    {
         string memory question = buildQuestion(proposalId, txHashes);
         bytes32 questionHash = keccak256(bytes(question));
         markProposalAsInvalidByHash(questionHash);
@@ -301,9 +304,10 @@ abstract contract RealityModule is Module {
     function getQuestionId(string memory question, uint256 nonce) public view returns (bytes32) {
         // Ask the question with a starting time of 0, so that it can be immediately answered
         bytes32 contentHash = keccak256(abi.encodePacked(template, uint32(0), question));
-        return keccak256(
-            abi.encodePacked(contentHash, questionArbitrator, questionTimeout, minimumBond, oracle, this, nonce)
-        );
+        return
+            keccak256(
+                abi.encodePacked(contentHash, questionArbitrator, questionTimeout, minimumBond, oracle, this, nonce)
+            );
     }
 
     /// @dev Returns the chain id used by this contract.

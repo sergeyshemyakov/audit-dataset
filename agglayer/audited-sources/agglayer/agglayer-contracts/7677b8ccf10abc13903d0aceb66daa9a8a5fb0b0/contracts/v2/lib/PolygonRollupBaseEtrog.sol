@@ -2,13 +2,11 @@
 pragma solidity ^0.8.20;
 
 import "../../interfaces/IPolygonZkEVMErrors.sol";
-
 import "../PolygonRollupManager.sol";
 import "../interfaces/IPolygonRollupBase.sol";
 import "../interfaces/IPolygonZkEVMBridgeV2.sol";
 import "../interfaces/IPolygonZkEVMGlobalExitRootV2.sol";
 import "../interfaces/IPolygonZkEVMVEtrogErrors.sol";
-
 import "./PolygonConstantsBase.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
@@ -24,12 +22,7 @@ import "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeab
  * The aggregators will be able to verify the sequenced state with zkProofs and therefore make available the withdrawals from L2 network.
  * To enter and exit of the L2 network will be used a PolygonZkEVMBridge smart contract that will be deployed in both networks.
  */
-contract PolygonRollupBaseEtrog is
-    Initializable,
-    PolygonConstantsBase,
-    IPolygonZkEVMVEtrogErrors,
-    IPolygonRollupBase
-{
+contract PolygonRollupBaseEtrog is Initializable, PolygonConstantsBase, IPolygonZkEVMVEtrogErrors, IPolygonRollupBase {
     // Interface cehcks renaming
     using SafeERC20Upgradeable for IERC20Upgradeable;
 

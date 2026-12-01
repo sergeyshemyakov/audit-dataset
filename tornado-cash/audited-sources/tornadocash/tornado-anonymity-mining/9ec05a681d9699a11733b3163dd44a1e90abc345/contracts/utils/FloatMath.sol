@@ -15,13 +15,13 @@ pragma solidity ^0.5.0 || ^0.6.0 || ^0.7.0;
  */
 library FloatMath {
     /*
-    * Minimum value signed 64.64-bit fixed point number may have.
-    */
+     * Minimum value signed 64.64-bit fixed point number may have.
+     */
     int128 private constant MIN_64x64 = -0x80000000000000000000000000000000;
 
     /*
-    * Maximum value signed 64.64-bit fixed point number may have.
-    */
+     * Maximum value signed 64.64-bit fixed point number may have.
+     */
     int128 private constant MAX_64x64 = 0x7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF;
 
     /**
@@ -394,8 +394,8 @@ library FloatMath {
             msb += 2;
         }
         if (xc >= 0x2) {
-            msb += 1;
-        } // No need to shift xc anymore
+            msb += 1; // No need to shift xc anymore
+        }
 
         int256 result = msb - 64 << 64;
         uint256 ux = uint256(x) << uint256(127 - msb);
@@ -431,8 +431,8 @@ library FloatMath {
         require(x < 0x400000000000000000); // Overflow
 
         if (x < -0x400000000000000000) {
-            return 0;
-        } // Underflow
+            return 0; // Underflow
+        }
 
         uint256 result = 0x80000000000000000000000000000000;
 
@@ -645,8 +645,8 @@ library FloatMath {
         require(x < 0x400000000000000000); // Overflow
 
         if (x < -0x400000000000000000) {
-            return 0;
-        } // Underflow
+            return 0; // Underflow
+        }
 
         return exp_2(int128(int256(x) * 0x171547652B82FE1777D0FFDA0D23A7D12 >> 128));
     }
@@ -690,8 +690,8 @@ library FloatMath {
                 msb += 2;
             }
             if (xc >= 0x2) {
-                msb += 1;
-            } // No need to shift xc anymore
+                msb += 1; // No need to shift xc anymore
+            }
 
             result = (x << 255 - msb) / ((y - 1 >> msb - 191) + 1);
             require(result <= 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF);
@@ -766,8 +766,8 @@ library FloatMath {
                 msb += 2;
             }
             if (xc >= 0x2) {
-                msb += 1;
-            } // No need to shift xc anymore
+                msb += 1; // No need to shift xc anymore
+            }
 
             int256 xe = msb - 127;
             if (xe > 0) {
@@ -791,8 +791,8 @@ library FloatMath {
                         result >>= 127;
                     }
                     if (re < -127) {
-                        return 0;
-                    } // Underflow
+                        return 0; // Underflow
+                    }
                     require(re < 128); // Overflow
                 } else {
                     x = x * x;
@@ -805,8 +805,8 @@ library FloatMath {
                         x >>= 127;
                     }
                     if (xe < -127) {
-                        return 0;
-                    } // Underflow
+                        return 0; // Underflow
+                    }
                     require(xe < 128); // Overflow
                 }
             }

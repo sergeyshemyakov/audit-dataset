@@ -44,8 +44,9 @@ contract LineaRollup is
         address _livenessRecoveryOperator,
         address _yieldManager
     ) external onlyInitializedVersion(0) reinitializer(8) {
-        bytes32 genesisShnarf =
-            _computeShnarf(EMPTY_HASH, EMPTY_HASH, _initializationData.initialStateRootHash, EMPTY_HASH, EMPTY_HASH);
+        bytes32 genesisShnarf = _computeShnarf(
+            EMPTY_HASH, EMPTY_HASH, _initializationData.initialStateRootHash, EMPTY_HASH, EMPTY_HASH
+        );
 
         _blobShnarfExists[genesisShnarf] = SHNARF_EXISTS_DEFAULT_VALUE;
 

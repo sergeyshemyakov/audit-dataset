@@ -12,6 +12,7 @@ import "./ZkAsset.sol";
  * Copyright Spilbury Holdings Ltd 2019. All rights reserved.
  *
  */
+
 contract ZkAssetOwnable is ZkAsset {
     using ProofUtils for uint24;
     using SafeMath8 for uint8;

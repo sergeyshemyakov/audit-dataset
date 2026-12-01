@@ -5,7 +5,6 @@ import "../interfaces/IEigenLayrDelegation.sol";
 import "../interfaces/IEigenPodManager.sol";
 import "../interfaces/IInvestmentManager.sol";
 import "../interfaces/IInvestmentStrategy.sol";
-
 import "../interfaces/ISlasher.sol";
 import "@openzeppelin/contracts/token/ERC1155/IERC1155.sol";
 

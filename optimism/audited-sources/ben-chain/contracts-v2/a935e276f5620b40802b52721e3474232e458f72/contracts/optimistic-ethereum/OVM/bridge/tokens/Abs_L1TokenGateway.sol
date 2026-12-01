@@ -24,18 +24,15 @@ import {OVM_CrossDomainEnabled} from "../../../libraries/bridge/OVM_CrossDomainE
  * Runtime target: EVM
  */
 abstract contract Abs_L1TokenGateway is iOVM_L1TokenGateway, OVM_CrossDomainEnabled {
-    /**
-     *
+    /********************************
      * External Contract References *
-     *
-     */
+     ********************************/
+
     address public l2DepositedToken;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _l2DepositedToken iOVM_L2DepositedToken-compatible address on the chain being deposited into.
@@ -45,11 +42,9 @@ abstract contract Abs_L1TokenGateway is iOVM_L1TokenGateway, OVM_CrossDomainEnab
         l2DepositedToken = _l2DepositedToken;
     }
 
-    /**
-     *
+    /********************************
      * Overridable Accounting logic *
-     *
-     */
+     ********************************/
 
     // Default gas value which can be overridden if more complex logic runs on L2.
     uint32 public DEFAULT_FINALIZE_DEPOSIT_L2_GAS = 1200000;
@@ -64,7 +59,10 @@ abstract contract Abs_L1TokenGateway is iOVM_L1TokenGateway, OVM_CrossDomainEnab
     function _handleFinalizeWithdrawal(
         address, // _to,
         uint256 // _amount
-    ) internal virtual {
+    )
+        internal
+        virtual
+    {
         revert("Implement me in child contracts");
     }
 
@@ -80,7 +78,10 @@ abstract contract Abs_L1TokenGateway is iOVM_L1TokenGateway, OVM_CrossDomainEnab
         address, // _from,
         address, // _to,
         uint256 // _amount
-    ) internal virtual {
+    )
+        internal
+        virtual
+    {
         revert("Implement me in child contracts");
     }
 
@@ -89,15 +90,14 @@ abstract contract Abs_L1TokenGateway is iOVM_L1TokenGateway, OVM_CrossDomainEnab
      * dynamic, and the above public constant does not suffice.
      *
      */
+
     function getFinalizeDepositL2Gas() public view returns (uint32) {
         return DEFAULT_FINALIZE_DEPOSIT_L2_GAS;
     }
 
-    /**
-     *
+    /**************
      * Depositing *
-     *
-     */
+     **************/
 
     /**
      * @dev deposit an amount of the ERC20 to the caller's balance on L2
@@ -137,11 +137,9 @@ abstract contract Abs_L1TokenGateway is iOVM_L1TokenGateway, OVM_CrossDomainEnab
         emit DepositInitiated(_from, _to, _amount);
     }
 
-    /**
-     *
+    /*************************
      * Cross-chain Functions *
-     *
-     */
+     *************************/
 
     /**
      * @dev Complete a withdrawal from L2 to L1, and credit funds to the recipient's balance of the

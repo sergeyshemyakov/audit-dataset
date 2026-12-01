@@ -2,7 +2,6 @@
 pragma solidity 0.8.30;
 
 import {TreasuryStorage} from "./TreasuryStorage.sol";
-
 import {IStakedUSX} from "./interfaces/IStakedUSX.sol";
 import {IUSX} from "./interfaces/IUSX.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";

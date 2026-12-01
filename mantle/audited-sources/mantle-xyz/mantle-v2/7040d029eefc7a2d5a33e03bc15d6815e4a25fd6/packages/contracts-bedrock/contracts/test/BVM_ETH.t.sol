@@ -17,3 +17,4 @@ contract BVM_ETH_Test is BVMETH_Initializer {
         l2ETH.mint(alice, 1000);
     }
 }
+

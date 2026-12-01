@@ -26,12 +26,15 @@ interface IERC721 {
 contract AvatarIsOwnerOfERC721 is ICustomCondition {
     function check(
         address to,
-        uint256, /* value */
+        uint256,
+        /* value */
         bytes calldata data,
-        Operation, /* operation */
+        Operation,
+        /* operation */
         uint256 location,
         uint256 size,
-        bytes calldata, /* extra */
+        bytes calldata,
+        /* extra */
         bytes32[] calldata /* pluckedValues */
     ) public view returns (bool success, AllowanceConsumption[] memory consumptions) {
         address avatar = IModifier(msg.sender).avatar();

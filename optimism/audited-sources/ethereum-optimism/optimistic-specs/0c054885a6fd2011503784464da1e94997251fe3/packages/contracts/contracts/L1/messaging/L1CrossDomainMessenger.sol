@@ -3,7 +3,6 @@ pragma solidity ^0.8.9;
 
 // solhint-disable max-line-length
 /* Library Imports */
-
 import {Lib_CrossDomainUtils} from "@eth-optimism/contracts/libraries/bridge/Lib_CrossDomainUtils.sol";
 import {Lib_OVMCodec} from "@eth-optimism/contracts/libraries/codec/Lib_OVMCodec.sol";
 import {Lib_DefaultValues} from "@eth-optimism/contracts/libraries/constants/Lib_DefaultValues.sol";
@@ -12,7 +11,6 @@ import {Lib_SecureMerkleTrie} from "@eth-optimism/contracts/libraries/trie/Lib_S
 import {AddressAliasHelper} from "@eth-optimism/contracts/standards/AddressAliasHelper.sol";
 
 /* Interface Imports */
-
 import {OptimismPortal} from "../OptimismPortal.sol";
 import {IL1CrossDomainMessenger} from "./IL1CrossDomainMessenger.sol";
 
@@ -36,20 +34,17 @@ contract L1CrossDomainMessenger is
     PausableUpgradeable,
     ReentrancyGuardUpgradeable
 {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event MessageBlocked(bytes32 indexed _xDomainCalldataHash);
 
     event MessageAllowed(bytes32 indexed _xDomainCalldataHash);
 
-    /**
-     *
+    /**********************
      * Contract Variables *
-     *
-     */
+     **********************/
     OptimismPortal public optimismPortal;
     address public l2CrossDomainMessenger;
 
@@ -64,11 +59,9 @@ contract L1CrossDomainMessenger is
 
     address internal xDomainMsgSender = Lib_DefaultValues.DEFAULT_XDOMAIN_SENDER;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * This contract is intended to be behind a delegate proxy.
@@ -76,11 +69,9 @@ contract L1CrossDomainMessenger is
      */
     constructor() {}
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @param _optimismPortal Address of the OptimismPortal.
@@ -200,11 +191,9 @@ contract L1CrossDomainMessenger is
         relayedMessages[relayId] = true;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Sends a cross domain message. To preserve backwards compatibility,

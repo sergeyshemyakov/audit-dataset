@@ -5,7 +5,6 @@ pragma solidity ^0.8.0;
 
 import "../token/ERC1155/IERC1155Receiver.sol";
 import "../token/ERC721/IERC721Receiver.sol";
-
 import "../utils/Address.sol";
 import "../utils/Context.sol";
 import "../utils/cryptography/ECDSA.sol";
@@ -231,11 +230,7 @@ abstract contract Governor is Context, ERC165, EIP712, IGovernor, IERC721Receive
     /**
      * @dev Get the voting weight of `account` at a specific `timepoint`, for a vote as described by `params`.
      */
-    function _getVotes(address account, uint256 timepoint, bytes memory params)
-        internal
-        view
-        virtual
-        returns (uint256);
+    function _getVotes(address account, uint256 timepoint, bytes memory params) internal view virtual returns (uint256);
 
     /**
      * @dev Register a vote for `proposalId` by `account` with a given `support`, voting `weight` and voting `params`.
@@ -354,12 +349,16 @@ abstract contract Governor is Context, ERC165, EIP712, IGovernor, IERC721Receive
      * @dev Internal execution mechanism. Can be overridden to implement different execution mechanism
      */
     function _execute(
-        uint256, /* proposalId */
+        uint256,
+        /* proposalId */
         address[] memory targets,
         uint256[] memory values,
         bytes[] memory calldatas,
         bytes32 /*descriptionHash*/
-    ) internal virtual {
+    )
+        internal
+        virtual
+    {
         string memory errorMessage = "Governor: call reverted without message";
         for (uint256 i = 0; i < targets.length; ++i) {
             (bool success, bytes memory returndata) = targets[i].call{value: values[i]}(calldatas[i]);
@@ -371,12 +370,17 @@ abstract contract Governor is Context, ERC165, EIP712, IGovernor, IERC721Receive
      * @dev Hook before execution is triggered.
      */
     function _beforeExecute(
-        uint256, /* proposalId */
+        uint256,
+        /* proposalId */
         address[] memory targets,
-        uint256[] memory, /* values */
+        uint256[] memory,
+        /* values */
         bytes[] memory calldatas,
         bytes32 /*descriptionHash*/
-    ) internal virtual {
+    )
+        internal
+        virtual
+    {
         if (_executor() != address(this)) {
             for (uint256 i = 0; i < targets.length; ++i) {
                 if (targets[i] == address(this)) {
@@ -390,12 +394,19 @@ abstract contract Governor is Context, ERC165, EIP712, IGovernor, IERC721Receive
      * @dev Hook after execution is triggered.
      */
     function _afterExecute(
-        uint256, /* proposalId */
-        address[] memory, /* targets */
-        uint256[] memory, /* values */
-        bytes[] memory, /* calldatas */
+        uint256,
+        /* proposalId */
+        address[] memory,
+        /* targets */
+        uint256[] memory,
+        /* values */
+        bytes[] memory,
+        /* calldatas */
         bytes32 /*descriptionHash*/
-    ) internal virtual {
+    )
+        internal
+        virtual
+    {
         if (_executor() != address(this)) {
             if (!_governanceCall.empty()) {
                 _governanceCall.clear();
@@ -494,8 +505,9 @@ abstract contract Governor is Context, ERC165, EIP712, IGovernor, IERC721Receive
         override
         returns (uint256)
     {
-        address voter =
-            ECDSA.recover(_hashTypedDataV4(keccak256(abi.encode(BALLOT_TYPEHASH, proposalId, support))), v, r, s);
+        address voter = ECDSA.recover(
+            _hashTypedDataV4(keccak256(abi.encode(BALLOT_TYPEHASH, proposalId, support))), v, r, s
+        );
         return _castVote(proposalId, voter, support, "");
     }
 

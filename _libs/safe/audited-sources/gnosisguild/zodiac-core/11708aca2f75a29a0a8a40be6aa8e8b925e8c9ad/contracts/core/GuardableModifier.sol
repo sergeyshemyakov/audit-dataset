@@ -24,21 +24,22 @@ abstract contract GuardableModifier is Module, Guardable, Modifier {
     {
         address currentGuard = guard;
         if (currentGuard != address(0)) {
-            IGuard(currentGuard).checkTransaction(
-                /// Transaction info used by module transactions.
-                to,
-                value,
-                data,
-                operation,
-                /// Zero out the redundant transaction information only used for Safe multisig transctions.
-                0,
-                0,
-                0,
-                address(0),
-                payable(0),
-                "",
-                sentOrSignedByModule()
-            );
+            IGuard(currentGuard)
+                .checkTransaction(
+                    /// Transaction info used by module transactions.
+                    to,
+                    value,
+                    data,
+                    operation,
+                    /// Zero out the redundant transaction information only used for Safe multisig transctions.
+                    0,
+                    0,
+                    0,
+                    address(0),
+                    payable(0),
+                    "",
+                    sentOrSignedByModule()
+                );
         }
         success = IAvatar(target).execTransactionFromModule(to, value, data, operation);
         if (currentGuard != address(0)) {
@@ -60,21 +61,22 @@ abstract contract GuardableModifier is Module, Guardable, Modifier {
     {
         address currentGuard = guard;
         if (currentGuard != address(0)) {
-            IGuard(currentGuard).checkTransaction(
-                /// Transaction info used by module transactions.
-                to,
-                value,
-                data,
-                operation,
-                /// Zero out the redundant transaction information only used for Safe multisig transctions.
-                0,
-                0,
-                0,
-                address(0),
-                payable(0),
-                "",
-                sentOrSignedByModule()
-            );
+            IGuard(currentGuard)
+                .checkTransaction(
+                    /// Transaction info used by module transactions.
+                    to,
+                    value,
+                    data,
+                    operation,
+                    /// Zero out the redundant transaction information only used for Safe multisig transctions.
+                    0,
+                    0,
+                    0,
+                    address(0),
+                    payable(0),
+                    "",
+                    sentOrSignedByModule()
+                );
         }
 
         (success, returnData) = IAvatar(target).execTransactionFromModuleReturnData(to, value, data, operation);

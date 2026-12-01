@@ -1,13 +1,12 @@
 pragma solidity ^0.5.2;
 
 import "../interfaces/IFactRegistry.sol";
-
 import "../libraries/Common.sol";
 import "../upgrade/ProxyStorage.sol";
+
 /*
   Holds ALL the main contract state (storage) variables.
 */
-
 contract MainStorage is ProxyStorage {
     IFactRegistry escapeVerifier_;
 

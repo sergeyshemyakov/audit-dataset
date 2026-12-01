@@ -5,7 +5,6 @@ import {IATPCore} from "@atp/atps/base/IATP.sol";
 import {NCATP} from "@atp/atps/noclaim/NCATP.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
-
 import {IStakingRegistry} from "src/staking-registry/StakingRegistry.sol";
 import {BN254Lib} from "src/staking-registry/libs/BN254.sol";
 import {ATPNonWithdrawableStaker} from "src/staking/ATPNonWithdrawableStaker.sol";

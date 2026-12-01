@@ -18,7 +18,11 @@ contract MockPrecompile {
         address, /*consensusAddr*/
         bytes calldata, /*_header1*/
         bytes calldata /*_header2*/
-    ) public pure returns (bool _validEvidence) {
+    )
+        public
+        pure
+        returns (bool _validEvidence)
+    {
         return true;
     }
 

@@ -35,8 +35,12 @@ abstract contract Proxy {
 
             switch result
             // delegatecall returns 0 on error.
-            case 0 { revert(0x00, returndatasize()) }
-            default { return(0x00, returndatasize()) }
+            case 0 {
+                revert(0x00, returndatasize())
+            }
+            default {
+                return(0x00, returndatasize())
+            }
         }
     }
 

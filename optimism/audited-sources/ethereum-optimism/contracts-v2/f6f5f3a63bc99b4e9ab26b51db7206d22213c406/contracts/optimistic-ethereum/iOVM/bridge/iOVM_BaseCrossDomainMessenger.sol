@@ -6,11 +6,9 @@ pragma experimental ABIEncoderV2;
  * @title iOVM_BaseCrossDomainMessenger
  */
 interface iOVM_BaseCrossDomainMessenger {
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Sends a cross domain message to the target messenger.

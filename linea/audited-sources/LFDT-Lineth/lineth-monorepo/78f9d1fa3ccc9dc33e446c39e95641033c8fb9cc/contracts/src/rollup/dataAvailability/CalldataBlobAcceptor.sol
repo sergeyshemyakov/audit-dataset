@@ -80,7 +80,9 @@ abstract contract CalldataBlobAcceptor is LocalShnarfProvider, ShnarfDataAccepto
 
         bytes4 errorSelector = IAcceptCalldataBlobs.FirstByteIsNotZero.selector;
         assembly {
-            for { let i := _data.length } gt(i, 0) {} {
+            for {
+                let i := _data.length
+            } gt(i, 0) {} {
                 i := sub(i, 0x20)
                 let chunk := calldataload(add(_data.offset, i))
                 if iszero(iszero(and(chunk, 0xFF00000000000000000000000000000000000000000000000000000000000000))) {
@@ -88,10 +90,11 @@ abstract contract CalldataBlobAcceptor is LocalShnarfProvider, ShnarfDataAccepto
                     mstore(ptr, errorSelector)
                     revert(ptr, 0x4)
                 }
-                compressedDataComputedY :=
-                    addmod(
-                        mulmod(compressedDataComputedY, _dataEvaluationPoint, BLS_CURVE_MODULUS), chunk, BLS_CURVE_MODULUS
-                    )
+                compressedDataComputedY := addmod(
+                    mulmod(compressedDataComputedY, _dataEvaluationPoint, BLS_CURVE_MODULUS),
+                    chunk,
+                    BLS_CURVE_MODULUS
+                )
             }
         }
     }

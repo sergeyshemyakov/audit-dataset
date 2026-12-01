@@ -112,17 +112,16 @@ library P256 {
             // Perform staticcall and check result, note that Yul evaluates expressions from right
             // to left. See <https://docs.soliditylang.org/en/v0.8.26/yul.html#function-calls>.
             mstore(0, 0)
-            success :=
+            success := and(
                 and(
-                    and(
-                        // Return data is exactly 32-bytes long
-                        eq(returndatasize(), 32),
-                        // Return data is exactly the value 0x00..01
-                        eq(mload(0), 1)
-                    ),
-                    // Call does not revert
-                    staticcall(gas(), verifier, input, 160, 0, 32)
-                )
+                    // Return data is exactly 32-bytes long
+                    eq(returndatasize(), 32),
+                    // Return data is exactly the value 0x00..01
+                    eq(mload(0), 1)
+                ),
+                // Call does not revert
+                staticcall(gas(), verifier, input, 160, 0, 32)
+            )
         }
     }
 

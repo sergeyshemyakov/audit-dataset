@@ -31,7 +31,6 @@ contract Mixer is MerkleTreeWithHistory {
     address public operator;
     bool public isDepositsDisabled;
     bool public isVerifierUpdateDisabled;
-
     modifier onlyOperator() {
         require(msg.sender == operator, "Only operator can call this function.");
         _;
@@ -41,10 +40,10 @@ contract Mixer is MerkleTreeWithHistory {
     event Withdrawal(address to, uint256 nullifierHash, address indexed relayer, uint256 fee);
 
     /**
-     * @dev The constructor
-     * @param _verifier the address of SNARK verifier for this contract
-     * @param _merkleTreeHeight the height of deposits' Merkle Tree
-     * @param _operator operator address (see operator above)
+     *   @dev The constructor
+     *   @param _verifier the address of SNARK verifier for this contract
+     *   @param _merkleTreeHeight the height of deposits' Merkle Tree
+     *   @param _operator operator address (see operator above)
      */
     constructor(IVerifier _verifier, uint256 _denomination, uint8 _merkleTreeHeight, address _operator)
         public
@@ -57,8 +56,8 @@ contract Mixer is MerkleTreeWithHistory {
     }
 
     /**
-     * @dev Deposit funds into mixer. The caller must send (for ETH) or approve (for ERC20) value equal to or `denomination` of this mixer.
-     * @param _commitment the note commitment, which is PedersenHash(nullifier + secret)
+     *   @dev Deposit funds into mixer. The caller must send (for ETH) or approve (for ERC20) value equal to or `denomination` of this mixer.
+     *   @param _commitment the note commitment, which is PedersenHash(nullifier + secret)
      */
     function deposit(uint256 _commitment) public payable {
         require(!isDepositsDisabled, "deposits are disabled");
@@ -76,12 +75,12 @@ contract Mixer is MerkleTreeWithHistory {
     function _processDeposit() internal;
 
     /**
-     * @dev Withdraw deposit from the mixer. `proof` is a zkSNARK proof data, and input is an array of circuit public inputs
-     * `input` array consists of:
-     *   - merkle root of all deposits in the mixer
-     *   - hash of unique deposit nullifier to prevent double spends
-     *   - the receiver of funds
-     *   - optional fee that goes to the transaction sender (usually a relay)
+     *   @dev Withdraw deposit from the mixer. `proof` is a zkSNARK proof data, and input is an array of circuit public inputs
+     *   `input` array consists of:
+     *     - merkle root of all deposits in the mixer
+     *     - hash of unique deposit nullifier to prevent double spends
+     *     - the receiver of funds
+     *     - optional fee that goes to the transaction sender (usually a relay)
      */
     function withdraw(uint256[8] memory _proof, uint256[6] memory _input) public payable {
         uint256 root = _input[0];
@@ -114,16 +113,16 @@ contract Mixer is MerkleTreeWithHistory {
     }
 
     /**
-     * @dev Allow operator to temporarily disable new deposits. This is needed to protect users funds in case a vulnerability is discovered.
-     * It does not affect existing deposits.
+     *   @dev Allow operator to temporarily disable new deposits. This is needed to protect users funds in case a vulnerability is discovered.
+     *   It does not affect existing deposits.
      */
     function toggleDeposits(bool _state) external onlyOperator {
         isDepositsDisabled = _state;
     }
 
     /**
-     * @dev allow operator to update SNARK verification keys. This is needed to update keys after the final trusted setup ceremony is held.
-     * After that operator is supposed to permanently disable this ability.
+     *   @dev allow operator to update SNARK verification keys. This is needed to update keys after the final trusted setup ceremony is held.
+     *   After that operator is supposed to permanently disable this ability.
      */
     function updateVerifier(address _newVerifier) external onlyOperator {
         require(!isVerifierUpdateDisabled, "Verifier updates have been disabled.");
@@ -131,8 +130,8 @@ contract Mixer is MerkleTreeWithHistory {
     }
 
     /**
-     * @dev an option for operator to permanently disable verification keys update ability.
-     * This is supposed to be called after the final trusted setup ceremony is held.
+     *   @dev an option for operator to permanently disable verification keys update ability.
+     *   This is supposed to be called after the final trusted setup ceremony is held.
      */
     function disableVerifierUpdate() external onlyOperator {
         isVerifierUpdateDisabled = true;

@@ -3,20 +3,16 @@
 pragma solidity 0.8.20;
 
 import "../../../interfaces/IPolygonZkEVMBridge.sol";
-
 import "../../../interfaces/IVerifierRollup.sol";
 import "../../../lib/EmergencyManager.sol";
-
 import "../../interfaces/IPolygonPessimisticConsensus.sol";
 import "../../interfaces/IPolygonRollupBase.sol";
 import "../../interfaces/IPolygonZkEVMGlobalExitRootV2.sol";
-
 import "../../interfaces/ISP1Verifier.sol";
 import "../../lib/LegacyZKEVMStateVariables.sol";
 import "../../lib/PolygonAccessControlUpgradeable.sol";
 import "../../lib/PolygonConstantsBase.sol";
 import "../../lib/PolygonTransparentProxy.sol";
-
 import "./IPolygonRollupManagerPessimistic.sol";
 import "@openzeppelin/contracts-upgradeable4/token/ERC20/utils/SafeERC20Upgradeable.sol";
 
@@ -538,9 +534,8 @@ contract PolygonRollupManagerPessimistic is
         emit CreateNewRollup(rollupID, rollupTypeID, rollupAddress, chainID, gasTokenAddress);
 
         // Initialize new rollup
-        IPolygonRollupBase(rollupAddress).initialize(
-            admin, sequencer, rollupID, gasTokenAddress, sequencerURL, networkName
-        );
+        IPolygonRollupBase(rollupAddress)
+            .initialize(admin, sequencer, rollupID, gasTokenAddress, sequencerURL, networkName);
     }
 
     /**

@@ -6,38 +6,33 @@ pragma solidity ^0.7.0;
  * @dev Adapted from "RLPReader" by Hamdi Allam (hamdi.allam97@gmail.com).
  */
 library Lib_RLPReader {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
+
     uint256 internal constant MAX_LIST_LENGTH = 32;
 
-    /**
-     *
+    /*********
      * Enums *
-     *
-     */
+     *********/
+
     enum RLPItemType {
         DATA_ITEM,
         LIST_ITEM
     }
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct RLPItem {
         uint256 length;
         uint256 ptr;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Converts bytes to a reference to memory position and length.
@@ -158,7 +153,9 @@ library Lib_RLPReader {
             out := mload(ptr)
 
             // Shift the bytes over to match the item size.
-            if lt(itemLength, 32) { out := div(out, exp(256, sub(32, itemLength))) }
+            if lt(itemLength, 32) {
+                out := div(out, exp(256, sub(32, itemLength)))
+            }
         }
 
         return out;
@@ -250,11 +247,9 @@ library Lib_RLPReader {
         return _copy(_in);
     }
 
-    /**
-     *
+    /*********************
      * Private Functions *
-     *
-     */
+     *********************/
 
     /**
      * Decodes the length of an RLP item.

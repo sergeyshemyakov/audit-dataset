@@ -54,6 +54,7 @@ contract AnchorPriceOracle is Exponential, OracleErrorReporter {
     struct Anchor {
         // floor(block.number / numBlocksPerPeriod) + 1
         uint256 period;
+
         // Price in ETH, scaled by 1e18
         uint256 priceMantissa;
     }
@@ -312,9 +313,10 @@ contract AnchorPriceOracle is Exponential, OracleErrorReporter {
         // zero price is more likely as the result of bad input from the caller of this function
         if (isZeroExp(localVars.anchorPrice)) {
             // If we get here price could also be zero, but it does not seem worthwhile to distinguish the 3rd case
-            return failOracle(
-                asset, Error.FAILED_TO_SET_PRICE, FailureInfo.SET_PRICE_NO_ANCHOR_PRICE_OR_INITIAL_PRICE_ZERO
-            );
+            return
+                failOracle(
+                    asset, Error.FAILED_TO_SET_PRICE, FailureInfo.SET_PRICE_NO_ANCHOR_PRICE_OR_INITIAL_PRICE_ZERO
+                );
         }
 
         if (isZeroExp(localVars.price)) {

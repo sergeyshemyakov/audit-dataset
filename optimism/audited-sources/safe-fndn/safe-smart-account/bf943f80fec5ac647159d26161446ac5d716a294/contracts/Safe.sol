@@ -6,13 +6,10 @@ import "./base/GuardManager.sol";
 import "./base/ModuleManager.sol";
 import "./base/OwnerManager.sol";
 import "./common/NativeCurrencyPaymentFallback.sol";
-
 import "./common/SecuredTokenTransfer.sol";
 import "./common/SignatureDecoder.sol";
 import "./common/Singleton.sol";
-
 import "./common/StorageAccessible.sol";
-
 import "./external/SafeMath.sol";
 import "./interfaces/ISignatureValidator.sol";
 
@@ -183,22 +180,23 @@ contract Safe is
         address guard = getGuard();
         {
             if (guard != address(0)) {
-                Guard(guard).checkTransaction(
-                    // Transaction info
-                    to,
-                    value,
-                    data,
-                    operation,
-                    safeTxGas,
-                    // Payment info
-                    baseGas,
-                    gasPrice,
-                    gasToken,
-                    refundReceiver,
-                    // Signature info
-                    signatures,
-                    msg.sender
-                );
+                Guard(guard)
+                    .checkTransaction(
+                        // Transaction info
+                        to,
+                        value,
+                        data,
+                        operation,
+                        safeTxGas,
+                        // Payment info
+                        baseGas,
+                        gasPrice,
+                        gasToken,
+                        refundReceiver,
+                        // Signature info
+                        signatures,
+                        msg.sender
+                    );
             }
         }
         // We require some gas to emit the events (at least 2500) after the execution and some to perform code until the execution (500)

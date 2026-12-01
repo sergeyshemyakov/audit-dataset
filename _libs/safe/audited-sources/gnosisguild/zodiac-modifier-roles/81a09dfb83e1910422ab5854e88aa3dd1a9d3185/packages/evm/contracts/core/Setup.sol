@@ -5,7 +5,6 @@
 pragma solidity >=0.8.17 <0.9.0;
 
 import "../common/AllowanceConsumer.sol";
-
 import "./Storage.sol";
 import "./serialize/ConditionStorer.sol";
 

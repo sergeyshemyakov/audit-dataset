@@ -4,7 +4,6 @@ pragma solidity ^0.6.12;
 import "../../components/ERC721Receiver.sol";
 import "../../components/Freezable.sol";
 import "../../components/KeyGetters.sol";
-
 import "../../components/MainGovernance.sol";
 import "../../components/TokenTransfers.sol";
 import "../../components/UsersV2.sol";
@@ -33,7 +32,12 @@ contract PerpetualTokensAndRampingV2 is
     CompositeActionsV2,
     Withdrawals
 {
-    function initialize(bytes calldata /* data */ ) external override {
+    function initialize(
+        bytes calldata /* data */
+    )
+        external
+        override
+    {
         revert("NOT_IMPLEMENTED");
     }
 

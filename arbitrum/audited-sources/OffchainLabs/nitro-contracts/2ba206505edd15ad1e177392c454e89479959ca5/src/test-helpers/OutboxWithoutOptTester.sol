@@ -6,7 +6,6 @@ pragma solidity ^0.8.4;
 
 import "../bridge/IBridge.sol";
 import "../bridge/IOutbox.sol";
-
 import "../libraries/DelegateCallAware.sol";
 import {
     AlreadyInit,
@@ -40,7 +39,6 @@ contract OutboxWithoutOptTester is DelegateCallAware, IOutbox {
     // Note, these variables are set and then wiped during a single transaction.
     // Therefore their values don't need to be maintained, and their slots will
     // be empty outside of transactions
-
     L2ToL1Context internal context;
     uint128 public constant OUTBOX_VERSION = 2;
 

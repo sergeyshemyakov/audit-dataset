@@ -65,6 +65,7 @@ abstract contract UUPSUpgradeable is Initializable, IERC1822Proxiable {
     function __UUPSUpgradeable_init() internal onlyInitializing {}
 
     function __UUPSUpgradeable_init_unchained() internal onlyInitializing {}
+
     /**
      * @dev Implementation of the ERC-1822 {proxiableUUID} function. This returns the storage slot used by the
      * implementation. It is used to validate the implementation's compatibility when performing an upgrade.
@@ -73,7 +74,6 @@ abstract contract UUPSUpgradeable is Initializable, IERC1822Proxiable {
      * bricking a proxy that upgrades to it, by delegating to itself until out of gas. Thus it is critical that this
      * function revert if invoked through a proxy. This is guaranteed by the `notDelegated` modifier.
      */
-
     function proxiableUUID() external view virtual notDelegated returns (bytes32) {
         return ERC1967Utils.IMPLEMENTATION_SLOT;
     }

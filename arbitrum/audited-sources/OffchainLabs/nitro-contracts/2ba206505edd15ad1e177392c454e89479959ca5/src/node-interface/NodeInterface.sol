@@ -5,7 +5,7 @@
 pragma solidity >=0.4.21 <0.9.0;
 
 /**
- * @title Interface for providing gas estimation for retryable auto-redeems and constructing outbox proofs
+ *  @title Interface for providing gas estimation for retryable auto-redeems and constructing outbox proofs
  *  @notice This contract doesn't exist on-chain. Instead it is a virtual interface accessible at
  *  0x00000000000000000000000000000000000000C8
  *  This is a cute trick to allow an Arbitrum node to provide data without us having to implement additional RPCs

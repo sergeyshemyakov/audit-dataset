@@ -26,36 +26,47 @@ contract PlonkVerifier {
         11559732032986387107991004021392285783925812861821192530917403151452391805634;
     uint256 private constant g2_srs_0_x_1 =
         10857046999023057135944570762232829481370756359578518086990519993285655852781;
-    uint256 private constant g2_srs_0_y_0 = 4082367875863433681332203403145435568316851327593401208105741076214120093531;
-    uint256 private constant g2_srs_0_y_1 = 8495653923123431417604973247489272438418190587263600148770280649306958101930;
+    uint256 private constant g2_srs_0_y_0 =
+        4082367875863433681332203403145435568316851327593401208105741076214120093531;
+    uint256 private constant g2_srs_0_y_1 =
+        8495653923123431417604973247489272438418190587263600148770280649306958101930;
 
     uint256 private constant g2_srs_1_x_0 =
         15805639136721018565402881920352193254830339253282065586954346329754995870280;
     uint256 private constant g2_srs_1_x_1 =
         19089565590083334368588890253123139704298730990782503769911324779715431555531;
-    uint256 private constant g2_srs_1_y_0 = 9779648407879205346559610309258181044130619080926897934572699915909528404984;
-    uint256 private constant g2_srs_1_y_1 = 6779728121489434657638426458390319301070371227460768374343986326751507916979;
+    uint256 private constant g2_srs_1_y_0 =
+        9779648407879205346559610309258181044130619080926897934572699915909528404984;
+    uint256 private constant g2_srs_1_y_1 =
+        6779728121489434657638426458390319301070371227460768374343986326751507916979;
 
     // ----------------------- vk ---------------------
     uint256 private constant vk_domain_size = 33554432;
     uint256 private constant vk_inv_domain_size =
         21888242219518804655518433051623070663413851959604507555939307129453691614729;
     uint256 private constant vk_omega = 19200870435978225707111062059747084165650991997241425080699860725083300967194;
-    uint256 private constant vk_ql_com_x = 18146005070467268477668032248583408776383044207387355507521882504342342385358;
+    uint256 private constant vk_ql_com_x =
+        18146005070467268477668032248583408776383044207387355507521882504342342385358;
     uint256 private constant vk_ql_com_y = 5516740975169060234907789477544407797655156641610876595759657406674306478966;
-    uint256 private constant vk_qr_com_x = 12146364481768237169634134283186266532572188246671190275926369008157198715011;
+    uint256 private constant vk_qr_com_x =
+        12146364481768237169634134283186266532572188246671190275926369008157198715011;
     uint256 private constant vk_qr_com_y = 4158539532297281229064265863191552129388916413298961056884571136032050395127;
-    uint256 private constant vk_qm_com_x = 19147207307337995316061234234527046379130640948485432323514624104843352751495;
-    uint256 private constant vk_qm_com_y = 18882331144509724864959157205050817049332697995742760751300304485739776166734;
-    uint256 private constant vk_qo_com_x = 19091455809804893235209183155249970774288746824851329887893221645331348143334;
+    uint256 private constant vk_qm_com_x =
+        19147207307337995316061234234527046379130640948485432323514624104843352751495;
+    uint256 private constant vk_qm_com_y =
+        18882331144509724864959157205050817049332697995742760751300304485739776166734;
+    uint256 private constant vk_qo_com_x =
+        19091455809804893235209183155249970774288746824851329887893221645331348143334;
     uint256 private constant vk_qo_com_y = 4121621703764897682353925521420321741753269810107824785007668351536476184949;
     uint256 private constant vk_qk_com_x = 3346865706388696613629052889099460000798752341170167118816816424080998291430;
     uint256 private constant vk_qk_com_y = 1428964675593940012648567346937818859413896343996149230186628616676041044329;
 
-    uint256 private constant vk_s1_com_x = 16938728398565925424872985934505349190017017881709558376953898999563638544843;
+    uint256 private constant vk_s1_com_x =
+        16938728398565925424872985934505349190017017881709558376953898999563638544843;
     uint256 private constant vk_s1_com_y = 3048388969296240622320151132555420126491095316213461523772013343282375225329;
 
-    uint256 private constant vk_s2_com_x = 13947882770829810488272964703246736903777767819512770240361409133045521298117;
+    uint256 private constant vk_s2_com_x =
+        13947882770829810488272964703246736903777767819512770240361409133045521298117;
     uint256 private constant vk_s2_com_y = 8731465180913138423283530050792649679145409131816410868106996882400748630955;
 
     uint256 private constant vk_s3_com_x = 2388947932233667508399049238129714227910354367274846135703769655714826661419;
@@ -266,53 +277,75 @@ contract PlonkVerifier {
             // s number of public inputs, p pointer the public inputs
             function check_inputs_size(s, p) {
                 for { let i } lt(i, s) { i := add(i, 1) } {
-                    if iszero(lt(calldataload(p), r_mod)) { error_inputs_size() }
+                    if iszero(lt(calldataload(p), r_mod)) {
+                        error_inputs_size()
+                    }
                     p := add(p, 0x20)
                 }
             }
 
             function check_proof_size(actual_proof_size) {
                 let expected_proof_size := add(0x340, mul(vk_nb_custom_gates, 0x60))
-                if iszero(eq(actual_proof_size, expected_proof_size)) { error_proof_size() }
+                if iszero(eq(actual_proof_size, expected_proof_size)) {
+                    error_proof_size()
+                }
             }
 
             function check_proof_openings_size(aproof) {
                 // linearised polynomial at zeta
                 let p := add(aproof, proof_linearised_polynomial_at_zeta)
-                if iszero(lt(calldataload(p), r_mod)) { error_proof_openings_size() }
+                if iszero(lt(calldataload(p), r_mod)) {
+                    error_proof_openings_size()
+                }
 
                 // quotient polynomial at zeta
                 p := add(aproof, proof_quotient_polynomial_at_zeta)
-                if iszero(lt(calldataload(p), r_mod)) { error_proof_openings_size() }
+                if iszero(lt(calldataload(p), r_mod)) {
+                    error_proof_openings_size()
+                }
 
                 // proof_l_at_zeta
                 p := add(aproof, proof_l_at_zeta)
-                if iszero(lt(calldataload(p), r_mod)) { error_proof_openings_size() }
+                if iszero(lt(calldataload(p), r_mod)) {
+                    error_proof_openings_size()
+                }
 
                 // proof_r_at_zeta
                 p := add(aproof, proof_r_at_zeta)
-                if iszero(lt(calldataload(p), r_mod)) { error_proof_openings_size() }
+                if iszero(lt(calldataload(p), r_mod)) {
+                    error_proof_openings_size()
+                }
 
                 // proof_o_at_zeta
                 p := add(aproof, proof_o_at_zeta)
-                if iszero(lt(calldataload(p), r_mod)) { error_proof_openings_size() }
+                if iszero(lt(calldataload(p), r_mod)) {
+                    error_proof_openings_size()
+                }
 
                 // proof_s1_at_zeta
                 p := add(aproof, proof_s1_at_zeta)
-                if iszero(lt(calldataload(p), r_mod)) { error_proof_openings_size() }
+                if iszero(lt(calldataload(p), r_mod)) {
+                    error_proof_openings_size()
+                }
 
                 // proof_s2_at_zeta
                 p := add(aproof, proof_s2_at_zeta)
-                if iszero(lt(calldataload(p), r_mod)) { error_proof_openings_size() }
+                if iszero(lt(calldataload(p), r_mod)) {
+                    error_proof_openings_size()
+                }
 
                 // proof_grand_product_at_zeta_omega
                 p := add(aproof, proof_grand_product_at_zeta_omega)
-                if iszero(lt(calldataload(p), r_mod)) { error_proof_openings_size() }
+                if iszero(lt(calldataload(p), r_mod)) {
+                    error_proof_openings_size()
+                }
 
                 // proof_openings_selector_commit_api_at_zeta
                 p := add(aproof, proof_openings_selector_commit_api_at_zeta)
                 for { let i := 0 } lt(i, vk_nb_commitments_commit_api) { i := add(i, 1) } {
-                    if iszero(lt(calldataload(p), r_mod)) { error_proof_openings_size() }
+                    if iszero(lt(calldataload(p), r_mod)) {
+                        error_proof_openings_size()
+                    }
                     p := add(p, 0x20)
                 }
             }
@@ -380,7 +413,9 @@ contract PlonkVerifier {
 
                 size := add(size, mul(vk_nb_custom_gates, 0x40))
                 let l_success := staticcall(gas(), 0x2, add(mPtr, 0x1b), size, mPtr, 0x20) //0x1b -> 000.."gamma"
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
                 gamma_not_reduced := mload(mPtr)
                 mstore(add(state, state_gamma), mod(gamma_not_reduced, r_mod))
             }
@@ -393,7 +428,9 @@ contract PlonkVerifier {
                 mstore(mPtr, 0x62657461) // "beta"
                 mstore(add(mPtr, 0x20), gamma_not_reduced)
                 let l_success := staticcall(gas(), 0x2, add(mPtr, 0x1c), 0x24, mPtr, 0x20) //0x1c -> 000.."beta"
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
                 beta_not_reduced := mload(mPtr)
                 mstore(add(state, state_beta), mod(beta_not_reduced, r_mod))
             }
@@ -422,7 +459,9 @@ contract PlonkVerifier {
                 calldatacopy(_mPtr, add(aproof, proof_grand_product_commitment_x), 0x40)
                 let l_success := staticcall(gas(), 0x2, add(mPtr, 0x1b), full_size, mPtr, 0x20)
 
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
 
                 alpha_not_reduced := mload(mPtr)
                 mstore(add(state, state_alpha), mod(alpha_not_reduced, r_mod))
@@ -438,7 +477,9 @@ contract PlonkVerifier {
                 mstore(add(mPtr, 0x20), alpha_not_reduced)
                 calldatacopy(add(mPtr, 0x40), add(aproof, proof_h_0_x), 0xc0)
                 let l_success := staticcall(gas(), 0x2, add(mPtr, 0x1c), 0xe4, mPtr, 0x20) // 0x1x -> 000.."zeta"
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
                 let zeta_not_reduced := mload(mPtr)
                 mstore(add(state, state_zeta), mod(zeta_not_reduced, r_mod))
             }
@@ -583,7 +624,9 @@ contract PlonkVerifier {
                 mstore8(add(mPtr, 0x8e), sizeDomain)
 
                 let l_success := staticcall(gas(), 0x2, mPtr, 0x8f, mPtr, 0x20)
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
 
                 let b0 := mload(mPtr)
 
@@ -605,7 +648,9 @@ contract PlonkVerifier {
 
                 mstore8(add(mPtr, 0x2c), sizeDomain) // size domain
                 l_success := staticcall(gas(), 0x2, mPtr, 0x2d, mPtr, 0x20)
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
 
                 // b1 is located at mPtr. We store b2 at add(mPtr, 0x20)
 
@@ -630,7 +675,9 @@ contract PlonkVerifier {
 
                 let offset := add(mPtr, 0x20)
                 l_success := staticcall(gas(), 0x2, offset, 0x2d, offset, 0x20)
-                if iszero(l_success) { error_verify() }
+                if iszero(l_success) {
+                    error_verify()
+                }
 
                 // at this point we have mPtr = [ b1 || b2] where b1 and b2 are on 32 btyes, and we
                 // want to take the 16 leftmost bytes of b2.
@@ -687,7 +734,9 @@ contract PlonkVerifier {
                 mstore(add(mPtr, 0x100), mload(add(state, state_zeta)))
                 mstore(add(mPtr, 0x120), mload(add(state, state_gamma_kzg)))
                 let random := staticcall(gas(), 0x2, mPtr, 0x140, mPtr, 0x20)
-                if iszero(random) { error_random_generation() }
+                if iszero(random) {
+                    error_random_generation()
+                }
                 random := mod(mload(mPtr), r_mod) // use the same variable as we are one variable away from getting stack-too-deep error...
 
                 let folded_quotients := mPtr
@@ -705,7 +754,8 @@ contract PlonkVerifier {
                 let folded_evals_commit := mPtr
                 mPtr := add(folded_evals_commit, 0x40)
                 mstore(
-                    folded_evals_commit, 14312776538779914388377568895031746459131577658076416373430523308756343304251
+                    folded_evals_commit,
+                    14312776538779914388377568895031746459131577658076416373430523308756343304251
                 )
                 mstore(
                     add(folded_evals_commit, 0x20),
@@ -713,7 +763,9 @@ contract PlonkVerifier {
                 )
                 mstore(add(folded_evals_commit, 0x40), mload(folded_evals))
                 let check_staticcall := staticcall(gas(), 7, folded_evals_commit, 0x60, folded_evals_commit, 0x40)
-                if eq(check_staticcall, 0) { error_verify() }
+                if eq(check_staticcall, 0) {
+                    error_verify()
+                }
 
                 let folded_evals_commit_y := add(folded_evals_commit, 0x20)
                 mstore(folded_evals_commit_y, sub(p_mod, mload(folded_evals_commit_y)))
@@ -730,7 +782,10 @@ contract PlonkVerifier {
                 let zeta_omega := mulmod(mload(add(state, state_zeta)), vk_omega, r_mod)
                 random := mulmod(random, zeta_omega, r_mod)
                 point_acc_mul_calldata(
-                    folded_points_quotients, add(aproof, proof_opening_at_zeta_omega_x), random, mPtr
+                    folded_points_quotients,
+                    add(aproof, proof_opening_at_zeta_omega_x),
+                    random,
+                    mPtr
                 )
 
                 point_add(folded_digests, folded_digests, folded_points_quotients, mPtr)
@@ -791,7 +846,9 @@ contract PlonkVerifier {
 
                 point_acc_mul(add(state, state_folded_digests_x), add(mPtr, 0x80), acc_gamma, mPtrOffset)
                 fr_acc_mul_calldata(
-                    add(state, state_folded_claimed_values), add(aproof, proof_linearised_polynomial_at_zeta), acc_gamma
+                    add(state, state_folded_claimed_values),
+                    add(aproof, proof_linearised_polynomial_at_zeta),
+                    acc_gamma
                 )
 
                 acc_gamma := mulmod(acc_gamma, l_gamma_kzg, r_mod)
@@ -886,7 +943,9 @@ contract PlonkVerifier {
                 size_input := add(0x5, mul(size_input, 0x20)) // size in bytes: 15*32 bytes + 5 bytes for gamma
                 let check_staticcall :=
                     staticcall(gas(), 0x2, add(mPtr, start_input), size_input, add(state, state_gamma_kzg), 0x20)
-                if eq(check_staticcall, 0) { error_verify() }
+                if eq(check_staticcall, 0) {
+                    error_verify()
+                }
                 mstore(add(state, state_gamma_kzg), mod(mload(add(state, state_gamma_kzg)), r_mod))
             }
 
@@ -913,7 +972,11 @@ contract PlonkVerifier {
                 )
 
                 let rl :=
-                    mulmod(calldataload(add(aproof, proof_l_at_zeta)), calldataload(add(aproof, proof_r_at_zeta)), r_mod)
+                    mulmod(
+                        calldataload(add(aproof, proof_l_at_zeta)),
+                        calldataload(add(aproof, proof_r_at_zeta)),
+                        r_mod
+                    )
                 mstore(mPtr, vk_qm_com_x)
                 mstore(add(mPtr, 0x20), vk_qm_com_y)
                 point_acc_mul(add(state, state_linearised_polynomial_x), mPtr, rl, add(mPtr, 0x40))
@@ -938,7 +1001,11 @@ contract PlonkVerifier {
 
                 let commits_api_at_zeta := add(aproof, proof_openings_qci_at_zeta)
                 let commits_api := add(aproof, add(proof_openings_qci_at_zeta, mul(vk_nb_custom_gates, 0x20)))
-                for { let i := 0 } lt(i, vk_nb_custom_gates) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, vk_nb_custom_gates) {
+                    i := add(i, 1)
+                } {
                     mstore(mPtr, calldataload(commits_api))
                     mstore(add(mPtr, 0x20), calldataload(add(commits_api, 0x20)))
                     point_acc_mul(
@@ -1022,11 +1089,17 @@ contract PlonkVerifier {
                 let zeta_power_n_plus_two := pow(mload(add(state, state_zeta)), n_plus_two, mPtr)
                 point_mul_calldata(add(state, state_folded_h_x), add(aproof, proof_h_2_x), zeta_power_n_plus_two, mPtr)
                 point_add_calldata(
-                    add(state, state_folded_h_x), add(state, state_folded_h_x), add(aproof, proof_h_1_x), mPtr
+                    add(state, state_folded_h_x),
+                    add(state, state_folded_h_x),
+                    add(aproof, proof_h_1_x),
+                    mPtr
                 )
                 point_mul(add(state, state_folded_h_x), add(state, state_folded_h_x), zeta_power_n_plus_two, mPtr)
                 point_add_calldata(
-                    add(state, state_folded_h_x), add(state, state_folded_h_x), add(aproof, proof_h_0_x), mPtr
+                    add(state, state_folded_h_x),
+                    add(state, state_folded_h_x),
+                    add(aproof, proof_h_0_x),
+                    mPtr
                 )
             }
 
@@ -1075,7 +1148,9 @@ contract PlonkVerifier {
                 mstore(
                     computed_quotient,
                     addmod(
-                        mload(computed_quotient), sub(r_mod, mload(add(state, state_alpha_square_lagrange_0))), r_mod
+                        mload(computed_quotient),
+                        sub(r_mod, mload(add(state, state_alpha_square_lagrange_0))),
+                        r_mod
                     )
                 )
                 mstore(
@@ -1098,7 +1173,9 @@ contract PlonkVerifier {
                 mstore(add(mPtr, 0x40), mload(q))
                 mstore(add(mPtr, 0x60), mload(add(q, 0x20)))
                 let l_success := staticcall(gas(), 6, mPtr, 0x80, dst, 0x40)
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             function point_add_calldata(dst, p, q, mPtr) {
@@ -1108,7 +1185,9 @@ contract PlonkVerifier {
                 mstore(add(mPtr, 0x40), calldataload(q))
                 mstore(add(mPtr, 0x60), calldataload(add(q, 0x20)))
                 let l_success := staticcall(gas(), 6, mPtr, 0x80, dst, 0x40)
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             // dst <- [s]src
@@ -1118,7 +1197,9 @@ contract PlonkVerifier {
                 mstore(add(mPtr, 0x20), mload(add(src, 0x20)))
                 mstore(add(mPtr, 0x40), s)
                 let l_success := staticcall(gas(), 7, mPtr, 0x60, dst, 0x40)
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             // dst <- [s]src
@@ -1128,7 +1209,9 @@ contract PlonkVerifier {
                 mstore(add(mPtr, 0x20), calldataload(add(src, 0x20)))
                 mstore(add(mPtr, 0x40), s)
                 let l_success := staticcall(gas(), 7, mPtr, 0x60, dst, 0x40)
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             // dst <- dst + [s]src (Elliptic curve)
@@ -1141,7 +1224,9 @@ contract PlonkVerifier {
                 mstore(add(mPtr, 0x40), mload(dst))
                 mstore(add(mPtr, 0x60), mload(add(dst, 0x20)))
                 l_success := and(l_success, staticcall(gas(), 6, mPtr, 0x80, dst, 0x40))
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             // dst <- dst + [s]src (Elliptic curve)
@@ -1154,7 +1239,9 @@ contract PlonkVerifier {
                 mstore(add(mPtr, 0x40), mload(dst))
                 mstore(add(mPtr, 0x60), mload(add(dst, 0x20)))
                 l_success := and(l_success, staticcall(gas(), 6, mPtr, 0x80, dst, 0x40))
-                if iszero(l_success) { error_ec_op() }
+                if iszero(l_success) {
+                    error_ec_op()
+                }
             }
 
             // dst <- dst + src (Fr) dst,src are addresses, s is a value
@@ -1172,7 +1259,9 @@ contract PlonkVerifier {
                 mstore(add(mPtr, 0x80), e)
                 mstore(add(mPtr, 0xa0), r_mod)
                 let check_staticcall := staticcall(gas(), 0x05, mPtr, 0xc0, mPtr, 0x20)
-                if eq(check_staticcall, 0) { error_verify() }
+                if eq(check_staticcall, 0) {
+                    error_verify()
+                }
                 res := mload(mPtr)
             }
         }

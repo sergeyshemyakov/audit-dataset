@@ -3,12 +3,10 @@ pragma solidity 0.8.15;
 
 // Interfaces
 // import { ISemver } from "interfaces/universal/ISemver.sol";
-
 import {L1Block} from "src/L2/L1Block.sol";
 import {Semver} from "src/universal/Semver.sol";
 
 // Libraries
-
 import {LibZip} from "@solady/utils/LibZip.sol";
 import {Arithmetic} from "src/libraries/Arithmetic.sol";
 import {Constants} from "src/libraries/Constants.sol";

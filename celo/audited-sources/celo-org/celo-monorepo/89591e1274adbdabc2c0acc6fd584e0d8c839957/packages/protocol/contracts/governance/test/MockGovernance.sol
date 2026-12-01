@@ -10,7 +10,7 @@ contract MockGovernance is IGovernance {
     mapping(address => uint256) public totalVotes;
     mapping(address => uint256) public removeVotesCalledFor;
 
-    function() external payable {} // solhint-disable no-empty-blocks
+    function() external payable; // solhint-disable no-empty-blocks
 
     function setVoting(address voter) external {
         isVoting[voter] = true;

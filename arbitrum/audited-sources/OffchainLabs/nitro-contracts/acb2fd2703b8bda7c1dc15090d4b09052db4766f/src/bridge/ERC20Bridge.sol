@@ -5,10 +5,12 @@
 pragma solidity ^0.8.4;
 
 import "../libraries/AddressAliasHelper.sol";
-
 import {MAX_ALLOWED_NATIVE_TOKEN_DECIMALS} from "../libraries/Constants.sol";
 import {
-    CallNotAllowed, CallTargetNotAllowed, InvalidTokenSet, NativeTokenDecimalsTooLarge
+    CallNotAllowed,
+    CallTargetNotAllowed,
+    InvalidTokenSet,
+    NativeTokenDecimalsTooLarge
 } from "../libraries/Error.sol";
 import "./AbsBridge.sol";
 import "./IERC20Bridge.sol";

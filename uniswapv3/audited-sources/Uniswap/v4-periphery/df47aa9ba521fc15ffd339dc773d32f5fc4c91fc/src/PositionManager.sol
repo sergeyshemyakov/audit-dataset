@@ -2,9 +2,7 @@
 pragma solidity ^0.8.24;
 
 import {IPoolManager} from "@uniswap/v4-core/src/interfaces/IPoolManager.sol";
-
 import {Position} from "@uniswap/v4-core/src/libraries/Position.sol";
-
 import {Position} from "@uniswap/v4-core/src/libraries/Position.sol";
 import {SafeCast} from "@uniswap/v4-core/src/libraries/SafeCast.sol";
 import {StateLibrary} from "@uniswap/v4-core/src/libraries/StateLibrary.sol";
@@ -13,7 +11,6 @@ import {BalanceDelta} from "@uniswap/v4-core/src/types/BalanceDelta.sol";
 import {Currency, CurrencyLibrary} from "@uniswap/v4-core/src/types/Currency.sol";
 import {PoolIdLibrary} from "@uniswap/v4-core/src/types/PoolId.sol";
 import {PoolKey} from "@uniswap/v4-core/src/types/PoolKey.sol";
-
 import {IAllowanceTransfer} from "permit2/src/interfaces/IAllowanceTransfer.sol";
 import {ERC20} from "solmate/src/tokens/ERC20.sol";
 import {SafeTransferLib} from "solmate/src/utils/SafeTransferLib.sol";
@@ -22,19 +19,15 @@ import {BaseActionsRouter} from "./base/BaseActionsRouter.sol";
 import {DeltaResolver} from "./base/DeltaResolver.sol";
 import {ERC721Permit_v4} from "./base/ERC721Permit_v4.sol";
 import {Multicall_v4} from "./base/Multicall_v4.sol";
-
 import {Notifier} from "./base/Notifier.sol";
-
 import {Permit2Forwarder} from "./base/Permit2Forwarder.sol";
 import {PoolInitializer} from "./base/PoolInitializer.sol";
 import {ReentrancyLock} from "./base/ReentrancyLock.sol";
-
 import {INotifier} from "./interfaces/INotifier.sol";
 import {IPositionManager} from "./interfaces/IPositionManager.sol";
 import {Actions} from "./libraries/Actions.sol";
 import {CalldataDecoder} from "./libraries/CalldataDecoder.sol";
 import {PositionConfig, PositionConfigLibrary} from "./libraries/PositionConfig.sol";
-
 import {SlippageCheckLibrary} from "./libraries/SlippageCheck.sol";
 
 contract PositionManager is
@@ -349,10 +342,7 @@ contract PositionManager is
         (liquidityDelta,) = poolManager.modifyLiquidity(
             config.poolKey,
             IPoolManager.ModifyLiquidityParams({
-                tickLower: config.tickLower,
-                tickUpper: config.tickUpper,
-                liquidityDelta: liquidityChange,
-                salt: salt
+                tickLower: config.tickLower, tickUpper: config.tickUpper, liquidityDelta: liquidityChange, salt: salt
             }),
             hookData
         );

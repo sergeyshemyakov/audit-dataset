@@ -19,11 +19,9 @@
 pragma solidity ^0.6.11;
 
 import "../bridge/Bridge.sol";
-
 import "../bridge/Inbox.sol";
 import "../bridge/Outbox.sol";
 import "../bridge/SequencerInbox.sol";
-
 import "./BridgeCreator.sol";
 import "./RollupEventBridge.sol";
 
@@ -123,28 +121,29 @@ contract RollupCreator is Ownable {
             bridgeCreator.createBridge(address(frame.admin), frame.rollup, config.sequencer);
 
         frame.admin.transferOwnership(config.owner);
-        Rollup(payable(frame.rollup)).initialize(
-            config.machineHash,
-            [
-                config.confirmPeriodBlocks,
-                config.extraChallengeTimeBlocks,
-                config.avmGasSpeedLimitPerBlock,
-                config.baseStake
-            ],
-            config.stakeToken,
-            config.owner,
-            config.extraConfig,
-            [
-                address(frame.delayedBridge),
-                address(frame.sequencerInbox),
-                address(frame.outbox),
-                address(frame.rollupEventBridge),
-                challengeFactory,
-                nodeFactory
-            ],
-            [rollupAdminFacet, rollupUserFacet],
-            [config.sequencerDelayBlocks, config.sequencerDelaySeconds]
-        );
+        Rollup(payable(frame.rollup))
+            .initialize(
+                config.machineHash,
+                [
+                    config.confirmPeriodBlocks,
+                    config.extraChallengeTimeBlocks,
+                    config.avmGasSpeedLimitPerBlock,
+                    config.baseStake
+                ],
+                config.stakeToken,
+                config.owner,
+                config.extraConfig,
+                [
+                    address(frame.delayedBridge),
+                    address(frame.sequencerInbox),
+                    address(frame.outbox),
+                    address(frame.rollupEventBridge),
+                    challengeFactory,
+                    nodeFactory
+                ],
+                [rollupAdminFacet, rollupUserFacet],
+                [config.sequencerDelayBlocks, config.sequencerDelaySeconds]
+            );
 
         emit RollupCreated(frame.rollup, address(frame.inbox), address(frame.admin));
         return frame.rollup;

@@ -11,18 +11,14 @@ import {DeployImplementations} from "scripts/deploy/DeployImplementations.s.sol"
 import {DeployUtils} from "scripts/libraries/DeployUtils.sol";
 
 // Libraries
-
 import {Types} from "scripts/libraries/Types.sol";
-
 import {GameTypes} from "src/dispute/lib/Types.sol";
 import {Hash} from "src/dispute/lib/Types.sol";
 import {Blueprint} from "src/libraries/Blueprint.sol";
 import {Constants} from "src/libraries/Constants.sol";
-
 import {DevFeatures} from "src/libraries/DevFeatures.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IL1CrossDomainMessenger} from "interfaces/L1/IL1CrossDomainMessenger.sol";
 import {IL1ERC721Bridge} from "interfaces/L1/IL1ERC721Bridge.sol";
@@ -34,10 +30,8 @@ import {IProxyAdminOwnedBase} from "interfaces/L1/IProxyAdminOwnedBase.sol";
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IMIPS64} from "interfaces/cannon/IMIPS64.sol";
 import {IPreimageOracle} from "interfaces/cannon/IPreimageOracle.sol";
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
@@ -135,7 +129,9 @@ library ChainAssertions {
         require(address(_messenger) != address(0), "CHECK-L1XDM-10");
 
         // Check that the contract is initialized
-        DeployUtils.assertInitialized({_contractAddress: address(_messenger), _isProxy: _isProxy, _slot: 0, _offset: 20});
+        DeployUtils.assertInitialized({
+            _contractAddress: address(_messenger), _isProxy: _isProxy, _slot: 0, _offset: 20
+        });
 
         if (_isProxy) {
             bytes32 xdmSenderSlot = _vm.load(address(_messenger), bytes32(uint256(204)));
@@ -343,10 +339,7 @@ library ChainAssertions {
 
         // Check that the contract is initialized
         DeployUtils.assertInitialized({
-            _contractAddress: address(superchainConfig),
-            _isProxy: _isProxy,
-            _slot: 0,
-            _offset: 0
+            _contractAddress: address(superchainConfig), _isProxy: _isProxy, _slot: 0, _offset: 0
         });
 
         if (_isProxy) {
@@ -436,10 +429,7 @@ library ChainAssertions {
         }
 
         DeployUtils.assertInitialized({
-            _contractAddress: address(_anchorStateRegistryProxy),
-            _isProxy: _isProxy,
-            _slot: 0,
-            _offset: 0
+            _contractAddress: address(_anchorStateRegistryProxy), _isProxy: _isProxy, _slot: 0, _offset: 0
         });
 
         // The below check cannot be done in the standard validator because the assertion only applies at deploy time.

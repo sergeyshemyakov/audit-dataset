@@ -5,6 +5,7 @@ import "../PolygonZkEVMGlobalExitRoot.sol";
 
 /**
  * Contract responsible for managing the exit roots across multiple networks
+ *
  */
 contract PolygonZkEVMGlobalExitRootMock is PolygonZkEVMGlobalExitRoot {
     /**

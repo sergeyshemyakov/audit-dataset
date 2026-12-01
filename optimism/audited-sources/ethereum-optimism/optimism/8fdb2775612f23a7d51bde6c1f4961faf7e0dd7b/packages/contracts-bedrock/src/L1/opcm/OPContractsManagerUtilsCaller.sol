@@ -5,7 +5,6 @@ pragma solidity ^0.8.0;
 import {GameType} from "src/dispute/lib/Types.sol";
 
 // Interfaces
-
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
@@ -186,8 +185,7 @@ abstract contract OPContractsManagerUtilsCaller {
         string memory _contractName,
         IOPContractsManagerUtils.ExtraInstruction[] memory _instructions
     ) internal returns (address payable) {
-        return payable(
-            abi.decode(
+        return payable(abi.decode(
                 _delegatecall(
                     abi.encodeCall(
                         IOPContractsManagerUtils.loadOrDeployProxy,
@@ -195,8 +193,7 @@ abstract contract OPContractsManagerUtilsCaller {
                     )
                 ),
                 (address)
-            )
-        );
+            ));
     }
 
     /// @notice Upgrades a contract by resetting the initialized slot and calling the initializer.

@@ -80,12 +80,12 @@ abstract contract Authorization is RolesStorage {
         // Target entry
         uint256 scopeConfig;
         if (clearance != Clearance.None) {
-            bytes32 key = bytes32(bytes20(transaction.to))
-            /*
+            bytes32 key = bytes32(bytes20(transaction.to)) | 
+                /*
                  * Clearance.Target:   set lower 12 bytes to 0xFF..FF
                  * Clearance.Function: set lower 12 bytes to selector
                  */
-            | (clearance == Clearance.Target ? (~bytes32(0) >> 160) : (bytes32(bytes4(data)) >> 160));
+                (clearance == Clearance.Target ? (~bytes32(0) >> 160) : (bytes32(bytes4(data)) >> 160));
 
             scopeConfig = role.scopeConfig[key];
         }

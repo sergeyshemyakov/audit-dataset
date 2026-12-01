@@ -448,7 +448,11 @@ contract FflonkVerifier_13 {
                 mstore(add(pMem, pH3w3_2), mulmod(mload(add(pMem, pH3w3_0)), w3_2, q))
 
                 let xin :=
-                    mulmod(mulmod(mload(add(pMem, pH2w3_0)), mload(add(pMem, pH2w3_0)), q), mload(add(pMem, pH2w3_0)), q)
+                    mulmod(
+                        mulmod(mload(add(pMem, pH2w3_0)), mload(add(pMem, pH2w3_0)), q),
+                        mload(add(pMem, pH2w3_0)),
+                        q
+                    )
                 mstore(add(pMem, pXi), xin)
 
                 // Compute xi^n
@@ -627,12 +631,11 @@ contract FflonkVerifier_13 {
 
                 mstore(add(pMem, add(pLiS2Inv, 64)), mulmod(den1, mulmod(den2, den3, q), q))
 
-                den1 :=
-                    mulmod(
-                        mulmod(3, mload(add(pMem, pH3w3_0)), q),
-                        addmod(mulmod(mload(add(pMem, pXi)), w1, q), mod(sub(q, mload(add(pMem, pXi))), q), q),
-                        q
-                    )
+                den1 := mulmod(
+                    mulmod(3, mload(add(pMem, pH3w3_0)), q),
+                    addmod(mulmod(mload(add(pMem, pXi)), w1, q), mod(sub(q, mload(add(pMem, pXi))), q), q),
+                    q
+                )
 
                 den2 := mload(add(pMem, add(pH3w3_0, mul(mod(mul(2, 0), 3), 32))))
                 den3 := addmod(y, mod(sub(q, mload(add(pMem, add(pH3w3_0, mul(0, 32))))), q), q)
@@ -997,32 +1000,29 @@ contract FflonkVerifier_13 {
                 t2 := mulmod(t2, calldataload(pEval_z), q)
 
                 //Let's use t1 as a temporal variable to save one local
-                t1 :=
+                t1 := addmod(
+                    calldataload(pEval_a),
+                    addmod(mulmod(mload(add(pMem, pBeta)), calldataload(pEval_s1), q), gamma, q),
+                    q
+                )
+                t1 := mulmod(
+                    t1,
                     addmod(
-                        calldataload(pEval_a),
-                        addmod(mulmod(mload(add(pMem, pBeta)), calldataload(pEval_s1), q), gamma, q),
+                        calldataload(pEval_b),
+                        addmod(mulmod(mload(add(pMem, pBeta)), calldataload(pEval_s2), q), gamma, q),
                         q
-                    )
-                t1 :=
-                    mulmod(
-                        t1,
-                        addmod(
-                            calldataload(pEval_b),
-                            addmod(mulmod(mload(add(pMem, pBeta)), calldataload(pEval_s2), q), gamma, q),
-                            q
-                        ),
+                    ),
+                    q
+                )
+                t1 := mulmod(
+                    t1,
+                    addmod(
+                        calldataload(pEval_c),
+                        addmod(mulmod(mload(add(pMem, pBeta)), calldataload(pEval_s3), q), gamma, q),
                         q
-                    )
-                t1 :=
-                    mulmod(
-                        t1,
-                        addmod(
-                            calldataload(pEval_c),
-                            addmod(mulmod(mload(add(pMem, pBeta)), calldataload(pEval_s3), q), gamma, q),
-                            q
-                        ),
-                        q
-                    )
+                    ),
+                    q
+                )
                 t1 := mulmod(t1, calldataload(pEval_zw), q)
 
                 t2 := addmod(t2, mod(sub(q, t1), q), q)
@@ -1042,38 +1042,56 @@ contract FflonkVerifier_13 {
                 hw := mload(add(pMem, pH2w3_0))
                 c2Value := addmod(calldataload(pEval_z), mulmod(hw, t1, q), q)
                 c2Value := addmod(c2Value, mulmod(mulmod(hw, hw, q), t2, q), q)
-                gamma :=
-                    addmod(gamma, mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(0, 32)))), q), q), q)
+                gamma := addmod(
+                    gamma,
+                    mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(0, 32)))), q), q),
+                    q
+                )
 
                 hw := mload(add(pMem, pH2w3_1))
                 c2Value := addmod(calldataload(pEval_z), mulmod(hw, t1, q), q)
                 c2Value := addmod(c2Value, mulmod(mulmod(hw, hw, q), t2, q), q)
-                gamma :=
-                    addmod(gamma, mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(1, 32)))), q), q), q)
+                gamma := addmod(
+                    gamma,
+                    mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(1, 32)))), q), q),
+                    q
+                )
 
                 hw := mload(add(pMem, pH2w3_2))
                 c2Value := addmod(calldataload(pEval_z), mulmod(hw, t1, q), q)
                 c2Value := addmod(c2Value, mulmod(mulmod(hw, hw, q), t2, q), q)
-                gamma :=
-                    addmod(gamma, mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(2, 32)))), q), q), q)
+                gamma := addmod(
+                    gamma,
+                    mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(2, 32)))), q), q),
+                    q
+                )
 
                 hw := mload(add(pMem, pH3w3_0))
                 c2Value := addmod(calldataload(pEval_zw), mulmod(hw, calldataload(pEval_t1w), q), q)
                 c2Value := addmod(c2Value, mulmod(mulmod(hw, hw, q), calldataload(pEval_t2w), q), q)
-                gamma :=
-                    addmod(gamma, mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(3, 32)))), q), q), q)
+                gamma := addmod(
+                    gamma,
+                    mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(3, 32)))), q), q),
+                    q
+                )
 
                 hw := mload(add(pMem, pH3w3_1))
                 c2Value := addmod(calldataload(pEval_zw), mulmod(hw, calldataload(pEval_t1w), q), q)
                 c2Value := addmod(c2Value, mulmod(mulmod(hw, hw, q), calldataload(pEval_t2w), q), q)
-                gamma :=
-                    addmod(gamma, mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(4, 32)))), q), q), q)
+                gamma := addmod(
+                    gamma,
+                    mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(4, 32)))), q), q),
+                    q
+                )
 
                 hw := mload(add(pMem, pH3w3_2))
                 c2Value := addmod(calldataload(pEval_zw), mulmod(hw, calldataload(pEval_t1w), q), q)
                 c2Value := addmod(c2Value, mulmod(mulmod(hw, hw, q), calldataload(pEval_t2w), q), q)
-                gamma :=
-                    addmod(gamma, mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(5, 32)))), q), q), q)
+                gamma := addmod(
+                    gamma,
+                    mulmod(c2Value, mulmod(num, mload(add(pMem, add(pLiS2Inv, mul(5, 32)))), q), q),
+                    q
+                )
 
                 mstore(add(pMem, pR2), gamma)
             }
@@ -1181,7 +1199,9 @@ contract FflonkVerifier_13 {
                     addmod(
                         mload(add(pMem, pR0)),
                         addmod(
-                            mulmod(quotient1, mload(add(pMem, pR1)), q), mulmod(quotient2, mload(add(pMem, pR2)), q), q
+                            mulmod(quotient1, mload(add(pMem, pR1)), q),
+                            mulmod(quotient2, mload(add(pMem, pR2)), q),
+                            q
                         ),
                         q
                     )

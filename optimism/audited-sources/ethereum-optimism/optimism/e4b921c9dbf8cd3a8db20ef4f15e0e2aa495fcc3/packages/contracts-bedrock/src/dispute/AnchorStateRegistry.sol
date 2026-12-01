@@ -8,7 +8,6 @@ import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.s
 import {Claim, GameStatus, GameType, Hash, Proposal} from "src/dispute/lib/Types.sol";
 
 // Interfaces
-
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
@@ -144,7 +143,13 @@ contract AnchorStateRegistry is Initializable, ISemver {
     ///         be removed in a future release. Use getAnchorRoot() instead. Anchor roots are no
     ///         longer stored per game type, so this function will return the same root for all
     ///         game types.
-    function anchors(GameType /* unused */ ) external view returns (Hash, uint256) {
+    function anchors(
+        GameType /* unused */
+    )
+        external
+        view
+        returns (Hash, uint256)
+    {
         return getAnchorRoot();
     }
 

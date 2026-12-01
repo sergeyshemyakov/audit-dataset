@@ -56,11 +56,9 @@ abstract contract CommonGovernanceProposal is CoreGovernance {
                 revert ErrInvalidSignatures(msg.sig);
             }
 
-            if (
-                _castVote(
+            if (_castVote(
                     _proposal, _supports[_i], _minimumForVoteWeight, _minimumAgainstVoteWeight, _signer, _sig, _weight
-                )
-            ) {
+                )) {
                 return;
             }
 

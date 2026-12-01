@@ -224,12 +224,12 @@ contract LineaRollup is AccessControlUpgradeable, ZkEvmV2, L1MessageService, ILi
 
         emit DataSubmitted(_currentDataHash, _submissionData.firstBlockInData, _submissionData.finalBlockInData);
     }
+
     /**
      * @notice Internal function to validate submission data.
      * @param _submissionData The supporting data for compressed data submission excluding compressed data.
      * @param _currentDataHash The current data hash, blob or compressed data.
      */
-
     function _validateSubmissionData(SupportingSubmissionData memory _submissionData, bytes32 _currentDataHash)
         internal
         view
@@ -534,7 +534,9 @@ contract LineaRollup is AccessControlUpgradeable, ZkEvmV2, L1MessageService, ILi
 
         bytes4 errorSelector = ILineaRollup.FirstByteIsNotZero.selector;
         assembly {
-            for { let i := _data.length } gt(i, 0) {} {
+            for {
+                let i := _data.length
+            } gt(i, 0) {} {
                 i := sub(i, 0x20)
                 let chunk := calldataload(add(_data.offset, i))
                 if iszero(iszero(and(chunk, 0xFF00000000000000000000000000000000000000000000000000000000000000))) {
@@ -542,10 +544,11 @@ contract LineaRollup is AccessControlUpgradeable, ZkEvmV2, L1MessageService, ILi
                     mstore(ptr, errorSelector)
                     revert(ptr, 0x4)
                 }
-                compressedDataComputedY :=
-                    addmod(
-                        mulmod(compressedDataComputedY, _dataEvaluationPoint, BLS_CURVE_MODULUS), chunk, BLS_CURVE_MODULUS
-                    )
+                compressedDataComputedY := addmod(
+                    mulmod(compressedDataComputedY, _dataEvaluationPoint, BLS_CURVE_MODULUS),
+                    chunk,
+                    BLS_CURVE_MODULUS
+                )
             }
         }
     }

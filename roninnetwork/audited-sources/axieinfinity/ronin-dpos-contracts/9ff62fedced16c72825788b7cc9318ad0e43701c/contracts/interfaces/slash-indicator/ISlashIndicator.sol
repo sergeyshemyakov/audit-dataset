@@ -6,7 +6,6 @@ import "./ICreditScore.sol";
 import "./ISlashBridgeOperator.sol";
 import "./ISlashBridgeVoting.sol";
 import "./ISlashDoubleSign.sol";
-
 import "./ISlashUnavailability.sol";
 
 interface ISlashIndicator is

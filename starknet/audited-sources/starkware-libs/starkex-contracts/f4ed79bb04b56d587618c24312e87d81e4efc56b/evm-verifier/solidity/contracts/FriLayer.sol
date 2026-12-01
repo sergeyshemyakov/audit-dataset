@@ -67,27 +67,30 @@ contract FriLayer is MerkleVerifier, FriTransform {
             //
             // To do this we multiply the algebraic coset offset at the top of the queue (c*g^(-k))
             // by the group element that corresponds to the index inside the coset (g^k).
-            cosetOffset :=
-                mulmod(
-                    // (c*g^(-k))=
-                    mload(add(friQueueHead, 0x40)),
-                    // (g^k)=
-                    mload(
-                        add(
-                            friGroupPtr,
-                            mul(
-                                // offsetWithinCoset=
-                                sub(queueItemIdx, cosetIdx),
-                                0x20
-                            )
+            cosetOffset := mulmod(
+                // (c*g^(-k))=
+                mload(add(friQueueHead, 0x40)),
+                // (g^k)=
+                mload(
+                    add(
+                        friGroupPtr,
+                        mul(
+                            // offsetWithinCoset=
+                            sub(queueItemIdx, cosetIdx),
+                            0x20
                         )
-                    ),
-                    K_MODULUS
-                )
+                    )
+                ),
+                K_MODULUS
+            )
 
             let proofPtr := mload(channelPtr)
 
-            for { let index := cosetIdx } lt(index, nextCosetIdx) { index := add(index, 1) } {
+            for {
+                let index := cosetIdx
+            } lt(index, nextCosetIdx) {
+                index := add(index, 1)
+            } {
                 // Inline channel operation:
                 // Assume we are going to read the next element from the proof.
                 // If this is not the case add(proofPtr, 0x20) will be reverted.

@@ -200,13 +200,9 @@ contract Random is IRandom, ICeloVersionedContract, Ownable, Initializable, Usin
         require(blockNumber <= cur, "Cannot query randomness of future blocks");
         require(
             blockNumber == lastEpochBlock
-                || (
-                    blockNumber > cur.sub(historySize)
-                        && (
-                            deprecated_randomnessBlockRetentionWindow >= cur
-                                || blockNumber > cur.sub(deprecated_randomnessBlockRetentionWindow)
-                        )
-                ),
+                || (blockNumber > cur.sub(historySize)
+                    && (deprecated_randomnessBlockRetentionWindow >= cur
+                        || blockNumber > cur.sub(deprecated_randomnessBlockRetentionWindow))),
             "Cannot query randomness older than the stored history"
         );
         return history[blockNumber];

@@ -5,7 +5,6 @@ import {TNetwork} from "@fdk/types/Types.sol";
 import {DefaultNetwork} from "@fdk/utils/DefaultNetwork.sol";
 import {cheatBroadcast} from "@fdk/utils/Helpers.sol";
 import {console} from "forge-std/console.sol";
-
 import {LibCompanionNetwork} from "script/shared/libraries/LibCompanionNetwork.sol";
 
 import {Migration} from "../Migration.s.sol";
@@ -18,9 +17,7 @@ import {
     TransparentUpgradeableProxy,
     TransparentUpgradeableProxyV2
 } from "@ronin/contracts/extensions/TransparentUpgradeableProxyV2.sol";
-
 import {IMainchainGatewayV3} from "@ronin/contracts/interfaces/IMainchainGatewayV3.sol";
-
 import {IBridgeManagerCallback} from "@ronin/contracts/interfaces/bridge/IBridgeManagerCallback.sol";
 import {MainchainBridgeManager} from "@ronin/contracts/mainchain/MainchainBridgeManager.sol";
 import {MainchainGatewayV3} from "@ronin/contracts/mainchain/MainchainGatewayV3.sol";
@@ -137,9 +134,7 @@ contract Migration__20240807_IR_Recover is Migration {
 
         // Validate proposal's execution
         LibProposal.verifyProposalExecutionMainchain({
-            governance: address(_mainchainBM),
-            proposal: _proposal,
-            shouldRevertState: false
+            governance: address(_mainchainBM), proposal: _proposal, shouldRevertState: false
         });
     }
 
@@ -328,24 +323,24 @@ contract Migration__20240807_IR_Recover is Migration {
         // }
 
         /* Receipt({
-        id: 166631 [1.666e5],
-        kind: 1,
-        mainchain: TokenOwner({
-            addr: 0x4Ab12E7CE31857Ee022f273e8580F73335a73c0B,
-            tokenAddr: 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2,
-            chainId: 1
-        }),
-        ronin: TokenOwner({
-            addr: 0x03E1f309d281b0af1A17EBb29e89136c05b67206,
-            tokenAddr: 0xc99a6A985eD2Cac1ef41640596C5A5f9F4E19Ef5,
-            chainId: 2020
-        }),
-        info: TokenInfo({
-            erc: 0,
-            id: 0,
-            quantity: 3996093750000000000000 [3.996e21]
-        })
-    }) */
+            id: 166631 [1.666e5],
+            kind: 1,
+            mainchain: TokenOwner({
+                addr: 0x4Ab12E7CE31857Ee022f273e8580F73335a73c0B,
+                tokenAddr: 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2,
+                chainId: 1
+            }),
+            ronin: TokenOwner({
+                addr: 0x03E1f309d281b0af1A17EBb29e89136c05b67206,
+                tokenAddr: 0xc99a6A985eD2Cac1ef41640596C5A5f9F4E19Ef5,
+                chainId: 2020
+            }),
+            info: TokenInfo({
+                erc: 0,
+                id: 0,
+                quantity: 3996093750000000000000 [3.996e21]
+            })
+        }) */
 
         address mainchainETH = 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2;
         address roninETH = 0xc99a6A985eD2Cac1ef41640596C5A5f9F4E19Ef5;

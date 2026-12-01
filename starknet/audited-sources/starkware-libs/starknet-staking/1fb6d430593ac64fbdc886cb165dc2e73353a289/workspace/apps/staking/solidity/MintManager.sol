@@ -7,13 +7,12 @@ import "starkware/solidity/stake/MintManagerStorage.sol";
 import "starkware/solidity/interfaces/BlockDirectCall.sol";
 import "starkware/solidity/interfaces/ContractInitializer.sol";
 import "starkware/solidity/interfaces/ExternalInitializer.sol";
-
 import "starkware/solidity/libraries/Addresses.sol";
 
 import "starkware/solidity/interfaces/Identity.sol";
 
 /**
- * The MintManager contract handles controlled token minting requests.
+ *   The MintManager contract handles controlled token minting requests.
  *
  *   It manages and enforces allowances for accounts, allowing mint requests
  *   to be processed based on pre-set allowances. The contract ensures only
@@ -29,7 +28,6 @@ contract MintManager is
 {
     event MintRequest(address account, uint256 amount);
     event AllowanceChanged(address account, uint256 newAllowance);
-
     using Addresses for address;
 
     modifier onlyAllowanceGovernor() {
@@ -86,7 +84,7 @@ contract MintManager is
     }
 
     /**
-     * Processes a mint request by deducting the specified amount from the sender's allowance and
+     *   Processes a mint request by deducting the specified amount from the sender's allowance and
      *   minting tokens, reverting if the allowance is insufficient.
      */
     function mintRequest(uint256 amount) external {
@@ -99,14 +97,14 @@ contract MintManager is
     }
 
     /**
-     * Returns the current allowance for a specified account.
+     *   Returns the current allowance for a specified account.
      */
     function allowance(address account) external view returns (uint256) {
         return allowance()[account];
     }
 
     /**
-     * Sets the allowance for a specified account to a given amount, only callable by
+     *   Sets the allowance for a specified account to a given amount, only callable by
      *   the allowance governor.
      */
     function approve(address account, uint256 amount) external onlyAllowanceGovernor {
@@ -115,7 +113,7 @@ contract MintManager is
     }
 
     /**
-     * Increases the allowance for a specified account by a given amount, only callable by
+     *   Increases the allowance for a specified account by a given amount, only callable by
      *   the allowance governor.
      */
     function increaseAllowance(address account, uint256 amount) external onlyAllowanceGovernor {
@@ -124,7 +122,7 @@ contract MintManager is
     }
 
     /**
-     * Decreases the allowance for a specified account by a given amount, only callable by
+     *   Decreases the allowance for a specified account by a given amount, only callable by
      *   the allowance governor.
      */
     function decreaseAllowance(address account, uint256 amount) external onlyAllowanceGovernor {
@@ -136,7 +134,7 @@ contract MintManager is
     }
 
     /**
-     * Sets the allowance of a specified account to zero, only callable by the stop governor.
+     *   Sets the allowance of a specified account to zero, only callable by the stop governor.
      */
     function stopAllowance(address account) external onlyStopGovernor {
         allowance()[account] = 0;

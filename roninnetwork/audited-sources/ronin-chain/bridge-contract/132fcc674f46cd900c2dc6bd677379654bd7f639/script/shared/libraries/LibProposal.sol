@@ -2,19 +2,15 @@
 pragma solidity ^0.8.0;
 
 import {LibArray} from "./LibArray.sol";
-
 import {LibCompanionNetwork} from "./LibCompanionNetwork.sol";
 import {LibStorage} from "./LibStorage.sol";
-
 import {IRuntimeConfig} from "@fdk/interfaces/configs/IRuntimeConfig.sol";
 import {LibErrorHandler} from "@fdk/libraries/LibErrorHandler.sol";
 import {LibProxy} from "@fdk/libraries/LibProxy.sol";
 import {LibSharedAddress} from "@fdk/libraries/LibSharedAddress.sol";
 import {DefaultNetwork} from "@fdk/utils/DefaultNetwork.sol";
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
-
 import {SignatureConsumer} from "@ronin/contracts/interfaces/consumers/SignatureConsumer.sol";
-
 import {VoteStatusConsumer} from "@ronin/contracts/interfaces/consumers/VoteStatusConsumer.sol";
 import {Ballot} from "@ronin/contracts/libraries/Ballot.sol";
 import {GlobalProposal} from "@ronin/contracts/libraries/GlobalProposal.sol";
@@ -23,7 +19,6 @@ import {StdCheats} from "forge-std/StdCheats.sol";
 import {Vm} from "forge-std/Vm.sol";
 import {console} from "forge-std/console.sol";
 import {IGeneralConfigExtended} from "script/interfaces/IGeneralConfigExtended.sol";
-
 import {IMainchainBridgeManager} from "script/interfaces/IMainchainBridgeManager.sol";
 import {IRoninBridgeManager} from "script/interfaces/IRoninBridgeManager.sol";
 import {Contract} from "script/utils/Contract.sol";

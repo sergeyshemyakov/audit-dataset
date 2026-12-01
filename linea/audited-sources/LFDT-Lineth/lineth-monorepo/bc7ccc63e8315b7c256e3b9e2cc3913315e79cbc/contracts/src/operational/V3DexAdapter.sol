@@ -61,19 +61,20 @@ contract V3DexAdapter is IV3DexAdapter {
 
         uint256 tokenBalanceBefore = IERC20(LINEA_TOKEN).balanceOf(msg.sender);
 
-        amountOut = ISwapRouterV3(ROUTER).exactInputSingle(
-            ISwapRouterV3.ExactInputSingleParams({
-                tokenIn: WETH_TOKEN,
-                tokenOut: LINEA_TOKEN,
-                tickSpacing: POOL_TICK_SPACING,
-                recipient: msg.sender,
-                deadline: _deadline,
-                amountIn: msg.value,
-                amountOutMinimum: _minLineaOut,
-                /// @dev Setting to 0 because _minLineaOut handles slippage protection.
-                sqrtPriceLimitX96: 0
-            })
-        );
+        amountOut = ISwapRouterV3(ROUTER)
+            .exactInputSingle(
+                ISwapRouterV3.ExactInputSingleParams({
+                    tokenIn: WETH_TOKEN,
+                    tokenOut: LINEA_TOKEN,
+                    tickSpacing: POOL_TICK_SPACING,
+                    recipient: msg.sender,
+                    deadline: _deadline,
+                    amountIn: msg.value,
+                    amountOutMinimum: _minLineaOut,
+                    /// @dev Setting to 0 because _minLineaOut handles slippage protection.
+                    sqrtPriceLimitX96: 0
+                })
+            );
 
         uint256 tokensReceived = IERC20(LINEA_TOKEN).balanceOf(msg.sender) - tokenBalanceBefore;
         require(tokensReceived >= _minLineaOut, InsufficientLineaTokensReceived(_minLineaOut, tokensReceived));

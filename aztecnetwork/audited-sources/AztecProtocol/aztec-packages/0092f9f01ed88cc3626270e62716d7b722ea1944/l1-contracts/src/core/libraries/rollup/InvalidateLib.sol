@@ -4,9 +4,7 @@ pragma solidity >=0.8.27;
 
 import {IEscapeHatch} from "@aztec/core/interfaces/IEscapeHatch.sol";
 import {IRollupCore, RollupStore} from "@aztec/core/interfaces/IRollup.sol";
-
 import {Errors} from "@aztec/core/libraries/Errors.sol";
-
 import {Epoch, Slot, TimeLib, Timestamp} from "@aztec/core/libraries/TimeLib.sol";
 import {CompressedTempCheckpointLog} from "@aztec/core/libraries/compressed-data/CheckpointLog.sol";
 import {ChainTipsLib, CompressedChainTips} from "@aztec/core/libraries/compressed-data/Tips.sol";

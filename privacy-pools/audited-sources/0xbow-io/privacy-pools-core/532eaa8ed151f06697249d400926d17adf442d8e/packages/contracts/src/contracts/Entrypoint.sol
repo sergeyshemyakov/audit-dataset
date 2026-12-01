@@ -52,7 +52,7 @@ contract Entrypoint is AccessControlUpgradeable, UUPSUpgradeable, ReentrancyGuar
     AssociationSetData[] public associationSets;
 
     /*///////////////////////////////////////////////////////////////
-                          INITIALIZATION
+                            INITIALIZATION
     //////////////////////////////////////////////////////////////*/
 
     /**
@@ -87,7 +87,7 @@ contract Entrypoint is AccessControlUpgradeable, UUPSUpgradeable, ReentrancyGuar
     }
 
     /*///////////////////////////////////////////////////////////////
-                      ASSOCIATION SET METHODS
+                        ASSOCIATION SET METHODS
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IEntrypoint
@@ -108,7 +108,7 @@ contract Entrypoint is AccessControlUpgradeable, UUPSUpgradeable, ReentrancyGuar
     }
 
     /*///////////////////////////////////////////////////////////////
-                          DEPOSIT METHODS
+                            DEPOSIT METHODS
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IEntrypoint
@@ -130,7 +130,7 @@ contract Entrypoint is AccessControlUpgradeable, UUPSUpgradeable, ReentrancyGuar
     }
 
     /*///////////////////////////////////////////////////////////////
-                               RELAY
+                                 RELAY
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IEntrypoint
@@ -189,7 +189,7 @@ contract Entrypoint is AccessControlUpgradeable, UUPSUpgradeable, ReentrancyGuar
     }
 
     /*///////////////////////////////////////////////////////////////
-                          POOL MANAGEMENT 
+                            POOL MANAGEMENT
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IEntrypoint
@@ -307,7 +307,7 @@ contract Entrypoint is AccessControlUpgradeable, UUPSUpgradeable, ReentrancyGuar
     }
 
     /*///////////////////////////////////////////////////////////////
-                           VIEW METHODS 
+                             VIEW METHODS
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IEntrypoint
@@ -327,7 +327,7 @@ contract Entrypoint is AccessControlUpgradeable, UUPSUpgradeable, ReentrancyGuar
     }
 
     /*///////////////////////////////////////////////////////////////
-                            RECEIVE
+                              RECEIVE
     //////////////////////////////////////////////////////////////*/
 
     /**
@@ -342,7 +342,7 @@ contract Entrypoint is AccessControlUpgradeable, UUPSUpgradeable, ReentrancyGuar
     }
 
     /*///////////////////////////////////////////////////////////////
-                        INTERNAL METHODS 
+                          INTERNAL METHODS
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc UUPSUpgradeable
@@ -449,3 +449,4 @@ contract Entrypoint is AccessControlUpgradeable, UUPSUpgradeable, ReentrancyGuar
         _config.maxRelayFeeBPS = _maxRelayFeeBPS;
     }
 }
+

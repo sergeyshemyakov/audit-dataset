@@ -7,7 +7,6 @@ import {EIP1967Helper} from "test/mocks/EIP1967Helper.sol";
 // Scripts
 import {Script} from "forge-std/Script.sol";
 import {SetPreinstalls} from "scripts/SetPreinstalls.s.sol";
-
 import {Fork, ForkUtils, OutputMode, OutputModeUtils} from "scripts/libraries/Config.sol";
 import {DeployUtils} from "scripts/libraries/DeployUtils.sol";
 
@@ -17,16 +16,12 @@ import {Preinstalls} from "src/libraries/Preinstalls.sol";
 import {Types} from "src/libraries/Types.sol";
 
 // Interfaces
-
 import {IBaseFeeVault} from "interfaces/L2/IBaseFeeVault.sol";
-
 import {IFeeSplitter} from "interfaces/L2/IFeeSplitter.sol";
-
 import {IFeeVault} from "interfaces/L2/IFeeVault.sol";
 import {IGasPriceOracle} from "interfaces/L2/IGasPriceOracle.sol";
 import {IL1Block} from "interfaces/L2/IL1Block.sol";
 import {IL1FeeVault} from "interfaces/L2/IL1FeeVault.sol";
-
 import {IL1Withdrawer} from "interfaces/L2/IL1Withdrawer.sol";
 import {IL2CrossDomainMessenger} from "interfaces/L2/IL2CrossDomainMessenger.sol";
 import {IL2ERC721Bridge} from "interfaces/L2/IL2ERC721Bridge.sol";
@@ -34,7 +29,6 @@ import {IL2StandardBridge} from "interfaces/L2/IL2StandardBridge.sol";
 import {IOperatorFeeVault} from "interfaces/L2/IOperatorFeeVault.sol";
 import {IOptimismMintableERC721Factory} from "interfaces/L2/IOptimismMintableERC721Factory.sol";
 import {ISequencerFeeVault} from "interfaces/L2/ISequencerFeeVault.sol";
-
 import {ISharesCalculator} from "interfaces/L2/ISharesCalculator.sol";
 import {ISuperchainRevSharesCalculator} from "interfaces/L2/ISuperchainRevSharesCalculator.sol";
 import {IGovernanceToken} from "interfaces/governance/IGovernanceToken.sol";
@@ -289,9 +283,8 @@ contract L2Genesis is Script {
 
         IL2CrossDomainMessenger(impl).initialize({_l1CrossDomainMessenger: ICrossDomainMessenger(address(0))});
 
-        IL2CrossDomainMessenger(Predeploys.L2_CROSS_DOMAIN_MESSENGER).initialize({
-            _l1CrossDomainMessenger: ICrossDomainMessenger(_l1CrossDomainMessengerProxy)
-        });
+        IL2CrossDomainMessenger(Predeploys.L2_CROSS_DOMAIN_MESSENGER)
+            .initialize({_l1CrossDomainMessenger: ICrossDomainMessenger(_l1CrossDomainMessengerProxy)});
     }
 
     /// @notice This predeploy is following the safety invariant #1.
@@ -300,9 +293,8 @@ contract L2Genesis is Script {
 
         IL2StandardBridge(payable(impl)).initialize({_otherBridge: IStandardBridge(payable(address(0)))});
 
-        IL2StandardBridge(payable(Predeploys.L2_STANDARD_BRIDGE)).initialize({
-            _otherBridge: IStandardBridge(_l1StandardBridgeProxy)
-        });
+        IL2StandardBridge(payable(Predeploys.L2_STANDARD_BRIDGE))
+            .initialize({_otherBridge: IStandardBridge(_l1StandardBridgeProxy)});
     }
 
     /// @notice This predeploy is following the safety invariant #1.
@@ -331,11 +323,12 @@ contract L2Genesis is Script {
         /// Initialize the implemenation using max value for min withdrawal amount to make it unusable
         ISequencerFeeVault(payable(impl)).initialize(address(0), type(uint256).max, Types.WithdrawalNetwork.L1);
         // Initialize the predeploy
-        ISequencerFeeVault(payable(Predeploys.SEQUENCER_FEE_WALLET)).initialize({
-            _recipient: recipient,
-            _minWithdrawalAmount: _input.sequencerFeeVaultMinimumWithdrawalAmount,
-            _withdrawalNetwork: network
-        });
+        ISequencerFeeVault(payable(Predeploys.SEQUENCER_FEE_WALLET))
+            .initialize({
+                _recipient: recipient,
+                _minWithdrawalAmount: _input.sequencerFeeVaultMinimumWithdrawalAmount,
+                _withdrawalNetwork: network
+            });
     }
 
     /// @notice This predeploy is following the safety invariant #1.
@@ -344,9 +337,8 @@ contract L2Genesis is Script {
 
         IOptimismMintableERC20Factory(impl).initialize({_bridge: address(0)});
 
-        IOptimismMintableERC20Factory(Predeploys.OPTIMISM_MINTABLE_ERC20_FACTORY).initialize({
-            _bridge: Predeploys.L2_STANDARD_BRIDGE
-        });
+        IOptimismMintableERC20Factory(Predeploys.OPTIMISM_MINTABLE_ERC20_FACTORY)
+            .initialize({_bridge: Predeploys.L2_STANDARD_BRIDGE});
     }
 
     /// @notice This predeploy is following the safety invariant #2,
@@ -421,11 +413,12 @@ contract L2Genesis is Script {
         /// Initialize the implementation using max value for min withdrawal amount to make it unusable
         IBaseFeeVault(payable(impl)).initialize(address(0), type(uint256).max, Types.WithdrawalNetwork.L1);
         // Initialize the predeploy
-        IBaseFeeVault(payable(Predeploys.BASE_FEE_VAULT)).initialize({
-            _recipient: recipient,
-            _minWithdrawalAmount: _input.baseFeeVaultMinimumWithdrawalAmount,
-            _withdrawalNetwork: network
-        });
+        IBaseFeeVault(payable(Predeploys.BASE_FEE_VAULT))
+            .initialize({
+                _recipient: recipient,
+                _minWithdrawalAmount: _input.baseFeeVaultMinimumWithdrawalAmount,
+                _withdrawalNetwork: network
+            });
     }
 
     /// @notice This predeploy is following the safety invariant #2.
@@ -445,11 +438,12 @@ contract L2Genesis is Script {
         /// Initialize the implementation using max value for min withdrawal amount to make it unusable
         IL1FeeVault(payable(impl)).initialize(address(0), type(uint256).max, Types.WithdrawalNetwork.L1);
         // Initialize the predeploy
-        IL1FeeVault(payable(Predeploys.L1_FEE_VAULT)).initialize({
-            _recipient: recipient,
-            _minWithdrawalAmount: _input.l1FeeVaultMinimumWithdrawalAmount,
-            _withdrawalNetwork: network
-        });
+        IL1FeeVault(payable(Predeploys.L1_FEE_VAULT))
+            .initialize({
+                _recipient: recipient,
+                _minWithdrawalAmount: _input.l1FeeVaultMinimumWithdrawalAmount,
+                _withdrawalNetwork: network
+            });
     }
 
     /// @notice This predeploy is following the safety invariant #2.
@@ -469,11 +463,12 @@ contract L2Genesis is Script {
         /// Initialize the implementation using max value for min withdrawal amount to make it unusable
         IOperatorFeeVault(payable(impl)).initialize(address(0), type(uint256).max, Types.WithdrawalNetwork.L1);
         // Initialize the predeploy
-        IOperatorFeeVault(payable(Predeploys.OPERATOR_FEE_VAULT)).initialize({
-            _recipient: recipient,
-            _minWithdrawalAmount: _input.operatorFeeVaultMinimumWithdrawalAmount,
-            _withdrawalNetwork: network
-        });
+        IOperatorFeeVault(payable(Predeploys.OPERATOR_FEE_VAULT))
+            .initialize({
+                _recipient: recipient,
+                _minWithdrawalAmount: _input.operatorFeeVaultMinimumWithdrawalAmount,
+                _withdrawalNetwork: network
+            });
     }
 
     /// @notice This predeploy is following the safety invariant #2.

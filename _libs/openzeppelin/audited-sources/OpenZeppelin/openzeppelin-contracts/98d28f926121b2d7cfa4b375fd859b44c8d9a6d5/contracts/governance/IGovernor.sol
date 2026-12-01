@@ -303,10 +303,7 @@ interface IGovernor is IERC165, IERC6372 {
      * @notice module:reputation
      * @dev Voting power of an `account` at a specific `timepoint` given additional encoded parameters.
      */
-    function getVotesWithParams(address account, uint256 timepoint, bytes memory params)
-        external
-        view
-        returns (uint256);
+    function getVotesWithParams(address account, uint256 timepoint, bytes memory params) external view returns (uint256);
 
     /**
      * @notice module:voting

@@ -42,7 +42,11 @@ contract L2CustomGateway is L2ArbitrumGateway, ICustomGateway {
         address, /* _to */
         uint256 _amount,
         bytes memory /* gatewayData */
-    ) internal override returns (bool shouldHalt) {
+    )
+        internal
+        override
+        returns (bool shouldHalt)
+    {
         // it is assumed that the custom token is deployed in the L2 before deposits are made
         // trigger withdrawal
         // we don't need the return value from triggerWithdrawal since this is forcing a withdrawal back to the L1

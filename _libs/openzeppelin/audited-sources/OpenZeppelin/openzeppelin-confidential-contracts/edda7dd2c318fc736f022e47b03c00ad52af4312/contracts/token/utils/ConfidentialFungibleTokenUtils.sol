@@ -23,8 +23,10 @@ library ConfidentialFungibleTokenUtils {
         returns (ebool)
     {
         if (to.code.length > 0) {
-            try IConfidentialFungibleTokenReceiver(to).onConfidentialTransferReceived(operator, from, amount, data)
-            returns (ebool retval) {
+            try IConfidentialFungibleTokenReceiver(to)
+                .onConfidentialTransferReceived(operator, from, amount, data) returns (
+                ebool retval
+            ) {
                 return retval;
             } catch (bytes memory reason) {
                 if (reason.length == 0) {

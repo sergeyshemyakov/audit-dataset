@@ -583,7 +583,9 @@ abstract contract ERC721 {
             if iszero(eq(account, owner)) {
                 mstore(0x00, owner)
                 // Check if `account` is approved to
-                if iszero(sload(keccak256(0x0c, 0x30))) { result := eq(account, sload(add(1, ownershipSlot))) }
+                if iszero(sload(keccak256(0x0c, 0x30))) {
+                    result := eq(account, sload(add(1, ownershipSlot)))
+                }
             }
         }
     }

@@ -76,10 +76,7 @@ interface IOptimismPortal2 is IProxyAdminOwnedBase {
         Types.OutputRootProof memory _outputRootProof,
         bytes[] memory _withdrawalProof
     ) external;
-    function provenWithdrawals(bytes32, address)
-        external
-        view
-        returns (IDisputeGame disputeGameProxy, uint64 timestamp);
+    function provenWithdrawals(bytes32, address) external view returns (IDisputeGame disputeGameProxy, uint64 timestamp);
     function respectedGameType() external view returns (GameType);
     function respectedGameTypeUpdatedAt() external view returns (uint64);
     function systemConfig() external view returns (ISystemConfig);

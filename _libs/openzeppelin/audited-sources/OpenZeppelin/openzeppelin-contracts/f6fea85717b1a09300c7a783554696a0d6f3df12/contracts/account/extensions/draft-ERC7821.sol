@@ -60,7 +60,12 @@ abstract contract ERC7821 is IERC7821 {
      * }
      * ```
      */
-    function _erc7821AuthorizedExecutor(address caller, bytes32, /* mode */ bytes calldata /* executionData */ )
+    function _erc7821AuthorizedExecutor(
+        address caller,
+        bytes32,
+        /* mode */
+        bytes calldata /* executionData */
+    )
         internal
         view
         virtual

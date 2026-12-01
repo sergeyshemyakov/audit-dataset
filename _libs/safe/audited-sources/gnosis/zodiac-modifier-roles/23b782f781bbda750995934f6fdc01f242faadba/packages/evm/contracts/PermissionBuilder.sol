@@ -15,7 +15,6 @@ import "./packers/BufferPacker.sol";
  */
 abstract contract PermissionBuilder is Core {
     error UnsuitableMaxBalanceForAllowance();
-
     event AllowTarget(bytes32 roleKey, address targetAddress, ExecutionOptions options);
     event RevokeTarget(bytes32 roleKey, address targetAddress);
     event ScopeTarget(bytes32 roleKey, address targetAddress);

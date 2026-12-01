@@ -18,7 +18,13 @@ abstract contract AxelarGatewaySource is IERC7786GatewaySource, AxelarGatewayBas
     using Strings for address;
 
     /// @inheritdoc IERC7786GatewaySource
-    function supportsAttribute(bytes4 /*selector*/ ) public pure returns (bool) {
+    function supportsAttribute(
+        bytes4 /*selector*/
+    )
+        public
+        pure
+        returns (bool)
+    {
         return false;
     }
 

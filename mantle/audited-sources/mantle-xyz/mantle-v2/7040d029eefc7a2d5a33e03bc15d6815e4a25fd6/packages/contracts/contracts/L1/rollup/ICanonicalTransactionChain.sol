@@ -11,11 +11,10 @@ import {IChainStorageContainer} from "./IChainStorageContainer.sol";
  * @title ICanonicalTransactionChain
  */
 interface ICanonicalTransactionChain {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event L2GasParamsUpdated(uint256 l2GasDiscountDivisor, uint256 enqueueGasCost, uint256 enqueueL2GasPrepaid);
 
     event TransactionEnqueued(
@@ -39,11 +38,10 @@ interface ICanonicalTransactionChain {
         bytes _extraData
     );
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct BatchContext {
         uint256 numSequencedTransactions;
         uint256 numSubsequentQueueTransactions;
@@ -51,11 +49,9 @@ interface ICanonicalTransactionChain {
         uint256 blockNumber;
     }
 
-    /**
-     *
+    /*******************************
      * Authorized Setter Functions *
-     *
-     */
+     *******************************/
 
     /**
      * Allows the Burn Admin to update the parameters which determine the amount of gas to burn.
@@ -63,11 +59,9 @@ interface ICanonicalTransactionChain {
      */
     function setGasParams(uint256 _l2GasDiscountDivisor, uint256 _enqueueGasCost) external;
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Accesses the batch storage container.
@@ -141,10 +135,11 @@ interface ICanonicalTransactionChain {
      * .param _contexts Array of batch contexts.
      * .param _transactionDataFields Array of raw transaction data.
      */
-    function appendSequencerBatch()
+    function appendSequencerBatch(
         // uint40 _shouldStartAtElement,
         // uint24 _totalElementsToAppend,
         // BatchContext[] _contexts,
         // bytes[] _transactionDataFields
+    )
         external;
 }

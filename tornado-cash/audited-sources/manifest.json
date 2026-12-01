@@ -13,7 +13,7 @@
           "path": "Farm.sol",
           "git_object": "080338f95cf3290d10cbd95429b86105e31e190c",
           "git_mode": "100644",
-          "sha256": "de7ff070d19b3e4b1faaab88a88e29a74022db231a5be543810b08ede4584bd5"
+          "sha256": "afb50fa4b50af5ff52fbe9f653329ce2eb04bdce2ca7339018cb53442cd24e83"
         }
       ]
     },
@@ -73,7 +73,7 @@
           "path": "contracts/Mixer.sol",
           "git_object": "4a5b9efbb78ccea4028d6860fc56855ca0e12823",
           "git_mode": "100644",
-          "sha256": "cef2a48b432a9ced4c2672ac7e630634080c6294cba24ee34336e15af979bb86"
+          "sha256": "9fd712e9bcd27da09c25cb99afc1441efd84dfbf3f0d846c66b2766c3a666160"
         }
       ]
     },
@@ -88,7 +88,7 @@
           "path": "contracts/ERC20Mixer.sol",
           "git_object": "3dd1cd5672df66681c8f0c16c9f4141a3b37cb8b",
           "git_mode": "100644",
-          "sha256": "4c973ea5b91163bc869de9115b4939c1cd7c5e6a2dd93b838308064b7bcddd62"
+          "sha256": "13e5c5e4f3c941477e6507fba51ab8e1c9c7fa433f5b6a50324c3c3b0ac19666"
         }
       ]
     },
@@ -103,7 +103,7 @@
           "path": "contracts/MerkleTreeWithHistory.sol",
           "git_object": "5f5647bc63fc03c0e9ce27e4b43826d6ab9c0597",
           "git_mode": "100644",
-          "sha256": "6669ea84c67222eed24782b09d0eeacf04606c4474da17e5e44ec2e1a0a9a978"
+          "sha256": "6ec1cfcbf32a391cd46613fb6d1850bcfb11e2402dbc11969a437d6a4fad186a"
         }
       ]
     },
@@ -118,7 +118,7 @@
           "path": "contracts/Mixer.sol",
           "git_object": "afa740bb330efa8c2ffb811e5c70dddb093c846a",
           "git_mode": "100644",
-          "sha256": "d0dc9d96c208818b8b83b81090ea135cfa0b3c572d6ddc72ebe6760b732fc198"
+          "sha256": "6fe37babe70f2a37c2f2c6a154339881ea27bc14026e4107a6d19f790ad20eeb"
         }
       ]
     },
@@ -163,7 +163,7 @@
           "path": "contracts/Mixer.sol",
           "git_object": "0a6a8b2369c351d928c69f1033ced1d921493cfd",
           "git_mode": "100644",
-          "sha256": "77249be86f384d98b088cb2b666bd69452658e49ed9d912557ee802e0198f3fb"
+          "sha256": "5e760fabbf707fd28dcb64e50c3feb9a8e72634dd9dc2299152c06ff8386348e"
         }
       ]
     },
@@ -178,7 +178,7 @@
           "path": "contracts/ERC20Mixer.sol",
           "git_object": "795d1c901e2bee2b6da5bd77a59eb5ec35b2fa2e",
           "git_mode": "100644",
-          "sha256": "730a6a71a987f52cdfe132408bfe73ba51319eff9659b608f951d50eb932c7e4"
+          "sha256": "582b1635e0ed60f1b90c3c692e2dd78a79454326b1179db1aa1db7b498cc6f78"
         }
       ]
     },
@@ -208,7 +208,7 @@
           "path": "contracts/MerkleTreeWithHistory.sol",
           "git_object": "f264cd023384be95cd273cc5ab62b99036734656",
           "git_mode": "100644",
-          "sha256": "aa4872514793b13e35e4d6e3200c08854d937a67c33ff523c50ecd288c6a2146"
+          "sha256": "8559cf8114a9a9f76fc5d5899b3363c6b87695cebad1f5959f5bf968b80456fa"
         }
       ]
     },
@@ -223,7 +223,7 @@
           "path": "contracts/Mixer.sol",
           "git_object": "a17f827946148bb3254f1ebe97bd26d79aa2e3ed",
           "git_mode": "100644",
-          "sha256": "666b0075de84a673d71019b214c6cd2fda8cd0dbafab521ba975db0fd1737eb7"
+          "sha256": "314c62d0c5924b52c56ac98f151f2c9f66b1358591272f0ef85a66f314f68463"
         }
       ]
     },
@@ -268,7 +268,7 @@
           "path": "contracts/Miner.sol",
           "git_object": "6acd0d47221d0dc1d107950bd45aeef138bf16a2",
           "git_mode": "100644",
-          "sha256": "2736e795ba0643d8da9a55f569fb3d0ae1a212e39d53f4a3cd20c1cb5a263f25"
+          "sha256": "e79d946d4bc061d1f0f11e750b745685243796b7ecd902ab863ac82df0fe70e0"
         }
       ]
     },
@@ -313,25 +313,25 @@
           "path": "contracts/Math.sol",
           "git_object": "c80d5c0a5cfd8f88adf58a53cf02347790b8ee19",
           "git_mode": "100644",
-          "sha256": "ef8457f0ee1a4d798d4e33685219c5769d7ebe569f5cf56f2b1d67c1529e3ac7"
+          "sha256": "c0fb690714f43b7717ddb33e8792015f029a9f102246eff7c38c7433d11112c5"
         },
         {
           "path": "contracts/Miner.sol",
           "git_object": "6f0e206e5313b89a39f86621666641524ac45063",
           "git_mode": "100644",
-          "sha256": "dc7cc16cc234e0174beca087bbb62715ad8b36f6a2c5d97a0e412e7ba6fa8904"
+          "sha256": "afd0aff45702d54d9ab96ca70f7006ee55e213a32ebdaa9e7542aa9608838ac4"
         },
         {
           "path": "contracts/RewardSwap.sol",
           "git_object": "00867a62b672936965eb1ea8c663bbe46163da10",
           "git_mode": "100644",
-          "sha256": "74dd1f47f85a60559b4109b9d919a00b3c7d71cfe628e15f1e4707e216a98926"
+          "sha256": "9e167e63ecb188cb9303858fa23eefbd4e62044e23adb32eaee04dcbab743e3b"
         },
         {
           "path": "contracts/mocks/RewardSwapMock.sol",
           "git_object": "7b8c87008b68b8900c00aee67c34647210a19f87",
           "git_mode": "100644",
-          "sha256": "777cbcce0819254f30bebe59719a8683fbef27bb944d12e42ab7e5bbf467b712"
+          "sha256": "f732381492c331cf85907707767cffe81908d83c8b5478053dabc5bcf2079f25"
         },
         {
           "path": "contracts/mocks/TORN.sol",
@@ -387,7 +387,7 @@
           "path": "contracts/Miner.sol",
           "git_object": "6f0e206e5313b89a39f86621666641524ac45063",
           "git_mode": "100644",
-          "sha256": "dc7cc16cc234e0174beca087bbb62715ad8b36f6a2c5d97a0e412e7ba6fa8904"
+          "sha256": "afd0aff45702d54d9ab96ca70f7006ee55e213a32ebdaa9e7542aa9608838ac4"
         }
       ]
     },
@@ -402,7 +402,7 @@
           "path": "contracts/RewardSwap.sol",
           "git_object": "00867a62b672936965eb1ea8c663bbe46163da10",
           "git_mode": "100644",
-          "sha256": "74dd1f47f85a60559b4109b9d919a00b3c7d71cfe628e15f1e4707e216a98926"
+          "sha256": "9e167e63ecb188cb9303858fa23eefbd4e62044e23adb32eaee04dcbab743e3b"
         }
       ]
     },
@@ -417,7 +417,7 @@
           "path": "contracts/Miner.sol",
           "git_object": "dcc1566e492d3b3bf2e174007273165165834e6e",
           "git_mode": "100644",
-          "sha256": "fb77d3552b7b6e5c64a204207f764ab167c8e240c6e4ba55e88de381b5a2366c"
+          "sha256": "73c3d26f03cbf0ea8482f41ec2d1ca1c810431b6481d58bd402f7386f9dd5933"
         }
       ]
     },
@@ -432,7 +432,7 @@
           "path": "contracts/RewardSwap.sol",
           "git_object": "c718a326cc4eafc3b644c4db4515ac126bdf93a7",
           "git_mode": "100644",
-          "sha256": "a0d15fc357719146872eb2ec34fb99e9edfa2969b602f6fe24a064c60d3390c8"
+          "sha256": "1376335fd97e470d16422be513e4aa551a568e989cdf0c5b0ebf6cde9488d130"
         }
       ]
     },
@@ -447,7 +447,7 @@
           "path": "contracts/TornadoProxy.sol",
           "git_object": "0d9d47d61dae2de0d685d5ff029dac52c742f323",
           "git_mode": "100644",
-          "sha256": "3381d2d1f5f222c7e2e992971e8bbe818ab74e2b138f4494f7197b66f1e52529"
+          "sha256": "eb502f5fb48a1904399b3b9ed241f8078870c7dbe5f2eabfafb3c69305316dd1"
         }
       ]
     },
@@ -552,7 +552,7 @@
           "path": "contracts/utils/FloatMath.sol",
           "git_object": "357f461a8fbe2b0813d6a6cf9042b23a532c2c5e",
           "git_mode": "100644",
-          "sha256": "01e60308c23b6eb6ef814c9c45a95d587f8f16ad481bb48151928ba3799a81ca"
+          "sha256": "0cb78b71a7036caf2d808ce061e8d103f81b6627a6b75a598f77e5753303c954"
         }
       ]
     },
@@ -567,7 +567,7 @@
           "path": "contracts/utils/MerkleTreeWithHistory.sol",
           "git_object": "e1e3579d2e45f395deaed3d75a5d893a1e4f7d52",
           "git_mode": "100644",
-          "sha256": "f76b939f6b61c0a58438758d270c6cd905560bfa8bb3d755d54f25122b59ea15"
+          "sha256": "7d8cc4792955f52e0c2199d8c34e93b85cb4d95293f1f6dfc616f84738f9c89f"
         }
       ]
     },
@@ -582,7 +582,7 @@
           "path": "contracts/utils/OwnableMerkleTree.sol",
           "git_object": "d2b0b6dcad943f94891a7fce5c9db51957236059",
           "git_mode": "100644",
-          "sha256": "8a98074fa9810ddeb67af055725be28b14c51b6420c964c9738e74ec7df8d42e"
+          "sha256": "0b7c06f3749223dc410d55d3eaefebe74eba721ca20b9f046ea83adfe5666a20"
         }
       ]
     },
@@ -627,7 +627,7 @@
           "path": "contracts/Miner.sol",
           "git_object": "4e6537ca79fe9dd007bd06ba4bd78aeee25a91f7",
           "git_mode": "100644",
-          "sha256": "9e5cbab05df709e7ba67fafe0a358334befa33a0a982352770925820060b4c0a"
+          "sha256": "24e83c6fcd48f9a0d5922d57d36635989128f84342ad0ecad6302d7dfa5f503c"
         }
       ]
     },
@@ -672,7 +672,7 @@
           "path": "contracts/Miner.sol",
           "git_object": "d6520bb90c35b41d611fbd78f49754d8405f52b1",
           "git_mode": "100644",
-          "sha256": "b1f9f40b2eb2e009c43e6c8cd330fb7062dcfdf147f33a302c726204a1a9afd0"
+          "sha256": "dc108ea28bf4245b868a05e80c81c06c3368ef57ffc2f0900f58b75b7e81b674"
         }
       ]
     }

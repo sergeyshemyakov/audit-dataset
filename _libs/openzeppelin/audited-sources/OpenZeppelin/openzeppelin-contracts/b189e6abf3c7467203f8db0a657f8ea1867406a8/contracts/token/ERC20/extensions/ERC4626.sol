@@ -213,7 +213,10 @@ abstract contract ERC4626 is ERC20, IERC4626 {
      *
      * NOTE: Make sure to keep this function consistent with {_initialConvertToAssets} when overriding it.
      */
-    function _initialConvertToShares(uint256 assets, Math.Rounding /*rounding*/ )
+    function _initialConvertToShares(
+        uint256 assets,
+        Math.Rounding /*rounding*/
+    )
         internal
         view
         virtual
@@ -236,7 +239,10 @@ abstract contract ERC4626 is ERC20, IERC4626 {
      *
      * NOTE: Make sure to keep this function consistent with {_initialConvertToShares} when overriding it.
      */
-    function _initialConvertToAssets(uint256 shares, Math.Rounding /*rounding*/ )
+    function _initialConvertToAssets(
+        uint256 shares,
+        Math.Rounding /*rounding*/
+    )
         internal
         view
         virtual

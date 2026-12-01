@@ -1,5 +1,4 @@
 pragma solidity 0.4.19;
-
 import "./Proxy.sol";
 
 /// @title Proxy Factory - Allows to create new proxy contact and execute a message call to the new proxy within one transaction.

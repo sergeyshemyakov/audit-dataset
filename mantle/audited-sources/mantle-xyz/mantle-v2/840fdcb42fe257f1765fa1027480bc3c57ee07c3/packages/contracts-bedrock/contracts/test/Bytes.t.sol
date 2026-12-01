@@ -187,7 +187,11 @@ contract Bytes_toNibbles_Test is Test {
             let nibblesStart := add(nibbles, 0x20)
 
             // Loop through each byte in the input array
-            for { let i := 0x00 } lt(i, bytesLength) { i := add(i, 0x01) } {
+            for {
+                let i := 0x00
+            } lt(i, bytesLength) {
+                i := add(i, 0x01)
+            } {
                 // Get the starting offset of the next 2 bytes in the nibbles array
                 let offset := add(nibblesStart, shl(0x01, i))
 
@@ -271,14 +275,13 @@ contract Bytes_equal_Test is Test {
     function manualEq(bytes memory _a, bytes memory _b) internal pure returns (bool) {
         bool _eq;
         assembly {
-            _eq :=
-                and(
-                    // Check if the contents of the two bytes arrays are equal in memory.
-                    eq(keccak256(add(0x20, _a), mload(_a)), keccak256(add(0x20, _b), mload(_b))),
-                    // Check if the length of the two bytes arrays are equal in memory.
-                    // This is redundant given the above check, but included for completeness.
-                    eq(mload(_a), mload(_b))
-                )
+            _eq := and(
+                // Check if the contents of the two bytes arrays are equal in memory.
+                eq(keccak256(add(0x20, _a), mload(_a)), keccak256(add(0x20, _b), mload(_b))),
+                // Check if the length of the two bytes arrays are equal in memory.
+                // This is redundant given the above check, but included for completeness.
+                eq(mload(_a), mload(_b))
+            )
         }
         return _eq;
     }

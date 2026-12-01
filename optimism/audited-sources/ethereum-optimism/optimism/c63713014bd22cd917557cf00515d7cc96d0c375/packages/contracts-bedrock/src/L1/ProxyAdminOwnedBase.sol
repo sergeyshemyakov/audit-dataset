@@ -2,12 +2,10 @@
 pragma solidity ^0.8.15;
 
 // Libraries
-
 import {Constants} from "src/libraries/Constants.sol";
 import {Storage} from "src/libraries/Storage.sol";
 
 // Interfaces
-
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
 
@@ -60,7 +58,8 @@ abstract contract ProxyAdminOwnedBase {
         if (
             Storage.getBytes32(keccak256(abi.encode(address(this), uint256(0))))
                 != bytes32(
-                    uint256(bytes32("OVM_L1CrossDomainMessenger")) | uint256(bytes("OVM_L1CrossDomainMessenger").length * 2)
+                    uint256(bytes32("OVM_L1CrossDomainMessenger"))
+                        | uint256(bytes("OVM_L1CrossDomainMessenger").length * 2)
                 )
         ) {
             revert ProxyAdminOwnedBase_NotResolvedDelegateProxy();

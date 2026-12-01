@@ -4,7 +4,6 @@ pragma solidity ^0.8.9;
 
 import "../../extensions/collections/HasStakingContract.sol";
 import "../../extensions/consumers/PercentageConsumer.sol";
-
 import "../../interfaces/staking/IStaking.sol";
 import "../../interfaces/validator/ICandidateManager.sol";
 

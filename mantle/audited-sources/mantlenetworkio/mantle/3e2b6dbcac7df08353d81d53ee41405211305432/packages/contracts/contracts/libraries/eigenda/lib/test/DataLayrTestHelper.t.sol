@@ -34,11 +34,11 @@ contract DataLayrTestHelper is EigenLayrDeployer, TestHelper {
         dlReg.deregisterOperator(pubkeyToRemoveAff, operatorListIndex, finalEphemeralKey);
         cheats.stopPrank();
     }
-    //initiates a data store
-    //checks that the dataStoreId, initTime, storePeriodLength, and committed status are all correct
-    //initiates a data store
-    //checks that the dataStoreId, initTime, storePeriodLength, and committed status are all correct
 
+    //initiates a data store
+    //checks that the dataStoreId, initTime, storePeriodLength, and committed status are all correct
+    //initiates a data store
+    //checks that the dataStoreId, initTime, storePeriodLength, and committed status are all correct
     function _testInitDataStore(uint256 initTimestamp, address confirmer, bytes memory header)
         internal
         returns (IDataLayrServiceManager.DataStoreSearchData memory searchData)
@@ -94,10 +94,7 @@ contract DataLayrTestHelper is EigenLayrDeployer, TestHelper {
         }
 
         searchData = IDataLayrServiceManager.DataStoreSearchData({
-            metadata: metadata,
-            duration: durationToInit,
-            timestamp: timestamp,
-            index: index
+            metadata: metadata, duration: durationToInit, timestamp: timestamp, index: index
         });
         return searchData;
     }
@@ -126,6 +123,7 @@ contract DataLayrTestHelper is EigenLayrDeployer, TestHelper {
          * uint256[2] sigma
          * >
          */
+
         bytes memory data = abi.encodePacked(
             msgHash,
             uint48(dlReg.getLengthOfTotalStakeHistory() - 1),
@@ -174,9 +172,7 @@ contract DataLayrTestHelper is EigenLayrDeployer, TestHelper {
         }
     }
 
-    function _testRegisterAdditionalSelfOperator(address sender, bytes memory data, bytes32 ephemeralKeyHash)
-        internal
-    {
+    function _testRegisterAdditionalSelfOperator(address sender, bytes memory data, bytes32 ephemeralKeyHash) internal {
         //register as both ETH and EIGEN operator
         uint8 operatorType = 3;
         uint256 wethToDeposit = 1e18;
@@ -260,6 +256,7 @@ contract DataLayrTestHelper is EigenLayrDeployer, TestHelper {
          * uint256[2] sigma
          * >
          */
+
         bytes memory data = abi.encodePacked(
             keccak256(
                 abi.encodePacked(
@@ -287,15 +284,12 @@ contract DataLayrTestHelper is EigenLayrDeployer, TestHelper {
         // get the signatoryRecordHash that will result from the `confirmDataStore` call (this is used in modifying the dataStoreHash post-confirmation)
         bytes32 signatoryRecordHash;
         (
+
             // uint32 dataStoreIdToConfirm,
             // uint32 blockNumberFromTaskHash,
             // bytes32 msgHash,
             // SignatoryTotals memory signedTotals,
-            // bytes32 signatoryRecordHash
-            ,
-            ,
-            ,
-            ,
+            // bytes32 signatoryRecordHash,,,,
             signatoryRecordHash
         ) = dlsm.checkSignatures(data);
 
@@ -393,3 +387,4 @@ contract DataLayrTestHelper is EigenLayrDeployer, TestHelper {
         dlsm.initDataStore(storer, confirmer, durationToInit, blockNumber, totalOperatorsIndex, header);
     }
 }
+

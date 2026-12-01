@@ -5,21 +5,18 @@ pragma solidity ^0.8.0;
 import {IScrollMessenger} from "../libraries/IScrollMessenger.sol";
 
 interface IL2ScrollMessenger is IScrollMessenger {
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct L1MessageProof {
         bytes32 blockHash;
         bytes stateRootProof;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice execute L1 => L2 message
     /// @dev Make sure this is only called by privileged accounts.

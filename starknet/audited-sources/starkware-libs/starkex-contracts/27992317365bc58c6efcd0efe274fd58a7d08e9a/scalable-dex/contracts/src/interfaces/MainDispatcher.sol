@@ -7,30 +7,19 @@ import "./SubContractor.sol";
 contract MainDispatcher is IDispatcher {
     using Addresses for address;
 
-    function() external payable {
-        address subContractAddress = getSubContract(msg.sig);
-        require(subContractAddress != address(0x0), "NO_CONTRACT_FOR_FUNCTION");
+    function() external payable;
 
-        // solium-disable-next-line security/no-inline-assembly
-        assembly {
-            // Copy msg.data. We take full control of memory in this inline assembly
-            // block because it will not return to Solidity code. We overwrite the
-            // Solidity scratch pad at memory position 0.
-            calldatacopy(0, 0, calldatasize)
+    // solium-disable-next-line security/no-inline-assembly
+    // Copy msg.data. We take full control of memory in this inline assembly
+    // block because it will not return to Solidity code. We overwrite the
+    // Solidity scratch pad at memory position 0.
 
-            // Call the implementation.
-            // out and outsize are 0 for now, as we don"t know the out size yet.
-            let result := delegatecall(gas, subContractAddress, 0, calldatasize, 0, 0)
+    // Call the implementation.
+    // out and outsize are 0 for now, as we don"t know the out size yet.
 
-            // Copy the returned data.
-            returndatacopy(0, 0, returndatasize)
+    // Copy the returned data.
 
-            switch result
-            // delegatecall returns 0 on error.
-            case 0 { revert(0, returndatasize) }
-            default { return(0, returndatasize) }
-        }
-    }
+    // delegatecall returns 0 on error.
 
     /*
       1. Extract subcontracts.
@@ -192,7 +181,8 @@ contract MainDispatcher is IDispatcher {
                 // solium-disable-next-line security/no-inline-assembly
                 assembly {
                     mstore(
-                        add(subContractInitData, trgOffset), mload(add(add(data, trgOffset), initDataContractsOffset))
+                        add(subContractInitData, trgOffset),
+                        mload(add(add(data, trgOffset), initDataContractsOffset))
                     )
                 }
             }

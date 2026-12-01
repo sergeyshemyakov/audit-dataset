@@ -299,7 +299,7 @@ contract Miner is Ownable {
     }
 
     /**
-     * @dev Whether the root is present in the root history
+     *   @dev Whether the root is present in the root history
      */
     function isKnownAccountRoot(bytes32 _root) public view returns (bool) {
         if (_root == 0) {
@@ -317,7 +317,7 @@ contract Miner is Ownable {
     }
 
     /**
-     * @dev Returns the last root
+     *   @dev Returns the last root
      */
     function getLastAccountRoot() public view returns (bytes32) {
         return accountRoots[currentAccountRootIndex % ACCOUNT_ROOT_HISTORY_SIZE];

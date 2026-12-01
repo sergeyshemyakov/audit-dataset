@@ -6,12 +6,11 @@ import "../interfaces/MGovernance.sol";
 import "../interfaces/MTokens.sol";
 import "../libraries/Common.sol";
 import "../libraries/LibConstants.sol";
-
 import "../tokens/ERC20/IERC20.sol";
 import "./MainStorage.sol";
 
 /**
- * Registration of a new token (:sol:func:`registerToken`) entails defining a new asset type within
+ *   Registration of a new token (:sol:func:`registerToken`) entails defining a new asset type within
  *   the system, and associating it with an `assetInfo` array of
  *   bytes and a quantization factor (`quantum`).
  *

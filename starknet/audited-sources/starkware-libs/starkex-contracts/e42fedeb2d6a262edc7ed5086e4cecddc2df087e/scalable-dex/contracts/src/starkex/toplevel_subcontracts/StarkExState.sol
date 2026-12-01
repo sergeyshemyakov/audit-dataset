@@ -56,9 +56,7 @@ contract StarkExState is
         // Copies initializer values into initValues.
         InitializationArgStruct memory initValues;
         bytes memory _data = data;
-        assembly {
-            initValues := add(32, _data)
-        }
+        assembly { initValues := add(32, _data) }
 
         initGovernance();
         Operator.initialize();

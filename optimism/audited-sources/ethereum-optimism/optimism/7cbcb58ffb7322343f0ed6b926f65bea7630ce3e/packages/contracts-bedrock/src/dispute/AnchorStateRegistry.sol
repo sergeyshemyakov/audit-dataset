@@ -10,7 +10,6 @@ import {ReinitializableBase} from "src/universal/ReinitializableBase.sol";
 import {Claim, GameStatus, GameType, Hash, Proposal} from "src/dispute/lib/Types.sol";
 
 // Interfaces
-
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
@@ -183,7 +182,13 @@ contract AnchorStateRegistry is ProxyAdminOwnedBase, Initializable, Reinitializa
     ///         be removed in a future release. Use getAnchorRoot() instead. Anchor roots are no
     ///         longer stored per game type, so this function will return the same root for all
     ///         game types.
-    function anchors(GameType /* unused */ ) external view returns (Hash, uint256) {
+    function anchors(
+        GameType /* unused */
+    )
+        external
+        view
+        returns (Hash, uint256)
+    {
         return getAnchorRoot();
     }
 

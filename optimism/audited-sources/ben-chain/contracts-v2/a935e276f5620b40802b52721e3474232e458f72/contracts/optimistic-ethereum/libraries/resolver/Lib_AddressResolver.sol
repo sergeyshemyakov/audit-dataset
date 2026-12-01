@@ -8,18 +8,15 @@ import {Lib_AddressManager} from "./Lib_AddressManager.sol";
  * @title Lib_AddressResolver
  */
 abstract contract Lib_AddressResolver {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     Lib_AddressManager public libAddressManager;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Lib_AddressManager.
@@ -28,11 +25,9 @@ abstract contract Lib_AddressResolver {
         libAddressManager = Lib_AddressManager(_libAddressManager);
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Resolves the address associated with a given name.

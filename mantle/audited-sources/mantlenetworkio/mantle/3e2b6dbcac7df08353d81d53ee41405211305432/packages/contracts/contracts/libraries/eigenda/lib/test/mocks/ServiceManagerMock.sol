@@ -25,8 +25,7 @@ contract ServiceManagerMock {
 
     function stakeWithdrawalVerification(bytes calldata data, uint256 initTimestamp, uint256 unlockTime)
         external
-        pure
-    {}
+        pure {}
 
     function latestTime() external pure returns (uint32) {
         return type(uint32).max;

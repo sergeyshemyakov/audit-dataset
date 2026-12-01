@@ -16,20 +16,17 @@ import {L2OutputOracle} from "./L2OutputOracle.sol";
  * the deposit and withdrawal codepaths should be independent from one another.
  */
 contract OptimismPortal is DepositFeed, WithdrawalsRelay {
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(L2OutputOracle _l2Oracle, uint256 _finalizationPeriod)
         WithdrawalsRelay(_l2Oracle, _finalizationPeriod)
     {}
 
-    /**
-     *
+    /**********************
      * External Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Accepts value so that users can send ETH directly to this contract and

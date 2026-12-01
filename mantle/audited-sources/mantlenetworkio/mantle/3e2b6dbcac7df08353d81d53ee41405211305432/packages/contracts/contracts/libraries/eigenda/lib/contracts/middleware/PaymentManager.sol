@@ -6,7 +6,6 @@ import "../interfaces/IPaymentManager.sol";
 import "../interfaces/IQuorumRegistry.sol";
 import "../interfaces/IRepository.sol";
 import "../interfaces/IServiceManager.sol";
-
 import "../permissions/Pausable.sol";
 import "../permissions/RepositoryAccess.sol";
 import "./Repository.sol";
@@ -254,23 +253,22 @@ abstract contract PaymentManager is RepositoryAccess, IPaymentManager, Pausable 
         bytes32[1] memory returnData;
         // actually make the call
         assembly {
-            success :=
-                call(
-                    // gas provided to this context
-                    LOW_LEVEL_GAS_BUDGET,
-                    // address to call
-                    dt,
-                    // value in wei for call
-                    0,
-                    // memory location to copy for calldata
-                    lowLevelCalldata,
-                    // length of memory to copy for calldata
-                    mload(lowLevelCalldata),
-                    // memory location to copy return data
-                    returnData,
-                    // byte size of return data to copy to memory
-                    32
-                )
+            success := call(
+                // gas provided to this context
+                LOW_LEVEL_GAS_BUDGET,
+                // address to call
+                dt,
+                // value in wei for call
+                0,
+                // memory location to copy for calldata
+                lowLevelCalldata,
+                // length of memory to copy for calldata
+                mload(lowLevelCalldata),
+                // memory location to copy return data
+                returnData,
+                // byte size of return data to copy to memory
+                32
+            )
         }
         // if the call fails, we emit a special event rather than reverting
         if (!success) {
@@ -324,9 +322,7 @@ abstract contract PaymentManager is RepositoryAccess, IPaymentManager, Pausable 
      * @param amount1 The amount that the caller asserts the operator is entitled to, for the first half *of the challenged half* of the previous bisection.
      * @param amount2 The amount that the caller asserts the operator is entitled to, for the second half *of the challenged half* of the previous bisection.
      */
-    function performChallengeBisectionStep(address operator, bool secondHalf, uint96 amount1, uint96 amount2)
-        external
-    {
+    function performChallengeBisectionStep(address operator, bool secondHalf, uint96 amount1, uint96 amount2) external {
         // copy challenge struct to memory
         PaymentChallenge memory challenge = operatorToPaymentChallenge[operator];
 

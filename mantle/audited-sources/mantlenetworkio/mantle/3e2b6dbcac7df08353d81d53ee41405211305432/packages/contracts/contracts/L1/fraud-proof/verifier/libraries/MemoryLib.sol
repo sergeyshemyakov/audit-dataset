@@ -123,9 +123,8 @@ library MemoryLib {
         if (memoryOffset + memoryReadLength > stateProof.memSize) {
             stateProof.memSize = (memoryOffset + memoryReadLength + 31) / 32 * 32; // Expand by words
         }
-        bytes memory readContent = abi.encodePacked(combinedReadProof.cells, combinedReadProof.appendCells).slice(
-            memoryOffset % 32, memoryReadLength
-        );
+        bytes memory readContent = abi.encodePacked(combinedReadProof.cells, combinedReadProof.appendCells)
+            .slice(memoryOffset % 32, memoryReadLength);
         return (offset, readContent);
     }
 

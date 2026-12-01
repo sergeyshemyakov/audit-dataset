@@ -78,8 +78,8 @@ contract BeaconChainProofUtils {
         return
             (beaconStateMerkleProof, validatorContainerFields, validatorMerkleProof, validatorTreeRoot, validatorRoot);
     }
-    //simulates a 16ETH slashing
 
+    //simulates a 16ETH slashing
     function getSlashedDepositProof()
         public
         returns (bytes32[] memory, bytes32[] memory, bytes32[] memory, bytes32, bytes32)

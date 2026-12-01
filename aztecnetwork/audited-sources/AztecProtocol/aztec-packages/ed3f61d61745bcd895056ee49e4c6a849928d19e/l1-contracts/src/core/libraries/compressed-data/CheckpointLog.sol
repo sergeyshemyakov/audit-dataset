@@ -53,11 +53,7 @@ library CompressedTempCheckpointLogLib {
     using FeeHeaderLib for FeeHeader;
     using FeeHeaderLib for CompressedFeeHeader;
 
-    function compress(TempCheckpointLog memory _checkpoint)
-        internal
-        pure
-        returns (CompressedTempCheckpointLog memory)
-    {
+    function compress(TempCheckpointLog memory _checkpoint) internal pure returns (CompressedTempCheckpointLog memory) {
         return CompressedTempCheckpointLog({
             headerHash: _checkpoint.headerHash,
             blobCommitmentsHash: _checkpoint.blobCommitmentsHash,

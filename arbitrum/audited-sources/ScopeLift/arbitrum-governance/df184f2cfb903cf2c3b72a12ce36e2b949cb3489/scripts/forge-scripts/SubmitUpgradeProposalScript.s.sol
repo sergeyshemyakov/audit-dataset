@@ -2,7 +2,6 @@
 pragma solidity 0.8.16;
 
 import {Script} from "forge-std/Script.sol";
-
 import "node_modules/@openzeppelin/contracts-upgradeable/governance/GovernorUpgradeable.sol";
 import {DeployConstants} from "scripts/forge-scripts/DeployConstants.sol";
 import {EncodeL2ArbSysProposal} from "scripts/forge-scripts/utils/EncodeL2ArbSysProposal.sol";

@@ -7,3 +7,4 @@ interface IOracle {
      */
     function getTokenToEthOutputPrice(uint256 ethOutput) external view returns (uint256 tokenInput);
 }
+

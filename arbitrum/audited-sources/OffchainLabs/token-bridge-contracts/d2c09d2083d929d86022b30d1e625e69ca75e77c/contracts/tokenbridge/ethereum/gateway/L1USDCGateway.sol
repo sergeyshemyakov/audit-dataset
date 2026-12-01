@@ -3,7 +3,10 @@ pragma solidity ^0.8.4;
 
 import {IFiatToken, IFiatTokenProxy} from "../../libraries/IFiatToken.sol";
 import {
-    ITokenGateway, L1ArbitrumExtendedGateway, L1ArbitrumGateway, TokenGateway
+    ITokenGateway,
+    L1ArbitrumExtendedGateway,
+    L1ArbitrumGateway,
+    TokenGateway
 } from "./L1ArbitrumExtendedGateway.sol";
 
 /**

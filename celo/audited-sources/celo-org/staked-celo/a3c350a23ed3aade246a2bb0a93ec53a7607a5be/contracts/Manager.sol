@@ -614,8 +614,9 @@ contract Manager is Errors, UUPSOwnableUpgradeable, UsingRegistryUpgradeable, Pa
         uint256[] memory withdrawalsPerGroup;
 
         if (strategy != address(0)) {
-            (groupsWithdrawn, withdrawalsPerGroup) =
-                specificGroupStrategy.generateWithdrawalVoteDistribution(strategy, celoAmount, stCeloAmount, isTransfer);
+            (groupsWithdrawn, withdrawalsPerGroup) = specificGroupStrategy.generateWithdrawalVoteDistribution(
+                strategy, celoAmount, stCeloAmount, isTransfer
+            );
         } else {
             (groupsWithdrawn, withdrawalsPerGroup) = defaultStrategy.generateWithdrawalVoteDistribution(celoAmount);
         }

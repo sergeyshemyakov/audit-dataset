@@ -3,8 +3,9 @@
 pragma solidity =0.8.16;
 
 import {ClonesUpgradeable} from "@openzeppelin/contracts-upgradeable/proxy/ClonesUpgradeable.sol";
-import {IERC20MetadataUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
+import {
+    IERC20MetadataUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
 
 import {IL2ERC20Gateway} from "../../L2/gateways/IL2ERC20Gateway.sol";
 import {IL1ScrollMessenger} from "../IL1ScrollMessenger.sol";
@@ -20,11 +21,9 @@ import {L1ERC20Gateway} from "./L1ERC20Gateway.sol";
 /// token will be transfer to the recipient directly. Any ERC20 that requires non-standard functionality
 /// should use a separate gateway.
 contract L1StandardERC20Gateway is L1ERC20Gateway {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of ScrollStandardERC20 implementation in L2.
     address public immutable l2TokenImplementation;
@@ -32,11 +31,9 @@ contract L1StandardERC20Gateway is L1ERC20Gateway {
     /// @notice The address of ScrollStandardERC20Factory contract in L2.
     address public immutable l2TokenFactory;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @dev The storage slot used as ScrollStandardERC20 implementation in L2, which is deprecated now.
     address private __l2TokenImplementation;
@@ -50,11 +47,9 @@ contract L1StandardERC20Gateway is L1ERC20Gateway {
     /// pass deploy data on first call to the token.
     mapping(address => address) private tokenMapping;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Constructor for `L1StandardERC20Gateway` implementation contract.
     ///
@@ -103,11 +98,9 @@ contract L1StandardERC20Gateway is L1ERC20Gateway {
         __l2TokenFactory = _l2TokenFactory;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function getL2ERC20Address(address _l1Token) public view override returns (address) {
@@ -118,11 +111,9 @@ contract L1StandardERC20Gateway is L1ERC20Gateway {
         return ClonesUpgradeable.predictDeterministicAddress(l2TokenImplementation, _salt, l2TokenFactory);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L1ERC20Gateway
     function _beforeFinalizeWithdrawERC20(address _l1Token, address _l2Token, address, address, uint256, bytes calldata)

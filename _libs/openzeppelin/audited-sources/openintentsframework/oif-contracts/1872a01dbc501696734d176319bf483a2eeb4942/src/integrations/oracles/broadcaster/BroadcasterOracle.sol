@@ -148,3 +148,4 @@ contract BroadcasterOracle is BaseInputOracle, ChainMap {
         return keccak256(abi.encode(source, _hashPayloadHashes(payloadHashes)));
     }
 }
+

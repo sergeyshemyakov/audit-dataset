@@ -37,3 +37,4 @@ contract ZkAssetBurnable is ZkAssetOwnable {
         emit UpdateTotalBurned(noteHash, metadata);
     }
 }
+

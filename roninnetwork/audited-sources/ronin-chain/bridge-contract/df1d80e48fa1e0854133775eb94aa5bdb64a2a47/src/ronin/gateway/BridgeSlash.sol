@@ -3,13 +3,11 @@ pragma solidity ^0.8.17;
 
 import {BridgeTrackingHelper} from "../../extensions/bridge-operator-governance/BridgeTrackingHelper.sol";
 import {HasContracts, IHasContracts} from "../../extensions/collections/HasContracts.sol";
-
 import {IBridgeManagerCallback, IERC165} from "../../interfaces/bridge/IBridgeManagerCallback.sol";
 import {IBridgeSlash} from "../../interfaces/bridge/IBridgeSlash.sol";
 import {IBridgeTracking} from "../../interfaces/bridge/IBridgeTracking.sol";
 import {IRoninValidatorSet} from "../../interfaces/validator/IRoninValidatorSet.sol";
 import {Math} from "../../libraries/Math.sol";
-
 import {ErrLengthMismatch} from "../../utils/CommonErrors.sol";
 import {ContractType} from "../../utils/ContractType.sol";
 import {IdentityGuard} from "../../utils/IdentityGuard.sol";
@@ -102,7 +100,11 @@ contract BridgeSlash is
         address[] calldata bridgeOperators,
         uint96[] calldata, /* weights */
         bool[] memory addeds
-    ) external onlyContract(ContractType.BRIDGE_MANAGER) returns (bytes4) {
+    )
+        external
+        onlyContract(ContractType.BRIDGE_MANAGER)
+        returns (bytes4)
+    {
         uint256 length = bridgeOperators.length;
         if (length != addeds.length) {
             revert ErrLengthMismatch(msg.sig);
@@ -136,12 +138,7 @@ contract BridgeSlash is
         uint256 totalBallot,
         uint256 totalVote,
         uint256 period
-    )
-        external
-        onlyContract(ContractType.BRIDGE_TRACKING)
-        skipOnNotStarted(period)
-        onlyPeriodHasEnoughVotes(totalVote)
-    {
+    ) external onlyContract(ContractType.BRIDGE_TRACKING) skipOnNotStarted(period) onlyPeriodHasEnoughVotes(totalVote) {
         if (operators.length != ballots.length) {
             revert ErrLengthMismatch(msg.sig);
         }

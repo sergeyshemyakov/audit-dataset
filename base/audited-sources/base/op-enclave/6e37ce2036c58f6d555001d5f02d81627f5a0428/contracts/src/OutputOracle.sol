@@ -2,13 +2,11 @@
 pragma solidity 0.8.15;
 
 // Contracts
-
 import {SystemConfigGlobal} from "./SystemConfigGlobal.sol";
 import {SystemConfigOwnable} from "./SystemConfigOwnable.sol";
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
 
 // Libraries
-
 import {Constants} from "@eth-optimism-bedrock/src/libraries/Constants.sol";
 import {Types} from "@eth-optimism-bedrock/src/libraries/Types.sol";
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
@@ -84,9 +82,7 @@ contract OutputOracle is Initializable, ISemver {
         configHash = _configHash;
         l2Outputs.push(
             Types.OutputProposal({
-                outputRoot: _genesisOutputRoot,
-                timestamp: uint128(block.timestamp),
-                l2BlockNumber: uint128(0)
+                outputRoot: _genesisOutputRoot, timestamp: uint128(block.timestamp), l2BlockNumber: uint128(0)
             })
         );
         proofsEnabled = _proofsEnabled;
@@ -137,9 +133,7 @@ contract OutputOracle is Initializable, ISemver {
         emit OutputProposed(_outputRoot, latestOutputIndex, _l2BlockNumber, block.timestamp);
 
         Types.OutputProposal memory op = Types.OutputProposal({
-            outputRoot: _outputRoot,
-            timestamp: uint128(block.timestamp),
-            l2BlockNumber: uint128(_l2BlockNumber)
+            outputRoot: _outputRoot, timestamp: uint128(block.timestamp), l2BlockNumber: uint128(_l2BlockNumber)
         });
         if (l2Outputs.length < maxOutputCount) {
             l2Outputs.push(op);

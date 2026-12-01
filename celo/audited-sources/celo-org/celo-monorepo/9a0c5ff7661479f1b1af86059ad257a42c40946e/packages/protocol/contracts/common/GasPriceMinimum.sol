@@ -121,10 +121,7 @@ contract GasPriceMinimum is ICeloVersionedContract, Ownable, Initializable, Usin
      * @param _baseFeeOpCodeActivationBlock Block number where the baseFee opCode is activated
      * @dev Value is expected to be > 0.
      */
-    function _setBaseFeeOpCodeActivationBlock(uint256 _baseFeeOpCodeActivationBlock, bool allowZero)
-        private
-        onlyOwner
-    {
+    function _setBaseFeeOpCodeActivationBlock(uint256 _baseFeeOpCodeActivationBlock, bool allowZero) private onlyOwner {
         require(
             allowZero || _baseFeeOpCodeActivationBlock > 0, "baseFee opCode activation block must be greater than zero"
         );

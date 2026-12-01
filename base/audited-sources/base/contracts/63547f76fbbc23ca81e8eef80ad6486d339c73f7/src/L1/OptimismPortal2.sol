@@ -2,30 +2,24 @@
 pragma solidity 0.8.15;
 
 // Contracts
-
 import {Initializable} from "lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol";
 import {ResourceMetering} from "src/L1/ResourceMetering.sol";
 import {ProxyAdminOwnedBase} from "src/universal/ProxyAdminOwnedBase.sol";
 import {ReinitializableBase} from "src/universal/ReinitializableBase.sol";
 
 // Libraries
-
 import {Constants} from "src/libraries/Constants.sol";
 import {EOA} from "src/libraries/EOA.sol";
-
 import {Features} from "src/libraries/Features.sol";
 import {Hashing} from "src/libraries/Hashing.sol";
 import {SafeCall} from "src/libraries/SafeCall.sol";
 import {Types} from "src/libraries/Types.sol";
-
 import {GameStatus, GameType} from "src/libraries/bridge/Types.sol";
 import {SecureMerkleTrie} from "src/libraries/trie/SecureMerkleTrie.sol";
 import {AddressAliasHelper} from "src/vendor/AddressAliasHelper.sol";
 
 // Interfaces
-
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
-
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IAnchorStateRegistry} from "interfaces/L1/proofs/IAnchorStateRegistry.sol";
@@ -400,11 +394,11 @@ contract OptimismPortal2 is Initializable, ResourceMetering, ReinitializableBase
         // be relayed on L1.
         if (
             SecureMerkleTrie.verifyInclusionProof({
-                _key: abi.encode(storageKey),
-                _value: hex"01",
-                _proof: _withdrawalProof,
-                _root: _outputRootProof.messagePasserStorageRoot
-            }) == false
+                    _key: abi.encode(storageKey),
+                    _value: hex"01",
+                    _proof: _withdrawalProof,
+                    _root: _outputRootProof.messagePasserStorageRoot
+                }) == false
         ) {
             revert OptimismPortal_InvalidMerkleProof();
         }

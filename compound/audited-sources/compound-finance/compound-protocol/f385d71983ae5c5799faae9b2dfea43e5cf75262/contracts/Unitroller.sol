@@ -2,13 +2,13 @@ pragma solidity ^0.5.8;
 
 import "./ComptrollerStorage.sol";
 import "./ErrorReporter.sol";
+
 /**
  * @title ComptrollerCore
  * @dev storage for the comptroller will be at this address, and
  * cTokens should reference this contract rather than a deployed implementation if
  *
  */
-
 contract Unitroller is UnitrollerAdminStorage, ComptrollerErrorReporter {
     /**
      * @notice Emitted when pendingComptrollerImplementation is changed
@@ -35,9 +35,7 @@ contract Unitroller is UnitrollerAdminStorage, ComptrollerErrorReporter {
         admin = msg.sender;
     }
 
-    /**
-     * Admin Functions **
-     */
+    /*** Admin Functions ***/
     function _setPendingImplementation(address newPendingImplementation) public returns (uint256) {
         if (msg.sender != admin) {
             return fail(Error.UNAUTHORIZED, FailureInfo.SET_PENDING_IMPLEMENTATION_OWNER_CHECK);
@@ -135,18 +133,9 @@ contract Unitroller is UnitrollerAdminStorage, ComptrollerErrorReporter {
      * It returns to the external caller whatever the implementation returns
      * or forwards reverts.
      */
-    function() external payable {
-        // delegate all other functions to current implementation
-        (bool success,) = comptrollerImplementation.delegatecall(msg.data);
+    function() external payable;
+    // delegate all other functions to current implementation
 
-        // solium-disable-next-line security/no-inline-assembly
-        assembly {
-            let free_mem_ptr := mload(0x40)
-            returndatacopy(free_mem_ptr, 0, returndatasize)
+    // solium-disable-next-line security/no-inline-assembly
 
-            switch success
-            case 0 { revert(free_mem_ptr, returndatasize) }
-            default { return(free_mem_ptr, returndatasize) }
-        }
-    }
 }

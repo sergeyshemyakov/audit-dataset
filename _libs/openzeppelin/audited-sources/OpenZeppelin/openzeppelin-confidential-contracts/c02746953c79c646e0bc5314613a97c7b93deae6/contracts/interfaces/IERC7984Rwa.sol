@@ -24,8 +24,7 @@ interface IERC7984Rwa is IERC7984 {
     /// @dev Unblocks a user account.
     function unblockUser(address account) external;
     /// @dev Sets confidential amount of token for an account as frozen with proof.
-    function setConfidentialFrozen(address account, externalEuint64 encryptedAmount, bytes calldata inputProof)
-        external;
+    function setConfidentialFrozen(address account, externalEuint64 encryptedAmount, bytes calldata inputProof) external;
     /// @dev Sets confidential amount of token for an account as frozen.
     function setConfidentialFrozen(address account, euint64 encryptedAmount) external;
     /// @dev Mints confidential amount of tokens to account with proof.
@@ -48,7 +47,5 @@ interface IERC7984Rwa is IERC7984 {
         bytes calldata inputProof
     ) external returns (euint64);
     /// @dev Forces transfer of confidential amount of tokens from account to account by skipping compliance checks.
-    function forceConfidentialTransferFrom(address from, address to, euint64 encryptedAmount)
-        external
-        returns (euint64);
+    function forceConfidentialTransferFrom(address from, address to, euint64 encryptedAmount) external returns (euint64);
 }

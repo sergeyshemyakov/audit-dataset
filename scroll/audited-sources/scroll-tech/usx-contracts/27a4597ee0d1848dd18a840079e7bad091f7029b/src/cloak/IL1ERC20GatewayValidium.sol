@@ -3,21 +3,17 @@
 pragma solidity 0.8.30;
 
 interface IL1ERC20GatewayValidium {
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice The address of the messenger
     /// @return messenger The address of the messenger
     function messenger() external view returns (address);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Deposit some token to a recipient's account on L2.
     /// @dev Make this function payable to send relayer fee in Ether.

@@ -2,7 +2,6 @@
 pragma solidity 0.8.30;
 
 import {AccessControl} from "@openzeppelin/contracts/access/AccessControl.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
@@ -11,18 +10,14 @@ import {IScrollL2ERC20Gateway} from "../interfaces/IScrollERC20Bridge.sol";
 contract ERC20Relayer is AccessControl {
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
     error ZeroAddress();
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when the recipient of the bridged tokens is updated
     /// @param oldRecipient The address of the old recipient
@@ -35,20 +30,16 @@ contract ERC20Relayer is AccessControl {
     /// @param amount The amount of the token bridged
     event Bridged(address indexed token, address indexed recipient, uint256 amount);
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The role required to bridge the token from the L2 to the L1
     bytes32 public constant BRIDGE_ROLE = keccak256("BRIDGE_ROLE");
 
-    /**
-     *
+    /***********************
      * Immutable Variables *
-     *
-     */
+     ***********************/
 
     /// @notice The address of the Scroll L2 ERC20 gateway
     /// @dev This is immutable because it is set in the constructor
@@ -58,20 +49,17 @@ contract ERC20Relayer is AccessControl {
     /// @dev This is immutable because it is set in the constructor
     address public immutable TOKEN;
 
-    /**
-     *
+    /*********************
      * Storage Variables *
-     *
-     */
+     *********************/
 
     /// @notice The recipient address on L1
     address public recipient;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _gateway, address _token, address _recipient) {
         GATEWAY = _gateway;
         TOKEN = _token;
@@ -81,11 +69,9 @@ contract ERC20Relayer is AccessControl {
         _updateRecipient(_recipient);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Bridges the token from L2 to L1
     /// @dev The caller must be granted to the BRIDGE_ROLE
@@ -97,11 +83,9 @@ contract ERC20Relayer is AccessControl {
         emit Bridged(TOKEN, recipient, amount);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Updates the recipient of the bridged tokens
     /// @param newRecipient The address of the new recipient
@@ -116,11 +100,9 @@ contract ERC20Relayer is AccessControl {
         tokenContract.safeTransfer(to, amount);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to update the recipient of the bridged tokens
     /// @param newRecipient The address of the new recipient

@@ -25,7 +25,6 @@ import "../state/GlobalState.sol";
 
 import "../bridge/IBridge.sol";
 import "../bridge/IOutbox.sol";
-
 import "./IRollupLogic.sol";
 import "./RollupEventBridge.sol";
 

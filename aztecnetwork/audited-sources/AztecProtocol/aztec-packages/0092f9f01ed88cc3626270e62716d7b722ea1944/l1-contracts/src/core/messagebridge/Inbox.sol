@@ -5,7 +5,6 @@ pragma solidity >=0.8.27;
 import {IRollup} from "@aztec/core/interfaces/IRollup.sol";
 import {IInbox} from "@aztec/core/interfaces/messagebridge/IInbox.sol";
 import {Constants} from "@aztec/core/libraries/ConstantsGen.sol";
-
 import {DataStructures} from "@aztec/core/libraries/DataStructures.sol";
 import {Errors} from "@aztec/core/libraries/Errors.sol";
 import {FrontierLib} from "@aztec/core/libraries/crypto/FrontierLib.sol";
@@ -124,9 +123,7 @@ contract Inbox is IInbox {
 
         bytes16 updatedRollingHash = bytes16(keccak256(abi.encodePacked(rollingHash, leaf)));
         state = InboxState({
-            rollingHash: updatedRollingHash,
-            totalMessagesInserted: totalMessagesInserted + 1,
-            inProgress: inProgress
+            rollingHash: updatedRollingHash, totalMessagesInserted: totalMessagesInserted + 1, inProgress: inProgress
         });
 
         emit MessageSent(inProgress, index, leaf, updatedRollingHash);

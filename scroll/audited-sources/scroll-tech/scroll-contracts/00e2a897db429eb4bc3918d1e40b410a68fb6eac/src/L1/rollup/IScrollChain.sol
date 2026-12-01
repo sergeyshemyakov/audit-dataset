@@ -5,11 +5,9 @@ pragma solidity ^0.8.24;
 /// @title IScrollChain
 /// @notice The interface for ScrollChain.
 interface IScrollChain {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when a new batch is committed.
     /// @param batchIndex The index of the batch.
@@ -48,11 +46,9 @@ interface IScrollChain {
     /// @param lastCommittedBatchIndex The index of the last committed batch.
     event UpdateEnforcedBatchMode(bool enabled, uint256 lastCommittedBatchIndex);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @return The latest finalized batch index.
     function lastFinalizedBatchIndex() external view returns (uint256);
@@ -73,11 +69,9 @@ interface IScrollChain {
     /// @return Whether the batch is finalized by batch index.
     function isBatchFinalized(uint256 batchIndex) external view returns (bool);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Commit one or more batches after the EuclidV2 upgrade.
     /// @param version The version of the committed batches.

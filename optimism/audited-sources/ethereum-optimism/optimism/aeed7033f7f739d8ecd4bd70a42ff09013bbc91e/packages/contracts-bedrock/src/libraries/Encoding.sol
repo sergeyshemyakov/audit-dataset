@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 // Libraries
-
 import {Hashing} from "src/libraries/Hashing.sol";
 import {Types} from "src/libraries/Types.sol";
 import {RLPWriter} from "src/libraries/rlp/RLPWriter.sol";

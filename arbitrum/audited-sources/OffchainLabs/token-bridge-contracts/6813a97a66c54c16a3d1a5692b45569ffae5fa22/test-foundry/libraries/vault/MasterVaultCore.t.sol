@@ -2,9 +2,9 @@
 pragma solidity ^0.8.0;
 
 import {
-    BeaconProxyFactory, ClonableBeaconProxy
+    BeaconProxyFactory,
+    ClonableBeaconProxy
 } from "../../../contracts/tokenbridge/libraries/ClonableBeaconProxy.sol";
-
 import {IGatewayRouter} from "../../../contracts/tokenbridge/libraries/gateway/IGatewayRouter.sol";
 import {MasterVault} from "../../../contracts/tokenbridge/libraries/vault/MasterVault.sol";
 import {MasterVaultFactory} from "../../../contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
@@ -14,7 +14,6 @@ import {IAccessControl} from "@openzeppelin/contracts/access/IAccessControl.sol"
 import {UpgradeableBeacon} from "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {Test} from "forge-std/Test.sol";
-
 import {console2} from "forge-std/console2.sol";
 
 contract MockGatewayRouter {

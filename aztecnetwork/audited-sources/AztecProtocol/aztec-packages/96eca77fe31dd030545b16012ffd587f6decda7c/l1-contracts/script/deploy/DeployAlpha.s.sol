@@ -46,12 +46,10 @@ import {Slasher} from "@aztec/core/slashing/Slasher.sol";
 import {TallySlashingProposer} from "@aztec/core/slashing/TallySlashingProposer.sol";
 
 import {GSE, IGSE, IGSECore} from "@aztec/governance/GSE.sol";
-
 import {GSEPayload} from "@aztec/governance/GSEPayload.sol";
 import {Governance} from "@aztec/governance/Governance.sol";
 import {Configuration, IGovernance, Proposal, ProposalState} from "@aztec/governance/interfaces/IGovernance.sol";
 import {IPayload} from "@aztec/governance/interfaces/IPayload.sol";
-
 import {IRegistry} from "@aztec/governance/interfaces/IRegistry.sol";
 import {IRewardDistributor} from "@aztec/governance/interfaces/IRewardDistributor.sol";
 
@@ -866,15 +864,17 @@ contract DeployAlpha is Script, StdAssertions {
     }
 
     function _activeThrough(Proposal memory proposal) private pure returns (Timestamp) {
-        return Timestamp.wrap(
-            Timestamp.unwrap(_pendingThrough(proposal)) + Timestamp.unwrap(proposal.config.votingDuration)
-        );
+        return
+            Timestamp.wrap(
+                Timestamp.unwrap(_pendingThrough(proposal)) + Timestamp.unwrap(proposal.config.votingDuration)
+            );
     }
 
     function _queuedThrough(Proposal memory proposal) private pure returns (Timestamp) {
-        return Timestamp.wrap(
-            Timestamp.unwrap(_activeThrough(proposal)) + Timestamp.unwrap(proposal.config.executionDelay)
-        );
+        return
+            Timestamp.wrap(
+                Timestamp.unwrap(_activeThrough(proposal)) + Timestamp.unwrap(proposal.config.executionDelay)
+            );
     }
 
     function _assertGovernanceConfigurationAfterSimulation(

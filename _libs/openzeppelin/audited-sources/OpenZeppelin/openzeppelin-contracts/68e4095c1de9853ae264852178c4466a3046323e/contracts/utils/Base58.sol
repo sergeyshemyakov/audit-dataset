@@ -97,13 +97,21 @@ library Base58 {
                 output := scratch // Builds result right-to-left from scratch
             } 1 {} {
                 // Skip zero limbs at the beginning (limbs become 0 after repeated divisions)
-                for {} and(iszero(mload(data)), lt(data, ptr)) { data := add(data, 0x20) } {}
+                for {} and(iszero(mload(data)), lt(data, ptr)) {
+                    data := add(data, 0x20)
+                } {}
                 // Exit when all limbs are zero (conversion complete)
-                if eq(data, ptr) { break }
+                if eq(data, ptr) {
+                    break
+                }
 
                 // Division by 58 across all remaining limbs
                 let carry := 0
-                for { let i := data } lt(i, ptr) { i := add(i, 0x20) } {
+                for {
+                    let i := data
+                } lt(i, ptr) {
+                    i := add(i, 0x20)
+                } {
                     let acc := add(shl(248, carry), mload(i)) // Combine carry from previous limb with current limb
                     mstore(i, div(acc, 58)) // Store quotient back in limb
                     carry := mod(acc, 58) // Remainder becomes next carry
@@ -116,7 +124,9 @@ library Base58 {
 
             // Write the input leading zeros at the left of the encoded.
             // This may spill to the left into the "length" of the buffer.
-            for { let i := 0 } lt(i, inputLeadingZeros) {} {
+            for {
+                let i := 0
+            } lt(i, inputLeadingZeros) {} {
                 i := add(i, 0x20)
                 mstore(sub(output, i), "11111111111111111111111111111111")
             }
@@ -141,9 +151,11 @@ library Base58 {
         assembly ("memory-safe") {
             let inputLeadingZeros := 0 // Number of leading '1' in `input`.
             // Count leading zeros. In base58, zeros are represented using '1' (chr(49)).
-            for {} and(
-                eq(byte(0, mload(add(add(input, 0x20), inputLeadingZeros))), 49), lt(inputLeadingZeros, inputLength)
-            ) {} { inputLeadingZeros := add(inputLeadingZeros, 1) }
+            for {}
+            and(eq(byte(0, mload(add(add(input, 0x20), inputLeadingZeros))), 49), lt(inputLeadingZeros, inputLength)) {}
+            {
+                inputLeadingZeros := add(inputLeadingZeros, 1)
+            }
 
             // Estimate the output length using the base conversion ratio.
             // When converting from base-58 to base-256 (bytes), the theoretical length ratio is log(58)/log(256).
@@ -167,7 +179,11 @@ library Base58 {
             //                               ↑ ptr (moves right as limbs are added)
             let ptr := scratch
             let mask := shr(8, not(0))
-            for { let j := 0 } lt(j, inputLength) { j := add(j, 1) } {
+            for {
+                let j := 0
+            } lt(j, inputLength) {
+                j := add(j, 1)
+            } {
                 // Decode each character: convert from ASCII to Base58 numeric value (0-57)
                 let c := sub(byte(0, mload(add(add(input, 0x20), j))), 49) // Offset from '1' (ASCII 49)
 
@@ -183,7 +199,11 @@ library Base58 {
                 let carry := byte(0, mload(c)) // Look up Base58 numeric value from decoding table
 
                 // Multiplication by 58 and addition across all existing limbs
-                for { let i := scratch } lt(i, ptr) { i := add(i, 0x20) } {
+                for {
+                    let i := scratch
+                } lt(i, ptr) {
+                    i := add(i, 0x20)
+                } {
                     let acc := add(carry, mul(58, mload(i))) // Multiply limb by 58 and add carry
                     mstore(i, and(mask, acc)) // Store lower 248 bits back in limb
                     carry := shr(248, acc) // Upper bits become carry for next limb
@@ -197,11 +217,17 @@ library Base58 {
 
             // Copy and compact the uint248 limbs + remove any zeros at the beginning.
             output := scratch
-            for { let i := scratch } lt(i, ptr) { i := add(i, 0x20) } {
+            for {
+                let i := scratch
+            } lt(i, ptr) {
+                i := add(i, 0x20)
+            } {
                 output := sub(output, 31)
                 mstore(sub(output, 1), mload(i))
             }
-            for {} lt(byte(0, mload(output)), lt(output, scratch)) {} { output := add(output, 1) }
+            for {} lt(byte(0, mload(output)), lt(output, scratch)) {} {
+                output := add(output, 1)
+            }
 
             // Add the zeros that were encoded in the input (prefix '1's)
             calldatacopy(sub(output, inputLeadingZeros), calldatasize(), inputLeadingZeros)

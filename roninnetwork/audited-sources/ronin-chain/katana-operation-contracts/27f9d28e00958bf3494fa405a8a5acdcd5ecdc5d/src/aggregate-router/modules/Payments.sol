@@ -3,7 +3,6 @@ pragma solidity ^0.8.17;
 
 import {Constants} from "../libraries/Constants.sol";
 import {PaymentsImmutables} from "../modules/PaymentsImmutables.sol";
-
 import {ERC20} from "solmate/tokens/ERC20.sol";
 import {SafeTransferLib} from "solmate/utils/SafeTransferLib.sol";
 

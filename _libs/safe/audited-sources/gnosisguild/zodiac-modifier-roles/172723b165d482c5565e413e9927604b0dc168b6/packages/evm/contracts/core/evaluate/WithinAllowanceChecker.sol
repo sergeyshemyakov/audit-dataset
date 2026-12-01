@@ -101,6 +101,7 @@ library WithinAllowanceChecker {
          * paramDecimals: decimals of the parameter value (from calldata)
          * adapterParams: optional trailing bytes passed to IPricing.getPrice(params)
          */
+
         if (compValue.length == 32) {
             return (Status.Ok, value);
         }

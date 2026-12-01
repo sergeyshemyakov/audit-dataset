@@ -6,8 +6,9 @@ contract ModuleProxyFactory {
 
     function createProxy(address target, bytes32 salt) internal returns (address result) {
         require(address(target) != address(0), "createProxy: address can not be zero");
-        bytes memory deployment =
-            abi.encodePacked(hex"3d602d80600a3d3981f3363d3d373d3d3d363d73", target, hex"5af43d82803e903d91602b57fd5bf3");
+        bytes memory deployment = abi.encodePacked(
+            hex"3d602d80600a3d3981f3363d3d373d3d3d363d73", target, hex"5af43d82803e903d91602b57fd5bf3"
+        );
         // solhint-disable-next-line no-inline-assembly
         assembly {
             result := create2(0, add(deployment, 0x20), mload(deployment), salt)

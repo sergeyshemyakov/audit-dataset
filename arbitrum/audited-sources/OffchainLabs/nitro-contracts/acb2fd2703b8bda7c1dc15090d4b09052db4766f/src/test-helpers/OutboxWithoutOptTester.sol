@@ -6,7 +6,6 @@ pragma solidity ^0.8.4;
 
 import "../bridge/IBridge.sol";
 import "../bridge/IOutbox.sol";
-
 import "../libraries/DelegateCallAware.sol";
 import {
     AlreadyInit,

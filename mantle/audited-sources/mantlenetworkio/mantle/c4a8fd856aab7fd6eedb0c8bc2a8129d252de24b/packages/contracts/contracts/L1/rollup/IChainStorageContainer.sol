@@ -5,11 +5,9 @@ pragma solidity >0.5.0 <0.9.0;
  * @title IChainStorageContainer
  */
 interface IChainStorageContainer {
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Sets the container's global metadata field. We're using `bytes27` here because we use five

@@ -17,10 +17,7 @@ interface ISpecificGroupStrategy {
 
     function isBlockedGroup(address group) external view returns (bool);
 
-    function getStCeloInGroup(address group)
-        external
-        view
-        returns (uint256 total, uint256 overflow, uint256 unhealthy);
+    function getStCeloInGroup(address group) external view returns (uint256 total, uint256 overflow, uint256 unhealthy);
 
     function totalStCeloLocked() external view returns (uint256);
 

@@ -219,12 +219,12 @@ library TypedMemView {
         uint8 _nibble = _byte & 0x0f; // keep bottom 4, 0 top 4
         _char = uint8(NIBBLE_LOOKUP[_nibble]);
     }
+
     /**
      * @notice      Returns a uint16 containing the hex-encoded byte.
      * @param _b    The byte
      * @return      encoded - The hex-encoded byte
      */
-
     function byteHex(uint8 _b) internal pure returns (uint16 encoded) {
         encoded |= nibbleHex(_b >> 4); // top 4 bits
         encoded <<= 8;
@@ -397,7 +397,9 @@ library TypedMemView {
         uint256 _end = _loc.add(_len);
         assembly {
             // solium-disable-previous-line security/no-inline-assembly
-            if gt(_end, mload(0x40)) { _end := 0 }
+            if gt(_end, mload(0x40)) {
+                _end := 0
+            }
         }
         if (_end == 0) {
             return NULL;
@@ -718,7 +720,9 @@ library TypedMemView {
             // solium-disable-previous-line security/no-inline-assembly
             ptr := mload(0x40)
             // revert if we're writing in occupied memory
-            if gt(ptr, _newLoc) { revert(0x60, 0x20) } // empty revert message
+            if gt(ptr, _newLoc) {
+                revert(0x60, 0x20) // empty revert message
+            }
 
             // use the identity precompile to copy
             res := staticcall(gas, 4, _oldLoc, _len, _newLoc, _len)
@@ -743,7 +747,9 @@ library TypedMemView {
             // solium-disable-previous-line security/no-inline-assembly
             let ptr := mload(0x40)
             // revert if we're writing in occupied memory
-            if gt(ptr, _location) { revert(0x60, 0x20) } // empty revert message
+            if gt(ptr, _location) {
+                revert(0x60, 0x20) // empty revert message
+            }
         }
 
         uint256 _offset = 0;

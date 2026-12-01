@@ -19,7 +19,6 @@
 pragma solidity ^0.8.0;
 
 import "../../ethereum/gateway/L1GatewayRouter.sol";
-
 import "../../libraries/AddressAliasHelper.sol";
 import "../../libraries/gateway/GatewayRouter.sol";
 import "../L2ArbitrumMessenger.sol";

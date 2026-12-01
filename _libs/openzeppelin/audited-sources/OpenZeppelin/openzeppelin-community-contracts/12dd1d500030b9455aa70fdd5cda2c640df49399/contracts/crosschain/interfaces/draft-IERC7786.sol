@@ -13,9 +13,13 @@ interface IERC7786GatewaySource {
      * no {MessageSent} event SHOULD be expected. If `outboxId` is not zero, then further (gateway specific, and non
      * standardized) action is required.
      */
-    event MessageCreated( // CAIP-10 account ID
-        // CAIP-10 account ID
-    bytes32 indexed outboxId, string sender, string receiver, bytes payload, bytes[] attributes);
+    event MessageCreated(
+        bytes32 indexed outboxId,
+        string sender, // CAIP-10 account ID
+        string receiver, // CAIP-10 account ID
+        bytes payload,
+        bytes[] attributes
+    );
 
     /**
      * @dev This event is emitted when a message, for which the {MessageCreated} event contains an non zero `outboxId`,

@@ -1935,6 +1935,725 @@
         }
       ],
       "scopes": []
+    },
+    {
+      "id": "cantina-base-node-dynamic-upgrades-2026-09",
+      "report_file": "cantina-base-node-dynamic-upgrades-2026-09.md",
+      "title": "Coinbase: Base Dynamic-Upgrades Security Review",
+      "description": "Cantina Managed review (August 10-18, 2026) of the node side of Base dynamic upgrades in base/base at commit e1a8cf1d: the upgrade-signal crate that reads the L1 ProtocolVersions schedule, its consensus and execution wiring, and the proof program's boot and schedule-id code. One high, six medium, nine low and eight informational findings were reported, with fixes verified through follow-up PRs in base/base and base/contracts.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Cantina",
+      "report_date": "2026-09-19",
+      "repositories": [
+        {
+          "id": "base/base",
+          "url": "https://github.com/base/base"
+        },
+        {
+          "id": "base/contracts",
+          "url": "https://github.com/base/contracts"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "base/base",
+          "paths": {
+            "crates/consensus/service/src/actors/upgrade_signal.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "453b2ca6b97ea3e1b07a91991a6120a24e50d96e",
+                    "timestamp": "2026-08-14T18:16:30Z",
+                    "url": "https://github.com/base/base/commit/453b2ca6b97ea3e1b07a91991a6120a24e50d96e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f72290c21b37463e5074b24ca352305c19e510a0",
+                    "timestamp": "2026-08-21T15:34:34Z",
+                    "url": "https://github.com/base/base/commit/f72290c21b37463e5074b24ca352305c19e510a0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/execution/cli/src/upgrade_signal.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d6b6dad71e8a28dffcd85c36e7a768702011938",
+                    "timestamp": "2026-08-12T23:13:43Z",
+                    "url": "https://github.com/base/base/commit/2d6b6dad71e8a28dffcd85c36e7a768702011938"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "453b2ca6b97ea3e1b07a91991a6120a24e50d96e",
+                    "timestamp": "2026-08-14T18:16:30Z",
+                    "url": "https://github.com/base/base/commit/453b2ca6b97ea3e1b07a91991a6120a24e50d96e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0ba101b05dafbd6dd6bb63d012001022f0d80fe",
+                    "timestamp": "2026-08-20T19:33:11Z",
+                    "url": "https://github.com/base/base/commit/a0ba101b05dafbd6dd6bb63d012001022f0d80fe"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f72290c21b37463e5074b24ca352305c19e510a0",
+                    "timestamp": "2026-08-21T15:34:34Z",
+                    "url": "https://github.com/base/base/commit/f72290c21b37463e5074b24ca352305c19e510a0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a2b7e02ea63cd5d5ca9b32e37a1a243a26668ff1",
+                    "timestamp": "2026-08-31T15:16:15Z",
+                    "url": "https://github.com/base/base/commit/a2b7e02ea63cd5d5ca9b32e37a1a243a26668ff1"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "18f534b7cb0ac6a4dcd54733ec5c57794e9bae65",
+                    "timestamp": "2026-09-11T14:00:54Z",
+                    "url": "https://github.com/base/base/commit/18f534b7cb0ac6a4dcd54733ec5c57794e9bae65"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/proof/proof/src/boot.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "3.1.1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bbc521a6f5ec66e6ed67653b7499c8872eb1b0eb",
+                    "timestamp": "2026-08-12T21:32:15Z",
+                    "url": "https://github.com/base/base/commit/bbc521a6f5ec66e6ed67653b7499c8872eb1b0eb"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "13974544afad6c8de91be99f07c3e90933beb702",
+                    "timestamp": "2026-08-20T20:54:53Z",
+                    "url": "https://github.com/base/base/commit/13974544afad6c8de91be99f07c3e90933beb702"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12ed55ad7d60929580173878a6995a310b99d4d6",
+                    "timestamp": "2026-08-20T21:23:40Z",
+                    "url": "https://github.com/base/base/commit/12ed55ad7d60929580173878a6995a310b99d4d6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/proof/proof/src/schedule_id.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7af37c4f7bb96b785d757eb1725b8e18ce9c93c8",
+                    "timestamp": "2026-08-19T18:01:46Z",
+                    "url": "https://github.com/base/base/commit/7af37c4f7bb96b785d757eb1725b8e18ce9c93c8"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/bin/contract_upgrade_ids.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/config/args.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "453b2ca6b97ea3e1b07a91991a6120a24e50d96e",
+                    "timestamp": "2026-08-14T18:16:30Z",
+                    "url": "https://github.com/base/base/commit/453b2ca6b97ea3e1b07a91991a6120a24e50d96e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/config/mod.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "453b2ca6b97ea3e1b07a91991a6120a24e50d96e",
+                    "timestamp": "2026-08-14T18:16:30Z",
+                    "url": "https://github.com/base/base/commit/453b2ca6b97ea3e1b07a91991a6120a24e50d96e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e31fe144bde2bff9df4c6b8eccabdde6c03a4c7e",
+                    "timestamp": "2026-08-19T19:56:34Z",
+                    "url": "https://github.com/base/base/commit/e31fe144bde2bff9df4c6b8eccabdde6c03a4c7e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0ba101b05dafbd6dd6bb63d012001022f0d80fe",
+                    "timestamp": "2026-08-20T19:33:11Z",
+                    "url": "https://github.com/base/base/commit/a0ba101b05dafbd6dd6bb63d012001022f0d80fe"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f72290c21b37463e5074b24ca352305c19e510a0",
+                    "timestamp": "2026-08-21T15:34:34Z",
+                    "url": "https://github.com/base/base/commit/f72290c21b37463e5074b24ca352305c19e510a0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/config/schedule.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d6b6dad71e8a28dffcd85c36e7a768702011938",
+                    "timestamp": "2026-08-12T23:13:43Z",
+                    "url": "https://github.com/base/base/commit/2d6b6dad71e8a28dffcd85c36e7a768702011938"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "453b2ca6b97ea3e1b07a91991a6120a24e50d96e",
+                    "timestamp": "2026-08-14T18:16:30Z",
+                    "url": "https://github.com/base/base/commit/453b2ca6b97ea3e1b07a91991a6120a24e50d96e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e31fe144bde2bff9df4c6b8eccabdde6c03a4c7e",
+                    "timestamp": "2026-08-19T19:56:34Z",
+                    "url": "https://github.com/base/base/commit/e31fe144bde2bff9df4c6b8eccabdde6c03a4c7e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0ba101b05dafbd6dd6bb63d012001022f0d80fe",
+                    "timestamp": "2026-08-20T19:33:11Z",
+                    "url": "https://github.com/base/base/commit/a0ba101b05dafbd6dd6bb63d012001022f0d80fe"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f72290c21b37463e5074b24ca352305c19e510a0",
+                    "timestamp": "2026-08-21T15:34:34Z",
+                    "url": "https://github.com/base/base/commit/f72290c21b37463e5074b24ca352305c19e510a0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/config/types.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/contract.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d6b6dad71e8a28dffcd85c36e7a768702011938",
+                    "timestamp": "2026-08-12T23:13:43Z",
+                    "url": "https://github.com/base/base/commit/2d6b6dad71e8a28dffcd85c36e7a768702011938"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "453b2ca6b97ea3e1b07a91991a6120a24e50d96e",
+                    "timestamp": "2026-08-14T18:16:30Z",
+                    "url": "https://github.com/base/base/commit/453b2ca6b97ea3e1b07a91991a6120a24e50d96e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0ba101b05dafbd6dd6bb63d012001022f0d80fe",
+                    "timestamp": "2026-08-20T19:33:11Z",
+                    "url": "https://github.com/base/base/commit/a0ba101b05dafbd6dd6bb63d012001022f0d80fe"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/error.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0ba101b05dafbd6dd6bb63d012001022f0d80fe",
+                    "timestamp": "2026-08-20T19:33:11Z",
+                    "url": "https://github.com/base/base/commit/a0ba101b05dafbd6dd6bb63d012001022f0d80fe"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f72290c21b37463e5074b24ca352305c19e510a0",
+                    "timestamp": "2026-08-21T15:34:34Z",
+                    "url": "https://github.com/base/base/commit/f72290c21b37463e5074b24ca352305c19e510a0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/ids.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/lib.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e31fe144bde2bff9df4c6b8eccabdde6c03a4c7e",
+                    "timestamp": "2026-08-19T19:56:34Z",
+                    "url": "https://github.com/base/base/commit/e31fe144bde2bff9df4c6b8eccabdde6c03a4c7e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a0ba101b05dafbd6dd6bb63d012001022f0d80fe",
+                    "timestamp": "2026-08-20T19:33:11Z",
+                    "url": "https://github.com/base/base/commit/a0ba101b05dafbd6dd6bb63d012001022f0d80fe"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f72290c21b37463e5074b24ca352305c19e510a0",
+                    "timestamp": "2026-08-21T15:34:34Z",
+                    "url": "https://github.com/base/base/commit/f72290c21b37463e5074b24ca352305c19e510a0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/metrics.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d6b6dad71e8a28dffcd85c36e7a768702011938",
+                    "timestamp": "2026-08-12T23:13:43Z",
+                    "url": "https://github.com/base/base/commit/2d6b6dad71e8a28dffcd85c36e7a768702011938"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f72290c21b37463e5074b24ca352305c19e510a0",
+                    "timestamp": "2026-08-21T15:34:34Z",
+                    "url": "https://github.com/base/base/commit/f72290c21b37463e5074b24ca352305c19e510a0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/runtime/mod.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/runtime/refresher.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d6b6dad71e8a28dffcd85c36e7a768702011938",
+                    "timestamp": "2026-08-12T23:13:43Z",
+                    "url": "https://github.com/base/base/commit/2d6b6dad71e8a28dffcd85c36e7a768702011938"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "453b2ca6b97ea3e1b07a91991a6120a24e50d96e",
+                    "timestamp": "2026-08-14T18:16:30Z",
+                    "url": "https://github.com/base/base/commit/453b2ca6b97ea3e1b07a91991a6120a24e50d96e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e31fe144bde2bff9df4c6b8eccabdde6c03a4c7e",
+                    "timestamp": "2026-08-19T19:56:34Z",
+                    "url": "https://github.com/base/base/commit/e31fe144bde2bff9df4c6b8eccabdde6c03a4c7e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f72290c21b37463e5074b24ca352305c19e510a0",
+                    "timestamp": "2026-08-21T15:34:34Z",
+                    "url": "https://github.com/base/base/commit/f72290c21b37463e5074b24ca352305c19e510a0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/runtime/sink.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d6b6dad71e8a28dffcd85c36e7a768702011938",
+                    "timestamp": "2026-08-12T23:13:43Z",
+                    "url": "https://github.com/base/base/commit/2d6b6dad71e8a28dffcd85c36e7a768702011938"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/runtime/summary.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d6b6dad71e8a28dffcd85c36e7a768702011938",
+                    "timestamp": "2026-08-12T23:13:43Z",
+                    "url": "https://github.com/base/base/commit/2d6b6dad71e8a28dffcd85c36e7a768702011938"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/utilities/upgrade-signal/src/state.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99",
+                    "timestamp": "2026-08-07T16:50:03Z",
+                    "url": "https://github.com/base/base/commit/e1a8cf1d15b1bc4435a66d1fa317b99c34e9ca99"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d6b6dad71e8a28dffcd85c36e7a768702011938",
+                    "timestamp": "2026-08-12T23:13:43Z",
+                    "url": "https://github.com/base/base/commit/2d6b6dad71e8a28dffcd85c36e7a768702011938"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f72290c21b37463e5074b24ca352305c19e510a0",
+                    "timestamp": "2026-08-21T15:34:34Z",
+                    "url": "https://github.com/base/base/commit/f72290c21b37463e5074b24ca352305c19e510a0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bcc43656bff5fc2627e16e448f577eae53349890",
+                    "timestamp": "2026-08-27T21:07:35Z",
+                    "url": "https://github.com/base/base/commit/bcc43656bff5fc2627e16e448f577eae53349890"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "base/contracts",
+          "paths": {
+            "src/L1/ProtocolVersions.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "762852b141d82af2c2ec11d21de6a323acf85b3e",
+                    "timestamp": "2026-08-20T12:15:50Z",
+                    "url": "https://github.com/base/contracts/commit/762852b141d82af2c2ec11d21de6a323acf85b3e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/L1/proofs/AggregateVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b7e4a213be9691421693faabb9f6f255cfbcedec",
+                    "timestamp": "2026-08-19T17:00:26Z",
+                    "url": "https://github.com/base/contracts/commit/b7e4a213be9691421693faabb9f6f255cfbcedec"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

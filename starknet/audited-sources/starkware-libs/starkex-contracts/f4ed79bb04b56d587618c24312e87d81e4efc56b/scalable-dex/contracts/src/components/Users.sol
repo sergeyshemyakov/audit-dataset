@@ -6,7 +6,7 @@ import "./ECDSA.sol";
 import "./MainStorage.sol";
 
 /**
- * Users of the Stark Exchange are identified within the exchange by their Stark Key which is a
+ *   Users of the Stark Exchange are identified within the exchange by their Stark Key which is a
  *   public key defined over a Stark-friendly elliptic curve that is different from the standard
  *   Ethereum elliptic curve.
  *

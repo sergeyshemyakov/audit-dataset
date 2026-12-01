@@ -10,7 +10,6 @@ import "../common/interfaces/ICeloVersionedContract.sol";
 import "./interfaces/IAttestations.sol";
 
 import "../common/Initializable.sol";
-
 import "../common/Signatures.sol";
 import "../common/UsingPrecompiles.sol";
 import "../common/UsingRegistry.sol";
@@ -213,11 +212,7 @@ contract Attestations is
      * @return number Number of unselected requests.
      * @return address Address of the token with which this attestation request was paid for.
      */
-    function getUnselectedRequest(bytes32 identifier, address account)
-        external
-        view
-        returns (uint32, uint32, address)
-    {
+    function getUnselectedRequest(bytes32 identifier, address account) external view returns (uint32, uint32, address) {
         return (
             identifiers[identifier].unselectedRequests[account].blockNumber,
             identifiers[identifier].unselectedRequests[account].attestationsRequested,
@@ -256,7 +251,7 @@ contract Attestations is
      * @return [1] Array of sum([0]) matching walletAddresses.
      * @return [2] Array of sum([0]) numbers indicating the completions for each account.
      * @return [3] Array of sum([0]) numbers indicating the total number of requested
-     *              attestations for each account.
+     *                attestations for each account.
      */
     function batchGetAttestationStats(bytes32[] calldata identifiersToLookup)
         external
@@ -458,7 +453,7 @@ contract Attestations is
 
     /**
      * @notice Helper function for batchGetAttestationStats to calculate the
-     *          total number of addresses that have >0 complete attestations for the identifiers.
+     *            total number of addresses that have >0 complete attestations for the identifiers.
      * @param identifiersToLookup Array of n identifiers.
      * @return Array of numbers that indicate the number of matching addresses per identifier.
      * @return Array of addresses preallocated for total number of matches.

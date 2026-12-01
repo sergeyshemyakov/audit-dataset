@@ -22,7 +22,6 @@ import {
     NotOrigin,
     NotRollup
 } from "../libraries/Error.sol";
-
 import "../rollup/IRollupLogic.sol";
 import "./IBridge.sol";
 import "./IInbox.sol";

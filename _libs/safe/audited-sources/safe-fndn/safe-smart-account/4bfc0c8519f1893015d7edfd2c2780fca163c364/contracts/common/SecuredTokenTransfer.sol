@@ -18,9 +18,15 @@ contract SecuredTokenTransfer {
             mstore(0x40, add(ptr, returndatasize()))
             returndatacopy(ptr, 0, returndatasize())
             switch returndatasize()
-            case 0 { transferred := success }
-            case 0x20 { transferred := iszero(or(iszero(success), iszero(mload(ptr)))) }
-            default { transferred := 0 }
+            case 0 {
+                transferred := success
+            }
+            case 0x20 {
+                transferred := iszero(or(iszero(success), iszero(mload(ptr))))
+            }
+            default {
+                transferred := 0
+            }
         }
     }
 }

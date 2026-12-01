@@ -64,8 +64,7 @@ interface IEmergencyExit {
      * Emits the event `EmergencyExitLockedFundReleasingFailed` if the fund is failed to unlock.
      *
      */
-    function execReleaseLockedFundForEmergencyExitRequest(address _consensusAddr, address payable _recipient)
-        external;
+    function execReleaseLockedFundForEmergencyExitRequest(address _consensusAddr, address payable _recipient) external;
 
     /**
      * @dev Fallback function of `IStaking-requestEmergencyExit`.

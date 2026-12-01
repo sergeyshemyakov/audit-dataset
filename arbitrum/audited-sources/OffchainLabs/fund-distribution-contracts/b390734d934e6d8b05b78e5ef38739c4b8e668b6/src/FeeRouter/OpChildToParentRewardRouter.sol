@@ -31,10 +31,7 @@ contract OpChildToParentRewardRouter is ChildToParentRewardRouter {
         address _childChainTokenAddress
     )
         ChildToParentRewardRouter(
-            _parentChainTarget,
-            _minDistributionIntervalSeconds,
-            _parentChainTokenAddress,
-            _childChainTokenAddress
+            _parentChainTarget, _minDistributionIntervalSeconds, _parentChainTokenAddress, _childChainTokenAddress
         )
     {
         // ensure this is an OP Stack chain

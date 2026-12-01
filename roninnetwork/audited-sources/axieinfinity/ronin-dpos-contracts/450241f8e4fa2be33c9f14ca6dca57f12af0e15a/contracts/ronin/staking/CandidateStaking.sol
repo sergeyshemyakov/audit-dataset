@@ -3,7 +3,6 @@
 pragma solidity ^0.8.9;
 
 import "../../extensions/consumers/PercentageConsumer.sol";
-
 import "../../interfaces/staking/ICandidateStaking.sol";
 import "../../libraries/AddressArrayUtils.sol";
 import "./BaseStaking.sol";
@@ -96,11 +95,7 @@ abstract contract CandidateStaking is BaseStaking, ICandidateStaking, Percentage
     /**
      * @inheritdoc ICandidateStaking
      */
-    function execDeprecatePools(address[] calldata _pools, uint256 _newPeriod)
-        external
-        override
-        onlyValidatorContract
-    {
+    function execDeprecatePools(address[] calldata _pools, uint256 _newPeriod) external override onlyValidatorContract {
         if (_pools.length == 0) {
             return;
         }

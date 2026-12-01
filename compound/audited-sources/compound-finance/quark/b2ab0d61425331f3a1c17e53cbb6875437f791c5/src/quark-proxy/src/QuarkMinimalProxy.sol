@@ -24,7 +24,13 @@ contract QuarkMinimalProxy {
     }
 
     /// @notice Proxy calls to the underlying wallet implementation
-    fallback(bytes calldata /* data */ ) external payable returns (bytes memory) {
+    fallback(
+        bytes calldata /* data */
+    )
+        external
+        payable
+        returns (bytes memory)
+    {
         address walletImplementation_ = walletImplementation;
         assembly {
             let calldataLen := calldatasize()

@@ -5,11 +5,9 @@
 pragma solidity ^0.8.0;
 
 import "../bridge/Bridge.sol";
-
 import "../bridge/Inbox.sol";
 import "../bridge/Outbox.sol";
 import "../bridge/SequencerInbox.sol";
-
 import "./BridgeCreator.sol";
 import "./RollupEventBridge.sol";
 

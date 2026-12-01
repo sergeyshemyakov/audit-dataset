@@ -11,11 +11,9 @@ import {Ownable} from "../../lib/openzeppelin-contracts/contracts/access/Ownable
 // The payable keyword is used on appendL2Output to save gas on the msg.value check.
 // slither-disable-next-line locked-ether
 contract L2OutputOracle is Ownable {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when an output is appended.
     event l2OutputAppended(bytes32 indexed _l2Output, uint256 indexed _l2timestamp);
@@ -23,11 +21,9 @@ contract L2OutputOracle is Ownable {
     /// @notice Emitted when an output is deleted.
     event l2OutputDeleted(bytes32 indexed _l2Output, uint256 indexed _l2timestamp);
 
-    /**
-     *
+    /**********************
      * Contract Variables *
-     *
-     */
+     **********************/
 
     /// @notice The interval in seconds at which checkpoints must be submitted.
     uint256 public immutable SUBMISSION_INTERVAL;
@@ -47,11 +43,9 @@ contract L2OutputOracle is Ownable {
     /// @notice A mapping from L2 timestamps to the output root for the block with that timestamp.
     mapping(uint256 => bytes32) internal l2Outputs;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @notice Initialize the L2OutputOracle contract.
@@ -83,11 +77,9 @@ contract L2OutputOracle is Ownable {
         _transferOwnership(sequencer);
     }
 
-    /**
-     *
+    /*********************************
      * External and Public Functions *
-     *
-     */
+     *********************************/
 
     /**
      * @notice Accepts an L2 outputRoot and the timestamp of the corresponding L2 block. The

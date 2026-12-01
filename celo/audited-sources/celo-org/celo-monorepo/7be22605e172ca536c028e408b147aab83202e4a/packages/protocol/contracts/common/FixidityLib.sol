@@ -231,33 +231,33 @@ library FixidityLib {
         // (x1 + x2) * (y1 + y2) = (x1 * y1) + (x1 * y2) + (x2 * y1) + (x2 * y2)
         uint256 x1y1 = x1 * y1;
         if (x1 != 0) {
-            require(x1y1 / x1 == y1);
-        } // Overflow x1y1
+            require(x1y1 / x1 == y1); // Overflow x1y1
+        }
 
         // x1y1 needs to be multiplied back by fixed1
         // solium-disable-next-line mixedcase
         uint256 fixed_x1y1 = x1y1 * FIXED1_UINT;
         if (x1y1 != 0) {
-            require(fixed_x1y1 / x1y1 == FIXED1_UINT);
-        } // Overflow x1y1 * fixed1
+            require(fixed_x1y1 / x1y1 == FIXED1_UINT); // Overflow x1y1 * fixed1
+        }
         x1y1 = fixed_x1y1;
 
         uint256 x2y1 = x2 * y1;
         if (x2 != 0) {
-            require(x2y1 / x2 == y1);
-        } // Overflow x2y1
+            require(x2y1 / x2 == y1); // Overflow x2y1
+        }
 
         uint256 x1y2 = x1 * y2;
         if (x1 != 0) {
-            require(x1y2 / x1 == y2);
-        } // Overflow x1y2
+            require(x1y2 / x1 == y2); // Overflow x1y2
+        }
 
         x2 = x2 / mulPrecision();
         y2 = y2 / mulPrecision();
         uint256 x2y2 = x2 * y2;
         if (x2 != 0) {
-            require(x2y2 / x2 == y2);
-        } // Overflow x2y2
+            require(x2y2 / x2 == y2); // Overflow x2y2
+        }
 
         // result = fixed1() * x1 * y1 + x1 * y2 + x2 * y1 + x2 * y2 / fixed1();
         Fraction memory result = Fraction(x1y1);

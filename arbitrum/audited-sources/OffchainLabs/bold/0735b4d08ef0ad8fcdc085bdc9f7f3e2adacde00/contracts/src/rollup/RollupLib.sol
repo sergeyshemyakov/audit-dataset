@@ -9,10 +9,8 @@ import "../challenge/OldChallengeLib.sol";
 import "../state/GlobalState.sol";
 
 import "../bridge/IBridge.sol";
-
 import "../bridge/IInbox.sol";
 import "../bridge/IOutbox.sol";
-
 import "../challengeV2/EdgeChallengeManager.sol";
 import "./Assertion.sol";
 import "./IRollupEventInbox.sol";

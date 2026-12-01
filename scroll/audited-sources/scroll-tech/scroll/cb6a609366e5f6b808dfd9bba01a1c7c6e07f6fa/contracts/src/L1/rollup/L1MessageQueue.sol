@@ -13,22 +13,18 @@ import {AddressAliasHelper} from "../../libraries/common/AddressAliasHelper.sol"
 /// @notice This contract will hold all L1 to L2 messages.
 /// Each appended message is assigned with a unique and increasing `uint256` index denoting the message nonce.
 contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when owner updates gas oracle contract.
     /// @param _oldGasOracle The address of old gas oracle contract.
     /// @param _newGasOracle The address of new gas oracle contract.
     event UpdateGasOracle(address _oldGasOracle, address _newGasOracle);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The address of L1ScrollMessenger contract.
     address public messenger;
@@ -39,11 +35,10 @@ contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
     /// @notice The list of queued cross domain messages.
     bytes32[] public messageQueue;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     function initialize(address _messenger, address _gasOracle) external initializer {
         OwnableUpgradeable.__Ownable_init();
 
@@ -51,11 +46,9 @@ contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
         gasOracle = _gasOracle;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1MessageQueue
     function nextCrossDomainMessageIndex() external view returns (uint256) {
@@ -81,11 +74,9 @@ contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
         return IL2GasPriceOracle(_oracle).estimateCrossDomainMessageFee(_sender, _target, _message, _gasLimit);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1MessageQueue
     function appendCrossDomainMessage(address _target, uint256 _gasLimit, bytes calldata _data) external override {
@@ -108,11 +99,9 @@ contract L1MessageQueue is OwnableUpgradeable, IL1MessageQueue {
         // @todo
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the address of gas oracle.
     /// @dev This function can only called by contract owner.

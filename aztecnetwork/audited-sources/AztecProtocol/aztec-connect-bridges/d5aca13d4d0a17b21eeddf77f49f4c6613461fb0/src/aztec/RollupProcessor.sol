@@ -5,7 +5,6 @@ pragma abicoder v2;
 
 import {IDefiBridge} from "../interfaces/IDefiBridge.sol";
 import {IERC20} from "../interfaces/IERC20Permit.sol";
-
 import {AztecTypes} from "./AztecTypes.sol";
 import {DefiBridgeProxy} from "./DefiBridgeProxy.sol";
 
@@ -46,7 +45,6 @@ contract RollupProcessor is DSTest {
     // N.B. this is the selector of the 'convert' function of the DefiBridgeProxy contract.
     //      This has a different interface to the IDefiBridge.convert function
     bytes4 private constant DEFI_BRIDGE_PROXY_CONVERT_SELECTOR = 0xffd8e7b7;
-
     event DefiBridgeProcessed(
         uint256 indexed bridgeId,
         uint256 indexed nonce,
@@ -116,13 +114,13 @@ contract RollupProcessor is DSTest {
 
         (uint256 outputValueA, uint256 outputValueB, bool interactionComplete) = IDefiBridge(interaction.bridgeAddress)
             .finalise(
-            interaction.inputAssetA,
-            interaction.inputAssetB,
-            interaction.outputAssetA,
-            interaction.outputAssetB,
-            interaction.interactionNonce,
-            uint64(interaction.auxInputData)
-        );
+                interaction.inputAssetA,
+                interaction.inputAssetB,
+                interaction.outputAssetA,
+                interaction.outputAssetB,
+                interaction.interactionNonce,
+                uint64(interaction.auxInputData)
+            );
         completed = interactionComplete;
 
         if (outputValueB > 0 && interaction.outputAssetB.assetType == AztecTypes.AztecAssetType.NOT_USED) {

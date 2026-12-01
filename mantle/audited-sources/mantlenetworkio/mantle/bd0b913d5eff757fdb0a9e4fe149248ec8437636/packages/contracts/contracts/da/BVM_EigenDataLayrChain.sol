@@ -7,7 +7,6 @@ import {DataStoreUtils} from "../libraries/eigenda/DataStoreUtils.sol";
 import {Parser} from "../libraries/eigenda/Parse.sol";
 import {IDataLayrServiceManager} from "../libraries/eigenda/interfaces/IDataLayrServiceManager.sol";
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
-
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol";
@@ -302,9 +301,8 @@ contract BVM_EigenDataLayrChain is Initializable, OwnableUpgradeable, Reentrancy
         require(endL2Block > startL2Block, "storeData: endL2Block must more than startL2Block");
         require(block.number - blockNumber < BLOCK_STALE_MEASURE, "storeData: stakes taken from too long ago");
         uint32 dataStoreId = IDataLayrServiceManager(dataManageAddress).taskNumber();
-        IDataLayrServiceManager(dataManageAddress).initDataStore(
-            msg.sender, address(this), duration, blockNumber, totalOperatorsIndex, header
-        );
+        IDataLayrServiceManager(dataManageAddress)
+            .initDataStore(msg.sender, address(this), duration, blockNumber, totalOperatorsIndex, header);
         dataStoreIdToL2RollUpBlock[dataStoreId] =
             BatchRollupBlock({startL2BlockNumber: startL2Block, endBL2BlockNumber: endL2Block, isReRollup: isReRollup});
         dataStoreIdToRollupStoreNumber[dataStoreId] = DATA_STORE_INITIALIZED_BUT_NOT_CONFIRMED;
@@ -400,9 +398,9 @@ contract BVM_EigenDataLayrChain is Initializable, OwnableUpgradeable, Reentrancy
             "RollupStore must be committed and unconfirmed"
         );
         require(
-            IDataLayrServiceManager(dataManageAddress).getDataStoreHashesForDurationAtTimestamp(
-                searchData.duration, searchData.timestamp, searchData.index
-            ) == DataStoreUtils.computeDataStoreHash(searchData.metadata),
+            IDataLayrServiceManager(dataManageAddress)
+                .getDataStoreHashesForDurationAtTimestamp(searchData.duration, searchData.timestamp, searchData.index)
+            == DataStoreUtils.computeDataStoreHash(searchData.metadata),
             "proveFraud: metadata preimage is incorrect"
         );
         require(

@@ -16,8 +16,7 @@ contract UpgradeArbOSVersionAction {
     function perform() external {
         ArbOwner arbOwner = ArbOwner(0x0000000000000000000000000000000000000070);
         arbOwner.scheduleArbOSUpgrade({
-            newVersion: newArbOSVersion,
-            timestamp: uint64(block.timestamp) + upgradeTimeDelaySeconds
+            newVersion: newArbOSVersion, timestamp: uint64(block.timestamp) + upgradeTimeDelaySeconds
         });
     }
 }

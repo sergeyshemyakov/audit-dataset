@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
-
 import {Constants} from "src/libraries/Constants.sol";
 import {Encoding} from "src/libraries/Encoding.sol";
 import {Hashing} from "src/libraries/Hashing.sol";
@@ -334,19 +333,19 @@ abstract contract CrossDomainMessenger is
         return
         // Constant overhead
         RELAY_CONSTANT_OVERHEAD
-        // Calldata overhead
-        + (uint64(_message.length) * MIN_GAS_CALLDATA_OVERHEAD)
-        // Dynamic overhead (EIP-150)
-        + ((_minGasLimit * MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR) / MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR)
-        // Gas reserved for the worst-case cost of 3/5 of the `CALL` opcode's dynamic gas
-        // factors. (Conservative)
-        + RELAY_CALL_OVERHEAD
-        // Relay reserved gas (to ensure execution of `relayMessage` completes after the
-        // subcontext finishes executing) (Conservative)
-        + RELAY_RESERVED_GAS
-        // Gas reserved for the execution between the `hasMinGas` check and the `CALL`
-        // opcode. (Conservative)
-        + RELAY_GAS_CHECK_BUFFER;
+            // Calldata overhead
+            + (uint64(_message.length) * MIN_GAS_CALLDATA_OVERHEAD)
+            // Dynamic overhead (EIP-150)
+            + ((_minGasLimit * MIN_GAS_DYNAMIC_OVERHEAD_NUMERATOR) / MIN_GAS_DYNAMIC_OVERHEAD_DENOMINATOR)
+            // Gas reserved for the worst-case cost of 3/5 of the `CALL` opcode's dynamic gas
+            // factors. (Conservative)
+            + RELAY_CALL_OVERHEAD
+            // Relay reserved gas (to ensure execution of `relayMessage` completes after the
+            // subcontext finishes executing) (Conservative)
+            + RELAY_RESERVED_GAS
+            // Gas reserved for the execution between the `hasMinGas` check and the `CALL`
+            // opcode. (Conservative)
+            + RELAY_GAS_CHECK_BUFFER;
     }
 
     /// @notice Initializer.

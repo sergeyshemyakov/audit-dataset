@@ -6,11 +6,9 @@ import {MasterVault} from "../../../contracts/tokenbridge/libraries/vault/Master
 import {MasterVaultFactory} from "../../../contracts/tokenbridge/libraries/vault/MasterVaultFactory.sol";
 import {MockSubVault} from "../../../contracts/tokenbridge/test/MockSubVault.sol";
 import {MasterVaultCoreTest, MockGatewayRouter} from "./MasterVaultCore.t.sol";
-
 import {IERC4626} from "@openzeppelin/contracts/interfaces/IERC4626.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 
 contract FeeOnTransferToken is ERC20 {

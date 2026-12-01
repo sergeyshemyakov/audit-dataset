@@ -61,7 +61,7 @@ library GasTable {
     }
 
     function gasLog(uint64 msize, uint64 offset, uint64 length, uint64 topicNum) internal pure returns (uint64) {
-        return gasMemory(msize, offset, length) + Params.G_LOG + Params.G_LOGTOPIC * topicNum
-            + Params.G_LOGDATA * ((length + 31) / 32);
+        return gasMemory(msize, offset, length) + Params.G_LOG + Params.G_LOGTOPIC * topicNum + Params.G_LOGDATA
+            * ((length + 31) / 32);
     }
 }

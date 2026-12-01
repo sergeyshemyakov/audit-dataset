@@ -19,14 +19,12 @@
 pragma solidity ^0.6.11;
 
 import "../bridge/Bridge.sol";
-
 import "../bridge/Inbox.sol";
 import "../bridge/Outbox.sol";
 import "../bridge/SequencerInbox.sol";
 import "./RollupEventBridge.sol";
 
 import "../bridge/interfaces/IBridge.sol";
-
 import "../libraries/Whitelist.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/proxy/ProxyAdmin.sol";

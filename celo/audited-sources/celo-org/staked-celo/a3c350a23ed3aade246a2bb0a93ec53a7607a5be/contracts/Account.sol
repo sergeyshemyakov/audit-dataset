@@ -4,7 +4,6 @@ pragma solidity 0.8.11;
 import "@openzeppelin/contracts/utils/math/Math.sol";
 
 import "./Managed.sol";
-
 import "./Pausable.sol";
 import "./common/UUPSOwnableUpgradeable.sol";
 import "./common/UsingRegistryUpgradeable.sol";
@@ -50,7 +49,6 @@ contract Account is UUPSOwnableUpgradeable, UsingRegistryUpgradeable, Managed, I
      * @notice Keyed by beneficiary address, the related array of pending withdrawals.
      * See `PendingWithdrawal` for more info.
      */
-
     mapping(address => PendingWithdrawal[]) public pendingWithdrawals;
 
     /**
@@ -494,8 +492,9 @@ contract Account is UUPSOwnableUpgradeable, UsingRegistryUpgradeable, Managed, I
         uint256 localPendingWithdrawalIndex,
         uint256 lockedGoldPendingWithdrawalIndex
     ) external onlyWhenNotPaused returns (uint256 amount) {
-        (uint256 value, uint256 timestamp) =
-            validatePendingWithdrawalRequest(beneficiary, localPendingWithdrawalIndex, lockedGoldPendingWithdrawalIndex);
+        (uint256 value, uint256 timestamp) = validatePendingWithdrawalRequest(
+            beneficiary, localPendingWithdrawalIndex, lockedGoldPendingWithdrawalIndex
+        );
 
         // Remove the pending withdrawal.
         PendingWithdrawal[] storage localPendingWithdrawals = pendingWithdrawals[beneficiary];
@@ -778,11 +777,9 @@ contract Account is UUPSOwnableUpgradeable, UsingRegistryUpgradeable, Managed, I
 
         uint256 toRevokeFromPending = Math.min(revokeAmount, pendingVotesAmount);
         if (toRevokeFromPending > 0) {
-            if (
-                !election.revokePending(
+            if (!election.revokePending(
                     group, toRevokeFromPending, lesserAfterPendingRevoke, greaterAfterPendingRevoke, index
-                )
-            ) {
+                )) {
                 revert RevokePendingFailed(group, revokeAmount);
             }
         }

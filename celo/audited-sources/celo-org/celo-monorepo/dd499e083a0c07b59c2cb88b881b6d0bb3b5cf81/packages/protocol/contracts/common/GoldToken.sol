@@ -86,7 +86,7 @@ contract GoldToken is Initializable, CalledByVm, UsingRegistry, IERC20, ICeloTok
 
     /**
      * @notice This function allows a user to burn a specific value of tokens.
-     *  Burning is implemented by sending tokens to the burn address.
+     *    Burning is implemented by sending tokens to the burn address.
      * @param value: The amount of tokens to burn.
      * @return True if burn was successful.
      */

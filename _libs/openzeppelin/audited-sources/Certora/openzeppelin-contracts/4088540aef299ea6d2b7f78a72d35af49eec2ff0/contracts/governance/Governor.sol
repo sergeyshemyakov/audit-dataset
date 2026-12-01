@@ -121,9 +121,10 @@ abstract contract Governor is Context, ERC165, EIP712, IGovernor {
         } else if (proposal.voteEnd.getDeadline() >= block.number) {
             return ProposalState.Active;
         } else if (proposal.voteEnd.isExpired()) {
-            return _quorumReached(proposalId) && _voteSucceeded(proposalId)
-                ? ProposalState.Succeeded
-                : ProposalState.Defeated;
+            return
+                _quorumReached(proposalId) && _voteSucceeded(proposalId)
+                    ? ProposalState.Succeeded
+                    : ProposalState.Defeated;
         } else {
             revert("Governor: unknown proposal id");
         }
@@ -244,7 +245,10 @@ abstract contract Governor is Context, ERC165, EIP712, IGovernor {
         uint256[] memory values,
         bytes[] memory calldatas,
         bytes32 /*descriptionHash*/
-    ) internal virtual {
+    )
+        internal
+        virtual
+    {
         string memory errorMessage = "Governor: call reverted without message";
         for (uint256 i = 0; i < targets.length; ++i) {
             (bool success, bytes memory returndata) = targets[i].call{value: values[i]}(calldatas[i]);
@@ -308,8 +312,9 @@ abstract contract Governor is Context, ERC165, EIP712, IGovernor {
         override
         returns (uint256)
     {
-        address voter =
-            ECDSA.recover(_hashTypedDataV4(keccak256(abi.encode(BALLOT_TYPEHASH, proposalId, support))), v, r, s);
+        address voter = ECDSA.recover(
+            _hashTypedDataV4(keccak256(abi.encode(BALLOT_TYPEHASH, proposalId, support))), v, r, s
+        );
         return _castVote(proposalId, voter, support, "");
     }
 

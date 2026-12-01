@@ -4,17 +4,14 @@
 pragma solidity ^0.8.24;
 
 import {BaseHook} from "src/base/BaseHook.sol";
-
 import {IHookEvents} from "src/interfaces/IHookEvents.sol";
 import {CurrencySettler} from "src/utils/CurrencySettler.sol";
 import {IPoolManager} from "v4-core/src/interfaces/IPoolManager.sol";
 import {Hooks} from "v4-core/src/libraries/Hooks.sol";
-
 import {SafeCast} from "v4-core/src/libraries/SafeCast.sol";
 import {BalanceDelta} from "v4-core/src/types/BalanceDelta.sol";
 import {BeforeSwapDelta, BeforeSwapDeltaLibrary} from "v4-core/src/types/BeforeSwapDelta.sol";
 import {Currency} from "v4-core/src/types/Currency.sol";
-
 import {PoolId} from "v4-core/src/types/PoolId.sol";
 import {PoolKey} from "v4-core/src/types/PoolKey.sol";
 

@@ -114,8 +114,9 @@ contract GpsOutputParser is CpuPublicInputOffsetsBase, FactRegistry {
             uint256 nodeStackLen = 0;
             for (uint256 treePair = 0; treePair < nTreePairs; treePair++) {
                 // Add nPages to the stack of nodes.
-                uint256 nPages = taskMetadataCopy[taskMetadataOffset + METADATA_TASK_HEADER_SIZE + 2 * treePair
-                    + METADATA_OFFSET_TREE_PAIR_N_PAGES];
+                uint256 nPages = taskMetadataCopy[
+                    taskMetadataOffset + METADATA_TASK_HEADER_SIZE + 2 * treePair + METADATA_OFFSET_TREE_PAIR_N_PAGES
+                ];
                 require(nPages < 2 ** 20, "Invalid value of n_pages in tree structure.");
 
                 for (uint256 i = 0; i < nPages; i++) {
@@ -134,8 +135,9 @@ contract GpsOutputParser is CpuPublicInputOffsetsBase, FactRegistry {
 
                 // Pop the top n_nodes, construct a parent node for them, and push it back to the
                 // stack.
-                uint256 nNodes = taskMetadataCopy[taskMetadataOffset + METADATA_TASK_HEADER_SIZE + 2 * treePair
-                    + METADATA_OFFSET_TREE_PAIR_N_NODES];
+                uint256 nNodes = taskMetadataCopy[
+                    taskMetadataOffset + METADATA_TASK_HEADER_SIZE + 2 * treePair + METADATA_OFFSET_TREE_PAIR_N_NODES
+                ];
                 if (nNodes != 0) {
                     nodeStackLen = constructNode(nodeStack, nodeStackLen, nNodes);
                 }
@@ -227,15 +229,14 @@ contract GpsOutputParser is CpuPublicInputOffsetsBase, FactRegistry {
         uint256 nodeStart = 0x20 + newStackLen * NODE_STACK_ITEM_SIZE * 0x20;
         uint256 newNodeHash;
         assembly {
-            newNodeHash :=
-                keccak256(
-                    add(nodeStack, nodeStart),
-                    mul(
-                        nNodes,
-                        // NODE_STACK_ITEM_SIZE * 0x20 =
-                        0x40
-                    )
+            newNodeHash := keccak256(
+                add(nodeStack, nodeStart),
+                mul(
+                    nNodes,
+                    // NODE_STACK_ITEM_SIZE * 0x20 =
+                    0x40
                 )
+            )
         }
 
         nodeStack[NODE_STACK_ITEM_SIZE * newStackLen + NODE_STACK_OFFSET_END] = newNodeEnd;

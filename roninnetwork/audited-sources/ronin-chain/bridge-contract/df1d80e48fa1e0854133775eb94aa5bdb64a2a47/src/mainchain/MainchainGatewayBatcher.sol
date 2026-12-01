@@ -43,9 +43,9 @@ contract MainchainGatewayBatcher is Initializable, ERC1155Holder {
     function requestDepositForBatch(RequestBatch calldata request) external {
         // Dispatch the corresponding internal methods for each type of ERC
         (
-            function (TokenInfoBatch memory) pure returns (bool) fCheck,
-            function (TokenInfoBatch memory, address, address) returns (bool) fHandleAssetIn,
-            function (RequestBatch memory, IMainchainGatewayV3) fForwardRequestToGateway
+            function(TokenInfoBatch memory) pure returns (bool) fCheck,
+            function(TokenInfoBatch memory, address, address) returns (bool) fHandleAssetIn,
+            function(RequestBatch memory, IMainchainGatewayV3) fForwardRequestToGateway
         ) = _dispatcher(request.info.erc);
 
         // Revert if validate fails
@@ -67,9 +67,9 @@ contract MainchainGatewayBatcher is Initializable, ERC1155Holder {
         private
         pure
         returns (
-            function (TokenInfoBatch memory) pure returns (bool) fValidate,
-            function (TokenInfoBatch memory, address, address) returns (bool) fHandleAsset,
-            function (RequestBatch memory, IMainchainGatewayV3) fForwardRequestToGateway
+            function(TokenInfoBatch memory) pure returns (bool) fValidate,
+            function(TokenInfoBatch memory, address, address) returns (bool) fHandleAsset,
+            function(RequestBatch memory, IMainchainGatewayV3) fForwardRequestToGateway
         )
     {
         if (erc == TokenStandard.ERC721) {

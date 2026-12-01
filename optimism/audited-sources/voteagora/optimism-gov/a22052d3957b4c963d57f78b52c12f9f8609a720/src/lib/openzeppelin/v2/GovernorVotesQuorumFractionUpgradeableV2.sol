@@ -4,7 +4,6 @@
 pragma solidity ^0.8.0;
 
 import "./GovernorVotesUpgradeableV2.sol";
-
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import "@openzeppelin/contracts-upgradeable/utils/CheckpointsUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/utils/math/SafeCastUpgradeable.sol";
@@ -110,12 +109,12 @@ abstract contract GovernorVotesQuorumFractionUpgradeableV2 is Initializable, Gov
 
         // Make sure we keep track of the original numerator in contracts upgraded from a version without checkpoints.
         if (oldQuorumNumerator != 0 && _quorumNumeratorHistory._checkpoints.length == 0) {
-            _quorumNumeratorHistory._checkpoints.push(
-                CheckpointsUpgradeable.Checkpoint({
-                    _blockNumber: 0,
-                    _value: SafeCastUpgradeable.toUint224(oldQuorumNumerator)
-                })
-            );
+            _quorumNumeratorHistory._checkpoints
+                .push(
+                    CheckpointsUpgradeable.Checkpoint({
+                        _blockNumber: 0, _value: SafeCastUpgradeable.toUint224(oldQuorumNumerator)
+                    })
+                );
         }
 
         // Set new quorum for future proposals

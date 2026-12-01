@@ -15,11 +15,9 @@ import {iL1ChugSplashDeployer} from "./interfaces/iL1ChugSplashDeployer.sol";
  * modifier. And there almost certainly is not a good reason to not have that modifier. Beware!
  */
 contract L1ChugSplashProxy {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     // "Magic" prefix. When prepended to some arbitrary bytecode and used to create a contract, the
     // appended bytecode will be deployed as given.
@@ -31,11 +29,9 @@ contract L1ChugSplashProxy {
     // bytes32(uint256(keccak256('eip1967.proxy.admin')) - 1)
     bytes32 internal constant OWNER_KEY = 0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _owner Address of the initial contract owner.
@@ -44,11 +40,9 @@ contract L1ChugSplashProxy {
         _setOwner(_owner);
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /**
      * Blocks a function from being called when the parent signals that the system should be paused
@@ -101,11 +95,9 @@ contract L1ChugSplashProxy {
         }
     }
 
-    /**
-     *
+    /*********************
      * Fallback Function *
-     *
-     */
+     *********************/
 
     // slither-disable-next-line locked-ether
     fallback() external payable {
@@ -113,11 +105,9 @@ contract L1ChugSplashProxy {
         _doProxyCall();
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Sets the code that should be running behind this proxy. Note that this scheme is a bit
@@ -199,11 +189,9 @@ contract L1ChugSplashProxy {
         return _getImplementation();
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Sets the implementation address.
@@ -283,7 +271,9 @@ contract L1ChugSplashProxy {
             returndatacopy(0x0, 0x0, returndatasize())
 
             // Success == 0 means a revert. We'll revert too and pass the data up.
-            if iszero(success) { revert(0x0, returndatasize()) }
+            if iszero(success) {
+                revert(0x0, returndatasize())
+            }
 
             // Otherwise we'll just return and pass the data up.
             return(0x0, returndatasize())

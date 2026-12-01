@@ -3,10 +3,10 @@ pragma solidity ^0.6.11;
 
 import "../libraries/Common.sol";
 import "../upgrade/ProxyStorage.sol";
+
 /*
   Holds ALL the main contract state (storage) variables.
 */
-
 contract MainStorage is ProxyStorage {
     uint256 internal constant LAYOUT_LENGTH = 2 ** 64;
 

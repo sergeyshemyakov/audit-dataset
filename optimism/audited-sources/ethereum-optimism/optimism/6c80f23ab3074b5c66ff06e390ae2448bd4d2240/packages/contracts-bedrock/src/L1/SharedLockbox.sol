@@ -5,12 +5,10 @@ pragma solidity 0.8.25;
 import {Initializable} from "@openzeppelin/contracts-v5/proxy/utils/Initializable.sol";
 
 // Libraries
-
 import {Storage} from "src/libraries/Storage.sol";
 import {Paused, Unauthorized} from "src/libraries/errors/CommonErrors.sol";
 
 // Interfaces
-
 import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfigInterop} from "interfaces/L1/ISuperchainConfigInterop.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
@@ -31,7 +29,8 @@ contract SharedLockbox is Initializable, ISemver {
     event ETHUnlocked(address indexed portal, uint256 amount);
 
     /// @notice The address of the SuperchainConfig contract.
-    bytes32 internal constant SUPERCHAIN_CONFIG_SLOT = bytes32(uint256(keccak256("sharedLockbox.superchainConfig")) - 1);
+    bytes32 internal constant SUPERCHAIN_CONFIG_SLOT =
+        bytes32(uint256(keccak256("sharedLockbox.superchainConfig")) - 1);
 
     /// @notice Semantic version.
     /// @custom:semver 1.0.0-beta.1

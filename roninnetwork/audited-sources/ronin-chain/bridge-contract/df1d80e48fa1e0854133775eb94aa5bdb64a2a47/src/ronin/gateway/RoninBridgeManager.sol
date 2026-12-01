@@ -21,7 +21,6 @@ import {
     Proposal
 } from "../../extensions/sequential-governance/governance-proposal/GovernanceProposal.sol";
 import {IRoninGatewayV3} from "../../interfaces/IRoninGatewayV3.sol";
-
 import {VoteStatusConsumer} from "../../interfaces/consumers/VoteStatusConsumer.sol";
 import {TokenStandard} from "../../libraries/LibTokenInfo.sol";
 import "../../utils/CommonErrors.sol";

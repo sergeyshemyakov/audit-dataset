@@ -12,11 +12,9 @@ import {OVM_StateTransitioner} from "./OVM_StateTransitioner.sol";
  * @title OVM_StateTransitionerFactory
  */
 contract OVM_StateTransitionerFactory is iOVM_StateTransitionerFactory {
-    /**
-     *
+    /***************************************
      * Public Functions: Contract Creation *
-     *
-     */
+     ***************************************/
 
     /**
      * Creates a new OVM_StateTransitioner

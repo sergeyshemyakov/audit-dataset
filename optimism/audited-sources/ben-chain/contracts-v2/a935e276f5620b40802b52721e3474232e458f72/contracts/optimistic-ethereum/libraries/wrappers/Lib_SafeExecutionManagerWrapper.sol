@@ -14,11 +14,9 @@ import {Lib_ErrorUtils} from "../utils/Lib_ErrorUtils.sol";
  * Runtime target: OVM
  */
 library Lib_SafeExecutionManagerWrapper {
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Performs a safe ovmCALL.
@@ -180,11 +178,9 @@ library Lib_SafeExecutionManagerWrapper {
         _safeExecutionManagerInteraction(abi.encodeWithSignature("ovmSSTORE(bytes32,bytes32)", _key, _value));
     }
 
-    /**
-     *
+    /*********************
      * Private Functions *
-     *
-     */
+     *********************/
 
     /**
      * Performs an ovm interaction and the necessary safety checks.

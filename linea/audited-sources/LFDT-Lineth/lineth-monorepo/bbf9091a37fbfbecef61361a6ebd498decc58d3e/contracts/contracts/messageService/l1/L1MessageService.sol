@@ -126,11 +126,9 @@ abstract contract L1MessageService is
             abi.encode(_params.from, _params.to, _params.fee, _params.value, _params.messageNumber, _params.data)
         );
 
-        if (
-            !SparseMerkleTreeVerifier._verifyMerkleProof(
+        if (!SparseMerkleTreeVerifier._verifyMerkleProof(
                 messageLeafHash, _params.proof, _params.leafIndex, _params.merkleRoot
-            )
-        ) {
+            )) {
             revert InvalidMerkleProof();
         }
 

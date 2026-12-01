@@ -213,11 +213,7 @@ contract NitroEnclaveVerifier is Ownable, INitroEnclaveVerifier {
      * @param _verifierId The verifier program ID
      * @return The corresponding verifierProofId
      */
-    function getVerifierProofId(ZkCoProcessorType _zkCoProcessor, bytes32 _verifierId)
-        external
-        view
-        returns (bytes32)
-    {
+    function getVerifierProofId(ZkCoProcessorType _zkCoProcessor, bytes32 _verifierId) external view returns (bytes32) {
         return _verifierProofIds[_zkCoProcessor][_verifierId];
     }
 

@@ -286,9 +286,9 @@ contract FaultDisputeGame is IFaultDisputeGame, Clone, ISemver {
             uint64(
                 // First, fetch the duration of the grandparent claim.
                 grandparentClock.duration().raw()
-                // Second, add the difference between the current block timestamp and the
-                // parent's clock timestamp.
-                + block.timestamp - parent.clock.timestamp().raw()
+                    // Second, add the difference between the current block timestamp and the
+                    // parent's clock timestamp.
+                    + block.timestamp - parent.clock.timestamp().raw()
             )
         );
 

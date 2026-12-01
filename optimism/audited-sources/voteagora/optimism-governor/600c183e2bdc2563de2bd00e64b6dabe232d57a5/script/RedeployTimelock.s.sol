@@ -2,8 +2,9 @@
 pragma solidity ^0.8.19;
 
 import {OptimismGovernor} from "../src/OptimismGovernor.sol";
-import {TimelockControllerUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/governance/TimelockControllerUpgradeable.sol";
+import {
+    TimelockControllerUpgradeable
+} from "@openzeppelin/contracts-upgradeable/governance/TimelockControllerUpgradeable.sol";
 import {Script} from "forge-std/Script.sol";
 import {console} from "forge-std/console.sol";
 
@@ -84,13 +85,11 @@ contract RedeployTimelock is Script {
         console.log("========== DEPLOYING NEW TIMELOCK ==========");
 
         timelock = Timelock(
-            payable(
-                new TransparentUpgradeableProxy(
+            payable(new TransparentUpgradeableProxy(
                     address(new Timelock()),
                     address(PROXY_ADMIN),
                     abi.encodeWithSelector(Timelock.initialize.selector, MIN_DELAY, EXISTING_GOVERNOR, deployer)
-                )
-            )
+                ))
         );
 
         console.log("New Timelock deployed:", address(timelock));

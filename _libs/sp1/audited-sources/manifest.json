@@ -142,7 +142,7 @@
           "path": "contracts/src/v1.0.7-testnet/PlonkVerifier.sol",
           "git_object": "70c03e25b500d6869da86281859ef4bcdf68ae3b",
           "git_mode": "100644",
-          "sha256": "1a2cbce724edb5a4c08c7a85e6fbc132da78b27a635cef6256690802aecb7a4d"
+          "sha256": "5ecd7598ebc2dcd0d7b4381f5736be9931a5f3ab229d77ded48885bb2031a91e"
         },
         {
           "path": "contracts/src/v1.0.7-testnet/SP1Verifier.sol",
@@ -154,7 +154,7 @@
           "path": "contracts/src/v1.0.8-testnet/PlonkVerifier.sol",
           "git_object": "7bf00412d6c81b46eee08016e053c8b9d5e50cad",
           "git_mode": "100644",
-          "sha256": "bef606215ee37b4fa87e65e48e7ab48090719c211f28287fa120bfe34de78c5e"
+          "sha256": "dfc9e8d262f464a97071d7e33114d3e4b835200591cdd82e60c29d032d7e28fd"
         },
         {
           "path": "contracts/src/v1.0.8-testnet/SP1Verifier.sol",

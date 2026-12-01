@@ -120,8 +120,9 @@ abstract contract GovernanceRelay is CoreGovernance {
         address _gatewayContract,
         address _creator
     ) internal {
-        Proposal.ProposalDetail memory _proposal =
-            _proposeGlobalStruct(_globalProposal, _roninTrustedOrganizationContract, _gatewayContract, _creator);
+        Proposal.ProposalDetail memory _proposal = _proposeGlobalStruct(
+            _globalProposal, _roninTrustedOrganizationContract, _gatewayContract, _creator
+        );
         bytes32 _globalProposalHash = _globalProposal.hash();
         _relayVotesBySignatures(
             _proposal,

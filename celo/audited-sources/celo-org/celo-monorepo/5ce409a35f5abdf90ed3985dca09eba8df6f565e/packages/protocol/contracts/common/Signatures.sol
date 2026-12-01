@@ -40,11 +40,7 @@ library Signatures {
      * @param structHash hash of the typed data struct
      * @return The EIP712 typed data hash
      */
-    function toEthSignedTypedDataHash(bytes32 eip712DomainSeparator, bytes32 structHash)
-        public
-        pure
-        returns (bytes32)
-    {
+    function toEthSignedTypedDataHash(bytes32 eip712DomainSeparator, bytes32 structHash) public pure returns (bytes32) {
         return keccak256(abi.encodePacked("\x19\x01", eip712DomainSeparator, structHash));
     }
 

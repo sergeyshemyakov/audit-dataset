@@ -2,14 +2,12 @@
 pragma solidity ^0.8.9;
 
 /* Library Imports */
-
 import {CrossDomainEnabled} from "../../libraries/bridge/CrossDomainEnabled.sol";
 import {Lib_BVMCodec} from "../../libraries/codec/Lib_BVMCodec.sol";
 import {Lib_AddressResolver} from "../../libraries/resolver/Lib_AddressResolver.sol";
 import {Lib_MerkleTree} from "../../libraries/utils/Lib_MerkleTree.sol";
 
 /* Interface Imports */
-
 import {ITssRewardContract} from "../../L2/predeploys/iTssRewardContract.sol";
 import {ITssGroupManager} from "../tss/ITssGroupManager.sol";
 import {IBondManager} from "../verification/IBondManager.sol";
@@ -26,19 +24,16 @@ import {IStateCommitmentChain} from "./IStateCommitmentChain.sol";
  *
  */
 contract StateCommitmentChain is IStateCommitmentChain, Lib_AddressResolver, CrossDomainEnabled {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
+
     uint256 public FRAUD_PROOF_WINDOW;
     uint256 public SEQUENCER_PUBLISH_WINDOW;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -63,11 +58,9 @@ contract StateCommitmentChain is IStateCommitmentChain, Lib_AddressResolver, Cro
         return uint256(FRAUD_PROOF_WINDOW);
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Accesses the batch storage container.
@@ -210,11 +203,9 @@ contract StateCommitmentChain is IStateCommitmentChain, Lib_AddressResolver, Cro
         _checkRollBackSignature(_shouldRollBack, _signature);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Parses the batch context from the extra data.
@@ -230,8 +221,10 @@ contract StateCommitmentChain is IStateCommitmentChain, Lib_AddressResolver, Cro
         assembly {
             extraData := shr(40, extraData)
             totalElements := and(extraData, 0x000000000000000000000000000000000000000000000000000000FFFFFFFFFF)
-            lastSequencerTimestamp :=
-                shr(40, and(extraData, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000))
+            lastSequencerTimestamp := shr(
+                40,
+                and(extraData, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000)
+            )
         }
         // solhint-enable max-line-length
 
@@ -270,9 +263,8 @@ contract StateCommitmentChain is IStateCommitmentChain, Lib_AddressResolver, Cro
     {
         // abi hash encode to bytes
         require(
-            ITssGroupManager(resolve("Proxy__TSS_GroupManager")).verifySign(
-                keccak256(abi.encode(_batch, _shouldStartAtElement)), _signature
-            ),
+            ITssGroupManager(resolve("Proxy__TSS_GroupManager"))
+                .verifySign(keccak256(abi.encode(_batch, _shouldStartAtElement)), _signature),
             "verify signature failed"
         );
     }
@@ -319,10 +311,13 @@ contract StateCommitmentChain is IStateCommitmentChain, Lib_AddressResolver, Cro
             batchHeader.extraData
         );
 
-        batches().push(
-            Lib_BVMCodec.hashBatchHeader(batchHeader),
-            _makeBatchExtraData(uint40(batchHeader.prevTotalElements + batchHeader.batchSize), lastSequencerTimestamp)
-        );
+        batches()
+            .push(
+                Lib_BVMCodec.hashBatchHeader(batchHeader),
+                _makeBatchExtraData(
+                    uint40(batchHeader.prevTotalElements + batchHeader.batchSize), lastSequencerTimestamp
+                )
+            );
     }
 
     /**
@@ -335,9 +330,10 @@ contract StateCommitmentChain is IStateCommitmentChain, Lib_AddressResolver, Cro
         require(_isValidBatchHeader(_batchHeader), "Invalid batch header.");
 
         // slither-disable-next-line reentrancy-events
-        batches().deleteElementsAfterInclusive(
-            _batchHeader.batchIndex, _makeBatchExtraData(uint40(_batchHeader.prevTotalElements), 0)
-        );
+        batches()
+            .deleteElementsAfterInclusive(
+                _batchHeader.batchIndex, _makeBatchExtraData(uint40(_batchHeader.prevTotalElements), 0)
+            );
 
         // slither-disable-next-line reentrancy-events
         emit StateBatchDeleted(_batchHeader.batchIndex, _batchHeader.batchRoot);
@@ -382,9 +378,8 @@ contract StateCommitmentChain is IStateCommitmentChain, Lib_AddressResolver, Cro
     function _checkRollBackSignature(uint256 _shouldRollBack, bytes memory _signature) internal {
         // abi hash encode to bytes
         require(
-            ITssGroupManager(resolve("Proxy__TSS_GroupManager")).verifySign(
-                keccak256(abi.encode(_shouldRollBack)), _signature
-            ),
+            ITssGroupManager(resolve("Proxy__TSS_GroupManager"))
+                .verifySign(keccak256(abi.encode(_shouldRollBack)), _signature),
             "verify signature failed"
         );
 

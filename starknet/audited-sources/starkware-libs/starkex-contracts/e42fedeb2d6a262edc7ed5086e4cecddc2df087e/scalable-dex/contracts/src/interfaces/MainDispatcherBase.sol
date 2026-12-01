@@ -36,8 +36,12 @@ abstract contract MainDispatcherBase is IDispatcherBase, BlockDirectCall {
 
             switch result
             // delegatecall returns 0 on error.
-            case 0 { revert(0, returndatasize()) }
-            default { return(0, returndatasize()) }
+            case 0 {
+                revert(0, returndatasize())
+            }
+            default {
+                return(0, returndatasize())
+            }
         }
     }
 
@@ -196,7 +200,8 @@ abstract contract MainDispatcherBase is IDispatcherBase, BlockDirectCall {
             for (uint256 trgOffset = 32; trgOffset <= initSize; trgOffset += 32) {
                 assembly {
                     mstore(
-                        add(subContractInitData, trgOffset), mload(add(add(data, trgOffset), initDataContractsOffset))
+                        add(subContractInitData, trgOffset),
+                        mload(add(add(data, trgOffset), initDataContractsOffset))
                     )
                 }
             }

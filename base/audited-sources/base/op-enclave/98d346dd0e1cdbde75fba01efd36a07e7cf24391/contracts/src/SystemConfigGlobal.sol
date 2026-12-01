@@ -3,7 +3,6 @@
 pragma solidity ^0.8.0;
 
 import {ISemver} from "@eth-optimism-bedrock/src/universal/interfaces/ISemver.sol";
-
 import {CborDecode, CborElement, LibCborElement} from "@nitro-validator/CborDecode.sol";
 import {ICertManager} from "@nitro-validator/ICertManager.sol";
 import {LibBytes} from "@nitro-validator/LibBytes.sol";

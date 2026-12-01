@@ -12,7 +12,6 @@ import {
 import {AddressAliasHelper} from "../libraries/AddressAliasHelper.sol";
 import {AddressAliasHelper} from "../libraries/AddressAliasHelper.sol";
 import {BytesLib} from "../libraries/BytesLib.sol";
-
 import {BeaconProxyFactory, ClonableBeaconProxy} from "../libraries/ClonableBeaconProxy.sol";
 import {
     IERC20,
@@ -26,15 +25,12 @@ import {
 import {L1CustomGateway} from "./gateway/L1CustomGateway.sol";
 import {L1ERC20Gateway} from "./gateway/L1ERC20Gateway.sol";
 import {L1GatewayRouter} from "./gateway/L1GatewayRouter.sol";
-
 import {L1OrbitCustomGateway} from "./gateway/L1OrbitCustomGateway.sol";
 import {L1OrbitERC20Gateway} from "./gateway/L1OrbitERC20Gateway.sol";
 import {L1OrbitGatewayRouter} from "./gateway/L1OrbitGatewayRouter.sol";
 import {L1WethGateway} from "./gateway/L1WethGateway.sol";
-
 import {IBridge, IInbox, IOwnable} from "@arbitrum/nitro-contracts/src/bridge/IInbox.sol";
 import {IUpgradeExecutor, UpgradeExecutor} from "@offchainlabs/upgrade-executor/src/UpgradeExecutor.sol";
-
 import {IAccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/access/IAccessControlUpgradeable.sol";
 import {Initializable, OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {TransparentUpgradeableProxy} from "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
@@ -179,11 +175,8 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
         // Check that the rollupOwner account has EXECUTOR role
         // on the upgrade executor which is the owner of the rollup
         address upgradeExecutor = IInbox(inbox).bridge().rollup().owner();
-        if (
-            !IAccessControlUpgradeable(upgradeExecutor).hasRole(
-                UpgradeExecutor(upgradeExecutor).EXECUTOR_ROLE(), rollupOwner
-            )
-        ) {
+        if (!IAccessControlUpgradeable(upgradeExecutor)
+                .hasRole(UpgradeExecutor(upgradeExecutor).EXECUTOR_ROLE(), rollupOwner)) {
             revert L1AtomicTokenBridgeCreator_RollupOwnershipMisconfig();
         }
 
@@ -280,9 +273,10 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
         l1Addresses.weth = isUsingFeeToken ? address(0) : l1Weth;
 
         // init router
-        L1GatewayRouter(l1Addresses.router).initialize(
-            upgradeExecutor, l1Addresses.standardGateway, address(0), getCanonicalL2RouterAddress(chainId), inbox
-        );
+        L1GatewayRouter(l1Addresses.router)
+            .initialize(
+                upgradeExecutor, l1Addresses.standardGateway, address(0), getCanonicalL2RouterAddress(chainId), inbox
+            );
 
         // emit it
         emit OrbitTokenBridgeCreated(
@@ -357,13 +351,11 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
         returns (address)
     {
         L1WethGateway wethGateway = L1WethGateway(
-            payable(
-                address(
+            payable(address(
                     new TransparentUpgradeableProxy{salt: _getL1Salt(OrbitSalts.L1_WETH_GATEWAY, inbox)}(
                         address(l1Templates.wethGatewayTemplate), proxyAdmin, bytes("")
                     )
-                )
-            )
+                ))
         );
 
         wethGateway.initialize(
@@ -383,17 +375,18 @@ contract L1AtomicTokenBridgeCreator is Initializable, OwnableUpgradeable {
             uint256 retryableFee = gasLimitForL2FactoryDeployment * gasPriceBid;
             IERC20(feeToken).safeTransferFrom(msg.sender, inbox, retryableFee);
 
-            IERC20Inbox(inbox).createRetryableTicket(
-                address(0),
-                0,
-                0,
-                msg.sender,
-                msg.sender,
-                gasLimitForL2FactoryDeployment,
-                gasPriceBid,
-                retryableFee,
-                deploymentData
-            );
+            IERC20Inbox(inbox)
+                .createRetryableTicket(
+                    address(0),
+                    0,
+                    0,
+                    msg.sender,
+                    msg.sender,
+                    gasLimitForL2FactoryDeployment,
+                    gasPriceBid,
+                    retryableFee,
+                    deploymentData
+                );
             return 0;
         } else {
             uint256 maxSubmissionCost = IInbox(inbox).calculateRetryableSubmissionFee(deploymentData.length, 0);

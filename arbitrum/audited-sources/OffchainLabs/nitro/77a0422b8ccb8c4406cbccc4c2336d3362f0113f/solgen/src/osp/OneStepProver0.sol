@@ -5,7 +5,6 @@ import "../state/Deserialize.sol";
 import "../state/Machine.sol";
 import "../state/Module.sol";
 import "../state/Value.sol";
-
 import "./IOneStepProver.sol";
 
 contract OneStepProver0 is IOneStepProver {
@@ -65,10 +64,7 @@ contract OneStepProver0 is IOneStepProver {
         }
     }
 
-    function executeBlock(Machine memory mach, Module memory, Instruction calldata inst, bytes calldata)
-        internal
-        pure
-    {
+    function executeBlock(Machine memory mach, Module memory, Instruction calldata inst, bytes calldata) internal pure {
         uint32 targetPc = uint32(inst.argumentData);
         require(targetPc == inst.argumentData, "BAD_BLOCK_PC");
         mach.blockStack.push(targetPc);
@@ -335,10 +331,7 @@ contract OneStepProver0 is IOneStepProver {
         mach.blockStack.pop();
     }
 
-    function executeEndBlockIf(Machine memory mach, Module memory, Instruction calldata, bytes calldata)
-        internal
-        pure
-    {
+    function executeEndBlockIf(Machine memory mach, Module memory, Instruction calldata, bytes calldata) internal pure {
         uint32 cond = mach.valueStack.peek().assumeI32();
         if (cond != 0) {
             mach.blockStack.pop();
@@ -406,9 +399,7 @@ contract OneStepProver0 is IOneStepProver {
 
         uint16 opcode = inst.opcode;
 
-        function(Machine memory, Module memory, Instruction calldata, bytes calldata)
-            internal
-            pure impl;
+        function(Machine memory, Module memory, Instruction calldata, bytes calldata) internal pure impl;
         if (opcode == Instructions.UNREACHABLE) {
             impl = executeUnreachable;
         } else if (opcode == Instructions.NOP) {

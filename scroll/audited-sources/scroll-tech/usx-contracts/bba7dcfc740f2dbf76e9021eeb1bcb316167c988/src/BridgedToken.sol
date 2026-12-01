@@ -8,11 +8,9 @@ import {ERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/
 import {IMintableBurnable} from "@layerzerolabs/oft-evm/contracts/interfaces/IMintableBurnable.sol";
 
 contract BridgedToken is ERC20Upgradeable, AccessControlUpgradeable, IMintableBurnable {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The role required to mint tokens
     bytes32 public constant MINTER_ROLE = keccak256("MINTER_ROLE");
@@ -20,11 +18,10 @@ contract BridgedToken is ERC20Upgradeable, AccessControlUpgradeable, IMintableBu
     /// @notice The role required to burn tokens
     bytes32 public constant BURNER_ROLE = keccak256("BURNER_ROLE");
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -40,11 +37,9 @@ contract BridgedToken is ERC20Upgradeable, AccessControlUpgradeable, IMintableBu
         _grantRole(DEFAULT_ADMIN_ROLE, admin);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IMintableBurnable
     function burn(address _from, uint256 _amount) external onlyRole(BURNER_ROLE) returns (bool success) {

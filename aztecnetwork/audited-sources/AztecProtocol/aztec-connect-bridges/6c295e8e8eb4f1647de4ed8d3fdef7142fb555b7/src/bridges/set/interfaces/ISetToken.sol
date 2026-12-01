@@ -112,10 +112,7 @@ interface ISetToken is IERC20 {
 
     function getExternalPositionModules(address _component) external view returns (address[] memory);
 
-    function getExternalPositionData(address _component, address _positionModule)
-        external
-        view
-        returns (bytes memory);
+    function getExternalPositionData(address _component, address _positionModule) external view returns (bytes memory);
 
     function isExternalPositionModule(address _component, address _module) external view returns (bool);
 

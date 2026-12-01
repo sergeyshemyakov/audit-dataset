@@ -23,3 +23,4 @@ contract ETHPOSDepositMock is IETHPOSDeposit {
         return root;
     }
 }
+

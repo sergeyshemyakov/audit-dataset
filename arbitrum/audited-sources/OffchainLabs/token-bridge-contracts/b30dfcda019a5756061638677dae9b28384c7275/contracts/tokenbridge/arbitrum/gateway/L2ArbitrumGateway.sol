@@ -67,7 +67,11 @@ abstract contract L2ArbitrumGateway is L2ArbitrumMessenger, TokenGateway {
         require(_router != address(0), "BAD_ROUTER");
     }
 
-    function createOutboundTx(address _from, uint256, /* _tokenAmount */ bytes memory _outboundCalldata)
+    function createOutboundTx(
+        address _from,
+        uint256, /* _tokenAmount */
+        bytes memory _outboundCalldata
+    )
         internal
         virtual
         returns (uint256)

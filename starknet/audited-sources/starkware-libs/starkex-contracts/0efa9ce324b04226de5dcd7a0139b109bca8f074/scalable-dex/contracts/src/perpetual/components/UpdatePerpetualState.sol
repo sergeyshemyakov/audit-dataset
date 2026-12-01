@@ -14,7 +14,7 @@ import "../interfaces/MForcedWithdrawalActionState.sol";
 import "./PerpetualStorage.sol";
 
 /**
- * TO-DO:DOC.
+ *   TO-DO:DOC.
  */
 abstract contract UpdatePerpetualState is
     PerpetualStorage,
@@ -80,9 +80,8 @@ abstract contract UpdatePerpetualState is
         // Caclulate previous shared state hash, and compare with stored one.
         bytes32 prevStateHash = keccak256(
             abi.encodePacked(
-                programOutput[
-                    outputMarkers.prevSharedStateOffset:
-                        outputMarkers.prevSharedStateOffset + outputMarkers.prevSharedStateSize
+                programOutput[outputMarkers.prevSharedStateOffset:outputMarkers.prevSharedStateOffset
+                            + outputMarkers.prevSharedStateSize
                 ]
             )
         );
@@ -111,10 +110,7 @@ abstract contract UpdatePerpetualState is
         performUpdateState(programOutput, outputMarkers, applicationData);
     }
 
-    function validateConfigHashes(uint256[] calldata programOutput, ProgramOutputMarkers memory markers)
-        internal
-        view
-    {
+    function validateConfigHashes(uint256[] calldata programOutput, ProgramOutputMarkers memory markers) internal view {
         require(globalConfigurationHash != bytes32(0), "GLOBAL_CONFIGURATION_NOT_SET");
         require(globalConfigurationHash == bytes32(markers.globalConfigurationHash), "GLOBAL_CONFIGURATION_MISMATCH");
 
@@ -277,8 +273,8 @@ abstract contract UpdatePerpetualState is
 
         require(
             applicationData.length
-                >= APP_DATA_CONDITIONAL_TRANSFER_DATA_OFFSET
-                    + markers.nConditions * APP_DATA_N_WORDS_PER_CONDITIONAL_TRANSFER,
+                >= APP_DATA_CONDITIONAL_TRANSFER_DATA_OFFSET + markers.nConditions
+                    * APP_DATA_N_WORDS_PER_CONDITIONAL_TRANSFER,
             "BAD_APP_DATA_SIZE"
         );
 

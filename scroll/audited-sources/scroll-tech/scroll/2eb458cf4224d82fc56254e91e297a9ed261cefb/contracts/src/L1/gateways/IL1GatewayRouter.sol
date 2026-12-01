@@ -6,11 +6,9 @@ import {IL1ERC20Gateway} from "./IL1ERC20Gateway.sol";
 import {IL1ETHGateway} from "./IL1ETHGateway.sol";
 
 interface IL1GatewayRouter is IL1ETHGateway, IL1ERC20Gateway {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when the address of ETH Gateway is updated.
     /// @param ethGateway The address of new ETH Gateway.
@@ -25,21 +23,17 @@ interface IL1GatewayRouter is IL1ETHGateway, IL1ERC20Gateway {
     /// @param gateway The corresponding address of gateway updated.
     event SetERC20Gateway(address indexed token, address indexed gateway);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice Return the corresponding gateway address for given token address.
     /// @param _token The address of token to query.
     function getERC20Gateway(address _token) external view returns (address);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Request ERC20 token transfer from users to gateways.
     /// @param sender The address of sender to request fund.
@@ -47,11 +41,9 @@ interface IL1GatewayRouter is IL1ETHGateway, IL1ERC20Gateway {
     /// @param amount The amount of token to request.
     function requestERC20(address sender, address token, uint256 amount) external returns (uint256);
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the address of ETH gateway contract.
     /// @dev This function should only be called by contract owner.

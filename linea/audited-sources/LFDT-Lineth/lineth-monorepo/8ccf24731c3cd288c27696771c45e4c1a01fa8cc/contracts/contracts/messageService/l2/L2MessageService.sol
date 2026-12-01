@@ -4,7 +4,6 @@ pragma solidity ^0.8.19;
 import "../interfaces/IGenericErrors.sol";
 import "../interfaces/IMessageService.sol";
 import "../lib/Codec.sol";
-
 import "../lib/RateLimiter.sol";
 import "./L2MessageManager.sol";
 

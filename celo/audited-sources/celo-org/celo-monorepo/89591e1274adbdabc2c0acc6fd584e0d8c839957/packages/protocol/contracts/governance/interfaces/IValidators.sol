@@ -30,9 +30,7 @@ interface IValidators {
 
     // only registered contract
     function updateEcdsaPublicKey(address, address, bytes calldata) external returns (bool);
-    function updatePublicKeys(address, address, bytes calldata, bytes calldata, bytes calldata)
-        external
-        returns (bool);
+    function updatePublicKeys(address, address, bytes calldata, bytes calldata, bytes calldata) external returns (bool);
     function mintStableToEpochManager(uint256 amount) external;
 
     // only VM
@@ -48,19 +46,13 @@ interface IValidators {
     function downtimeGracePeriod() external view returns (uint256);
     function getCommissionUpdateDelay() external view returns (uint256);
     function getValidatorScoreParameters() external view returns (uint256, uint256);
-    function getMembershipHistory(address)
-        external
-        view
-        returns (uint256[] memory, address[] memory, uint256, uint256);
+    function getMembershipHistory(address) external view returns (uint256[] memory, address[] memory, uint256, uint256);
     function calculateEpochScore(uint256) external view returns (uint256);
     function calculateGroupEpochScore(uint256[] calldata) external view returns (uint256);
     function getAccountLockedGoldRequirement(address) external view returns (uint256);
     function meetsAccountLockedGoldRequirements(address) external view returns (bool);
     function getValidatorBlsPublicKeyFromSigner(address) external view returns (bytes memory);
-    function getValidator(address account)
-        external
-        view
-        returns (bytes memory, bytes memory, address, uint256, address);
+    function getValidator(address account) external view returns (bytes memory, bytes memory, address, uint256, address);
     function getValidatorsGroup(address account) external view returns (address affiliation);
     function getValidatorGroup(address)
         external

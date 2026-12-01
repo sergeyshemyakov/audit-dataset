@@ -214,7 +214,9 @@ library SparseMerkleProof {
         assembly {
             let dataStart := _data.offset
 
-            for { let currentPtr := dataStart } lt(currentPtr, add(dataStart, _data.length)) {
+            for {
+                let currentPtr := dataStart
+            } lt(currentPtr, add(dataStart, _data.length)) {
                 currentPtr := add(currentPtr, 0x20)
             } {
                 let dataWord := calldataload(currentPtr)

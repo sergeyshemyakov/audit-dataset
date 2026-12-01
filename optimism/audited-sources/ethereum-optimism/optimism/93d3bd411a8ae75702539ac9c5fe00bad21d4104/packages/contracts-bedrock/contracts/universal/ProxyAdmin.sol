@@ -239,10 +239,11 @@ contract ProxyAdmin is Owned {
         if (ptype == ProxyType.ERC1967) {
             Proxy(_proxy).upgradeTo(_implementation);
         } else if (ptype == ProxyType.CHUGSPLASH) {
-            L1ChugSplashProxy(_proxy).setStorage(
-                0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc,
-                bytes32(uint256(uint160(_implementation)))
-            );
+            L1ChugSplashProxy(_proxy)
+                .setStorage(
+                    0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc,
+                    bytes32(uint256(uint160(_implementation)))
+                );
         } else if (ptype == ProxyType.RESOLVED) {
             string memory name = implementationName[_proxy];
             addressManager.setAddress(name, _implementation);

@@ -14,11 +14,9 @@ import {Lib_SafeExecutionManagerWrapper} from "../../libraries/wrappers/Lib_Safe
  * @title OVM_ECDSAContractAccount
  */
 contract OVM_ECDSAContractAccount is iOVM_ECDSAContractAccount {
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Executes a signed transaction.

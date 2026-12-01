@@ -9,7 +9,6 @@ import {L1MessageType_ethDeposit} from "../libraries/MessageTypes.sol";
 import "./AbsInbox.sol";
 import "./IERC20Bridge.sol";
 import "./IERC20Inbox.sol";
-
 import "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -119,8 +118,7 @@ contract ERC20Inbox is AbsInbox, IERC20Inbox {
             IERC20(nativeToken).safeTransferFrom(msg.sender, address(this), diff);
         }
 
-        return IERC20Bridge(address(bridge)).enqueueDelayedMessage(
-            kind, AddressAliasHelper.applyL1ToL2Alias(sender), messageDataHash, tokenAmount
-        );
+        return IERC20Bridge(address(bridge))
+            .enqueueDelayedMessage(kind, AddressAliasHelper.applyL1ToL2Alias(sender), messageDataHash, tokenAmount);
     }
 }

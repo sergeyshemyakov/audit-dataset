@@ -85,18 +85,20 @@ contract ForcedTradeActionState is PerpetualStorage, ActionHash, MForcedTradeAct
         bool aIsBuyingSynthetic,
         uint256 nonce
     ) public view override returns (uint256) {
-        return forcedActionRequests[forcedTradeActionHash(
-            starkKeyA,
-            starkKeyB,
-            vaultIdA,
-            vaultIdB,
-            collateralAssetId,
-            syntheticAssetId,
-            amountCollateral,
-            amountSynthetic,
-            aIsBuyingSynthetic,
-            nonce
-        )];
+        return forcedActionRequests[
+            forcedTradeActionHash(
+                starkKeyA,
+                starkKeyB,
+                vaultIdA,
+                vaultIdB,
+                collateralAssetId,
+                syntheticAssetId,
+                amountCollateral,
+                amountSynthetic,
+                aIsBuyingSynthetic,
+                nonce
+            )
+        ];
     }
 
     function setForcedTradeRequest(

@@ -4,7 +4,6 @@
 pragma solidity ^0.8.0;
 
 import "../../../governance/utils/IVotes.sol";
-
 import "../../../utils/cryptography/ECDSA.sol";
 import "../../../utils/math/Math.sol";
 import "../../../utils/math/SafeCast.sol";

@@ -120,8 +120,7 @@ interface IAggLayerGatewayPrevious is IAggLayerGatewayEventsPrevious, IAggLayerG
     /// @param verifier The address of the verifier contract. This verifier MUST implement the
     /// ISP1VerifierWithHash interface.
     /// @param pessimisticVKey The verification key to be used for verifying pessimistic proofs.
-    function addPessimisticVKeyRoute(bytes4 pessimisticVKeySelector, address verifier, bytes32 pessimisticVKey)
-        external;
+    function addPessimisticVKeyRoute(bytes4 pessimisticVKeySelector, address verifier, bytes32 pessimisticVKey) external;
 
     /// @notice Freezes a verifier route. This prevents proofs from being routed to this verifier.
     /// @dev Only callable by the owner. Once a route to a verifier is frozen, it cannot be

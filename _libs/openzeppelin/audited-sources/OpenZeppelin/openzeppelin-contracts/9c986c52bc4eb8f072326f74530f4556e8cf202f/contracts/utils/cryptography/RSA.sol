@@ -127,10 +127,12 @@ library RSA {
 
             // All the other parameters are small enough to fit in a bytes32, so we can check them directly.
             return bytes2(0x0001) == bytes2(_unsafeReadBytes32(buffer, 0x00)) // 00 | 01
+                && 
                 // PS was checked in the loop
-                && params == _unsafeReadBytes32(buffer, paddingEnd) & mask // DigestInfo
+                params == _unsafeReadBytes32(buffer, paddingEnd) & mask // DigestInfo
+                && 
                 // Optional parameters are not checked
-                && digest == _unsafeReadBytes32(buffer, length - 0x20); // Digest
+                digest == _unsafeReadBytes32(buffer, length - 0x20); // Digest
         }
     }
 

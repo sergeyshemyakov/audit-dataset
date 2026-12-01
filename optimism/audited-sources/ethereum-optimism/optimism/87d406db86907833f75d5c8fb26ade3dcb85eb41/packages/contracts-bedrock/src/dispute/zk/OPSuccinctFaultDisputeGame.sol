@@ -3,7 +3,6 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {Clone} from "@solady/utils/Clone.sol";
-
 import {
     AlreadyInitialized,
     BadAuth,
@@ -35,12 +34,10 @@ import {
 import {AggregationOutputs, OP_SUCCINCT_FAULT_DISPUTE_GAME_TYPE} from "src/dispute/lib/Types.sol";
 
 // Interfaces
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
-
 import {ISP1Verifier} from "src/dispute/zk/ISP1Verifier.sol";
 
 // Contracts

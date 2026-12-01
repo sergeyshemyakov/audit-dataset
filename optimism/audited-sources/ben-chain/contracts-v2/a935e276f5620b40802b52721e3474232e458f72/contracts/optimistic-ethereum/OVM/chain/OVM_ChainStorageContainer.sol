@@ -2,7 +2,6 @@
 pragma solidity >0.5.0 <0.8.0;
 
 /* Library Imports */
-
 import {Lib_AddressResolver} from "../../libraries/resolver/Lib_AddressResolver.sol";
 import {Lib_RingBuffer} from "../../libraries/utils/Lib_RingBuffer.sol";
 
@@ -24,26 +23,22 @@ import {iOVM_ChainStorageContainer} from "../../iOVM/chain/iOVM_ChainStorageCont
  * Runtime target: EVM
  */
 contract OVM_ChainStorageContainer is iOVM_ChainStorageContainer, Lib_AddressResolver {
-    /**
-     *
+    /*************
      * Libraries *
-     *
-     */
+     *************/
+
     using Lib_RingBuffer for Lib_RingBuffer.RingBuffer;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     string public owner;
     Lib_RingBuffer.RingBuffer internal buffer;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Address Manager.
@@ -53,21 +48,18 @@ contract OVM_ChainStorageContainer is iOVM_ChainStorageContainer, Lib_AddressRes
         owner = _owner;
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier onlyOwner() {
         require(msg.sender == resolve(owner), "OVM_ChainStorageContainer: Function can only be called by the owner.");
         _;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @inheritdoc iOVM_ChainStorageContainer

@@ -13,10 +13,9 @@ import {OptimismMintableERC20} from "../universal/OptimismMintableERC20.sol";
  * unlike on Layer 1, Layer 2 accounts do not have a balance field.
  */
 contract L2TestToken is OptimismMintableERC20 {
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _l1addr) OptimismMintableERC20(Predeploys.L2_STANDARD_BRIDGE, _l1addr, "TestToken", "L2T") {}
 }

@@ -378,3 +378,4 @@ contract EntryPoint is StakeManager {
         return isStaked(paymaster, stake, unstakeDelaySec);
     }
 }
+

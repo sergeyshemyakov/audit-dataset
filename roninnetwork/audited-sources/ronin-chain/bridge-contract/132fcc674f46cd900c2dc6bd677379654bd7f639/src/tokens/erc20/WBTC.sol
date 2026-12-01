@@ -25,10 +25,7 @@ contract WBTC is ERC20PresetMinterPauser {
         return 8;
     }
 
-    function _beforeTokenTransfer(address from, address to, uint256 amount)
-        internal
-        override(ERC20PresetMinterPauser)
-    {
+    function _beforeTokenTransfer(address from, address to, uint256 amount) internal override(ERC20PresetMinterPauser) {
         if (to == address(0)) {
             if (_msgSender() != GATEWAY_ADDRESS) {
                 revert("WBTC: only gateway can burn tokens");

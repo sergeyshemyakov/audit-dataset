@@ -12,11 +12,10 @@ import {iOVM_BaseCrossDomainMessenger} from "./iOVM_BaseCrossDomainMessenger.sol
  * @title iOVM_L1CrossDomainMessenger
  */
 interface iOVM_L1CrossDomainMessenger is iOVM_BaseCrossDomainMessenger {
-    /**
-     *
+    /*******************
      * Data Structures *
-     *
-     */
+     *******************/
+
     struct L2MessageInclusionProof {
         bytes32 stateRoot;
         Lib_OVMCodec.ChainBatchHeader stateRootBatchHeader;
@@ -25,11 +24,9 @@ interface iOVM_L1CrossDomainMessenger is iOVM_BaseCrossDomainMessenger {
         bytes storageTrieWitness;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Relays a cross domain message to a contract.

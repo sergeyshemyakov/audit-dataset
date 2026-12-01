@@ -122,8 +122,7 @@ contract TGEPayload is IPayload {
         });
 
         actions[5] = IPayload.Action({
-            target: ROLLUP,
-            data: abi.encodeWithSelector(IRollupCore.setRewardsClaimable.selector, true)
+            target: ROLLUP, data: abi.encodeWithSelector(IRollupCore.setRewardsClaimable.selector, true)
         });
 
         return actions;

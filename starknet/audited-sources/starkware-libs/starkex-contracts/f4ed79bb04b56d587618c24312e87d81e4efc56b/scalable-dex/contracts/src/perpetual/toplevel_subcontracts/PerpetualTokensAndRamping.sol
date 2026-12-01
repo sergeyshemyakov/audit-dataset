@@ -28,7 +28,12 @@ contract PerpetualTokensAndRamping is
     Deposits,
     Withdrawals
 {
-    function initialize(bytes calldata /* data */ ) external override {
+    function initialize(
+        bytes calldata /* data */
+    )
+        external
+        override
+    {
         revert("NOT_IMPLEMENTED");
     }
 

@@ -6,11 +6,9 @@ pragma experimental ABIEncoderV2;
  * @title Lib_ErrorUtils
  */
 library Lib_ErrorUtils {
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Encodes an error string into raw solidity-style revert data.

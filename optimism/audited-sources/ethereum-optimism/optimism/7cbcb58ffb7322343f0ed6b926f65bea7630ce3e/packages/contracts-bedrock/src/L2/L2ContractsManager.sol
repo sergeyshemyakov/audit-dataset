@@ -2,9 +2,7 @@
 pragma solidity 0.8.15;
 
 // Interfaces
-
 import {IFeeVault} from "interfaces/L2/IFeeVault.sol";
-
 import {IL1Block} from "interfaces/L2/IL1Block.sol";
 import {IL2CrossDomainMessenger} from "interfaces/L2/IL2CrossDomainMessenger.sol";
 import {IL2ERC721Bridge} from "interfaces/L2/IL2ERC721Bridge.sol";
@@ -20,11 +18,9 @@ import {IStandardBridge} from "interfaces/universal/IStandardBridge.sol";
 import {IL2ProxyAdmin} from "interfaces/L2/IL2ProxyAdmin.sol";
 
 // Libraries
-
 import {IL2DevFeatureFlags} from "interfaces/L2/IL2DevFeatureFlags.sol";
 import {DevFeatures} from "src/libraries/DevFeatures.sol";
 import {Features} from "src/libraries/Features.sol";
-
 import {L2ContractsManagerTypes} from "src/libraries/L2ContractsManagerTypes.sol";
 import {L2ContractsManagerUtils} from "src/libraries/L2ContractsManagerUtils.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";

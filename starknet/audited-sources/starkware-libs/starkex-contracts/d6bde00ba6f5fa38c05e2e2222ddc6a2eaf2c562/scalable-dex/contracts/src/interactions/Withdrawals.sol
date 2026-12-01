@@ -10,7 +10,7 @@ import "../interfaces/MWithdrawal.sol";
 import "../libraries/LibErrors.sol";
 
 /**
- * For a user to perform a withdrawal operation from the Stark Exchange during normal operation
+ *   For a user to perform a withdrawal operation from the Stark Exchange during normal operation
  *   two calls are required:
  *
  *   1. A call to an offchain exchange API, requesting a withdrawal from a user account (vault).
@@ -51,16 +51,7 @@ import "../libraries/LibErrors.sol";
  *   Implements IVerifierActions.acceptWithdrawal.
  *   Uses MFreezable, MOperator, MVerifiers, MUsers and MTokens.
  */
-contract Withdrawals is
-    MainStorage,
-    LibErrors,
-    IVerifierActions,
-    MFreezable,
-    MOperator,
-    MUsers,
-    MTokens,
-    MWithdrawal
-{
+contract Withdrawals is MainStorage, LibErrors, IVerifierActions, MFreezable, MOperator, MUsers, MTokens, MWithdrawal {
     event LogWithdrawal(uint256 starkKey, uint256 tokenId, uint256 quantizedAmount);
 
     event LogUserWithdrawal(uint256 starkKey, uint256 tokenId, uint256 quantizedAmount);
@@ -73,8 +64,10 @@ contract Withdrawals is
       Allows a user to withdraw accepted funds.
       This function can be called normally while frozen.
     */
-    function withdraw(uint256 tokenId) external 
-    // Can be called normally and while frozen.
+    function withdraw(uint256 tokenId)
+        external
+        // Can be called normally and while frozen.
+
     {
         // Fetch user and key.
         address etherKey = msg.sender;

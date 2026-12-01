@@ -31,7 +31,11 @@ abstract contract ERC7786Recipient is IERC7786Recipient {
         bytes32 receiveId,
         bytes calldata sender, // Binary Interoperable Address
         bytes calldata payload
-    ) external payable returns (bytes4) {
+    )
+        external
+        payable
+        returns (bytes4)
+    {
         // Check authorization
         if (!_isAuthorizedGateway(msg.sender, sender)) {
             revert ERC7786RecipientUnauthorizedGateway(msg.sender, sender);

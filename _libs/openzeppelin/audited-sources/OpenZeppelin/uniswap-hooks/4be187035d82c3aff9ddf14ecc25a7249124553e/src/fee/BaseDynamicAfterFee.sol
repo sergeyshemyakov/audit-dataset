@@ -4,10 +4,8 @@
 pragma solidity ^0.8.24;
 
 import {BaseHook} from "src/base/BaseHook.sol";
-
 import {IPoolManager} from "v4-core/src/interfaces/IPoolManager.sol";
 import {Hooks} from "v4-core/src/libraries/Hooks.sol";
-
 import {SafeCast} from "v4-core/src/libraries/SafeCast.sol";
 import {BalanceDelta} from "v4-core/src/types/BalanceDelta.sol";
 import {BeforeSwapDelta, BeforeSwapDeltaLibrary} from "v4-core/src/types/BeforeSwapDelta.sol";

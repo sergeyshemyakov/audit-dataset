@@ -2,13 +2,11 @@
 pragma solidity 0.8.16;
 
 import "../../../interfaces/IArbitrumDAOConstitution.sol";
-
 import "../../../interfaces/ICoreTimelock.sol";
 import "../../../interfaces/IUpgradeExecutor.sol";
 import "../../../security-council-mgmt/interfaces/IGnosisSafe.sol";
 import "../../address-registries/L2AddressRegistryInterfaces.sol";
 import "./SecurityCouncilMgmtUpgradeLib.sol";
-
 import "@openzeppelin/contracts/utils/Address.sol";
 
 contract GovernanceChainSCMgmtActivationAction {

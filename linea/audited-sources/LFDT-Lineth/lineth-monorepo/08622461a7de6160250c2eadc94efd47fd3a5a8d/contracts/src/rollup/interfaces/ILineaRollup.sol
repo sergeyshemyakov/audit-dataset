@@ -2,12 +2,12 @@
 pragma solidity ^0.8.33;
 
 import {ILineaRollupBase} from "./ILineaRollupBase.sol";
+
 /**
  * @title LineaRollup interface for current functions, structs, events and errors.
  * @author ConsenSys Software Inc.
  * @custom:security-contact security-report@linea.build
  */
-
 interface ILineaRollup is ILineaRollupBase {
     /**
      * @notice Initialization data structure for the LineaRollup contract.

@@ -12,7 +12,7 @@ contract MockReserve {
     IERC20 public goldToken;
 
     // solhint-disable-next-line no-empty-blocks
-    function() external payable {}
+    function() external payable;
 
     function setGoldToken(address goldTokenAddress) external {
         goldToken = IERC20(goldTokenAddress);

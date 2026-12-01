@@ -82,8 +82,9 @@ contract GpsOutputParser is CpuPublicInputOffsets {
             uint256 nodeStackLen = 0;
             for (uint256 treePair = 0; treePair < nTreePairs; treePair++) {
                 // Add n_pages to the stack of nodes.
-                uint256 nPages = taskMetadata[taskMetadataOffset + METADATA_TASK_HEADER_SIZE + 2 * treePair
-                    + METADATA_OFFSET_TREE_PAIR_N_PAGES];
+                uint256 nPages = taskMetadata[
+                    taskMetadataOffset + METADATA_TASK_HEADER_SIZE + 2 * treePair + METADATA_OFFSET_TREE_PAIR_N_PAGES
+                ];
                 require(nPages < 2 ** 20, "Invalid value of n_pages in tree structure.");
                 for (uint256 i = 0; i < nPages; i++) {
                     // Copy cairoAuxInput to avoid the "stack too deep" error.
@@ -98,8 +99,9 @@ contract GpsOutputParser is CpuPublicInputOffsets {
 
                 // Pop the top n_nodes, construct a parent node for them, and push it back to the
                 // stack.
-                uint256 nNodes = taskMetadata[taskMetadataOffset + METADATA_TASK_HEADER_SIZE + 2 * treePair
-                    + METADATA_OFFSET_TREE_PAIR_N_NODES];
+                uint256 nNodes = taskMetadata[
+                    taskMetadataOffset + METADATA_TASK_HEADER_SIZE + 2 * treePair + METADATA_OFFSET_TREE_PAIR_N_NODES
+                ];
                 if (nNodes != 0) {
                     nodeStackLen = constructNode(nodeStack, nodeStackLen, nNodes);
                 }

@@ -40,14 +40,10 @@ import {P256} from "./P256.sol";
  */
 library WebAuthn {
     struct WebAuthnAuth {
-        bytes32 r;
-        /// The r value of secp256r1 signature
-        bytes32 s;
-        /// The s value of secp256r1 signature
-        uint256 challengeIndex;
-        /// The index at which "challenge":"..." occurs in `clientDataJSON`.
-        uint256 typeIndex;
-        /// The index at which "type":"..." occurs in `clientDataJSON`.
+        bytes32 r; /// The r value of secp256r1 signature
+        bytes32 s; /// The s value of secp256r1 signature
+        uint256 challengeIndex; /// The index at which "challenge":"..." occurs in `clientDataJSON`.
+        uint256 typeIndex; /// The index at which "type":"..." occurs in `clientDataJSON`.
         /// The WebAuthn authenticator data.
         /// https://www.w3.org/TR/webauthn-2/#dom-authenticatorassertionresponse-authenticatordata
         bytes authenticatorData;
@@ -103,19 +99,20 @@ library WebAuthn {
             && _validateUserPresentBitSet(auth.authenticatorData[32]) // 16
             && (!requireUV || _validateUserVerifiedBitSet(auth.authenticatorData[32])) // 17
             && _validateBackupEligibilityAndState(auth.authenticatorData[32]) // Consistency check
+            && 
             // P256.verify handles signature malleability internally
-            && P256.verify(
-                sha256(
-                    abi.encodePacked(
-                        auth.authenticatorData,
-                        sha256(bytes(auth.clientDataJSON)) // 19
-                    )
-                ),
-                auth.r,
-                auth.s,
-                qx,
-                qy
-            ); // 20
+            P256.verify(
+            sha256(
+            abi.encodePacked(
+            auth.authenticatorData,
+            sha256(bytes(auth.clientDataJSON)) // 19
+        )
+        ),
+            auth.r,
+            auth.s,
+            qx,
+            qy
+        ); // 20
     }
 
     /**
@@ -130,17 +127,16 @@ library WebAuthn {
         returns (bool success)
     {
         assembly ("memory-safe") {
-            success :=
-                and(
-                    // clientDataJson.length >= typeIndex + 21
-                    gt(mload(clientDataJSON), add(typeIndex, 20)),
-                    eq(
-                        // get 32 bytes starting at index typexIndex in clientDataJSON, and keep the leftmost 21 bytes
-                        and(mload(add(add(clientDataJSON, 0x20), typeIndex)), shl(88, not(0))),
-                        // solhint-disable-next-line quotes
-                        '"type":"webauthn.get"'
-                    )
+            success := and(
+                // clientDataJson.length >= typeIndex + 21
+                gt(mload(clientDataJSON), add(typeIndex, 20)),
+                eq(
+                    // get 32 bytes starting at index typexIndex in clientDataJSON, and keep the leftmost 21 bytes
+                    and(mload(add(add(clientDataJSON, 0x20), typeIndex)), shl(88, not(0))),
+                    // solhint-disable-next-line quotes
+                    '"type":"webauthn.get"'
                 )
+            )
         }
     }
 
@@ -156,8 +152,9 @@ library WebAuthn {
     {
         // solhint-disable-next-line quotes
         string memory expectedChallenge = string.concat('"challenge":"', Base64.encodeURL(challenge), '"');
-        string memory actualChallenge =
-            string(Bytes.slice(bytes(clientDataJSON), challengeIndex, challengeIndex + bytes(expectedChallenge).length));
+        string memory actualChallenge = string(
+            Bytes.slice(bytes(clientDataJSON), challengeIndex, challengeIndex + bytes(expectedChallenge).length)
+        );
 
         return Strings.equal(actualChallenge, expectedChallenge);
     }

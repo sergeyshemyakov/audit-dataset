@@ -3,12 +3,10 @@ pragma solidity ^0.8.19;
 
 import {IProtocolFeeController} from "./interfaces/IProtocolFeeController.sol";
 import {IProtocolFees} from "./interfaces/IProtocolFees.sol";
-
 import {CustomRevert} from "./libraries/CustomRevert.sol";
 import {Pool} from "./libraries/Pool.sol";
 import {ProtocolFeeLibrary} from "./libraries/ProtocolFeeLibrary.sol";
 import {Currency} from "./types/Currency.sol";
-
 import {PoolId, PoolIdLibrary} from "./types/PoolId.sol";
 import {PoolKey} from "./types/PoolKey.sol";
 import {Owned} from "solmate/auth/Owned.sol";

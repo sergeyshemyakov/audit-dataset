@@ -194,7 +194,9 @@ contract L1DAIBridge {
         // slither-disable-next-line similar-names
         address l1Recipient,
         uint256 nonce
-    ) external {
+    )
+        external
+    {
         emit LogCancelDeposit(l2Recipient, l1Recipient, amount, nonce);
 
         uint256[] memory payload = new uint256[](4);

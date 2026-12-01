@@ -5,7 +5,6 @@ import "../../components/MainStorage.sol";
 import "../../interfaces/ExternalInitializer.sol";
 import "../../interfaces/IFactRegistry.sol";
 import "../../interfaces/Identity.sol";
-
 import "../../libraries/Common.sol";
 import "../../libraries/LibConstants.sol";
 

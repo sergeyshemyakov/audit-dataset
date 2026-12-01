@@ -1,5 +1,4 @@
 pragma solidity ^0.5.0;
-
 import "../common/Enum.sol";
 import "../common/SelfAuthorized.sol";
 import "./Executor.sol";
@@ -19,8 +18,10 @@ contract ModuleManager is SelfAuthorized, Executor {
     function setupModules(address to, bytes memory data) internal {
         require(modules[SENTINEL_MODULES] == address(0), "Modules have already been initialized");
         modules[SENTINEL_MODULES] = SENTINEL_MODULES;
-        if (to != address(0)) {
+        if (
+            to != address(0)
             // Setup has to complete successfully or transaction fails.
+        ) {
             require(executeDelegateCall(to, data, gasleft()), "Could not finish initialization");
         }
     }

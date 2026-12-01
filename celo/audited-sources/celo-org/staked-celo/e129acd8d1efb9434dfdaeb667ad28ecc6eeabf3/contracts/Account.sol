@@ -47,7 +47,6 @@ contract Account is UUPSOwnableUpgradeable, UsingRegistryUpgradeable, Managed, I
      * @notice Keyed by beneficiary address, the related array of pending withdrawals.
      * See `PendingWithdrawal` for more info.
      */
-
     mapping(address => PendingWithdrawal[]) public pendingWithdrawals;
 
     /**
@@ -464,8 +463,9 @@ contract Account is UUPSOwnableUpgradeable, UsingRegistryUpgradeable, Managed, I
         uint256 localPendingWithdrawalIndex,
         uint256 lockedGoldPendingWithdrawalIndex
     ) external returns (uint256 amount) {
-        (uint256 value, uint256 timestamp) =
-            validatePendingWithdrawalRequest(beneficiary, localPendingWithdrawalIndex, lockedGoldPendingWithdrawalIndex);
+        (uint256 value, uint256 timestamp) = validatePendingWithdrawalRequest(
+            beneficiary, localPendingWithdrawalIndex, lockedGoldPendingWithdrawalIndex
+        );
 
         // Remove the pending withdrawal.
         PendingWithdrawal[] storage localPendingWithdrawals = pendingWithdrawals[beneficiary];
@@ -729,11 +729,9 @@ contract Account is UUPSOwnableUpgradeable, UsingRegistryUpgradeable, Managed, I
 
         uint256 toRevokeFromPending = Math.min(revokeAmount, pendingVotesAmount);
         if (toRevokeFromPending > 0) {
-            if (
-                !election.revokePending(
+            if (!election.revokePending(
                     group, toRevokeFromPending, lesserAfterPendingRevoke, greaterAfterPendingRevoke, index
-                )
-            ) {
+                )) {
                 revert RevokePendingFailed(group, revokeAmount);
             }
         }

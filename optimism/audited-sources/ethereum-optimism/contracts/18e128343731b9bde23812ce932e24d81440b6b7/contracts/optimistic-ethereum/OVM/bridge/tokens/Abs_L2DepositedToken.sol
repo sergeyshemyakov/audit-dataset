@@ -3,7 +3,6 @@ pragma solidity >0.5.0 <0.8.0;
 pragma experimental ABIEncoderV2;
 
 /* Interface Imports */
-
 import {iOVM_L1TokenGateway} from "../../../iOVM/bridge/tokens/iOVM_L1TokenGateway.sol";
 import {iOVM_L2DepositedToken} from "../../../iOVM/bridge/tokens/iOVM_L2DepositedToken.sol";
 
@@ -23,25 +22,21 @@ import {OVM_CrossDomainEnabled} from "../../../libraries/bridge/OVM_CrossDomainE
  * Runtime target: OVM
  */
 abstract contract Abs_L2DepositedToken is iOVM_L2DepositedToken, OVM_CrossDomainEnabled {
-    /**
-     *
+    /*******************
      * Contract Events *
-     *
-     */
+     *******************/
+
     event Initialized(iOVM_L1TokenGateway _l1TokenGateway);
 
-    /**
-     *
+    /********************************
      * External Contract References *
-     *
-     */
+     ********************************/
+
     iOVM_L1TokenGateway public l1TokenGateway;
 
-    /**
-     *
+    /********************************
      * Constructor & Initialization *
-     *
-     */
+     ********************************/
 
     /**
      * @param _l2CrossDomainMessenger L1 Messenger address being used for cross-chain communications.
@@ -55,6 +50,7 @@ abstract contract Abs_L2DepositedToken is iOVM_L2DepositedToken, OVM_CrossDomain
      *
      * @param _l1TokenGateway Address of the corresponding L1 gateway deployed to the main chain
      */
+
     function init(iOVM_L1TokenGateway _l1TokenGateway) public {
         require(address(l1TokenGateway) == address(0), "Contract has already been initialized");
 
@@ -63,21 +59,18 @@ abstract contract Abs_L2DepositedToken is iOVM_L2DepositedToken, OVM_CrossDomain
         emit Initialized(l1TokenGateway);
     }
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier onlyInitialized() {
         require(address(l1TokenGateway) != address(0), "Contract has not yet been initialized");
         _;
     }
 
-    /**
-     *
+    /********************************
      * Overridable Accounting logic *
-     *
-     */
+     ********************************/
 
     // Default gas value which can be overridden if more complex logic runs on L2.
     uint32 constant DEFAULT_FINALIZE_WITHDRAWAL_L1_GAS = 100000;
@@ -89,10 +82,14 @@ abstract contract Abs_L2DepositedToken is iOVM_L2DepositedToken, OVM_CrossDomain
      * param _to Address being withdrawn to
      * param _amount Amount being withdrawn
      */
+
     function _handleInitiateWithdrawal(
         address, // _to,
         uint256 // _amount
-    ) internal virtual {
+    )
+        internal
+        virtual
+    {
         revert("Accounting must be implemented by child contract.");
     }
 
@@ -106,7 +103,10 @@ abstract contract Abs_L2DepositedToken is iOVM_L2DepositedToken, OVM_CrossDomain
     function _handleFinalizeDeposit(
         address, // _to
         uint256 // _amount
-    ) internal virtual {
+    )
+        internal
+        virtual
+    {
         revert("Accounting must be implemented by child contract.");
     }
 
@@ -115,15 +115,14 @@ abstract contract Abs_L2DepositedToken is iOVM_L2DepositedToken, OVM_CrossDomain
      * dynamic, and the above public constant does not suffice.
      *
      */
+
     function getFinalizeWithdrawalL1Gas() public view virtual returns (uint32) {
         return DEFAULT_FINALIZE_WITHDRAWAL_L1_GAS;
     }
 
-    /**
-     *
+    /***************
      * Withdrawing *
-     *
-     */
+     ***************/
 
     /**
      * @dev initiate a withdraw of some tokens to the caller's account on L1
@@ -161,11 +160,9 @@ abstract contract Abs_L2DepositedToken is iOVM_L2DepositedToken, OVM_CrossDomain
         emit WithdrawalInitiated(msg.sender, _to, _amount);
     }
 
-    /**
-     *
+    /************************************
      * Cross-chain Function: Depositing *
-     *
-     */
+     ************************************/
 
     /**
      * @dev Complete a deposit from L1 to L2, and credits funds to the recipient's balance of this

@@ -10,7 +10,6 @@ import {IEscapeHatch} from "@aztec/core/interfaces/IEscapeHatch.sol";
 import {DepositArgs} from "@aztec/core/libraries/StakingQueue.sol";
 import {Epoch, Slot, TimeLib, Timestamp} from "@aztec/core/libraries/TimeLib.sol";
 import {StakingQueueConfig} from "@aztec/core/libraries/compressed-data/StakingQueueConfig.sol";
-
 import {CommitteeAttestations} from "@aztec/core/libraries/rollup/AttestationLib.sol";
 import {AttesterConfig} from "@aztec/governance/GSE.sol";
 import {G1Point, G2Point} from "@aztec/shared/libraries/BN254Lib.sol";

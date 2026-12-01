@@ -3,7 +3,6 @@ pragma solidity 0.8.26;
 
 import {IGenericErrors} from "../../interfaces/IGenericErrors.sol";
 import {IL1MessageService} from "../../interfaces/l1/IL1MessageService.sol";
-
 import {MessageHashing} from "../lib/MessageHashing.sol";
 import {SparseMerkleTreeVerifier} from "../lib/SparseMerkleTreeVerifier.sol";
 import {TransientStorageHelpers} from "../lib/TransientStorageHelpers.sol";
@@ -109,11 +108,9 @@ abstract contract L1MessageService is
         bytes32 messageLeafHash = MessageHashing._hashMessage(
             _params.from, _params.to, _params.fee, _params.value, _params.messageNumber, _params.data
         );
-        if (
-            !SparseMerkleTreeVerifier._verifyMerkleProof(
+        if (!SparseMerkleTreeVerifier._verifyMerkleProof(
                 messageLeafHash, _params.proof, _params.leafIndex, _params.merkleRoot
-            )
-        ) {
+            )) {
             revert InvalidMerkleProof();
         }
 

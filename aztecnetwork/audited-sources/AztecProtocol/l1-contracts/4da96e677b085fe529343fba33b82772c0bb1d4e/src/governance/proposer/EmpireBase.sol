@@ -4,10 +4,8 @@
 pragma solidity >=0.8.27;
 
 import {IEmperor, IEmpire} from "@aztec/governance/interfaces/IEmpire.sol";
-
 import {IPayload} from "@aztec/governance/interfaces/IPayload.sol";
 import {Errors} from "@aztec/governance/libraries/Errors.sol";
-
 import {CompressedSlot, CompressedTimeMath} from "@aztec/shared/libraries/CompressedTimeMath.sol";
 import {Signature, SignatureLib} from "@aztec/shared/libraries/SignatureLib.sol";
 import {Slot} from "@aztec/shared/libraries/TimeMath.sol";

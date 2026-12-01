@@ -5,7 +5,6 @@ import {INotifier, PositionConfig} from "../interfaces/INotifier.sol";
 import {ISubscriber} from "../interfaces/ISubscriber.sol";
 import {BipsLibrary} from "../libraries/BipsLibrary.sol";
 import {PositionConfig} from "../libraries/PositionConfig.sol";
-
 import {CustomRevert} from "@uniswap/v4-core/src/libraries/CustomRevert.sol";
 
 /// @notice Notifier is used to opt in to sending updates to external contracts about position modifications or transfers

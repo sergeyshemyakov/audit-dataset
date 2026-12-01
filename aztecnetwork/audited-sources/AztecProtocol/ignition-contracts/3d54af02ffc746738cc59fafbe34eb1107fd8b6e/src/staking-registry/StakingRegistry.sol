@@ -106,10 +106,7 @@ interface IStakingRegistry {
     function getProviderQueueLength(uint256 _providerIdentifier) external view returns (uint256);
     function getFirstIndexInQueue(uint256 _providerIdentifier) external view returns (uint128);
     function getLastIndexInQueue(uint256 _providerIdentifier) external view returns (uint128);
-    function getValueAtIndexInQueue(uint256 _providerIdentifier, uint128 _index)
-        external
-        view
-        returns (KeyStore memory);
+    function getValueAtIndexInQueue(uint256 _providerIdentifier, uint128 _index) external view returns (KeyStore memory);
 
     /*´:°•.°+.*•´.*:˚.°*.˚•´.°:°•.°•.*•´.*:˚.°*.˚•´.°:°•.°+.*•´.*:*/
     /*                       View Functions                       */
@@ -226,14 +223,15 @@ contract StakingRegistry is IStakingRegistry {
         //
         // Async revertable conditions: flushEntryQueue
         // - recoverable: the deposit amount will be returned to the _withdrawalAddress if the deposit fails
-        IStaking(rollupAddress).deposit(
-            keyStore.attester,
-            _withdrawalAddress,
-            keyStore.publicKeyG1,
-            keyStore.publicKeyG2,
-            keyStore.proofOfPossession,
-            _moveWithLatestRollup
-        );
+        IStaking(rollupAddress)
+            .deposit(
+                keyStore.attester,
+                _withdrawalAddress,
+                keyStore.publicKeyG1,
+                keyStore.publicKeyG2,
+                keyStore.proofOfPossession,
+                _moveWithLatestRollup
+            );
 
         // Create the splitting contract
         // User take rate is BIPS (10_000) - provider take rate
@@ -510,12 +508,7 @@ contract StakingRegistry is IStakingRegistry {
      * @param _rollupVersion The version of the rollup to get the activation threshold for
      * @return The activation threshold
      */
-    function getActivationThreshold(uint256 _rollupVersion)
-        external
-        view
-        override(IStakingRegistry)
-        returns (uint256)
-    {
+    function getActivationThreshold(uint256 _rollupVersion) external view override(IStakingRegistry) returns (uint256) {
         address rollupAddress = ROLLUP_REGISTRY.getRollup(_rollupVersion);
         return IStaking(rollupAddress).getActivationThreshold();
     }

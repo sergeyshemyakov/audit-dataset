@@ -51,9 +51,10 @@ library Proposal {
             _calldatasHash := keccak256(add(_calldataHashList, 32), mul(mload(_calldataHashList), 32))
         }
 
-        return keccak256(
-            abi.encode(TYPE_HASH, _proposal.nonce, _proposal.chainId, _targetsHash, _valuesHash, _calldatasHash)
-        );
+        return
+            keccak256(
+                abi.encode(TYPE_HASH, _proposal.nonce, _proposal.chainId, _targetsHash, _valuesHash, _calldatasHash)
+            );
     }
 
     /**

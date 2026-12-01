@@ -13,7 +13,7 @@
           "path": "packages/contracts/src/contracts/Keystore.sol",
           "git_object": "3dffa55510894070b6b1d00c59b90e0865a2cc83",
           "git_mode": "100644",
-          "sha256": "ebec5a1eea8856f2628b4c17db154c04cd7904e96af46b8c66c176b25567e92f"
+          "sha256": "cbe83f562f44d4a4e9d5690792f756ac0eb9a8ac734cba2b7554d69f65c6230d"
         }
       ]
     },
@@ -118,7 +118,7 @@
           "path": "packages/contracts/src/abstracts/RootBufferUpgradeable.sol",
           "git_object": "eb7177bec1a628ac3cd9e00014e1d62e0b93d37c",
           "git_mode": "100644",
-          "sha256": "2335c57c3cbcd81cfe3baabacc422a7e5fb9ea734a900e429b5e07b5c54e5145"
+          "sha256": "d24c123fbb49ce1a614092e5e33e99bceec25e2510edadcbce6f652a9db0fa5a"
         }
       ]
     },
@@ -133,7 +133,7 @@
           "path": "packages/contracts/src/contracts/ASPRegistry.sol",
           "git_object": "a8e1254a3f08d31c2d0f22e3a9eb2169eb4ac684",
           "git_mode": "100644",
-          "sha256": "b0166c595b4bb5807320da70091ed523614ede2954228f8bd23bcfe49cc127aa"
+          "sha256": "90138bda171c26c0caa0d1872f2fdfd066c77447ad22956174c1221530cbed66"
         }
       ]
     },
@@ -163,7 +163,7 @@
           "path": "packages/contracts/src/contracts/Keystore.sol",
           "git_object": "3dffa55510894070b6b1d00c59b90e0865a2cc83",
           "git_mode": "100644",
-          "sha256": "ebec5a1eea8856f2628b4c17db154c04cd7904e96af46b8c66c176b25567e92f"
+          "sha256": "cbe83f562f44d4a4e9d5690792f756ac0eb9a8ac734cba2b7554d69f65c6230d"
         }
       ]
     },
@@ -358,7 +358,7 @@
           "path": "packages/contracts/src/contracts/Keystore.sol",
           "git_object": "3dffa55510894070b6b1d00c59b90e0865a2cc83",
           "git_mode": "100644",
-          "sha256": "ebec5a1eea8856f2628b4c17db154c04cd7904e96af46b8c66c176b25567e92f"
+          "sha256": "cbe83f562f44d4a4e9d5690792f756ac0eb9a8ac734cba2b7554d69f65c6230d"
         }
       ]
     },

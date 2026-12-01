@@ -5,7 +5,6 @@ pragma solidity 0.8.15;
 import {L1Block} from "src/L2/L1Block.sol";
 
 // Libraries
-
 import {NotCrossL2Inbox, NotDepositor} from "src/libraries/L1BlockErrors.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";
 

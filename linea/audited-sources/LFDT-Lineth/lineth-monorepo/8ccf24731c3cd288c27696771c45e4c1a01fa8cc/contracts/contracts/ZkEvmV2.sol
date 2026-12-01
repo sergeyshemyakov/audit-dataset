@@ -82,10 +82,7 @@ contract ZkEvmV2 is IZkEvmV2, AccessControlUpgradeable, L1MessageService {
      * @param _proofType The proof type being set/updated.
      *
      */
-    function setVerifierAddress(address _newVerifierAddress, uint256 _proofType)
-        external
-        onlyRole(DEFAULT_ADMIN_ROLE)
-    {
+    function setVerifierAddress(address _newVerifierAddress, uint256 _proofType) external onlyRole(DEFAULT_ADMIN_ROLE) {
         if (_newVerifierAddress == address(0)) {
             revert ZeroAddressNotAllowed();
         }

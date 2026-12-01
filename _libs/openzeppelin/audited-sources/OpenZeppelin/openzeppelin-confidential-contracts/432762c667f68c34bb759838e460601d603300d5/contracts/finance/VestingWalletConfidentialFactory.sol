@@ -86,9 +86,8 @@ abstract contract VestingWalletConfidentialFactory {
                 // avoiding stack too deep with scope
                 euint64 encryptedAmount = FHE.fromExternal(vestingPlan.encryptedAmount, inputProof);
                 FHE.allowTransient(encryptedAmount, confidentialFungibleToken);
-                transferredAmount = IConfidentialFungibleToken(confidentialFungibleToken).confidentialTransferFrom(
-                    msg.sender, vestingWalletAddress, encryptedAmount
-                );
+                transferredAmount = IConfidentialFungibleToken(confidentialFungibleToken)
+                    .confidentialTransferFrom(msg.sender, vestingWalletAddress, encryptedAmount);
             }
 
             emit VestingWalletConfidentialFunded(

@@ -20,13 +20,11 @@ import {
     Paused,
     RetryableData
 } from "../libraries/Error.sol";
-
 import "./IBridge.sol";
 import "./IInbox.sol";
 import "./ISequencerInbox.sol";
 
 import "../libraries/AddressAliasHelper.sol";
-
 import {MAX_DATA_SIZE, UNISWAP_L1_TIMELOCK, UNISWAP_L2_FACTORY} from "../libraries/Constants.sol";
 import "../libraries/DelegateCallAware.sol";
 import {

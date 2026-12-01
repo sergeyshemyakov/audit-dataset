@@ -37,7 +37,9 @@ library MessageHashing {
             mstore(add(mPtr, 0xc0), _calldata.length)
             let rem := mod(_calldata.length, 0x20)
             let extra := 0
-            if iszero(iszero(rem)) { extra := sub(0x20, rem) }
+            if iszero(iszero(rem)) {
+                extra := sub(0x20, rem)
+            }
 
             calldatacopy(add(mPtr, 0xe0), _calldata.offset, _calldata.length)
             messageHash := keccak256(mPtr, add(0xe0, add(_calldata.length, extra)))

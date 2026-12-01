@@ -15,7 +15,6 @@ abstract contract IGovernorUpgradeable is Initializable, IERC165Upgradeable {
     function __IGovernor_init() internal onlyInitializing {}
 
     function __IGovernor_init_unchained() internal onlyInitializing {}
-
     enum ProposalState {
         Pending,
         Active,

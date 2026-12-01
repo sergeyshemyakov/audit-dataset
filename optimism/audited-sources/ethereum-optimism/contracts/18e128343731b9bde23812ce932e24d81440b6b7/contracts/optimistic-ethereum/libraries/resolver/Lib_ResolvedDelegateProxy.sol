@@ -8,11 +8,9 @@ import {Lib_AddressManager} from "./Lib_AddressManager.sol";
  * @title Lib_ResolvedDelegateProxy
  */
 contract Lib_ResolvedDelegateProxy {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     // Using mappings to store fields to avoid overwriting storage slots in the
     // implementation contract. For example, instead of storing these fields at
@@ -25,11 +23,9 @@ contract Lib_ResolvedDelegateProxy {
     mapping(address => string) private implementationName;
     mapping(address => Lib_AddressManager) private addressManager;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Lib_AddressManager.
@@ -40,11 +36,10 @@ contract Lib_ResolvedDelegateProxy {
         implementationName[address(this)] = _implementationName;
     }
 
-    /**
-     *
+    /*********************
      * Fallback Function *
-     *
-     */
+     *********************/
+
     fallback() external {
         address target = addressManager[address(this)].getAddress((implementationName[address(this)]));
         require(target != address(0), "Target address must be initialized.");

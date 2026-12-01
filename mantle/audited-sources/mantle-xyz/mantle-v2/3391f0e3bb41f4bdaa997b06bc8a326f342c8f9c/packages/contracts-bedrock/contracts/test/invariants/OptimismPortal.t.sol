@@ -20,13 +20,7 @@ contract OptimismPortal_Invariant_Harness is Portal_Initializer {
         super.setUp();
 
         _defaultTx = Types.WithdrawalTransaction({
-            nonce: 0,
-            sender: alice,
-            target: bob,
-            mntValue: 0,
-            ethValue: 100,
-            gasLimit: 100_000,
-            data: hex""
+            nonce: 0, sender: alice, target: bob, mntValue: 0, ethValue: 100, gasLimit: 100_000, data: hex""
         });
         // Get withdrawal proof data we can use for testing.
         (_stateRoot, _storageRoot, _outputRoot, _withdrawalHash, _withdrawalProof) =
@@ -70,13 +64,7 @@ contract OptimismPortal_Invariant_Harness_MNT is OptimismPortal_Invariant_Harnes
         super.setUp();
 
         _defaultMNTTx = Types.WithdrawalTransaction({
-            nonce: 1,
-            sender: alice,
-            target: bob,
-            mntValue: 100,
-            ethValue: 0,
-            gasLimit: 100_000,
-            data: hex""
+            nonce: 1, sender: alice, target: bob, mntValue: 100, ethValue: 0, gasLimit: 100_000, data: hex""
         });
         // Get withdrawal proof data we can use for testing.
         (_stateRootForMNT, _storageRootForMNT, _outputRootForMNT, _withdrawalHashForMNT, _withdrawalProofForMNT) =

@@ -184,7 +184,11 @@ contract L2USDCGateway is L2ArbitrumGateway {
         address, /* _to */
         uint256 _amount,
         bytes memory /* deployData */
-    ) internal override returns (bool shouldHalt) {
+    )
+        internal
+        override
+        returns (bool shouldHalt)
+    {
         // it is assumed that the custom token is deployed to child chain before deposits are made
         triggerWithdrawal(l1ERC20, address(this), _from, _amount, "");
         return true;

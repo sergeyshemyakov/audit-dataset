@@ -2,6 +2,7 @@
 // Copyright 2021, Offchain Labs, Inc. All rights reserved.
 // SPDX-License-Identifier: UNLICENSED
 //
+
 pragma solidity ^0.8.4;
 
 import {AlreadyInit, DataTooLarge, NotOrigin} from "../libraries/Error.sol";

@@ -8,18 +8,15 @@ import {Lib_AddressManager} from "./Lib_AddressManager.sol";
  * @title Lib_AddressResolver
  */
 contract Lib_AddressResolver {
-    /**
-     *
+    /*******************************************
      * Contract Variables: Contract References *
-     *
-     */
+     *******************************************/
+
     Lib_AddressManager internal libAddressManager;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _libAddressManager Address of the Lib_AddressManager.
@@ -28,11 +25,10 @@ contract Lib_AddressResolver {
         libAddressManager = Lib_AddressManager(_libAddressManager);
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
+
     function resolve(string memory _name) public view returns (address _contract) {
         return libAddressManager.getAddress(_name);
     }

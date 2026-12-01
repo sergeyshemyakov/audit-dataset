@@ -2,7 +2,6 @@
 pragma solidity ^0.8.9;
 
 /* Library Imports */
-
 import {Lib_RLPReader} from "../rlp/Lib_RLPReader.sol";
 import {Lib_RLPWriter} from "../rlp/Lib_RLPWriter.sol";
 import {Lib_BytesUtils} from "../utils/Lib_BytesUtils.sol";
@@ -11,11 +10,10 @@ import {Lib_BytesUtils} from "../utils/Lib_BytesUtils.sol";
  * @title Lib_MerkleTrie
  */
 library Lib_MerkleTrie {
-    /**
-     *
+    /*******************
      * Data Structures *
-     *
-     */
+     *******************/
+
     enum NodeType {
         BranchNode,
         ExtensionNode,
@@ -27,11 +25,9 @@ library Lib_MerkleTrie {
         Lib_RLPReader.RLPItem[] decoded;
     }
 
-    /**
-     *
+    /**********************
      * Contract Constants *
-     *
-     */
+     **********************/
 
     // TREE_RADIX determines the number of elements per branch node.
     uint256 constant TREE_RADIX = 16;
@@ -53,11 +49,9 @@ library Lib_MerkleTrie {
     // Just a utility constant. RLP represents `NULL` as 0x80.
     bytes1 constant RLP_NULL = bytes1(0x80);
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Verifies a proof that a given key/value pair is present in the
@@ -106,11 +100,9 @@ library Lib_MerkleTrie {
         return (exists, value);
     }
 
-    /**
-     *
+    /*********************
      * Private Functions *
-     *
-     */
+     *********************/
 
     /**
      * @notice Walks through a proof using a provided key.

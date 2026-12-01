@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 // Libraries
-
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 import {Claim, Duration, GameType, GameTypes, Hash, Proposal} from "src/dispute/lib/Types.sol";
 import {Blueprint} from "src/libraries/Blueprint.sol";
@@ -10,7 +9,6 @@ import {Bytes} from "src/libraries/Bytes.sol";
 import {Constants} from "src/libraries/Constants.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IHasSuperchainConfig} from "interfaces/L1/IHasSuperchainConfig.sol";
 import {IL1CrossDomainMessenger} from "interfaces/L1/IL1CrossDomainMessenger.sol";
@@ -20,7 +18,6 @@ import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal
 import {IProtocolVersions} from "interfaces/L1/IProtocolVersions.sol";
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
-
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IBigStepper} from "interfaces/dispute/IBigStepper.sol";
@@ -30,7 +27,6 @@ import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {IFaultDisputeGame} from "interfaces/dispute/IFaultDisputeGame.sol";
 import {IPermissionedDisputeGame} from "interfaces/dispute/IPermissionedDisputeGame.sol";
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
-
 import {IOptimismMintableERC20Factory} from "interfaces/universal/IOptimismMintableERC20Factory.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
@@ -174,8 +170,9 @@ abstract contract OPContractsManagerBase {
         address _proposer,
         address _challenger
     ) internal view virtual returns (bytes memory) {
-        bytes memory dataWithSelector =
-            abi.encodeCall(IPermissionedDisputeGame.__constructor__, (_params, _proposer, _challenger));
+        bytes memory dataWithSelector = abi.encodeCall(
+            IPermissionedDisputeGame.__constructor__, (_params, _proposer, _challenger)
+        );
         return Bytes.slice(dataWithSelector, 4);
     }
 
@@ -564,8 +561,8 @@ contract OPContractsManagerUpgrader is OPContractsManagerBase {
                     // Get the existing anchor root from the old AnchorStateRegistry contract.
                     // Get the AnchorStateRegistry from the PermissionedDisputeGame.
                     (Hash root, uint256 l2BlockNumber) = getAnchorStateRegistry(
-                        IFaultDisputeGame(address(permissionedDisputeGame))
-                    ).anchors(respectedGameType);
+                            IFaultDisputeGame(address(permissionedDisputeGame))
+                        ).anchors(respectedGameType);
 
                     // Upgrade and initialize the AnchorStateRegistry contract.
                     // Since this is a net-new contract, we need to initialize it.
@@ -788,8 +785,9 @@ contract OPContractsManagerDeployer is OPContractsManagerBase {
         // -------- Deploy Proxy Contracts --------
 
         // Deploy ERC-1967 proxied contracts.
-        output.l1ERC721BridgeProxy =
-            IL1ERC721Bridge(deployProxy(_input.l2ChainId, output.opChainProxyAdmin, _input.saltMixer, "L1ERC721Bridge"));
+        output.l1ERC721BridgeProxy = IL1ERC721Bridge(
+            deployProxy(_input.l2ChainId, output.opChainProxyAdmin, _input.saltMixer, "L1ERC721Bridge")
+        );
         output.optimismPortalProxy = IOptimismPortal(
             payable(deployProxy(_input.l2ChainId, output.opChainProxyAdmin, _input.saltMixer, "OptimismPortal"))
         );
@@ -809,13 +807,11 @@ contract OPContractsManagerDeployer is OPContractsManagerBase {
 
         // Deploy legacy proxied contracts.
         output.l1StandardBridgeProxy = IL1StandardBridge(
-            payable(
-                Blueprint.deployFrom(
+            payable(Blueprint.deployFrom(
                     blueprint.l1ChugSplashProxy,
                     computeSalt(_input.l2ChainId, _input.saltMixer, "L1StandardBridge"),
                     abi.encode(output.opChainProxyAdmin)
-                )
-            )
+                ))
         );
         output.opChainProxyAdmin.setProxyType(address(output.l1StandardBridgeProxy), IProxyAdmin.ProxyType.CHUGSPLASH);
         string memory contractName = "OVM_L1CrossDomainMessenger";
@@ -826,16 +822,15 @@ contract OPContractsManagerDeployer is OPContractsManagerBase {
                 abi.encode(output.addressManager, contractName)
             )
         );
-        output.opChainProxyAdmin.setProxyType(
-            address(output.l1CrossDomainMessengerProxy), IProxyAdmin.ProxyType.RESOLVED
-        );
+        output.opChainProxyAdmin
+            .setProxyType(address(output.l1CrossDomainMessengerProxy), IProxyAdmin.ProxyType.RESOLVED);
         output.opChainProxyAdmin.setImplementationName(address(output.l1CrossDomainMessengerProxy), contractName);
 
         // Eventually we will switch from DelayedWETHPermissionedGameProxy to DelayedWETHPermissionlessGameProxy.
         output.delayedWETHPermissionedGameProxy = IDelayedWETH(
-            payable(
-                deployProxy(_input.l2ChainId, output.opChainProxyAdmin, _input.saltMixer, "DelayedWETHPermissionedGame")
-            )
+            payable(deployProxy(
+                    _input.l2ChainId, output.opChainProxyAdmin, _input.saltMixer, "DelayedWETHPermissionedGame"
+                ))
         );
 
         // While not a proxy, we deploy the PermissionedDisputeGame here as well because it's bespoke per chain.
@@ -1385,8 +1380,9 @@ contract OPContractsManager is ISemver {
             revert OnlyDelegatecall();
         }
 
-        bytes memory data =
-            abi.encodeWithSelector(OPContractsManagerGameTypeAdder.addGameType.selector, _gameConfigs, superchainConfig);
+        bytes memory data = abi.encodeWithSelector(
+            OPContractsManagerGameTypeAdder.addGameType.selector, _gameConfigs, superchainConfig
+        );
 
         bytes memory returnData = _performDelegateCall(address(opcmGameTypeAdder), data);
         return abi.decode(returnData, (AddGameOutput[]));

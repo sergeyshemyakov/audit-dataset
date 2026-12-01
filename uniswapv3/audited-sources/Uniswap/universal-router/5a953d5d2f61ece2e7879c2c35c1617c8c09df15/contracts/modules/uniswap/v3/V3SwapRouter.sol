@@ -3,11 +3,9 @@ pragma solidity ^0.8.17;
 
 import "../../../libraries/Constants.sol";
 import "../../Payments.sol";
-
 import "../../Permit2Payments.sol";
 import "../UniswapPoolHelper.sol";
 import "./V3Path.sol";
-
 import "@uniswap/v3-core/contracts/interfaces/IUniswapV3Pool.sol";
 import "@uniswap/v3-core/contracts/libraries/SafeCast.sol";
 
@@ -49,8 +47,8 @@ abstract contract V3SwapRouter is Permit2Payments {
 
     function uniswapV3SwapCallback(int256 amount0Delta, int256 amount1Delta, bytes calldata data) external {
         if (amount0Delta <= 0 && amount1Delta <= 0) {
-            revert InvalidSwap();
-        } // swaps entirely within 0-liquidity regions are not supported
+            revert InvalidSwap(); // swaps entirely within 0-liquidity regions are not supported
+        }
         (bytes memory path, address payer) = abi.decode(data, (bytes, address));
 
         // because exact output swaps are executed in reverse order, in this case tokenOut is actually tokenIn
@@ -154,16 +152,17 @@ abstract contract V3SwapRouter is Permit2Payments {
         zeroForOne = isExactIn ? tokenIn < tokenOut : tokenOut < tokenIn;
 
         (amount0Delta, amount1Delta) = IUniswapV3Pool(
-            UniswapPoolHelper.computePoolAddress(
-                V3_FACTORY, abi.encode(getPoolKey(tokenIn, tokenOut, fee)), POOL_INIT_CODE_HASH_V3
+                UniswapPoolHelper.computePoolAddress(
+                    V3_FACTORY, abi.encode(getPoolKey(tokenIn, tokenOut, fee)), POOL_INIT_CODE_HASH_V3
+                )
             )
-        ).swap(
-            recipient,
-            zeroForOne,
-            amount,
-            (zeroForOne ? MIN_SQRT_RATIO + 1 : MAX_SQRT_RATIO - 1),
-            abi.encode(path, payer)
-        );
+            .swap(
+                recipient,
+                zeroForOne,
+                amount,
+                (zeroForOne ? MIN_SQRT_RATIO + 1 : MAX_SQRT_RATIO - 1),
+                abi.encode(path, payer)
+            );
     }
 
     /// @notice Returns PoolKey: the ordered tokens with the matched fee levels

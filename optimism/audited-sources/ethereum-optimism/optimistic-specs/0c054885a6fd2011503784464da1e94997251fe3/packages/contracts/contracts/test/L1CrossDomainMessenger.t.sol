@@ -6,7 +6,6 @@ import {CommonTest} from "./CommonTest.t.sol";
 import {L2OutputOracle_Initializer} from "./L2OutputOracle.t.sol";
 
 /* Libraries */
-
 import {WithdrawalVerifier} from "../libraries/Lib_WithdrawalVerifier.sol";
 import {Lib_CrossDomainUtils} from "@eth-optimism/contracts/libraries/bridge/Lib_CrossDomainUtils.sol";
 import {Lib_DefaultValues} from "@eth-optimism/contracts/libraries/constants/Lib_DefaultValues.sol";
@@ -17,7 +16,6 @@ import {L2OutputOracle} from "../L1/L2OutputOracle.sol";
 import {OptimismPortal} from "../L1/OptimismPortal.sol";
 
 /* Target contract */
-
 import {IDepositFeed} from "../L1/abstracts/IDepositFeed.sol";
 import {L1CrossDomainMessenger} from "../L1/messaging/L1CrossDomainMessenger.sol";
 
@@ -120,10 +118,7 @@ contract L1CrossDomainMessenger_Test is CommonTest, L2OutputOracle_Initializer {
         );
 
         WithdrawalVerifier.OutputRootProof memory outputRootProof = WithdrawalVerifier.OutputRootProof({
-            version: bytes32(0),
-            stateRoot: bytes32(0),
-            withdrawerStorageRoot: bytes32(0),
-            latestBlockhash: bytes32(0)
+            version: bytes32(0), stateRoot: bytes32(0), withdrawerStorageRoot: bytes32(0), latestBlockhash: bytes32(0)
         });
 
         bytes memory withdrawProof = bytes(hex"");
@@ -170,10 +165,7 @@ contract L1CrossDomainMessenger_Test is CommonTest, L2OutputOracle_Initializer {
     function test_revertOnInvalidOutputRootProof() external {
         // create an invalid output root proof
         WithdrawalVerifier.OutputRootProof memory outputRootProof = WithdrawalVerifier.OutputRootProof({
-            version: bytes32(0),
-            stateRoot: bytes32(0),
-            withdrawerStorageRoot: bytes32(0),
-            latestBlockhash: bytes32(0)
+            version: bytes32(0), stateRoot: bytes32(0), withdrawerStorageRoot: bytes32(0), latestBlockhash: bytes32(0)
         });
         bytes memory withdrawProof = bytes(hex"");
 

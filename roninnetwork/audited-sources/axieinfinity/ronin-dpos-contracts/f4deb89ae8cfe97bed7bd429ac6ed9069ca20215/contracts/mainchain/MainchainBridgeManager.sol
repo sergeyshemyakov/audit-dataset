@@ -9,7 +9,6 @@ import {
 } from "../extensions/sequential-governance/governance-relay/GlobalGovernanceRelay.sol";
 import {GovernanceRelay} from "../extensions/sequential-governance/governance-relay/GovernanceRelay.sol";
 import {Ballot} from "../libraries/Ballot.sol";
-
 import {GlobalProposal} from "../libraries/GlobalProposal.sol";
 import {Proposal} from "../libraries/Proposal.sol";
 import "../utils/CommonErrors.sol";
@@ -32,7 +31,9 @@ contract MainchainBridgeManager is BridgeManager, GovernanceRelay, GlobalGoverna
         payable
         CoreGovernance(DEFAULT_EXPIRY_DURATION)
         GlobalCoreGovernance(targetOptions, targets)
-        BridgeManager(num, denom, roninChainId, bridgeContract, callbackRegisters, bridgeOperators, governors, voteWeights)
+        BridgeManager(
+            num, denom, roninChainId, bridgeContract, callbackRegisters, bridgeOperators, governors, voteWeights
+        )
     {}
 
     /**

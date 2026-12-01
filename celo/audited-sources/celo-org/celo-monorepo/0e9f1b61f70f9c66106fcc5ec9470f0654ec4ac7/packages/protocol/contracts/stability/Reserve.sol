@@ -85,7 +85,7 @@ contract Reserve is IReserve, ICeloVersionedContract, Ownable, Initializable, Us
         return (1, 1, 2, 2);
     }
 
-    function() external payable {} // solhint-disable no-empty-blocks
+    function() external payable; // solhint-disable no-empty-blocks
 
     /**
      * @notice Used in place of the constructor to allow the contract to be upgradable via proxy.
@@ -519,14 +519,13 @@ contract Reserve is IReserve, ICeloVersionedContract, Ownable, Initializable, Us
                 stableTokensValueInGold = stableTokensValueInGold.add(aStableTokenValueInGold);
             }
         }
-        return FixidityLib.newFixed(reserveGoldBalance).divide(cgldWeight).divide(
-            FixidityLib.newFixed(stableTokensValueInGold)
-        ).unwrap();
+        return FixidityLib.newFixed(reserveGoldBalance).divide(cgldWeight)
+            .divide(FixidityLib.newFixed(stableTokensValueInGold)).unwrap();
     }
 
     /*
-    * Internal functions
-    */
+     * Internal functions
+     */
 
     /**
      * @notice Computes a tobin tax based on the reserve ratio.

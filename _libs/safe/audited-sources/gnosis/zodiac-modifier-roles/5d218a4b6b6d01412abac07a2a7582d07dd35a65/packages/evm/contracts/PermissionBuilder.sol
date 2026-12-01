@@ -3,7 +3,6 @@ pragma solidity >=0.8.17 <0.9.0;
 
 import "./Core.sol";
 import "./Integrity.sol";
-
 import "./ScopeConfig.sol";
 import "./Topology.sol";
 
@@ -188,11 +187,7 @@ abstract contract PermissionBuilder is Core {
      * @param conditions Array of ConditionFlat structs to remove extraneous
      * offsets from
      */
-    function _removeExtraneousOffsets(ConditionFlat[] memory conditions)
-        private
-        view
-        returns (ConditionFlat[] memory)
-    {
+    function _removeExtraneousOffsets(ConditionFlat[] memory conditions) private view returns (ConditionFlat[] memory) {
         uint256 count = conditions.length;
         for (uint256 i; i < count;) {
             if (conditions[i].operator == Operator.EqualTo && Topology.isInline(conditions, i) == false) {

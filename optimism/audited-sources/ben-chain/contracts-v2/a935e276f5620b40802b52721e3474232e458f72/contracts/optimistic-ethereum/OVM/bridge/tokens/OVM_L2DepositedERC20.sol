@@ -24,11 +24,9 @@ import {Abs_L2DepositedToken} from "./Abs_L2DepositedToken.sol";
  * Runtime target: OVM
  */
 contract OVM_L2DepositedERC20 is Abs_L2DepositedToken, UniswapV2ERC20 {
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /**
      * @param _l2CrossDomainMessenger Cross-domain messenger used by this contract.
@@ -44,7 +42,10 @@ contract OVM_L2DepositedERC20 is Abs_L2DepositedToken, UniswapV2ERC20 {
     function _handleInitiateWithdrawal(
         address, // _to,
         uint256 _amount
-    ) internal override {
+    )
+        internal
+        override
+    {
         _burn(msg.sender, _amount);
     }
 

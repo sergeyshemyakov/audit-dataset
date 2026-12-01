@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 // Libraries
-
 import {MIPS64Arch as arch} from "src/cannon/libraries/MIPS64Arch.sol";
 import {MIPS64Memory} from "src/cannon/libraries/MIPS64Memory.sol";
 import {MIPS64State as st} from "src/cannon/libraries/MIPS64State.sol";
@@ -169,12 +168,7 @@ library MIPS64Instructions {
             // ALU
             // Note: swr outputs more than 8 bytes without the u64_mask
             ExecuteMipsInstructionParams memory params = ExecuteMipsInstructionParams({
-                insn: _args.insn,
-                opcode: _args.opcode,
-                fun: _args.fun,
-                rs: rs,
-                rt: rt,
-                mem: mem
+                insn: _args.insn, opcode: _args.opcode, fun: _args.fun, rs: rs, rt: rt, mem: mem
             });
             uint64 val = executeMipsInstruction(params) & U64_MASK;
 

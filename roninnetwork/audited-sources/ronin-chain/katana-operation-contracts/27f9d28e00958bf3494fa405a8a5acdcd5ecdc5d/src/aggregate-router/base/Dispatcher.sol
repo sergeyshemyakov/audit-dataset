@@ -7,9 +7,7 @@ import {PaymentsImmutables} from "../modules/PaymentsImmutables.sol";
 import {V2SwapRouter} from "../modules/katana/v2/V2SwapRouter.sol";
 import {BytesLib} from "../modules/katana/v3/BytesLib.sol";
 import {V3SwapRouter} from "../modules/katana/v3/V3SwapRouter.sol";
-
 import {LockAndMsgSender} from "./LockAndMsgSender.sol";
-
 import {IAllowanceTransfer} from "permit2/src/interfaces/IAllowanceTransfer.sol";
 import {ERC20} from "solmate/tokens/ERC20.sol";
 

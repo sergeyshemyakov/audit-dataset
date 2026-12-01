@@ -10,10 +10,10 @@ import {ZkEvmV2} from "./ZkEvmV2.sol";
  */
 contract ZkEvmV2Init is ZkEvmV2 {
     /*
-    * @notice Reinitializes zkEvm and underlying service dependencies.
-    * @param _initialStateRootHash The initial hash at migration used for proof verification.
-    * @param _initialL2BlockNumber The initial block number at migration.
-    **/
+     * @notice Reinitializes zkEvm and underlying service dependencies.
+     * @param _initialStateRootHash The initial hash at migration used for proof verification.
+     * @param _initialL2BlockNumber The initial block number at migration.
+     **/
     function initializeV2(uint256 _initialL2BlockNumber, bytes32 _initialStateRootHash) public reinitializer(3) {
         currentL2BlockNumber = _initialL2BlockNumber;
         stateRootHashes[_initialL2BlockNumber] = _initialStateRootHash;

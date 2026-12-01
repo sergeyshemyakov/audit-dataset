@@ -4,10 +4,8 @@ pragma solidity 0.8.28;
 
 import "../../../interfaces/IBasePolygonZkEVMGlobalExitRoot.sol";
 import "../../../interfaces/IBridgeMessageReceiver.sol";
-
 import "../../../lib/EmergencyManager.sol";
 import "../../../lib/GlobalExitRootLib.sol";
-
 import {IProxyAdmin} from "../../interfaces/IProxyAdmin.sol";
 import "../../lib/BytecodeStorer.sol";
 import "../../lib/DepositContractV2.sol";
@@ -18,7 +16,6 @@ import {
 } from "../../lib/TokenWrappedBridgeUpgradeable.sol";
 import "./IPolygonZkEVMBridgeV2V1010.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
-
 import {ERC1967Utils} from "@openzeppelin/contracts5/proxy/ERC1967/ERC1967Utils.sol";
 
 /**
@@ -833,14 +830,12 @@ contract PolygonZkEVMBridgeV2V1010 is DepositContractV2, EmergencyManager, IPoly
             require((uint256(indexRollup) << uint256(32)) + uint256(leafIndex) == globalIndex, InvalidGlobalIndex());
 
             // Verify merkle proof against rollup exit root
-            if (
-                !verifyMerkleProof(
+            if (!verifyMerkleProof(
                     calculateRoot(leafValue, smtProofLocalExitRoot, leafIndex),
                     smtProofRollupExitRoot,
                     indexRollup,
                     rollupExitRoot
-                )
-            ) {
+                )) {
                 revert InvalidSmtProof();
             }
         }
@@ -1034,9 +1029,8 @@ contract PolygonZkEVMBridgeV2V1010 is DepositContractV2, EmergencyManager, IPoly
             // the following transferFrom should be fail. This prevents DoS attacks from using a signature
             // before the smart contract call
             /* solhint-disable avoid-low-level-calls */
-            address(token).call(
-                abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s)
-            );
+            address(token)
+                .call(abi.encodeWithSelector(_PERMIT_SIGNATURE_DAI, holder, spender, nonce, expiry, allowed, v, r, s));
         }
     }
 
@@ -1149,6 +1143,7 @@ contract PolygonZkEVMBridgeV2V1010 is DepositContractV2, EmergencyManager, IPoly
      * @notice Returns the encoded token metadata
      * @param token Address of the token
      */
+
     function getTokenMetadata(address token) public view returns (bytes memory) {
         return abi.encode(_safeName(token), _safeSymbol(token), _safeDecimals(token));
     }

@@ -7,7 +7,6 @@ import {SafeCall} from "../libraries/SafeCall.sol";
 import {OptimismMintableERC20} from "../universal/OptimismMintableERC20.sol";
 import {Semver} from "../universal/Semver.sol";
 import {StandardBridge} from "../universal/StandardBridge.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 

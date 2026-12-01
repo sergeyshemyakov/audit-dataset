@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0
 pragma solidity 0.8.33;
-
 import {LineaRollupBase} from "./LineaRollupBase.sol";
-
 import {LocalShnarfProvider} from "./dataAvailability/LocalShnarfProvider.sol";
 import {ShnarfDataAcceptor} from "./dataAvailability/ShnarfDataAcceptor.sol";
 

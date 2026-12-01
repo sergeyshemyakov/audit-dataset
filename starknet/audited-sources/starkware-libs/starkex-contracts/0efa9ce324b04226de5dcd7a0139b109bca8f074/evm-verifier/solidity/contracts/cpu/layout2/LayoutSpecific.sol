@@ -3,7 +3,6 @@
 pragma solidity ^0.6.11;
 
 import "../../interfaces/IPeriodicColumn.sol";
-
 import "../CairoVerifierContract.sol";
 import "./CpuPublicInputOffsets.sol";
 import "./MemoryMap.sol";

@@ -6,7 +6,6 @@ pragma experimental ABIEncoderV2;
 /* Library Imports */
 import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
 import {Lib_AddressResolver} from "../../libraries/resolver/Lib_AddressResolver.sol";
-
 import {Lib_Math} from "../../libraries/utils/Lib_Math.sol";
 import {Lib_MerkleTree} from "../../libraries/utils/Lib_MerkleTree.sol";
 
@@ -31,11 +30,9 @@ import {OVM_ExecutionManager} from "../execution/OVM_ExecutionManager.sol";
  * Runtime target: EVM
  */
 contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_AddressResolver {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     // L2 tx gas-related
     uint256 public constant MIN_ROLLUP_TX_GAS = 100000;
@@ -49,20 +46,18 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
     uint256 internal constant TX_DATA_HEADER_SIZE = 3;
     uint256 internal constant BYTES_TILL_TX_DATA = 65;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
+
     uint256 public forceInclusionPeriodSeconds;
     uint256 public forceInclusionPeriodBlocks;
     uint256 public maxTransactionGasLimit;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(
         address _libAddressManager,
         uint256 _forceInclusionPeriodSeconds,
@@ -74,11 +69,9 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
         maxTransactionGasLimit = _maxTransactionGasLimit;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Accesses the batch storage container.
@@ -222,7 +215,11 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
      */
     function appendQueueBatch(
         uint256 // _numQueuedTransactions
-    ) public pure override {
+    )
+        public
+        pure
+        override
+    {
         // TEMPORARY: Disable `appendQueueBatch` for minnet
         revert("appendQueueBatch is currently disabled.");
 
@@ -425,11 +422,9 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Returns the BatchContext located at a particular index.
@@ -473,11 +468,15 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
         assembly {
             extraData := shr(40, extraData)
             totalElements := and(extraData, 0x000000000000000000000000000000000000000000000000000000FFFFFFFFFF)
-            nextQueueIndex :=
-                shr(40, and(extraData, 0x00000000000000000000000000000000000000000000FFFFFFFFFF0000000000))
+            nextQueueIndex := shr(
+                40,
+                and(extraData, 0x00000000000000000000000000000000000000000000FFFFFFFFFF0000000000)
+            )
             lastTimestamp := shr(80, and(extraData, 0x0000000000000000000000000000000000FFFFFFFFFF00000000000000000000))
-            lastBlockNumber :=
-                shr(120, and(extraData, 0x000000000000000000000000FFFFFFFFFF000000000000000000000000000000))
+            lastBlockNumber := shr(
+                120,
+                and(extraData, 0x000000000000000000000000FFFFFFFFFF000000000000000000000000000000)
+            )
         }
 
         return (totalElements, nextQueueIndex, lastTimestamp, lastBlockNumber);
@@ -516,11 +515,7 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
     function _getQueueLeafHash(uint256 _index) internal pure returns (bytes32) {
         return _hashTransactionChainElement(
             Lib_OVMCodec.TransactionChainElement({
-                isSequenced: false,
-                queueIndex: _index,
-                timestamp: 0,
-                blockNumber: 0,
-                txData: hex""
+                isSequenced: false, queueIndex: _index, timestamp: 0, blockNumber: 0, txData: hex""
             })
         );
     }
@@ -545,16 +540,18 @@ contract OVM_CanonicalTransactionChain is iOVM_CanonicalTransactionChain, Lib_Ad
         uint40 elementTimestamp;
         uint40 elementBlockNumber;
         assembly {
-            elementTimestamp :=
-                and(timestampAndBlockNumber, 0x000000000000000000000000000000000000000000000000000000FFFFFFFFFF)
-            elementBlockNumber :=
-                shr(40, and(timestampAndBlockNumber, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000))
+            elementTimestamp := and(
+                timestampAndBlockNumber,
+                0x000000000000000000000000000000000000000000000000000000FFFFFFFFFF
+            )
+            elementBlockNumber := shr(
+                40,
+                and(timestampAndBlockNumber, 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000)
+            )
         }
 
         return Lib_OVMCodec.QueueElement({
-            transactionHash: transactionHash,
-            timestamp: elementTimestamp,
-            blockNumber: elementBlockNumber
+            transactionHash: transactionHash, timestamp: elementTimestamp, blockNumber: elementBlockNumber
         });
     }
 

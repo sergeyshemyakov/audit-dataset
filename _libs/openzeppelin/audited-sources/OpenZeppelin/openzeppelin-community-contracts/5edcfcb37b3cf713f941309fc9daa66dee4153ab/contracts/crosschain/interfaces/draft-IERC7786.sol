@@ -12,9 +12,13 @@ interface IERC7786GatewaySource {
      * @dev Event emitted when a message is created. If `outboxId` is zero, no further processing is necessary. If
      * `outboxId` is not zero, then further (gateway specific, and non-standardized) action is required.
      */
-    event MessagePosted( // CAIP-10 account identifier (chain identifier + ":" + account address)
-        // CAIP-10 account identifier (chain identifier + ":" + account address)
-    bytes32 indexed outboxId, string sender, string receiver, bytes payload, bytes[] attributes);
+    event MessagePosted(
+        bytes32 indexed outboxId,
+        string sender, // CAIP-10 account identifier (chain identifier + ":" + account address)
+        string receiver, // CAIP-10 account identifier (chain identifier + ":" + account address)
+        bytes payload,
+        bytes[] attributes
+    );
 
     /// @dev This error is thrown when a message creation fails because of an unsupported attribute being specified.
     error UnsupportedAttribute(bytes4 selector);

@@ -4,12 +4,11 @@ pragma solidity ^0.6.12;
 import "../interfaces/ContractInitializer.sol";
 import "../interfaces/IFactRegistry.sol";
 import "../interfaces/ProxySupport.sol";
-
 import "../libraries/Common.sol";
 import "./StorageSlots.sol";
 
 /**
- * CallProxy is a 'call' based proxy.
+ *   CallProxy is a 'call' based proxy.
  *   It is a facade to a real implementation,
  *   only that unlike the Proxy pattern, it uses call and not delegatecall,
  *   so that the state is recorded on the called contract.
@@ -137,8 +136,12 @@ contract CallProxy is StorageSlots, ContractInitializer, ProxySupport {
 
             switch result
             // delegatecall returns 0 on error.
-            case 0 { revert(0, returndatasize()) }
-            default { return(0, returndatasize()) }
+            case 0 {
+                revert(0, returndatasize())
+            }
+            default {
+                return(0, returndatasize())
+            }
         }
     }
 }

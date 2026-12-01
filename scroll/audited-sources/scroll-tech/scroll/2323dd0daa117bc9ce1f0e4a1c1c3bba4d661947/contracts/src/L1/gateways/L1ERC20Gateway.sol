@@ -15,11 +15,9 @@ import {ScrollGatewayBase} from "../../libraries/gateway/ScrollGatewayBase.sol";
 abstract contract L1ERC20Gateway is ScrollGatewayBase, IL1ERC20Gateway {
     using SafeERC20 for IERC20;
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function depositERC20(address _token, uint256 _amount, uint256 _gasLimit) external payable override {
@@ -40,11 +38,9 @@ abstract contract L1ERC20Gateway is ScrollGatewayBase, IL1ERC20Gateway {
         _deposit(_token, _to, _amount, _data, _gasLimit);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to transfer ERC20 token to this contract.
     /// @param _token The address of token to transfer.

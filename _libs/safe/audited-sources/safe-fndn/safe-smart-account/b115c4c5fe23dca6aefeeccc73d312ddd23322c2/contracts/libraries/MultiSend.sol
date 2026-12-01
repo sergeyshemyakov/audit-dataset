@@ -35,9 +35,9 @@ contract MultiSend {
             let length := mload(transactions)
             let i := 0x20
             for {
-                // Pre block is not used in "while mode"
+            // Pre block is not used in "while mode"
             } lt(i, length) {
-                // Post block is not used in "while mode"
+            // Post block is not used in "while mode"
             } {
                 // First byte of the data is the operation.
                 // We shift by 248 bits (256 - 8 [operation byte]) right, since mload will always load 32 bytes (a word).
@@ -56,8 +56,12 @@ contract MultiSend {
                 let data := add(transactions, add(i, 0x55))
                 let success := 0
                 switch operation
-                case 0 { success := call(gas(), to, value, data, dataLength, 0, 0) }
-                case 1 { success := delegatecall(gas(), to, data, dataLength, 0, 0) }
+                case 0 {
+                    success := call(gas(), to, value, data, dataLength, 0, 0)
+                }
+                case 1 {
+                    success := delegatecall(gas(), to, data, dataLength, 0, 0)
+                }
                 if iszero(success) {
                     let ptr := mload(0x40)
                     returndatacopy(ptr, 0, returndatasize())

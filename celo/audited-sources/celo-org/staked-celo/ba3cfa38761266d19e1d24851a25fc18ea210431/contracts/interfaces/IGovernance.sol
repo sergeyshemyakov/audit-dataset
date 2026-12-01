@@ -6,10 +6,7 @@ interface IGovernance {
         external
         returns (bool);
 
-    function getProposal(uint256 proposalId)
-        external
-        view
-        returns (address, uint256, uint256, uint256, string memory);
+    function getProposal(uint256 proposalId) external view returns (address, uint256, uint256, uint256, string memory);
 
     function getReferendumStageDuration() external view returns (uint256);
 }

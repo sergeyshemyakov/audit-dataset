@@ -4,18 +4,13 @@
 pragma solidity ^0.8.20;
 
 import {Execution} from "../../interfaces/draft-IERC7579.sol";
-
 import {Address} from "../../utils/Address.sol";
 import {Packing} from "../../utils/Packing.sol";
 
 type Mode is bytes32;
-
 type CallType is bytes1;
-
 type ExecType is bytes1;
-
 type ModeSelector is bytes4;
-
 type ModePayload is bytes22;
 
 /**
@@ -110,9 +105,8 @@ library ERC7579Utils {
         returns (Mode mode)
     {
         return Mode.wrap(
-            CallType.unwrap(callType).pack_1_1(ExecType.unwrap(execType)).pack_2_4(bytes4(0)).pack_6_4(
-                ModeSelector.unwrap(selector)
-            ).pack_10_22(ModePayload.unwrap(payload))
+            CallType.unwrap(callType).pack_1_1(ExecType.unwrap(execType)).pack_2_4(bytes4(0))
+                .pack_6_4(ModeSelector.unwrap(selector)).pack_10_22(ModePayload.unwrap(payload))
         );
     }
 
@@ -177,11 +171,7 @@ library ERC7579Utils {
     /// @dev Decodes a batch of executions. See {encodeBatch}.
     ///
     /// NOTE: This function runs some checks and will throw a {ERC7579DecodingError} if the input is not properly formatted.
-    function decodeBatch(bytes calldata executionCalldata)
-        internal
-        pure
-        returns (Execution[] calldata executionBatch)
-    {
+    function decodeBatch(bytes calldata executionCalldata) internal pure returns (Execution[] calldata executionBatch) {
         unchecked {
             uint256 bufferLength = executionCalldata.length;
 

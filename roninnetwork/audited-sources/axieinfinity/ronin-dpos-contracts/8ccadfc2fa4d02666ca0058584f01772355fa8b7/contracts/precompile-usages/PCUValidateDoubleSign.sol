@@ -33,9 +33,13 @@ abstract contract PCUValidateDoubleSign is PrecompiledUsage {
 
         assembly {
             let _payloadStart := add(_payload, 0x20)
-            if iszero(staticcall(gas(), _smc, _payloadStart, _payloadLength, _output, 0x20)) { _success := 0 }
+            if iszero(staticcall(gas(), _smc, _payloadStart, _payloadLength, _output, 0x20)) {
+                _success := 0
+            }
 
-            if iszero(returndatasize()) { _success := 0 }
+            if iszero(returndatasize()) {
+                _success := 0
+            }
         }
 
         if (!_success) {

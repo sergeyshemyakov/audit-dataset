@@ -3,7 +3,6 @@
 pragma solidity ^0.8.24;
 
 import {Bytes} from "./Bytes.sol";
-
 import {CAIP2} from "./CAIP2.sol";
 import {Strings} from "./Strings.sol";
 

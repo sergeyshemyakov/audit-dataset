@@ -2,20 +2,16 @@
 pragma solidity 0.8.15;
 
 import {Constants} from "../libraries/Constants.sol";
-
 import {Hashing} from "../libraries/Hashing.sol";
 import {SafeCall} from "../libraries/SafeCall.sol";
 import {Types} from "../libraries/Types.sol";
 import {SecureMerkleTrie} from "../libraries/trie/SecureMerkleTrie.sol";
-
 import {Semver} from "../universal/Semver.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
 import {L2OutputOracle} from "./L2OutputOracle.sol";
-
 import {ResourceMetering} from "./ResourceMetering.sol";
 import {SystemConfig} from "./SystemConfig.sol";
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Address} from "@openzeppelin/contracts/utils/Address.sol";
@@ -206,7 +202,6 @@ contract OptimismPortal is Initializable, ResourceMetering, Semver {
      *         calling code within their constructors, but also doesn't really matter since we're
      *         just trying to prevent users accidentally depositing with smart contract wallets.
      */
-
     modifier onlyEOA() {
         require(!Address.isContract(msg.sender), "StandardBridge: function can only be called from an EOA");
         require(msg.sender == tx.origin, "StandardBridge: msg sender must equal to tx origin");
@@ -311,9 +306,7 @@ contract OptimismPortal is Initializable, ResourceMetering, Semver {
         // `l2BlockNumber` in the `provenWithdrawals` mapping. A `withdrawalHash` can only be
         // proven once unless it is submitted again with a different outputRoot.
         provenWithdrawals[withdrawalHash] = ProvenWithdrawal({
-            outputRoot: outputRoot,
-            timestamp: uint128(block.timestamp),
-            l2OutputIndex: uint128(_l2OutputIndex)
+            outputRoot: outputRoot, timestamp: uint128(block.timestamp), l2OutputIndex: uint128(_l2OutputIndex)
         });
 
         // Emit a `WithdrawalProven` event.

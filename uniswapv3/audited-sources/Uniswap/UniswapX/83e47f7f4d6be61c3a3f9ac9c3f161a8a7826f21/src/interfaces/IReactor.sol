@@ -15,7 +15,5 @@ interface IReactor {
     /// @param orders The order definitions and valid signatures to execute
     /// @param fillContract The contract which will fill the order
     /// @param fillData The fillData to pass to the fillContract callback
-    function executeBatch(SignedOrder[] calldata orders, address fillContract, bytes calldata fillData)
-        external
-        payable;
+    function executeBatch(SignedOrder[] calldata orders, address fillContract, bytes calldata fillData) external payable;
 }

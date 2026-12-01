@@ -19,7 +19,6 @@
 pragma solidity ^0.6.11;
 
 import "@openzeppelin/contracts/proxy/Proxy.sol";
-
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import "@openzeppelin/contracts/utils/Address.sol";
 import "@openzeppelin/contracts/utils/Pausable.sol";
@@ -184,6 +183,7 @@ contract Rollup is Proxy, RollupBase {
      * This contract uses a dispatch pattern from EIP-2535: Diamonds
      * together with Open Zeppelin's proxy
      */
+
     function getFacets() external view returns (address, address) {
         return (getAdminFacet(), getUserFacet());
     }

@@ -296,14 +296,14 @@ contract Miner is Ownable, EnsResolve {
     // ------VIEW-------
 
     /**
-     * @dev Whether the root is present in the root history
+     *   @dev Whether the root is present in the root history
      */
     function isKnownAccountRoot(bytes32 _root, uint256 index) public view returns (bool) {
         return _root != 0 && accountRoots[index % ACCOUNT_ROOT_HISTORY_SIZE] == _root;
     }
 
     /**
-     * @dev Returns the last root
+     *   @dev Returns the last root
      */
     function getLastAccountRoot() public view returns (bytes32) {
         return accountRoots[accountCount % ACCOUNT_ROOT_HISTORY_SIZE];

@@ -1,5 +1,4 @@
 pragma solidity ^0.5.3;
-
 import "./IProxyCreationCallback.sol";
 import "./Proxy.sol";
 
@@ -13,8 +12,10 @@ contract ProxyFactory {
     /// @param data Payload for message call sent to new proxy contract.
     function createProxy(address masterCopy, bytes memory data) public returns (Proxy proxy) {
         proxy = new Proxy(masterCopy);
-        if (data.length > 0) {
+        if (
+            data.length > 0
             // solium-disable-next-line security/no-inline-assembly
+        ) {
             assembly {
                 if eq(call(gas, proxy, 0, add(data, 0x20), mload(data), 0, 0), 0) { revert(0, 0) }
             }
@@ -60,8 +61,10 @@ contract ProxyFactory {
         returns (Proxy proxy)
     {
         proxy = deployProxyWithNonce(_mastercopy, initializer, saltNonce);
-        if (initializer.length > 0) {
+        if (
+            initializer.length > 0
             // solium-disable-next-line security/no-inline-assembly
+        ) {
             assembly {
                 if eq(call(gas, proxy, 0, add(initializer, 0x20), mload(initializer), 0, 0), 0) { revert(0, 0) }
             }

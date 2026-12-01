@@ -8,7 +8,6 @@ import "../libraries/DelegateCallAware.sol";
 import "../precompiles/ArbOwnerPublic.sol";
 import "../precompiles/ArbWasm.sol";
 import "../precompiles/ArbWasmCache.sol";
-
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import "solady/src/utils/MinHeapLib.sol";
 
@@ -166,9 +165,11 @@ contract CacheManager is Initializable, DelegateCallAware {
 
     /// @notice Sends all revenue to the network fee account.
     function sweepFunds() external {
-        (bool success, bytes memory data) =
-        // solhint-disable-next-line avoid-low-level-calls
-         ARB_OWNER_PUBLIC.getNetworkFeeAccount().call{value: address(this).balance}("");
+        (
+            bool success,
+            bytes memory data
+            // solhint-disable-next-line avoid-low-level-calls
+        ) = ARB_OWNER_PUBLIC.getNetworkFeeAccount().call{value: address(this).balance}("");
         if (!success) {
             assembly {
                 revert(add(data, 32), mload(data))

@@ -5,12 +5,12 @@ import {IPlonkVerifier} from "./interfaces/l1/IPlonkVerifier.sol";
 import {IZkEvmV2} from "./interfaces/l1/IZkEvmV2.sol";
 import {L1MessageServiceV1} from "./messageService/l1/v1/L1MessageServiceV1.sol";
 import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol";
+
 /**
  * @title Contract to manage cross-chain L1 rollup proving.
  * @author ConsenSys Software Inc.
  * @custom:security-contact security-report@linea.build
  */
-
 abstract contract ZkEvmV2 is AccessControlUpgradeable, L1MessageServiceV1, IZkEvmV2 {
     uint256 internal constant MODULO_R = 21888242871839275222246405745257275088548364400416034343698204186575808495617;
     bytes32 public constant OPERATOR_ROLE = keccak256("OPERATOR_ROLE");

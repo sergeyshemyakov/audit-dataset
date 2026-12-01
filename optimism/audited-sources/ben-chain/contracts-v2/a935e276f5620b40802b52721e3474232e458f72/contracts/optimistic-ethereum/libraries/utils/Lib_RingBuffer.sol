@@ -4,11 +4,10 @@ pragma solidity >0.5.0 <0.8.0;
 library Lib_RingBuffer {
     using Lib_RingBuffer for RingBuffer;
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct Buffer {
         uint256 length;
         mapping(uint256 => bytes32) buf;
@@ -26,24 +25,22 @@ library Lib_RingBuffer {
         // contextA
         uint40 globalIndex;
         bytes27 extraData;
+
         // contextB
         uint64 currBufferIndex;
         uint40 prevResetIndex;
         uint40 currResetIndex;
     }
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
+
     uint256 constant MIN_CAPACITY = 16;
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Pushes a single element to the buffer.
@@ -258,8 +255,10 @@ library Lib_RingBuffer {
         assembly {
             currBufferIndex := and(contextB, 0x000000000000000000000000000000000000000000000000FFFFFFFFFFFFFFFF)
             prevResetIndex := shr(64, and(contextB, 0x00000000000000000000000000000000000000FFFFFFFFFF0000000000000000))
-            currResetIndex :=
-                shr(104, and(contextB, 0x0000000000000000000000000000FFFFFFFFFF00000000000000000000000000))
+            currResetIndex := shr(
+                104,
+                and(contextB, 0x0000000000000000000000000000FFFFFFFFFF00000000000000000000000000)
+            )
         }
 
         return RingBufferContext({

@@ -4,7 +4,7 @@ import "./ProxyGovernance.sol";
 import "./ProxyStorage.sol";
 
 /**
- * The Proxy contract implements delegation of calls to other contracts (`implementations`), with
+ *   The Proxy contract implements delegation of calls to other contracts (`implementations`), with
  *   proper forwarding of return values and revert reasons. This pattern allows retaining the contract
  *   storage while replacing implementation code.
  *
@@ -87,7 +87,12 @@ contract Proxy is ProxyStorage, ProxyGovernance {
       This method blocks delegation to initialize().
       Only upgradeTo should be able to delegate call to initialize().
     */
-    function initialize(bytes calldata /*data*/ ) external pure {
+    function initialize(
+        bytes calldata /*data*/
+    )
+        external
+        pure
+    {
         revert("CANNOT_CALL_INITIALIZE");
     }
 
@@ -109,30 +114,19 @@ contract Proxy is ProxyStorage, ProxyGovernance {
       Contract's default function. Delegates execution to the implementation contract.
       It returns back to the external caller whatever the implementation delegated code returns.
     */
-    function() external payable {
-        address _implementation = implementation();
-        require(_implementation != ZERO_ADDRESS, "MISSING_IMPLEMENTATION");
+    function() external payable;
 
-        // solium-disable-next-line security/no-inline-assembly
-        assembly {
-            // Copy msg.data. We take full control of memory in this inline assembly
-            // block because it will not return to Solidity code. We overwrite the
-            // Solidity scratch pad at memory position 0.
-            calldatacopy(0, 0, calldatasize)
+    // solium-disable-next-line security/no-inline-assembly
+    // Copy msg.data. We take full control of memory in this inline assembly
+    // block because it will not return to Solidity code. We overwrite the
+    // Solidity scratch pad at memory position 0.
 
-            // Call the implementation.
-            // out and outsize are 0 for now, as we don't know the out size yet.
-            let result := delegatecall(gas, _implementation, 0, calldatasize, 0, 0)
+    // Call the implementation.
+    // out and outsize are 0 for now, as we don't know the out size yet.
 
-            // Copy the returned data.
-            returndatacopy(0, 0, returndatasize)
+    // Copy the returned data.
 
-            switch result
-            // delegatecall returns 0 on error.
-            case 0 { revert(0, returndatasize) }
-            default { return(0, returndatasize) }
-        }
-    }
+    // delegatecall returns 0 on error.
 
     /*
       Returns the address of the current implementation.

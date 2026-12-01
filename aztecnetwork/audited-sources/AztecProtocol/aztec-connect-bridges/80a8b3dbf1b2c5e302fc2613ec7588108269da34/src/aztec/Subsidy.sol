@@ -123,11 +123,7 @@ contract Subsidy is ISubsidy {
         override(ISubsidy)
     {
         subsidies[msg.sender][_criteria] = Subsidy({
-            available: 0,
-            gasUsage: _gasUsage,
-            minGasPerMinute: _minGasPerMinute,
-            gasPerMinute: 0,
-            lastUpdated: 0
+            available: 0, gasUsage: _gasUsage, minGasPerMinute: _minGasPerMinute, gasPerMinute: 0, lastUpdated: 0
         });
     }
 

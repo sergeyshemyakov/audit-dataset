@@ -10,10 +10,8 @@ import "../challenge/IChallengeManager.sol";
 import "../state/GlobalState.sol";
 
 import "../bridge/IBridge.sol";
-
 import "../bridge/IInboxBase.sol";
 import "../bridge/IOutbox.sol";
-
 import "./IRollupEventInbox.sol";
 import "./Node.sol";
 

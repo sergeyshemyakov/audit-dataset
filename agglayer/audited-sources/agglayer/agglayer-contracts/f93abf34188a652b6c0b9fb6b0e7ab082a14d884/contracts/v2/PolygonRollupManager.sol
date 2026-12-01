@@ -3,21 +3,17 @@
 pragma solidity 0.8.28;
 
 import "../interfaces/IPolygonZkEVMBridge.sol";
-
 import "../interfaces/IVerifierRollup.sol";
 import "../lib/EmergencyManager.sol";
 import "./interfaces/IPolygonRollupBase.sol";
 import "./interfaces/IPolygonZkEVMGlobalExitRootV2.sol";
-
 import "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol";
 // @dev For ReentrancyGuardTransient there is no difference between upgradable and not upgradable contracts
-
 import "./interfaces/IAggLayerGateway.sol";
 import "./interfaces/IAggchainBase.sol";
 import "./interfaces/IPolygonPessimisticConsensus.sol";
 import "./interfaces/IPolygonRollupManager.sol";
 import "./interfaces/ISP1Verifier.sol";
-
 import "./lib/Hashes.sol";
 import "./lib/LegacyZKEVMStateVariables.sol";
 import "./lib/PolygonAccessControlUpgradeable.sol";
@@ -632,9 +628,8 @@ contract PolygonRollupManager is
             emit CreateNewRollup(rollupID, rollupTypeID, rollupAddress, chainID, gasTokenAddress);
 
             // Initialize new rollup
-            IPolygonRollupBase(rollupAddress).initialize(
-                admin, sequencer, rollupID, gasTokenAddress, sequencerURL, networkName
-            );
+            IPolygonRollupBase(rollupAddress)
+                .initialize(admin, sequencer, rollupID, gasTokenAddress, sequencerURL, networkName);
         }
     }
 

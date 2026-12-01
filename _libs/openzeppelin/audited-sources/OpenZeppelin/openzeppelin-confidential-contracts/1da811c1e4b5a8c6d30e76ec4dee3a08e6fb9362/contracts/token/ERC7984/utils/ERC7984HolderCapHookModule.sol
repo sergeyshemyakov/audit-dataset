@@ -93,11 +93,7 @@ contract ERC7984HolderCapHookModule is ERC7984HookModule {
     }
 
     /// @inheritdoc ERC7984HookModule
-    function _postTransfer(address token, address from, address to, euint64 encryptedAmount)
-        internal
-        virtual
-        override
-    {
+    function _postTransfer(address token, address from, address to, euint64 encryptedAmount) internal virtual override {
         super._postTransfer(token, from, to, encryptedAmount);
 
         if (from == to) {

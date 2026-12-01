@@ -14,7 +14,7 @@ uint256 constant MAX_MESSAGES_TO_PROCESS_PER_TICK = 5;
 uint256 constant UPDATE_TOTAL_SUPPLY_SELECTOR = 0x3f52d976f20d8cb65b362a5df632b87dd69039597d692d7a0c65443f0e5363;
 
 /**
- * The RewardSupplier supplies funds to designated Starknet L2 contracts.
+ *   The RewardSupplier supplies funds to designated Starknet L2 contracts.
  *
  *   Upon triggering using the tick() function.
  *   It collects pending funding requests from its L2 counterpart,
@@ -22,7 +22,6 @@ uint256 constant UPDATE_TOTAL_SUPPLY_SELECTOR = 0x3f52d976f20d8cb65b362a5df632b8
  */
 contract RewardSupplier is RewardSupplierStorage, Identity, ProxySupportImpl {
     using Addresses for address;
-
     event ConsumedL2MintRequests(uint256 messagesConsumed, uint256 amountMinted);
 
     function identify() external pure override returns (string memory) {

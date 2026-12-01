@@ -29,8 +29,10 @@ contract VoteWeigherBase is VoteWeigherBaseStorage, DSTest {
         IInvestmentManager _investmentManager,
         uint8 _NUMBER_OF_QUORUMS,
         uint256[] memory _quorumBips
-    ) VoteWeigherBaseStorage(_repository, _delegation, _investmentManager, _NUMBER_OF_QUORUMS, _quorumBips) 
-    // solhint-disable-next-line no-empty-blocks
+    )
+        VoteWeigherBaseStorage(_repository, _delegation, _investmentManager, _NUMBER_OF_QUORUMS, _quorumBips)
+        // solhint-disable-next-line no-empty-blocks
+
     {}
 
     /**
@@ -55,10 +57,8 @@ contract VoteWeigherBase is VoteWeigherBaseStorage, DSTest {
                 // add the weight from the shares for this strategy to the total weight
                 if (sharesAmount > 0) {
                     weight += uint96(
-                        (
-                            (strategyAndMultiplier.strategy).sharesToUnderlying(sharesAmount)
-                                * strategyAndMultiplier.multiplier
-                        ) / WEIGHTING_DIVISOR
+                        ((strategyAndMultiplier.strategy).sharesToUnderlying(sharesAmount)
+                                * strategyAndMultiplier.multiplier) / WEIGHTING_DIVISOR
                     );
                 }
 
@@ -105,8 +105,9 @@ contract VoteWeigherBase is VoteWeigherBaseStorage, DSTest {
             );
 
             // remove strategy and its associated multiplier
-            strategiesConsideredAndMultipliers[quorumNumber][indicesToRemove[i]] = strategiesConsideredAndMultipliers[quorumNumber][strategiesConsideredAndMultipliers[quorumNumber]
-                .length - 1];
+            strategiesConsideredAndMultipliers[quorumNumber][indicesToRemove[i]] = strategiesConsideredAndMultipliers[
+                quorumNumber
+            ][strategiesConsideredAndMultipliers[quorumNumber].length - 1];
             strategiesConsideredAndMultipliers[quorumNumber].pop();
             emit StrategyRemovedFromQuorum(quorumNumber, _strategiesToRemove[i]);
 

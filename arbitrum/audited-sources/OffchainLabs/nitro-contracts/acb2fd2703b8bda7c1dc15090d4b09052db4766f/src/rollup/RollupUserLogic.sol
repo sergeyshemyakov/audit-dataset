@@ -8,7 +8,6 @@ import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 
 import "../libraries/UUPSNotUpgradeable.sol";
 import {IRollupUser} from "./IRollupLogic.sol";
-
 import "./IRollupLogic.sol";
 import "./RollupCore.sol";
 

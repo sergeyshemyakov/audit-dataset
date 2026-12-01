@@ -2,7 +2,6 @@
 pragma solidity ^0.8.33;
 
 import {L1MessageService} from "../messaging/l1/L1MessageService.sol";
-
 import {PermissionsManager} from "../security/access/PermissionsManager.sol";
 import {IPlonkVerifier} from "../verifiers/interfaces/IPlonkVerifier.sol";
 import {ZkEvmV2} from "./ZkEvmV2.sol";
@@ -11,12 +10,12 @@ import {ILineaRollupBase} from "./interfaces/ILineaRollupBase.sol";
 import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol";
 
 import {EfficientLeftRightKeccak} from "../libraries/EfficientLeftRightKeccak.sol";
+
 /**
  * @title Contract to manage cross-chain messaging on L1, L2 data submission, and rollup proof verification.
  * @author ConsenSys Software Inc.
  * @custom:security-contact security-report@linea.build
  */
-
 abstract contract LineaRollupBase is
     AccessControlUpgradeable,
     ZkEvmV2,
@@ -298,10 +297,10 @@ abstract contract LineaRollupBase is
 
         if (
             _computeLastFinalizedState(
-                _finalizationData.lastFinalizedL1RollingHashMessageNumber,
-                _finalizationData.lastFinalizedL1RollingHash,
-                _finalizationData.lastFinalizedTimestamp
-            ) != currentFinalizedState
+                    _finalizationData.lastFinalizedL1RollingHashMessageNumber,
+                    _finalizationData.lastFinalizedL1RollingHash,
+                    _finalizationData.lastFinalizedTimestamp
+                ) != currentFinalizedState
         ) {
             revert FinalizationStateIncorrect(
                 _computeLastFinalizedState(

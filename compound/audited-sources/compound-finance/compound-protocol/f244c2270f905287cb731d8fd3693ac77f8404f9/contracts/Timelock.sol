@@ -32,7 +32,7 @@ contract Timelock {
         delay = delay_;
     }
 
-    function() external payable {}
+    function() external payable;
 
     function setDelay(uint256 delay_) public {
         require(msg.sender == address(this), "Timelock::setDelay: Call must come from Timelock.");

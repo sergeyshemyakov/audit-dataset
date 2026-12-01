@@ -3,6 +3,7 @@ pragma solidity 0.8.15;
 
 import {Predeploys} from "../libraries/Predeploys.sol";
 import {OptimismMintableERC20} from "../universal/OptimismMintableERC20.sol";
+
 /**
  * @custom:legacy
  * @custom:proxied
@@ -13,7 +14,6 @@ import {OptimismMintableERC20} from "../universal/OptimismMintableERC20.sol";
  *         the Bedrock upgrade. Functions within this contract that mutate state were already
  *         disabled as part of the EVM equivalence upgrade.
  */
-
 contract LegacyERC20MNT is OptimismMintableERC20 {
     /**
      * @notice Initializes the contract as an Optimism Mintable ERC20.

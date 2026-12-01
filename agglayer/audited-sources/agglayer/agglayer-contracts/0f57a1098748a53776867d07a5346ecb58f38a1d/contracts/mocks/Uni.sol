@@ -1,10 +1,11 @@
 /**
- * Submitted for verification at Etherscan.io on 2020-09-16
+ *Submitted for verification at Etherscan.io on 2020-09-16
  */
 
 /**
- * Submitted for verification at Etherscan.io on 2020-09-15
+ *Submitted for verification at Etherscan.io on 2020-09-15
  */
+
 pragma solidity ^0.5.16;
 pragma experimental ABIEncoderV2;
 

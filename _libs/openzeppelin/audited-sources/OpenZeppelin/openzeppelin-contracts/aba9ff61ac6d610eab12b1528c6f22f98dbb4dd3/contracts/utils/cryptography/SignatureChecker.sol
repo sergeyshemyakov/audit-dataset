@@ -42,9 +42,8 @@ library SignatureChecker {
     {
         (bool success, bytes memory result) =
             signer.staticcall(abi.encodeCall(IERC1271.isValidSignature, (hash, signature)));
-        return (
-            success && result.length >= 32
-                && abi.decode(result, (bytes32)) == bytes32(IERC1271.isValidSignature.selector)
-        );
+        return
+            (success && result.length >= 32
+                    && abi.decode(result, (bytes32)) == bytes32(IERC1271.isValidSignature.selector));
     }
 }

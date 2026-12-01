@@ -226,19 +226,19 @@ contract ERC2771Forwarder is EIP712, Nonces {
         returns (bool isValid, address signer)
     {
         (address recovered, ECDSA.RecoverError err,) = _hashTypedDataV4(
-            keccak256(
-                abi.encode(
-                    FORWARD_REQUEST_TYPEHASH,
-                    request.from,
-                    request.to,
-                    request.value,
-                    request.gas,
-                    nonces(request.from),
-                    request.deadline,
-                    keccak256(request.data)
+                keccak256(
+                    abi.encode(
+                        FORWARD_REQUEST_TYPEHASH,
+                        request.from,
+                        request.to,
+                        request.value,
+                        request.gas,
+                        nonces(request.from),
+                        request.deadline,
+                        keccak256(request.data)
+                    )
                 )
-            )
-        ).tryRecoverCalldata(request.signature);
+            ).tryRecoverCalldata(request.signature);
 
         return (err == ECDSA.RecoverError.NoError, recovered);
     }

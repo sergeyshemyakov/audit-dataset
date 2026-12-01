@@ -9,11 +9,10 @@ import {Lib_OVMCodec} from "../../libraries/codec/Lib_OVMCodec.sol";
  * @title iOVM_StateCommitmentChain
  */
 interface iOVM_StateCommitmentChain {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event StateBatchAppended(
         uint256 indexed _batchIndex,
         bytes32 _batchRoot,
@@ -24,11 +23,9 @@ interface iOVM_StateCommitmentChain {
 
     event StateBatchDeleted(uint256 indexed _batchIndex, bytes32 _batchRoot);
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Retrieves the total number of elements submitted.

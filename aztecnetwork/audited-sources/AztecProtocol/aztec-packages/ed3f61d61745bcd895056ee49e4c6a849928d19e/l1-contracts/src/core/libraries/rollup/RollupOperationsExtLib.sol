@@ -4,19 +4,19 @@
 pragma solidity >=0.8.27;
 
 import {EpochProofLib} from "./EpochProofLib.sol";
-
 import {
-    CommitteeAttestations, ProposeArgs, ProposeLib, ValidateHeaderArgs, ValidatorSelectionLib
+    CommitteeAttestations,
+    ProposeArgs,
+    ProposeLib,
+    ValidateHeaderArgs,
+    ValidatorSelectionLib
 } from "./ProposeLib.sol";
 import {BlobLib} from "@aztec-blob-lib/BlobLib.sol";
 import {PublicInputArgs, SubmitEpochRootProofArgs} from "@aztec/core/interfaces/IRollup.sol";
 import {Errors} from "@aztec/core/libraries/Errors.sol";
-
 import {Epoch, Slot, TimeLib, Timestamp} from "@aztec/core/libraries/TimeLib.sol";
-
 import {AttestationLib} from "@aztec/core/libraries/rollup/AttestationLib.sol";
 import {STFLib} from "@aztec/core/libraries/rollup/STFLib.sol";
-
 import {Signature} from "@aztec/shared/libraries/SignatureLib.sol";
 
 /**

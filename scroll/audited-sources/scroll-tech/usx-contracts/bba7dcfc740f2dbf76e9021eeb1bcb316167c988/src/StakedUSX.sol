@@ -321,8 +321,8 @@ contract StakedUSX is ERC4626Upgradeable, UUPSUpgradeable, ReentrancyGuardUpgrad
     /// @param amount The amount of rewards to transfer.
     function notifyRewards(uint256 amount) external nonReentrant onlyTreasury {
         if (amount == 0) {
-            return;
-        } // do nothing when no rewards are transferred
+            return; // do nothing when no rewards are transferred
+        }
         SUSXStorage storage $ = _getStorage();
 
         // update rewards
@@ -336,11 +336,7 @@ contract StakedUSX is ERC4626Upgradeable, UUPSUpgradeable, ReentrancyGuardUpgrad
     /*=========================== Internal Functions =========================*/
 
     /// @dev Override default ERC4626 to check if deposits are frozen
-    function _deposit(address caller, address receiver, uint256 assets, uint256 shares)
-        internal
-        override
-        nonReentrant
-    {
+    function _deposit(address caller, address receiver, uint256 assets, uint256 shares) internal override nonReentrant {
         if (assets == 0 || shares == 0) {
             revert ZeroAmount();
         }

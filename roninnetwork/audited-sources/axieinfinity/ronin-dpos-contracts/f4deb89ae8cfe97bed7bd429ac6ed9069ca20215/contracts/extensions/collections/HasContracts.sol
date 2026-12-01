@@ -2,7 +2,6 @@
 pragma solidity ^0.8.0;
 
 import "../../interfaces/collections/IHasContracts.sol";
-
 import {ErrUnexpectedInternalCall} from "../../utils/CommonErrors.sol";
 import {IdentityGuard} from "../../utils/IdentityGuard.sol";
 import {HasProxyAdmin} from "./HasProxyAdmin.sol";

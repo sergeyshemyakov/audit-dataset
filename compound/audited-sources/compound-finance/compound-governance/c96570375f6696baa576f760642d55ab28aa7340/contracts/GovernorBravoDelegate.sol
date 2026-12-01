@@ -182,7 +182,8 @@ contract GovernorBravoDelegate is GovernorBravoDelegateStorageV2, GovernorBravoE
             "GovernorBravo::proposeInternal: proposer votes below proposal threshold"
         );
         require(
-            targets.length == values.length && targets.length == signatures.length && targets.length == calldatas.length,
+            targets.length == values.length && targets.length == signatures.length
+                && targets.length == calldatas.length,
             "GovernorBravo::proposeInternal: proposal function information arity mismatch"
         );
         require(targets.length != 0, "GovernorBravo::proposeInternal: must provide actions");

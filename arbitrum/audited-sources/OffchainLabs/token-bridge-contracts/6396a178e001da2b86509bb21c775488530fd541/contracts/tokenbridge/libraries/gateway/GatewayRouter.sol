@@ -19,7 +19,6 @@
 pragma solidity ^0.8.0;
 
 import "../ProxyUtil.sol";
-
 import "./GatewayMessageHandler.sol";
 import "./IGatewayRouter.sol";
 import "./TokenGateway.sol";
@@ -59,7 +58,12 @@ abstract contract GatewayRouter is TokenGateway, IGatewayRouter {
         address, /* _to */
         uint256, /* _amount */
         bytes calldata /* _data */
-    ) external payable virtual override {
+    )
+        external
+        payable
+        virtual
+        override
+    {
         revert("ONLY_OUTBOUND_ROUTER");
     }
 

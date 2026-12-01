@@ -44,14 +44,15 @@ contract DutchLimitOrderReactor is BaseReactor {
 
     /// @inheritdoc BaseReactor
     function transferInputTokens(ResolvedOrder memory order, address to) internal override {
-        ISignatureTransfer(permit2).permitWitnessTransferFrom(
-            order.toPermit(),
-            order.transferDetails(to),
-            order.info.offerer,
-            order.hash,
-            DutchLimitOrderLib.PERMIT2_ORDER_TYPE,
-            order.sig
-        );
+        ISignatureTransfer(permit2)
+            .permitWitnessTransferFrom(
+                order.toPermit(),
+                order.transferDetails(to),
+                order.info.offerer,
+                order.hash,
+                DutchLimitOrderLib.PERMIT2_ORDER_TYPE,
+                order.sig
+            );
     }
 
     /// @notice validate the dutch order fields

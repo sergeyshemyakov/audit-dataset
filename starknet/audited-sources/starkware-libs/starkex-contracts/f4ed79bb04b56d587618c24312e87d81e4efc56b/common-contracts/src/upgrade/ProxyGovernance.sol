@@ -5,7 +5,7 @@ import "../components/Governance.sol";
 import "../components/GovernanceStorage.sol";
 
 /**
- * The Proxy contract is governed by one or more Governors of which the initial one is the
+ *   The Proxy contract is governed by one or more Governors of which the initial one is the
  *   deployer of the contract.
  *
  *   A governor has the sole authority to perform the following operations:

@@ -84,9 +84,7 @@ interface IERC7984 is IERC165 {
      * @dev Similar to {confidentialTransferFrom-address-address-externalEuint64-bytes} but without an input proof.
      * The caller *must* be already allowed by ACL for the given `amount`.
      */
-    function confidentialTransferFrom(address from, address to, euint64 amount)
-        external
-        returns (euint64 transferred);
+    function confidentialTransferFrom(address from, address to, euint64 amount) external returns (euint64 transferred);
 
     /**
      * @dev Similar to {confidentialTransfer-address-externalEuint64-bytes} but with a callback to `to` after

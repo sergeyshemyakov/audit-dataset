@@ -21,6 +21,7 @@ import "./Storage.sol";
  *
  * @author  gnosisguild
  */
+
 abstract contract Membership is RolesStorage {
     uint256 private constant _MEMBERSHIP_NOOP = type(uint256).max;
     uint256 private constant _MEMBERSHIP_REVOKE = 0;

@@ -5,7 +5,6 @@ pragma solidity 0.8.15;
 import {OPContractsManagerUtilsCaller} from "src/L1/opcm/OPContractsManagerUtilsCaller.sol";
 
 // Libraries
-
 import {GameTypes} from "src/dispute/lib/Types.sol";
 import {Constants} from "src/libraries/Constants.sol";
 import {DevFeatures} from "src/libraries/DevFeatures.sol";
@@ -13,12 +12,10 @@ import {Features} from "src/libraries/Features.sol";
 import {SemverComp} from "src/libraries/SemverComp.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IOptimismPortal2 as IOptimismPortal} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IOPContractsManagerContainer} from "interfaces/L1/opcm/IOPContractsManagerContainer.sol";
 import {IOPContractsManagerUtils} from "interfaces/L1/opcm/IOPContractsManagerUtils.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
@@ -165,12 +162,10 @@ contract OPContractsManagerMigrator is OPContractsManagerUtilsCaller {
         // provided in ascending order.
         _validateChainSystemConfigs(_input.chainSystemConfigs);
 
-        if (
-            SemverComp.lt(
+        if (SemverComp.lt(
                 _input.chainSystemConfigs[0].superchainConfig().version(),
                 ISuperchainConfig(contractsContainer().implementations().superchainConfigImpl).version()
-            )
-        ) {
+            )) {
             revert OPContractsManagerMigrator_SuperchainConfigNeedsUpgrade();
         }
 
@@ -192,16 +187,13 @@ contract OPContractsManagerMigrator is OPContractsManagerUtilsCaller {
         IOPContractsManagerUtils.ExtraInstruction[] memory extraInstructions =
             new IOPContractsManagerUtils.ExtraInstruction[](3);
         extraInstructions[0] = IOPContractsManagerUtils.ExtraInstruction({
-            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY,
-            data: bytes("ETHLockbox")
+            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY, data: bytes("ETHLockbox")
         });
         extraInstructions[1] = IOPContractsManagerUtils.ExtraInstruction({
-            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY,
-            data: bytes("DisputeGameFactory")
+            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY, data: bytes("DisputeGameFactory")
         });
         extraInstructions[2] = IOPContractsManagerUtils.ExtraInstruction({
-            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY,
-            data: bytes("AnchorStateRegistry")
+            key: Constants.PERMITTED_PROXY_DEPLOYMENT_KEY, data: bytes("AnchorStateRegistry")
         });
 
         // Deploy the new ETHLockbox.

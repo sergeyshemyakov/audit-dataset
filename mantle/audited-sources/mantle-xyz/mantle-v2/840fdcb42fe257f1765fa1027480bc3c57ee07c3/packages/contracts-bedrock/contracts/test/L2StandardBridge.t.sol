@@ -9,7 +9,6 @@ import {L2ToL1MessagePasser} from "../L2/L2ToL1MessagePasser.sol";
 import {Predeploys} from "../libraries/Predeploys.sol";
 import {CrossDomainMessenger} from "../universal/CrossDomainMessenger.sol";
 import {OptimismMintableERC20} from "../universal/OptimismMintableERC20.sol";
-
 import {StandardBridge} from "../universal/StandardBridge.sol";
 import {Bridge_Initializer} from "./CommonTest.t.sol";
 import {StdStorage, stdStorage} from "forge-std/Test.sol";
@@ -17,7 +16,6 @@ import {console} from "forge-std/console.sol";
 
 import {Hashing} from "../libraries/Hashing.sol";
 import {Types} from "../libraries/Types.sol";
-
 import {OptimismMintableERC20} from "../universal/OptimismMintableERC20.sol";
 import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 
@@ -132,12 +130,7 @@ contract L2StandardBridge_Test is Bridge_Initializer {
 
         vm.expectEmit(true, true, true, true, address(L2Bridge));
         emit WithdrawalInitiated({
-            l1Token: address(0),
-            l2Token: Predeploys.BVM_ETH,
-            from: alice,
-            to: alice,
-            amount: 100,
-            data: hex""
+            l1Token: address(0), l2Token: Predeploys.BVM_ETH, from: alice, to: alice, amount: 100, data: hex""
         });
 
         vm.expectEmit(true, true, true, true, address(L2Bridge));
@@ -160,12 +153,7 @@ contract L2StandardBridge_Test is Bridge_Initializer {
 
         vm.expectEmit(true, true, true, true, address(L2Bridge));
         emit WithdrawalInitiated({
-            l1Token: address(l1MNT),
-            l2Token: address(0),
-            from: alice,
-            to: alice,
-            amount: 100,
-            data: hex""
+            l1Token: address(l1MNT), l2Token: address(0), from: alice, to: alice, amount: 100, data: hex""
         });
 
         vm.expectEmit(true, true, true, true, address(L2Bridge));

@@ -8,7 +8,6 @@ import {Contract} from "../utils/Contract.sol";
 import {Network} from "../utils/Network.sol";
 import {LibProxy} from "@fdk/libraries/LibProxy.sol";
 import {IMainchainGatewayV3} from "@ronin/contracts/interfaces/IMainchainGatewayV3.sol";
-
 import "@ronin/contracts/libraries/Ballot.sol";
 import {GlobalProposal} from "@ronin/contracts/libraries/GlobalProposal.sol";
 import {LibTokenInfo, TokenStandard} from "@ronin/contracts/libraries/LibTokenInfo.sol";
@@ -16,12 +15,10 @@ import "@ronin/contracts/libraries/Proposal.sol";
 import "@ronin/contracts/mainchain/MainchainGatewayV3.sol";
 import {StdStyle} from "forge-std/StdStyle.sol";
 import {console} from "forge-std/console.sol";
-
 import {IMainchainBridgeManager} from "script/interfaces/IMainchainBridgeManager.sol";
 import {IRoninBridgeManager} from "script/interfaces/IRoninBridgeManager.sol";
 
 import {MockSLP} from "@ronin/contracts/mocks/token/MockSLP.sol";
-
 import "@ronin/script/contracts/RoninBridgeManagerDeploy.s.sol";
 import {SLPDeploy} from "@ronin/script/contracts/token/SLPDeploy.s.sol";
 import {MainchainBridgeAdminUtils} from "test/helpers/MainchainBridgeAdminUtils.t.sol";
@@ -76,24 +73,25 @@ abstract contract Migration__20240716_DeployRoninBridgeManagerHelper is Migratio
         param.roninBridgeManager.targets[4] = loadContract(Contract.RoninPauseEnforcer.key());
 
         _newRoninBridgeManager = IRoninBridgeManager(
-            new RoninBridgeManagerDeploy().overrideArgs(
-                abi.encodeCall(
-                    RoninBridgeManagerConstructor.initialize,
-                    (
-                        param.roninBridgeManager.num,
-                        param.roninBridgeManager.denom,
-                        param.roninBridgeManager.roninChainId,
-                        param.roninBridgeManager.expiryDuration,
-                        param.roninBridgeManager.bridgeContract,
-                        new address[](0),
-                        param.roninBridgeManager.bridgeOperators,
-                        param.roninBridgeManager.governors,
-                        param.roninBridgeManager.voteWeights,
-                        param.roninBridgeManager.targetOptions,
-                        param.roninBridgeManager.targets
+            new RoninBridgeManagerDeploy()
+                .overrideArgs(
+                    abi.encodeCall(
+                        RoninBridgeManagerConstructor.initialize,
+                        (
+                            param.roninBridgeManager.num,
+                            param.roninBridgeManager.denom,
+                            param.roninBridgeManager.roninChainId,
+                            param.roninBridgeManager.expiryDuration,
+                            param.roninBridgeManager.bridgeContract,
+                            new address[](0),
+                            param.roninBridgeManager.bridgeOperators,
+                            param.roninBridgeManager.governors,
+                            param.roninBridgeManager.voteWeights,
+                            param.roninBridgeManager.targetOptions,
+                            param.roninBridgeManager.targets
+                        )
                     )
-                )
-            ).run()
+                ).run()
         );
 
         address proxyAdmin = LibProxy.getProxyAdmin(payable(address(_newRoninBridgeManager)));

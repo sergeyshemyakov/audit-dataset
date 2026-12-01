@@ -101,8 +101,7 @@ contract L1ERC20Gateway is L1ArbitrumExtendedGateway {
      * @return result bytes, even if the call failed.
      */
     function callStatic(address targetContract, bytes4 targetFunction) internal view returns (bytes memory) {
-        (
-            ,
+        (,
             /* bool success */
             bytes memory res
         ) = targetContract.staticcall(abi.encodeWithSelector(targetFunction));

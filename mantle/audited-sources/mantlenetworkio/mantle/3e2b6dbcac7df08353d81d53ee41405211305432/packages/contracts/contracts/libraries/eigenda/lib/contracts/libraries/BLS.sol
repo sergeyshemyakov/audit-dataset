@@ -31,7 +31,8 @@ library BLS {
     uint256 internal constant G2y1 = 4082367875863433681332203403145435568316851327593401208105741076214120093531;
     uint256 internal constant G2y0 = 8495653923123431417604973247489272438418190587263600148770280649306958101930;
 
-    bytes32 internal constant powersOfTauMerkleRoot = 0x22c998e49752bbb1918ba87d6d59dd0e83620a311ba91dd4b2cc84990b31b56f;
+    bytes32 internal constant powersOfTauMerkleRoot =
+        0x22c998e49752bbb1918ba87d6d59dd0e83620a311ba91dd4b2cc84990b31b56f;
 
     function hashPubkey(uint256[4] memory pk) internal pure returns (bytes32) {
         return keccak256(abi.encodePacked(pk[0], pk[1], pk[2], pk[3]));

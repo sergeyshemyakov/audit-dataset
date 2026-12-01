@@ -14,8 +14,9 @@ library Messages {
         uint256 baseFeeL1,
         bytes32 messageDataHash
     ) internal pure returns (bytes32) {
-        return
-            keccak256(abi.encodePacked(kind, sender, blockNumber, timestamp, inboxSeqNum, baseFeeL1, messageDataHash));
+        return keccak256(
+            abi.encodePacked(kind, sender, blockNumber, timestamp, inboxSeqNum, baseFeeL1, messageDataHash)
+        );
     }
 
     function accumulateInboxMessage(bytes32 prevAcc, bytes32 message) internal pure returns (bytes32) {

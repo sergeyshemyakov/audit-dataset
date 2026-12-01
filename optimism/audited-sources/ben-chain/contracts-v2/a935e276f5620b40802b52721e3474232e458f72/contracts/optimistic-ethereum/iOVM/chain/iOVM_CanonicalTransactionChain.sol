@@ -12,11 +12,10 @@ import {iOVM_ChainStorageContainer} from "./iOVM_ChainStorageContainer.sol";
  * @title iOVM_CanonicalTransactionChain
  */
 interface iOVM_CanonicalTransactionChain {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event TransactionEnqueued(
         address _l1TxOrigin, address _target, uint256 _gasLimit, bytes _data, uint256 _queueIndex, uint256 _timestamp
     );
@@ -33,11 +32,10 @@ interface iOVM_CanonicalTransactionChain {
         bytes _extraData
     );
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct BatchContext {
         uint256 numSequencedTransactions;
         uint256 numSubsequentQueueTransactions;
@@ -45,11 +43,9 @@ interface iOVM_CanonicalTransactionChain {
         uint256 blockNumber;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Accesses the batch storage container.
@@ -135,11 +131,12 @@ interface iOVM_CanonicalTransactionChain {
      * .param _contexts Array of batch contexts.
      * .param _transactionDataFields Array of raw transaction data.
      */
-    function appendSequencerBatch()
+    function appendSequencerBatch(
         // uint40 _shouldStartAtElement,
         // uint24 _totalElementsToAppend,
         // BatchContext[] _contexts,
         // bytes[] _transactionDataFields
+    )
         external;
 
     /**

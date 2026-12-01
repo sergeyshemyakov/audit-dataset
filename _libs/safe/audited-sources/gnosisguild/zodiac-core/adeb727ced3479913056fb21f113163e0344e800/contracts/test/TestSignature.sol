@@ -16,12 +16,7 @@ contract ContractSignerNo is IERC1271 {
 }
 
 contract ContractSignerMaybe is IERC1271 {
-    function isValidSignature(bytes32, bytes memory contractSpecificSignature)
-        external
-        pure
-        override
-        returns (bytes4)
-    {
+    function isValidSignature(bytes32, bytes memory contractSpecificSignature) external pure override returns (bytes4) {
         bool isValid = contractSpecificSignature.length == 6 && bytes6(contractSpecificSignature) == 0x001122334455;
 
         return isValid ? bytes4(0x1626ba7e) : bytes4(0x33333333);
@@ -29,12 +24,7 @@ contract ContractSignerMaybe is IERC1271 {
 }
 
 contract ContractSignerOnlyEmpty is IERC1271 {
-    function isValidSignature(bytes32, bytes memory contractSpecificSignature)
-        external
-        pure
-        override
-        returns (bytes4)
-    {
+    function isValidSignature(bytes32, bytes memory contractSpecificSignature) external pure override returns (bytes4) {
         bool isValid = contractSpecificSignature.length == 0;
         return isValid ? bytes4(0x1626ba7e) : bytes4(0x33333333);
     }

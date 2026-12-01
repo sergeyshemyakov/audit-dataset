@@ -3,7 +3,6 @@ pragma solidity 0.8.30;
 
 import {TokenBridge} from "../bridging/token/TokenBridge.sol";
 import {L2MessageService} from "../messaging/l2/L2MessageService.sol";
-
 import {IL2LineaToken} from "./interfaces/IL2LineaToken.sol";
 import {IRollupRevenueVault} from "./interfaces/IRollupRevenueVault.sol";
 import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol";

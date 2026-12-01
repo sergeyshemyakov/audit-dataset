@@ -22,7 +22,6 @@ import {
     NotOrigin,
     NotRollup
 } from "../libraries/Error.sol";
-
 import "../precompiles/ArbGasInfo.sol";
 import "../precompiles/ArbSys.sol";
 import "../rollup/IRollupLogic.sol";

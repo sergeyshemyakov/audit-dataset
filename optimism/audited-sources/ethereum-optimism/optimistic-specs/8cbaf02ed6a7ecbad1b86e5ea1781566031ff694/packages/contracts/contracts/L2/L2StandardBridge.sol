@@ -12,11 +12,10 @@ import {Lib_PredeployAddresses} from "@eth-optimism/contracts/libraries/constant
  * TODO: ensure that this has 1:1 backwards compatibility
  */
 contract L2StandardBridge is StandardBridge {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
+
     event WithdrawalInitiated(
         address indexed _l1Token,
         address indexed _l2Token,
@@ -44,11 +43,9 @@ contract L2StandardBridge is StandardBridge {
         bytes _data
     );
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @notice Initialize the L2StandardBridge. This must only be callable
@@ -115,11 +112,9 @@ contract L2StandardBridge is StandardBridge {
         emit DepositFinalized(_l1Token, _l2Token, _from, _to, _amount, _data);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * @notice Handle withdrawals, taking into account the legacy form of ETH

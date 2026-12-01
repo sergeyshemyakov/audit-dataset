@@ -4,12 +4,10 @@
 pragma solidity ^0.8.24;
 
 // Internal imports
-
 import {BaseHook} from "../base/BaseHook.sol";
 import {CurrencySettler} from "../utils/CurrencySettler.sol";
 
 // External imports
-
 import {IPoolManager} from "v4-core/src/interfaces/IPoolManager.sol";
 import {IUnlockCallback} from "v4-core/src/interfaces/callback/IUnlockCallback.sol";
 import {FullMath} from "v4-core/src/libraries/FullMath.sol";
@@ -20,7 +18,6 @@ import {BalanceDelta} from "v4-core/src/types/BalanceDelta.sol";
 import {Currency} from "v4-core/src/types/Currency.sol";
 import {PoolId} from "v4-core/src/types/PoolId.sol";
 import {PoolKey} from "v4-core/src/types/PoolKey.sol";
-
 import {ModifyLiquidityParams, SwapParams} from "v4-core/src/types/PoolOperation.sol";
 
 /// @dev The order id library.
@@ -751,8 +748,8 @@ contract LimitOrderHook is BaseHook, IUnlockCallback {
         // slither-disable-next-line divide-before-multiply
         int24 compressed = tick / tickSpacing;
         if (tick < 0 && tick % tickSpacing != 0) {
-            compressed--;
-        } // round towards negative infinity
+            compressed--; // round towards negative infinity
+        }
         return compressed * tickSpacing;
     }
 

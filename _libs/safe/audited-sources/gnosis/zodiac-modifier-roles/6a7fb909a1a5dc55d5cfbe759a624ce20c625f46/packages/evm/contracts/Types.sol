@@ -7,6 +7,7 @@ pragma solidity >=0.8.17 <0.9.0;
  * @author Cristóvão Honorato - <cristovao.honorato@gnosis.io>
  * @author Jan-Felix Schwarz  - <jan-felix.schwarz@gnosis.io>
  */
+
 enum ParameterType {
     None,
     Static,

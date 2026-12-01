@@ -58,7 +58,9 @@ library ConditionEvaluator {
                 return _result(
                     overflow
                         ? Status.CalldataOverflow
-                        : operator <= Operator.LessThan ? __compare(value, condition) : __compareSigned(value, condition),
+                        : operator <= Operator.LessThan
+                            ? __compare(value, condition)
+                            : __compareSigned(value, condition),
                     location,
                     condition,
                     consumptions

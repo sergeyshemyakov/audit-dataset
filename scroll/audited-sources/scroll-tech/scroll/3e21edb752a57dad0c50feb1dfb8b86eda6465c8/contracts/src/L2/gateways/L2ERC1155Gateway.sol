@@ -22,32 +22,26 @@ import {IL2ERC1155Gateway} from "./IL2ERC1155Gateway.sol";
 ///
 /// This will be changed if we have more specific scenarios.
 contract L2ERC1155Gateway is OwnableUpgradeable, ERC1155HolderUpgradeable, ScrollGatewayBase, IL2ERC1155Gateway {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when token mapping for ERC1155 token is updated.
     /// @param _l2Token The address of corresponding ERC1155 token on layer 2.
     /// @param _l1Token The address of ERC1155 token on layer 1.
     event UpdateTokenMapping(address _l2Token, address _l1Token);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from layer 2 token address to layer 1 token address for ERC1155 NFT.
     // solhint-disable-next-line var-name-mixedcase
     mapping(address => address) public tokenMapping;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
     constructor() {
         _disableInitializers();
     }
@@ -60,11 +54,9 @@ contract L2ERC1155Gateway is OwnableUpgradeable, ERC1155HolderUpgradeable, Scrol
         ScrollGatewayBase._initialize(_counterpart, address(0), _messenger);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ERC1155Gateway
     function withdrawERC1155(address _token, uint256 _tokenId, uint256 _amount, uint256 _gasLimit)
@@ -139,11 +131,9 @@ contract L2ERC1155Gateway is OwnableUpgradeable, ERC1155HolderUpgradeable, Scrol
         emit FinalizeBatchDepositERC1155(_l1Token, _l2Token, _from, _to, _tokenIds, _amounts);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update layer 2 to layer 1 token mapping.
     /// @param _l2Token The address of corresponding ERC1155 token on layer 2.
@@ -156,11 +146,9 @@ contract L2ERC1155Gateway is OwnableUpgradeable, ERC1155HolderUpgradeable, Scrol
         emit UpdateTokenMapping(_l2Token, _l1Token);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to withdraw ERC1155 NFT to layer 2.
     /// @param _token The address of ERC1155 NFT on layer 1.

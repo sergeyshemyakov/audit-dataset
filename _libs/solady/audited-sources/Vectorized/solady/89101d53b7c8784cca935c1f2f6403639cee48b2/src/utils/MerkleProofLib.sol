@@ -39,11 +39,7 @@ library MerkleProofLib {
     }
 
     /// @dev Returns whether `leaf` exists in the Merkle tree with `root`, given `proof`.
-    function verifyCalldata(bytes32[] calldata proof, bytes32 root, bytes32 leaf)
-        internal
-        pure
-        returns (bool isValid)
-    {
+    function verifyCalldata(bytes32[] calldata proof, bytes32 root, bytes32 leaf) internal pure returns (bool isValid) {
         /// @solidity memory-safe-assembly
         assembly {
             if proof.length {
@@ -154,13 +150,12 @@ library MerkleProofLib {
                     hashesBack := add(hashesBack, 0x20)
                     if iszero(lt(hashesBack, flagsLength)) { break }
                 }
-                isValid :=
-                    and(
-                        // Checks if the last value in the queue is same as the root.
-                        eq(mload(sub(hashesBack, 0x20)), root),
-                        // And whether all the proofs are used, if required (i.e. `proofEnd != 0`).
-                        or(iszero(proofEnd), eq(proofEnd, proof))
-                    )
+                isValid := and(
+                    // Checks if the last value in the queue is same as the root.
+                    eq(mload(sub(hashesBack, 0x20)), root),
+                    // And whether all the proofs are used, if required (i.e. `proofEnd != 0`).
+                    or(iszero(proofEnd), eq(proofEnd, proof))
+                )
                 break
             }
         }
@@ -247,13 +242,12 @@ library MerkleProofLib {
                     hashesBack := add(hashesBack, 0x20)
                     if iszero(lt(hashesBack, flags.length)) { break }
                 }
-                isValid :=
-                    and(
-                        // Checks if the last value in the queue is same as the root.
-                        eq(mload(sub(hashesBack, 0x20)), root),
-                        // And whether all the proofs are used, if required (i.e. `proofEnd != 0`).
-                        or(iszero(proofEnd), eq(proofEnd, proof.offset))
-                    )
+                isValid := and(
+                    // Checks if the last value in the queue is same as the root.
+                    eq(mload(sub(hashesBack, 0x20)), root),
+                    // And whether all the proofs are used, if required (i.e. `proofEnd != 0`).
+                    or(iszero(proofEnd), eq(proofEnd, proof.offset))
+                )
                 break
             }
         }

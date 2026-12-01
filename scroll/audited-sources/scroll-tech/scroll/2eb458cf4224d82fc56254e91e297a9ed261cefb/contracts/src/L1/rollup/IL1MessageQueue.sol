@@ -3,11 +3,9 @@
 pragma solidity ^0.8.16;
 
 interface IL1MessageQueue {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when a new L1 => L2 transaction is appended to the queue.
     /// @param sender The address of account who initiates the transaction.
@@ -30,11 +28,9 @@ interface IL1MessageQueue {
     /// @param index The index of message dropped.
     event DropTransaction(uint256 index);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice The start index of all pending inclusion messages.
     function pendingQueueIndex() external view returns (uint256);
@@ -71,11 +67,9 @@ interface IL1MessageQueue {
         bytes calldata data
     ) external view returns (bytes32);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Append a L1 to L2 message into this contract.
     /// @param target The address of target contract to call in L2.

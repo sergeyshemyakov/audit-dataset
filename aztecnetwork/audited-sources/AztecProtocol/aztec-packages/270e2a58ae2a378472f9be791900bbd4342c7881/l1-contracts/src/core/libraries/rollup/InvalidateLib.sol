@@ -3,9 +3,7 @@
 pragma solidity >=0.8.27;
 
 import {IRollupCore, RollupStore} from "@aztec/core/interfaces/IRollup.sol";
-
 import {Errors} from "@aztec/core/libraries/Errors.sol";
-
 import {Epoch, Slot, TimeLib, Timestamp} from "@aztec/core/libraries/TimeLib.sol";
 import {CompressedTempBlockLog} from "@aztec/core/libraries/compressed-data/BlockLog.sol";
 import {ChainTipsLib, CompressedChainTips} from "@aztec/core/libraries/compressed-data/Tips.sol";

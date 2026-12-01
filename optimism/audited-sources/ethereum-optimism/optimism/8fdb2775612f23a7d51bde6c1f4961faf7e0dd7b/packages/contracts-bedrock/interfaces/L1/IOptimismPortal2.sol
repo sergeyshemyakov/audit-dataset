@@ -84,8 +84,7 @@ interface IOptimismPortal2 is IProxyAdminOwnedBase {
     function initVersion() external view returns (uint8);
     function l2Sender() external view returns (address);
     function migrateLiquidity() external;
-    function migrateToSharedDisputeGame(IETHLockbox _newLockbox, IAnchorStateRegistry _newAnchorStateRegistry)
-        external;
+    function migrateToSharedDisputeGame(IETHLockbox _newLockbox, IAnchorStateRegistry _newAnchorStateRegistry) external;
     function minimumGasLimit(uint64 _byteCount) external pure returns (uint64);
     function numProofSubmitters(bytes32 _withdrawalHash) external view returns (uint256);
     function params() external view returns (uint128 prevBaseFee, uint64 prevBoughtGas, uint64 prevBlockNum); // nosemgrep
@@ -98,10 +97,7 @@ interface IOptimismPortal2 is IProxyAdminOwnedBase {
         Types.OutputRootProof memory _outputRootProof,
         bytes[] memory _withdrawalProof
     ) external;
-    function provenWithdrawals(bytes32, address)
-        external
-        view
-        returns (IDisputeGame disputeGameProxy, uint64 timestamp);
+    function provenWithdrawals(bytes32, address) external view returns (IDisputeGame disputeGameProxy, uint64 timestamp);
     function respectedGameType() external view returns (GameType);
     function respectedGameTypeUpdatedAt() external view returns (uint64);
     function systemConfig() external view returns (ISystemConfig);

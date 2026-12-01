@@ -14,7 +14,7 @@ import "../components/StarkExStorage.sol";
 import "../interfaces/MStarkExForcedActionState.sol";
 
 /**
- * The StarkEx contract tracks the state of the off-chain exchange service by storing Merkle roots
+ *   The StarkEx contract tracks the state of the off-chain exchange service by storing Merkle roots
  *   of the vault state (off-chain account state) and the order state (including fully executed and
  *   partially fulfilled orders).
  *
@@ -35,7 +35,7 @@ import "../interfaces/MStarkExForcedActionState.sol";
  *   |    a unique token ID and its on-chain contract association (for non-fungible tokens).
  *   | 3. Word 2:
  *   |    a. ID of the vault (off-chain account)
- *   |    b. Vault balance change in biased representation (excess-2**63).
+ **63).
  *   |       A negative balance change implies a withdrawal while a positive amount implies a deposit.
  *   |       A zero balance change may be used for operations implying neither
  *   |       (e.g. a false full withdrawal request).
@@ -222,9 +222,8 @@ abstract contract UpdateState is
         require(
             publicInput.length
                 >= PUB_IN_TRANSACTIONS_DATA_OFFSET + PUB_IN_N_WORDS_PER_MODIFICATION * nModifications
-                    + PUB_IN_N_WORDS_PER_CONDITIONAL_TRANSFER * nCondTransfers
-                    + PUB_IN_N_WORDS_PER_ONCHAIN_VAULT_UPDATE * nOnchainVaultUpdates
-                    + PUB_IN_N_MIN_WORDS_PER_ONCHAIN_ORDER * nOnchainOrders,
+                    + PUB_IN_N_WORDS_PER_CONDITIONAL_TRANSFER * nCondTransfers + PUB_IN_N_WORDS_PER_ONCHAIN_VAULT_UPDATE
+                    * nOnchainVaultUpdates + PUB_IN_N_MIN_WORDS_PER_ONCHAIN_ORDER * nOnchainOrders,
             "publicInput size is inconsistent with expected transactions."
         );
         require(

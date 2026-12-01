@@ -4,11 +4,9 @@ pragma solidity ^0.8.0;
 
 /// @title The interface for the ERC721 cross chain gateway in layer 2.
 interface IL2ERC721Gateway {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when the ERC721 NFT is transfered to recipient in layer 2.
     /// @param l1Token The address of ERC721 NFT in layer 1.
@@ -50,11 +48,9 @@ interface IL2ERC721Gateway {
         address indexed l1Token, address indexed l2Token, address indexed from, address to, uint256[] tokenIds
     );
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Withdraw some ERC721 NFT to caller's account on layer 1.
     /// @param token The address of ERC721 NFT in layer 2.
@@ -93,8 +89,7 @@ interface IL2ERC721Gateway {
     /// @param from The address of account who withdraw the token in layer 1.
     /// @param to The address of recipient in layer 2 to receive the token.
     /// @param tokenId The token id to withdraw.
-    function finalizeDepositERC721(address l1Token, address l2Token, address from, address to, uint256 tokenId)
-        external;
+    function finalizeDepositERC721(address l1Token, address l2Token, address from, address to, uint256 tokenId) external;
 
     /// @notice Complete ERC721 deposit from layer 1 to layer 2 and send NFT to recipient's account in layer 2.
     /// @dev Requirements:

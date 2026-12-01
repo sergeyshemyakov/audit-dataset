@@ -5,11 +5,9 @@ pragma solidity ^0.7.0;
  * @title Lib_SafeExecutionManagerWrapper
  */
 library Lib_SafeExecutionManagerWrapper {
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /**
      * Makes an ovmCALL and performs all the necessary safety checks.
@@ -170,11 +168,9 @@ library Lib_SafeExecutionManagerWrapper {
         _safeExecutionManagerInteraction(abi.encodeWithSignature("ovmSSTORE(bytes32,bytes32)", _key, _value));
     }
 
-    /**
-     *
+    /*********************
      * Private Functions *
-     *
-     */
+     *********************/
 
     /**
      * Performs an ovm interaction and the necessary safety checks.

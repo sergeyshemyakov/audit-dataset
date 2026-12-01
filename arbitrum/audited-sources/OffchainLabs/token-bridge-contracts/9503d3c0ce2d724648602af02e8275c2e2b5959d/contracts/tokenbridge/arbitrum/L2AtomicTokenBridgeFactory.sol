@@ -7,7 +7,6 @@ import {StandardArbERC20} from "./StandardArbERC20.sol";
 import {L2CustomGateway} from "./gateway/L2CustomGateway.sol";
 import {L2ERC20Gateway} from "./gateway/L2ERC20Gateway.sol";
 import {L2GatewayRouter} from "./gateway/L2GatewayRouter.sol";
-
 import {L2WethGateway} from "./gateway/L2WethGateway.sol";
 import {IUpgradeExecutor} from "@offchainlabs/upgrade-executor/src/IUpgradeExecutor.sol";
 import {UpgradeableBeacon} from "@openzeppelin/contracts/proxy/beacon/UpgradeableBeacon.sol";
@@ -191,9 +190,8 @@ contract L2AtomicTokenBridgeFactory {
         ProxyAdmin(proxyAdmin).upgrade(ITransparentUpgradeableProxy(canonicalL2WethGateway), l2WethGatewayLogic);
 
         // init gateway
-        L2WethGateway(payable(canonicalL2WethGateway)).initialize(
-            l1WethGateway, router, l1Weth, address(canonicalL2Weth)
-        );
+        L2WethGateway(payable(canonicalL2WethGateway))
+            .initialize(l1WethGateway, router, l1Weth, address(canonicalL2Weth));
 
         // init L2Weth
         aeWETH(payable(canonicalL2Weth)).initialize("WETH", "WETH", 18, canonicalL2WethGateway, l1Weth);

@@ -9,7 +9,6 @@ import {ReinitializableBase} from "src/universal/ReinitializableBase.sol";
 import {Storage} from "src/libraries/Storage.sol";
 
 // Interfaces
-
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {IResourceMetering} from "interfaces/L1/IResourceMetering.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";

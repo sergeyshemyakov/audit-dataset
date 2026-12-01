@@ -5,7 +5,6 @@ pragma solidity ^0.8.0;
 import {PausableUpgradeable} from "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol";
 
 import {IL2ScrollMessenger} from "./IL2ScrollMessenger.sol";
-
 import {IL1BlockContainer} from "./predeploys/IL1BlockContainer.sol";
 import {IL1GasPriceOracle} from "./predeploys/IL1GasPriceOracle.sol";
 import {L2MessageQueue} from "./predeploys/L2MessageQueue.sol";
@@ -26,21 +25,17 @@ import {PatriciaMerkleTrieVerifier} from "../libraries/verifier/PatriciaMerkleTr
 /// @dev It should be a predeployed contract in layer 2 and should hold infinite amount
 /// of Ether (Specifically, `uint256(-1)`), which can be initialized in Genesis Block.
 contract L2ScrollMessenger is ScrollMessengerBase, PausableUpgradeable, IL2ScrollMessenger {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when the maximum number of times each message can fail in L2 is updated.
     /// @param maxFailedExecutionTimes The new maximum number of times each message can fail in L2.
     event UpdateMaxFailedExecutionTimes(uint256 maxFailedExecutionTimes);
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The contract contains the list of L1 blocks.
     address public immutable blockContainer;
@@ -51,11 +46,9 @@ contract L2ScrollMessenger is ScrollMessengerBase, PausableUpgradeable, IL2Scrol
     /// @notice The address of L2MessageQueue.
     address public immutable messageQueue;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from L2 message hash to sent status.
     mapping(bytes32 => bool) public isL2MessageSent;
@@ -69,11 +62,10 @@ contract L2ScrollMessenger is ScrollMessengerBase, PausableUpgradeable, IL2Scrol
     /// @notice The maximum number of times each L1 message can fail on L2.
     uint256 public maxFailedExecutionTimes;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _blockContainer, address _gasOracle, address _messageQueue) {
         blockContainer = _blockContainer;
         gasOracle = _gasOracle;
@@ -90,11 +82,9 @@ contract L2ScrollMessenger is ScrollMessengerBase, PausableUpgradeable, IL2Scrol
         xDomainMessageSender = ScrollConstants.DEFAULT_XDOMAIN_MESSAGE_SENDER;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice Check whether the l1 message is included in the corresponding L1 block.
     /// @param _blockHash The block hash where the message should in.
@@ -164,11 +154,9 @@ contract L2ScrollMessenger is ScrollMessengerBase, PausableUpgradeable, IL2Scrol
         return uint256(_storageValue) == 1;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
     /// @inheritdoc IScrollMessenger
     function sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit)
         external
@@ -230,11 +218,9 @@ contract L2ScrollMessenger is ScrollMessengerBase, PausableUpgradeable, IL2Scrol
         _executeMessage(_from, _to, _value, _message, _xDomainCalldataHash);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Pause the contract
     /// @dev This function can only called by contract owner.
@@ -256,21 +242,16 @@ contract L2ScrollMessenger is ScrollMessengerBase, PausableUpgradeable, IL2Scrol
         emit UpdateMaxFailedExecutionTimes(_maxFailedExecutionTimes);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to send cross domain message.
     /// @param _to The address of account who receive the message.
     /// @param _value The amount of ether passed when call target contract.
     /// @param _message The content of the message.
     /// @param _gasLimit Optional gas limit to complete the message relay on corresponding chain.
-    function _sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit)
-        internal
-        nonReentrant
-    {
+    function _sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit) internal nonReentrant {
         require(msg.value == _value, "msg.value mismatch");
 
         uint256 _nonce = L2MessageQueue(messageQueue).nextMessageIndex();

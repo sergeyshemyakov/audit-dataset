@@ -362,7 +362,9 @@ contract ERC20Upgradeable is Initializable, ContextUpgradeable, IERC20Upgradeabl
         address from,
         address to,
         uint256 amount // solhint-disable-next-line no-empty-blocks
-    ) internal virtual {}
+    )
+        internal
+        virtual {}
 
     /**
      * @dev Hook that is called after any transfer of tokens. This includes
@@ -383,7 +385,9 @@ contract ERC20Upgradeable is Initializable, ContextUpgradeable, IERC20Upgradeabl
         address from,
         address to,
         uint256 amount // solhint-disable-next-line no-empty-blocks
-    ) internal virtual {}
+    )
+        internal
+        virtual {}
 
     /**
      * @dev This empty reserved space is put in place to allow future versions to add new

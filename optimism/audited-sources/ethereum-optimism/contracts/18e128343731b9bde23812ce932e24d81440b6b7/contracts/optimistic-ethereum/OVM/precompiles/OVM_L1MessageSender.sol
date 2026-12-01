@@ -2,7 +2,6 @@
 pragma solidity >0.5.0 <0.8.0;
 
 /* Interface Imports */
-
 import {iOVM_ExecutionManager} from "../../iOVM/execution/iOVM_ExecutionManager.sol";
 import {iOVM_L1MessageSender} from "../../iOVM/precompiles/iOVM_L1MessageSender.sol";
 
@@ -22,11 +21,9 @@ import {iOVM_L1MessageSender} from "../../iOVM/precompiles/iOVM_L1MessageSender.
  * Runtime target: OVM
  */
 contract OVM_L1MessageSender is iOVM_L1MessageSender {
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * @return _l1MessageSender L1 message sender address (msg.sender).

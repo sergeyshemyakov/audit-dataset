@@ -4,7 +4,6 @@ pragma solidity ^0.8.0;
 import {HasContracts} from "../../extensions/collections/HasContracts.sol";
 import {IBridgeManagerCallback} from "../../interfaces/bridge/IBridgeManagerCallback.sol";
 import {IBridgeManagerCallbackRegister} from "../../interfaces/bridge/IBridgeManagerCallbackRegister.sol";
-
 import {IdentityGuard, TransparentUpgradeableProxyV2} from "../../utils/IdentityGuard.sol";
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
 import {EnumerableSet} from "@openzeppelin/contracts/utils/structs/EnumerableSet.sol";

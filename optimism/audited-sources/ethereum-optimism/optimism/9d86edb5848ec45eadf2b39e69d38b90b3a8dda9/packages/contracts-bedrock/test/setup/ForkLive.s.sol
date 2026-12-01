@@ -8,24 +8,20 @@ import {stdToml} from "forge-std/StdToml.sol";
 import {DelegateCaller} from "test/mocks/Callers.sol";
 
 // Scripts
-
 import {Deploy} from "scripts/deploy/Deploy.s.sol";
 import {Deployer} from "scripts/deploy/Deployer.sol";
 
 // Libraries
-
 import {LibString} from "solady/src/utils/LibString.sol";
 import {Claim, GameTypes} from "src/dispute/lib/Types.sol";
 import {EIP1967Helper} from "test/mocks/EIP1967Helper.sol";
 
 // Interfaces
-
 import {IETHLockbox} from "interfaces/L1/IETHLockbox.sol";
 import {IOPContractsManager} from "interfaces/L1/IOPContractsManager.sol";
 import {IOptimismPortal2} from "interfaces/L1/IOptimismPortal2.sol";
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {ISystemConfig} from "interfaces/L1/ISystemConfig.sol";
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {IFaultDisputeGame} from "interfaces/dispute/IFaultDisputeGame.sol";
@@ -226,22 +222,27 @@ contract ForkLive is Deployer {
             address opmUpgrader = IProxyAdmin(EIP1967Helper.getAdmin(address(superchainConfig))).owner();
             vm.etch(opmUpgrader, vm.getDeployedCode("test/mocks/Callers.sol:DelegateCaller"));
 
-            DelegateCaller(opmUpgrader).dcForward(
-                address(0x026b2F158255Beac46c1E7c6b8BbF29A4b6A7B76),
-                abi.encodeCall(IOPContractsManager.upgrade, (opmChain))
-            );
+            DelegateCaller(opmUpgrader)
+                .dcForward(
+                    address(0x026b2F158255Beac46c1E7c6b8BbF29A4b6A7B76),
+                    abi.encodeCall(IOPContractsManager.upgrade, (opmChain))
+                );
         }
 
         // Start by doing Upgrade 13.
 
-        DelegateCaller(upgrader).dcForward(
-            address(0x026b2F158255Beac46c1E7c6b8BbF29A4b6A7B76), abi.encodeCall(IOPContractsManager.upgrade, (opChains))
-        );
+        DelegateCaller(upgrader)
+            .dcForward(
+                address(0x026b2F158255Beac46c1E7c6b8BbF29A4b6A7B76),
+                abi.encodeCall(IOPContractsManager.upgrade, (opChains))
+            );
 
         // Then do Upgrade 14.
-        DelegateCaller(upgrader).dcForward(
-            address(0x3A1f523a4bc09cd344A2745a108Bb0398288094F), abi.encodeCall(IOPContractsManager.upgrade, (opChains))
-        );
+        DelegateCaller(upgrader)
+            .dcForward(
+                address(0x3A1f523a4bc09cd344A2745a108Bb0398288094F),
+                abi.encodeCall(IOPContractsManager.upgrade, (opChains))
+            );
 
         // Then do the final upgrade.
         DelegateCaller(upgrader).dcForward(address(opcm), abi.encodeCall(IOPContractsManager.upgrade, (opChains)));

@@ -224,8 +224,8 @@ contract BridgeExtension is IBridgeAndCall, IBridgeMessageReceiver, Initializabl
             revert SenderMustBeBridge();
         }
         if (originAddress != address(this)) {
-            revert OriginMustBeBridgeExtension();
-        } // BridgeExtension must have the same address in all networks
+            revert OriginMustBeBridgeExtension(); // BridgeExtension must have the same address in all networks
+        }
 
         // decode the index for bridgeAsset, and check that it has been claimed
         (

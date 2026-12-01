@@ -4,7 +4,6 @@ pragma solidity ^0.8.19;
 import {IGenericErrors} from "../../interfaces/IGenericErrors.sol";
 import {IMessageService} from "../../interfaces/IMessageService.sol";
 import {CodecV2} from "../lib/Codec.sol";
-
 import {RateLimiter} from "../lib/RateLimiter.sol";
 import {L2MessageManager} from "./L2MessageManager.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";

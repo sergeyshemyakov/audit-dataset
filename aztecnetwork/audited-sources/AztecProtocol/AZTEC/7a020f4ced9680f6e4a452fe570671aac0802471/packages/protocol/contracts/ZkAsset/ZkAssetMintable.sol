@@ -11,7 +11,6 @@ import "./ZkAssetOwnable.sol";
 
 contract ZkAssetMintable is ZkAssetOwnable {
     event UpdateTotalMinted(bytes32 noteHash, bytes noteData);
-
     address public owner;
 
     constructor(
@@ -62,3 +61,4 @@ contract ZkAssetMintable is ZkAssetOwnable {
         confidentialTransferInternal(proofOutputs);
     }
 }
+

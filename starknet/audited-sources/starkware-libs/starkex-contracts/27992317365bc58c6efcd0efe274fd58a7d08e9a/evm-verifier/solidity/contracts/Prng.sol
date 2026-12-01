@@ -23,7 +23,12 @@ contract Prng is PrimeFieldElement0 {
     }
 
     function initPrng(uint256 prngPtr, bytes32 publicInputHash) internal pure {
-        storePrng(prngPtr, /*keccak256(publicInput)*/ publicInputHash, 0);
+        storePrng(
+            prngPtr,
+            /*keccak256(publicInput)*/
+            publicInputHash,
+            0
+        );
     }
 
     /*

@@ -3,16 +3,15 @@ pragma solidity ^0.8.9;
 
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
-
 import "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
-
 import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 
 import "./DelegationSlasher.sol";
 import "./DelegationStorage.sol";
 import "./WhiteListBase.sol";
+
 /**
  * @title The primary delegation contract.
  * @notice  This is the contract for delegation. The main functionalities of this contract are
@@ -22,7 +21,6 @@ import "./WhiteListBase.sol";
  * - for a staker to undelegate its assets
  * - for anyone to challenge a staker's claim to have fulfilled all its obligation before undelegation
  */
-
 abstract contract Delegation is Initializable, OwnableUpgradeable, PausableUpgradeable, WhiteList, DelegationStorage {
     /// @notice Simple permission for functions that are only callable by the InvestmentManager contract.
     modifier onlyDelegationManager() {
@@ -250,6 +248,7 @@ abstract contract Delegation is Initializable, OwnableUpgradeable, PausableUpgra
          * We use low-level call functionality here to ensure that an operator cannot maliciously make this function fail in order to prevent undelegation.
          * In particular, in-line assembly is also used to prevent the copying of uncapped return data which is also a potential DoS vector.
          */
+
         (bool success, bytes memory returnData) = address(dt).call{gas: LOW_LEVEL_GAS_BUDGET}(
             abi.encodeWithSelector(
                 IDelegationCallback.onDelegationWithdrawn.selector, staker, operator, delegationShares, shares

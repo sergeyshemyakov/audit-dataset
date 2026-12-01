@@ -60,9 +60,7 @@ contract RollupAdminLogic is RollupCore, IRollupAdmin, DoubleLogicUUPSUpgradeabl
         bytes32 parentAssertionHash = bytes32(0);
         bytes32 inboxAcc = bytes32(0);
         bytes32 genesisHash = RollupLib.assertionHash({
-            parentAssertionHash: parentAssertionHash,
-            afterState: emptyExecutionState,
-            inboxAcc: inboxAcc
+            parentAssertionHash: parentAssertionHash, afterState: emptyExecutionState, inboxAcc: inboxAcc
         });
 
         uint64 inboxMaxCount = 1; // force the first assertion to read a message

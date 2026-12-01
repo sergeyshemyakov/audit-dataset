@@ -3,7 +3,6 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {LibString} from "@solady/utils/LibString.sol";
-
 import {GameType, GameTypes} from "src/dispute/lib/Types.sol";
 import {Blueprint} from "src/libraries/Blueprint.sol";
 import {Constants} from "src/libraries/Constants.sol";
@@ -12,13 +11,11 @@ import {SemverComp} from "src/libraries/SemverComp.sol";
 // Interfaces
 import {IOPContractsManagerContainer} from "interfaces/L1/opcm/IOPContractsManagerContainer.sol";
 import {IOPContractsManagerUtils} from "interfaces/L1/opcm/IOPContractsManagerUtils.sol";
-
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
-
 import {ISemver} from "interfaces/universal/ISemver.sol";
 import {IStorageSetter} from "interfaces/universal/IStorageSetter.sol";
 

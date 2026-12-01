@@ -47,21 +47,22 @@ abstract contract Module is OwnableUpgradeable, FactoryFriendly, Guardable {
     {
         /// check if a transactioon guard is enabled.
         if (guard != address(0)) {
-            IGuard(guard).checkTransaction(
-                /// Transaction info used by module transactions
-                to,
-                value,
-                data,
-                operation,
-                /// Zero out the redundant transaction information only used for Safe multisig transctions
-                0,
-                0,
-                0,
-                address(0),
-                payable(0),
-                bytes("0x"),
-                address(0)
-            );
+            IGuard(guard)
+                .checkTransaction(
+                    /// Transaction info used by module transactions
+                    to,
+                    value,
+                    data,
+                    operation,
+                    /// Zero out the redundant transaction information only used for Safe multisig transctions
+                    0,
+                    0,
+                    0,
+                    address(0),
+                    payable(0),
+                    bytes("0x"),
+                    address(0)
+                );
         }
         success = IAvatar(target).execTransactionFromModule(to, value, data, operation);
         if (guard != address(0)) {
@@ -82,21 +83,22 @@ abstract contract Module is OwnableUpgradeable, FactoryFriendly, Guardable {
     {
         /// check if a transactioon guard is enabled.
         if (guard != address(0)) {
-            IGuard(guard).checkTransaction(
-                /// Transaction info used by module transactions
-                to,
-                value,
-                data,
-                operation,
-                /// Zero out the redundant transaction information only used for Safe multisig transctions
-                0,
-                0,
-                0,
-                address(0),
-                payable(0),
-                bytes("0x"),
-                address(0)
-            );
+            IGuard(guard)
+                .checkTransaction(
+                    /// Transaction info used by module transactions
+                    to,
+                    value,
+                    data,
+                    operation,
+                    /// Zero out the redundant transaction information only used for Safe multisig transctions
+                    0,
+                    0,
+                    0,
+                    address(0),
+                    payable(0),
+                    bytes("0x"),
+                    address(0)
+                );
         }
         (success, returnData) = IAvatar(target).execTransactionFromModuleReturnData(to, value, data, operation);
         if (guard != address(0)) {

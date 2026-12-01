@@ -48,17 +48,18 @@ contract Pusher is IPusher {
             }
 
             // create the retryable ticket
-            IERC20Inbox(inbox).createRetryableTicket({
-                to: bufferAddress,
-                l2CallValue: 0,
-                maxSubmissionCost: submissionCost,
-                excessFeeRefundAddress: msg.sender,
-                callValueRefundAddress: msg.sender,
-                gasLimit: gasLimit,
-                maxFeePerGas: gasPriceBid,
-                data: abi.encodeCall(IBuffer.receiveHashes, (firstBlockNumber, blockHashes)),
-                tokenTotalFeeAmount: tokenTotalFeeAmount
-            });
+            IERC20Inbox(inbox)
+                .createRetryableTicket({
+                    to: bufferAddress,
+                    l2CallValue: 0,
+                    maxSubmissionCost: submissionCost,
+                    excessFeeRefundAddress: msg.sender,
+                    callValueRefundAddress: msg.sender,
+                    gasLimit: gasLimit,
+                    maxFeePerGas: gasPriceBid,
+                    data: abi.encodeCall(IBuffer.receiveHashes, (firstBlockNumber, blockHashes)),
+                    tokenTotalFeeAmount: tokenTotalFeeAmount
+                });
         } else {
             // check that the msg.value is correct
             if (msg.value != gasLimit * gasPriceBid + submissionCost) {

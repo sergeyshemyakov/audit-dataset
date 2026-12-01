@@ -8,7 +8,6 @@ import "./Managed.sol";
 import "./common/ERC20Upgradeable.sol";
 import "./common/UUPSOwnableUpgradeable.sol";
 import "./common/UsingRegistryUpgradeable.sol";
-
 import "./interfaces/IManager.sol";
 
 /**

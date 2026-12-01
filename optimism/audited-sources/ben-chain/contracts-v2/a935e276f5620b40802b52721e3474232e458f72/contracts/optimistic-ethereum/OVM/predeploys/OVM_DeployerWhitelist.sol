@@ -19,21 +19,18 @@ import {Lib_SafeExecutionManagerWrapper} from "../../libraries/wrappers/Lib_Safe
  * Runtime target: OVM
  */
 contract OVM_DeployerWhitelist is iOVM_DeployerWhitelist {
-    /**
-     *
+    /**********************
      * Contract Constants *
-     *
-     */
+     **********************/
+
     bytes32 internal constant KEY_INITIALIZED = 0x0000000000000000000000000000000000000000000000000000000000000010;
     bytes32 internal constant KEY_OWNER = 0x0000000000000000000000000000000000000000000000000000000000000011;
     bytes32 internal constant KEY_ALLOW_ARBITRARY_DEPLOYMENT =
         0x0000000000000000000000000000000000000000000000000000000000000012;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /**
      * Blocks functions to anyone except the contract owner.
@@ -48,11 +45,9 @@ contract OVM_DeployerWhitelist is iOVM_DeployerWhitelist {
         _;
     }
 
-    /**
-     *
+    /********************
      * Public Functions *
-     *
-     */
+     ********************/
 
     /**
      * Initializes the whitelist.

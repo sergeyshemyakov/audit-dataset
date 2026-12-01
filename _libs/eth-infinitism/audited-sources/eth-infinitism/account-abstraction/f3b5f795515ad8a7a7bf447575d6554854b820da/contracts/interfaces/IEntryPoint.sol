@@ -206,3 +206,4 @@ interface IEntryPoint is IStakeManager {
      */
     function simulateHandleOp(UserOperation calldata op, address target, bytes calldata targetCallData) external;
 }
+

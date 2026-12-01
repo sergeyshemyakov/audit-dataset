@@ -338,7 +338,11 @@ library SignatureCheckerLib {
                 }
                 let o := add(signature, 0x20) // Signature bytes.
                 let d := add(o, mload(add(o, 0x20))) // Factory calldata.
-                if noCode { if iszero(call(gas(), mload(o), 0, add(d, 0x20), mload(d), codesize(), 0x00)) { break } }
+                if noCode {
+                    if iszero(call(gas(), mload(o), 0, add(d, 0x20), mload(d), codesize(), 0x00)) {
+                        break
+                    }
+                }
                 let s := add(o, mload(add(o, 0x40))) // Inner signature.
                 isValid := callIsValidSignature(signer, hash, s)
                 if iszero(isValid) {

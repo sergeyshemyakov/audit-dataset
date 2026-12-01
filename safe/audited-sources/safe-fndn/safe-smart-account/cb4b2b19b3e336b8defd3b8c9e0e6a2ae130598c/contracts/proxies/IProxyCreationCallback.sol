@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: LGPL-3.0-only
 pragma solidity >=0.7.0 <0.9.0;
-
 import "./SafeProxy.sol";
 
 /**
@@ -15,6 +14,5 @@ interface IProxyCreationCallback {
      * @param initializer The initializer function call data.
      * @param saltNonce The nonce used to generate the salt for the proxy deployment.
      */
-    function proxyCreated(SafeProxy proxy, address _singleton, bytes calldata initializer, uint256 saltNonce)
-        external;
+    function proxyCreated(SafeProxy proxy, address _singleton, bytes calldata initializer, uint256 saltNonce) external;
 }

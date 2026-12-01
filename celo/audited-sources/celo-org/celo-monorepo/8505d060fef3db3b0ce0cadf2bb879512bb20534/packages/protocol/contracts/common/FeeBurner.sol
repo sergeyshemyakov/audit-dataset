@@ -10,16 +10,13 @@ import "../common/Initializable.sol";
 import "./UsingRegistry.sol";
 
 // TODO move to IStableToken when it adds method getExchangeRegistryId
-
 import "../common/interfaces/ICeloToken.sol";
 import "../common/interfaces/ICeloVersionedContract.sol";
 import "../stability/StableToken.sol";
-
 import "../stability/interfaces/IExchange.sol";
 import "../stability/interfaces/ISortedOracles.sol";
 
 // Using the minimal required signatures in the interfaces so more contracts could be compatible
-
 import "../uniswap/interfaces/IUniswapV2FactoryMin.sol";
 import "../uniswap/interfaces/IUniswapV2RouterMin.sol";
 
@@ -67,11 +64,11 @@ contract FeeBurner is Ownable, Initializable, UsingRegistry, ICeloVersionedContr
      * @param _registryAddress The address of the registry core smart contract.
      * @param tokens A list of tokens whose parameters should be set.
      * @param newLimits A list of daily burn limits, corresponding with the same order as in the
-     *   argument tokens.
+     *     argument tokens.
      * @param newMaxSlippages A list of max acceptable slippage, corresponding with the same order as
-     *   in the argument tokens.
+     *     in the argument tokens.
      * @param newRouters A list of routers, corresponding with the same order as in the argument
-     *   tokens.
+     *     tokens.
      */
     function initialize(
         address _registryAddress,
@@ -273,7 +270,7 @@ contract FeeBurner is Ownable, Initializable, UsingRegistry, ICeloVersionedContr
     /**
      * @notice Burns the max possible amount of a token.
      * @dev Should be used in case the loop fails because one token is reverting or
-     * Out of Gas (OOG).
+     *   Out of Gas (OOG).
      * @param tokenAddress The address of the token to burn.
      */
     function burnSingleNonMentoToken(address tokenAddress) public onlyWhenNotFrozen {
@@ -381,9 +378,8 @@ contract FeeBurner is Ownable, Initializable, UsingRegistry, ICeloVersionedContr
         FixidityLib.Fraction memory amountFraction = FixidityLib.newFixed(amount);
         FixidityLib.Fraction memory totalAmount = price.multiply(amountFraction);
 
-        return (price.multiply(amountFraction)).subtract(
-            (price.multiply(maxSlippage[tokenAddress])).multiply(amountFraction)
-        ).fromFixed();
+        return (price.multiply(amountFraction))
+            .subtract((price.multiply(maxSlippage[tokenAddress])).multiply(amountFraction)).fromFixed();
     }
 
     /**
@@ -410,7 +406,7 @@ contract FeeBurner is Ownable, Initializable, UsingRegistry, ICeloVersionedContr
 
     /**
      * @notice Allows owner to transfer tokens of this contract. It's meant for governance to
-     *   trigger use cases not contemplated in this contract
+     *     trigger use cases not contemplated in this contract
      */
     function transfer(address token, address recipient, uint256 value) external onlyOwner returns (bool) {
         return IERC20(token).transfer(recipient, value);

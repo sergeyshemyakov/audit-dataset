@@ -3,7 +3,6 @@ pragma solidity ^0.8.15;
 
 import {Asn1Decode} from "./Asn1Decode.sol";
 import {CborDecode, CborElement, LibCborElement} from "./CborDecode.sol";
-
 import {ECDSA384Curve} from "./ECDSA384Curve.sol";
 import {ICertManager} from "./ICertManager.sol";
 import {LibBytes} from "./LibBytes.sol";

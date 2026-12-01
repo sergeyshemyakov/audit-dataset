@@ -11835,6 +11835,1287 @@
           }
         }
       ]
+    },
+    {
+      "id": "nethermind-nm-0679-celo-hokulea-integration-2025-11",
+      "report_file": "nethermind-celo-hokulea-integration-2025-11.md",
+      "title": "NM-0679 Celo-Hokulea Integration Security Review",
+      "description": "Nethermind security review of Celo's EigenDA Hokulea integration: op-succinct PR 572 (EigenDA support), the diff of celo-org/op-succinct against upstream (Celo types, fault dispute game deployment scripts, prover configuration) and the transfer precompile of celo-kona. Covers the initial commits and the final commits containing the fixes; no High or Critical findings were reported.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Nethermind Security",
+      "report_date": "2025-11-25",
+      "repositories": [
+        {
+          "id": "succinctlabs/op-succinct",
+          "url": "https://github.com/succinctlabs/op-succinct"
+        },
+        {
+          "id": "celo-org/op-succinct",
+          "url": "https://github.com/celo-org/op-succinct"
+        },
+        {
+          "id": "celo-org/celo-kona",
+          "url": "https://github.com/celo-org/celo-kona"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "succinctlabs/op-succinct",
+          "paths": {
+            "fault-proof/src/proposer.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/fault-proof/src/proposer.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "programs/range/eigenda/Cargo.toml": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/programs/range/eigenda/Cargo.toml"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "programs/range/eigenda/src/main.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/programs/range/eigenda/src/main.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "scripts/prove/bin/agg.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/scripts/prove/bin/agg.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "scripts/prove/src/lib.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/scripts/prove/src/lib.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/build/src/lib.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/build/src/lib.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "scripts/utils/bin/cost_estimator.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/scripts/utils/bin/cost_estimator.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/client/src/client.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/client/src/client.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/client/src/witness/mod.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/client/src/witness/mod.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/eigenda/client/Cargo.toml": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/eigenda/client/Cargo.toml"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/eigenda/client/src/executor.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/eigenda/client/src/executor.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/eigenda/client/src/lib.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/eigenda/client/src/lib.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/eigenda/host/Cargo.toml": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/eigenda/host/Cargo.toml"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/eigenda/host/src/host.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/eigenda/host/src/host.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/eigenda/host/src/lib.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/eigenda/host/src/lib.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/eigenda/host/src/witness_generator.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/eigenda/host/src/witness_generator.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/elfs/src/lib.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/elfs/src/lib.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/host/Cargo.toml": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/host/Cargo.toml"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/host/src/host.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/host/src/host.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/proof/Cargo.toml": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/proof/Cargo.toml"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/proof/src/lib.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/utils/proof/src/lib.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "validity/Cargo.toml": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/validity/Cargo.toml"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "validity/Dockerfile.eigenda": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/validity/Dockerfile.eigenda"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "validity/src/proof_requester.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b62d805e71838a2ab1dce25876e8617e20bc8673",
+                    "timestamp": "2025-09-12T02:54:31Z",
+                    "url": "https://github.com/succinctlabs/op-succinct/blob/b62d805e71838a2ab1dce25876e8617e20bc8673/validity/src/proof_requester.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "celo-org/op-succinct",
+          "paths": {
+            "contracts/script/fp/ConfigureDeploymentSafe.s.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/contracts/script/fp/ConfigureDeploymentSafe.s.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/script/fp/DeployOPSuccinctFDG.s.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/contracts/script/fp/DeployOPSuccinctFDG.s.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/script/fp/UpgradeOPSuccinctFDG.s.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/contracts/script/fp/UpgradeOPSuccinctFDG.s.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/test/helpers/JSONDecoder.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/contracts/test/helpers/JSONDecoder.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "fault-proof/bin/proposer.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/fault-proof/bin/proposer.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "fault-proof/src/config.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/fault-proof/src/config.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "fault-proof/src/lib.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/fault-proof/src/lib.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "fault-proof/src/proposer.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/fault-proof/src/proposer.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "fault-proof/tests/common/env.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/fault-proof/tests/common/env.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "fault-proof/tests/common/process.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/fault-proof/tests/common/process.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "programs/range/utils/src/lib.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/programs/range/utils/src/lib.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fb8a7766f699af5f04c381b54156906dfd240936",
+                    "timestamp": "2025-10-20T10:39:22Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/fb8a7766f699af5f04c381b54156906dfd240936/programs/range/utils/src/lib.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "scripts/prove/bin/multi.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/scripts/prove/bin/multi.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "scripts/utils/bin/cost_estimator.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/scripts/utils/bin/cost_estimator.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "scripts/utils/bin/fetch_fault_dispute_game_config.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/scripts/utils/bin/fetch_fault_dispute_game_config.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/celestia/client/src/executor.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/celestia/client/src/executor.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/client/src/boot.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/client/src/boot.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/client/src/client.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/client/src/client.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/client/src/witness/executor.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/client/src/witness/executor.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/eigenda/client/src/executor.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/eigenda/client/src/executor.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/eigenda/host/src/host.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/eigenda/host/src/host.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/eigenda/host/src/witness_generator.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/eigenda/host/src/witness_generator.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/ethereum/client/src/executor.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/ethereum/client/src/executor.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/ethereum/host/src/host.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/ethereum/host/src/host.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/host/src/fetcher.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/host/src/fetcher.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/host/src/host.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/host/src/host.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "utils/host/src/witness_generation/traits.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "54657eb0e9ba100915808bb1c0fb72bb575eafbf",
+                    "timestamp": "2025-10-07T14:20:32Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/54657eb0e9ba100915808bb1c0fb72bb575eafbf/utils/host/src/witness_generation/traits.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "programs/range/eigenda/src/main.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fb8a7766f699af5f04c381b54156906dfd240936",
+                    "timestamp": "2025-10-20T10:39:22Z",
+                    "url": "https://github.com/celo-org/op-succinct/blob/fb8a7766f699af5f04c381b54156906dfd240936/programs/range/eigenda/src/main.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "celo-org/celo-kona",
+          "paths": {
+            "crates/celo-revm/src/precompiles/transfer.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0a5129b4d58f4d878c96852de843fa813fe84113",
+                    "timestamp": "2025-10-07T13:33:52Z",
+                    "url": "https://github.com/celo-org/celo-kona/blob/0a5129b4d58f4d878c96852de843fa813fe84113/crates/celo-revm/src/precompiles/transfer.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a90700bd2853d8f10b7f292b5efe3a2a5b0e1320",
+                    "timestamp": "2025-10-14T08:48:49Z",
+                    "url": "https://github.com/celo-org/celo-kona/blob/a90700bd2853d8f10b7f292b5efe3a2a5b0e1320/crates/celo-revm/src/precompiles/transfer.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "trail-of-bits-celo-security-assessment-2019-09",
+      "report_file": "trail-of-bits-celo-security-assessment-2019-09.md",
+      "title": "Celo Security Assessment",
+      "description": "Trail of Bits security assessment of the Celo blockchain, covering the governance, stability and common smart contracts of celo-monorepo and the Istanbul BFT consensus implementation of celo-blockchain (a geth fork). The report lists 35 findings, 20 of them High severity, and contains no fix review.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Trail of Bits",
+      "report_date": "2019-09-12",
+      "repositories": [
+        {
+          "id": "celo-org/celo-monorepo",
+          "url": "https://github.com/celo-org/celo-monorepo"
+        },
+        {
+          "id": "celo-org/celo-blockchain",
+          "url": "https://github.com/celo-org/celo-blockchain"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "celo-org/celo-monorepo",
+          "paths": {
+            "packages/protocol/contracts/common/Proxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/common/Proxy.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-02"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/common/MultiSig.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/common/MultiSig.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-03",
+                    "TOB-CELO-23"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/governance/Governance.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/governance/Governance.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-04",
+                    "TOB-CELO-06"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/common/GoldToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/common/GoldToken.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-05"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/stability/StableToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/stability/StableToken.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-05"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/governance/BondedDeposits.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/governance/BondedDeposits.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-06"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/governance/Validators.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/governance/Validators.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-06"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/governance/LinkedList.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/governance/LinkedList.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/protocol/contracts/common/Signatures.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/common/Signatures.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/protocol/contracts/identity/Escrow.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/identity/Escrow.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/protocol/contracts/identity/Attestations.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/identity/Attestations.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-22"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/stability/SortedOracles.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/stability/SortedOracles.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-11",
+                    "TOB-CELO-12",
+                    "TOB-CELO-19"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/stability/SortedFractionMedianList.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/stability/SortedFractionMedianList.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-12",
+                    "TOB-CELO-14"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/stability/Exchange.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/stability/Exchange.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-13",
+                    "TOB-CELO-20"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/stability/Reserve.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/stability/Reserve.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-21"
+                  ]
+                }
+              ]
+            },
+            "packages/protocol/contracts/common/FractionUtil.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d",
+                    "timestamp": "2019-08-07T03:06:24Z",
+                    "url": "https://github.com/celo-org/celo-monorepo/blob/4f257e39e7b5bfa33ae7bf6ccb67afd24f09138d/packages/protocol/contracts/common/FractionUtil.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-19"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "celo-org/celo-blockchain",
+          "paths": {
+            "core/vm/contracts.go": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8360bec4be3881e28462e7ed246c4c3fc02b3e87",
+                    "timestamp": "2019-08-29T01:04:41Z",
+                    "url": "https://github.com/celo-org/celo-blockchain/blob/8360bec4be3881e28462e7ed246c4c3fc02b3e87/core/vm/contracts.go"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-01"
+                  ]
+                }
+              ]
+            },
+            "consensus/istanbul/core/core.go": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8360bec4be3881e28462e7ed246c4c3fc02b3e87",
+                    "timestamp": "2019-08-29T01:04:41Z",
+                    "url": "https://github.com/celo-org/celo-blockchain/blob/8360bec4be3881e28462e7ed246c4c3fc02b3e87/consensus/istanbul/core/core.go"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-24",
+                    "TOB-CELO-25",
+                    "TOB-CELO-27"
+                  ]
+                }
+              ]
+            },
+            "consensus/istanbul/core/handler.go": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8360bec4be3881e28462e7ed246c4c3fc02b3e87",
+                    "timestamp": "2019-08-29T01:04:41Z",
+                    "url": "https://github.com/celo-org/celo-blockchain/blob/8360bec4be3881e28462e7ed246c4c3fc02b3e87/consensus/istanbul/core/handler.go"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-24",
+                    "TOB-CELO-25",
+                    "TOB-CELO-26",
+                    "TOB-CELO-27"
+                  ]
+                }
+              ]
+            },
+            "consensus/istanbul/core/backlog.go": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8360bec4be3881e28462e7ed246c4c3fc02b3e87",
+                    "timestamp": "2019-08-29T01:04:41Z",
+                    "url": "https://github.com/celo-org/celo-blockchain/blob/8360bec4be3881e28462e7ed246c4c3fc02b3e87/consensus/istanbul/core/backlog.go"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-26"
+                  ]
+                }
+              ]
+            },
+            "consensus/istanbul/core/roundchange.go": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8360bec4be3881e28462e7ed246c4c3fc02b3e87",
+                    "timestamp": "2019-08-29T01:04:41Z",
+                    "url": "https://github.com/celo-org/celo-blockchain/blob/8360bec4be3881e28462e7ed246c4c3fc02b3e87/consensus/istanbul/core/roundchange.go"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CELO-27"
+                  ]
+                }
+              ]
+            },
+            "consensus/istanbul/core/preprepare.go": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8360bec4be3881e28462e7ed246c4c3fc02b3e87",
+                    "timestamp": "2019-08-29T01:04:41Z",
+                    "url": "https://github.com/celo-org/celo-blockchain/blob/8360bec4be3881e28462e7ed246c4c3fc02b3e87/consensus/istanbul/core/preprepare.go"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contract_comm/random/random.go": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8360bec4be3881e28462e7ed246c4c3fc02b3e87",
+                    "timestamp": "2019-08-29T01:04:41Z",
+                    "url": "https://github.com/celo-org/celo-blockchain/blob/8360bec4be3881e28462e7ed246c4c3fc02b3e87/contract_comm/random/random.go"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
     }
   ]
 }

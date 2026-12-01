@@ -146,7 +146,7 @@ contract ReleaseGold is UsingRegistry, ReentrancyGuard, IReleaseGold, Initializa
         _;
     }
 
-    function() external payable {} // solhint-disable no-empty-blocks
+    function() external payable; // solhint-disable no-empty-blocks
 
     /**
      * @notice Wrapper function for stable token transfer function.
@@ -416,9 +416,8 @@ contract ReleaseGold is UsingRegistry, ReentrancyGuard, IReleaseGold, Initializa
 
         if (
             block.timestamp
-                >= releaseSchedule.releaseStartTime.add(
-                    releaseSchedule.numReleasePeriods.mul(releaseSchedule.releasePeriod)
-                )
+                >= releaseSchedule.releaseStartTime
+                .add(releaseSchedule.numReleasePeriods.mul(releaseSchedule.releasePeriod))
         ) {
             return totalBalance;
         }

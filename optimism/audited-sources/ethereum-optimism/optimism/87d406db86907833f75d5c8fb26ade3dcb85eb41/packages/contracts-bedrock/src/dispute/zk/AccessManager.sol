@@ -3,7 +3,6 @@ pragma solidity ^0.8.15;
 
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
-
 import {Timestamp} from "src/dispute/lib/LibUDT.sol";
 import {GameType} from "src/dispute/lib/Types.sol";
 import {OP_SUCCINCT_FAULT_DISPUTE_GAME_TYPE} from "src/dispute/lib/Types.sol";

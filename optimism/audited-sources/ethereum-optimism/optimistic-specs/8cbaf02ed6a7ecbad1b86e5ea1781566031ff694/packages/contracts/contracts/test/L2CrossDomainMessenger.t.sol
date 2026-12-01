@@ -11,7 +11,6 @@ import {L1CrossDomainMessenger} from "../L1/L1CrossDomainMessenger.sol";
 import {L2OutputOracle} from "../L1/L2OutputOracle.sol";
 import {L2CrossDomainMessenger} from "../L2/L2CrossDomainMessenger.sol";
 import {L2ToL1MessagePasser} from "../L2/L2ToL1MessagePasser.sol";
-
 import {Lib_BedrockPredeployAddresses} from "../libraries/Lib_BedrockPredeployAddresses.sol";
 import {CrossDomainHashing} from "../libraries/Lib_CrossDomainHashing.sol";
 

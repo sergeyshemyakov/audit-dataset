@@ -21,13 +21,11 @@ pragma solidity ^0.8.0;
 import "../../libraries/BytesLib.sol";
 import "../../libraries/MPT.sol";
 import "../IVerifier.sol";
-
 import "../libraries/EVMTypesLib.sol";
 import "../libraries/GasTable.sol";
 import "../libraries/OneStepProof.sol";
 import "../libraries/Params.sol";
 import "../libraries/VerificationContext.sol";
-
 import "../libraries/VerifierHelper.sol";
 
 contract InterTxVerifier is IVerifier {

@@ -13,9 +13,14 @@ interface IERC7786GatewaySource {
      * @dev Event emitted when a message is created. If `sendId` is zero, no further processing is necessary. If
      * `sendId` is not zero, then further (gateway specific, and non-standardized) action is required.
      */
-    event MessageSent( // Binary Interoperable Address
-        // Binary Interoperable Address
-    bytes32 indexed sendId, bytes sender, bytes recipient, bytes payload, uint256 value, bytes[] attributes);
+    event MessageSent(
+        bytes32 indexed sendId,
+        bytes sender, // Binary Interoperable Address
+        bytes recipient, // Binary Interoperable Address
+        bytes payload,
+        uint256 value,
+        bytes[] attributes
+    );
 
     /// @dev This error is thrown when a message creation fails because of an unsupported attribute being specified.
     error UnsupportedAttribute(bytes4 selector);
@@ -37,7 +42,10 @@ interface IERC7786GatewaySource {
         bytes calldata recipient, // Binary Interoperable Address
         bytes calldata payload,
         bytes[] calldata attributes
-    ) external payable returns (bytes32 sendId);
+    )
+        external
+        payable
+        returns (bytes32 sendId);
 }
 
 /**
@@ -55,5 +63,8 @@ interface IERC7786Recipient {
         bytes32 receiveId,
         bytes calldata sender, // Binary Interoperable Address
         bytes calldata payload
-    ) external payable returns (bytes4);
+    )
+        external
+        payable
+        returns (bytes4);
 }

@@ -4,7 +4,6 @@ pragma solidity ^0.8.0;
 import {ISuperchainConfig} from "interfaces/L1/ISuperchainConfig.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {IFaultDisputeGame} from "interfaces/dispute/IFaultDisputeGame.sol";
-
 import {GameType, Hash, OutputRoot} from "src/dispute/lib/Types.sol";
 
 interface IAnchorStateRegistry {
@@ -21,8 +20,7 @@ interface IAnchorStateRegistry {
 
     function anchors(GameType) external view returns (Hash root, uint256 l2BlockNumber); // nosemgrep
     function disputeGameFactory() external view returns (IDisputeGameFactory);
-    function initialize(StartingAnchorRoot[] memory _startingAnchorRoots, ISuperchainConfig _superchainConfig)
-        external;
+    function initialize(StartingAnchorRoot[] memory _startingAnchorRoots, ISuperchainConfig _superchainConfig) external;
     function setAnchorState(IFaultDisputeGame _game) external;
     function superchainConfig() external view returns (ISuperchainConfig);
     function tryUpdateAnchorState() external;

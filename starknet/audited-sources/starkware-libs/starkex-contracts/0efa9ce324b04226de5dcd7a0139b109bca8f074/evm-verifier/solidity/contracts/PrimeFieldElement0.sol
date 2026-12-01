@@ -13,12 +13,11 @@ contract PrimeFieldElement0 {
     function fromMontgomery(uint256 val) internal pure returns (uint256 res) {
         // uint256 res = fmul(val, kMontgomeryRInv);
         assembly {
-            res :=
-                mulmod(
-                    val,
-                    0x40000000000001100000000000012100000000000000000000000000000000,
-                    0x800000000000011000000000000000000000000000000000000000000000001
-                )
+            res := mulmod(
+                val,
+                0x40000000000001100000000000012100000000000000000000000000000000,
+                0x800000000000011000000000000000000000000000000000000000000000001
+            )
         }
         return res;
     }
@@ -33,12 +32,11 @@ contract PrimeFieldElement0 {
     function toMontgomeryInt(uint256 val) internal pure returns (uint256 res) {
         //uint256 res = fmul(val, kMontgomeryR);
         assembly {
-            res :=
-                mulmod(
-                    val,
-                    0x7fffffffffffdf0ffffffffffffffffffffffffffffffffffffffffffffffe1,
-                    0x800000000000011000000000000000000000000000000000000000000000001
-                )
+            res := mulmod(
+                val,
+                0x7fffffffffffdf0ffffffffffffffffffffffffffffffffffffffffffffffe1,
+                0x800000000000011000000000000000000000000000000000000000000000001
+            )
         }
         return res;
     }
@@ -62,12 +60,11 @@ contract PrimeFieldElement0 {
     function fsub(uint256 a, uint256 b) internal pure returns (uint256 res) {
         // uint256 res = addmod(a, kModulus - b, kModulus);
         assembly {
-            res :=
-                addmod(
-                    a,
-                    sub(0x800000000000011000000000000000000000000000000000000000000000001, b),
-                    0x800000000000011000000000000000000000000000000000000000000000001
-                )
+            res := addmod(
+                a,
+                sub(0x800000000000011000000000000000000000000000000000000000000000001, b),
+                0x800000000000011000000000000000000000000000000000000000000000001
+            )
         }
         return res;
     }
@@ -86,7 +83,9 @@ contract PrimeFieldElement0 {
             mstore(add(p, 0x80), exponent) // Exponent.
             mstore(add(p, 0xa0), modulus) // Modulus.
             // Call modexp precompile.
-            if iszero(staticcall(gas(), 0x05, p, 0xc0, p, 0x20)) { revert(0, 0) }
+            if iszero(staticcall(gas(), 0x05, p, 0xc0, p, 0x20)) {
+                revert(0, 0)
+            }
             res := mload(p)
         }
     }

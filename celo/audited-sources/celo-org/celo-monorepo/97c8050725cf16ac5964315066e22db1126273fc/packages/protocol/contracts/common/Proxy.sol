@@ -30,43 +30,22 @@ contract Proxy {
     /**
      * @notice Delegates calls to the implementation contract.
      */
-    function() external payable {
-        bytes32 implementationPosition = IMPLEMENTATION_POSITION;
+    function() external payable;
 
-        address implementationAddress;
 
-        // Load the address of the implementation contract from an explicit storage slot.
-        assembly {
-            implementationAddress := sload(implementationPosition)
-        }
+    // Load the address of the implementation contract from an explicit storage slot.
 
-        // Avoid checking if address is a contract or executing delegated call when
-        // implementation address is 0x0
-        require(implementationAddress != address(0), "No Implementation set");
-        require(AddressesHelper.isContract(implementationAddress), "Invalid contract address");
+    // Avoid checking if address is a contract or executing delegated call when
+    // implementation address is 0x0
 
-        assembly {
-            // Extract the position of the transaction data (i.e. function ID and arguments).
-            let newCallDataPosition := mload(0x40)
-            mstore(0x40, add(newCallDataPosition, calldatasize))
-            calldatacopy(newCallDataPosition, 0, calldatasize)
+    // Extract the position of the transaction data (i.e. function ID and arguments).
 
-            // Call the smart contract at `implementationAddress` in the context of the proxy contract,
-            // with the same msg.sender and value.
-            let delegatecallSuccess := delegatecall(gas, implementationAddress, newCallDataPosition, calldatasize, 0, 0)
+    // Call the smart contract at `implementationAddress` in the context of the proxy contract,
+    // with the same msg.sender and value.
 
-            // Copy the return value of the call so it can be returned.
-            let returnDataSize := returndatasize
-            let returnDataPosition := mload(0x40)
-            mstore(0x40, add(returnDataPosition, returnDataSize))
-            returndatacopy(returnDataPosition, 0, returnDataSize)
+    // Copy the return value of the call so it can be returned.
 
-            // Revert or return depending on whether or not the call was successful.
-            switch delegatecallSuccess
-            case 0 { revert(returnDataPosition, returnDataSize) }
-            default { return(returnDataPosition, returnDataSize) }
-        }
-    }
+    // Revert or return depending on whether or not the call was successful.
 
     /**
      * @notice Transfers ownership of Proxy to a new owner.

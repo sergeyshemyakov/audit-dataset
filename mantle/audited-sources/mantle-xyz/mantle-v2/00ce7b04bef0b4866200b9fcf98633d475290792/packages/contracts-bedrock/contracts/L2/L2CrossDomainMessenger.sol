@@ -11,7 +11,6 @@ import {CrossDomainMessenger} from "../universal/CrossDomainMessenger.sol";
 import {Semver} from "../universal/Semver.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
 import {L2ToL1MessagePasser} from "./L2ToL1MessagePasser.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
@@ -25,12 +24,12 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
  */
 contract L2CrossDomainMessenger is CrossDomainMessenger, Semver {
     using SafeERC20 for IERC20;
+
     /**
      * @custom:semver 1.4.0
      *
      * @param _l1CrossDomainMessenger Address of the L1CrossDomainMessenger contract.
      */
-
     constructor(address _l1CrossDomainMessenger) Semver(1, 4, 0) CrossDomainMessenger(_l1CrossDomainMessenger) {
         initialize();
     }

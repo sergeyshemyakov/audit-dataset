@@ -4,7 +4,6 @@
 pragma solidity ^0.8.0;
 
 import "../access/AccessControl.sol";
-
 import "../token/ERC1155/IERC1155Receiver.sol";
 import "../token/ERC721/IERC721Receiver.sol";
 
@@ -129,13 +128,7 @@ contract TimelockController is AccessControl, IERC721Receiver, IERC1155Receiver 
     /**
      * @dev See {IERC165-supportsInterface}.
      */
-    function supportsInterface(bytes4 interfaceId)
-        public
-        view
-        virtual
-        override(IERC165, AccessControl)
-        returns (bool)
-    {
+    function supportsInterface(bytes4 interfaceId) public view virtual override(IERC165, AccessControl) returns (bool) {
         return interfaceId == type(IERC1155Receiver).interfaceId || super.supportsInterface(interfaceId);
     }
 

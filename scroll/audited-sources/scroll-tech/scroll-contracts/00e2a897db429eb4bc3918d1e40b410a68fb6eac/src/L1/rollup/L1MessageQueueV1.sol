@@ -21,11 +21,9 @@ import {AddressAliasHelper} from "../../libraries/common/AddressAliasHelper.sol"
 contract L1MessageQueueV1 is OwnableUpgradeable, IL1MessageQueueV1 {
     using BitMapsUpgradeable for BitMapsUpgradeable.BitMap;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of L1ScrollMessenger contract.
     address public immutable messenger;
@@ -36,11 +34,9 @@ contract L1MessageQueueV1 is OwnableUpgradeable, IL1MessageQueueV1 {
     /// @notice The address EnforcedTxGateway contract.
     address public immutable enforcedTxGateway;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @dev The storage slot used as L1ScrollMessenger contract, which is deprecated now.
     address private __messenger;
@@ -75,11 +71,10 @@ contract L1MessageQueueV1 is OwnableUpgradeable, IL1MessageQueueV1 {
     /// @dev The storage slots for future usage.
     uint256[40] private __gap;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier onlyMessenger() {
         require(_msgSender() == messenger, "Only callable by the L1ScrollMessenger");
         _;
@@ -90,11 +85,9 @@ contract L1MessageQueueV1 is OwnableUpgradeable, IL1MessageQueueV1 {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Constructor for `L1MessageQueue` implementation contract.
     ///
@@ -138,11 +131,9 @@ contract L1MessageQueueV1 is OwnableUpgradeable, IL1MessageQueueV1 {
         __enforcedTxGateway = _enforcedTxGateway;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1MessageQueueV1
     function nextCrossDomainMessageIndex() external view returns (uint256) {
@@ -317,11 +308,9 @@ contract L1MessageQueueV1 is OwnableUpgradeable, IL1MessageQueueV1 {
         return _isMessageSkipped(_queueIndex) && droppedMessageBitmap.get(_queueIndex);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1MessageQueueV1
     function appendCrossDomainMessage(address _target, uint256 _gasLimit, bytes calldata _data)
@@ -444,11 +433,9 @@ contract L1MessageQueueV1 is OwnableUpgradeable, IL1MessageQueueV1 {
         emit DropTransaction(_index);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the address of gas oracle.
     /// @dev This function can only called by contract owner.
@@ -470,11 +457,9 @@ contract L1MessageQueueV1 is OwnableUpgradeable, IL1MessageQueueV1 {
         emit UpdateMaxGasLimit(_oldMaxGasLimit, _newMaxGasLimit);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to queue a L1 transaction.
     /// @param _sender The address of sender who will initiate this transaction in L2.

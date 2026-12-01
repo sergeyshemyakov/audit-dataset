@@ -23,7 +23,6 @@ pragma experimental ABIEncoderV2;
 import "../challenge/IChallenge.sol";
 import "../libraries/Cloneable.sol";
 import "../rollup/facets/IRollupFacets.sol";
-
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import "@openzeppelin/contracts/utils/Address.sol";
 

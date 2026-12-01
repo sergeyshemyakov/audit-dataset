@@ -6,11 +6,9 @@ import {IOPContractsManagerContainer} from "interfaces/L1/opcm/IOPContractsManag
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDelayedWETH} from "interfaces/dispute/IDelayedWETH.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";
-
 import {IZKVerifier} from "interfaces/dispute/zk/IZKVerifier.sol";
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
 import {IProxyAdmin} from "interfaces/universal/IProxyAdmin.sol";
-
 import {Claim, Duration, GameType} from "src/dispute/lib/Types.sol";
 
 interface IOPContractsManagerUtils {

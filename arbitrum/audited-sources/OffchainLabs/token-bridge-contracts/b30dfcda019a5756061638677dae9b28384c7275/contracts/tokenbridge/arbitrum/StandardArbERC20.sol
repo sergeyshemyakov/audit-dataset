@@ -32,7 +32,6 @@ contract StandardArbERC20 is IArbToken, L2GatewayToken, Cloneable {
         bool ignoreName;
         bool ignoreSymbol;
     }
-
     ERC20Getters private availableGetters;
 
     /**
@@ -70,9 +69,7 @@ contract StandardArbERC20 is IArbToken, L2GatewayToken, Cloneable {
         // instead of storing on a struct, we could instead set a magic number, at something like `type(uint8).max` or random string
         // to be more general we instead use an extra storage slot
         availableGetters = ERC20Getters({
-            ignoreName: !parseNameSuccess,
-            ignoreSymbol: !parseSymbolSuccess,
-            ignoreDecimals: !parseDecimalSuccess
+            ignoreName: !parseNameSuccess, ignoreSymbol: !parseSymbolSuccess, ignoreDecimals: !parseDecimalSuccess
         });
     }
 

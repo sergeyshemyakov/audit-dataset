@@ -5,15 +5,12 @@
 pragma solidity ^0.8.0;
 
 import "../bridge/Bridge.sol";
-
 import "../bridge/ERC20Bridge.sol";
 import "../bridge/ERC20Inbox.sol";
-
 import "../bridge/ERC20Outbox.sol";
 import "../bridge/Inbox.sol";
 import "../bridge/Outbox.sol";
 import "../bridge/SequencerInbox.sol";
-
 import "../rollup/ERC20RollupEventInbox.sol";
 import "./RollupEventInbox.sol";
 
@@ -57,8 +54,9 @@ contract BridgeCreator is Ownable {
     {
         BridgeContracts memory frame;
         frame.bridge = IBridge(address(new TransparentUpgradeableProxy(address(templates.bridge), adminProxy, "")));
-        frame.sequencerInbox =
-            ISequencerInbox(address(new TransparentUpgradeableProxy(address(templates.sequencerInbox), adminProxy, "")));
+        frame.sequencerInbox = ISequencerInbox(
+            address(new TransparentUpgradeableProxy(address(templates.sequencerInbox), adminProxy, ""))
+        );
         frame.inbox = IInboxBase(address(new TransparentUpgradeableProxy(address(templates.inbox), adminProxy, "")));
         frame.rollupEventInbox = IRollupEventInbox(
             address(new TransparentUpgradeableProxy(address(templates.rollupEventInbox), adminProxy, ""))

@@ -26,7 +26,7 @@ abstract contract ERC721 {
     function tokenURI(uint256 id) public view virtual returns (string memory);
 
     /*///////////////////////////////////////////////////////////////
-                            ERC721 STORAGE                        
+                            ERC721 STORAGE
     //////////////////////////////////////////////////////////////*/
 
     uint256 public totalSupply;
@@ -192,7 +192,5 @@ abstract contract ERC721 {
 /// @notice A generic interface for a contract which properly accepts ERC721 tokens.
 /// @author Solmate (https://github.com/Rari-Capital/solmate/blob/main/src/tokens/ERC721.sol)
 interface ERC721TokenReceiver {
-    function onERC721Received(address operator, address from, uint256 id, bytes calldata data)
-        external
-        returns (bytes4);
+    function onERC721Received(address operator, address from, uint256 id, bytes calldata data) external returns (bytes4);
 }

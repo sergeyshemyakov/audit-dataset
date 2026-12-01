@@ -4,7 +4,6 @@
 pragma solidity ^0.8.0;
 
 import "../access/AccessControlUpgradeable.sol";
-
 import "../proxy/utils/Initializable.sol";
 import "../token/ERC1155/IERC1155ReceiverUpgradeable.sol";
 import "../token/ERC721/IERC721ReceiverUpgradeable.sol";

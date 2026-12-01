@@ -5,12 +5,10 @@ pragma solidity 0.8.15;
 import {SafeSend} from "src/universal/SafeSend.sol";
 
 // Libraries
-
 import {Predeploys} from "src/libraries/Predeploys.sol";
 import {NotCustomGasToken, Unauthorized} from "src/libraries/errors/CommonErrors.sol";
 
 // Interfaces
-
 import {IL1Block} from "interfaces/L2/IL1Block.sol";
 import {ISemver} from "interfaces/universal/ISemver.sol";
 

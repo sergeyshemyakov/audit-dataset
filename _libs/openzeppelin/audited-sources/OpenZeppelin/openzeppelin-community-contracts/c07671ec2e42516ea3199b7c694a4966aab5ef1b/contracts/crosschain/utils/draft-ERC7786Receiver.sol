@@ -35,9 +35,8 @@ abstract contract ERC7786Receiver is IERC7786Receiver {
         } else if (_isKnownGateway(gateway)) {
             // Passive mode
             require(msg.value == 0, ERC7786ReceivePassiveModeValue());
-            IERC7786GatewayDestinationPassive(gateway).setMessageExecuted(
-                gatewayMessageKey, source, sender, payload, attributes
-            );
+            IERC7786GatewayDestinationPassive(gateway)
+                .setMessageExecuted(gatewayMessageKey, source, sender, payload, attributes);
         } else {
             revert ERC7786ReceiverInvalidGateway(gateway);
         }

@@ -13,5 +13,4 @@ enum RoleAccess {
     VALIDATOR_CANDIDATE, // 8
     CONSENSUS, // 9
     TREASURY // 10
-
 }

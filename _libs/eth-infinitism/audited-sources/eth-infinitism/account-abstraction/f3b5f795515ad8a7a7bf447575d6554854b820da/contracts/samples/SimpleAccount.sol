@@ -154,3 +154,4 @@ contract SimpleAccount is BaseAccount, UUPSUpgradeable, Initializable {
         _onlyOwner();
     }
 }
+

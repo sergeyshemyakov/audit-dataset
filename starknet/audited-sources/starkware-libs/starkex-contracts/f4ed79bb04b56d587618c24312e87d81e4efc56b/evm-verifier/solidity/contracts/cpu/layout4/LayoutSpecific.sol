@@ -3,7 +3,6 @@
 pragma solidity ^0.6.12;
 
 import "../../interfaces/IPeriodicColumn.sol";
-
 import "../CairoVerifierContract.sol";
 import "./CpuPublicInputOffsets.sol";
 import "./MemoryMap.sol";
@@ -173,7 +172,11 @@ abstract contract LayoutSpecific is MemoryMap, StarkParameters, CpuPublicInputOf
         uint256 q = 1;
         uint256 x = 1;
         assembly {
-            for { let i := 1 } lt(i, BITWISE__DILUTED_N_BITS) { i := add(i, 1) } {
+            for {
+                let i := 1
+            } lt(i, BITWISE__DILUTED_N_BITS) {
+                i := add(i, 1)
+            } {
                 x := addmod(x, diffX, K_MODULUS)
                 diffX := mulmod(diffX, diffMultiplier, K_MODULUS)
                 // To save multiplications, store intermediate values.

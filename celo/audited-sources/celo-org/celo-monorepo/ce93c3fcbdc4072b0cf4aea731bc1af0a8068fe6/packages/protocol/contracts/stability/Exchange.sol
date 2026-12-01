@@ -387,9 +387,9 @@ contract Exchange is
     }
 
     /*
-    * @notice Checks conditions required for bucket updates.
-    * @return Whether or not buckets should be updated.
-    */
+     * @notice Checks conditions required for bucket updates.
+     * @return Whether or not buckets should be updated.
+     */
     function shouldUpdateBuckets() private view returns (bool) {
         ISortedOracles sortedOracles = ISortedOracles(registry.getAddressForOrDie(SORTED_ORACLES_REGISTRY_ID));
         (bool isReportExpired,) = sortedOracles.isOldestReportExpired(stable);

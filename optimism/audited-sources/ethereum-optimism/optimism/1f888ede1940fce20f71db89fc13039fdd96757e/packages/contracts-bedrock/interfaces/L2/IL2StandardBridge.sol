@@ -26,9 +26,7 @@ interface IL2StandardBridge is IStandardBridge {
     function initialize(IStandardBridge _otherBridge) external;
     function l1TokenBridge() external view returns (address);
     function version() external pure returns (string memory);
-    function withdraw(address _l2Token, uint256 _amount, uint32 _minGasLimit, bytes memory _extraData)
-        external
-        payable;
+    function withdraw(address _l2Token, uint256 _amount, uint32 _minGasLimit, bytes memory _extraData) external payable;
     function withdrawTo(address _l2Token, address _to, uint256 _amount, uint32 _minGasLimit, bytes memory _extraData)
         external
         payable;

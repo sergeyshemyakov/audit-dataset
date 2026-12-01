@@ -208,7 +208,9 @@ library RLPReader {
             result := mload(memPtr)
 
             // Shfit to the correct location if neccesary.
-            if lt(len, 32) { result := div(result, exp(256, sub(32, len))) }
+            if lt(len, 32) {
+                result := div(result, exp(256, sub(32, len)))
+            }
         }
     }
 
@@ -290,8 +292,10 @@ library RLPReader {
             return 0;
         } else if (byte0 < STRING_LONG_START || (byte0 >= LIST_SHORT_START && byte0 < LIST_LONG_START)) {
             return 1;
-        } else if (byte0 < LIST_SHORT_START) {
+        } else if (
+            byte0 < LIST_SHORT_START
             // being explicit
+        ) {
             return byte0 - (STRING_LONG_START - 1) + 1;
         } else {
             return byte0 - (LIST_LONG_START - 1) + 1;

@@ -149,7 +149,6 @@ contract EigenPod is IEigenPod, Initializable {
         IBeaconChainETHReceiver(recipient).receiveBeaconChainETH{value: amount}();
     }
     //if you've been slashed on the Beacon chain, you can add balance to your pod to avoid getting slashed
-
     function topUpPodBalance() external payable {}
 
     // INTERNAL FUNCTIONS

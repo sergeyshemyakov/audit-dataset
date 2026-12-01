@@ -2,20 +2,16 @@
 pragma solidity 0.8.10;
 
 /* Testing utilities */
-
 import {L1CrossDomainMessenger} from "../L1/L1CrossDomainMessenger.sol";
 import {L1StandardBridge} from "../L1/L1StandardBridge.sol";
 import {L2OutputOracle} from "../L1/L2OutputOracle.sol";
-
 import {OptimismPortal} from "../L1/OptimismPortal.sol";
 import {L2CrossDomainMessenger} from "../L2/L2CrossDomainMessenger.sol";
 import {L2StandardBridge} from "../L2/L2StandardBridge.sol";
 import {L2ToL1MessagePasser} from "../L2/L2ToL1MessagePasser.sol";
-
 import {L2ToL1MessagePasser} from "../L2/L2ToL1MessagePasser.sol";
 import {OptimismMintableERC20} from "../universal/OptimismMintableERC20.sol";
 import {OptimismMintableTokenFactory} from "../universal/OptimismMintableTokenFactory.sol";
-
 import {AddressAliasHelper} from "@eth-optimism/contracts/standards/AddressAliasHelper.sol";
 import {Test} from "forge-std/Test.sol";
 
@@ -266,3 +262,4 @@ contract Bridge_Initializer is Messenger_Initializer {
         );
     }
 }
+

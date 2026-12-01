@@ -9,7 +9,7 @@ pragma solidity ^0.8.9;
  */
 library Merkle {
     /**
-     * @notice this function checks whether the given @param leaf is actually a member (leaf) of the
+     *  @notice this function checks whether the given @param leaf is actually a member (leaf) of the
      *          merkle tree with @param rootHash being the Merkle root or not.
      *  @param leaf is the element whose membership in the merkle tree is being checked,
      *  @param index is the leaf index
@@ -24,13 +24,13 @@ library Merkle {
         require(proof.length % 32 == 0, "Invalid proof length");
 
         /**
-         * Merkle proof consists of all siblings along the path to the Merkle root, each of 32 bytes
+         *  Merkle proof consists of all siblings along the path to the Merkle root, each of 32 bytes
          */
         uint256 proofHeight = proof.length / 32;
 
         /**
-         * Proof of size n means, height of the tree is n+1.
-         *       In a tree of height n+1, max #leafs possible is 2**n.
+         *   Proof of size n means, height of the tree is n+1.
+         **n.
          */
         require(index < 2 ** proofHeight, "Leaf index is too big");
 
@@ -47,14 +47,15 @@ library Merkle {
             }
 
             /**
-             * check whether the association with the parent is of the format:
+             *  check whether the association with the parent is of the format:
              *
-             *             computedHash of Parent                    computedHash of Parent
+             *     computedHash of Parent                    computedHash of Parent
              *                                      *
              *   *                or                *   *
              *       *                              *       *
              *           *                          *           *
-             *             computedHash    proofElement            proofElement   computedHash
+             *     computedHash    proofElement            proofElement   computedHash
+             *
              */
             // association is of first type
             if (index % 2 == 0) {
@@ -73,7 +74,7 @@ library Merkle {
     }
 
     /**
-     * @notice this function returns the merkle root of a tree created from a set of leaves using sha256 as its hash function
+     *  @notice this function returns the merkle root of a tree created from a set of leaves using sha256 as its hash function
      *  @param leaves the leaves of the merkle tree
      *
      *  @notice requires the leaves.length is a power of 2

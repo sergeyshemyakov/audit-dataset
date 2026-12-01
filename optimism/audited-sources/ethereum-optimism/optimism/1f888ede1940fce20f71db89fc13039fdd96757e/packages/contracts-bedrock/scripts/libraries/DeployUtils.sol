@@ -8,13 +8,11 @@ import {Artifacts} from "scripts/Artifacts.s.sol";
 
 // Libraries
 import {LibString} from "@solady/utils/LibString.sol";
-
 import {Blueprint} from "src/libraries/Blueprint.sol";
 import {Bytes} from "src/libraries/Bytes.sol";
 import {Constants} from "src/libraries/Constants.sol";
 
 // Interfaces
-
 import {IAddressManager} from "interfaces/legacy/IAddressManager.sol";
 import {IL1ChugSplashProxy, IStaticL1ChugSplashProxy} from "interfaces/legacy/IL1ChugSplashProxy.sol";
 import {IResolvedDelegateProxy} from "interfaces/legacy/IResolvedDelegateProxy.sol";
@@ -257,10 +255,7 @@ library DeployUtils {
 
     /// @notice Builds an L1ChugSplashProxy with a dummy implementation.
     /// @param _proxyImplName Name of the implementation contract.
-    function buildL1ChugSplashProxyWithImpl(string memory _proxyImplName)
-        internal
-        returns (IL1ChugSplashProxy proxy_)
-    {
+    function buildL1ChugSplashProxyWithImpl(string memory _proxyImplName) internal returns (IL1ChugSplashProxy proxy_) {
         proxy_ = IL1ChugSplashProxy(
             create1({
                 _name: "L1ChugSplashProxy",
