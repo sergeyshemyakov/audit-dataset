@@ -328,35 +328,6 @@
       }
     ]
   },
-  "bob": {
-    "last_discovery": "2026-11-25",
-    "sources": [
-      {
-        "url": "https://github.com/bob-collective/bob/tree/master/docs/docs/docs/reference/audits",
-        "note": "audits directory of BOB docs in the bob repo (PDFs plus index.md)",
-        "added": "2026-11-25",
-        "failing_since": null
-      },
-      {
-        "url": "https://docs.gobob.xyz/docs/reference/audits",
-        "note": "BOB docs audits page, lists all 19 reports by product",
-        "added": "2026-11-25",
-        "failing_since": null
-      },
-      {
-        "url": "https://github.com/boundless-xyz/kailua/tree/main/audits",
-        "note": "audits directory of the Kailua repo (Veridise reports, incl. Oct 2025, Feb 2026)",
-        "added": "2026-11-25",
-        "failing_since": null
-      },
-      {
-        "url": "https://www.commonprefix.com/clients/bob",
-        "note": "Common Prefix client page for BOB (FusionLock and Onramp audits)",
-        "added": "2026-11-25",
-        "failing_since": null
-      }
-    ]
-  },
   "celo": {
     "last_discovery": "2026-11-25",
     "sources": [
@@ -409,78 +380,9 @@
       }
     ]
   },
-  "ethscriptions": {
-    "last_discovery": "2026-11-25",
-    "sources": [
-      {
-        "url": "https://docs.facet.org/reference/security-audits",
-        "note": "Facet docs Security Audits page; publishes the shared Facet-stack reports this collection holds",
-        "added": "2026-11-25",
-        "failing_since": null
-      }
-    ]
-  },
-  "facet": {
-    "last_discovery": "2026-11-25",
-    "sources": [
-      {
-        "url": "https://docs.facet.org/reference/security-audits",
-        "note": "Facet docs Security Audits page: Zellic 2024 reports, Cantina 2025 ZK fault proofs",
-        "added": "2026-11-25",
-        "failing_since": null
-      },
-      {
-        "url": "https://cantina.xyz/u/Facet",
-        "note": "Cantina client profile for Facet, lists its reviews (one so far)",
-        "added": "2026-11-25",
-        "failing_since": null
-      }
-    ]
-  },
   "ink": {
     "last_discovery": "2026-11-25",
     "sources": []
-  },
-  "katana": {
-    "last_discovery": "2026-11-25",
-    "sources": [
-      {
-        "url": "https://docs.katana.network/katana/additional-resources/security-overview",
-        "note": "Katana docs security overview listing audits per component with report links",
-        "added": "2026-11-25",
-        "failing_since": null
-      },
-      {
-        "url": "https://github.com/agglayer/vault-bridge/tree/main/audit",
-        "note": "audit directory of the Vault Bridge repo (Sigma Prime, ChainSecurity, Certora)",
-        "added": "2026-11-25",
-        "failing_since": null
-      },
-      {
-        "url": "https://github.com/katana-network/kat-token/tree/main/audit",
-        "note": "audit directory of the KAT token repo (Certora)",
-        "added": "2026-11-25",
-        "failing_since": null
-      },
-      {
-        "url": "https://github.com/katana-network/lz-kat-upgradeable/tree/main/audits",
-        "note": "audits directory of the KAT LayerZero OFT repo (Hexens)",
-        "added": "2026-11-25",
-        "failing_since": null
-      },
-      {
-        "url": "https://github.com/aragon/katana-governance/tree/develop/audits",
-        "note": "audits directory of Aragon's Katana governance repo (Cantina)",
-        "added": "2026-11-25",
-        "failing_since": null
-      },
-      {
-        "url": "https://github.com/katana-network/sushi-v3-lp-staking-offchainAccounting/tree/main/audits",
-        "note": "audits directory of the Katana SushiStaker repo (Bailsec)",
-        "added": "2026-11-25",
-        "failing_since": null
-      }
-    ]
   },
   "lighter": {
     "last_discovery": "2026-11-25",
@@ -534,17 +436,6 @@
       {
         "url": "https://github.com/mantlenetworkio/mantle/tree/main/audits",
         "note": "audits directory of the archived Mantle v1 repo (2023 reports)",
-        "added": "2026-11-25",
-        "failing_since": null
-      }
-    ]
-  },
-  "morph": {
-    "last_discovery": "2026-11-25",
-    "sources": [
-      {
-        "url": "https://github.com/morph-l2/audits",
-        "note": "Morph's audits repository, subdirectories per auditor (blocksec, slowmist, tob)",
         "added": "2026-11-25",
         "failing_since": null
       }
@@ -810,17 +701,6 @@
       {
         "url": "https://github.com/ScopeLift/umbra-protocol/blob/master/frontend/src/pages/FAQ.vue",
         "note": "Source of Umbra FAQ 'Has Umbra been audited?', links Consensys and Least Authority reports",
-        "added": "2026-11-25",
-        "failing_since": null
-      }
-    ]
-  },
-  "unichain": {
-    "last_discovery": "2026-11-25",
-    "sources": [
-      {
-        "url": "https://github.com/Uniswap/unichain-contracts/tree/main/audit",
-        "note": "audit directory of the unichain-contracts repo, holds two Cantina PDFs",
         "added": "2026-11-25",
         "failing_since": null
       }

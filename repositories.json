@@ -1,21 +1,6 @@
 {
   "schema_version": "1.0.0",
   "repositories": {
-    "0xFacet/facet-geth": {
-      "url": "https://github.com/0xFacet/facet-geth",
-      "fork_of": "ethereum-optimism/op-geth"
-    },
-    "0xFacet/facet-node": {
-      "url": "https://github.com/0xFacet/facet-node"
-    },
-    "0xFacet/facet-optimism": {
-      "url": "https://github.com/0xFacet/facet-optimism",
-      "fork_of": "ethereum-optimism/optimism"
-    },
-    "0xFacet/zk-fault-proofs": {
-      "url": "https://github.com/0xFacet/zk-fault-proofs",
-      "fork_of": "succinctlabs/op-succinct"
-    },
     "0xPolygon/pol-token": {
       "url": "https://github.com/0xPolygon/pol-token"
     },
@@ -43,9 +28,6 @@
     "5afe/CandideWalletContracts": {
       "url": "https://github.com/5afe/CandideWalletContracts",
       "fork_of": "candidelabs/candide-contracts"
-    },
-    "AngleProtocol/merkl-contracts": {
-      "url": "https://github.com/AngleProtocol/merkl-contracts"
     },
     "ArbitrumFoundation/governance": {
       "url": "https://github.com/ArbitrumFoundation/governance"
@@ -288,9 +270,6 @@
     "Uniswap/solidity-lib": {
       "url": "https://github.com/Uniswap/solidity-lib"
     },
-    "Uniswap/unichain-contracts": {
-      "url": "https://github.com/Uniswap/unichain-contracts"
-    },
     "Uniswap/uniswapx-fork": {
       "url": "https://github.com/Uniswap/uniswapx-fork"
     },
@@ -342,29 +321,11 @@
     "agglayer/provers": {
       "url": "https://github.com/agglayer/provers"
     },
-    "agglayer/vault-bridge": {
-      "url": "https://github.com/agglayer/vault-bridge"
-    },
-    "aragon/katana-governance": {
-      "url": "https://github.com/aragon/katana-governance"
-    },
     "aragon/osx": {
       "url": "https://github.com/aragon/osx"
     },
-    "aragon/osx-commons": {
-      "url": "https://github.com/aragon/osx-commons"
-    },
     "aragon/taiko-contracts": {
       "url": "https://github.com/aragon/taiko-contracts"
-    },
-    "aragon/ve-governance": {
-      "url": "https://github.com/aragon/ve-governance"
-    },
-    "automata-network/automata-dcap-attestation": {
-      "url": "https://github.com/automata-network/automata-dcap-attestation"
-    },
-    "automata-network/automata-on-chain-pccs": {
-      "url": "https://github.com/automata-network/automata-on-chain-pccs"
     },
     "axieinfinity/axs-smart-contracts": {
       "url": "https://github.com/axieinfinity/axs-smart-contracts"
@@ -409,28 +370,6 @@
     },
     "bluealloy/revm": {
       "url": "https://github.com/bluealloy/revm"
-    },
-    "bob-collective/bob-gateway": {
-      "url": "https://github.com/bob-collective/bob-gateway"
-    },
-    "bob-collective/bob-onramp": {
-      "url": "https://github.com/bob-collective/bob-onramp"
-    },
-    "bob-collective/bob-staking": {
-      "url": "https://github.com/bob-collective/bob-staking"
-    },
-    "bob-collective/bob-token": {
-      "url": "https://github.com/bob-collective/bob-token"
-    },
-    "bob-collective/fusion-lock": {
-      "url": "https://github.com/bob-collective/fusion-lock"
-    },
-    "bob-collective/optimism": {
-      "url": "https://github.com/bob-collective/optimism",
-      "fork_of": "ethereum-optimism/optimism"
-    },
-    "boundless-xyz/kailua": {
-      "url": "https://github.com/boundless-xyz/kailua"
     },
     "candidelabs/candide-contracts": {
       "url": "https://github.com/candidelabs/candide-contracts"
@@ -576,12 +515,6 @@
     "etherscan.io/address/0xe76c6c83af64e4c60245d8c7de953df673a7a33d": {
       "url": "https://etherscan.io/address/0xe76c6c83af64e4c60245d8c7de953df673a7a33d#code"
     },
-    "flashbots/flashtestations": {
-      "url": "https://github.com/flashbots/flashtestations"
-    },
-    "flashbots/rollup-boost": {
-      "url": "https://github.com/flashbots/rollup-boost"
-    },
     "foundry-rs/forge-std": {
       "url": "https://github.com/foundry-rs/forge-std"
     },
@@ -618,18 +551,6 @@
     },
     "iden3/circomlib": {
       "url": "https://github.com/iden3/circomlib"
-    },
-    "katana-network/kat-token": {
-      "url": "https://github.com/katana-network/kat-token"
-    },
-    "katana-network/kat-vault-lz": {
-      "url": "https://github.com/katana-network/kat-vault-lz"
-    },
-    "katana-network/lz-kat-upgradeable": {
-      "url": "https://github.com/katana-network/lz-kat-upgradeable"
-    },
-    "katana-network/sushi-v3-lp-staking-offchainAccounting": {
-      "url": "https://github.com/katana-network/sushi-v3-lp-staking-offchainAccounting"
     },
     "lidofinance/governance-crosschain-bridges": {
       "url": "https://github.com/lidofinance/governance-crosschain-bridges",
@@ -730,22 +651,6 @@
     },
     "matter-labs/zksync-sso-contracts": {
       "url": "https://github.com/matter-labs/zksync-sso-contracts"
-    },
-    "morph-l2/LRT-Deposit": {
-      "url": "https://github.com/morph-l2/LRT-Deposit"
-    },
-    "morph-l2/go-ethereum": {
-      "url": "https://github.com/morph-l2/go-ethereum"
-    },
-    "morph-l2/morph": {
-      "url": "https://github.com/morph-l2/morph"
-    },
-    "morph-l2/morph-reth": {
-      "url": "https://github.com/morph-l2/morph-reth"
-    },
-    "morph-l2/tendermint": {
-      "url": "https://github.com/morph-l2/tendermint",
-      "fork_of": "tendermint/tendermint"
     },
     "op-rs/kona": {
       "url": "https://github.com/op-rs/kona"
@@ -923,9 +828,6 @@
     },
     "taikoxyz/taiko-mono-oz-audit": {
       "url": "https://github.com/taikoxyz/taiko-mono-oz-audit"
-    },
-    "tendermint/tendermint": {
-      "url": "https://github.com/tendermint/tendermint"
     },
     "tornadocash/tornado-anonymity-mining": {
       "url": "https://github.com/tornadocash/tornado-anonymity-mining"
