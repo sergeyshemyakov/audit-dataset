@@ -3,7 +3,6 @@
 pragma solidity 0.8.24;
 
 import {UncheckedMath} from "../../common/libraries/UncheckedMath.sol";
-
 import {MerkleWrongIndex, MerkleWrongLength} from "../L1ContractErrors.sol";
 import {Merkle} from "./Merkle.sol";
 

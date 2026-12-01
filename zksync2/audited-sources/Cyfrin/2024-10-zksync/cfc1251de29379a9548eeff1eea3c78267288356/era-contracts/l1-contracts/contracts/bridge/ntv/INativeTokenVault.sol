@@ -43,8 +43,5 @@ interface INativeTokenVault {
     function assetId(address token) external view returns (bytes32);
 
     /// @notice Used to get the expected bridged token address corresponding to its native counterpart
-    function calculateCreate2TokenAddress(uint256 _originChainId, address _originToken)
-        external
-        view
-        returns (address);
+    function calculateCreate2TokenAddress(uint256 _originChainId, address _originToken) external view returns (address);
 }

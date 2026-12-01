@@ -2,8 +2,8 @@
 
 pragma solidity 0.8.20;
 
-import {EfficientCall} from "./libraries/EfficientCall.sol";
 import {REAL_SYSTEM_CONTEXT_CONTRACT} from "./Constants.sol";
+import {EfficientCall} from "./libraries/EfficientCall.sol";
 
 /**
  * @author Matter Labs
@@ -60,9 +60,8 @@ contract GasBoundCaller {
 
         // It is possible that pubdataPublishedAfter < pubdataPublishedBefore if the call, e.g. removes
         // some of the previously created state diffs
-        uint256 pubdataSpent = pubdataPublishedAfter > pubdataPublishedBefore
-            ? pubdataPublishedAfter - pubdataPublishedBefore
-            : 0;
+        uint256 pubdataSpent =
+            pubdataPublishedAfter > pubdataPublishedBefore ? pubdataPublishedAfter - pubdataPublishedBefore : 0;
 
         uint256 pubdataPrice = REAL_SYSTEM_CONTEXT_CONTRACT.gasPerPubdataByte();
 

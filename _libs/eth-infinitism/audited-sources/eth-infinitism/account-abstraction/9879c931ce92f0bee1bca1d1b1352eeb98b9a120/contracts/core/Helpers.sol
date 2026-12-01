@@ -25,9 +25,7 @@ struct ValidationData {
  * Also convert zero validUntil to type(uint48).max.
  * @param validationData - The packed validation data.
  */
-function _parseValidationData(
-    uint256 validationData
-) pure returns (ValidationData memory data) {
+function _parseValidationData(uint256 validationData) pure returns (ValidationData memory data) {
     address aggregator = address(uint160(validationData));
     uint48 validUntil = uint48(validationData >> 160);
     if (validUntil == 0) {
@@ -42,16 +40,12 @@ function _parseValidationData(
  * @param validationData          - The packed validation data of the account.
  * @param paymasterValidationData - The packed validation data of the paymaster.
  */
-function _intersectTimeRange(
-    uint256 validationData,
-    uint256 paymasterValidationData
-) pure returns (ValidationData memory) {
-    ValidationData memory accountValidationData = _parseValidationData(
-        validationData
-    );
-    ValidationData memory pmValidationData = _parseValidationData(
-        paymasterValidationData
-    );
+function _intersectTimeRange(uint256 validationData, uint256 paymasterValidationData)
+    pure
+    returns (ValidationData memory)
+{
+    ValidationData memory accountValidationData = _parseValidationData(validationData);
+    ValidationData memory pmValidationData = _parseValidationData(paymasterValidationData);
     address aggregator = accountValidationData.aggregator;
     if (aggregator == address(0)) {
         aggregator = pmValidationData.aggregator;
@@ -61,8 +55,12 @@ function _intersectTimeRange(
     uint48 pmValidAfter = pmValidationData.validAfter;
     uint48 pmValidUntil = pmValidationData.validUntil;
 
-    if (validAfter < pmValidAfter) validAfter = pmValidAfter;
-    if (validUntil > pmValidUntil) validUntil = pmValidUntil;
+    if (validAfter < pmValidAfter) {
+        validAfter = pmValidAfter;
+    }
+    if (validUntil > pmValidUntil) {
+        validUntil = pmValidUntil;
+    }
     return ValidationData(aggregator, validAfter, validUntil);
 }
 
@@ -70,13 +68,8 @@ function _intersectTimeRange(
  * Helper to pack the return value for validateUserOp.
  * @param data - The ValidationData to pack.
  */
-function _packValidationData(
-    ValidationData memory data
-) pure returns (uint256) {
-    return
-        uint160(data.aggregator) |
-        (uint256(data.validUntil) << 160) |
-        (uint256(data.validAfter) << (160 + 48));
+function _packValidationData(ValidationData memory data) pure returns (uint256) {
+    return uint160(data.aggregator) | (uint256(data.validUntil) << 160) | (uint256(data.validAfter) << (160 + 48));
 }
 
 /**
@@ -85,36 +78,28 @@ function _packValidationData(
  * @param validUntil - Last timestamp this UserOperation is valid (or zero for infinite).
  * @param validAfter - First timestamp this UserOperation is valid.
  */
-function _packValidationData(
-    bool sigFailed,
-    uint48 validUntil,
-    uint48 validAfter
-) pure returns (uint256) {
-    return
-        (sigFailed ? 1 : 0) |
-        (uint256(validUntil) << 160) |
-        (uint256(validAfter) << (160 + 48));
+function _packValidationData(bool sigFailed, uint48 validUntil, uint48 validAfter) pure returns (uint256) {
+    return (sigFailed ? 1 : 0) | (uint256(validUntil) << 160) | (uint256(validAfter) << (160 + 48));
 }
 
 /**
  * keccak function over calldata.
  * @dev copy calldata into memory, do keccak and drop allocated memory. Strangely, this is more efficient than letting solidity do it.
  */
-    function calldataKeccak(bytes calldata data) pure returns (bytes32 ret) {
-        assembly {
-            let mem := mload(0x40)
-            let len := data.length
-            calldatacopy(mem, data.offset, len)
-            ret := keccak256(mem, len)
-        }
+function calldataKeccak(bytes calldata data) pure returns (bytes32 ret) {
+    assembly {
+        let mem := mload(0x40)
+        let len := data.length
+        calldatacopy(mem, data.offset, len)
+        ret := keccak256(mem, len)
     }
-
+}
 
 /**
  * The minimum of two numbers.
  * @param a - First number.
  * @param b - Second number.
  */
-    function min(uint256 a, uint256 b) pure returns (uint256) {
-        return a < b ? a : b;
-    }
+function min(uint256 a, uint256 b) pure returns (uint256) {
+    return a < b ? a : b;
+}

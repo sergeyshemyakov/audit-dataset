@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "taiko",
   "reports": [
     {
       "id": "code4rena-taiko-2024-04",
       "report_file": "2024_04-code4rena-taiko.md",
-      "title": "Taiko Findings & Analysis Report (Code4rena)",
+      "title": "Taiko Findings & Analysis Report",
       "description": "Code4rena competitive audit (March 6-27, 2024) of the 81 Taiko protocol contracts in the contest mirror repository, covering the L1 rollup libraries, L2 anchor contract, bridge, signal service, vaults, SGX verifier and attestation, governance, airdrop and token-pool contracts. It reports five High and fourteen Medium findings; the sponsor-named fix pull requests in taiko-mono were not reviewed by the wardens.",
       "isRelevant": true,
       "auditor": "Code4rena",
@@ -1447,12 +1447,13 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-taiko-protocol-2024-06",
       "report_file": "2024_06-openzeppelin-taiko-protocol-audit.md",
-      "title": "Taiko Protocol Audit (OpenZeppelin)",
+      "title": "Taiko Protocol Audit",
       "description": "Three-phase OpenZeppelin audit of the Taiko protocol contracts in taiko-mono: phases 1 and 2 at b47fc34 covered TaikoL1/L2 and libraries, tiers and verifiers, bridge, signal service, vaults, governance, token and grants contracts, and phase 3 at dd8725f covered the Bridge, QuotaManager, DelegateOwner, BridgedTaikoToken, BridgedERC20 and ERC20Vault. It reports 2 Critical and 3 High findings (H-02 only partially resolved), with fixes reviewed at the commits named per finding.",
       "isRelevant": true,
       "auditor": "OpenZeppelin",
@@ -3309,15 +3310,31 @@
                   "status": "partially_audited_without_major_findings"
                 }
               ]
+            },
+            "packages/protocol/utils/generate_genesis/taikoL2.ts": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b47fc34cb0e7fe9b7ebd9416b3051a067483b860",
+                    "timestamp": "2024-03-01T09:02:54Z",
+                    "url": "https://github.com/taikoxyz/taiko-mono/commit/b47fc34cb0e7fe9b7ebd9416b3051a067483b860"
+                  },
+                  "status": "not_audited"
+                }
+              ]
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-taiko-ontake-fork-2024-11",
       "report_file": "2024_11-openzeppelin-taiko-ontake-fork-audit.md",
-      "title": "Taiko Ontake Fork Audit (OpenZeppelin)",
+      "title": "Taiko Ontake Fork Audit",
       "description": "OpenZeppelin diff audit of the Ontake fork changes to the Taiko L1 rollup libraries, TaikoL1, TaikoL2 and Lib1559Math since b47fc34, plus full review of the new LibBonds, LibData and compose verifiers, at fd1c039 of the private taiko-mono-oz-audit mirror (commit also served by taiko-mono). It reports no Critical or High findings; all Medium, Low and Note findings were resolved in follow-up pull requests.",
       "isRelevant": true,
       "auditor": "OpenZeppelin",
@@ -3789,7 +3806,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "halborn-taiko-dao-contracts-draft-2025-02",
@@ -4006,7 +4024,9 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded"
     },
     {
       "id": "halborn-taiko-alethia-pacaya-2025-03",
@@ -4185,10 +4205,27 @@
                   "status": "partially_audited_without_major_findings"
                 }
               ]
+            },
+            "packages/protocol/contracts/shared/bridge/Bridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a1e4ed7f3cf72734d518e12ea6aa1df834ac469a",
+                    "timestamp": "2025-02-19T03:24:33Z",
+                    "url": "https://github.com/taikoxyz/taiko-mono/commit/a1e4ed7f3cf72734d518e12ea6aa1df834ac469a"
+                  },
+                  "status": "not_audited"
+                }
+              ]
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded"
     },
     {
       "id": "halborn-taiko-dao-contracts-2025-03",
@@ -4603,7 +4640,9 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded"
     },
     {
       "id": "openzeppelin-taiko-shasta-protocol-re-audit-2026-01",
@@ -5241,7 +5280,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-taiko-shasta-protocol-2026-01",
@@ -6253,12 +6293,13 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "quillaudits-taiko-bridge-vaults-2024-02",
       "report_file": "2024_02-quillaudits-taiko-bridge-vaults-audit.md",
-      "title": "Taiko Audit Report (QuillAudits)",
+      "title": "Taiko Audit Report",
       "description": "QuillAudits review of the Taiko bridge, signal service, ERC20/ERC721/ERC1155 vaults and bridged token contracts on the based_contestable_zkrollup branch of taiko-mono, reporting four High findings in the Bridge and vaults. Fixes were verified on main at f7a12b8 plus a few follow-up pull requests.",
       "isRelevant": true,
       "auditor": "QuillAudits",
@@ -6614,12 +6655,13 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "sigma-prime-taiko-smart-contracts-2024-02",
       "report_file": "2024_02-sigma-prime-taiko-smart-contract-security-assessment.md",
-      "title": "Taiko Smart Contract Security Assessment (Sigma Prime)",
+      "title": "Taiko Smart Contract Security Assessment",
       "description": "Sigma Prime security assessment of all Solidity contracts in the taiko-mono protocol directories (4844, bridge, common, L1, L2, libs, signal, thirdparty, tokenvault), covering the contestable rollup, prover assignment hooks, SGX verifier, bridge and vaults. It reports 3 Critical and 5 High findings, all resolved in the listed pull requests and retested at 59c322d.",
       "isRelevant": true,
       "auditor": "Sigma Prime",
@@ -7141,7 +7183,9 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded"
     }
   ]
 }

@@ -7,7 +7,6 @@ import {SafeERC20} from "../openzeppelin/token/ERC20/utils/SafeERC20.sol";
 
 import {BASE_TOKEN_SYSTEM_CONTRACT, BOOTLOADER_FORMAL_ADDRESS} from "../Constants.sol";
 import {IPaymasterFlow} from "../interfaces/IPaymasterFlow.sol";
-
 import {EfficientCall} from "./EfficientCall.sol";
 import {RLPEncoder} from "./RLPEncoder.sol";
 

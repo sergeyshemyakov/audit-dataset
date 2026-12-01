@@ -2,9 +2,9 @@
 // We use a floating point pragma here so it can be used within other projects that interact with the ZKsync ecosystem without using our exact pragma version.
 pragma solidity ^0.8.21;
 
-import {Diamond} from "./libraries/Diamond.sol";
 import {L2CanonicalTransaction} from "../common/Messaging.sol";
 import {FeeParams} from "./chain-deps/ZKChainStorage.sol";
+import {Diamond} from "./libraries/Diamond.sol";
 
 // import {IBridgehub} from "../bridgehub/IBridgehub.sol";
 
@@ -44,9 +44,7 @@ interface IChainTypeManager {
 
     /// @dev emitted when an chain registers and a GenesisUpgrade happens
     event GenesisUpgrade(
-        address indexed _zkChain,
-        L2CanonicalTransaction _l2Transaction,
-        uint256 indexed _protocolVersion
+        address indexed _zkChain, L2CanonicalTransaction _l2Transaction, uint256 indexed _protocolVersion
     );
 
     /// @notice pendingAdmin is changed
@@ -158,10 +156,7 @@ interface IChainTypeManager {
 
     function getSemverProtocolVersion() external view returns (uint32, uint32, uint32);
 
-    function forwardedBridgeBurn(
-        uint256 _chainId,
-        bytes calldata _data
-    ) external returns (bytes memory _bridgeMintData);
+    function forwardedBridgeBurn(uint256 _chainId, bytes calldata _data) external returns (bytes memory _bridgeMintData);
 
     function forwardedBridgeMint(uint256 _chainId, bytes calldata _data) external returns (address);
 

@@ -307,10 +307,7 @@ error UnsupportedProofBatchEncoding(uint8 version);
 error UnsupportedExecuteBatchEncoding(uint8 version);
 // 0xd7d93e1f
 error IncorrectBatchBounds(
-    uint256 processFromExpected,
-    uint256 processToExpected,
-    uint256 processFromProvided,
-    uint256 processToProvided
+    uint256 processFromExpected, uint256 processToExpected, uint256 processFromProvided, uint256 processToProvided
 );
 // 0x64107968
 error AssetHandlerNotRegistered(bytes32 assetId);

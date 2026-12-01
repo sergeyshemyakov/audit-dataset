@@ -2,13 +2,27 @@
 
 pragma solidity 0.8.20;
 
-import {ICompressor, OPERATION_BITMASK, LENGTH_BITS_OFFSET, MAX_ENUMERATION_INDEX_SIZE} from "./interfaces/ICompressor.sol";
+import {KNOWN_CODE_STORAGE_CONTRACT, L1_MESSENGER_CONTRACT, STATE_DIFF_ENTRY_SIZE} from "./Constants.sol";
+import {
+    DerivedKeyNotEqualToCompressedValue,
+    DictionaryLengthNotFourTimesSmallerThanEncoded,
+    EncodedAndRealBytecodeChunkNotEqual,
+    EncodedLengthNotFourTimesSmallerThanOriginal,
+    IndexOutOfBounds,
+    IndexSizeError,
+    UnsupportedOperation,
+    ValueMismatch
+} from "./SystemContractErrors.sol";
+import {
+    ICompressor,
+    LENGTH_BITS_OFFSET,
+    MAX_ENUMERATION_INDEX_SIZE,
+    OPERATION_BITMASK
+} from "./interfaces/ICompressor.sol";
 import {ISystemContract} from "./interfaces/ISystemContract.sol";
-import {Utils} from "./libraries/Utils.sol";
-import {UnsafeBytesCalldata} from "./libraries/UnsafeBytesCalldata.sol";
 import {EfficientCall} from "./libraries/EfficientCall.sol";
-import {L1_MESSENGER_CONTRACT, STATE_DIFF_ENTRY_SIZE, KNOWN_CODE_STORAGE_CONTRACT} from "./Constants.sol";
-import {DerivedKeyNotEqualToCompressedValue, EncodedAndRealBytecodeChunkNotEqual, DictionaryLengthNotFourTimesSmallerThanEncoded, EncodedLengthNotFourTimesSmallerThanOriginal, IndexOutOfBounds, IndexSizeError, ValueMismatch, UnsupportedOperation} from "./SystemContractErrors.sol";
+import {UnsafeBytesCalldata} from "./libraries/UnsafeBytesCalldata.sol";
+import {Utils} from "./libraries/Utils.sol";
 
 /**
  * @author Matter Labs
@@ -42,10 +56,11 @@ contract Compressor is ICompressor, ISystemContract {
     /// @dev Currently, the method may be called only from the bootloader because the server is not ready to publish bytecodes
     /// in internal transactions. However, in the future, we will allow everyone to publish compressed bytecodes.
     /// @dev Read more about the compression: https://github.com/matter-labs/zksync-era/blob/main/docs/guides/advanced/compression.md
-    function publishCompressedBytecode(
-        bytes calldata _bytecode,
-        bytes calldata _rawCompressedData
-    ) external onlyCallFromBootloader returns (bytes32 bytecodeHash) {
+    function publishCompressedBytecode(bytes calldata _bytecode, bytes calldata _rawCompressedData)
+        external
+        onlyCallFromBootloader
+        returns (bytes32 bytecodeHash)
+    {
         unchecked {
             (bytes calldata dictionary, bytes calldata encodedData) = _decodeRawBytecode(_rawCompressedData);
 
@@ -154,10 +169,7 @@ contract Compressor is ICompressor, ISystemContract {
             uint8 operation = metadata & OPERATION_BITMASK;
             uint8 len = operation == 0 ? 32 : metadata >> LENGTH_BITS_OFFSET;
             _verifyValueCompression(
-                initValue,
-                finalValue,
-                operation,
-                _compressedStateDiffs[stateDiffPtr:stateDiffPtr + len]
+                initValue, finalValue, operation, _compressedStateDiffs[stateDiffPtr:stateDiffPtr + len]
             );
             stateDiffPtr += len;
         }
@@ -176,9 +188,8 @@ contract Compressor is ICompressor, ISystemContract {
 
             uint256 initValue = stateDiff.readUint256(92);
             uint256 finalValue = stateDiff.readUint256(124);
-            uint256 compressedEnumIndex = _sliceToUint256(
-                _compressedStateDiffs[stateDiffPtr:stateDiffPtr + _enumerationIndexSize]
-            );
+            uint256 compressedEnumIndex =
+                _sliceToUint256(_compressedStateDiffs[stateDiffPtr:stateDiffPtr + _enumerationIndexSize]);
             if (enumIndex != compressedEnumIndex) {
                 revert ValueMismatch(enumIndex, compressedEnumIndex);
             }
@@ -189,10 +200,7 @@ contract Compressor is ICompressor, ISystemContract {
             uint8 operation = metadata & OPERATION_BITMASK;
             uint8 len = operation == 0 ? 32 : metadata >> LENGTH_BITS_OFFSET;
             _verifyValueCompression(
-                initValue,
-                finalValue,
-                operation,
-                _compressedStateDiffs[stateDiffPtr:stateDiffPtr + len]
+                initValue, finalValue, operation, _compressedStateDiffs[stateDiffPtr:stateDiffPtr + len]
             );
             stateDiffPtr += len;
         }
@@ -209,9 +217,11 @@ contract Compressor is ICompressor, ISystemContract {
     ///    - 2 bytes: the bytes length of the dictionary
     ///    - N bytes: the dictionary
     ///    - M bytes: the encoded data
-    function _decodeRawBytecode(
-        bytes calldata _rawCompressedData
-    ) internal pure returns (bytes calldata dictionary, bytes calldata encodedData) {
+    function _decodeRawBytecode(bytes calldata _rawCompressedData)
+        internal
+        pure
+        returns (bytes calldata dictionary, bytes calldata encodedData)
+    {
         unchecked {
             // The dictionary length can't be more than 2^16, so it fits into 2 bytes.
             uint256 dictionaryLen = uint256(_rawCompressedData.readUint16(0));

@@ -11,11 +11,7 @@ import {AccessControlUpgradeable} from "@openzeppelin/contracts-upgradeable/acce
  * @notice Transparent proxy upgradeable OFT adapter using KATVault for transfers during lock period
  * @dev Works around locked transferFrom() by using vault.transferKat() with exempted transfer()
  */
-contract KATCustomOFTAdapterUpgradeable is
-    KATOFTAdapterStorageLayout,
-    OFTAdapterUpgradeable,
-    AccessControlUpgradeable
-{
+contract KATCustomOFTAdapterUpgradeable is KATOFTAdapterStorageLayout, OFTAdapterUpgradeable, AccessControlUpgradeable {
     /// @notice Role identifier for users allowed to bridge tokens
     bytes32 public constant BRIDGE_USER = keccak256("BRIDGE_USER");
 
@@ -53,7 +49,13 @@ contract KATCustomOFTAdapterUpgradeable is
         uint256 _amountLD,
         uint256 _minAmountLD,
         uint32 _dstEid
-    ) internal virtual override onlyRole(BRIDGE_USER) returns (uint256 amountSentLD, uint256 amountReceivedLD) {
+    )
+        internal
+        virtual
+        override
+        onlyRole(BRIDGE_USER)
+        returns (uint256 amountSentLD, uint256 amountReceivedLD)
+    {
         OftAdapterStorage storage $ = _getStorage();
         require(address($.vault) != address(0), "KATCustomOFTAdapter: vault not set");
 

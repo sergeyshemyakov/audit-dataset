@@ -4,7 +4,6 @@ pragma solidity 0.8.28;
 
 import {IL2ContractDeployer} from "../common/interfaces/IL2ContractDeployer.sol";
 import {IComplexUpgrader} from "../state-transition/l2-deps/IComplexUpgrader.sol";
-
 import {Bytes} from "../vendor/Bytes.sol";
 import {L2UpgradeTxLib} from "./L2UpgradeTxLib.sol";
 import {SettlementLayerV31UpgradeBase} from "./SettlementLayerV31UpgradeBase.sol";

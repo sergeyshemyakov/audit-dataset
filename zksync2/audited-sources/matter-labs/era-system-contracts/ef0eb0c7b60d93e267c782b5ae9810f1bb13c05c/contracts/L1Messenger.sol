@@ -158,8 +158,8 @@ contract L1Messenger is IL1Messenger, ISystemContract {
         // - keccakGasCost(64) and gasSpentOnMessageHashing when reconstructing Messages
         // - at most 1 time keccakGasCost(64) when building the Merkle tree (as merkle tree can contain
         // ~2*N nodes, where the first N nodes are leaves the hash of which is calculated on the previous step).
-        uint256 gasToPay = pubdataLen * gasPerPubdataBytes + keccakGasCost(L2_TO_L1_LOG_SERIALIZE_SIZE)
-            + 3 * keccakGasCost(64) + gasSpentOnMessageHashing;
+        uint256 gasToPay = pubdataLen * gasPerPubdataBytes + keccakGasCost(L2_TO_L1_LOG_SERIALIZE_SIZE) + 3
+            * keccakGasCost(64) + gasSpentOnMessageHashing;
         SystemContractHelper.burnGas(Utils.safeCastToU32(gasToPay));
 
         emit L1MessageSent(msg.sender, hash, _message);

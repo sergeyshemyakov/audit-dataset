@@ -65,10 +65,7 @@ interface IValidatorTimelock is IExecutor {
     /// @dev Set the delay between committing and executing batches.
     function setExecutionDelay(uint32 _executionDelay) external;
     /// @dev Returns the timestamp when `_l2BatchNumber` was committed.
-    function getCommittedBatchTimestamp(address _chainAddress, uint256 _l2BatchNumber)
-        external
-        view
-        returns (uint256);
+    function getCommittedBatchTimestamp(address _chainAddress, uint256 _l2BatchNumber) external view returns (uint256);
 
     /// @notice Revokes the specified validator roles for a given validator on the target chain.
     /// @param _chainAddress The address identifier of the ZK chain.

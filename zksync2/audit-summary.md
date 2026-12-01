@@ -9,7 +9,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: OpenZeppelin
 - Date: 2022-09-30
 - Description: OpenZeppelin audit of the zkSync 2.0 layer 1 Diamond-proxy rollup contracts (DiamondProxy, Executor, Mailbox, DiamondCut, Getters, Governance facets and supporting libraries) at a zksync-2-dev commit, with the Verifier and priority mode out of scope. Fixes for the four Medium and other findings were made in private zksync-2-dev commits.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-2-dev"><code>matter-labs/zksync-2-dev</code></a>
 
@@ -29,7 +29,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Code4rena
 - Date: 2023-01-04
 - Description: Code4rena contest (Oct 28 - Nov 9, 2022) on the zkSync v2 L1 Diamond-proxy contracts, L1/L2 bridges and common helpers in the code-423n4/2022-10-zksync repository, with the PLONK verifier contracts out of scope. It yielded two Medium findings and no High findings.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/code-423n4/2022-10-zksync"><code>code-423n4/2022-10-zksync</code></a>
 
@@ -43,7 +43,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: OpenZeppelin
 - Date: 2023-01-27
 - Description: OpenZeppelin audit of the zkSync Era bootloader (bootloader.yul) and the BootloaderUtilities, L2EthToken and MsgValueSimulator system contracts with their interfaces and the RLPEncoder library, at a single system-contracts commit. Per-finding fixes were reviewed in follow-up pull requests.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-system-contracts"><code>matter-labs/era-system-contracts</code></a>
 
@@ -92,7 +92,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: OpenZeppelin
 - Date: 2023-03-08
 - Description: OpenZeppelin differential audit of changes to the zkSync Era L1 contracts (Mailbox, Governance and Getters facets, AllowList, Config, Storage, DiamondInit and interfaces), focused on ETH bridging and gas-related modifications, plus full audits of AddressAliasHelper.sol and L2ContractHelper.sol. Per-finding fixes were reviewed in follow-up pull requests.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -110,13 +110,13 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/matter-labs/era-contracts/commit/6365a8bbe412ff0a526905d4d87e78da5cb072e8"><code>6365a8bbe412ff0a526905d4d87e78da5cb072e8</code></a> | March 1, 2023 | <code>ethereum/contracts/common/AllowList.sol</code><br><code>ethereum/contracts/common/interfaces/IAllowList.sol</code><br><code>ethereum/contracts/zksync/Storage.sol</code><br><code>ethereum/contracts/zksync/facets/Mailbox.sol</code> |
 | <a href="https://github.com/matter-labs/era-contracts/commit/57f702de081d513adf226fedddb80a5ef6acccf6"><code>57f702de081d513adf226fedddb80a5ef6acccf6</code></a> | March 3, 2023 | <code>ethereum/contracts/zksync/facets/Mailbox.sol</code> |
 
-## zkSync Era System Contracts contest Findings &amp; Analysis Report (Code4rena)
+## zkSync Era System Contracts contest Findings &amp; Analysis Report
 
 - Report: [2023_03-code4rena-zksync-era-system-contracts.md](<reports/2023_03-code4rena-zksync-era-system-contracts.md>)
 - Auditor: Code4rena
 - Date: 2023-06-14
 - Description: Code4rena contest (10 to 19 March 2023) on the 40 zkSync Era L2 system contracts, libraries and interfaces (2,418 SLOC) in the contest repository, with the bootloader explicitly out of scope. One High (MsgValueSimulator self-call) and five Medium findings were reported, with no fix commits named.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/code-423n4/2023-03-zksync"><code>code-423n4/2023-03-zksync</code></a>
 
@@ -130,7 +130,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: OpenZeppelin
 - Date: 2023-03-09
 - Description: OpenZeppelin audit (23 January to 17 February 2023) of the zkSync Era L1/L2 ERC-20 token bridge contracts and of system-contracts pull request #170, covering the new bootloader fee model (diff) and several system contracts. One High finding (operator refund overflow in the bootloader) and five Medium findings were reported, with fix commits listed for most issues.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -175,13 +175,13 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/matter-labs/era-system-contracts/commit/5398a912bfea085fe9eeca3b623c7ca255983156"><code>5398a912bfea085fe9eeca3b623c7ca255983156</code></a> | March 7, 2023 | <code>contracts/NonceHolder.sol</code> |
 | <a href="https://github.com/matter-labs/era-system-contracts/commit/56b323195d4dd1f23c434d60d66b84e4e1b4ec98"><code>56b323195d4dd1f23c434d60d66b84e4e1b4ec98</code></a> | March 8, 2023 | <code>bootloader/bootloader.yul</code> |
 
-## zkSync WETH Bridge Audit (OpenZeppelin)
+## zkSync WETH Bridge Audit
 
 - Report: [2023_03-openzeppelin-zksync-weth-bridge-audit.md](<reports/2023_03-openzeppelin-zksync-weth-bridge-audit.md>)
 - Auditor: OpenZeppelin
 - Date: 2023-03-31
 - Description: OpenZeppelin audit (27 to 31 March 2023) of the L1/L2 WETH bridge contracts and their bridge interfaces in the zksync-2-contracts repository (now public as era-contracts). No Critical or High issues were found; one Medium, four Low and five Note findings were reported, with fixes reviewed in individual pull requests.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -203,7 +203,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Halborn
 - Date: 2023-04-04
 - Description: Halborn audit (January to March 2023) of the zkSync Era zero-knowledge circuits in sync_vm (VM, glue circuits such as log sorting, storage validity and demultiplexing, precompiles, scheduler and recursion) and of the L1 PLONK verifier contracts. It found one Critical completeness bug in the storage validity circuit, which was fixed, plus minor issues.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/sync_vm"><code>matter-labs/sync_vm</code></a>
 
@@ -228,7 +228,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2023-05-01
 - Description: OpenZeppelin diff audit (24 April to 1 May 2023) of system-contracts pull request #258 (gas handling for .transfer/.send via MsgValueSimulator) and of zksync-2-contracts bridge changes (new L2Weth, L2 refund recipient, per-user deposit limits). No Critical or High findings were reported; one Medium and several low-severity issues, most resolved in listed fix commits.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-system-contracts"><code>matter-labs/era-system-contracts</code></a>
 
@@ -256,7 +256,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2023-06-30
 - Description: OpenZeppelin diff audit of system-contracts PR #272 and zksync-2-contracts PR #143, which introduce a forced L2 upgrade transaction type and move bootloader/default-account/verifier updates from the Governance facet into a time-delayed DefaultUpgrade contract. One High finding (unset L2 upgrade block number blocking future upgrades) was reported in the L1 upgrade and Executor code, and no issue was marked resolved in the report.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-system-contracts"><code>matter-labs/era-system-contracts</code></a>
 
@@ -276,7 +276,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2023-07-31
 - Description: OpenZeppelin diff audit of system-contracts PR #285 and zksync-2-contracts PR #169, which separate batches from L2 blocks in the bootloader, SystemContext and Executor, including L2 block hashing and timestamp invariants. No High or Critical findings were reported; the single Medium (constant block difficulty) was acknowledged and all Low/Note findings were fixed in follow-up PRs.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-system-contracts"><code>matter-labs/era-system-contracts</code></a>
 
@@ -306,7 +306,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2023-09-14
 - Description: OpenZeppelin diff audit of system-contracts PR #283 and zksync-2-contracts PR #165, which split system and user logs, add L1Messenger rolling hashes and Compressor-verified compressed state diffs and bytecode pubdata, and move related checks into the L1 Executor. One High finding (bytecode of L2-originated deployments not published to L1) was reported in the Compressor and, like all other findings, was resolved in follow-up PRs.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-system-contracts"><code>matter-labs/era-system-contracts</code></a>
 
@@ -356,7 +356,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: Code4rena
 - Date: 2024-02-29
 - Description: Code4rena competitive audit (October 2-23, 2023) of zkSync Era&#x27;s L1 contracts, L2 system contracts, bootloader, Yul precompiles, L2 bridges and the boojum-based zkEVM circuits. It reports 6 High findings, all in the circuits (main VM and log sorter), plus Medium and QA issues.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/code-423n4/2023-10-zksync"><code>code-423n4/2023-10-zksync</code></a>
 
@@ -370,7 +370,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2023-10-27
 - Description: OpenZeppelin audit of era-system-contracts PR #41, which introduces a more efficient keccak256 precompile (padding moved into the circuit) and the bootloader/ContractDeployer logic to upgrade to it. Only Low and Note issues were found, all resolved in follow-up PRs.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-system-contracts"><code>matter-labs/era-system-contracts</code></a>
 
@@ -389,6 +389,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: Spearbit
 - Date: 2023-11-28
 - Description: Spearbit review of the snark-wrapper constraints (with the Poseidon2 circuit gadgets in rescue-poseidon) that encode a Boojum STARK verifier inside the final PLONK compression SNARK, checked for faithful translation of the native era-boojum and rescue-poseidon verifier code. No translation errors were found; two Low issues concern public-input aggregation.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/snark-wrapper"><code>matter-labs/snark-wrapper</code></a>
 
@@ -414,7 +415,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2023-12-22
 - Description: Diff audit of zkSync Era L1/L2 contracts (era-contracts c44852f to 2e0734b) and system contracts (era-system-contracts 4dca36d to 0b238cd), covering the AllowList removal, ValidatorTimelock timestamp packing and L2StandardERC20 reinitialization. New contracts (Governance timelock, BaseZkSyncUpgrade/DefaultUpgrade, LibMap) and ValidatorTimelock were audited in full.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -455,7 +456,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2023-12-05
 - Description: Diff audit of the zkSync Era v1.4.1-integration changes to the L1 diamond facets, interfaces and TransactionValidator (era-contracts 518bfff) and to the bootloader, Compressor and L1Messenger system contracts (era-system-contracts ef0eb0c) relative to previously audited commits. Base, Admin and TransactionValidator were audited as a whole.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -486,7 +487,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2023-12-13
 - Description: Audit of the zkSync Era short-term fee model changes in the L1 diamond facets, interfaces and TransactionValidator (era-contracts 2e0734b) and in the bootloader, Compressor, L1Messenger and IMailbox system contracts (era-system-contracts 0b238cd). The changes make the operator supply L2 gas and pubdata prices and add governor-configurable fee parameters for L1-to-L2 transactions.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -512,7 +513,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-01-19
 - Description: Audit of the zkSync Era EIP-4844 (blob pubdata) upgrade in era-contracts at abcbaf3 (zk-4844 branch), covering L1 Executor, Config, IExecutor, L2ContractAddresses and the new BlobVersionedHash.yul, plus the bootloader, L1Messenger, Constants and the new PubdataChunkPublisher system contracts. New contracts were audited in full and the rest only for the diff.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -537,7 +538,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: Code4rena
 - Date: 2024-05-29
 - Description: Code4rena competitive audit (March 7-28, 2024) of the zkSync Era shared-bridge / state-transition upgrade: L1 bridges, Bridgehub, StateTransitionManager and chain facets, governance, upgrades, the bootloader, L2 system contracts and precompiles, and L2 bridges, with the Verifier and some upgrade/test contracts out of scope. It reports one High finding (paymaster refund in the bootloader) and four Medium findings, with no fix commits named.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/code-423n4/2024-03-zksync"><code>code-423n4/2024-03-zksync</code></a>
 
@@ -551,7 +552,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-03-22
 - Description: Audit of the ZK governance token (ZkTokenV1, an upgradeable ERC-20 with permit and vote delegation), the ZkCappedMinter and the airdrop ZkMerkleDistributor in the zk-governance repository at commit 08ec4e7. The contracts handle minting and initial distribution of the ZKsync token.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/zksync-association/zk-governance"><code>zksync-association/zk-governance</code></a>
 
@@ -573,7 +574,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-03-27
 - Description: Diff audit of the ZK Stack state-transition L1 contracts in era-contracts between base f29f2b7 and head d5c5d7a, covering the new StateTransitionManager, the generalized ValidatorTimelock, DiamondInit/DiamondProxy/storage and the Admin, Executor, Getters, Mailbox and base facets. The changes enable deploying and managing multiple ZK Chains with Validium mode and custom base tokens.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -607,7 +608,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-04-26
 - Description: Audit of the L1 governance contracts of zk-governance (ProtocolUpgradeHandler, SecurityCouncil, Guardians, Multisig, EmergencyUpgradeBoard) at a3e361d and c66fc0b, plus diff audits of the related era-contracts changes (StateTransitionManager, ValidatorTimelock, Admin/Mailbox facets, bridges and Bridgehub) from a86cf76 to 189a7fe. The upgrade decentralizes ZKsync Era protocol upgrades and adds freeze/emergency-upgrade incident response.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/zksync-association/zk-governance"><code>zksync-association/zk-governance</code></a>
 
@@ -648,7 +649,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-04-08
 - Description: Diff audit of the ZKsync VM1.5 changes in era-contracts between base f29f2b7 and head 705a4c8, covering the redesigned pubdata gas accounting in the bootloader and system contracts, the new GasBoundCaller, CodeOracle and P256Verify contracts, MsgValueSimulator stipends, and support for 6 blobs in the L1 Executor. New contracts were reviewed in full and the rest for the diff.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -668,7 +669,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-04-19
 - Description: OpenZeppelin audit of the ZKsync Association paymaster contracts (SignatureBasedPaymaster and AADistributorPaymaster with their interfaces) used to sponsor gas for ZK token airdrop claiming and delegation. Per-finding fixes were reviewed in follow-up commits.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/zksync-association/zk-governance"><code>zksync-association/zk-governance</code></a>
 
@@ -689,7 +690,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-05-28
 - Description: Diff audit of the zk-governance ZkTokenV1, ZkMerkleDistributor, minting interfaces and Nonces library from 08ec4e7 to 27763f1 (EIP-1271 delegation and new claim options), plus a full audit of ZkTokenV2 at 410452d. ZkTokenV2 only renames the already deployed token.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/zksync-association/zk-governance"><code>zksync-association/zk-governance</code></a>
 
@@ -704,7 +705,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-05-21
 - Description: Audit of the ZKsync Era L2 governor contracts (ZkProtocolGovernor, ZkTokenGovernor, ZkGovOpsGovernor) and their GovernorGuardianVeto, GovernorSettableFixedQuorum and GovernorCountingFractional extensions in zk-governance at commit 2479575. The governors run token-voting proposals for protocol upgrades, token matters and other governance operations.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/zksync-association/zk-governance"><code>zksync-association/zk-governance</code></a>
 
@@ -726,7 +727,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-08-09
 - Description: OpenZeppelin diff audit of era-contracts pull request #484 introducing custom asset bridging (asset handlers, L1/L2 native token vaults) and the related shared bridge, Bridgehub and Mailbox changes, with new contracts and selected files fully audited. Per-finding fixes were reviewed in separate follow-up pull requests.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -764,7 +765,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-08-08
 - Description: Diff audit of the ZKsync L1 governance contracts (ProtocolUpgradeHandler, Guardians, SecurityCouncil, EmergencyUpgradeBoard, Multisig and interfaces) in zksync-association/zk-governance from base 8456ffb to head b2e0143, covering the legal veto period, Guardians L2 proposal powers and freeze changes. Follow-up diff audits reviewed commit 25fcd9c and pull requests #3 and #4 (August 2024).
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/zksync-association/zk-governance"><code>zksync-association/zk-governance</code></a>
 
@@ -795,6 +796,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: ChainLight
 - Date: 2024-09-24
 - Description: ChainLight review of recently reported soundness bugs and their fixes in the zkSync Era Boojum circuits and crypto libraries (SHA256, UInt32/UInt8 gadgets, Poseidon2 parameters, permutation argument, recursive verifier transcript, gate metadata, mixed point addition), analysing root causes, variants and remediations. Four High bugs (BUGFIX-001 to BUGFIX-004) were confirmed patched; the remaining Low/Informational issues were patched, mitigated or left as Won&#x27;t Fix.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-crypto"><code>matter-labs/zksync-crypto</code></a>
 
@@ -824,7 +826,7 @@ _Commit dates unavailable: 4 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-09-26
 - Description: OpenZeppelin three-phase audit (July to September 2024) of the Yul FFLONK proof verifier (FflonkYul.sol) intended to replace the ZKsync L1 PLONK verifier, plus a review of the Executor proving flow and verifier interfaces in era-contracts for compatibility. One Critical proof-forgery issue caused by unvalidated calldata array lengths was found in phase 1 and resolved.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/fflonk-verifier"><code>matter-labs/fflonk-verifier</code></a>
 
@@ -850,7 +852,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-09-09
 - Description: Diff audit of era-contracts pull request #524 at commit 1957571 (custom errors, stricter solhint rules, OpenZeppelin v5 support, floating pragmas and gas optimizations) across L1, L2, gas-bound-caller and system contracts including the bootloader. A follow-up diff audit covered the 7ccade5 to 874bc6b changes (ZKsync renaming, clean-up, bootloader upgradeSystemContextIfNeeded removal).
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -887,7 +889,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: CodeHawks
 - Date: 2024-12-02
 - Description: CodeHawks competitive audit (October 28 - December 2, 2024) of the ZKsync Gateway release era-contracts (L1 bridges, asset router and native token vaults, Bridgehub, chain facets, DA contracts, upgrades, L2 contracts, system contracts, bootloader and precompiles) and the zk-governance L1/L2 contracts in the Cyfrin/2024-10-zksync repository. It reports 1 High (priority operation re-execution when migrating the Era chain from Gateway back to L1), 10 Medium and 18 Low findings.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/Cyfrin/2024-10-zksync"><code>Cyfrin/2024-10-zksync</code></a>
 
@@ -895,13 +897,20 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 | --- | --- | --- |
 | <a href="https://github.com/Cyfrin/2024-10-zksync/commit/cfc1251de29379a9548eeff1eea3c78267288356"><code>cfc1251de29379a9548eeff1eea3c78267288356</code></a> | October 30, 2024 | <code>era-contracts/da-contracts/contracts/CalldataDA.sol</code><br><code>era-contracts/da-contracts/contracts/DAContractsErrors.sol</code><br><code>era-contracts/da-contracts/contracts/DAUtils.sol</code><br><code>era-contracts/da-contracts/contracts/IL1DAValidator.sol</code><br><code>era-contracts/da-contracts/contracts/IL1Messenger.sol</code><br><code>era-contracts/da-contracts/contracts/RollupL1DAValidator.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/BridgeHelper.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/BridgedStandardERC20.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/L1BridgeContractErrors.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/L1ERC20Bridge.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/L1Nullifier.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/L2SharedBridgeLegacy.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/L2WrappedBaseToken.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/L2WrappedBaseTokenStore.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/asset-router/AssetRouterBase.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/asset-router/IAssetRouterBase.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/asset-router/IL1AssetRouter.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/asset-router/IL2AssetRouter.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/asset-router/L1AssetRouter.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/asset-router/L2AssetRouter.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IAssetHandler.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IBridgedStandardToken.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IL1AssetDeploymentTracker.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IL1AssetHandler.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IL1BaseTokenAssetHandler.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IL1ERC20Bridge.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IL1Nullifier.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IL1SharedBridgeLegacy.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IL2SharedBridgeLegacy.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IL2SharedBridgeLegacyFunctions.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IL2WrappedBaseToken.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/interfaces/IWETH9.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/ntv/IL1NativeTokenVault.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/ntv/IL2NativeTokenVault.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/ntv/INativeTokenVault.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/ntv/L1NativeTokenVault.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/ntv/L2NativeTokenVault.sol</code><br><code>era-contracts/l1-contracts/contracts/bridge/ntv/NativeTokenVault.sol</code><br><code>era-contracts/l1-contracts/contracts/bridgehub/Bridgehub.sol</code><br><code>era-contracts/l1-contracts/contracts/bridgehub/CTMDeploymentTracker.sol</code><br><code>era-contracts/l1-contracts/contracts/bridgehub/IBridgehub.sol</code><br><code>era-contracts/l1-contracts/contracts/bridgehub/ICTMDeploymentTracker.sol</code><br><code>era-contracts/l1-contracts/contracts/bridgehub/IMessageRoot.sol</code><br><code>era-contracts/l1-contracts/contracts/bridgehub/L1BridgehubErrors.sol</code><br><code>era-contracts/l1-contracts/contracts/bridgehub/MessageRoot.sol</code><br><code>era-contracts/l1-contracts/contracts/common/Config.sol</code><br><code>era-contracts/l1-contracts/contracts/common/Dependencies.sol</code><br><code>era-contracts/l1-contracts/contracts/common/L1ContractErrors.sol</code><br><code>era-contracts/l1-contracts/contracts/common/L2ContractAddresses.sol</code><br><code>era-contracts/l1-contracts/contracts/common/Messaging.sol</code><br><code>era-contracts/l1-contracts/contracts/common/ReentrancyGuard.sol</code><br><code>era-contracts/l1-contracts/contracts/common/interfaces/IL1Messenger.sol</code><br><code>era-contracts/l1-contracts/contracts/common/interfaces/IL2ContractDeployer.sol</code><br><code>era-contracts/l1-contracts/contracts/common/libraries/DataEncoding.sol</code><br><code>era-contracts/l1-contracts/contracts/common/libraries/DynamicIncrementalMerkle.sol</code><br><code>era-contracts/l1-contracts/contracts/common/libraries/FullMerkle.sol</code><br><code>era-contracts/l1-contracts/contracts/common/libraries/L2ContractHelper.sol</code><br><code>era-contracts/l1-contracts/contracts/common/libraries/Merkle.sol</code><br><code>era-contracts/l1-contracts/contracts/common/libraries/MessageHashing.sol</code><br><code>era-contracts/l1-contracts/contracts/common/libraries/SemVer.sol</code><br><code>era-contracts/l1-contracts/contracts/common/libraries/SystemContractsCaller.sol</code><br><code>era-contracts/l1-contracts/contracts/common/libraries/UncheckedMath.sol</code><br><code>era-contracts/l1-contracts/contracts/common/libraries/UnsafeBytes.sol</code><br><code>era-contracts/l1-contracts/contracts/governance/AccessControlRestriction.sol</code><br><code>era-contracts/l1-contracts/contracts/governance/ChainAdmin.sol</code><br><code>era-contracts/l1-contracts/contracts/governance/Common.sol</code><br><code>era-contracts/l1-contracts/contracts/governance/IAccessControlRestriction.sol</code><br><code>era-contracts/l1-contracts/contracts/governance/IChainAdmin.sol</code><br><code>era-contracts/l1-contracts/contracts/governance/IPermanentRestriction.sol</code><br><code>era-contracts/l1-contracts/contracts/governance/L2AdminFactory.sol</code><br><code>era-contracts/l1-contracts/contracts/governance/L2ProxyAdminDeployer.sol</code><br><code>era-contracts/l1-contracts/contracts/governance/PermanentRestriction.sol</code><br><code>era-contracts/l1-contracts/contracts/governance/TransitionaryOwner.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/ChainTypeManager.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/IChainTypeManager.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/L1StateTransitionErrors.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/ValidatorTimelock.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/Verifier.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-deps/DiamondInit.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-deps/DiamondProxy.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-deps/GatewayCTMDeployer.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-deps/ZKChainStorage.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-deps/facets/Admin.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-deps/facets/Executor.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-deps/facets/Getters.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-deps/facets/Mailbox.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-deps/facets/ZKChainBase.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/IAdmin.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/IDiamondInit.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/IExecutor.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/IGetters.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/IL1DAValidator.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/ILegacyGetters.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/IMailbox.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/ITransactionFilterer.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/IVerifier.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/IZKChain.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/IZKChainBase.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/data-availability/CalldataDA.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/data-availability/CalldataDAGateway.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/data-availability/RelayedSLDAValidator.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/data-availability/RollupDAManager.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/data-availability/ValidiumL1DAValidator.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/l2-deps/IComplexUpgrader.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/l2-deps/IL2GatewayUpgrade.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/l2-deps/IL2GenesisUpgrade.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/l2-deps/ISystemContext.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/libraries/BatchDecoder.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/libraries/Diamond.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/libraries/LibMap.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/libraries/PriorityQueue.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/libraries/PriorityTree.sol</code><br><code>era-contracts/l1-contracts/contracts/state-transition/libraries/TransactionValidator.sol</code><br><code>era-contracts/l1-contracts/contracts/transactionFilterer/GatewayTransactionFilterer.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/BaseZkSyncUpgrade.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/BaseZkSyncUpgradeGenesis.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/BytecodesSupplier.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/DefaultUpgrade.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/GatewayUpgrade.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/GovernanceUpgradeTimer.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/IDefaultUpgrade.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/IGatewayUpgrade.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/IL1GenesisUpgrade.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/L1GatewayHelper.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/L1GenesisUpgrade.sol</code><br><code>era-contracts/l1-contracts/contracts/upgrades/ZkSyncUpgradeErrors.sol</code><br><code>era-contracts/l1-contracts/contracts/vendor/AddressAliasHelper.sol</code><br><code>era-contracts/l2-contracts/contracts/ConsensusRegistry.sol</code><br><code>era-contracts/l2-contracts/contracts/Dependencies.sol</code><br><code>era-contracts/l2-contracts/contracts/ForceDeployUpgrader.sol</code><br><code>era-contracts/l2-contracts/contracts/L2ContractHelper.sol</code><br><code>era-contracts/l2-contracts/contracts/SystemContractsCaller.sol</code><br><code>era-contracts/l2-contracts/contracts/data-availability/DAErrors.sol</code><br><code>era-contracts/l2-contracts/contracts/data-availability/RollupL2DAValidator.sol</code><br><code>era-contracts/l2-contracts/contracts/data-availability/StateDiffL2DAValidator.sol</code><br><code>era-contracts/l2-contracts/contracts/data-availability/ValidiumL2DAValidator.sol</code><br><code>era-contracts/l2-contracts/contracts/errors/L2ContractErrors.sol</code><br><code>era-contracts/l2-contracts/contracts/interfaces/IConsensusRegistry.sol</code><br><code>era-contracts/l2-contracts/contracts/interfaces/IL2DAValidator.sol</code><br><code>era-contracts/l2-contracts/contracts/interfaces/IPaymaster.sol</code><br><code>era-contracts/l2-contracts/contracts/interfaces/IPaymasterFlow.sol</code><br><code>era-contracts/l2-contracts/contracts/vendor/AddressAliasHelper.sol</code><br><code>era-contracts/l2-contracts/contracts/verifier/Verifier.sol</code><br><code>era-contracts/l2-contracts/contracts/verifier/chain-interfaces/IVerifier.sol</code><br><code>era-contracts/system-contracts/bootloader/bootloader.yul</code><br><code>era-contracts/system-contracts/contracts/AccountCodeStorage.sol</code><br><code>era-contracts/system-contracts/contracts/BootloaderUtilities.sol</code><br><code>era-contracts/system-contracts/contracts/ComplexUpgrader.sol</code><br><code>era-contracts/system-contracts/contracts/Compressor.sol</code><br><code>era-contracts/system-contracts/contracts/Constants.sol</code><br><code>era-contracts/system-contracts/contracts/ContractDeployer.sol</code><br><code>era-contracts/system-contracts/contracts/Create2Factory.sol</code><br><code>era-contracts/system-contracts/contracts/DefaultAccount.sol</code><br><code>era-contracts/system-contracts/contracts/EmptyContract.sol</code><br><code>era-contracts/system-contracts/contracts/EventWriter.yul</code><br><code>era-contracts/system-contracts/contracts/ImmutableSimulator.sol</code><br><code>era-contracts/system-contracts/contracts/KnownCodesStorage.sol</code><br><code>era-contracts/system-contracts/contracts/L1Messenger.sol</code><br><code>era-contracts/system-contracts/contracts/L2BaseToken.sol</code><br><code>era-contracts/system-contracts/contracts/L2GatewayUpgrade.sol</code><br><code>era-contracts/system-contracts/contracts/L2GatewayUpgradeHelper.sol</code><br><code>era-contracts/system-contracts/contracts/L2GenesisUpgrade.sol</code><br><code>era-contracts/system-contracts/contracts/MsgValueSimulator.sol</code><br><code>era-contracts/system-contracts/contracts/NonceHolder.sol</code><br><code>era-contracts/system-contracts/contracts/PubdataChunkPublisher.sol</code><br><code>era-contracts/system-contracts/contracts/SloadContract.sol</code><br><code>era-contracts/system-contracts/contracts/SystemContext.sol</code><br><code>era-contracts/system-contracts/contracts/SystemContractErrors.sol</code><br><code>era-contracts/system-contracts/contracts/abstract/SystemContractBase.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IAccount.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IAccountCodeStorage.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IBaseToken.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IBootloaderUtilities.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IBridgehub.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IComplexUpgrader.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/ICompressor.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IContractDeployer.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/ICreate2Factory.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IImmutableSimulator.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IKnownCodesStorage.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IL1Messenger.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IL2DAValidator.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IL2GenesisUpgrade.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IL2SharedBridgeLegacy.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IL2StandardToken.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IL2WrappedBaseToken.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IMailbox.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IMessageRoot.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/INonceHolder.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IPaymaster.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IPaymasterFlow.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/IPubdataChunkPublisher.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/ISystemContext.sol</code><br><code>era-contracts/system-contracts/contracts/interfaces/ISystemContextDeprecated.sol</code><br><code>era-contracts/system-contracts/contracts/libraries/EfficientCall.sol</code><br><code>era-contracts/system-contracts/contracts/libraries/RLPEncoder.sol</code><br><code>era-contracts/system-contracts/contracts/libraries/SystemContractHelper.sol</code><br><code>era-contracts/system-contracts/contracts/libraries/SystemContractsCaller.sol</code><br><code>era-contracts/system-contracts/contracts/libraries/TransactionHelper.sol</code><br><code>era-contracts/system-contracts/contracts/libraries/UnsafeBytesCalldata.sol</code><br><code>era-contracts/system-contracts/contracts/libraries/Utils.sol</code><br><code>era-contracts/system-contracts/contracts/precompiles/CodeOracle.yul</code><br><code>era-contracts/system-contracts/contracts/precompiles/EcAdd.yul</code><br><code>era-contracts/system-contracts/contracts/precompiles/EcMul.yul</code><br><code>era-contracts/system-contracts/contracts/precompiles/EcPairing.yul</code><br><code>era-contracts/system-contracts/contracts/precompiles/Ecrecover.yul</code><br><code>era-contracts/system-contracts/contracts/precompiles/Keccak256.yul</code><br><code>era-contracts/system-contracts/contracts/precompiles/P256Verify.yul</code><br><code>era-contracts/system-contracts/contracts/precompiles/SHA256.yul</code><br><code>zk-governance/l1-contracts/src/EmergencyUpgradeBoard.sol</code><br><code>zk-governance/l1-contracts/src/Guardians.sol</code><br><code>zk-governance/l1-contracts/src/Multisig.sol</code><br><code>zk-governance/l1-contracts/src/ProtocolUpgradeHandler.sol</code><br><code>zk-governance/l1-contracts/src/SecurityCouncil.sol</code><br><code>zk-governance/l1-contracts/src/TestnetProtocolUpgradeHandler.sol</code><br><code>zk-governance/l1-contracts/src/interfaces/IChainTypeManager.sol</code><br><code>zk-governance/l1-contracts/src/interfaces/IGuardians.sol</code><br><code>zk-governance/l1-contracts/src/interfaces/IL2Governor.sol</code><br><code>zk-governance/l1-contracts/src/interfaces/IPausable.sol</code><br><code>zk-governance/l1-contracts/src/interfaces/IProtocolUpgradeHandler.sol</code><br><code>zk-governance/l1-contracts/src/interfaces/ISecurityCouncil.sol</code><br><code>zk-governance/l1-contracts/src/interfaces/IZKsyncEra.sol</code><br><code>zk-governance/l2-contracts/src/Counter.sol</code><br><code>zk-governance/l2-contracts/src/ZkCappedMinter.sol</code><br><code>zk-governance/l2-contracts/src/ZkGovOpsGovernor.sol</code><br><code>zk-governance/l2-contracts/src/ZkMerkleDistributor.sol</code><br><code>zk-governance/l2-contracts/src/ZkProtocolGovernor.sol</code><br><code>zk-governance/l2-contracts/src/ZkTokenGovernor.sol</code><br><code>zk-governance/l2-contracts/src/ZkTokenV1.sol</code><br><code>zk-governance/l2-contracts/src/ZkTokenV2.sol</code><br><code>zk-governance/l2-contracts/src/extensions/GovernorGuardianVeto.sol</code><br><code>zk-governance/l2-contracts/src/extensions/GovernorSettableFixedQuorum.sol</code><br><code>zk-governance/l2-contracts/src/interfaces/IMintable.sol</code><br><code>zk-governance/l2-contracts/src/interfaces/IMintableAndDelegatable.sol</code><br><code>zk-governance/l2-contracts/src/lib/GovernorCountingFractional.sol</code><br><code>zk-governance/l2-contracts/src/lib/Nonces.sol</code> |
 
+## Functional formal verification of ZKsync&#x27;s on-chain verifier
+
+- Report: [2024_10-nethermind-zksync-verifier-formal-verification.md](<reports/2024_10-nethermind-zksync-verifier-formal-verification.md>)
+- Auditor: Nethermind
+- Description: Presentation slides on Nethermind&#x27;s EasyCrypt mechanized proof of functional correctness of the ZKsync on-chain PLONK SNARK verifier (Yul extraction related to the algebraic specification via pRHL). The slides name no repository, file or commit of the verified source, so no audited source revision can be identified.
+- Code the report does not list: not mentioned by the report
+
 ## ZKChain: Upgrades and Libraries Diff Audit
 
 - Report: [2024_10-openzeppelin-zkchain-upgrades-libraries-diff-audit.md](<reports/2024_10-openzeppelin-zkchain-upgrades-libraries-diff-audit.md>)
 - Auditor: OpenZeppelin
 - Date: 2024-10-28
 - Description: Diff audit of era-contracts PR #793 at commit 8208402 against 9615d90, covering the L1 genesis and Era Gateway upgrade contracts, the GatewayTransactionFilterer, shared L1/L2 libraries and the bootloader, L1Messenger and L2GenesisUpgrade system contracts. Newly added files were audited in full and the rest only as a diff.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -927,7 +936,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2024-10-24
 - Description: Diff audit of era-contracts at commit ef318e21 against 9615d90 (PR #793) covering asset bridging (asset routers, native token vaults, L1Nullifier, legacy bridges), Bridgehub/CTM chain migration to and from the Gateway, state-transition facets and data availability contracts, with several files audited in full. PRs #939 and #948 migrating to custom errors were also audited.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -967,7 +976,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: Trust Security
 - Date: 2024-10-13
 - Description: Trust Security audit of the ZKsync Era contracts at era-contracts commit 29f9ff4b, covering the L1 bridges, Bridgehub, StateTransitionManager, hyperchain diamond facets and upgrades, L2 bridge contracts, and the system contracts including the bootloader and precompiles. Governance contracts were out of scope; the report lists 3 Medium, 23 Low and 47 recommendations, with team responses still pending.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -981,7 +990,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: Audittens
 - Date: 2024-12-19
 - Description: Audittens audit of the ZKsync Gateway bridging and chain migration protocol in era-contracts at 7198b54f (asset router, native token vaults, L1Nullifier, Bridgehub, MessageRoot, governance restrictions, ChainTypeManager, ZK chain facets, priority tree and DA validators). All Critical/High findings were fixed in reviewed commits, and the in-scope diff up to a5754174 was briefly reviewed.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -1047,7 +1056,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: Audittens
 - Date: 2024-12-17
 - Description: Audittens audit of the ZKsync USDC bridge contracts L1USDCBridge and L2USDCBridge in matter-labs/usdc-bridge at ce4c523b. No Critical/High findings; one Medium, one Low and two Informational findings were acknowledged without fixes.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/usdc-bridge"><code>matter-labs/usdc-bridge</code></a>
 
@@ -1061,6 +1070,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: ChainLight
 - Date: 2025-01-24
 - Description: ChainLight follow-up review of recently reported bugs and their fixes in the zkSync Era Boojum circuits, scoped to the diffs v0.150.20...protocol-v27-rc of zksync-protocol and v0.30.13...crypto-v27-rc of zksync-crypto (non-native field normalize/negated tracking, EVM simulator memory and gas stipends). No Critical/High issues were found; one Medium (BUGFIX2-005, in-circuit stipend not assigned to the callee frame) and one Low were patched.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-protocol"><code>matter-labs/zksync-protocol</code></a>
 
@@ -1083,7 +1093,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2025-01-15
 - Description: Audit of the ZKsync Era EVM emulator (EvmEmulator and EvmGasManager Yul contracts and the emulator templates) in era-contracts at commit 397092d, which interprets EVM bytecode on top of EraVM. It also includes a diff audit of the related system and L1 contract changes between base 658713f and head ed6f4d1.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -1142,13 +1152,21 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 | <a href="https://github.com/matter-labs/era-contracts/commit/0e0a7ac244cafc4e76b9fccafe94efb1ced1c0cc"><code>0e0a7ac244cafc4e76b9fccafe94efb1ced1c0cc</code></a> | January 14, 2025 | <code>system-contracts/contracts/EvmEmulator.yul</code><br><code>system-contracts/evm-emulator/EvmEmulatorFunctions.template.yul</code> |
 | <a href="https://github.com/matter-labs/era-contracts/commit/bbfd8e79ad52be67f9f08b8c312bdc3ab9d5eac4"><code>bbfd8e79ad52be67f9f08b8c312bdc3ab9d5eac4</code></a> | January 14, 2025 | <code>system-contracts/contracts/EvmEmulator.yul</code><br><code>system-contracts/evm-emulator/EvmEmulator.template.yul</code> |
 
+## Formal Verification of the ZKSync Verifier: A First for Production zk Systems
+
+- Report: [2025_02-nethermind-zksync-verifier-formal-verification-writeup.md](<reports/2025_02-nethermind-zksync-verifier-formal-verification-writeup.md>)
+- Auditor: Nethermind
+- Date: 2025-02-07
+- Description: Nethermind blog write-up of the EasyCrypt mechanized proof that the Yul extraction of the ZKsync on-chain PLONK verifier conforms to its PLONK/plookup specification. It pins no commit, tag or PR of the verified source (only an illustrative branch link to a contest repository), so no audited source revision can be identified.
+- Code the report does not list: not mentioned by the report
+
 ## ZKChain Release Candidate Audit
 
 - Report: [2025_02-openzeppelin-zkchain-release-candidate-audit-e3dd33c.md](<reports/2025_02-openzeppelin-zkchain-release-candidate-audit-e3dd33c.md>)
 - Auditor: OpenZeppelin
 - Date: 2025-02-10
 - Description: Revised edition of the OpenZeppelin ZKChain release candidate diff audit of era-contracts, comparing head e3dd33c against base 79215dc across the bridging, Bridgehub, governance, upgrade, state-transition, DA and system contracts. It additionally covers the 91631aa to e3dd33c changes (Executor and L1GatewayBase updates, IVerifier removal, state-transition file renames); only Low and Note issues were found.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -1162,7 +1180,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2025-02-10
 - Description: OpenZeppelin diff audit of the ZKChain/Gateway release candidate in era-contracts from base 79215dc to head 91631aa, covering asset routers, native token vaults, L1Nullifier, Bridgehub, MessageRoot, governance restrictions, upgrade contracts, ChainTypeManager, ZK chain facets, priority tree, DA contracts and several system contracts including the bootloader. The changes mostly address fixes and improvements from previous audits; only Low and Note issues were found.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -1176,7 +1194,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2025-03-04
 - Description: Diff audit of era-contracts at head commit 5731979 against per-file base commits, covering the FFLONK/PLONK dual verifier changes (L1 and L2 verifiers) and the EVM emulator/EVM equivalence changes across L1, L2 and system contracts, with EvmPredeploysManager and the Identity precompile audited in full. No Critical/High findings; fixes were reviewed in PRs #1255, #1257, #1273-#1276 and the final state is at commit f1cae64.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -1189,7 +1207,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 | <a href="https://github.com/matter-labs/era-contracts/commit/f4ab973539290f915fc4230c667eb3685a58a579"><code>f4ab973539290f915fc4230c667eb3685a58a579</code></a> | February 18, 2025 | <code>l1-contracts/contracts/state-transition/verifiers/DualVerifier.sol</code><br><code>l2-contracts/contracts/verifiers/DualVerifier.sol</code> |
 | <a href="https://github.com/matter-labs/era-contracts/commit/7e28bac18f868f73d36246be48ba7598cbad1481"><code>7e28bac18f868f73d36246be48ba7598cbad1481</code></a> | February 18, 2025 | <code>l1-contracts/contracts/state-transition/verifiers/DualVerifier.sol</code><br><code>l2-contracts/contracts/verifiers/DualVerifier.sol</code> |
 | <a href="https://github.com/matter-labs/era-contracts/commit/afd75aa2538da4dfcd3241b74902850b71016d5b"><code>afd75aa2538da4dfcd3241b74902850b71016d5b</code></a> | February 18, 2025 | <code>l1-contracts/contracts/state-transition/verifiers/DualVerifier.sol</code><br><code>l1-contracts/contracts/state-transition/verifiers/VerifierFflonk.sol</code><br><code>l2-contracts/contracts/verifiers/DualVerifier.sol</code><br><code>l2-contracts/contracts/verifiers/VerifierFflonk.sol</code> |
-| <a href="https://github.com/matter-labs/era-contracts/commit/f1cae6423440204e19a174f599c81d5c858194c2"><code>f1cae6423440204e19a174f599c81d5c858194c2</code></a> | February 21, 2025 | <code>l1-contracts/contracts/common/L1ContractErrors.sol</code><br><code>l1-contracts/contracts/state-transition/chain-deps/DiamondInit.sol</code><br><code>l1-contracts/contracts/state-transition/chain-deps/GatewayCTMDeployer.sol</code><br><code>l1-contracts/contracts/state-transition/chain-deps/facets/Executor.sol</code><br><code>l1-contracts/contracts/state-transition/chain-deps/facets/Mailbox.sol</code><br><code>l1-contracts/contracts/state-transition/chain-deps/facets/ZKChainBase.sol</code><br><code>l1-contracts/contracts/state-transition/chain-interfaces/IGetters.sol</code><br><code>l1-contracts/contracts/state-transition/chain-interfaces/IMailbox.sol</code><br><code>l1-contracts/contracts/state-transition/verifiers/DualVerifier.sol</code><br><code>l1-contracts/contracts/state-transition/verifiers/VerifierFflonk.sol</code><br><code>l1-contracts/contracts/state-transition/verifiers/VerifierPlonk.sol</code><br><code>l1-contracts/contracts/upgrades/BaseZkSyncUpgrade.sol</code><br><code>l1-contracts/contracts/upgrades/L1GenesisUpgrade.sol</code><br><code>l1-contracts/contracts/upgrades/ZkSyncUpgradeErrors.sol</code><br><code>l2-contracts/contracts/errors/L2ContractErrors.sol</code><br><code>system-contracts/contracts/AccountCodeStorage.sol</code><br><code>system-contracts/contracts/Constants.sol</code><br><code>system-contracts/contracts/ContractDeployer.sol</code><br><code>system-contracts/contracts/EvmEmulator.yul</code><br><code>system-contracts/contracts/EvmHashesStorage.sol</code><br><code>system-contracts/contracts/EvmPredeploysManager.sol</code><br><code>system-contracts/contracts/SystemContractErrors.sol</code><br><code>system-contracts/contracts/interfaces/IContractDeployer.sol</code><br><code>system-contracts/contracts/interfaces/IEvmHashesStorage.sol</code><br><code>system-contracts/contracts/libraries/SystemContractHelper.sol</code><br><code>system-contracts/evm-emulator/EvmEmulatorFunctions.template.yul</code><br><code>system-contracts/evm-emulator/EvmEmulatorLoop.template.yul</code> |
+| <a href="https://github.com/matter-labs/era-contracts/commit/f1cae6423440204e19a174f599c81d5c858194c2"><code>f1cae6423440204e19a174f599c81d5c858194c2</code></a> | February 21, 2025 | <code>l1-contracts/contracts/common/L1ContractErrors.sol</code><br><code>l1-contracts/contracts/state-transition/chain-deps/DiamondInit.sol</code><br><code>l1-contracts/contracts/state-transition/chain-deps/GatewayCTMDeployer.sol</code><br><code>l1-contracts/contracts/state-transition/chain-deps/facets/Executor.sol</code><br><code>l1-contracts/contracts/state-transition/chain-deps/facets/Mailbox.sol</code><br><code>l1-contracts/contracts/state-transition/chain-deps/facets/ZKChainBase.sol</code><br><code>l1-contracts/contracts/state-transition/chain-interfaces/IGetters.sol</code><br><code>l1-contracts/contracts/state-transition/chain-interfaces/IMailbox.sol</code><br><code>l1-contracts/contracts/state-transition/verifiers/DualVerifier.sol</code><br><code>l1-contracts/contracts/state-transition/verifiers/VerifierFflonk.sol</code><br><code>l1-contracts/contracts/state-transition/verifiers/VerifierPlonk.sol</code><br><code>l1-contracts/contracts/upgrades/BaseZkSyncUpgrade.sol</code><br><code>l1-contracts/contracts/upgrades/L1GenesisUpgrade.sol</code><br><code>l1-contracts/contracts/upgrades/ZkSyncUpgradeErrors.sol</code><br><code>l2-contracts/contracts/errors/L2ContractErrors.sol</code><br><code>system-contracts/contracts/AccountCodeStorage.sol</code><br><code>system-contracts/contracts/Constants.sol</code><br><code>system-contracts/contracts/ContractDeployer.sol</code><br><code>system-contracts/contracts/EvmEmulator.yul</code><br><code>system-contracts/contracts/EvmHashesStorage.sol</code><br><code>system-contracts/contracts/EvmPredeploysManager.sol</code><br><code>system-contracts/contracts/SystemContractErrors.sol</code><br><code>system-contracts/contracts/interfaces/IContractDeployer.sol</code><br><code>system-contracts/contracts/interfaces/IEvmHashesStorage.sol</code><br><code>system-contracts/contracts/libraries/SystemContractHelper.sol</code><br><code>system-contracts/evm-emulator/EvmEmulatorFunctions.template.yul</code><br><code>system-contracts/evm-emulator/EvmEmulatorLoop.template.yul</code><br><code>l1-contracts/contracts/chain-registrar/ChainRegistrar.sol</code> (explicitly not audited) |
 
 ## ZKsync Crypto Precompile Audit
 
@@ -1197,6 +1215,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2025-04-03
 - Description: Audit of zksync-crypto pull request #77 at commit ccf5fa3, covering the boojum circuit gadgets (curves, non-native field, tower extensions, algebraic torus, u256/u512) and the native BN256 pairing code in the pairing crate used for the EC precompile circuits. Five High findings were reported and resolved in pull requests #87-#90 (H-02 deemed not an issue).
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-crypto"><code>matter-labs/zksync-crypto</code></a>
 
@@ -1216,7 +1235,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2025-04-01
 - Description: Audit of era-contracts pull request #1259 at commit 886018a, covering the EcAdd, EcMul, EcPairing and Modexp precompile system contracts (Yul) and the related Constants.sol changes. No Critical/High findings; all issues were fixed in pull requests #1369-#1373.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -1230,13 +1249,19 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 | <a href="https://github.com/matter-labs/era-contracts/commit/553ea3a530ea99ed4dcac020c5e3109680e9ebba"><code>553ea3a530ea99ed4dcac020c5e3109680e9ebba</code></a> | March 26, 2025 | <code>system-contracts/contracts/precompiles/Modexp.yul</code> |
 | <a href="https://github.com/matter-labs/era-contracts/commit/96d51e233928ad6cc83c9ea52b50c9a378ecf3eb"><code>96d51e233928ad6cc83c9ea52b50c9a378ecf3eb</code></a> | April 1, 2025 | <code>system-contracts/contracts/precompiles/EcAdd.yul</code><br><code>system-contracts/contracts/precompiles/EcMul.yul</code><br><code>system-contracts/contracts/precompiles/EcPairing.yul</code> |
 
+### Repository: <a href="https://github.com/matter-labs/zksync-protocol"><code>matter-labs/zksync-protocol</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/matter-labs/zksync-protocol/commit/97162ccf21bb80be6f543307d93588f290720fc0"><code>97162ccf21bb80be6f543307d93588f290720fc0</code></a> | February 21, 2025 | <code>crates/zk_evm_abstractions/src/precompiles/mod.rs</code> (zk) (explicitly not audited) |
+
 ## EVM Emulator and Semi-abstracted Nonces Update Audit
 
 - Report: [2025_04-openzeppelin-zksync-evm-emulator-nonces-update-audit.md](<reports/2025_04-openzeppelin-zksync-evm-emulator-nonces-update-audit.md>)
 - Auditor: OpenZeppelin
 - Date: 2025-04-15
 - Description: Diff audit of era-contracts PR #1359 at commit cc1619c covering EVM emulator changes (pointer-based bytecode handling, modexp precompile support) and EIP-4337-style keyed semi-abstracted nonces in NonceHolder and ContractDeployer. One Critical and one High finding in the modexp gas helpers were fixed in PRs #1383 and #1384, and the lower-severity fix PRs were also reviewed.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -1268,6 +1293,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2025-04-10
 - Description: Audit of zksync-protocol at commit 97162cc covering the ECAdd, ECMul, ECPairing and ModExp precompile implementations in zk_evm_abstractions, their base-layer circuit definitions and the ModExp circuit in zkevm_circuits. No Critical/High findings; some Low/Note issues were fixed in pull request #148 and others acknowledged.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-protocol"><code>matter-labs/zksync-protocol</code></a>
 
@@ -1282,6 +1308,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: Spearbit
 - Date: 2025-04-12
 - Description: Spearbit/Cantina review of the matter-labs/zksync-protocol repository at commit 4c44b9f8, focused on the BN254 elliptic-curve precompile circuits (ecMul scalar decomposition, G2 point arithmetic and pairing). Only five Informational issues were reported.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-protocol"><code>matter-labs/zksync-protocol</code></a>
 
@@ -1296,7 +1323,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2025-05-02
 - Description: Review of era-contracts PR #1436 (v28), which fixes a Matter Labs-reported Medium-severity issue where pending upgrade data left on an inactive settlement layer could block upgrades there and prevent a chain from migrating back from Gateway to L1. The reviewed scope is the PR&#x27;s changes to BaseZkSyncUpgrade, BaseZkSyncUpgradeGenesis and ZkSyncUpgradeErrors, which were confirmed to fix the issue.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -1310,7 +1337,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2025-06-26
 - Description: Two-phase diff audit of era-contracts against base 7278847: Phase 1 covered the Reduced Interoperability feature (MessageRoot, message verification, Executor/Mailbox facets, bootloader interop-root handling, L2InteropRootStorage) at 3092fc0, and Phase 2 covered Fast Finality pre-commitments, ValidatorTimelock roles, the V29 upgrade contracts and other L1/system-contract changes at 903cfed2. Fixes were reviewed across individual PRs up to the final snapshot babbed5.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -1347,6 +1374,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2025-09-02
 - Description: OpenZeppelin three-phase engagement on ZKsync OS, the Rust state transition function (bootloader, system, system hooks, EE framework, EVM interpreter, oracle provider, runner and forward system), with two high-level assessments followed by a full audit of both scopes at a single commit. Three Critical and one High issues (sequencer DoS via unsupported EE routing, return data buffer draining, usize-dependent non-determinism, legacy transaction access list abuse) were found and resolved.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-os"><code>matter-labs/zksync-os</code></a>
 
@@ -1381,6 +1409,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: Hexens
 - Date: 2025-10-14
 - Description: Hexens security review (August to October 2025) of the ZKsync Airbender RISC-V zkVM prover repository at a single audit_branch commit. Only one Informational issue (a redundant assertion in the constraint system) was reported and acknowledged.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-airbender"><code>matter-labs/zksync-airbender</code></a>
 
@@ -1394,6 +1423,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: Taran Space
 - Date: 2025-10-15
 - Description: Two-phase audit of the ZKsync OS RISC-V state transition function (operation layer crates basic_bootloader, basic_system, evm_interpreter and zk_ee) in matter-labs/zksync-os, first for general safety and EVM compatibility at 96d9d37 and then for L1 integration (messaging, withdrawals, pubdata, upgrades) at 5e69d44 (v0.0.5). The proving layer and Account Abstraction were out of scope; fixes were verified in September 2025.
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-os"><code>matter-labs/zksync-os</code></a>
 
@@ -1408,6 +1438,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: Audittens
 - Date: 2025-11-04
 - Description: Audittens security review (June-November 2025) of parts of the ZKsync OS state transition function in matter-labs/zksync-os: bootloader, system, storage model and zk_ee crates at 50dd547, PR #152 (multiblock batch proving, aad3fab), and bootloader, system, EVM interpreter, forward/proof-running system and system-hook crates at c3698e4. The report only summarizes findings by severity (5 Critical, 8 High, of which one High acknowledged) without per-finding details or locations.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-os"><code>matter-labs/zksync-os</code></a>
 
@@ -1423,6 +1454,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: Audittens
 - Date: 2025-12-01
 - Description: Audittens diff review (November 2025) of all changes in matter-labs/zksync-os between tags v0.0.26 and v0.1.0, excluding PR #177 (error contexts). The report only summarizes findings by severity (one fixed High, no Critical) without per-finding details or locations.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-os"><code>matter-labs/zksync-os</code></a>
 
@@ -1437,6 +1469,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: Taran Space
 - Date: 2025-12-23
 - Description: Taran Space audit (October-November 2025) of the callable_oracles and crypto crates of matter-labs/zksync-os at f32e78b, focusing on ECC and field arithmetic (secp256k1, secp256r1, BN254, BLS12-381, bigint delegation). Two Critical and one High finding were reported in the crypto crate and verified as fixed in December 2025 (fix commits not named).
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-os"><code>matter-labs/zksync-os</code></a>
 
@@ -1450,6 +1483,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: Veridise
 - Date: 2026-04-22
 - Description: Veridise tooling-based security assessment (February to April 2026) of the ZKsync Airbender RISC-V zkVM prover at commit 5ecb674, combining Picus/LLZK determinism checks of selected constraint-system circuits, fuzzing of the transpiler VM and unrolled prover stages, and targeted manual review of the full-statement verifiers. Three Critical issues (an underconstrained jump/branch/SLT circuit and two verifier-composition flaws) were fixed in pull requests #212 and #258; one Low and two Warnings were acknowledged.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-airbender"><code>matter-labs/zksync-airbender</code></a>
 
@@ -1465,6 +1499,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: Audittens
 - Date: 2026-05-06
 - Description: Audittens diff review (December 2025-May 2026) of all changes in matter-labs/zksync-os between v0.1.0 (be15cc0) and v0.3.0 (1283320), excluding the Ethereum STF block-flow, transaction-flow and storage-model directories. The report only summarizes findings by severity (1 Critical and 4 High, all fixed) without per-finding details or locations.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/zksync-os"><code>matter-labs/zksync-os</code></a>
 
@@ -1478,7 +1513,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: OpenZeppelin
 - Date: 2026-05-15
 - Description: Diff audit of era-contracts from base babbed5 to head 4271d0a covering the v31 interoperability (InteropCenter/InteropHandler, ERC-7786), settlement-layer migration, base token and asset tracker changes across L1, DA and system contracts, plus a second diff to head dab8e51 covering the v31 upgrade contracts and PR #2182. It also reviewed zk-governance PRs #36 and #38, with fixes reviewed in individual era-contracts PRs and zk-governance PR #42.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/matter-labs/era-contracts"><code>matter-labs/era-contracts</code></a>
 
@@ -1547,20 +1582,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Report: [irrelevant/2023_09-halborn-matterlabs-verifier-audit.md](<reports/irrelevant/2023_09-halborn-matterlabs-verifier-audit.md>)
 - Auditor: Halborn
 - Date: 2023-09-15
-- Description: Halborn assessment (July 2023) of the new zkSync Era L1 verifier contract, a modified PLONK verifier for the Era proof system, using manual tests of valid and malformed proofs plus Slither and MythX. No issues were found.
-
-### Functional formal verification of ZKsync&#x27;s on-chain verifier
-
-- Report: [irrelevant/2024_10-nethermind-zksync-verifier-formal-verification.md](<reports/irrelevant/2024_10-nethermind-zksync-verifier-formal-verification.md>)
-- Auditor: Nethermind
-- Description: Presentation slides on Nethermind&#x27;s EasyCrypt mechanized proof of functional correctness of the ZKsync on-chain PLONK SNARK verifier (Yul extraction related to the algebraic specification via pRHL). The slides name no repository, file or commit of the verified source, so no audited source revision can be identified.
-
-### Formal Verification of the ZKSync Verifier: A First for Production zk Systems
-
-- Report: [irrelevant/2025_02-nethermind-zksync-verifier-formal-verification-writeup.md](<reports/irrelevant/2025_02-nethermind-zksync-verifier-formal-verification-writeup.md>)
-- Auditor: Nethermind
-- Date: 2025-02-07
-- Description: Nethermind blog write-up of the EasyCrypt mechanized proof that the Yul extraction of the ZKsync on-chain PLONK verifier conforms to its PLONK/plookup specification. It pins no commit, tag or PR of the verified source (only an illustrative branch link to a contest repository), so no audited source revision can be identified.
+- Description: Halborn assessment (July 2023) of the zkSync Era L1 PLONK verifier using manual tests of valid and malformed proofs plus Slither and MythX. The pinned revision f783f571e16a1b1adddb13db45db741f83b94812 is inaccessible in both the original private repository and the public era-contracts repository.
 
 ### SSO Account Abstraction Audit
 

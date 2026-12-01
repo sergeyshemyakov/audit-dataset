@@ -2,12 +2,14 @@
 
 pragma solidity 0.8.20;
 
-import {ERC20PermitUpgradeable} from "@openzeppelin/contracts-upgradeable-v4/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol";
-import {UpgradeableBeacon} from "@openzeppelin/contracts-v4/proxy/beacon/UpgradeableBeacon.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin/contracts-upgradeable-v4/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol";
 import {ERC1967Upgrade} from "@openzeppelin/contracts-v4/proxy/ERC1967/ERC1967Upgrade.sol";
+import {UpgradeableBeacon} from "@openzeppelin/contracts-v4/proxy/beacon/UpgradeableBeacon.sol";
 
+import {NonSequentialVersion, Unauthorized, ZeroAddress} from "../errors/L2ContractErrors.sol";
 import {IL2StandardToken} from "./interfaces/IL2StandardToken.sol";
-import {ZeroAddress, Unauthorized, NonSequentialVersion} from "../errors/L2ContractErrors.sol";
 
 /// @author Matter Labs
 /// @custom:security-contact security@matterlabs.dev
@@ -57,10 +59,8 @@ contract L2StandardERC20 is ERC20PermitUpgradeable, IL2StandardToken, ERC1967Upg
         l2Bridge = msg.sender;
 
         // We parse the data exactly as they were created on the L1 bridge
-        (bytes memory nameBytes, bytes memory symbolBytes, bytes memory decimalsBytes) = abi.decode(
-            _data,
-            (bytes, bytes, bytes)
-        );
+        (bytes memory nameBytes, bytes memory symbolBytes, bytes memory decimalsBytes) =
+            abi.decode(_data, (bytes, bytes, bytes));
 
         ERC20Getters memory getters;
         string memory decodedName;
@@ -168,21 +168,27 @@ contract L2StandardERC20 is ERC20PermitUpgradeable, IL2StandardToken, ERC1967Upg
     function name() public view override returns (string memory) {
         // If method is not available, behave like a token that does not implement this method - revert on call.
         // solhint-disable-next-line reason-string, gas-custom-errors
-        if (availableGetters.ignoreName) revert();
+        if (availableGetters.ignoreName) {
+            revert();
+        }
         return super.name();
     }
 
     function symbol() public view override returns (string memory) {
         // If method is not available, behave like a token that does not implement this method - revert on call.
         // solhint-disable-next-line reason-string, gas-custom-errors
-        if (availableGetters.ignoreSymbol) revert();
+        if (availableGetters.ignoreSymbol) {
+            revert();
+        }
         return super.symbol();
     }
 
     function decimals() public view override returns (uint8) {
         // If method is not available, behave like a token that does not implement this method - revert on call.
         // solhint-disable-next-line reason-string, gas-custom-errors
-        if (availableGetters.ignoreDecimals) revert();
+        if (availableGetters.ignoreDecimals) {
+            revert();
+        }
         return decimals_;
     }
 

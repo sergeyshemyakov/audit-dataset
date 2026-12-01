@@ -4,11 +4,9 @@ pragma solidity =0.8.24;
 import {Types} from "../../libraries/common/Types.sol";
 
 interface IRecord {
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @notice BatchSubmission representing a batch submission
     ///
@@ -57,11 +55,9 @@ interface IRecord {
         uint256[] sequencerCommissions;
     }
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted batch submissions uploaded
     /// @param startIndex   The data start index
@@ -78,11 +74,9 @@ interface IRecord {
     /// @param dataLength   The data length
     event RewardEpochsUploaded(uint256 indexed startIndex, uint256 dataLength);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice return next rollup epoch index
     function nextBatchSubmissionIndex() external view returns (uint256);
@@ -111,11 +105,9 @@ interface IRecord {
     /// @param end   end index
     function getRewardEpochs(uint256 start, uint256 end) external view returns (RewardEpochInfo[] memory);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice set oracle address
     /// @param _oracle   oracle address

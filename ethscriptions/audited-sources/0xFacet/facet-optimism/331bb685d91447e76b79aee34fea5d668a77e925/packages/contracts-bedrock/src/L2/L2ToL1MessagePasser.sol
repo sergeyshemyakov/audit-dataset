@@ -5,7 +5,6 @@ import {Burn} from "src/libraries/Burn.sol";
 import {Encoding} from "src/libraries/Encoding.sol";
 import {Hashing} from "src/libraries/Hashing.sol";
 import {Types} from "src/libraries/Types.sol";
-
 import {ISemver} from "src/universal/ISemver.sol";
 
 /// @custom:proxied

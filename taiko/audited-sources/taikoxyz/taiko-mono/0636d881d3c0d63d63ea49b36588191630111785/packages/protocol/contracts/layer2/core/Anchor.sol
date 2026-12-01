@@ -203,12 +203,18 @@ contract Anchor is EssentialContract {
         }
 
         assembly {
-            oldAncestorsHash_ := keccak256(inputs, 8192 /*mul(256, 32)*/ )
+            oldAncestorsHash_ := keccak256(
+                inputs,
+                8192 /*mul(256, 32)*/
+            )
         }
 
         inputs[parentId % 255] = blockhash(parentId);
         assembly {
-            newAncestorsHash_ := keccak256(inputs, 8192 /*mul(256, 32)*/ )
+            newAncestorsHash_ := keccak256(
+                inputs,
+                8192 /*mul(256, 32)*/
+            )
         }
     }
 

@@ -16,7 +16,6 @@ import {
     TotalBatchesExecutedZero,
     V31UpgradeChainBatchNumberAlreadySet
 } from "../bridgehub/L1BridgehubErrors.sol";
-
 import {IL1ChainAssetHandler} from "../chain-asset-handler/IL1ChainAssetHandler.sol";
 import {IL1MessageRoot} from "./IL1MessageRoot.sol";
 import {V31_UPGRADE_CHAIN_BATCH_NUMBER_PLACEHOLDER_VALUE} from "./IMessageRoot.sol";
@@ -124,9 +123,10 @@ contract L1MessageRoot is MessageRootBase, IL1MessageRoot {
         bytes32[] calldata _proof,
         uint256 _depth
     ) internal view override returns (bool) {
-        bool isValid = IL1ChainAssetHandler(CHAIN_ASSET_HANDLER).isValidSettlementLayer(
-            _chainId, _batchNumber, _proofData.settlementLayerChainId, _proofData.settlementLayerBatchNumber
-        );
+        bool isValid = IL1ChainAssetHandler(CHAIN_ASSET_HANDLER)
+            .isValidSettlementLayer(
+                _chainId, _batchNumber, _proofData.settlementLayerChainId, _proofData.settlementLayerBatchNumber
+            );
         require(isValid, InvalidSettlementLayerForBatch(_chainId, _batchNumber, _proofData.settlementLayerChainId));
 
         return this.proveL2LeafInclusionSharedRecursive({

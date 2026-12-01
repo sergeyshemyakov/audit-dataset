@@ -9,7 +9,6 @@ import {IAgglayerBridge} from "../../../etc/IAgglayerBridge.sol";
 import {CustomToken} from "../../CustomToken.sol";
 import {CustomTokenWethExtension} from "../../CustomTokenWethExtension.sol";
 import {CustomTokenAgglayer} from "../CustomTokenAgglayer.sol";
-
 import {ERC20Upgradeable} from "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
 
 /// @title WETH (Agglayer)

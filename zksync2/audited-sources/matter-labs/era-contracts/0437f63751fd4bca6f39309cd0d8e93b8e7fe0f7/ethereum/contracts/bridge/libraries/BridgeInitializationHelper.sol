@@ -34,8 +34,9 @@ library BridgeInitializationHelper {
         bytes[] memory _factoryDeps,
         address _refundRecipient
     ) internal returns (address deployedAddress) {
-        bytes memory deployCalldata =
-            abi.encodeCall(IL2ContractDeployer.create2, (bytes32(0), _bytecodeHash, _constructorData));
+        bytes memory deployCalldata = abi.encodeCall(
+            IL2ContractDeployer.create2, (bytes32(0), _bytecodeHash, _constructorData)
+        );
         _zkSync.requestL2Transaction{value: _deployTransactionFee}(
             L2_DEPLOYER_SYSTEM_CONTRACT_ADDR,
             0,

@@ -2,7 +2,6 @@
 pragma solidity =0.8.24;
 
 /* Testing utilities */
-
 import "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol";
 import "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
 import "@rari-capital/solmate/src/test/utils/DSTestPlus.sol";

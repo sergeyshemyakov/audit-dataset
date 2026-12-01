@@ -15,7 +15,7 @@ import {SNARK_SCALAR_FIELD} from "lean-imt/Constants.sol";
 /// one to validate their usage as the end node of inclusion proofs.
 contract ASPRegistry is IASPRegistry, UUPSUpgradeable, Permissioned {
     /*///////////////////////////////////////////////////////////////
-                              STORAGE
+                                STORAGE
     //////////////////////////////////////////////////////////////*/
 
     /// @notice ERC-7201 storage location for ASPRegistry
@@ -25,7 +25,7 @@ contract ASPRegistry is IASPRegistry, UUPSUpgradeable, Permissioned {
         0x890ea4c131a660a04ac8f6acc2619f7fa794af4d37681fd0760d8f3edb520900;
 
     /*///////////////////////////////////////////////////////////////
-                            CONSTRUCTOR
+                              CONSTRUCTOR
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Initializes the ASPRegistry contract with immutable references
@@ -36,7 +36,7 @@ contract ASPRegistry is IASPRegistry, UUPSUpgradeable, Permissioned {
     }
 
     /*///////////////////////////////////////////////////////////////
-                            INITIALIZER
+                              INITIALIZER
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IASPRegistry
@@ -45,7 +45,7 @@ contract ASPRegistry is IASPRegistry, UUPSUpgradeable, Permissioned {
     }
 
     /*///////////////////////////////////////////////////////////////
-                          EXTERNAL FUNCTIONS
+                            EXTERNAL FUNCTIONS
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IASPRegistry
@@ -83,7 +83,7 @@ contract ASPRegistry is IASPRegistry, UUPSUpgradeable, Permissioned {
     }
 
     /*///////////////////////////////////////////////////////////////
-                          INTERNAL FUNCTIONS
+                            INTERNAL FUNCTIONS
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc UUPSUpgradeable

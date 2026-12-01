@@ -128,7 +128,11 @@ contract PermanentRestriction is Restriction, IPermanentRestriction, Ownable2Ste
     function validateCall(
         Call calldata _call,
         address // _invoker
-    ) external view override {
+    )
+        external
+        view
+        override
+    {
         _validateAsChainAdmin(_call);
         _validateMigrationToL2(_call);
         _validateRemoveRestriction(_call);

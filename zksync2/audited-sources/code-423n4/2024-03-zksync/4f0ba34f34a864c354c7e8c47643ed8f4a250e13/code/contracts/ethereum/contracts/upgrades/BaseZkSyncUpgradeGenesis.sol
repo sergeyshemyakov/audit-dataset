@@ -3,14 +3,15 @@
 pragma solidity 0.8.20;
 
 import {
-    MAX_ALLOWED_PROTOCOL_VERSION_DELTA, MAX_NEW_FACTORY_DEPS, SYSTEM_UPGRADE_L2_TX_TYPE
+    MAX_ALLOWED_PROTOCOL_VERSION_DELTA,
+    MAX_NEW_FACTORY_DEPS,
+    SYSTEM_UPGRADE_L2_TX_TYPE
 } from "../common/Config.sol";
 import "../common/Messaging.sol";
 import "../common/libraries/L2ContractHelper.sol";
 import "../state-transition/chain-deps/facets/ZkSyncStateTransitionBase.sol";
 import "../state-transition/chain-interfaces/IMailbox.sol";
 import "../state-transition/chain-interfaces/IVerifier.sol";
-
 import "../state-transition/libraries/TransactionValidator.sol";
 import {BaseZkSyncUpgrade, ProposedUpgrade} from "./BaseZkSyncUpgrade.sol";
 

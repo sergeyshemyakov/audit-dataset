@@ -3,7 +3,6 @@
 pragma solidity 0.8.24;
 
 import {MAX_GAS_PER_TRANSACTION, ZKChainCommitment} from "../../../common/Config.sol";
-
 import {
     AlreadyPermanentRollup,
     DenominatorIsZero,
@@ -18,15 +17,12 @@ import {
     TooMuchGas,
     Unauthorized
 } from "../../../common/L1ContractErrors.sol";
-
 import {L2_DEPLOYER_SYSTEM_CONTRACT_ADDR} from "../../../common/L2ContractAddresses.sol";
 import {AllowedBytecodeTypes, IL2ContractDeployer} from "../../../common/interfaces/IL2ContractDeployer.sol";
 import {PriorityQueue} from "../../../state-transition/libraries/PriorityQueue.sol";
 import {PriorityTree} from "../../../state-transition/libraries/PriorityTree.sol";
-
 import {IL1GenesisUpgrade} from "../../../upgrades/IL1GenesisUpgrade.sol";
 import {IChainTypeManager} from "../../IChainTypeManager.sol";
-
 import {
     AlreadyMigrated,
     ContractNotDeployed,
@@ -223,10 +219,11 @@ contract AdminFacet is ZKChainBase, IAdmin {
 
     /// @inheritdoc IAdmin
     function allowEvmEmulation() external onlyAdmin onlyL1 returns (bytes32 canonicalTxHash) {
-        canonicalTxHash = IMailbox(address(this)).requestL2ServiceTransaction(
-            L2_DEPLOYER_SYSTEM_CONTRACT_ADDR,
-            abi.encodeCall(IL2ContractDeployer.setAllowedBytecodeTypesToDeploy, AllowedBytecodeTypes.EraVmAndEVM)
-        );
+        canonicalTxHash = IMailbox(address(this))
+            .requestL2ServiceTransaction(
+                L2_DEPLOYER_SYSTEM_CONTRACT_ADDR,
+                abi.encodeCall(IL2ContractDeployer.setAllowedBytecodeTypesToDeploy, AllowedBytecodeTypes.EraVmAndEVM)
+            );
         emit EnableEvmEmulator();
     }
 
@@ -400,11 +397,8 @@ contract AdminFacet is ZKChainBase, IAdmin {
 
         if (block.chainid == L1_CHAIN_ID) {
             // L1 PTree contains all L1->L2 transactions.
-            if (
-                !s.priorityTree.isHistoricalRoot(
-                    _commitment.priorityTree.sides[_commitment.priorityTree.sides.length - 1]
-                )
-            ) {
+            if (!s.priorityTree
+                    .isHistoricalRoot(_commitment.priorityTree.sides[_commitment.priorityTree.sides.length - 1])) {
                 revert NotHistoricalRoot();
             }
             if (!_contractAlreadyDeployed) {
@@ -438,9 +432,12 @@ contract AdminFacet is ZKChainBase, IAdmin {
 
     /// @inheritdoc IAdmin
     function forwardedBridgeRecoverFailedTransfer(
-        uint256, /* _chainId */
-        bytes32, /* _assetInfo */
-        address, /* _depositSender */
+        uint256,
+        /* _chainId */
+        bytes32,
+        /* _assetInfo */
+        address,
+        /* _depositSender */
         bytes calldata _chainData
     ) external payable override onlyBridgehub {
         // As of now all we need in this function is the chainId so we encode it and pass it down in the _chainData field

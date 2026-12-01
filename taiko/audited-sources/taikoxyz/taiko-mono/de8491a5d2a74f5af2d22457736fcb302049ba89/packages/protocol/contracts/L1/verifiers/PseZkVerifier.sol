@@ -83,11 +83,7 @@ contract PseZkVerifier is EssentialContract, IVerifier {
                 revert L1_BLOB_NOT_USED();
             }
             instance = calcInstance({
-                tran: tran,
-                prover: ctx.prover,
-                metaHash: ctx.metaHash,
-                txListHash: ctx.blobHash,
-                pointValue: 0
+                tran: tran, prover: ctx.prover, metaHash: ctx.metaHash, txListHash: ctx.blobHash, pointValue: 0
             });
         }
 

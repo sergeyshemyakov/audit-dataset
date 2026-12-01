@@ -4,11 +4,9 @@ pragma solidity =0.8.24;
 import "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol";
 
 import {L2CrossDomainMessenger} from "../../L2/L2CrossDomainMessenger.sol";
-
 import {GasPriceOracle} from "../../L2/system/GasPriceOracle.sol";
 import {L2ToL1MessagePasser} from "../../L2/system/L2ToL1MessagePasser.sol";
 import {Predeploys} from "../../libraries/constants/Predeploys.sol";
-
 import {EmptyContract} from "../../misc/EmptyContract.sol";
 import {CommonTest} from "./CommonTest.t.sol";
 
@@ -61,9 +59,11 @@ contract L2MessageBaseTest is CommonTest {
         l2ToL1MessagePasser = L2ToL1MessagePasser(address(l2ToL1MessagePasserProxy));
 
         l2CrossDomainMessengerImpl = new L2CrossDomainMessenger();
-        ITransparentUpgradeableProxy(address(l2CrossDomainMessengerProxy)).upgradeToAndCall(
-            address(l2CrossDomainMessengerImpl), abi.encodeCall(L2CrossDomainMessenger.initialize, (NON_ZERO_ADDRESS))
-        );
+        ITransparentUpgradeableProxy(address(l2CrossDomainMessengerProxy))
+            .upgradeToAndCall(
+                address(l2CrossDomainMessengerImpl),
+                abi.encodeCall(L2CrossDomainMessenger.initialize, (NON_ZERO_ADDRESS))
+            );
         l2CrossDomainMessenger = L2CrossDomainMessenger(payable(address(l2CrossDomainMessengerProxy)));
         _changeAdmin(address(l2ToL1MessagePasser));
         _changeAdmin(address(l2CrossDomainMessenger));

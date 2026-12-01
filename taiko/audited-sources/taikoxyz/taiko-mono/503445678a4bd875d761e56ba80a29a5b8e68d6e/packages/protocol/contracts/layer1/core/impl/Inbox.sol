@@ -480,10 +480,7 @@ contract Inbox is IInbox, IForcedInclusionStore, EssentialContract {
         _storeTransitionRecord(_proposalId, _transition.parentTransitionHash, transitionRecordHash, hashAndDeadline);
 
         ProvedEventPayload memory payload = ProvedEventPayload({
-            proposalId: _proposalId,
-            transition: _transition,
-            transitionRecord: _transitionRecord,
-            metadata: _metadata
+            proposalId: _proposalId, transition: _transition, transitionRecord: _transitionRecord, metadata: _metadata
         });
         emit Proved(_encodeProvedEventData(payload));
     }
@@ -581,8 +578,7 @@ contract Inbox is IInbox, IForcedInclusionStore, EssentialContract {
         unchecked {
             recordHash_ = _hashTransitionRecord(_transitionRecord);
             hashAndDeadline_ = TransitionRecordHashAndDeadline({
-                finalizationDeadline: uint48(block.timestamp + _finalizationGracePeriod),
-                recordHash: recordHash_
+                finalizationDeadline: uint48(block.timestamp + _finalizationGracePeriod), recordHash: recordHash_
             });
         }
     }
@@ -745,8 +741,9 @@ contract Inbox is IInbox, IForcedInclusionStore, EssentialContract {
             // 2. Proposer included all available inclusions
             // 3. The oldest inclusion is not due
             if (_numForcedInclusionsRequested < _minForcedInclusionCount && available > toProcess) {
-                bool isOldestInclusionDue =
-                    LibForcedInclusion.isOldestForcedInclusionDue($, head, tail, lastProcessedAt, _forcedInclusionDelay);
+                bool isOldestInclusionDue = LibForcedInclusion.isOldestForcedInclusionDue(
+                    $, head, tail, lastProcessedAt, _forcedInclusionDelay
+                );
                 require(!isOldestInclusionDue, UnprocessedForcedInclusionIsDue());
             }
 
@@ -819,10 +816,7 @@ contract Inbox is IInbox, IForcedInclusionStore, EssentialContract {
         LibBonds.BondInstruction[] memory _bondInstructions
     ) private {
         ProposedEventPayload memory payload = ProposedEventPayload({
-            proposal: _proposal,
-            derivation: _derivation,
-            coreState: _coreState,
-            bondInstructions: _bondInstructions
+            proposal: _proposal, derivation: _derivation, coreState: _coreState, bondInstructions: _bondInstructions
         });
         emit Proposed(_encodeProposedEventData(payload));
     }

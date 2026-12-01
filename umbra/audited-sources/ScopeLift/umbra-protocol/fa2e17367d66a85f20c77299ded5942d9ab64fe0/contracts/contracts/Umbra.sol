@@ -10,19 +10,21 @@ contract Umbra is Ownable {
     // =========================================== Events ============================================
 
     /// @notice Emitted when a payment is sent
-    event Announcement( // stealth address
-        // funds
-        // token address or ETH placeholder
-        // ephemeral public key x coordinate
-        // encrypted entropy and payload extension
-    address indexed receiver, uint256 amount, address indexed token, bytes32 pkx, bytes32 ciphertext);
+    event Announcement(
+        address indexed receiver, // stealth address
+        uint256 amount, // funds
+        address indexed token, // token address or ETH placeholder
+        bytes32 pkx, // ephemeral public key x coordinate
+        bytes32 ciphertext // encrypted entropy and payload extension
+    );
 
     /// @notice Emitted when a token is withdrawn
-    event TokenWithdrawal( // stealth address
-        // destination of funds
-        // funds
-        // token address
-    address indexed receiver, address indexed acceptor, uint256 amount, address indexed token);
+    event TokenWithdrawal(
+        address indexed receiver, // stealth address
+        address indexed acceptor, // destination of funds
+        uint256 amount, // funds
+        address indexed token // token address
+    );
 
     // ======================================= State variables =======================================
 
@@ -116,7 +118,10 @@ contract Umbra is Ownable {
         uint256 _tollCommitment,
         bytes32 _pkx, // ephemeral public key x coordinate
         bytes32 _ciphertext
-    ) external payable {
+    )
+        external
+        payable
+    {
         require(_tollCommitment == toll, "Umbra: Invalid or outdated toll commitment");
 
         // also protects from underflow
@@ -142,7 +147,10 @@ contract Umbra is Ownable {
         uint256 _amount,
         bytes32 _pkx, // ephemeral public key x coordinate
         bytes32 _ciphertext
-    ) external payable {
+    )
+        external
+        payable
+    {
         require(msg.value == toll, "Umbra: Must pay the exact toll");
         require(tokenPayments[_receiver][_tokenAddr] == 0, "Umbra: Cannot send more tokens to stealth address");
 

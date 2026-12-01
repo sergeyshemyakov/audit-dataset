@@ -246,11 +246,7 @@ contract TimelockTokenPool is EssentialContract {
         return _calcAmount(_getAmountOwned(_grant), _grant.unlockStart, _grant.unlockCliff, _grant.unlockPeriod);
     }
 
-    function _calcAmount(uint128 _amount, uint64 _start, uint64 _cliff, uint64 _period)
-        private
-        view
-        returns (uint128)
-    {
+    function _calcAmount(uint128 _amount, uint64 _start, uint64 _cliff, uint64 _period) private view returns (uint128) {
         if (_amount == 0) {
             return 0;
         }

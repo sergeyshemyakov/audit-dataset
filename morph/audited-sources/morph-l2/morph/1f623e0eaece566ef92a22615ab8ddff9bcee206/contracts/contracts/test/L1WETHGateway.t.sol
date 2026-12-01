@@ -10,7 +10,6 @@ import {IL1MessageQueue} from "../L1/rollup/IL1MessageQueue.sol";
 import {IL2ERC20Gateway} from "../L2/gateways/IL2ERC20Gateway.sol";
 import {ICrossDomainMessenger} from "../libraries/ICrossDomainMessenger.sol";
 import {AddressAliasHelper} from "../libraries/common/AddressAliasHelper.sol";
-
 import {L1GatewayBaseTest} from "./base/L1GatewayBase.t.sol";
 
 contract L1WETHGatewayTest is L1GatewayBaseTest {

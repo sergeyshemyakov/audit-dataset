@@ -8,14 +8,12 @@ import "../../common/L2ContractAddresses.sol";
 import "../../common/libraries/L2ContractHelper.sol";
 import "../../common/libraries/UncheckedMath.sol";
 import "../../common/libraries/UnsafeBytes.sol";
-
 import "../../vendor/AddressAliasHelper.sol";
 import "../Config.sol";
 import "../Storage.sol";
 import "../interfaces/IMailbox.sol";
 import "../libraries/Merkle.sol";
 import "../libraries/PriorityQueue.sol";
-
 import "./Base.sol";
 
 /// @title zkSync Mailbox contract providing interfaces for L1 <-> L2 interaction.
@@ -144,7 +142,11 @@ contract MailboxFacet is Base, IMailbox {
         uint256, // _gasPrice
         uint256, // _l2GasLimit
         uint256 // _l2GasPerPubdataByteLimit
-    ) public pure returns (uint256) {
+    )
+        public
+        pure
+        returns (uint256)
+    {
         // TODO: for now, all the L1->L2 transaction are free.
         // Below the return is the correct code for estimation of the base cost for
         // the transaction.
@@ -201,8 +203,8 @@ contract MailboxFacet is Base, IMailbox {
     function _verifyWithdrawalLimit(uint256 _amount) internal {
         IAllowList.Withdrawal memory limitData = IAllowList(s.allowList).getTokenWithdrawalLimitData(address(0)); // address(0) denotes the ETH
         if (!limitData.withdrawalLimitation) {
-            return;
-        } // no withdrwawal limitation is placed for ETH
+            return; // no withdrwawal limitation is placed for ETH
+        }
         if (block.timestamp > s.lastWithdrawalLimitReset + 1 days) {
             // The _amount should be <= %10 of balance
             require(_amount <= (limitData.withdrawalFactor * address(this).balance) / 100, "w3");
@@ -262,8 +264,8 @@ contract MailboxFacet is Base, IMailbox {
     function _verifyDepositLimit(address _depositor, uint256 _amount) internal {
         IAllowList.Deposit memory limitData = IAllowList(s.allowList).getTokenDepositLimitData(address(0)); // address(0) denotes the ETH
         if (!limitData.depositLimitation) {
-            return;
-        } // no deposit limitation is placed for ETH
+            return; // no deposit limitation is placed for ETH
+        }
 
         require(s.totalDepositedAmountPerUser[_depositor] + _amount <= limitData.depositCap, "d2");
         s.totalDepositedAmountPerUser[_depositor] += _amount;
@@ -359,13 +361,14 @@ contract MailboxFacet is Base, IMailbox {
 
         canonicalTxHash = keccak256(transactionEncoding);
 
-        s.priorityQueue.pushBack(
-            PriorityOperation({
-                canonicalTxHash: canonicalTxHash,
-                expirationTimestamp: _priorityOpParams.expirationTimestamp,
-                layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
-            })
-        );
+        s.priorityQueue
+            .pushBack(
+                PriorityOperation({
+                    canonicalTxHash: canonicalTxHash,
+                    expirationTimestamp: _priorityOpParams.expirationTimestamp,
+                    layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
+                })
+            );
 
         // Data that is needed for the operator to simulate priority queue offchain
         emit NewPriorityRequest(
@@ -490,7 +493,11 @@ contract MailboxFacet is Base, IMailbox {
         uint256 _totalGasLimit,
         uint256, // _gasPricePerPubdata
         uint256 // _encodingLength
-    ) internal pure returns (uint256 blockOverheadForTransaction) {
+    )
+        internal
+        pure
+        returns (uint256 blockOverheadForTransaction)
+    {
         // TODO: (SMA-1715) make users pay for overhead
         return 0;
     }

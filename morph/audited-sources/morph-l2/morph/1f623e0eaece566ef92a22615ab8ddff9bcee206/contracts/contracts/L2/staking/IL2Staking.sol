@@ -4,11 +4,9 @@ pragma solidity =0.8.24;
 import {Types} from "../../libraries/common/Types.sol";
 
 interface IL2Staking {
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @notice Undelegation representing a undelegation info.
     ///
@@ -21,11 +19,9 @@ interface IL2Staking {
         uint256 unlockEpoch;
     }
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted delegated stake
     /// @param delegatee          delegatee
@@ -79,11 +75,9 @@ interface IL2Staking {
     /// @param newSize    The new sequencer set max size
     event SequencerSetMaxSizeUpdated(uint256 oldSize, uint256 newSize);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice reward epoch
     function rewardStartTime() external view returns (uint256);
@@ -114,11 +108,9 @@ interface IL2Staking {
     /// @notice get stakers
     function getStakers() external view returns (Types.StakerInfo[] memory);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice add staker, sync from L1
     /// @param add       staker to add. {addr, tmKey, blsKey}

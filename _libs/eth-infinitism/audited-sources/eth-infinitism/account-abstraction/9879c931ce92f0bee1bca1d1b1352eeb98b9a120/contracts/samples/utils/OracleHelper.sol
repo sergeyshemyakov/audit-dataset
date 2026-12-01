@@ -18,19 +18,27 @@ abstract contract OracleHelper {
     uint256 private constant PRICE_DENOMINATOR = 1e26;
 
     struct OracleHelperConfig {
+
+
         /// @notice The price cache will be returned without even fetching the oracles for this number of seconds
         uint48 cacheTimeToLive;
+
         /// @notice The Oracle contract used to fetch the latest token prices
         IOracle tokenOracle;
+
         /// @notice The Oracle contract used to fetch the latest ETH prices
         IOracle nativeOracle;
+
         /// @notice If 'true' we will fetch price directly from tokenOracle
         /// @notice If 'false' we will use nativeOracle to establish a token price through a shared third currency
         bool tokenToNativeOracle;
+
         /// @notice 'false' if price is dollars-per-token (or ether-per-token), 'true' if price is tokens-per-dollar
         bool tokenOracleReverse;
+
         /// @notice 'false' if price is dollars-per-ether, 'true' if price is ether-per-dollar
         bool nativeOracleReverse;
+
         /// @notice The price update threshold percentage that triggers a price update (1e6 = 100%)
         uint48 priceUpdateThreshold;
     }

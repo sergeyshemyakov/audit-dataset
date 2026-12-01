@@ -4,7 +4,6 @@
 pragma solidity 0.8.29;
 
 // Main functionality.
-
 import {CustomToken} from "../CustomToken.sol";
 import {CustomTokenAgglayer} from "./CustomTokenAgglayer.sol";
 import {ERC20Upgradeable} from "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";

@@ -114,13 +114,8 @@ contract ERC1155Vault is BaseNFTVault, ERC1155ReceiverUpgradeable {
                 // Token lives on this chain
                 token = ctoken.addr;
                 for (uint256 i; i < tokenIds.length; ++i) {
-                    ERC1155(token).safeTransferFrom({
-                        from: address(this),
-                        to: _to,
-                        id: tokenIds[i],
-                        amount: amounts[i],
-                        data: ""
-                    });
+                    ERC1155(token)
+                        .safeTransferFrom({from: address(this), to: _to, id: tokenIds[i], amount: amounts[i], data: ""});
                 }
             } else {
                 // Token does not live on this chain
@@ -168,13 +163,10 @@ contract ERC1155Vault is BaseNFTVault, ERC1155ReceiverUpgradeable {
                 }
             } else {
                 for (uint256 i; i < tokenIds.length; ++i) {
-                    ERC1155(nft.addr).safeTransferFrom({
-                        from: address(this),
-                        to: message.owner,
-                        id: tokenIds[i],
-                        amount: amounts[i],
-                        data: ""
-                    });
+                    ERC1155(nft.addr)
+                        .safeTransferFrom({
+                            from: address(this), to: message.owner, id: tokenIds[i], amount: amounts[i], data: ""
+                        });
                 }
             }
         }
@@ -183,11 +175,7 @@ contract ERC1155Vault is BaseNFTVault, ERC1155ReceiverUpgradeable {
 
         // Emit TokenReleased event
         emit TokenReleased({
-            msgHash: msgHash,
-            from: message.owner,
-            token: nft.addr,
-            tokenIds: tokenIds,
-            amounts: amounts
+            msgHash: msgHash, from: message.owner, token: nft.addr, tokenIds: tokenIds, amounts: amounts
         });
     }
 
@@ -243,13 +231,10 @@ contract ERC1155Vault is BaseNFTVault, ERC1155ReceiverUpgradeable {
                     nft.symbol = _symbol;
                 } catch {}
                 for (uint256 i; i < op.tokenIds.length; ++i) {
-                    ERC1155(op.token).safeTransferFrom({
-                        from: msg.sender,
-                        to: address(this),
-                        id: op.tokenIds[i],
-                        amount: op.amounts[i],
-                        data: ""
-                    });
+                    ERC1155(op.token)
+                        .safeTransferFrom({
+                            from: msg.sender, to: address(this), id: op.tokenIds[i], amount: op.amounts[i], data: ""
+                        });
                 }
             }
         }

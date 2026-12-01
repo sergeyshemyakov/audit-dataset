@@ -30,7 +30,7 @@ contract TaikoGovernor is
         __Governor_init("TaikoGovernor");
         __GovernorVotes_init(_token);
         __GovernorSettings_init(7200, 50_400, 100_000 ether); // Values respectively: 1day, 1week,
-            // 0.01% of Taiko Token;
+        // 0.01% of Taiko Token;
         __GovernorVotesQuorumFraction_init(4);
         __GovernorTimelockControl_init(_timelock);
     }

@@ -24,7 +24,6 @@ import {CHAIN_TREE_EMPTY_ENTRY_HASH, IMessageRootBase, SHARED_ROOT_TREE_EMPTY_HA
 import {GW_ASSET_TRACKER_ADDR} from "../../common/l2-helpers/L2ContractAddresses.sol";
 
 import {ReentrancyGuard} from "../../common/ReentrancyGuard.sol";
-
 import {FullMerkle} from "../../common/libraries/FullMerkle.sol";
 import {MessageHashing, ProofData} from "../../common/libraries/MessageHashing.sol";
 import {IBridgehubBase} from "../bridgehub/IBridgehubBase.sol";
@@ -285,11 +284,7 @@ abstract contract MessageRootBase is IMessageRootBase, ReentrancyGuard, Initiali
         uint256 _depth
     ) internal view virtual override returns (bool) {
         ProofData memory proofData = MessageHashing._getProofData({
-            _chainId: _chainId,
-            _batchNumber: _batchNumber,
-            _leafProofMask: _leafProofMask,
-            _leaf: _leaf,
-            _proof: _proof
+            _chainId: _chainId, _batchNumber: _batchNumber, _leafProofMask: _leafProofMask, _leaf: _leaf, _proof: _proof
         });
         if (proofData.finalProofNode) {
             // For proof based interop this is the SL InteropRoot at block number _batchNumber
@@ -301,11 +296,7 @@ abstract contract MessageRootBase is IMessageRootBase, ReentrancyGuard, Initiali
         }
 
         return _proveL2LeafInclusionOnSettlementLayer({
-            _chainId: _chainId,
-            _batchNumber: _batchNumber,
-            _proofData: proofData,
-            _proof: _proof,
-            _depth: _depth
+            _chainId: _chainId, _batchNumber: _batchNumber, _proofData: proofData, _proof: _proof, _depth: _depth
         });
     }
 
@@ -346,11 +337,7 @@ abstract contract MessageRootBase is IMessageRootBase, ReentrancyGuard, Initiali
         bytes32[] calldata _proof
     ) public pure returns (ProofData memory) {
         return MessageHashing._getProofData({
-            _chainId: _chainId,
-            _batchNumber: _batchNumber,
-            _leafProofMask: _leafProofMask,
-            _leaf: _leaf,
-            _proof: _proof
+            _chainId: _chainId, _batchNumber: _batchNumber, _leafProofMask: _leafProofMask, _leaf: _leaf, _proof: _proof
         });
     }
 

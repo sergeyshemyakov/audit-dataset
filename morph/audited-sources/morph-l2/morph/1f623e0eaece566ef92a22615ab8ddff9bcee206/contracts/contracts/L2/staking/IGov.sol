@@ -2,11 +2,9 @@
 pragma solidity =0.8.24;
 
 interface IGov {
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @custom:field endTime
     /// @custom:field approved
@@ -28,11 +26,9 @@ interface IGov {
         uint256 rollupEpoch;
     }
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice event of proposal executed
     event ProposalExecuted(
@@ -74,11 +70,9 @@ interface IGov {
     /// @param newRollupEpoch   new rollup epoch
     event RollupEpochUpdated(uint256 odlRollupEpoch, uint256 newRollupEpoch);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice batch block interval
     function batchBlockInterval() external view returns (uint256);
@@ -110,11 +104,9 @@ interface IGov {
     /// @param voter       voter
     function isVoted(uint256 proposalID, address voter) external view returns (bool voted);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice create a proposal
     function createProposal(ProposalData calldata proposal) external;

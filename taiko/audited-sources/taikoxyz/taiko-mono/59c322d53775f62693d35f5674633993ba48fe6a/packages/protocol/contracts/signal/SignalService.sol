@@ -16,7 +16,6 @@ pragma solidity 0.8.24;
 
 import "../common/AuthorizableContract.sol";
 import "../common/ICrossChainSync.sol";
-
 import "../thirdparty/optimism/rlp/RLPReader.sol";
 import "../thirdparty/optimism/trie/SecureMerkleTrie.sol";
 import "./ISignalService.sol";

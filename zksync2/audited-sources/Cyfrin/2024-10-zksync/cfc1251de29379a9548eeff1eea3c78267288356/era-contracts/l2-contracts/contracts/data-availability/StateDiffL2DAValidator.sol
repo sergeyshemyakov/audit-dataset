@@ -2,8 +2,8 @@
 
 pragma solidity 0.8.24;
 
-import {ReconstructionMismatch, PubdataField} from "./DAErrors.sol";
 import {COMPRESSOR_CONTRACT, L2ContractHelper} from "../L2ContractHelper.sol";
+import {PubdataField, ReconstructionMismatch} from "./DAErrors.sol";
 
 import {EfficientCall} from "@matterlabs/zksync-contracts/l2/system-contracts/libraries/EfficientCall.sol";
 
@@ -46,9 +46,8 @@ abstract contract StateDiffL2DAValidator {
         for (uint256 i = 0; i < numberOfMessages; ++i) {
             uint32 currentMessageLength = uint32(bytes4(_totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + 4]));
             calldataPtr += 4;
-            bytes32 hashedMessage = EfficientCall.keccak(
-                _totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + currentMessageLength]
-            );
+            bytes32 hashedMessage =
+                EfficientCall.keccak(_totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + currentMessageLength]);
             calldataPtr += currentMessageLength;
             reconstructedChainedMessagesHash = keccak256(abi.encode(reconstructedChainedMessagesHash, hashedMessage));
         }
@@ -61,9 +60,7 @@ abstract contract StateDiffL2DAValidator {
         calldataPtr += 4;
         bytes32 reconstructedChainedL1BytecodesRevealDataHash;
         for (uint256 i = 0; i < numberOfBytecodes; ++i) {
-            uint32 currentBytecodeLength = uint32(
-                bytes4(_totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + 4])
-            );
+            uint32 currentBytecodeLength = uint32(bytes4(_totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + 4]));
             calldataPtr += 4;
             reconstructedChainedL1BytecodesRevealDataHash = keccak256(
                 abi.encode(
@@ -77,9 +74,7 @@ abstract contract StateDiffL2DAValidator {
         }
         if (reconstructedChainedL1BytecodesRevealDataHash != _chainedBytecodesHash) {
             revert ReconstructionMismatch(
-                PubdataField.Bytecode,
-                _chainedBytecodesHash,
-                reconstructedChainedL1BytecodesRevealDataHash
+                PubdataField.Bytecode, _chainedBytecodesHash, reconstructedChainedL1BytecodesRevealDataHash
             );
         }
 
@@ -89,8 +84,8 @@ abstract contract StateDiffL2DAValidator {
         /// body (`compressedStateDiffSize` bytes, 4 bytes number of state diffs, `numberOfStateDiffs` * `STATE_DIFF_ENTRY_SIZE` bytes for the uncompressed state diffs)
         /// encoded state diffs: [20bytes address][32bytes key][32bytes derived key][8bytes enum index][32bytes initial value][32bytes final value]
         if (
-            uint256(uint8(bytes1(_totalL2ToL1PubdataAndStateDiffs[calldataPtr]))) !=
-            STATE_DIFF_COMPRESSION_VERSION_NUMBER
+            uint256(uint8(bytes1(_totalL2ToL1PubdataAndStateDiffs[calldataPtr])))
+                != STATE_DIFF_COMPRESSION_VERSION_NUMBER
         ) {
             revert ReconstructionMismatch(
                 PubdataField.StateDiffCompressionVersion,
@@ -106,8 +101,8 @@ abstract contract StateDiffL2DAValidator {
         uint8 enumerationIndexSize = uint8(bytes1(_totalL2ToL1PubdataAndStateDiffs[calldataPtr]));
         ++calldataPtr;
 
-        bytes calldata compressedStateDiffs = _totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr +
-            compressedStateDiffSize];
+        bytes calldata compressedStateDiffs =
+            _totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + compressedStateDiffSize];
         calldataPtr += compressedStateDiffSize;
 
         totalL2Pubdata = _totalL2ToL1PubdataAndStateDiffs[:calldataPtr];
@@ -115,14 +110,11 @@ abstract contract StateDiffL2DAValidator {
         uint32 numberOfStateDiffs = uint32(bytes4(_totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + 4]));
         calldataPtr += 4;
 
-        bytes calldata stateDiffs = _totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr +
-            (numberOfStateDiffs * STATE_DIFF_ENTRY_SIZE)];
+        bytes calldata stateDiffs =
+            _totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + (numberOfStateDiffs * STATE_DIFF_ENTRY_SIZE)];
 
         uncompressedStateDiffHash = COMPRESSOR_CONTRACT.verifyCompressedStateDiffs(
-            numberOfStateDiffs,
-            enumerationIndexSize,
-            stateDiffs,
-            compressedStateDiffs
+            numberOfStateDiffs, enumerationIndexSize, stateDiffs, compressedStateDiffs
         );
 
         calldataPtr += numberOfStateDiffs * STATE_DIFF_ENTRY_SIZE;

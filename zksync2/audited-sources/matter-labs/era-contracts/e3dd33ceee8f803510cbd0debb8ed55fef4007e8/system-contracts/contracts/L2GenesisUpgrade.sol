@@ -3,7 +3,6 @@
 pragma solidity 0.8.24;
 
 import {SYSTEM_CONTEXT_CONTRACT} from "./Constants.sol";
-
 import {IL2GenesisUpgrade} from "./interfaces/IL2GenesisUpgrade.sol";
 import {ISystemContext} from "./interfaces/ISystemContext.sol";
 import {InvalidChainId} from "contracts/SystemContractErrors.sol";

@@ -2,14 +2,12 @@
 pragma solidity =0.8.24;
 
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
-
 import {ReentrancyGuardUpgradeable} from "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol";
 import {EnumerableSetUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol";
 
 import {Types} from "../../libraries/common/Types.sol";
 import {Predeploys} from "../../libraries/constants/Predeploys.sol";
 import {Staking} from "../../libraries/staking/Staking.sol";
-
 import {IMorphToken} from "../system/IMorphToken.sol";
 import {IDistribute} from "./IDistribute.sol";
 import {IL2Staking} from "./IL2Staking.sol";
@@ -18,11 +16,9 @@ import {ISequencer} from "./ISequencer.sol";
 contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUpgradeable {
     using EnumerableSetUpgradeable for EnumerableSetUpgradeable.AddressSet;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice reward epoch, seconds of one day (3600 * 24)
     uint256 private constant REWARD_EPOCH = 86400;
@@ -36,11 +32,9 @@ contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
     /// @notice distribute contract address
     address public immutable DISTRIBUTE_CONTRACT;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice is reward started
     bool public rewardStarted;
@@ -84,11 +78,9 @@ contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
     /// @notice delegator's undelegations
     mapping(address delegator => Undelegation[]) public undelegations;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /// @notice must be staker
     modifier isStaker(address addr) {
@@ -102,11 +94,9 @@ contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice constructor
     /// @param _otherStaking Address of the staking contract on the other network.
@@ -116,11 +106,9 @@ contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         DISTRIBUTE_CONTRACT = Predeploys.DISTRIBUTE;
     }
 
-    /**
-     *
+    /***************
      * Initializer *
-     *
-     */
+     ***************/
 
     /// @notice initializer
     /// @param _owner                owner
@@ -158,11 +146,9 @@ contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         emit RewardStartTimeUpdated(0, _rewardStartTime);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice add staker, sync from L1
     /// @param add   staker to add. {addr, tmKey, blsKey}
@@ -284,11 +270,9 @@ contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         _updateSequencerSet();
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice delegator stake morph to delegatee
     /// @param delegatee    stake to whom
@@ -331,15 +315,16 @@ contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         );
 
         // notify delegation to distribute contract
-        IDistribute(DISTRIBUTE_CONTRACT).notifyDelegation(
-            delegatee,
-            _msgSender(),
-            effectiveEpoch,
-            delegations[delegatee][_msgSender()],
-            stakerDelegations[delegatee],
-            delegators[delegatee].length(),
-            delegations[delegatee][_msgSender()] == amount
-        );
+        IDistribute(DISTRIBUTE_CONTRACT)
+            .notifyDelegation(
+                delegatee,
+                _msgSender(),
+                effectiveEpoch,
+                delegations[delegatee][_msgSender()],
+                stakerDelegations[delegatee],
+                delegators[delegatee].length(),
+                delegations[delegatee][_msgSender()] == amount
+            );
 
         // transfer morph token from delegator to this
         _transferFrom(_msgSender(), address(this), amount);
@@ -362,7 +347,7 @@ contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
 
         uint256 effectiveEpoch = rewardStarted ? currentEpoch() + 1 : 0;
         uint256 unlockEpoch = (rewardStarted && !removed)
-            ? effectiveEpoch + undelegateLockEpochs // reward started and staker is active
+            ? effectiveEpoch + undelegateLockEpochs  // reward started and staker is active
             : effectiveEpoch; // equal to 0 if reward not started. equal to effectiveEpoch is staker is removed
 
         Undelegation memory undelegation = Undelegation(delegatee, delegations[delegatee][_msgSender()], unlockEpoch);
@@ -393,9 +378,10 @@ contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         }
 
         // notify undelegation to distribute contract
-        IDistribute(DISTRIBUTE_CONTRACT).notifyUndelegation(
-            delegatee, _msgSender(), effectiveEpoch, stakerDelegations[delegatee], delegators[delegatee].length()
-        );
+        IDistribute(DISTRIBUTE_CONTRACT)
+            .notifyUndelegation(
+                delegatee, _msgSender(), effectiveEpoch, stakerDelegations[delegatee], delegators[delegatee].length()
+            );
 
         emit Undelegated(delegatee, _msgSender(), undelegation.amount, effectiveEpoch, unlockEpoch);
 
@@ -449,11 +435,9 @@ contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         }
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice return current reward epoch index
     function currentEpoch() public view returns (uint256) {
@@ -539,11 +523,9 @@ contract L2Staking is IL2Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         return undelegations[delegator];
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @notice transfer morph token
     function _transfer(address _to, uint256 _amount) internal {

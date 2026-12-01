@@ -17,7 +17,6 @@ pragma solidity 0.8.20;
 import "../../common/AddressResolver.sol";
 import "../../libs/LibMath.sol";
 import "../../signal/ISignalService.sol";
-
 import "../TaikoData.sol";
 import "../tiers/ITierProvider.sol";
 import "./LibUtils.sol";
@@ -87,8 +86,8 @@ library LibVerifying {
                 || config.blockMaxTxListBytes > 128 * 1024 // calldata up to 128K
                 || config.livenessBond == 0 || config.ethDepositRingBufferSize <= 1
                 || config.ethDepositMinCountPerBlock == 0
-                || config.ethDepositMaxCountPerBlock < config.ethDepositMinCountPerBlock || config.ethDepositMinAmount == 0
-                || config.ethDepositMaxAmount <= config.ethDepositMinAmount
+                || config.ethDepositMaxCountPerBlock < config.ethDepositMinCountPerBlock
+                || config.ethDepositMinAmount == 0 || config.ethDepositMaxAmount <= config.ethDepositMinAmount
                 || config.ethDepositMaxAmount >= type(uint96).max || config.ethDepositGas == 0
                 || config.ethDepositMaxFee == 0 || config.ethDepositMaxFee >= type(uint96).max
                 || config.ethDepositMaxFee >= type(uint96).max / config.ethDepositMaxCountPerBlock
@@ -170,7 +169,7 @@ library LibVerifying {
                     }
                     if (
                         uint256(ITierProvider(tierProvider).getTier(ts.tier).cooldownWindow)
-                            + uint256(ts.timestamp).max(state.slotB.lastUnpausedAt) > block.timestamp
+                                + uint256(ts.timestamp).max(state.slotB.lastUnpausedAt) > block.timestamp
                     ) {
                         // If cooldownWindow is 0, the block can theoretically
                         // be proved and verified within the same L1 block.

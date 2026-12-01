@@ -10,7 +10,6 @@ import "./interfaces/IContractDeployer.sol";
 import "./interfaces/IEthToken.sol";
 import "./interfaces/IImmutableSimulator.sol";
 import "./interfaces/IKnownCodesStorage.sol";
-
 import "./interfaces/IL1Messenger.sol";
 import "./interfaces/INonceHolder.sol";
 import "./interfaces/ISystemContext.sol";
@@ -58,7 +57,8 @@ BootloaderUtilities constant BOOTLOADER_UTILITIES = BootloaderUtilities(address(
 
 address constant EVENT_WRITER_CONTRACT = address(SYSTEM_CONTRACTS_OFFSET + 0x0d);
 
-IBytecodeCompressor constant BYTECODE_COMPRESSOR_CONTRACT = IBytecodeCompressor(address(SYSTEM_CONTRACTS_OFFSET + 0x0e));
+IBytecodeCompressor constant BYTECODE_COMPRESSOR_CONTRACT =
+    IBytecodeCompressor(address(SYSTEM_CONTRACTS_OFFSET + 0x0e));
 
 IComplexUpgrader constant COMPLEX_UPGRADER_CONTRACT = IComplexUpgrader(address(SYSTEM_CONTRACTS_OFFSET + 0x0f));
 

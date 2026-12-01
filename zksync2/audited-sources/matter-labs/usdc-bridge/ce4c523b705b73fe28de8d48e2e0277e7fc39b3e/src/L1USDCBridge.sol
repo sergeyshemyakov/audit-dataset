@@ -19,12 +19,10 @@ import {
     L2TransactionRequestTwoBridgesInner
 } from "@era-contracts/l1-contracts/contracts/bridgehub/IBridgehub.sol";
 import {ETH_TOKEN_ADDRESS, TWO_BRIDGES_MAGIC_VALUE} from "@era-contracts/l1-contracts/contracts/common/Config.sol";
-
 import {L2_BASE_TOKEN_SYSTEM_CONTRACT_ADDR} from "@era-contracts/l1-contracts/contracts/common/L2ContractAddresses.sol";
 import {L2Message, TxStatus} from "@era-contracts/l1-contracts/contracts/common/Messaging.sol";
 import {ReentrancyGuard} from "@era-contracts/l1-contracts/contracts/common/ReentrancyGuard.sol";
 import {UnsafeBytes} from "@era-contracts/l1-contracts/contracts/common/libraries/UnsafeBytes.sol";
-
 import {IGetters} from "@era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/IGetters.sol";
 import {IMailbox} from "@era-contracts/l1-contracts/contracts/state-transition/chain-interfaces/IMailbox.sol";
 
@@ -47,8 +45,9 @@ contract L1USDCBridge is IL1SharedBridge, ReentrancyGuard, Ownable2StepUpgradeab
 
     /// @dev A mapping chainId => L2 deposit transaction hash => keccak256(abi.encode(account, tokenAddress, amount))
     /// @dev Tracks deposit transactions from L2 to enable users to claim their funds if a deposit fails.
-    mapping(uint256 chainId => mapping(bytes32 l2DepositTxHash => bytes32 depositDataHash)) public override
-        depositHappened;
+    mapping(uint256 chainId => mapping(bytes32 l2DepositTxHash => bytes32 depositDataHash))
+        public
+        override depositHappened;
 
     /// @dev Tracks the processing status of L2 to L1 messages, indicating whether a message has already been finalized.
     mapping(
@@ -341,9 +340,7 @@ contract L1USDCBridge is IL1SharedBridge, ReentrancyGuard, Ownable2StepUpgradeab
         isWithdrawalFinalized[_chainId][_l2BatchNumber][_l2MessageIndex] = true;
 
         MessageParams memory messageParams = MessageParams({
-            l2BatchNumber: _l2BatchNumber,
-            l2MessageIndex: _l2MessageIndex,
-            l2TxNumberInBatch: _l2TxNumberInBatch
+            l2BatchNumber: _l2BatchNumber, l2MessageIndex: _l2MessageIndex, l2TxNumberInBatch: _l2TxNumberInBatch
         });
         (l1Receiver, l1Token, amount) = _checkWithdrawal(_chainId, messageParams, _message, _merkleProof);
 

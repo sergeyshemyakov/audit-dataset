@@ -3,7 +3,6 @@ pragma solidity ^0.8.0;
 pragma abicoder v2;
 
 // OpenZeppelin v4
-
 import {Delegator} from "./Delegator.sol";
 import {Staking} from "./Staking.sol";
 
@@ -56,19 +55,24 @@ contract Voting {
         address proposer;
         string proposalDocument; // IPFS hash
         Call[] actions;
+
         // Event timestamps
         uint256 publishTime;
         uint256 voteCallTime; // If vote call time is 0, proposal hasn't gone to vote
+
         // Sponsorship info
         uint256 sponsorship;
         mapping(address => uint256) sponsors;
+
         // Execution status
         bool executed;
+
         // Vote data
         // Amount of voting power used for accounts, used for fractional voting from contracts
         mapping(address => uint256) voted;
         uint256 yayVotes;
         uint256 nayVotes;
+
         // Staking snapshots
         uint256 sponsorInterval;
         uint256 votingInterval;
@@ -85,6 +89,7 @@ contract Voting {
     /**
      * @notice Sets governance token ID and delegator contract
      */
+
     constructor(Staking _stakingContract, Delegator _delegator) {
         STAKING_CONTRACT = _stakingContract;
         DELEGATOR_CONTRACT = _delegator;
@@ -94,6 +99,7 @@ contract Voting {
      * @notice Gets length of proposals array
      * @return length
      */
+
     function proposalsLength() external view returns (uint256) {
         return proposals.length;
     }
@@ -104,6 +110,7 @@ contract Voting {
      * @param _id - Proposal to get actions of
      * @return actions
      */
+
     function getActions(uint256 _id) external view returns (Call[] memory) {
         return proposals[_id].actions;
     }
@@ -115,6 +122,7 @@ contract Voting {
      * @param _account - Account to get sponsor amount for
      * @return sponsor amount
      */
+
     function getSponsored(uint256 _id, address _account) external view returns (uint256) {
         return proposals[_id].sponsors[_account];
     }
@@ -124,6 +132,7 @@ contract Voting {
      * @param _proposalDocument - IPFS multihash of proposal document
      * @param _actions - actions to take
      */
+
     function createProposal(string calldata _proposalDocument, Call[] calldata _actions) external returns (uint256) {
         // Don't allow proposals with no actions
         require(_actions.length > 0, "Voting: No actions specified");
@@ -161,6 +170,7 @@ contract Voting {
      * @param _amount - amount to sponsor with
      * @param _hint - hint for snapshot search
      */
+
     function sponsorProposal(uint256 _id, uint256 _amount, uint256 _hint) external {
         ProposalStruct storage proposal = proposals[_id];
 
@@ -192,6 +202,7 @@ contract Voting {
      * @param _id - id of proposal to sponsor
      * @param _amount - amount to sponsor with
      */
+
     function unsponsorProposal(uint256 _id, uint256 _amount) external {
         ProposalStruct storage proposal = proposals[_id];
 
@@ -218,6 +229,7 @@ contract Voting {
      * @notice Call vote
      * @param _id - id of proposal to call to vote
      */
+
     function callVote(uint256 _id) external {
         ProposalStruct storage proposal = proposals[_id];
 
@@ -248,6 +260,7 @@ contract Voting {
      * @param _affirmative - whether to vote yay (true) or nay (false) on this proposal
      * @param _hint - hint for snapshot search
      */
+
     function vote(uint256 _id, uint256 _amount, bool _affirmative, uint256 _hint) external {
         ProposalStruct storage proposal = proposals[_id];
 
@@ -298,6 +311,7 @@ contract Voting {
      * @notice Execute proposal
      * @param _id - id of proposal to execute
      */
+
     function executeProposal(uint256 _id) external {
         ProposalStruct storage proposal = proposals[_id];
 

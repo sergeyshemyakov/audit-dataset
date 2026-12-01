@@ -5,7 +5,7 @@ pragma solidity 0.8.32;
 /// @notice Provides fee calculation utilities for contracts that need basis point fee logic
 library FeeCalculator {
     /*///////////////////////////////////////////////////////////////
-                            CONSTANTS
+                              CONSTANTS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Maximum basis points (100%)
@@ -13,7 +13,7 @@ library FeeCalculator {
     uint256 internal constant MAX_FEE_BPS = 10_000;
 
     /*///////////////////////////////////////////////////////////////
-                        INTERNAL FUNCTIONS
+                          INTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Calculates a fee amount from a value and basis points

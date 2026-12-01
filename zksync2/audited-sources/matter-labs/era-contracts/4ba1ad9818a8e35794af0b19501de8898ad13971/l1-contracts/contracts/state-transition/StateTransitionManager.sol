@@ -19,12 +19,10 @@ import {DiamondProxy} from "./chain-deps/DiamondProxy.sol";
 import {IAdmin} from "./chain-interfaces/IAdmin.sol";
 import {IDiamondInit} from "./chain-interfaces/IDiamondInit.sol";
 import {IExecutor} from "./chain-interfaces/IExecutor.sol";
-
 import {VerifierParams} from "./chain-interfaces/IVerifier.sol";
 import {IZkSyncStateTransition} from "./chain-interfaces/IZkSyncStateTransition.sol";
 import {ISystemContext} from "./l2-deps/ISystemContext.sol";
 import {Diamond} from "./libraries/Diamond.sol";
-
 import {Ownable2Step} from "@openzeppelin/contracts/access/Ownable2Step.sol";
 
 /// @title StateTransition contract

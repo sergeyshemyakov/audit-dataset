@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
-import {EnumerableSetUpgradeable} from
-    "@openzeppelin/contracts-upgradeable-v4/utils/structs/EnumerableSetUpgradeable.sol";
+import {
+    EnumerableSetUpgradeable
+} from "@openzeppelin/contracts-upgradeable-v4/utils/structs/EnumerableSetUpgradeable.sol";
 
 import {DefaultAdminTransferNotAllowed, RoleAccessDenied} from "../common/L1ContractErrors.sol";
 

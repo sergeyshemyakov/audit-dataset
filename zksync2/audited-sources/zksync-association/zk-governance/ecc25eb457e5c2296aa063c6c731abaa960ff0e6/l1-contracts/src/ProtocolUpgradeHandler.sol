@@ -3,7 +3,6 @@
 pragma solidity 0.8.24;
 
 import {IBridgeHub} from "./interfaces/IBridgeHub.sol";
-
 import {IChainAssetHandler} from "./interfaces/IChainAssetHandler.sol";
 import {IChainTypeManager} from "./interfaces/IChainTypeManager.sol";
 import {IPausable} from "./interfaces/IPausable.sol";
@@ -144,7 +143,7 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler, Initializable {
     }
 
     /*//////////////////////////////////////////////////////////////
-                          MODIFIERS
+                            MODIFIERS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Checks that the message sender is contract itself.
@@ -205,9 +204,10 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler, Initializable {
         // Security council approval case
         if (upg.securityCouncilApprovalTimestamp != 0) {
             uint256 readyWithSecurityCouncilTimestamp = upg.securityCouncilApprovalTimestamp + UPGRADE_DELAY_PERIOD();
-            return block.timestamp >= readyWithSecurityCouncilTimestamp
-                ? UpgradeState.Ready
-                : UpgradeState.ExecutionPending;
+            return
+                block.timestamp >= readyWithSecurityCouncilTimestamp
+                    ? UpgradeState.Ready
+                    : UpgradeState.ExecutionPending;
         }
 
         uint256 waitOrExpiryTimestamp = upg.creationTimestamp + legalVetoTime + UPGRADE_WAIT_OR_EXPIRE_PERIOD;
@@ -224,7 +224,7 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler, Initializable {
     }
 
     /*//////////////////////////////////////////////////////////////
-                          UPGRADE PROCESS
+                            UPGRADE PROCESS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Initiates the upgrade process by verifying an L2 voting decision.
@@ -243,9 +243,7 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler, Initializable {
     ) external {
         bytes memory upgradeMessage = abi.encode(_proposal);
         IBridgeHub.L2Message memory l2ToL1Message = IBridgeHub.L2Message({
-            txNumberInBatch: _l2TxNumberInBatch,
-            sender: L2_PROTOCOL_GOVERNOR,
-            data: upgradeMessage
+            txNumberInBatch: _l2TxNumberInBatch, sender: L2_PROTOCOL_GOVERNOR, data: upgradeMessage
         });
         bool success =
             BRIDGE_HUB.proveL2MessageInclusion(ERA_CHAIN_ID, _l2BatchNumber, _l2MessageIndex, l2ToL1Message, _proof);
@@ -337,7 +335,7 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler, Initializable {
     }
 
     /*//////////////////////////////////////////////////////////////
-                          HELPERS
+                            HELPERS
     //////////////////////////////////////////////////////////////*/
 
     /// @dev Execute an upgrade's calls.
@@ -360,7 +358,7 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler, Initializable {
     }
 
     /*//////////////////////////////////////////////////////////////
-                          FREEZABILITY
+                            FREEZABILITY
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Initiates a soft protocol freeze.
@@ -467,7 +465,7 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler, Initializable {
     }
 
     /*//////////////////////////////////////////////////////////////
-                          SELF UPGRADES
+                            SELF UPGRADES
     //////////////////////////////////////////////////////////////*/
 
     /// @dev Updates the address of the Security Council.
@@ -492,14 +490,14 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler, Initializable {
     }
 
     /*//////////////////////////////////////////////////////////////
-                          FALLBACK
+                            FALLBACK
     //////////////////////////////////////////////////////////////*/
 
     /// @dev Contract might receive/hold ETH as part of the maintenance process.
     receive() external payable {}
 
     /*//////////////////////////////////////////////////////////////
-                      PROXY INITIALIZER
+                        PROXY INITIALIZER
     //////////////////////////////////////////////////////////////*/
     function initialize(address _securityCouncil, address _guardians, address _emergencyUpgradeBoard)
         external

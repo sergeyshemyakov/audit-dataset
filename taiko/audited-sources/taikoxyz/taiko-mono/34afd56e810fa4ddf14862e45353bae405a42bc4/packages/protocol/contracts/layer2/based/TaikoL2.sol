@@ -11,7 +11,6 @@ import "src/shared/common/EssentialContract.sol";
 import "src/shared/common/LibAddress.sol";
 import "src/shared/common/LibStrings.sol";
 import "src/shared/data/LibSharedData.sol";
-
 import "src/shared/signal/ISignalService.sol";
 
 /// @title TaikoL2
@@ -117,7 +116,12 @@ contract TaikoL2 is EssentialContract, IBlockHash {
     /// @param _l1StateRoot The state root for the L1 block with id equals `_anchorBlockId`
     /// @param _l1BlockId The `anchorBlockId` value in this block's metadata.
     /// @param _parentGasUsed The gas used in the parent block.
-    function anchor(bytes32, /*_l1BlockHash*/ bytes32 _l1StateRoot, uint64 _l1BlockId, uint32 _parentGasUsed)
+    function anchor(
+        bytes32, /*_l1BlockHash*/
+        bytes32 _l1StateRoot,
+        uint64 _l1BlockId,
+        uint32 _parentGasUsed
+    )
         external
         nonZeroValue(uint256(_l1StateRoot))
         nonZeroValue(uint256(_l1BlockId))
@@ -145,9 +149,8 @@ contract TaikoL2 is EssentialContract, IBlockHash {
         if (_l1BlockId > lastSyncedBlock) {
             // Store the L1's state root as a signal to the local signal service to
             // allow for multi-hop bridging.
-            ISignalService(resolve(LibStrings.B_SIGNAL_SERVICE, false)).syncChainData(
-                l1ChainId, LibStrings.H_STATE_ROOT, _l1BlockId, _l1StateRoot
-            );
+            ISignalService(resolve(LibStrings.B_SIGNAL_SERVICE, false))
+                .syncChainData(l1ChainId, LibStrings.H_STATE_ROOT, _l1BlockId, _l1StateRoot);
 
             lastSyncedBlock = _l1BlockId;
         }
@@ -228,9 +231,8 @@ contract TaikoL2 is EssentialContract, IBlockHash {
         if (_anchorBlockId > lastSyncedBlock) {
             // Store the L1's state root as a signal to the local signal service to
             // allow for multi-hop bridging.
-            ISignalService(resolve(LibStrings.B_SIGNAL_SERVICE, false)).syncChainData(
-                l1ChainId, LibStrings.H_STATE_ROOT, _anchorBlockId, _anchorStateRoot
-            );
+            ISignalService(resolve(LibStrings.B_SIGNAL_SERVICE, false))
+                .syncChainData(l1ChainId, LibStrings.H_STATE_ROOT, _anchorBlockId, _anchorStateRoot);
 
             lastSyncedBlock = _anchorBlockId;
         }
@@ -380,12 +382,18 @@ contract TaikoL2 is EssentialContract, IBlockHash {
         inputs[255] = bytes32(block.chainid);
 
         assembly {
-            publicInputHashOld := keccak256(inputs, 8192 /*mul(256, 32)*/ )
+            publicInputHashOld := keccak256(
+                inputs,
+                8192 /*mul(256, 32)*/
+            )
         }
 
         inputs[_blockId % 255] = blockhash(_blockId);
         assembly {
-            publicInputHashNew := keccak256(inputs, 8192 /*mul(256, 32)*/ )
+            publicInputHashNew := keccak256(
+                inputs,
+                8192 /*mul(256, 32)*/
+            )
         }
     }
 }

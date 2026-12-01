@@ -5,7 +5,6 @@ pragma solidity 0.8.24;
 import {DynamicIncrementalMerkle} from "../common/libraries/DynamicIncrementalMerkle.sol";
 
 import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
-
 import {FullMerkle} from "../common/libraries/FullMerkle.sol";
 import {IBridgehub} from "./IBridgehub.sol";
 import {IMessageRoot} from "./IMessageRoot.sol";

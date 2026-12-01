@@ -72,7 +72,14 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32 _suggestedSignedHash,
         Transaction calldata _transaction
-    ) external payable override ignoreNonBootloader ignoreInDelegateCall returns (bytes4 magic) {
+    )
+        external
+        payable
+        override
+        ignoreNonBootloader
+        ignoreInDelegateCall
+        returns (bytes4 magic)
+    {
         magic = _validateTransaction(_suggestedSignedHash, _transaction);
     }
 
@@ -123,7 +130,13 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32, // _suggestedSignedHash
         Transaction calldata _transaction
-    ) external payable override ignoreNonBootloader ignoreInDelegateCall {
+    )
+        external
+        payable
+        override
+        ignoreNonBootloader
+        ignoreInDelegateCall
+    {
         _execute(_transaction);
     }
 
@@ -209,7 +222,12 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32, // _suggestedSignedHash
         Transaction calldata _transaction
-    ) external payable ignoreNonBootloader ignoreInDelegateCall {
+    )
+        external
+        payable
+        ignoreNonBootloader
+        ignoreInDelegateCall
+    {
         bool success = _transaction.payToTheBootloader();
         require(success, "Failed to pay the fee to the operator");
     }
@@ -225,7 +243,12 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32, // _suggestedSignedHash
         Transaction calldata _transaction
-    ) external payable ignoreNonBootloader ignoreInDelegateCall {
+    )
+        external
+        payable
+        ignoreNonBootloader
+        ignoreInDelegateCall
+    {
         _transaction.processPaymasterInput();
     }
 

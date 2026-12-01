@@ -2,11 +2,9 @@
 pragma solidity =0.8.24;
 
 interface IRollup {
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @param version                  The version of current batch.
     /// @param parentBatchHeader        The header of parent batch, see the comments of `BatchHeaderV0Codec`.
@@ -98,20 +96,16 @@ interface IRollup {
         uint256 amount;
     }
 
-    /**
-     *
+    /***********
      * Errors *
-     *
-     */
+     ***********/
 
     /// @notice error zero address
     error ErrZeroAddress();
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when a new batch is committed.
     /// @param batchIndex   The index of the batch.
@@ -167,11 +161,9 @@ interface IRollup {
     /// @param res          The result of challenge.
     event ChallengeRes(uint64 indexed batchIndex, address indexed winner, string indexed res);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice The latest finalized batch index.
     function lastFinalizedBatchIndex() external view returns (uint256);
@@ -198,11 +190,9 @@ interface IRollup {
     /// @notice Return the rollup config of finalizationPeriodSeconds.
     function finalizationPeriodSeconds() external view returns (uint256);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Commit a batch of transactions on layer 1.
     ///

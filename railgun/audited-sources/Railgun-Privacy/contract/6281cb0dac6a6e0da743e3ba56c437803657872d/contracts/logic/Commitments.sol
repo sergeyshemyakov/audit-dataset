@@ -17,6 +17,7 @@ import {PoseidonT3, PoseidonT6} from "./Poseidon.sol";
  * @dev Publically accessible functions to be put in RailgunLogic
  * Relevent external contract calls should be in those functions, not here
  */
+
 contract Commitments is Initializable {
     // NOTE: The order of instantiation MUST stay the same across upgrades
     // add new variables to the bottom of the list and decrement the __gap
@@ -24,8 +25,13 @@ contract Commitments is Initializable {
     // See https://docs.openzeppelin.com/learn/upgrading-smart-contracts#upgrading
 
     // Commitment added event
-    event NewCommitment( // Ciphertext order: iv, recipient pubkey (2 x uint256), serial, amount, token
-    uint256 indexed treeNumber, uint256 indexed position, uint256 hash, uint256[6] ciphertext, uint256[2] senderPubKey);
+    event NewCommitment(
+        uint256 indexed treeNumber,
+        uint256 indexed position,
+        uint256 hash,
+        uint256[6] ciphertext, // Ciphertext order: iv, recipient pubkey (2 x uint256), serial, amount, token
+        uint256[2] senderPubKey
+    );
 
     // Generated commitment added event
     event NewGeneratedCommitment(
@@ -82,19 +88,20 @@ contract Commitments is Initializable {
      * @notice Calculates initial values for Merkle Tree
      * @dev OpenZeppelin initializer ensures this can only be called once
      */
+
     function initializeCommitments() internal initializer {
         /*
-    To initialise the Merkle tree, we need to calculate the Merkle root
-    assuming that each leaf is the zero value.
-    H(H(a,b), H(c,d))
-      /          \
-    H(a,b)     H(c,d)
-    /   \       /  \
-    a    b     c    d
-    `zeros` and `filledSubTrees` will come in handy later when we do
-    inserts or updates. e.g when we insert a value in index 1, we will
-    need to look up values from those arrays to recalculate the Merkle
-    root.
+        To initialise the Merkle tree, we need to calculate the Merkle root
+        assuming that each leaf is the zero value.
+        H(H(a,b), H(c,d))
+          /          \
+        H(a,b)     H(c,d)
+        /   \       /  \
+        a    b     c    d
+        `zeros` and `filledSubTrees` will come in handy later when we do
+        inserts or updates. e.g when we insert a value in index 1, we will
+        need to look up values from those arrays to recalculate the Merkle
+        root.
         */
 
         // Calculate zero values
@@ -139,24 +146,25 @@ contract Commitments is Initializable {
      * @param _leafHashes - array of leaf hashes to be added to the merkle tree
      * @param _count - number of leaf hashes to be added to the merkle tree
      */
+
     function insertLeaves(uint256[MAX_BATCH_SIZE] memory _leafHashes, uint256 _count) private {
         /*
-    Loop through leafHashes at each level, if the leaf is on the left (index is even)
-    then hash with zeros value and update subtree on this level, if the leaf is on the
-    right (index is odd) then hash with subtree value. After calculating each hash
-    push to relevent spot on leafHashes array. For gas efficiency we reuse the same
-    array and use the count variable to loop to the right index each time.
+        Loop through leafHashes at each level, if the leaf is on the left (index is even)
+        then hash with zeros value and update subtree on this level, if the leaf is on the
+        right (index is odd) then hash with subtree value. After calculating each hash
+        push to relevent spot on leafHashes array. For gas efficiency we reuse the same
+        array and use the count variable to loop to the right index each time.
 
-    Example of updating a tree of depth 4 with elements 13, 14, and 15
-    [1,7,15]    {1}                    1
-                                       |
-    [3,7,15]    {1}          2-------------------3
-                             |                   |
-    [6,7,15]    {2}     4---------5         6---------7
-                       / \       / \       / \       / \
-    [13,14,15]  {3}  08   09   10   11   12   13   14   15
-    [] = leafHashes array
-    {} = count variable
+        Example of updating a tree of depth 4 with elements 13, 14, and 15
+        [1,7,15]    {1}                    1
+                                           |
+        [3,7,15]    {1}          2-------------------3
+                                 |                   |
+        [6,7,15]    {2}     4---------5         6---------7
+                           / \       / \       / \       / \
+        [13,14,15]  {3}  08   09   10   11   12   13   14   15
+        [] = leafHashes array
+        {} = count variable
         */
 
         // Current index is the index at each level to insert the hash
@@ -221,6 +229,7 @@ contract Commitments is Initializable {
      * @dev MAX_BATCH_SIZE trades off gas cost and batch size
      * @param _commitments - array of commitments to be added to merkle tree
      */
+
     function addCommitments(Commitment[] memory _commitments) internal {
         // This should never throw but guard against attempting to insert more than the MAX_BATCH_SIZE
         require(_commitments.length <= MAX_BATCH_SIZE, "Commitments: Commitments length exceeds max batch size");
@@ -276,6 +285,7 @@ contract Commitments is Initializable {
      * @param _amount - amount of commitment
      * @param _token - token ID of commitment
      */
+
     function addGeneratedCommitment(uint256[2] memory _pubkey, uint256 _serial, uint256 _amount, address _token)
         internal
     {

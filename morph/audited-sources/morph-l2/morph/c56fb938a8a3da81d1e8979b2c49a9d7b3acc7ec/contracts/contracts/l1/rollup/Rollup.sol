@@ -4,7 +4,6 @@ pragma solidity =0.8.24;
 import {BatchCodecV0} from "../../libraries/codec/BatchCodecV0.sol";
 import {BatchHeaderCodecV0} from "../../libraries/codec/BatchHeaderCodecV0.sol";
 import {IRollupVerifier} from "../../libraries/verifier/IRollupVerifier.sol";
-
 import {IL1Staking} from "../staking/IL1Staking.sol";
 import {IL1MessageQueue} from "./IL1MessageQueue.sol";
 import {IRollup} from "./IRollup.sol";
@@ -17,11 +16,9 @@ import {PausableUpgradeable} from "@openzeppelin/contracts-upgradeable/security/
 /// @title Rollup
 /// @notice This contract maintains data for the Morph rollup.
 contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The zero versioned hash.
     bytes32 internal constant ZERO_VERSIONED_HASH = 0x010657f37554c781402a22917dee2f75def7ab966d7b770905398eba3c444014;
@@ -36,11 +33,9 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
     /// @notice The chain id of the corresponding layer 2 chain.
     uint64 public immutable LAYER_2_CHAIN_ID;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice L1 staking contract
     address public l1StakingContract;
@@ -105,11 +100,9 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
     /// @notice committedStateRoots
     mapping(uint256 batchIndex => bytes32 stateRoot) public committedStateRoots;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /// @notice Only active staker allowed.
     modifier onlyActiveStaker() {
@@ -129,11 +122,9 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice constructor
     /// @param _chainID The chain ID
@@ -145,11 +136,9 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
     /// @notice Allow the contract to receive ETH.
     receive() external payable {}
 
-    /**
-     *
+    /***************
      * Initializer *
-     *
-     */
+     ***************/
 
     /// @notice initializer
     /// @param _l1StakingContract         l1 staking contract
@@ -185,11 +174,9 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
         emit UpdateProofRewardPercent(0, _proofRewardPercent);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Import layer 2 genesis block
     function importGenesisBatch(bytes calldata _batchHeader) external onlyOwner {
@@ -308,12 +295,13 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
 
         // verify bls signature
         require(
-            IL1Staking(l1StakingContract).verifySignature(
-                batchSignatureInput.signedSequencersBitmap,
-                _getValidSequencerSet(batchSignatureInput.sequencerSets, 0),
-                _getBLSMsgHash(batchDataInput),
-                batchSignatureInput.signature
-            ),
+            IL1Staking(l1StakingContract)
+                .verifySignature(
+                    batchSignatureInput.signedSequencersBitmap,
+                    _getValidSequencerSet(batchSignatureInput.sequencerSets, 0),
+                    _getBLSMsgHash(batchDataInput),
+                    batchSignatureInput.signature
+                ),
             "the signature verification failed"
         );
         emit CommitBatch(_batchIndex, committedBatches[_batchIndex]);
@@ -464,8 +452,9 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
             _pause();
             // if challenge exist and not finished yet, return challenge deposit to challenger
             if (inChallenge) {
-                batchChallengeReward[challenges[batchChallenged].challenger] +=
-                    challenges[batchChallenged].challengeDeposit;
+                batchChallengeReward[
+                    challenges[batchChallenged].challenger
+                ] += challenges[batchChallenged].challengeDeposit;
                 delete challenges[batchChallenged];
                 inChallenge = false;
             }
@@ -476,11 +465,9 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
         }
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @dev proveState proves a batch by submitting a proof.
     function proveState(bytes calldata _batchHeader, bytes calldata _batchProof) external nonReqRevert whenNotPaused {
@@ -563,11 +550,9 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
         emit ChallengeRewardClaim(receiver, amount);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IRollup
     function isBatchFinalized(uint256 _batchIndex) external view override returns (bool) {
@@ -598,11 +583,9 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
         return batchDataStore[batchIndex].finalizeTimestamp > block.timestamp;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to pop finalized l1 messages.
     /// @param totalL1MessagePopped The total number of L1 messages popped in all batches including current batch.
@@ -645,15 +628,18 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
             )
         );
 
-        IRollupVerifier(verifier).verifyAggregateProof(
-            BatchHeaderCodecV0.getVersion(memPtr), _batchIndex, _batchProof, _publicInputHash
-        );
+        IRollupVerifier(verifier)
+            .verifyAggregateProof(BatchHeaderCodecV0.getVersion(memPtr), _batchIndex, _batchProof, _publicInputHash);
     }
 
     /// @dev Internal function to compute BLS msg hash
     function _getBLSMsgHash(
         BatchDataInput calldata // batchDataInput
-    ) internal pure returns (bytes32) {
+    )
+        internal
+        pure
+        returns (bytes32)
+    {
         // TODO compute bls message hash
         return bytes32(0);
     }
@@ -720,11 +706,7 @@ contract Rollup is IRollup, OwnableUpgradeable, PausableUpgradeable {
     /// @param _batchHeader The batch header in calldata.
     /// @return _memPtr     The start memory offset of loaded batch header.
     /// @return _batchHash  The hash of the loaded batch header.
-    function _loadBatchHeader(bytes calldata _batchHeader)
-        internal
-        pure
-        returns (uint256 _memPtr, bytes32 _batchHash)
-    {
+    function _loadBatchHeader(bytes calldata _batchHeader) internal pure returns (uint256 _memPtr, bytes32 _batchHash) {
         // load to memory
         uint256 _length;
         (_memPtr, _length) = BatchHeaderCodecV0.loadAndValidate(_batchHeader);

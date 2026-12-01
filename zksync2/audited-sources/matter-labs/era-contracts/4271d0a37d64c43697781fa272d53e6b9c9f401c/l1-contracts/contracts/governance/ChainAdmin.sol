@@ -10,7 +10,6 @@ import {
     RestrictionWasAlreadyPresent,
     RestrictionWasNotPresent
 } from "../common/L1ContractErrors.sol";
-
 import {Call} from "./Common.sol";
 import {IChainAdmin} from "./IChainAdmin.sol";
 import {Restriction} from "./restriction/Restriction.sol";

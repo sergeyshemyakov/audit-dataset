@@ -2,7 +2,6 @@
 pragma solidity 0.8.28;
 
 import {NativeConverterInfo, VaultBridgeToken} from "../../VaultBridgeToken.sol";
-
 import {IVersioned} from "../../etc/IVersioned.sol";
 import {IWETH9} from "../../etc/IWETH9.sol";
 import {IERC4626} from "@openzeppelin/contracts/interfaces/IERC4626.sol";
@@ -79,7 +78,7 @@ contract VbETH is VaultBridgeToken {
         uint256 mintedShares;
         (mintedShares, assets) =
         // msg.value is used as assets value, if it exceeds shares value, WETH will be refunded
-         _deposit(msg.value, lxlyId(), receiver, false, shares);
+        _deposit(msg.value, lxlyId(), receiver, false, shares);
 
         // Check the output.
         require(mintedShares == shares, IncorrectAmountOfSharesMinted(mintedShares, shares));

@@ -2,10 +2,10 @@
 
 pragma solidity 0.8.20;
 
+import {CURRENT_MAX_PRECOMPILE_ADDRESS, DEPLOYER_SYSTEM_CONTRACT, NONCE_HOLDER_SYSTEM_CONTRACT} from "./Constants.sol";
+import {CodeHashReason, InvalidCodeHash, Unauthorized} from "./SystemContractErrors.sol";
 import {IAccountCodeStorage} from "./interfaces/IAccountCodeStorage.sol";
 import {Utils} from "./libraries/Utils.sol";
-import {DEPLOYER_SYSTEM_CONTRACT, NONCE_HOLDER_SYSTEM_CONTRACT, CURRENT_MAX_PRECOMPILE_ADDRESS} from "./Constants.sol";
-import {Unauthorized, InvalidCodeHash, CodeHashReason} from "./SystemContractErrors.sol";
 
 /**
  * @author Matter Labs
@@ -138,9 +138,8 @@ contract AccountCodeStorage is IAccountCodeStorage {
         // - `account` is a precompile.
         // - `account` is currently being constructed
         if (
-            uint160(account) > CURRENT_MAX_PRECOMPILE_ADDRESS &&
-            codeHash != 0x00 &&
-            !Utils.isContractConstructing(codeHash)
+            uint160(account) > CURRENT_MAX_PRECOMPILE_ADDRESS && codeHash != 0x00
+                && !Utils.isContractConstructing(codeHash)
         ) {
             codeSize = Utils.bytecodeLenInBytes(codeHash);
         }

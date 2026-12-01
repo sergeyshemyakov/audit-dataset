@@ -4,7 +4,6 @@ pragma solidity =0.8.24;
 import {IL1CrossDomainMessenger} from "../L1/L1CrossDomainMessenger.sol";
 import {IRollup} from "../L1/rollup/IRollup.sol";
 import {L1MessageQueueWithGasPriceOracle} from "../L1/rollup/L1MessageQueueWithGasPriceOracle.sol";
-
 import {ICrossDomainMessenger} from "../libraries/ICrossDomainMessenger.sol";
 import {Predeploys} from "../libraries/constants/Predeploys.sol";
 import {L1MessageBaseTest} from "./base/L1MessageBase.t.sol";

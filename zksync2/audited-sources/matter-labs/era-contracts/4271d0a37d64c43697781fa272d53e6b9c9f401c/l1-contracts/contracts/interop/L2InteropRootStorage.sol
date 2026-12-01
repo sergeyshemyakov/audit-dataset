@@ -4,7 +4,6 @@ pragma solidity 0.8.28;
 
 import {IL2InteropRootStorage} from "./IL2InteropRootStorage.sol";
 import {InteropRootAlreadyExists, SidesLengthNotOne} from "./InteropErrors.sol";
-
 import {InteropRoot} from "contracts/common/Messaging.sol";
 import {L2_BOOTLOADER_ADDRESS} from "contracts/common/l2-helpers/L2ContractAddresses.sol";
 import {Unauthorized} from "contracts/l2-system/zksync-os/errors/ZKOSContractErrors.sol";

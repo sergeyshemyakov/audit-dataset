@@ -5,10 +5,10 @@ import "../utils/Exec.sol";
 import "./EIP4337Manager.sol";
 import "@gnosis.pm/safe-contracts/contracts/proxies/GnosisSafeProxyFactory.sol";
 import "@openzeppelin/contracts/utils/Create2.sol";
+
 /**
  * A wrapper factory contract to deploy GnosisSafe as an Account-Abstraction wallet contract.
  */
-
 contract GnosisSafeAccountFactory {
     GnosisSafeProxyFactory public immutable proxyFactory;
     address public immutable safeSingleton;

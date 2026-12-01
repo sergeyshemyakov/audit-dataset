@@ -3,7 +3,9 @@
 pragma solidity 0.8.28;
 
 import {
-    ConstructorsNotSupported, NonEmptyMsgValue, SystemContractProxyInitialized
+    ConstructorsNotSupported,
+    NonEmptyMsgValue,
+    SystemContractProxyInitialized
 } from "../common/L1ContractErrors.sol";
 import {L2_COMPLEX_UPGRADER_ADDR} from "../common/l2-helpers/L2ContractAddresses.sol";
 import {ISystemContractProxy} from "./ISystemContractProxy.sol";

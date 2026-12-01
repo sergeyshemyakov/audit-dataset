@@ -2,16 +2,44 @@
 
 pragma solidity 0.8.20;
 
-import {ZkSyncStateTransitionBase} from "./ZkSyncStateTransitionBase.sol";
-import {COMMIT_TIMESTAMP_NOT_OLDER, COMMIT_TIMESTAMP_APPROXIMATION_DELTA, EMPTY_STRING_KECCAK, L2_TO_L1_LOG_SERIALIZE_SIZE, MAX_L2_TO_L1_LOGS_COMMITMENT_BYTES, PACKED_L2_BLOCK_TIMESTAMP_MASK, PUBLIC_INPUT_SHIFT, POINT_EVALUATION_PRECOMPILE_ADDR} from "../../../common/Config.sol";
-import {IExecutor, L2_LOG_ADDRESS_OFFSET, L2_LOG_KEY_OFFSET, L2_LOG_VALUE_OFFSET, SystemLogKey, LogProcessingOutput, PubdataSource, BLS_MODULUS, PUBDATA_COMMITMENT_SIZE, PUBDATA_COMMITMENT_CLAIMED_VALUE_OFFSET, PUBDATA_COMMITMENT_COMMITMENT_OFFSET, MAX_NUMBER_OF_BLOBS, TOTAL_BLOBS_IN_COMMITMENT} from "../../chain-interfaces/IExecutor.sol";
-import {PriorityQueue, PriorityOperation} from "../../libraries/PriorityQueue.sol";
+import {
+    COMMIT_TIMESTAMP_APPROXIMATION_DELTA,
+    COMMIT_TIMESTAMP_NOT_OLDER,
+    EMPTY_STRING_KECCAK,
+    L2_TO_L1_LOG_SERIALIZE_SIZE,
+    MAX_L2_TO_L1_LOGS_COMMITMENT_BYTES,
+    PACKED_L2_BLOCK_TIMESTAMP_MASK,
+    POINT_EVALUATION_PRECOMPILE_ADDR,
+    PUBLIC_INPUT_SHIFT
+} from "../../../common/Config.sol";
+import {
+    L2_BOOTLOADER_ADDRESS,
+    L2_PUBDATA_CHUNK_PUBLISHER_ADDR,
+    L2_SYSTEM_CONTEXT_SYSTEM_CONTRACT_ADDR,
+    L2_TO_L1_MESSENGER_SYSTEM_CONTRACT_ADDR
+} from "../../../common/L2ContractAddresses.sol";
 import {UncheckedMath} from "../../../common/libraries/UncheckedMath.sol";
 import {UnsafeBytes} from "../../../common/libraries/UnsafeBytes.sol";
-import {VerifierParams} from "../../chain-interfaces/IVerifier.sol";
-import {L2_BOOTLOADER_ADDRESS, L2_TO_L1_MESSENGER_SYSTEM_CONTRACT_ADDR, L2_SYSTEM_CONTEXT_SYSTEM_CONTRACT_ADDR, L2_PUBDATA_CHUNK_PUBLISHER_ADDR} from "../../../common/L2ContractAddresses.sol";
-import {PubdataPricingMode} from "../ZkSyncStateTransitionStorage.sol";
 import {IStateTransitionManager} from "../../IStateTransitionManager.sol";
+import {
+    BLS_MODULUS,
+    IExecutor,
+    L2_LOG_ADDRESS_OFFSET,
+    L2_LOG_KEY_OFFSET,
+    L2_LOG_VALUE_OFFSET,
+    LogProcessingOutput,
+    MAX_NUMBER_OF_BLOBS,
+    PUBDATA_COMMITMENT_CLAIMED_VALUE_OFFSET,
+    PUBDATA_COMMITMENT_COMMITMENT_OFFSET,
+    PUBDATA_COMMITMENT_SIZE,
+    PubdataSource,
+    SystemLogKey,
+    TOTAL_BLOBS_IN_COMMITMENT
+} from "../../chain-interfaces/IExecutor.sol";
+import {VerifierParams} from "../../chain-interfaces/IVerifier.sol";
+import {PriorityOperation, PriorityQueue} from "../../libraries/PriorityQueue.sol";
+import {PubdataPricingMode} from "../ZkSyncStateTransitionStorage.sol";
+import {ZkSyncStateTransitionBase} from "./ZkSyncStateTransitionBase.sol";
 
 // While formally the following import is not used, it is needed to inherit documentation from it
 import {IZkSyncStateTransitionBase} from "../../chain-interfaces/IZkSyncStateTransitionBase.sol";
@@ -59,15 +87,15 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
         } else if (pubdataSource == uint8(PubdataSource.Calldata)) {
             // In this scenario pubdataCommitments is actual pubdata consisting of l2 to l1 logs, l2 to l1 message, compressed smart contract bytecode, and compressed state diffs
             require(
-                logOutput.pubdataHash ==
-                    keccak256(_newBatch.pubdataCommitments[1:_newBatch.pubdataCommitments.length - 32]),
+                logOutput.pubdataHash
+                    == keccak256(_newBatch.pubdataCommitments[1:_newBatch.pubdataCommitments.length - 32]),
                 "wp"
             );
             blobHashes[0] = logOutput.blob1Hash;
             blobCommitments[0] = bytes32(
-                _newBatch.pubdataCommitments[_newBatch.pubdataCommitments.length - 32:_newBatch
-                    .pubdataCommitments
-                    .length]
+                _newBatch.pubdataCommitments[_newBatch.pubdataCommitments.length
+                        - 32:_newBatch.pubdataCommitments.length
+                ]
             );
         }
 
@@ -83,17 +111,16 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
         // Create batch commitment for the proof verification
         bytes32 commitment = _createBatchCommitment(_newBatch, logOutput.stateDiffHash, blobCommitments, blobHashes);
 
-        return
-            StoredBatchInfo(
-                _newBatch.batchNumber,
-                _newBatch.newStateRoot,
-                _newBatch.indexRepeatedStorageChanges,
-                _newBatch.numberOfLayer1Txs,
-                _newBatch.priorityOperationsHash,
-                logOutput.l2LogsTreeRoot,
-                _newBatch.timestamp,
-                commitment
-            );
+        return StoredBatchInfo(
+            _newBatch.batchNumber,
+            _newBatch.newStateRoot,
+            _newBatch.indexRepeatedStorageChanges,
+            _newBatch.numberOfLayer1Txs,
+            _newBatch.priorityOperationsHash,
+            logOutput.l2LogsTreeRoot,
+            _newBatch.timestamp,
+            commitment
+        );
     }
 
     /// @notice checks that the timestamps of both the new batch and the new L2 block are correct.
@@ -127,10 +154,11 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
     /// @dev The logs processed here should line up such that only one log for each key from the
     ///      SystemLogKey enum in Constants.sol is processed per new batch.
     /// @dev Data returned from here will be used to form the batch commitment.
-    function _processL2Logs(
-        CommitBatchInfo calldata _newBatch,
-        bytes32 _expectedSystemContractUpgradeTxHash
-    ) internal pure returns (LogProcessingOutput memory logOutput) {
+    function _processL2Logs(CommitBatchInfo calldata _newBatch, bytes32 _expectedSystemContractUpgradeTxHash)
+        internal
+        pure
+        returns (LogProcessingOutput memory logOutput)
+    {
         // Copy L2 to L1 logs into memory.
         bytes memory emittedL2Logs = _newBatch.systemLogs;
 
@@ -141,9 +169,9 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
         // linear traversal of the logs
         for (uint256 i = 0; i < emittedL2Logs.length; i = i.uncheckedAdd(L2_TO_L1_LOG_SERIALIZE_SIZE)) {
             // Extract the values to be compared to/used such as the log sender, key, and value
-            (address logSender, ) = UnsafeBytes.readAddress(emittedL2Logs, i + L2_LOG_ADDRESS_OFFSET);
-            (uint256 logKey, ) = UnsafeBytes.readUint256(emittedL2Logs, i + L2_LOG_KEY_OFFSET);
-            (bytes32 logValue, ) = UnsafeBytes.readBytes32(emittedL2Logs, i + L2_LOG_VALUE_OFFSET);
+            (address logSender,) = UnsafeBytes.readAddress(emittedL2Logs, i + L2_LOG_ADDRESS_OFFSET);
+            (uint256 logKey,) = UnsafeBytes.readUint256(emittedL2Logs, i + L2_LOG_KEY_OFFSET);
+            (bytes32 logValue,) = UnsafeBytes.readBytes32(emittedL2Logs, i + L2_LOG_VALUE_OFFSET);
 
             // Ensure that the log hasn't been processed already
             require(!_checkBit(processedLogs, uint8(logKey)), "kp");
@@ -196,10 +224,11 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
     }
 
     /// @inheritdoc IExecutor
-    function commitBatches(
-        StoredBatchInfo memory _lastCommittedBatchData,
-        CommitBatchInfo[] calldata _newBatchesData
-    ) external nonReentrant onlyValidator {
+    function commitBatches(StoredBatchInfo memory _lastCommittedBatchData, CommitBatchInfo[] calldata _newBatchesData)
+        external
+        nonReentrant
+        onlyValidator
+    {
         _commitBatches(_lastCommittedBatchData, _newBatchesData);
     }
 
@@ -212,10 +241,9 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
         _commitBatches(_lastCommittedBatchData, _newBatchesData);
     }
 
-    function _commitBatches(
-        StoredBatchInfo memory _lastCommittedBatchData,
-        CommitBatchInfo[] calldata _newBatchesData
-    ) internal {
+    function _commitBatches(StoredBatchInfo memory _lastCommittedBatchData, CommitBatchInfo[] calldata _newBatchesData)
+        internal
+    {
         // check that we have the right protocol version
         // three comments:
         // 1. A chain has to keep their protocol version up to date, as processing a block requires the latest or previous protocol version
@@ -238,9 +266,7 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
             _commitBatchesWithoutSystemContractsUpgrade(_lastCommittedBatchData, _newBatchesData);
         } else {
             _commitBatchesWithSystemContractsUpgrade(
-                _lastCommittedBatchData,
-                _newBatchesData,
-                systemContractsUpgradeTxHash
+                _lastCommittedBatchData, _newBatchesData, systemContractsUpgradeTxHash
             );
         }
 
@@ -289,11 +315,8 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
         for (uint256 i = 0; i < _newBatchesData.length; i = i.uncheckedInc()) {
             // The upgrade transaction must only be included in the first batch.
             bytes32 expectedUpgradeTxHash = i == 0 ? _systemContractUpgradeTxHash : bytes32(0);
-            _lastCommittedBatchData = _commitOneBatch(
-                _lastCommittedBatchData,
-                _newBatchesData[i],
-                expectedUpgradeTxHash
-            );
+            _lastCommittedBatchData =
+                _commitOneBatch(_lastCommittedBatchData, _newBatchesData[i], expectedUpgradeTxHash);
 
             s.storedBatchHashes[_lastCommittedBatchData.batchNumber] = _hashStoredBatchInfo(_lastCommittedBatchData);
             emit BlockCommit(
@@ -334,10 +357,11 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
     }
 
     /// @inheritdoc IExecutor
-    function executeBatchesSharedBridge(
-        uint256,
-        StoredBatchInfo[] calldata _batchesData
-    ) external nonReentrant onlyValidator {
+    function executeBatchesSharedBridge(uint256, StoredBatchInfo[] calldata _batchesData)
+        external
+        nonReentrant
+        onlyValidator
+    {
         _executeBatches(_batchesData);
     }
 
@@ -405,16 +429,11 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
         for (uint256 i = 0; i < committedBatchesLength; i = i.uncheckedInc()) {
             currentTotalBatchesVerified = currentTotalBatchesVerified.uncheckedInc();
             require(
-                _hashStoredBatchInfo(_committedBatches[i]) == s.storedBatchHashes[currentTotalBatchesVerified],
-                "o1"
+                _hashStoredBatchInfo(_committedBatches[i]) == s.storedBatchHashes[currentTotalBatchesVerified], "o1"
             );
 
             bytes32 currentBatchCommitment = _committedBatches[i].commitment;
-            proofPublicInput[i] = _getBatchProofPublicInput(
-                prevBatchCommitment,
-                currentBatchCommitment,
-                verifierParams
-            );
+            proofPublicInput[i] = _getBatchProofPublicInput(prevBatchCommitment, currentBatchCommitment, verifierParams);
 
             prevBatchCommitment = currentBatchCommitment;
         }
@@ -441,11 +460,8 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
         // We can only process 1 batch proof at a time.
         require(proofPublicInput.length == 1, "t4");
 
-        bool successVerifyProof = s.verifier.verify(
-            proofPublicInput,
-            _proof.serializedProof,
-            _proof.recursiveAggregationInput
-        );
+        bool successVerifyProof =
+            s.verifier.verify(proofPublicInput, _proof.serializedProof, _proof.recursiveAggregationInput);
         require(successVerifyProof, "p"); // Proof verification fail
     }
 
@@ -455,17 +471,16 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
         bytes32 _currentBatchCommitment,
         VerifierParams memory _verifierParams
     ) internal pure returns (uint256) {
-        return
-            uint256(
-                keccak256(
-                    abi.encodePacked(
-                        _prevBatchCommitment,
-                        _currentBatchCommitment,
-                        _verifierParams.recursionNodeLevelVkHash,
-                        _verifierParams.recursionLeafLevelVkHash
-                    )
-                )
-            ) >> PUBLIC_INPUT_SHIFT;
+        return uint256(
+            keccak256(
+            abi.encodePacked(
+            _prevBatchCommitment,
+            _currentBatchCommitment,
+            _verifierParams.recursionNodeLevelVkHash,
+            _verifierParams.recursionLeafLevelVkHash
+        )
+        )
+        ) >> PUBLIC_INPUT_SHIFT;
     }
 
     /// @inheritdoc IExecutor
@@ -505,33 +520,30 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
     ) internal view returns (bytes32) {
         bytes32 passThroughDataHash = keccak256(_batchPassThroughData(_newBatchData));
         bytes32 metadataHash = keccak256(_batchMetaParameters());
-        bytes32 auxiliaryOutputHash = keccak256(
-            _batchAuxiliaryOutput(_newBatchData, _stateDiffHash, _blobCommitments, _blobHashes)
-        );
+        bytes32 auxiliaryOutputHash =
+            keccak256(_batchAuxiliaryOutput(_newBatchData, _stateDiffHash, _blobCommitments, _blobHashes));
 
         return keccak256(abi.encode(passThroughDataHash, metadataHash, auxiliaryOutputHash));
     }
 
     function _batchPassThroughData(CommitBatchInfo calldata _batch) internal pure returns (bytes memory) {
-        return
-            abi.encodePacked(
-                _batch.indexRepeatedStorageChanges,
-                _batch.newStateRoot,
-                uint64(0), // index repeated storage changes in zkPorter
-                bytes32(0) // zkPorter batch hash
-            );
+        return abi.encodePacked(
+            _batch.indexRepeatedStorageChanges,
+            _batch.newStateRoot,
+            uint64(0), // index repeated storage changes in zkPorter
+            bytes32(0) // zkPorter batch hash
+        );
     }
 
     function _batchMetaParameters() internal view returns (bytes memory) {
         bytes32 l2DefaultAccountBytecodeHash = s.l2DefaultAccountBytecodeHash;
-        return
-            abi.encodePacked(
-                s.zkPorterIsAvailable,
-                s.l2BootloaderBytecodeHash,
-                l2DefaultAccountBytecodeHash,
-                // VM 1.5.0 requires us to pass the EVM simulator code hash. For now it is the same as the default account.
-                l2DefaultAccountBytecodeHash
-            );
+        return abi.encodePacked(
+            s.zkPorterIsAvailable,
+            s.l2BootloaderBytecodeHash,
+            l2DefaultAccountBytecodeHash,
+            // VM 1.5.0 requires us to pass the EVM simulator code hash. For now it is the same as the default account.
+            l2DefaultAccountBytecodeHash
+        );
     }
 
     function _batchAuxiliaryOutput(
@@ -544,24 +556,24 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
 
         bytes32 l2ToL1LogsHash = keccak256(_batch.systemLogs);
 
-        return
-            abi.encodePacked(
-                l2ToL1LogsHash,
-                _stateDiffHash,
-                _batch.bootloaderHeapInitialContentsHash,
-                _batch.eventsQueueStateHash,
-                _encodeBlobAuxilaryOutput(_blobCommitments, _blobHashes)
-            );
+        return abi.encodePacked(
+            l2ToL1LogsHash,
+            _stateDiffHash,
+            _batch.bootloaderHeapInitialContentsHash,
+            _batch.eventsQueueStateHash,
+            _encodeBlobAuxilaryOutput(_blobCommitments, _blobHashes)
+        );
     }
 
     /// @dev Encodes the commitment to blobs to be used in the auxiliary output of the batch commitment
     /// @param _blobCommitments - the commitments to the blobs
     /// @param _blobHashes - the hashes of the blobs
     /// @param blobAuxOutputWords - The circuit commitment to the blobs split into 32-byte words
-    function _encodeBlobAuxilaryOutput(
-        bytes32[] memory _blobCommitments,
-        bytes32[] memory _blobHashes
-    ) internal pure returns (bytes32[] memory blobAuxOutputWords) {
+    function _encodeBlobAuxilaryOutput(bytes32[] memory _blobCommitments, bytes32[] memory _blobHashes)
+        internal
+        pure
+        returns (bytes32[] memory blobAuxOutputWords)
+    {
         // These invariants should be checked by the caller of this function, but we double check
         // just in case.
         require(_blobCommitments.length == MAX_NUMBER_OF_BLOBS, "b10");
@@ -577,7 +589,7 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
 
         blobAuxOutputWords = new bytes32[](2 * TOTAL_BLOBS_IN_COMMITMENT);
 
-        for (uint i = 0; i < MAX_NUMBER_OF_BLOBS; i++) {
+        for (uint256 i = 0; i < MAX_NUMBER_OF_BLOBS; i++) {
             blobAuxOutputWords[i * 2] = _blobHashes[i];
             blobAuxOutputWords[i * 2 + 1] = _blobCommitments[i];
         }
@@ -622,10 +634,11 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
     /// versioned hash || opening point || opening value || commitment || proof
     /// the _pubdataCommitments will contain the last 4 values, the versioned hash is pulled from the BLOBHASH opcode
     /// pubdataCommitments is a list of: opening point (16 bytes) || claimed value (32 bytes) || commitment (48 bytes) || proof (48 bytes)) = 144 bytes
-    function _verifyBlobInformation(
-        bytes calldata _pubdataCommitments,
-        bytes32[] memory _blobHashes
-    ) internal view returns (bytes32[] memory blobCommitments) {
+    function _verifyBlobInformation(bytes calldata _pubdataCommitments, bytes32[] memory _blobHashes)
+        internal
+        view
+        returns (bytes32[] memory blobCommitments)
+    {
         uint256 versionedHashIndex = 0;
 
         require(_pubdataCommitments.length > 0, "pl");
@@ -640,9 +653,8 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
 
             // First 16 bytes is the opening point. While we get the point as 16 bytes, the point evaluation precompile
             // requires it to be 32 bytes. The blob commitment must use the opening point as 16 bytes though.
-            bytes32 openingPoint = bytes32(
-                uint256(uint128(bytes16(_pubdataCommitments[i:i + PUBDATA_COMMITMENT_CLAIMED_VALUE_OFFSET])))
-            );
+            bytes32 openingPoint =
+                bytes32(uint256(uint128(bytes16(_pubdataCommitments[i:i + PUBDATA_COMMITMENT_CLAIMED_VALUE_OFFSET]))));
 
             _pointEvaluationPrecompile(
                 blobVersionedHash,
@@ -666,8 +678,8 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
         // or there are values for both.
         for (uint256 i = 0; i < MAX_NUMBER_OF_BLOBS; i++) {
             require(
-                (_blobHashes[i] == bytes32(0) && blobCommitments[i] == bytes32(0)) ||
-                    (_blobHashes[i] != bytes32(0) && blobCommitments[i] != bytes32(0)),
+                (_blobHashes[i] == bytes32(0) && blobCommitments[i] == bytes32(0))
+                    || (_blobHashes[i] != bytes32(0) && blobCommitments[i] != bytes32(0)),
                 "bh"
             );
         }

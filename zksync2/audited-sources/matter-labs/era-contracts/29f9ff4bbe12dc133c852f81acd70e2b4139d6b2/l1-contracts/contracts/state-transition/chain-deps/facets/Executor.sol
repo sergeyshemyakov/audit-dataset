@@ -12,7 +12,6 @@ import {
     POINT_EVALUATION_PRECOMPILE_ADDR,
     PUBLIC_INPUT_SHIFT
 } from "../../../common/Config.sol";
-
 import {
     L2_BOOTLOADER_ADDRESS,
     L2_PUBDATA_CHUNK_PUBLISHER_ADDR,
@@ -21,7 +20,6 @@ import {
 } from "../../../common/L2ContractAddresses.sol";
 import {UncheckedMath} from "../../../common/libraries/UncheckedMath.sol";
 import {UnsafeBytes} from "../../../common/libraries/UnsafeBytes.sol";
-
 import {IStateTransitionManager} from "../../IStateTransitionManager.sol";
 import {
     BLOB_SIZE_BYTES,
@@ -97,8 +95,8 @@ contract ExecutorFacet is ZkSyncHyperchainBase, IExecutor {
                 "wp"
             );
             blobCommitments[0] = bytes32(
-                _newBatch.pubdataCommitments[
-                    _newBatch.pubdataCommitments.length - 32:_newBatch.pubdataCommitments.length
+                _newBatch.pubdataCommitments[_newBatch.pubdataCommitments.length
+                        - 32:_newBatch.pubdataCommitments.length
                 ]
             );
         }
@@ -549,9 +547,9 @@ contract ExecutorFacet is ZkSyncHyperchainBase, IExecutor {
 
         bytes32 l2ToL1LogsHash = keccak256(_batch.systemLogs);
 
-        return abi
-            // solhint-disable-next-line func-named-parameters
-            .encodePacked(
+        return
+        // solhint-disable-next-line func-named-parameters
+        abi.encodePacked(
             l2ToL1LogsHash,
             _stateDiffHash,
             _batch.bootloaderHeapInitialContentsHash,

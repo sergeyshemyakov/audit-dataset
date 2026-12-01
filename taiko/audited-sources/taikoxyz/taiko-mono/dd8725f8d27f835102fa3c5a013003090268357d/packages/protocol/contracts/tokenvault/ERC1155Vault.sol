@@ -3,7 +3,6 @@ pragma solidity 0.8.24;
 
 import "../common/LibStrings.sol";
 import "../libs/LibAddress.sol";
-
 import "./BaseNFTVault.sol";
 import "./IBridgedERC1155.sol";
 import "@openzeppelin/contracts-upgradeable/token/ERC1155/utils/ERC1155ReceiverUpgradeable.sol";
@@ -228,8 +227,9 @@ contract ERC1155Vault is BaseNFTVault, ERC1155ReceiverUpgradeable {
                 IERC1155(_op.token).safeBatchTransferFrom(msg.sender, address(this), _op.tokenIds, _op.amounts, "");
             }
         }
-        msgData_ =
-            abi.encodeCall(this.onMessageInvocation, abi.encode(ctoken_, msg.sender, _op.to, _op.tokenIds, _op.amounts));
+        msgData_ = abi.encodeCall(
+            this.onMessageInvocation, abi.encode(ctoken_, msg.sender, _op.to, _op.tokenIds, _op.amounts)
+        );
     }
 
     /// @dev Retrieve or deploy a bridged ERC1155 token contract.

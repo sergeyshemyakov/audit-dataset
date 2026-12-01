@@ -224,11 +224,7 @@ library LibProving {
                 ts.stateRoot = _tran.stateRoot;
 
                 emit TransitionProved({
-                    blockId: local.blockId,
-                    tran: _tran,
-                    prover: msg.sender,
-                    validityBond: 0,
-                    tier: _proof.tier
+                    blockId: local.blockId, tran: _tran, prover: msg.sender, validityBond: 0, tier: _proof.tier
                 });
             } else {
                 // Contesting but not on the highest tier
@@ -438,7 +434,7 @@ library LibProving {
 
     /// @dev Returns if the liveness bond shall be returned.
     function _returnLivenessBond(Local memory _local, bytes memory _proofData) private pure returns (bool) {
-        return _local.inProvingWindow && _local.tid == 1
-            || _local.isTopTier && _proofData.length == 32 && bytes32(_proofData) == LibStrings.H_RETURN_LIVENESS_BOND;
+        return _local.inProvingWindow && _local.tid == 1 || _local.isTopTier && _proofData.length == 32
+            && bytes32(_proofData) == LibStrings.H_RETURN_LIVENESS_BOND;
     }
 }

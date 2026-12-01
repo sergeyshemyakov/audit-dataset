@@ -154,9 +154,7 @@ interface IChainTypeManager {
 
     function registerSettlementLayer(uint256 _newSettlementLayerChainId, bool _isWhitelisted) external;
 
-    function forwardedBridgeBurn(uint256 _chainId, bytes calldata _data)
-        external
-        returns (bytes memory _bridgeMintData);
+    function forwardedBridgeBurn(uint256 _chainId, bytes calldata _data) external returns (bytes memory _bridgeMintData);
 
     function forwardedBridgeMint(uint256 _chainId, bytes calldata _data) external returns (address);
 

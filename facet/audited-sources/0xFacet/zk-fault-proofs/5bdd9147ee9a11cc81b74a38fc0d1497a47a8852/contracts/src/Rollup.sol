@@ -107,11 +107,13 @@ contract Rollup is Ownable, ReentrancyGuard {
 
     struct Proposal {
         bytes32 rootClaim;
+
         // packed slot
         address proposer;
         uint32 l2BlockNumber;
         uint32 parentIndex;
         uint32 deadline;
+
         uint32 resolvedAt;
         ProposalStatus proposalStatus;
         ResolutionStatus resolutionStatus;
@@ -316,10 +318,7 @@ contract Rollup is Ownable, ReentrancyGuard {
 
         // address(0) proposer indicates no bond was collected
         uint256 proposalId = _createProposal({
-            root: root,
-            l2BlockNumber: l2BlockNumber,
-            parentId: parentProposalId,
-            proposer: address(0)
+            root: root, l2BlockNumber: l2BlockNumber, parentId: parentProposalId, proposer: address(0)
         });
 
         proveProposal(proposalId, l1BlockNumber, proof);

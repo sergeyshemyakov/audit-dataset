@@ -3,7 +3,6 @@
 pragma solidity ^0.8.0;
 
 import "../Storage.sol";
-
 import {VerifierParams} from "../Storage.sol";
 import "../libraries/PriorityQueue.sol";
 

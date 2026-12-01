@@ -9,6 +9,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Cure53
 - Date: 2024-04-30
 - Description: Cure53 cryptography review and source code audit of BOB&#x27;s modified USDC bridge library (L1/L2 USDC bridges, shared UsdcBridge base, UsdcManager and helpers) submitted as PR #1 to the bob-collective/optimism fork. One High front-running finding and one Low finding, both fixed during the assessment and verified by Cure53.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/bob-collective/optimism"><code>bob-collective/optimism</code></a>
 
@@ -24,6 +25,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Pashov Audit Group
 - Date: 2024-04-22
 - Description: Pashov Audit Group time-boxed review of the USDC bridge contracts (IPartialUsdc, L1UsdcBridge, L2UsdcBridge, UsdcBridge, Pausable, UsdcManager) in the bob-collective/optimism fork at commit 4c27e88, with fixes reviewed at c9648be. A single Low finding on Bridged USDC Standard compliance was resolved.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/bob-collective/optimism"><code>bob-collective/optimism</code></a>
 
@@ -38,6 +40,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Common Prefix
 - Date: 2024-03-29
 - Description: Common Prefix audit of the FusionLock.sol deposit-and-bridge contract for BOB&#x27;s Fusion Season One campaign at commit afe34d5 of bob-collective/fusion-lock, including a compatibility check of the announced token list against the Optimism bridge. Two Low and four Informational findings, all resolved in the listed fix commits.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/bob-collective/fusion-lock"><code>bob-collective/fusion-lock</code></a>
 
@@ -58,6 +61,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: OtterSec
 - Date: 2024-03-30
 - Description: OtterSec assessment of the fusion-lock program (FusionLock.sol) at commit e4f25ee of bob-collective/fusion-lock, conducted March 18-22, 2024. Two informational findings (bridge-address override flexibility, gas-limit documentation) were reported and patched in da35903 and 2db42bb.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/bob-collective/fusion-lock"><code>bob-collective/fusion-lock</code></a>
 
@@ -73,6 +77,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Trail of Bits
 - Date: 2024-04-03
 - Description: Trail of Bits two engineer-day review of the FusionLock contract at commit f65b5c5 of bob-collective/fusion-lock, covering deposit locking, L1 withdrawal and bridging to BOB L2 with static and dynamic testing. Three data-validation findings (one Low, two Informational); bridging attack scenarios were explicitly not examined in depth.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/bob-collective/fusion-lock"><code>bob-collective/fusion-lock</code></a>
 
@@ -86,6 +91,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Veridise
 - Date: 2025-02-18
 - Description: Veridise three-week assessment of RISC Zero&#x27;s Kailua fault-proof framework (smart contracts, off-chain CLI/client/host components and zkVM guest program) at commit 6e2ce8f, which BOB uses as its dispute game. Six Critical and seven High findings were reported; all but one were confirmed fixed in the stated commits and PR #21, with Kona and Zeth dependencies out of scope.
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/boundless-xyz/kailua"><code>boundless-xyz/kailua</code></a>
 
@@ -105,6 +111,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Veridise
 - Date: 2025-05-22
 - Description: Veridise second review of Kailua, limited to the four Solidity contracts in crates/contracts/foundry/src at commit 7eb9869 after the first-audit fixes and the new validity-proof functionality; off-chain components and vendor code were out of scope. Two Medium, one Low, two Warning and one Informational findings, all fixed in PRs #43-#46.
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/boundless-xyz/kailua"><code>boundless-xyz/kailua</code></a>
 
@@ -122,6 +129,8 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Veridise
 - Date: 2025-06-16
 - Description: Veridise third review of Kailua, covering only the off-chain zkVM application files (derivation, execution, precondition, journal and proof stitching under crates/common/src and the RISC Zero guest program) at commit 52c5999; smart contracts and node software were excluded. One Medium, three Warning and two Informational findings, all fixed in PRs #50-#55.
+- Code the report does not list: excluded by the report
+- Third-party dependencies: the report says they were not reviewed
 
 ### Repository: <a href="https://github.com/boundless-xyz/kailua"><code>boundless-xyz/kailua</code></a>
 
@@ -140,6 +149,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Veridise
 - Date: 2025-11-04
 - Description: Veridise fourth review of Kailua for Boundless, limited to thirteen files of the stateless Optimism client crate (crates/kona) and the zkVM guest at commit 2414297, focusing on whether the new pause/resume derivation could compose incorrect proofs. Two Medium and one Warning findings, all fixed.
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/boundless-xyz/kailua"><code>boundless-xyz/kailua</code></a>
 
@@ -156,6 +166,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Veridise
 - Date: 2026-03-06
 - Description: Veridise one-week review for Boundless of the changes to five Kailua Solidity contracts since commit 7eb9869, at commit ccf2771, introducing the fault-proof permit system. Three Low findings were fixed in PRs #127-#128; three Warnings were acknowledged or partially fixed.
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/boundless-xyz/kailua"><code>boundless-xyz/kailua</code></a>
 

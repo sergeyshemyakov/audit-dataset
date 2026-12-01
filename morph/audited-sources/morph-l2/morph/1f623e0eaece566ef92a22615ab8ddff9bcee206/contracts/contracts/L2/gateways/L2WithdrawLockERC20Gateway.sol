@@ -12,11 +12,9 @@ import {IL2ERC20Gateway, L2ERC20Gateway} from "./L2ERC20Gateway.sol";
 /// @notice The `L2WithdrawLockERC20Gateway` is used to withdraw custom ERC20 compatible tokens on layer 2 and
 /// finalize deposit the tokens from layer 1.
 contract L2WithdrawLockERC20Gateway is L2ERC20Gateway {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when token mapping for ERC20 token is updated.
     /// @param l2Token The address of corresponding ERC20 token in layer 2.
@@ -29,22 +27,18 @@ contract L2WithdrawLockERC20Gateway is L2ERC20Gateway {
     /// @param lock The new lock status.
     event UpdateWithdrawLock(address indexed l2Token, bool lock);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from layer 2 token address to layer 1 token address for ERC20 token.
     mapping(address => address) public tokenMapping;
 
     mapping(address => bool) public withdrawLock;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
     constructor() {
         _disableInitializers();
     }
@@ -55,11 +49,9 @@ contract L2WithdrawLockERC20Gateway is L2ERC20Gateway {
         GatewayBase._initialize(_counterpart, _router, _messenger);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function getL1ERC20Address(address _l2Token) external view override returns (address) {
@@ -71,11 +63,9 @@ contract L2WithdrawLockERC20Gateway is L2ERC20Gateway {
         revert("unimplemented");
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function finalizeDepositERC20(
@@ -97,11 +87,9 @@ contract L2WithdrawLockERC20Gateway is L2ERC20Gateway {
         emit FinalizeDepositERC20(_l1Token, _l2Token, _from, _to, _amount, _data);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update layer 2 to layer 1 token mapping and .
     /// @param _l2Token The address of corresponding ERC20 token on layer 2.
@@ -127,11 +115,9 @@ contract L2WithdrawLockERC20Gateway is L2ERC20Gateway {
         emit UpdateWithdrawLock(_l2Token, _lock);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L2ERC20Gateway
     function _withdraw(address _token, address _to, uint256 _amount, bytes memory _data, uint256 _gasLimit)

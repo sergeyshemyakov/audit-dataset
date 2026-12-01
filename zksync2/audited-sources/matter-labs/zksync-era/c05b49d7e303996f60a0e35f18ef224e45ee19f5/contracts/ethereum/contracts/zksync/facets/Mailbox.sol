@@ -7,7 +7,6 @@ import "../Storage.sol";
 import "../interfaces/IMailbox.sol";
 import "../libraries/Merkle.sol";
 import "../libraries/PriorityQueue.sol";
-
 import "./Base.sol";
 
 /// @title zkSync Mailbox contract providing interfaces for L1 <-> L2 interaction.
@@ -64,7 +63,11 @@ contract MailboxFacet is Base, IMailbox {
         uint256, // _gasPrice
         uint256, // _ergsLimit
         uint32 // _calldataLength
-    ) public pure returns (uint256) {
+    )
+        public
+        pure
+        returns (uint256)
+    {
         // TODO: estimate gas for L1 execute
         return 0;
     }
@@ -93,8 +96,9 @@ contract MailboxFacet is Base, IMailbox {
         // uint256 baseCost = l2TransactionBaseCost(tx.gasprice, _ergsLimit, uint32(_calldata.length));
         // uint256 layer2Tip = msg.value - baseCost;
 
-        canonicalTxHash =
-            _writePriorityOp(_sender, txId, _l2Value, _contractL2, _calldata, expirationBlock, _ergsLimit, _factoryDeps);
+        canonicalTxHash = _writePriorityOp(
+            _sender, txId, _l2Value, _contractL2, _calldata, expirationBlock, _ergsLimit, _factoryDeps
+        );
     }
 
     /// @notice Stores a transaction record in storage & send event about that
@@ -108,17 +112,19 @@ contract MailboxFacet is Base, IMailbox {
         uint256 _ergsLimit,
         bytes[] calldata _factoryDeps
     ) internal returns (bytes32 canonicalTxHash) {
-        L2CanonicalTransaction memory transaction =
-            serializeL2Transaction(_txId, _l2Value, _sender, _contractAddressL2, _calldata, _ergsLimit, _factoryDeps);
+        L2CanonicalTransaction memory transaction = serializeL2Transaction(
+            _txId, _l2Value, _sender, _contractAddressL2, _calldata, _ergsLimit, _factoryDeps
+        );
         canonicalTxHash = keccak256(abi.encode(transaction));
 
-        s.priorityQueue.pushBack(
-            PriorityOperation({
-                canonicalTxHash: canonicalTxHash,
-                expirationBlock: _expirationBlock,
-                layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
-            })
-        );
+        s.priorityQueue
+            .pushBack(
+                PriorityOperation({
+                    canonicalTxHash: canonicalTxHash,
+                    expirationBlock: _expirationBlock,
+                    layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
+                })
+            );
 
         // Data that needed for operator to simulate priority queue offchain
         emit NewPriorityRequest(_txId, canonicalTxHash, _expirationBlock, transaction, _factoryDeps);

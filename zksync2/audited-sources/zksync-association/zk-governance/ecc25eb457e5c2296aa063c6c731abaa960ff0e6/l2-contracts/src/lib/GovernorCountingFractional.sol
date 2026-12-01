@@ -3,8 +3,9 @@
 pragma solidity 0.8.24;
 
 import {Governor} from "@openzeppelin/contracts/governance/Governor.sol";
-import {GovernorCompatibilityBravo} from
-    "@openzeppelin/contracts/governance/compatibility/GovernorCompatibilityBravo.sol";
+import {
+    GovernorCompatibilityBravo
+} from "@openzeppelin/contracts/governance/compatibility/GovernorCompatibilityBravo.sol";
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import {SafeCast} from "@openzeppelin/contracts/utils/math/SafeCast.sol";
 
@@ -218,6 +219,7 @@ abstract contract GovernorCountingFractional is Governor {
     }
 
     uint256 internal constant MASK_HALF_WORD_RIGHT = 0xffffffffffffffffffffffffffffffff; // 128 bits of 0's, 128 bits of
+
     // 1's
 
     /**
@@ -292,21 +294,20 @@ abstract contract GovernorCountingFractional is Governor {
             // Get the nonce out of the _params. It is the last half-word.
             uint128 _nonce;
             assembly {
-                _nonce :=
-                    and(
-                        // Perform bitwise AND operation on the data in the second word of
-                        // `_params` with a mask of 128 zeros followed by 128 ones, i.e. take
-                        // the last 128 bits of `_params`.
-                        MASK_HALF_WORD_RIGHT,
-                        // Load the data from memory at the returned address.
-                        mload(
-                            // Skip the first 64 bytes (0x40):
-                            //   32 bytes encoding the length of the bytes array.
-                            //   32 bytes for the first word in the _params
-                            // Return the memory address for the last word in _params.
-                            add(_params, 0x40)
-                        )
+                _nonce := and(
+                    // Perform bitwise AND operation on the data in the second word of
+                    // `_params` with a mask of 128 zeros followed by 128 ones, i.e. take
+                    // the last 128 bits of `_params`.
+                    MASK_HALF_WORD_RIGHT,
+                    // Load the data from memory at the returned address.
+                    mload(
+                        // Skip the first 64 bytes (0x40):
+                        //   32 bytes encoding the length of the bytes array.
+                        //   32 bytes for the first word in the _params
+                        // Return the memory address for the last word in _params.
+                        add(_params, 0x40)
                     )
+                )
             }
 
             require(

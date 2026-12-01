@@ -8,7 +8,6 @@ import "../libs/LibAddress.sol";
 import "../libs/LibMath.sol";
 import "../signal/ISignalService.sol";
 import "../signal/LibSignals.sol";
-
 import "./CrossChainOwned.sol";
 import "./Lib1559Math.sol";
 
@@ -132,9 +131,8 @@ contract TaikoL2 is CrossChainOwned {
         if (_l1BlockId > lastSyncedBlock + BLOCK_SYNC_THRESHOLD) {
             // Store the L1's state root as a signal to the local signal service to
             // allow for multi-hop bridging.
-            ISignalService(resolve("signal_service", false)).syncChainData(
-                ownerChainId, LibSignals.STATE_ROOT, _l1BlockId, _l1StateRoot
-            );
+            ISignalService(resolve("signal_service", false))
+                .syncChainData(ownerChainId, LibSignals.STATE_ROOT, _l1BlockId, _l1StateRoot);
             lastSyncedBlock = _l1BlockId;
         }
         // Update state variables
@@ -223,12 +221,18 @@ contract TaikoL2 is CrossChainOwned {
         inputs[255] = bytes32(block.chainid);
 
         assembly {
-            publicInputHashOld := keccak256(inputs, 8192 /*mul(256, 32)*/ )
+            publicInputHashOld := keccak256(
+                inputs,
+                8192 /*mul(256, 32)*/
+            )
         }
 
         inputs[_blockId % 255] = blockhash(_blockId);
         assembly {
-            publicInputHashNew := keccak256(inputs, 8192 /*mul(256, 32)*/ )
+            publicInputHashNew := keccak256(
+                inputs,
+                8192 /*mul(256, 32)*/
+            )
         }
     }
 

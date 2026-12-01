@@ -18,7 +18,7 @@ contract PPYieldTokenZap is IPPYieldTokenZap {
     using SafeERC20 for IERC20;
 
     /*///////////////////////////////////////////////////////////////
-                          CONSTANTS
+                            CONSTANTS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Underlying over-supplied so the exact `mint` can never revert on Aave's index round-trip.
@@ -27,7 +27,7 @@ contract PPYieldTokenZap is IPPYieldTokenZap {
     uint256 internal constant _SUPPLY_ROUNDING_BUFFER = 2;
 
     /*///////////////////////////////////////////////////////////////
-                          IMMUTABLES
+                            IMMUTABLES
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPPYieldTokenZap
@@ -43,7 +43,7 @@ contract PPYieldTokenZap is IPPYieldTokenZap {
     IERC20 public immutable A_TOKEN;
 
     /*///////////////////////////////////////////////////////////////
-                          CONSTRUCTOR
+                            CONSTRUCTOR
     ///////////////////////////////////////////////////////////////*/
 
     /// @param _vault The PPYieldToken wrapper
@@ -61,7 +61,7 @@ contract PPYieldTokenZap is IPPYieldTokenZap {
     }
 
     /*///////////////////////////////////////////////////////////////
-                          MUTATIVE FUNCTIONS
+                            MUTATIVE FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPPYieldTokenZap
@@ -77,10 +77,7 @@ contract PPYieldTokenZap is IPPYieldTokenZap {
         // `_underlyingAmount`) is the exact amount received; any donated balance is left untouched.
         uint256 _aBefore = A_TOKEN.balanceOf(address(this));
         POOL.supply({
-            _asset: address(UNDERLYING),
-            _amount: _underlyingAmount,
-            _onBehalfOf: address(this),
-            _referralCode: 0
+            _asset: address(UNDERLYING), _amount: _underlyingAmount, _onBehalfOf: address(this), _referralCode: 0
         });
         uint256 _aReceived = A_TOKEN.balanceOf(address(this)) - _aBefore;
 
@@ -141,7 +138,7 @@ contract PPYieldTokenZap is IPPYieldTokenZap {
     }
 
     /*///////////////////////////////////////////////////////////////
-                            VIEWS
+                              VIEWS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPPYieldTokenZap

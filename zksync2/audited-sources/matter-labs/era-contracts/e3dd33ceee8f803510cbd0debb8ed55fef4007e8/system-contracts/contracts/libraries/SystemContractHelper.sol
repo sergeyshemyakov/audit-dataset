@@ -9,7 +9,6 @@ import {
     MAX_SYSTEM_CONTRACT_ADDRESS,
     SLOAD_CONTRACT_ADDRESS
 } from "../Constants.sol";
-
 import {SloadContract} from "../SloadContract.sol";
 import {ForceDeployment, IContractDeployer} from "../interfaces/IContractDeployer.sol";
 
@@ -446,11 +445,7 @@ library SystemContractHelper {
     function forceDeployNoConstructor(address _addr, bytes32 _bytecodeHash) internal {
         ForceDeployment[] memory deployments = new ForceDeployment[](1);
         deployments[0] = ForceDeployment({
-            bytecodeHash: _bytecodeHash,
-            newAddress: _addr,
-            callConstructor: false,
-            value: 0,
-            input: hex""
+            bytecodeHash: _bytecodeHash, newAddress: _addr, callConstructor: false, value: 0, input: hex""
         });
         mimicCallWithPropagatedRevert(
             address(DEPLOYER_SYSTEM_CONTRACT),

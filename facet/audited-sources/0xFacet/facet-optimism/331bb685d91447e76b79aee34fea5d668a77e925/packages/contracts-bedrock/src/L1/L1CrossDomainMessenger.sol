@@ -2,7 +2,6 @@
 pragma solidity 0.8.15;
 
 import {OptimismPortal} from "src/L1/OptimismPortal.sol";
-
 import {SuperchainConfig} from "src/L1/SuperchainConfig.sol";
 import {SystemConfig} from "src/L1/SystemConfig.sol";
 import {CrossDomainMessenger} from "src/universal/CrossDomainMessenger.sol";

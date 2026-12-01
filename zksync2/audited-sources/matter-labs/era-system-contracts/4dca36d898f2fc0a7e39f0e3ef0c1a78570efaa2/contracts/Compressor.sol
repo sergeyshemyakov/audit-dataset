@@ -5,7 +5,6 @@ pragma solidity ^0.8.0;
 import "./Constants.sol";
 import "./interfaces/ICompressor.sol";
 import "./interfaces/ISystemContract.sol";
-
 import "./libraries/UnsafeBytesCalldata.sol";
 import "./libraries/Utils.sol";
 

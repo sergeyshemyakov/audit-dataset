@@ -13,16 +13,12 @@ import {IL1ERC20Bridge} from "./interfaces/IL1ERC20Bridge.sol";
 import {IL1SharedBridge} from "./interfaces/IL1SharedBridge.sol";
 import {IL2Bridge} from "./interfaces/IL2Bridge.sol";
 
-import {
-    IBridgehub, L2TransactionRequestDirect, L2TransactionRequestTwoBridgesInner
-} from "../bridgehub/IBridgehub.sol";
+import {IBridgehub, L2TransactionRequestDirect, L2TransactionRequestTwoBridgesInner} from "../bridgehub/IBridgehub.sol";
 import {ETH_TOKEN_ADDRESS, TWO_BRIDGES_MAGIC_VALUE} from "../common/Config.sol";
-
 import {L2_BASE_TOKEN_SYSTEM_CONTRACT_ADDR} from "../common/L2ContractAddresses.sol";
 import {L2Message, TxStatus} from "../common/Messaging.sol";
 import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
 import {UnsafeBytes} from "../common/libraries/UnsafeBytes.sol";
-
 import {IGetters} from "../state-transition/chain-interfaces/IGetters.sol";
 import {IMailbox} from "../state-transition/chain-interfaces/IMailbox.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
@@ -76,8 +72,9 @@ contract L1SharedBridge is IL1SharedBridge, ReentrancyGuard, Ownable2StepUpgrade
 
     /// @dev A mapping chainId => L2 deposit transaction hash => keccak256(abi.encode(account, tokenAddress, amount))
     /// @dev Tracks deposit transactions from L2 to enable users to claim their funds if a deposit fails.
-    mapping(uint256 chainId => mapping(bytes32 l2DepositTxHash => bytes32 depositDataHash)) public override
-        depositHappened;
+    mapping(uint256 chainId => mapping(bytes32 l2DepositTxHash => bytes32 depositDataHash))
+        public
+        override depositHappened;
 
     /// @dev Tracks the processing status of L2 to L1 messages, indicating whether a message has already been finalized.
     mapping(
@@ -143,10 +140,7 @@ contract L1SharedBridge is IL1SharedBridge, ReentrancyGuard, Ownable2StepUpgrade
 
     /// @dev This sets the first post upgrade batch for era, used to check old token withdrawals
     /// @param _eraPostLegacyBridgeUpgradeFirstBatch The first batch number on the zkSync Era Diamond Proxy that was settled after legacy bridge upgrade.
-    function setEraPostLegacyBridgeUpgradeFirstBatch(uint256 _eraPostLegacyBridgeUpgradeFirstBatch)
-        external
-        onlyOwner
-    {
+    function setEraPostLegacyBridgeUpgradeFirstBatch(uint256 _eraPostLegacyBridgeUpgradeFirstBatch) external onlyOwner {
         require(eraPostLegacyBridgeUpgradeFirstBatch == 0, "ShB: eFPUB already set");
         eraPostLegacyBridgeUpgradeFirstBatch = _eraPostLegacyBridgeUpgradeFirstBatch;
     }
@@ -487,13 +481,9 @@ contract L1SharedBridge is IL1SharedBridge, ReentrancyGuard, Ownable2StepUpgrade
             "ShB: last deposit time not set for Era"
         );
         return (_chainId == ERA_CHAIN_ID)
-            && (
-                _l2BatchNumber < eraLegacyBridgeLastDepositBatch
-                    || (
-                        _l2TxNumberInBatch < eraLegacyBridgeLastDepositTxNumber
-                            && _l2BatchNumber == eraLegacyBridgeLastDepositBatch
-                    )
-            );
+            && (_l2BatchNumber < eraLegacyBridgeLastDepositBatch
+                || (_l2TxNumberInBatch < eraLegacyBridgeLastDepositTxNumber
+                    && _l2BatchNumber == eraLegacyBridgeLastDepositBatch));
     }
 
     /// @notice Finalize the withdrawal and release funds
@@ -554,9 +544,7 @@ contract L1SharedBridge is IL1SharedBridge, ReentrancyGuard, Ownable2StepUpgrade
         }
 
         MessageParams memory messageParams = MessageParams({
-            l2BatchNumber: _l2BatchNumber,
-            l2MessageIndex: _l2MessageIndex,
-            l2TxNumberInBatch: _l2TxNumberInBatch
+            l2BatchNumber: _l2BatchNumber, l2MessageIndex: _l2MessageIndex, l2TxNumberInBatch: _l2TxNumberInBatch
         });
         (l1Receiver, l1Token, amount) = _checkWithdrawal(_chainId, messageParams, _message, _merkleProof);
 

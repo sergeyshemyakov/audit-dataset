@@ -5,6 +5,7 @@ import "../BasePaymaster.sol";
 import "./SimpleWalletForTokens.sol";
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
 import "hardhat/console.sol";
+
 /**
  * A sample paymaster that define itself as a token to pay for gas.
  * The paymaster IS the token to use, since a paymaster cannot use an external contract.
@@ -17,7 +18,6 @@ import "hardhat/console.sol";
  * - Possible workarounds are either use a more complex paymaster scheme (e.g. the DepositPaymaster) or
  *   to whitelist the wallet and the called method-ids.
  */
-
 contract TokenPaymaster is BasePaymaster, ERC20 {
     //calculated cost of the postOp
     uint256 COST_OF_POST = 15000;
@@ -48,7 +48,12 @@ contract TokenPaymaster is BasePaymaster, ERC20 {
     }
 
     // verify that the user has enough tokens.
-    function validatePaymasterUserOp(UserOperation calldata userOp, bytes32, /*requestId*/ uint256 requiredPreFund)
+    function validatePaymasterUserOp(
+        UserOperation calldata userOp,
+        bytes32,
+        /*requestId*/
+        uint256 requiredPreFund
+    )
         external
         view
         override

@@ -8,7 +8,6 @@ import "../interfaces/IEntryPoint.sol";
 
 contract MaliciousAccount is IAccount {
     using UserOperationLib for PackedUserOperation;
-
     IEntryPoint private ep;
 
     constructor(IEntryPoint _ep) payable {

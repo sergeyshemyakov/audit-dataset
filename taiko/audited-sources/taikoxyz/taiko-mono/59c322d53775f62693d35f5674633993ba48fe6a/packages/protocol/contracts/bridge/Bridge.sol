@@ -217,9 +217,7 @@ contract Bridge is EssentialContract, IBridge {
 
                 // Reset the context after the message call
                 _ctx = Context({
-                    msgHash: bytes32(PLACEHOLDER),
-                    from: address(uint160(PLACEHOLDER)),
-                    srcChainId: uint64(PLACEHOLDER)
+                    msgHash: bytes32(PLACEHOLDER), from: address(uint160(PLACEHOLDER)), srcChainId: uint64(PLACEHOLDER)
                 });
             } else {
                 message.owner.sendEther(message.value);
@@ -266,8 +264,7 @@ contract Bridge is EssentialContract, IBridge {
 
             if (invocationDelay != 0) {
                 proofReceipt[msgHash] = ProofReceipt({
-                    receivedAt: receivedAt,
-                    preferredExecutor: message.gasLimit == 0 ? message.owner : msg.sender
+                    receivedAt: receivedAt, preferredExecutor: message.gasLimit == 0 ? message.owner : msg.sender
                 });
             }
         }
@@ -375,10 +372,8 @@ contract Bridge is EssentialContract, IBridge {
         if (message.srcChainId != block.chainid) {
             return false;
         }
-        return ISignalService(resolve("signal_service", false)).isSignalSent({
-            app: address(this),
-            signal: hashMessage(message)
-        });
+        return ISignalService(resolve("signal_service", false))
+            .isSignalSent({app: address(this), signal: hashMessage(message)});
     }
 
     /// @notice Checks if a msgHash has failed on its destination chain.
@@ -431,12 +426,7 @@ contract Bridge is EssentialContract, IBridge {
     /// and the time it was received on the this chain.
     /// @return invocationExtraDelay The extra delay in second (to be added to invocationDelay) if
     /// the transactor is not the preferredExecutor who proved this message.
-    function getInvocationDelays()
-        public
-        view
-        virtual
-        returns (uint256 invocationDelay, uint256 invocationExtraDelay)
-    {
+    function getInvocationDelays() public view virtual returns (uint256 invocationDelay, uint256 invocationExtraDelay) {
         // Only on the base layer (L1) should the returned values be non-zero.
         // if (
         //     block.chainid == 1 // Ethereum mainnet
@@ -489,9 +479,7 @@ contract Bridge is EssentialContract, IBridge {
 
         // Reset the context after the message call
         _ctx = Context({
-            msgHash: bytes32(PLACEHOLDER),
-            from: address(uint160(PLACEHOLDER)),
-            srcChainId: uint64(PLACEHOLDER)
+            msgHash: bytes32(PLACEHOLDER), from: address(uint160(PLACEHOLDER)), srcChainId: uint64(PLACEHOLDER)
         });
     }
 

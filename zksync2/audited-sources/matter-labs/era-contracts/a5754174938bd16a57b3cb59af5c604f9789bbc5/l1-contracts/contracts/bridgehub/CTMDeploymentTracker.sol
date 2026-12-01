@@ -9,7 +9,6 @@ import {ICTMDeploymentTracker} from "./ICTMDeploymentTracker.sol";
 
 import {IAssetRouterBase} from "../bridge/asset-router/IAssetRouterBase.sol";
 import {TWO_BRIDGES_MAGIC_VALUE} from "../common/Config.sol";
-
 import {UnsupportedEncodingVersion} from "../common/L1ContractErrors.sol";
 import {L2_BRIDGEHUB_ADDR} from "../common/L2ContractAddresses.sol";
 import {
@@ -142,9 +141,14 @@ contract CTMDeploymentTracker is ICTMDeploymentTracker, Ownable2StepUpgradeable 
         uint256 _chainId,
         address _ctmL1Address,
         address _ctmL2Address
-    ) internal pure returns (L2TransactionRequestTwoBridgesInner memory request) {
-        bytes memory l2TxCalldata =
-            abi.encodeCall(IBridgehub.setCTMAssetAddress, (bytes32(uint256(uint160(_ctmL1Address))), _ctmL2Address));
+    )
+        internal
+        pure
+        returns (L2TransactionRequestTwoBridgesInner memory request)
+    {
+        bytes memory l2TxCalldata = abi.encodeCall(
+            IBridgehub.setCTMAssetAddress, (bytes32(uint256(uint160(_ctmL1Address))), _ctmL2Address)
+        );
 
         request = L2TransactionRequestTwoBridgesInner({
             magicValue: TWO_BRIDGES_MAGIC_VALUE,

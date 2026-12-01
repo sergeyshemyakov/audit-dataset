@@ -2,12 +2,12 @@
 
 pragma solidity 0.8.20;
 
+import {MAX_GAS_PER_TRANSACTION} from "../../../common/Config.sol";
+import {IStateTransitionManager} from "../../IStateTransitionManager.sol";
 import {IAdmin} from "../../chain-interfaces/IAdmin.sol";
 import {Diamond} from "../../libraries/Diamond.sol";
-import {MAX_GAS_PER_TRANSACTION} from "../../../common/Config.sol";
 import {FeeParams, PubdataPricingMode} from "../ZkSyncStateTransitionStorage.sol";
 import {ZkSyncStateTransitionBase} from "./ZkSyncStateTransitionBase.sol";
-import {IStateTransitionManager} from "../../IStateTransitionManager.sol";
 
 // While formally the following import is not used, it is needed to inherit documentation from it
 import {IZkSyncStateTransitionBase} from "../../chain-interfaces/IZkSyncStateTransitionBase.sol";
@@ -97,10 +97,10 @@ contract AdminFacet is ZkSyncStateTransitionBase, IAdmin {
     //////////////////////////////////////////////////////////////*/
 
     /// upgrade a specific chain
-    function upgradeChainFromVersion(
-        uint256 _oldProtocolVersion,
-        Diamond.DiamondCutData calldata _diamondCut
-    ) external onlyAdminOrStateTransitionManager {
+    function upgradeChainFromVersion(uint256 _oldProtocolVersion, Diamond.DiamondCutData calldata _diamondCut)
+        external
+        onlyAdminOrStateTransitionManager
+    {
         bytes32 cutHashInput = keccak256(abi.encode(_diamondCut));
         require(
             cutHashInput == IStateTransitionManager(s.stateTransitionManager).upgradeCutHash(_oldProtocolVersion),
@@ -108,14 +108,12 @@ contract AdminFacet is ZkSyncStateTransitionBase, IAdmin {
         );
 
         require(
-            s.protocolVersion == _oldProtocolVersion,
-            "StateTransition: protocolVersion mismatch in STC when upgrading"
+            s.protocolVersion == _oldProtocolVersion, "StateTransition: protocolVersion mismatch in STC when upgrading"
         );
         Diamond.diamondCut(_diamondCut);
         emit ExecuteUpgrade(_diamondCut);
         require(
-            s.protocolVersion > _oldProtocolVersion,
-            "StateTransition: protocolVersion mismatch in STC after upgrading"
+            s.protocolVersion > _oldProtocolVersion, "StateTransition: protocolVersion mismatch in STC after upgrading"
         );
     }
 

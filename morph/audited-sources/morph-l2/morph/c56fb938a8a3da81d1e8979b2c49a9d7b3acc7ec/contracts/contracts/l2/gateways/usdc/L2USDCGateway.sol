@@ -9,7 +9,6 @@ import {SafeERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ER
 import {IFiatToken} from "../../../interfaces/IFiatToken.sol";
 import {IUSDCDestinationBridge} from "../../../interfaces/IUSDCDestinationBridge.sol";
 import {IL1ERC20Gateway} from "../../../l1/gateways/IL1ERC20Gateway.sol";
-
 import {IL2CrossDomainMessenger} from "../../IL2CrossDomainMessenger.sol";
 import {IL2ERC20Gateway} from "../IL2ERC20Gateway.sol";
 
@@ -22,11 +21,9 @@ import {L2ERC20Gateway} from "../L2ERC20Gateway.sol";
 contract L2USDCGateway is L2ERC20Gateway, IUSDCDestinationBridge {
     using SafeERC20Upgradeable for IERC20Upgradeable;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of L1 USDC address.
     address public immutable l1USDC;
@@ -34,11 +31,9 @@ contract L2USDCGateway is L2ERC20Gateway, IUSDCDestinationBridge {
     /// @notice The address of L2 USDC address.
     address public immutable l2USDC;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The address of caller from Circle.
     address public circleCaller;
@@ -51,11 +46,9 @@ contract L2USDCGateway is L2ERC20Gateway, IUSDCDestinationBridge {
     /// @notice The flag indicates whether USDC withdrawal is paused.
     bool public withdrawPaused;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Constructor for `L2USDCGateway` implementation contract.
     ///
@@ -79,11 +72,9 @@ contract L2USDCGateway is L2ERC20Gateway, IUSDCDestinationBridge {
         GatewayBase._initialize(_counterpart, _router, _messenger);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function getL1ERC20Address(address) external view override returns (address) {
@@ -95,11 +86,9 @@ contract L2USDCGateway is L2ERC20Gateway, IUSDCDestinationBridge {
         return l2USDC;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function finalizeDepositERC20(
@@ -123,11 +112,9 @@ contract L2USDCGateway is L2ERC20Gateway, IUSDCDestinationBridge {
         emit FinalizeDepositERC20(_l1Token, _l2Token, _from, _to, _amount, _data);
     }
 
-    /**
-     *
+    /*******************************
      * Public Restricted Functions *
-     *
-     */
+     *******************************/
 
     /// @inheritdoc IUSDCDestinationBridge
     function transferUSDCRoles(address _owner) external {
@@ -154,11 +141,9 @@ contract L2USDCGateway is L2ERC20Gateway, IUSDCDestinationBridge {
         withdrawPaused = _paused;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L2ERC20Gateway
     function _withdraw(address _token, address _to, uint256 _amount, bytes memory _data, uint256 _gasLimit)

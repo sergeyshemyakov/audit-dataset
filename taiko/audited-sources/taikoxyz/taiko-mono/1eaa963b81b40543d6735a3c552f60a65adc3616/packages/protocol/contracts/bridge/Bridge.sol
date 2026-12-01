@@ -149,9 +149,7 @@ contract Bridge is EssentialContract, IBridge {
 
             // Reset the context after the message call
             _ctx = Context({
-                msgHash: bytes32(PLACEHOLDER),
-                from: address(uint160(PLACEHOLDER)),
-                srcChainId: uint64(PLACEHOLDER)
+                msgHash: bytes32(PLACEHOLDER), from: address(uint160(PLACEHOLDER)), srcChainId: uint64(PLACEHOLDER)
             });
         } else {
             message.owner.sendEther(message.value);
@@ -273,10 +271,8 @@ contract Bridge is EssentialContract, IBridge {
         if (message.srcChainId != block.chainid) {
             return false;
         }
-        return ISignalService(resolve("signal_service", false)).isSignalSent({
-            app: address(this),
-            signal: hashMessage(message)
-        });
+        return ISignalService(resolve("signal_service", false))
+            .isSignalSent({app: address(this), signal: hashMessage(message)});
     }
 
     /// @notice Checks if a msgHash has failed on its destination chain.
@@ -348,9 +344,7 @@ contract Bridge is EssentialContract, IBridge {
 
         // Reset the context after the message call
         _ctx = Context({
-            msgHash: bytes32(PLACEHOLDER),
-            from: address(uint160(PLACEHOLDER)),
-            srcChainId: uint64(PLACEHOLDER)
+            msgHash: bytes32(PLACEHOLDER), from: address(uint160(PLACEHOLDER)), srcChainId: uint64(PLACEHOLDER)
         });
     }
 
@@ -379,17 +373,11 @@ contract Bridge is EssentialContract, IBridge {
     /// @param srcChainId The ID of the source chain.
     /// @param proof The merkle inclusion proof.
     /// @return True if the message was received.
-    function _proveSignalReceived(bytes32 signal, uint64 srcChainId, bytes calldata proof)
-        private
-        view
-        returns (bool)
-    {
-        return ISignalService(resolve("signal_service", false)).proveSignalReceived({
-            srcChainId: srcChainId,
-            app: resolve(srcChainId, "bridge", false),
-            signal: signal,
-            proof: proof
-        });
+    function _proveSignalReceived(bytes32 signal, uint64 srcChainId, bytes calldata proof) private view returns (bool) {
+        return ISignalService(resolve("signal_service", false))
+            .proveSignalReceived({
+                srcChainId: srcChainId, app: resolve(srcChainId, "bridge", false), signal: signal, proof: proof
+            });
     }
 
     function _signalForFailedMessage(bytes32 msgHash) private pure returns (bytes32) {

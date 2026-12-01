@@ -3,8 +3,9 @@ pragma solidity 0.8.32;
 
 import {UUPSUpgradeable} from "@openzeppelin/contracts-upgradeable/proxy/utils/UUPSUpgradeable.sol";
 import {PausableUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/PausableUpgradeable.sol";
-import {ReentrancyGuardTransientUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardTransientUpgradeable.sol";
+import {
+    ReentrancyGuardTransientUpgradeable
+} from "@openzeppelin/contracts-upgradeable/utils/ReentrancyGuardTransientUpgradeable.sol";
 import {IAccessControl} from "@openzeppelin/contracts/access/IAccessControl.sol";
 import {SafeTransferLib} from "solady/src/utils/SafeTransferLib.sol";
 
@@ -41,7 +42,7 @@ contract PoolVault is
     using ProofLibV2 for DepositGroth16Verifier;
 
     /*///////////////////////////////////////////////////////////////
-                              STORAGE
+                                STORAGE
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice ERC-7201 storage location for PoolVault
@@ -51,7 +52,7 @@ contract PoolVault is
         0x04f94a259c17773cffd4d392dc6f19667d3afc5d3a6a5212bdd6519d43e5e100;
 
     /*///////////////////////////////////////////////////////////////
-                          CONSTRUCTOR
+                            CONSTRUCTOR
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Initializes the PoolVault contract with immutable references
@@ -61,7 +62,7 @@ contract PoolVault is
     }
 
     /*///////////////////////////////////////////////////////////////
-                          INITIALIZER
+                            INITIALIZER
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPoolVault
@@ -89,7 +90,7 @@ contract PoolVault is
     }
 
     /*///////////////////////////////////////////////////////////////
-                      EXTERNAL FUNCTIONS
+                        EXTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPoolVault
@@ -215,12 +216,8 @@ contract PoolVault is
         require(!_nullifierSpent(_nullifierHash), PoolVault_NullifierAlreadySpent());
         require($.keystore.isKnownRoot(_proof.keystoreRoot()), PoolVault_UnknownKeystoreRoot());
         require(
-            $.ragequitVerifier.verifyProof({
-                _pA: _proof.pA,
-                _pB: _proof.pB,
-                _pC: _proof.pC,
-                _pubSignals: _proof.pubSignals
-            }),
+            $.ragequitVerifier
+                .verifyProof({_pA: _proof.pA, _pB: _proof.pB, _pC: _proof.pC, _pubSignals: _proof.pubSignals}),
             PoolVault_InvalidRagequitProof()
         );
 
@@ -302,7 +299,7 @@ contract PoolVault is
     }
 
     /*///////////////////////////////////////////////////////////////
-                      EXTERNAL VIEW FUNCTIONS
+                        EXTERNAL VIEW FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPoolVault
@@ -341,7 +338,7 @@ contract PoolVault is
     }
 
     /*///////////////////////////////////////////////////////////////
-                       PUBLIC FUNCTIONS
+                         PUBLIC FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPoolVault
@@ -350,7 +347,7 @@ contract PoolVault is
     }
 
     /*///////////////////////////////////////////////////////////////
-                       INTERNAL FUNCTIONS
+                         INTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Validates roots and verifies the transact proof

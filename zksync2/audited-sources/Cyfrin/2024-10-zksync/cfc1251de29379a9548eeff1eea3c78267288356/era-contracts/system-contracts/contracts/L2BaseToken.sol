@@ -8,11 +8,9 @@ import {
     L1_MESSENGER_CONTRACT,
     MSG_VALUE_SYSTEM_CONTRACT
 } from "./Constants.sol";
-
 import {InsufficientFunds, Unauthorized} from "./SystemContractErrors.sol";
 import {SystemContractBase} from "./abstract/SystemContractBase.sol";
 import {IBaseToken} from "./interfaces/IBaseToken.sol";
-
 import {IMailbox} from "./interfaces/IMailbox.sol";
 
 /**

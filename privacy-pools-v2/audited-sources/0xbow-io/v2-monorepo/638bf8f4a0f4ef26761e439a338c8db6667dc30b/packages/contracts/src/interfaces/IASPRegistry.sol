@@ -5,7 +5,7 @@ import {IPermissioned} from "interfaces/IPermissioned.sol";
 
 interface IASPRegistry is IPermissioned {
     /*///////////////////////////////////////////////////////////////
-                              STRUCTS
+                                STRUCTS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Data stored for each association set
@@ -24,7 +24,7 @@ interface IASPRegistry is IPermissioned {
     }
 
     /*///////////////////////////////////////////////////////////////
-                              EVENTS
+                                EVENTS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Emitted when a new ASP root is added to the registry
@@ -37,7 +37,7 @@ interface IASPRegistry is IPermissioned {
     event LabelRegistered(bytes _ciphertext);
 
     /*///////////////////////////////////////////////////////////////
-                              ERRORS
+                                ERRORS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Thrown when attempting to update with a zero ASP root
@@ -53,7 +53,7 @@ interface IASPRegistry is IPermissioned {
     error ASPRegistry_EmptyAssociationSet();
 
     /*///////////////////////////////////////////////////////////////
-                          EXTERNAL FUNCTIONS
+                            EXTERNAL FUNCTIONS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Initializes the ASP registry

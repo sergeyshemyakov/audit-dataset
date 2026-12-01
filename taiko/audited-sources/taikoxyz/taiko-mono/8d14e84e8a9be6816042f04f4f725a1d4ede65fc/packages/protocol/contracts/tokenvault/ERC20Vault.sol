@@ -4,7 +4,6 @@ pragma solidity 0.8.24;
 import "../bridge/IQuotaManager.sol";
 import "../common/LibStrings.sol";
 import "../libs/LibAddress.sol";
-
 import "./BaseVault.sol";
 import "./IBridgedERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -317,11 +316,7 @@ contract ERC20Vault is BaseVault {
         _message.srcOwner.sendEtherAndVerify(_message.value);
 
         emit TokenReleased({
-            msgHash: _msgHash,
-            from: _message.srcOwner,
-            ctoken: ctoken.addr,
-            token: token,
-            amount: amount
+            msgHash: _msgHash, from: _message.srcOwner, ctoken: ctoken.addr, token: token, amount: amount
         });
     }
 

@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "_libs/agora",
   "reports": [
     {
       "id": "trust-agora-governor-2024-08",
       "report_file": "Trust Security - Agora Governor v1.0.md",
-      "title": "Smart Contract Audit: Agora Governance (Trust Security)",
+      "title": "Smart Contract Audit: Agora Governance",
       "description": "Trust Security manual audit of eight Agora Governor v1.0 contracts (AgoraGovernor, AgoraTimelock, ProxyAdmin, TokenDistributor, ProposalTypesConfigurator and the VotingModule, ApprovalVotingModule and OptimisticModule voting modules) at a pre-publication commit, followed by a mitigation review and a final review of the fixes. One High finding (TRST-H-1) whose first fix was insufficient and which was verified fixed at the final review hash.",
       "isRelevant": true,
       "auditor": "Trust Security",
@@ -355,12 +355,14 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned",
+      "dependencies": "included"
     },
     {
       "id": "openzeppelin-agora-partial-delegation-2024-06",
       "report_file": "OpenZeppelin - Agora Partial Delegation v1.0.0.md",
-      "title": "Agora Partial Delegation Audit (OpenZeppelin)",
+      "title": "Agora Partial Delegation Audit",
       "description": "OpenZeppelin audit of Agora's partial-delegation governance token contracts (ERC20VotesPartialDelegationUpgradeable, VotesPartialDelegationUpgradeable, L2GovToken and the IERC5805Modified and IVotesPartialDelegation interfaces) in the voteagora/ERC20VotesPartialDelegationUpgradeable repository, with per-finding fix commits from pull requests 57-67. No Critical, High or Medium issues were found.",
       "isRelevant": true,
       "auditor": "OpenZeppelin",
@@ -632,7 +634,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     }
   ]
 }

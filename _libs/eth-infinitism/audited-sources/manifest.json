@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "collection": "_libs/eth-infinitism",
   "sources": [
     {
@@ -13,7 +13,7 @@
           "path": "contracts/bls/BLSSignatureAggregator.sol",
           "git_object": "71fbaa0e567cdf52e0083b3636fdee59be2e4e0d",
           "git_mode": "100644",
-          "sha256": "2fa33e1ff21852ef6ae1ee35cf6d1e309ac361c6ecf36006d05247728609ff57"
+          "sha256": "187f029dc139d0ad8ce315e61d16a7a523b242b746c01019f2351c6bf39c9f9f"
         }
       ]
     },
@@ -28,7 +28,7 @@
           "path": "contracts/samples/bls/BLSSignatureAggregator.sol",
           "git_object": "60ea291b519aae9346621767caad291347aa09cb",
           "git_mode": "100644",
-          "sha256": "e598ec3871f5ce3adb89f2055f790a6b347c950c475b17b81180aac988d646be"
+          "sha256": "2c69eaef3e83630030b9ff25227e608d147e2fbe8536dfdad76d020c5b37322f"
         }
       ]
     },
@@ -43,7 +43,7 @@
           "path": "contracts/core/EntryPoint.sol",
           "git_object": "0a71565dcb38d4ae7d78820277331072010594ca",
           "git_mode": "100644",
-          "sha256": "3c825e89d57a5b0191923908dd66fdc58987c03c9d499ad7fbf2eb3bded99438"
+          "sha256": "77e96483886e244ce8f1cc8c4393a450df45c316fac67479a2bf317c14dd228a"
         }
       ]
     },
@@ -70,7 +70,7 @@
           "path": "contracts/accounts/SimpleAccountFactory.sol",
           "git_object": "2f368f404df4dcac662cc653e6b015df25f731b7",
           "git_mode": "100644",
-          "sha256": "32caed27d9256815c48e2ca3a9c2a7b24dea4631adf361f355462610f9d661d4"
+          "sha256": "314e5fcd0b9b783011365f662c64a468fe6fb09c09a0939ab8cda26f55f6c372"
         },
         {
           "path": "contracts/accounts/callback/TokenCallbackHandler.sol",
@@ -88,7 +88,7 @@
           "path": "contracts/core/BasePaymaster.sol",
           "git_object": "dfaf555d33b1d1b2e8bb75c41777e7f5e4d77ba9",
           "git_mode": "100644",
-          "sha256": "cf9b1ee7d175f5d0c5bd95e720e9035e2d55ce64cba78729a8f0b2273eed4499"
+          "sha256": "16f50d68cdda5de1204ee11c9ebe4ec1d8949d46b6362265a3efef8b7cd7f542"
         },
         {
           "path": "contracts/core/Eip7702Support.sol",
@@ -100,31 +100,31 @@
           "path": "contracts/core/EntryPoint.sol",
           "git_object": "7c2ddce14fb7c3b6bbacce6a83aa7bfb6c6f4219",
           "git_mode": "100644",
-          "sha256": "8f98e2163bb29724c175994cf36f2dbcc61f0ca156e371fe608cd94a846a9de1"
+          "sha256": "b16e290b2406b75daf5b8476e5bbc2ea18177b4c48080c3c553519c9bbd03f7f"
         },
         {
           "path": "contracts/core/EntryPointSimulations.sol",
           "git_object": "76e31d3c5ffb33a6228246855c2212ab3c4ace9d",
           "git_mode": "100644",
-          "sha256": "bc48f2075995e61e77c3bfb826832d5b9ec28aad3c890ddcd66efa86c0c3507c"
+          "sha256": "201eb2b75141461834516405e25b865bc3b0937073bfae822fbea4dbb7a9aa59"
         },
         {
           "path": "contracts/core/Helpers.sol",
           "git_object": "25f9fd3e8709193118b8c62e2acbc9feda90371f",
           "git_mode": "100644",
-          "sha256": "fd861631b0b396be6ac4136518124517d2d2437f193fe3f06feef8068df29611"
+          "sha256": "1fef8bc541b32df89e49949a78e2c5fe7d3739ed14e8cc66fb90e138f3862ce8"
         },
         {
           "path": "contracts/core/NonceManager.sol",
           "git_object": "461c795e88189e73bf1ee240b388df4ad69db1ee",
           "git_mode": "100644",
-          "sha256": "5206bd20e1b46ed89f62cc53ef3cc12d8b032571c9471663e4f68e15833eb662"
+          "sha256": "6cb1cf1be50107cf8ca810d09b061674491d3c73ef9d2ed1a061ca769806ab1c"
         },
         {
           "path": "contracts/core/SenderCreator.sol",
           "git_object": "4268f7927d6fe0e907ff32b8617a1f047880399a",
           "git_mode": "100644",
-          "sha256": "b38ebc6a7c0b16ddb373e07f01448e21c6b3ac7aa72970be427ffbfaeae249f0"
+          "sha256": "6eb5340e1a7e63b58ca6990634bc4ada1d85c4fde99c03319e73d3346f3b790b"
         },
         {
           "path": "contracts/core/StakeManager.sol",
@@ -160,7 +160,7 @@
           "path": "contracts/interfaces/IEntryPoint.sol",
           "git_object": "81f7ca3a67788a80636e2292c0a4d8f3328fd249",
           "git_mode": "100644",
-          "sha256": "40d48372daf99c1042cfb42654f99bc14eda204bd78461acb420920c042a2c0e"
+          "sha256": "b3dc6dfa94cab5a012dd68690fba6efec604d741d6968dcafea544c7e0ec9d20"
         },
         {
           "path": "contracts/interfaces/IEntryPointSimulations.sol",
@@ -208,13 +208,13 @@
           "path": "contracts/legacy/v06/IAggregator06.sol",
           "git_object": "dab1d3040e9e276ea720a43eed89d0f5ddf68331",
           "git_mode": "100644",
-          "sha256": "6812c98d6ebee7a120ae093a3efd93cbab981618f321e58306046d5e89d5ca65"
+          "sha256": "c70b30f0315b8a4a0c402b216afc8fb92f127eacc74dde558df3aa1672f920e3"
         },
         {
           "path": "contracts/legacy/v06/IEntryPoint06.sol",
           "git_object": "6b53fd6ac772b0384083b614e4e61686a3cce088",
           "git_mode": "100644",
-          "sha256": "876e52900f64b90645acbeadde733e1ef18f698b6c975b4e3947850a59f80bb2"
+          "sha256": "5c1318f6842b8a737edcb6a9a7900b7ef494b8114f2dc7a61c9a0d768e6d2e11"
         },
         {
           "path": "contracts/legacy/v06/INonceManager06.sol",
@@ -226,7 +226,7 @@
           "path": "contracts/legacy/v06/IPaymaster06.sol",
           "git_object": "e111b0082b050ffb97edc82904fd10e63efd37a3",
           "git_mode": "100644",
-          "sha256": "51750eedd44d09d1c6e1109ebd7383a797b559f039ab8af6befe818ca7215239"
+          "sha256": "9cbba880ffcabc5f66c2158bc08280768bd309d43fa3408aad15a0128c8f2d02"
         },
         {
           "path": "contracts/legacy/v06/IStakeManager06.sol",
@@ -244,13 +244,13 @@
           "path": "contracts/test/GasCalcPaymasterWithPostOp.sol",
           "git_object": "02a5c13799cca28fd59cba6fce19744b2520f851",
           "git_mode": "100644",
-          "sha256": "d88fdafe01d7e4d02fdeabd757c811bf77b94144cb09091131b00c65dff8f76f"
+          "sha256": "600369b35f388e5edc8ae61fd194b19278a7e3e1ecc9c18df91a7db38951240a"
         },
         {
           "path": "contracts/test/MaliciousAccount.sol",
           "git_object": "dbb3a2c362f61e2b09a8231f1075e617cc1e36e5",
           "git_mode": "100644",
-          "sha256": "645669bebfebe8ae08099bd42f753e9407b1604714df15d7b0c39d78eb724ae3"
+          "sha256": "24c5d525817b716e4684fea081bded53a74f6d1701f6fd29158f4b9c0612def2"
         },
         {
           "path": "contracts/test/TestAggregatedAccount.sol",
@@ -262,13 +262,13 @@
           "path": "contracts/test/TestAggregatedAccountFactory.sol",
           "git_object": "d1cda5e725334cdd58ffe4129824ffd75d6bd813",
           "git_mode": "100644",
-          "sha256": "aff08cc08da52253acda445608e5e98a3696fc9f850b0c8a828ca3b35fad0433"
+          "sha256": "94de9ba42aced2f224c5eb2aae94996d96b3526b4ee3c93792e416d2701ffbfd"
         },
         {
           "path": "contracts/test/TestCounter.sol",
           "git_object": "c56a934c9bd21a6f5ab1684b89abc4b56746c904",
           "git_mode": "100644",
-          "sha256": "3f744b2e18471e7a0675fbfee987180eba427f972dfbb1cca89193ba41aa95a0"
+          "sha256": "e51fc8dff0de302b87d1c67528f5934893db12125e00b6b910b2e6511465a8e5"
         },
         {
           "path": "contracts/test/TestERC20.sol",
@@ -286,13 +286,13 @@
           "path": "contracts/test/TestExecAccount.sol",
           "git_object": "a3fa6a1f98455b606982121e947f3afd5eb167de",
           "git_mode": "100644",
-          "sha256": "3c12ecc7290313f32c287c33d6ba2908b2ee6d1ebf3fab4c8b8674be7ac2beb0"
+          "sha256": "bac24597c5c7a0d2046d8da33f0f693299ac483f1808ce47be18d03bf61c7ce6"
         },
         {
           "path": "contracts/test/TestExpirePaymaster.sol",
           "git_object": "103a0b559ee6a857e850bfa7555c73d525cb0617",
           "git_mode": "100644",
-          "sha256": "e217828cf20fedf052798e60d116c138702bec79d6588a6d3f2832febe82a0e7"
+          "sha256": "565594c1918a2eb8a031d0f8e4913218737597df37f7f0a31ad42a3c0e60907a"
         },
         {
           "path": "contracts/test/TestExpiryAccount.sol",
@@ -322,7 +322,7 @@
           "path": "contracts/test/TestPaymasterWithPostOp.sol",
           "git_object": "a7a513d8b3ae37602fd87ec1a5c3748ad41a7af7",
           "git_mode": "100644",
-          "sha256": "fd5ad68d7fd2d95255b1ea8487e12d93d7ae378988ee913ce7a7a44052f213dc"
+          "sha256": "107c9debb37a3fc264d0f96e0600bccd1333cb7138159421c505f8f8b5cfbffb"
         },
         {
           "path": "contracts/test/TestRevertAccount.sol",
@@ -370,7 +370,7 @@
           "path": "contracts/utils/Exec.sol",
           "git_object": "ef06f9db288a993c417574bf254e86c9851cf2e3",
           "git_mode": "100644",
-          "sha256": "82b144fbe4b92ca17348763db0e7351a57de26c95bd3f787146466a1df1d6f14"
+          "sha256": "8f483486ca662c175453c5d0bd594a7e491e5595dae2e54366e5d365bbcd96c7"
         }
       ]
     },
@@ -400,7 +400,22 @@
           "path": "contracts/bls/BLSAccountFactory.sol",
           "git_object": "16f4f88d92a36babfad56e47bb256025cbd43c53",
           "git_mode": "100644",
-          "sha256": "ca2b64df48adeb41cd2a5ae44612a48f28c21b414d990fb827292d6635219457"
+          "sha256": "33dea2aba397e7601a222db7b5775aa0a712db5106729c20ee1909059f2c3d65"
+        }
+      ]
+    },
+    {
+      "repository": "eth-infinitism/account-abstraction",
+      "repository_url": "https://github.com/eth-infinitism/account-abstraction",
+      "source_path": "contracts/bls/BLSHelper.sol",
+      "path_kind": "file",
+      "commit": "6dea6d8752f64914dd95d932f673ba0f9ff8e144",
+      "files": [
+        {
+          "path": "contracts/bls/BLSHelper.sol",
+          "git_object": "31920a4ab096fc60aec8868d4c6925536e86416c",
+          "git_mode": "100644",
+          "sha256": "ac9a6828d01075cdfd9e3da1e3ac9c60e40f7640faaee7c7a608059f91c0b733"
         }
       ]
     },
@@ -415,7 +430,7 @@
           "path": "contracts/bls/BLSSignatureAggregator.sol",
           "git_object": "0ffe0373b269d358d89fae4162b76adff90d6792",
           "git_mode": "100644",
-          "sha256": "d15ced68a04352154e4674941ca936a7aac435e138ba1dedadb6d42dee8ebdfc"
+          "sha256": "f13f47dc097960c91364b9f8abe8242b0f3503d42cb01a04905732ff1b8c9854"
         }
       ]
     },
@@ -431,6 +446,66 @@
           "git_object": "adf8da5c2c3ea18dbdb411b55722f79310114522",
           "git_mode": "100644",
           "sha256": "2f2a77ec2a8b7511ee3e1c1f3756ffa23bd2155ce37fc1c3515fde7a9cf8380c"
+        }
+      ]
+    },
+    {
+      "repository": "eth-infinitism/account-abstraction",
+      "repository_url": "https://github.com/eth-infinitism/account-abstraction",
+      "source_path": "contracts/bls/lib/BLSOpen.sol",
+      "path_kind": "file",
+      "commit": "6dea6d8752f64914dd95d932f673ba0f9ff8e144",
+      "files": [
+        {
+          "path": "contracts/bls/lib/BLSOpen.sol",
+          "git_object": "c6d0a98eb1d5a25250388959ad888d1a90eaba52",
+          "git_mode": "100644",
+          "sha256": "c7a9a7c5fcdfe8b30adea7f9c17103b6590fbe7302594f206eb0ae7ab95efc35"
+        }
+      ]
+    },
+    {
+      "repository": "eth-infinitism/account-abstraction",
+      "repository_url": "https://github.com/eth-infinitism/account-abstraction",
+      "source_path": "contracts/bls/lib/hubble-contracts/contracts/libs/BLS.sol",
+      "path_kind": "file",
+      "commit": "6dea6d8752f64914dd95d932f673ba0f9ff8e144",
+      "files": [
+        {
+          "path": "contracts/bls/lib/hubble-contracts/contracts/libs/BLS.sol",
+          "git_object": "e02bc10c36b01c9ac047fbe25f3a0c2db17fbdd2",
+          "git_mode": "100644",
+          "sha256": "1f755d56230c684e4a36459fa053c5a056d0cfe4e2dc97f1d6e7b831694e5825"
+        }
+      ]
+    },
+    {
+      "repository": "eth-infinitism/account-abstraction",
+      "repository_url": "https://github.com/eth-infinitism/account-abstraction",
+      "source_path": "contracts/bls/lib/hubble-contracts/contracts/libs/BNPairingPrecompileCostEstimator.sol",
+      "path_kind": "file",
+      "commit": "6dea6d8752f64914dd95d932f673ba0f9ff8e144",
+      "files": [
+        {
+          "path": "contracts/bls/lib/hubble-contracts/contracts/libs/BNPairingPrecompileCostEstimator.sol",
+          "git_object": "30d04a40daa59d5d2306a2e0043c15877e07eb4e",
+          "git_mode": "100644",
+          "sha256": "544d992995a5ee2d35f172ac0d653e74ac6306995c41a938e93d33c91002cddd"
+        }
+      ]
+    },
+    {
+      "repository": "eth-infinitism/account-abstraction",
+      "repository_url": "https://github.com/eth-infinitism/account-abstraction",
+      "source_path": "contracts/bls/lib/hubble-contracts/contracts/libs/ModExp.sol",
+      "path_kind": "file",
+      "commit": "6dea6d8752f64914dd95d932f673ba0f9ff8e144",
+      "files": [
+        {
+          "path": "contracts/bls/lib/hubble-contracts/contracts/libs/ModExp.sol",
+          "git_object": "6fd08f118cceffc1876eb917f2bf7a84fac728aa",
+          "git_mode": "100644",
+          "sha256": "a7263a740db6831b05c93ebb53cded3f02901e0e3a85871b04872c2d30f8ead2"
         }
       ]
     },
@@ -460,7 +535,7 @@
           "path": "contracts/core/BasePaymaster.sol",
           "git_object": "1f37024a710e7315a77ac2fd1fafcf6f68d11265",
           "git_mode": "100644",
-          "sha256": "4b11a06a66f086b42e48388e2b509466b144c2bb301a7da753911cc75e763b01"
+          "sha256": "41756122fd37f5de0b9ca8c3c410ce9c73a29bfff11222ff17717cd2a2bc1262"
         }
       ]
     },
@@ -475,7 +550,7 @@
           "path": "contracts/core/EntryPoint.sol",
           "git_object": "10784636ae06b8ad15c3e69b8576090e6af89c86",
           "git_mode": "100644",
-          "sha256": "3f51116164be152c701e9355393c2019d0740f71bb3ca0103ec0f27264e6bd15"
+          "sha256": "7c1d23ff697539022b8a138a9b50c98fc46ff77c6dd41f2cca734d9c4476d64f"
         }
       ]
     },
@@ -535,7 +610,7 @@
           "path": "contracts/gnosis/EIP4337Manager.sol",
           "git_object": "083fe947926c4be6325b5bcb1b75853dfa72b0d4",
           "git_mode": "100644",
-          "sha256": "8f194796a7d32b32d491e089d65bf99e5db73d7354303d80a992d619249d7421"
+          "sha256": "228cb4f9c5d858e6c4995d819c7965520556b1fea3b924986b92745c9a3eafaf"
         }
       ]
     },
@@ -550,7 +625,7 @@
           "path": "contracts/gnosis/GnosisAccountFactory.sol",
           "git_object": "fde60a2984f1683094ab98ec541587b745a3291b",
           "git_mode": "100644",
-          "sha256": "55ace087f4db2e861053a786f8a393e828c5613529a87046997aaef4ca0a913b"
+          "sha256": "31179b0fe475ad9d06bba47e4ad7df489b87b113b496fc27e0dab0a5603421fc"
         }
       ]
     },
@@ -625,7 +700,7 @@
           "path": "contracts/interfaces/IEntryPoint.sol",
           "git_object": "3de888983994063a302e7a27aa589b5b1a5a01d3",
           "git_mode": "100644",
-          "sha256": "02700d53c1d6c56ce1fe966296b337f5141c1144595cf5a8581be93c7f57aab8"
+          "sha256": "e84e1212b99ce85cadbe41e13ad97bd1f5d6286956f3e6abe82c36517eb415e3"
         }
       ]
     },
@@ -640,7 +715,7 @@
           "path": "contracts/interfaces/IPaymaster.sol",
           "git_object": "bd3a69e4bd39a33fe956a1f3133fa824983857bd",
           "git_mode": "100644",
-          "sha256": "1ebe0e5d10fe035358203fbc445d26c1360e3989de85d2b223e428ec9cd7db06"
+          "sha256": "d6f7f6a951475e0577d6d48cff54a57c4607bd464ade22993e0d703b6d9dbae3"
         }
       ]
     },
@@ -670,7 +745,7 @@
           "path": "contracts/interfaces/UserOperation.sol",
           "git_object": "f6699f2d301080a4258bf2c838057f2c8989a846",
           "git_mode": "100644",
-          "sha256": "fd6227ef9504754e8871065b25cfaab8388410381469c17e011e2e21e29c9037"
+          "sha256": "ff9d655724c7d0bbbd7546afad30fbf29a9a4fa997c40a0c366de99d3394a076"
         }
       ]
     },
@@ -730,7 +805,7 @@
           "path": "contracts/samples/SimpleAccountFactory.sol",
           "git_object": "ddfb504eb77c7878c984b6042d3d4ab226557f03",
           "git_mode": "100644",
-          "sha256": "79d5a011d806dc46dd2d90edefb0edec82113ee8ad1b227ab6422c0bb29e4832"
+          "sha256": "5908bffc53bf4dc6c4201072dd6e1121c011caedd9d9e7078293b89670809db7"
         }
       ]
     },
@@ -745,7 +820,7 @@
           "path": "contracts/samples/TestAggregatedAccount.sol",
           "git_object": "d2082d175269d9d9e0dc28f47432016405b3dbdc",
           "git_mode": "100644",
-          "sha256": "99600cc2e0fd7bad7c90f91a5806c593f4c3f51236ba2f4f53ffd086040a1a9e"
+          "sha256": "c062fc3954837341cef2b445f68e9ac82b9cbfab9470506e6a77ac10217b7835"
         }
       ]
     },
@@ -760,7 +835,7 @@
           "path": "contracts/samples/TestAggregatedAccountFactory.sol",
           "git_object": "919ab8d6c81bf85c797cf201518c81c099d2842c",
           "git_mode": "100644",
-          "sha256": "cb7fd849061ccac1985ddf48a4e24d5b704a03f87b0c34182b6290c018bb5974"
+          "sha256": "2000ae680970e18d2f54b1c46b49e227fb063e8c96c6e7ec4876649cdbf866ed"
         }
       ]
     },
@@ -775,7 +850,7 @@
           "path": "contracts/samples/TestSignatureAggregator.sol",
           "git_object": "310e17fcfd1df1266eb5a89be4ea702cb83e7ba0",
           "git_mode": "100644",
-          "sha256": "7bc28bd62cfe8722d23633be32efacb1bbd64cc232b20194b54a0e24919543a1"
+          "sha256": "e5557b61dba015ffcb7f0c8e800dd23e547da98294ae9365f06bf0ee70fbf037"
         }
       ]
     },
@@ -790,7 +865,7 @@
           "path": "contracts/samples/TokenPaymaster.sol",
           "git_object": "70b418acf94bf38ce5d3519f74cfcdbf6871fa80",
           "git_mode": "100644",
-          "sha256": "e89d24e52e05237cda3d8bdd4840ab6323295f27b58621bb3a817e092c749a08"
+          "sha256": "418bad040a7bf4487baa5432ccb0f5390ab60d1440747718c533139207d4a041"
         }
       ]
     },
@@ -805,7 +880,7 @@
           "path": "contracts/samples/VerifyingPaymaster.sol",
           "git_object": "d683786d0970b7c3b66d9e41341f2395d393002c",
           "git_mode": "100644",
-          "sha256": "fea38ce4e180e9cd51c809286f2db136d967507d68280bfe94db395b6e38b9e5"
+          "sha256": "c65b9a237e45a13fa3fe60a66b39b0761f9cb40d419fcfb056e7ce7815a55330"
         }
       ]
     },
@@ -850,7 +925,7 @@
           "path": "contracts/core/BasePaymaster.sol",
           "git_object": "9bcb6fe63dab6ebf71cfa8ece711b2f68b28e885",
           "git_mode": "100644",
-          "sha256": "7409068d88d20b6d5a2e21bc902088fb9895bcfe2f2183faa19bff777fb3f47a"
+          "sha256": "823d53bc306ff40ccc2d0cf77c54fa1bdedc461a8ac2ed6909463f932f2ed0ca"
         }
       ]
     },
@@ -865,7 +940,7 @@
           "path": "contracts/core/EntryPoint.sol",
           "git_object": "44501524df76c23eef6e60fda97dd9440fad01b7",
           "git_mode": "100644",
-          "sha256": "ddad73961da5bad85f0656d9c8e6e729d36a02854198765d335fb59205a55b9e"
+          "sha256": "0a5b4f36794aab9d8ce32393630617fd6f610f5b90ff0a053104ff4d6c34e104"
         }
       ]
     },
@@ -880,7 +955,7 @@
           "path": "contracts/core/EntryPointSimulations.sol",
           "git_object": "b8c41ea12c43552a236b528f5493fa53dde6028e",
           "git_mode": "100644",
-          "sha256": "cc7903f9775cd20d114d6aed2c501f54bdd67f34cbb5f892aed4596f462bdf90"
+          "sha256": "c4f9539524ee7175047c88a9d9e662433619345c593067040e43ae6f57b48a11"
         }
       ]
     },
@@ -895,7 +970,7 @@
           "path": "contracts/core/Helpers.sol",
           "git_object": "8579008613a5b9f73a791e3cdf388d09fd094b4f",
           "git_mode": "100644",
-          "sha256": "4ec549dbe1685def37cbe8699eb5376ce4466dcd0c6ffffd7c0d7e0f7a5b89a3"
+          "sha256": "fda1b5b8d4aff65c860a6ecc4f113e096401664a6c6c75bfebb97df4d6c5d66e"
         }
       ]
     },
@@ -910,7 +985,7 @@
           "path": "contracts/core/NonceManager.sol",
           "git_object": "7bef62e99ddbad7d6195bcf77bf22161395ac638",
           "git_mode": "100644",
-          "sha256": "fbb29dadcaaa4df16a38d5bbe642737034b2a3b8318a7d8c75b4936892b10366"
+          "sha256": "5b130d6238e22d2a66addd3309325bfa939b3ca11dec00e37e7949f44cd2812f"
         }
       ]
     },
@@ -955,7 +1030,7 @@
           "path": "contracts/core/UserOperationLib.sol",
           "git_object": "dcf5740cc284d5eb39468455ebd4317878a16658",
           "git_mode": "100644",
-          "sha256": "91116aae0f992dfa0f7f92b2627e953e79688e9fd4c0089339e9decdbc95900e"
+          "sha256": "1cc759c51c17891a00ad642713226ae2429d2db6485b4fe866cebe6d4a3b3b70"
         }
       ]
     },
@@ -1015,7 +1090,7 @@
           "path": "contracts/interfaces/IEntryPoint.sol",
           "git_object": "28c26f98e6cbaf0fbb2e7ff623e7d5c9cb6d2eae",
           "git_mode": "100644",
-          "sha256": "70e82d9cf884d07b3ce3f4be3ef29220e1015e40cc80e514060ccd23ff97c94b"
+          "sha256": "d2814a4a4387fc8ee27225bcb74cd61ada8aace9f19eced99e383437b4e7aeed"
         }
       ]
     },
@@ -1120,7 +1195,7 @@
           "path": "contracts/samples/TokenPaymaster.sol",
           "git_object": "1d4c50d63c8b72b1d5ed6bbd50ac669f44abc3d7",
           "git_mode": "100644",
-          "sha256": "760189038422a0fdb23d099d70c1b22e16d5bb0b00c435602a1128b75e6286ce"
+          "sha256": "5cf7239dbc4d2569a548f0b8c368375a3cc82000bd134713549fa71f7c318d27"
         }
       ]
     },
@@ -1135,7 +1210,7 @@
           "path": "contracts/samples/VerifyingPaymaster.sol",
           "git_object": "1ddce2f47cb6053785edb02773b5274792d7e4bb",
           "git_mode": "100644",
-          "sha256": "0857c3b52bd584cd2ba9b92591bab3e956ef9f445f829ebaae7ee0526f565065"
+          "sha256": "e4691fd47f0715e6aca1d4d784ffa22645387791c149e9964149fe1f6e331a28"
         }
       ]
     },
@@ -1165,7 +1240,7 @@
           "path": "contracts/samples/bls/BLSSignatureAggregator.sol",
           "git_object": "a2ac0f3255090f43ac8315dab70cfc48734def38",
           "git_mode": "100644",
-          "sha256": "2dac2c971f034baec9a66cd90864bbc56e13c4241dd6cde8ded24f7a2f78ff2b"
+          "sha256": "082500ab67fe8a64625c59b213abb91d9bbe94d07c30ddf73dda6a2c06257642"
         }
       ]
     },
@@ -1210,7 +1285,7 @@
           "path": "contracts/samples/utils/OracleHelper.sol",
           "git_object": "49e6fcf5c57161091b6517c59109369cbfdb2212",
           "git_mode": "100644",
-          "sha256": "44495f05425c7ab7f68410c21c0a425af712ca4a38f49430f0939a1f301bf593"
+          "sha256": "d7096381438a45d6c59702e3330ff7c147679816194eccda3ab6d1836f9efeb6"
         }
       ]
     },
@@ -1225,7 +1300,7 @@
           "path": "contracts/samples/utils/UniswapHelper.sol",
           "git_object": "a670ced8d228e82607d9360fb8ad722264f03952",
           "git_mode": "100644",
-          "sha256": "d88ab915c2c3864fe9b372a35d1c716a1ea0b3b0b26a26152156a30f6fe006bb"
+          "sha256": "22786f4bdeba573e6cf8f743d82974dbcf37a3a77c91a1dd6bf24cd06973687d"
         }
       ]
     },
@@ -1252,7 +1327,7 @@
           "path": "contracts/accounts/SimpleAccountFactory.sol",
           "git_object": "f542db340cf9a72c895b7969bf3b0d28ed723868",
           "git_mode": "100644",
-          "sha256": "640e2c828edfee2fd8d408571f24170852d6dcfefc500a082c81b94087037377"
+          "sha256": "e032c684c27e8f268b36a6bfb92e00cb3d49867295fbe841acb0fdff55c06b9e"
         },
         {
           "path": "contracts/accounts/callback/TokenCallbackHandler.sol",
@@ -1270,7 +1345,7 @@
           "path": "contracts/core/BasePaymaster.sol",
           "git_object": "5137e34a8ef0a2f4b1b1191aa9df2b1db24adf3a",
           "git_mode": "100644",
-          "sha256": "26ad26bac22191999060095e32fe9a3dbf535553f1cde823141aee980163f547"
+          "sha256": "bceadf979aeccf5566c634dad49ff970c75b68519fa8076fc4790f1419b3a3cd"
         },
         {
           "path": "contracts/core/Eip7702Support.sol",
@@ -1282,19 +1357,19 @@
           "path": "contracts/core/EntryPoint.sol",
           "git_object": "1244b710498e6ad80e126b171b3e703a8b64dd2a",
           "git_mode": "100644",
-          "sha256": "bb0ab877ff063e0e45c56d89225a2bcbb75830a3b186656a4f8ff8682b78a8ab"
+          "sha256": "e2b72d5c55d4e334c8fbd1c9f834f2533e61000f9dbd7d02dd2bbd69f5c6ddae"
         },
         {
           "path": "contracts/core/EntryPointSimulations.sol",
           "git_object": "23e009bc61b5b0aeb829d824746bc6db22005d6e",
           "git_mode": "100644",
-          "sha256": "fe7fd1c2282fc7acafe871744d4308e35c2cdfdf9ef4e579eda2f498cb03d63e"
+          "sha256": "b09487f7325ffdffe37f252ff6d551bd857748271e2a1f658d8cd8433d485d26"
         },
         {
           "path": "contracts/core/Helpers.sol",
           "git_object": "aba53e3f04e171477e9c1cd05bd95273ec9ae34d",
           "git_mode": "100644",
-          "sha256": "66dd2ce0ffdd913baee79c38d829c196a99a3716b28ad44c3419fd7f640fac8d"
+          "sha256": "6ae47fcdccc93a4549909c0eb14d9b709e6010d84db3ed3a1971d02f70f569a5"
         },
         {
           "path": "contracts/core/NonceManager.sol",
@@ -1306,7 +1381,7 @@
           "path": "contracts/core/SenderCreator.sol",
           "git_object": "18069895c02db8c0f34d0c1fb5a7e84622b2e60a",
           "git_mode": "100644",
-          "sha256": "8d94fbe0919d7f23cd35f9bb42696d290d337308a85b94743714c6a89c27f631"
+          "sha256": "c658102fb9f2df02f05bca10720e445821661f90d596ef606f3240960eb5ea75"
         },
         {
           "path": "contracts/core/StakeManager.sol",
@@ -1348,7 +1423,7 @@
           "path": "contracts/interfaces/IEntryPoint.sol",
           "git_object": "26697fd204276b74e31b3639d616d47837474577",
           "git_mode": "100644",
-          "sha256": "ae830973ac99cc053669498b6e701fc62a4d71ec505e3f8b1ff64155a11157ee"
+          "sha256": "f6fe26870bfb11cd50ffb80188cbc0b8d49336ceecf2e997964fe57ee422c288"
         },
         {
           "path": "contracts/interfaces/IEntryPointSimulations.sol",
@@ -1396,13 +1471,13 @@
           "path": "contracts/legacy/v06/IAggregator06.sol",
           "git_object": "edee606d27ab2dc98b916a228d685fef88d9f152",
           "git_mode": "100644",
-          "sha256": "c092c807f99b32ed9d2c0a4748b2e8fae730e4443a616a19cb6f1e3087f85137"
+          "sha256": "20e0c10e52790b58489ccb3997d559d2cd3761f90d0d8cb3410e434bdd7c92c2"
         },
         {
           "path": "contracts/legacy/v06/IEntryPoint06.sol",
           "git_object": "c9caaf4e587e9215cb70b0a7d4372ae96b5eb065",
           "git_mode": "100644",
-          "sha256": "8e3fb8176ac93c28d5e0b4752d999430113322d9ef6f5dd148a300e436e34fef"
+          "sha256": "077cb7f48a3189636ff92baa65ae3981a263e9e616fc74108d4f773c57c1675e"
         },
         {
           "path": "contracts/legacy/v06/INonceManager06.sol",
@@ -1414,7 +1489,7 @@
           "path": "contracts/legacy/v06/IPaymaster06.sol",
           "git_object": "c3d598d712e39b20a901d0f4f775b3b21a159740",
           "git_mode": "100644",
-          "sha256": "b62071792491849bd4b7e26e38456fae82adc5b740dd380ddbbe77390da3d917"
+          "sha256": "a253b950ccb9f07c3f5929fd3a1ca7f51b9cbdd1bfbdd7fb7d7be6b422872e92"
         },
         {
           "path": "contracts/legacy/v06/IStakeManager06.sol",
@@ -1432,13 +1507,13 @@
           "path": "contracts/test/GasCalcPaymasterWithPostOp.sol",
           "git_object": "02a5c13799cca28fd59cba6fce19744b2520f851",
           "git_mode": "100644",
-          "sha256": "d88fdafe01d7e4d02fdeabd757c811bf77b94144cb09091131b00c65dff8f76f"
+          "sha256": "600369b35f388e5edc8ae61fd194b19278a7e3e1ecc9c18df91a7db38951240a"
         },
         {
           "path": "contracts/test/MaliciousAccount.sol",
           "git_object": "f94a8f69cbaf67af8643696c1943128da05a4b23",
           "git_mode": "100644",
-          "sha256": "0ee8608a923b61fa95cd6b1cfb4e888955ea0ed809ccd96d863266407c14de45"
+          "sha256": "5300fae0bb4efaeac4a1abdad27be832b789bf944c2fb17219cdd6ca367bf03a"
         },
         {
           "path": "contracts/test/TestAggregatedAccount.sol",
@@ -1450,13 +1525,13 @@
           "path": "contracts/test/TestAggregatedAccountFactory.sol",
           "git_object": "d1cda5e725334cdd58ffe4129824ffd75d6bd813",
           "git_mode": "100644",
-          "sha256": "aff08cc08da52253acda445608e5e98a3696fc9f850b0c8a828ca3b35fad0433"
+          "sha256": "94de9ba42aced2f224c5eb2aae94996d96b3526b4ee3c93792e416d2701ffbfd"
         },
         {
           "path": "contracts/test/TestCounter.sol",
           "git_object": "153d04007e34b22dddf6774d7bee2e9e4e686fa0",
           "git_mode": "100644",
-          "sha256": "5e9bf4916ce5bb2aaaf792ffeb9e438781783b9d0b96cbc0d4506fdd31fc868d"
+          "sha256": "3e3731ed6ae5872bfe8ae238645e16b6858827de8017640a4d20a716fc08e96b"
         },
         {
           "path": "contracts/test/TestCurrentUserOpHash.sol",
@@ -1480,7 +1555,7 @@
           "path": "contracts/test/TestExecAccount.sol",
           "git_object": "3dddc0a53a3ed9b6ffefc29dc77d7f46db86c1fc",
           "git_mode": "100644",
-          "sha256": "197f383220ad3c796526b6f9682aed8a109e819925f8a0bc8943eb690d28db02"
+          "sha256": "aea5a3acf862cdc1c791b74dcd478d7d4de4ae17c09d13d29c68c6ecd9d14c49"
         },
         {
           "path": "contracts/test/TestExecAccountFactory.sol",
@@ -1492,7 +1567,7 @@
           "path": "contracts/test/TestExpirePaymaster.sol",
           "git_object": "479e4a67310eccc150cade4528f98ab9ed93bf70",
           "git_mode": "100644",
-          "sha256": "2c7223b72a8cb8086488186351dfb1f3a08896d67d8c2afc0a4c9c392d192e54"
+          "sha256": "a6b1386df5539128ce07d9ea82927838461ced38d956b4dad09941f2849530d7"
         },
         {
           "path": "contracts/test/TestExpiryAccount.sol",
@@ -1528,7 +1603,7 @@
           "path": "contracts/test/TestPaymasterWithSig.sol",
           "git_object": "590baf7da59993b0481b1bd67e20755e2991a7bf",
           "git_mode": "100644",
-          "sha256": "6c867c3e7c4c44709b5cd8fea92d73913295817a9a4fe92e98a1f544b3b8c442"
+          "sha256": "617e8508c94ac9f53873aa495ccfc0247c0a1647fb384e3de847836e8e18680e"
         },
         {
           "path": "contracts/test/TestRevertAccount.sol",
@@ -1576,7 +1651,7 @@
           "path": "contracts/utils/Exec.sol",
           "git_object": "ef06f9db288a993c417574bf254e86c9851cf2e3",
           "git_mode": "100644",
-          "sha256": "82b144fbe4b92ca17348763db0e7351a57de26c95bd3f787146466a1df1d6f14"
+          "sha256": "8f483486ca662c175453c5d0bd594a7e491e5595dae2e54366e5d365bbcd96c7"
         }
       ]
     },
@@ -1591,7 +1666,7 @@
           "path": "contracts/BasePaymaster.sol",
           "git_object": "aff8bb31f8a6498fcd8add61105506062e29a2e1",
           "git_mode": "100644",
-          "sha256": "035532042324cec50cda871104b1fedae573d41dbc926b8ee1a1ed14ff0a1d12"
+          "sha256": "8b9f2b79f5a13fbd168bb7c14ebe6ccc820827a5daec70c24ebabee9291caf96"
         }
       ]
     },
@@ -1606,7 +1681,7 @@
           "path": "contracts/EntryPoint.sol",
           "git_object": "89f26b299a643be25272d1cb7514678df3ad920c",
           "git_mode": "100644",
-          "sha256": "be953c0acb175394ffd1b5f0937d99a61e1f7731200d14dc66b98c18f25c51f2"
+          "sha256": "354875e4290cf91f92f3b67d63978d8d5c93001933a7003e5dbfa2611ac230f5"
         }
       ]
     },
@@ -1621,7 +1696,7 @@
           "path": "contracts/IPaymaster.sol",
           "git_object": "41b9c97d22dd7a4c845cc525060d7351a7114a46",
           "git_mode": "100644",
-          "sha256": "ffcdb859d980418a2d243505d6c066e2c0be39bc650cc7fd9af613cb1e78e5b5"
+          "sha256": "536d434ab01d0c487bfe3c8eee1bc10a05c9248653bb3d169bc39ae7dbe45744"
         }
       ]
     },
@@ -1666,7 +1741,7 @@
           "path": "contracts/UserOperation.sol",
           "git_object": "ae199a4503f27654807cd5f0ccb084c03565ed7e",
           "git_mode": "100644",
-          "sha256": "0c53eaf9e33a0b7091b8b0038f0670de99bae7db77c149e5314687bef2a4f005"
+          "sha256": "0413bbcd5ee2e5ee3ce56f018721439459f46c440a87f72bb4c77621c64848ad"
         }
       ]
     },
@@ -1733,6 +1808,21 @@
     {
       "repository": "eth-infinitism/account-abstraction",
       "repository_url": "https://github.com/eth-infinitism/account-abstraction",
+      "source_path": "contracts/samples/SimpleWalletForTokens.sol",
+      "path_kind": "file",
+      "commit": "8832d6e04b9f4f706f612261c6e46b3f1745d61a",
+      "files": [
+        {
+          "path": "contracts/samples/SimpleWalletForTokens.sol",
+          "git_object": "993e20e1aec0aaca91d825a3384fa1c5275fcbe9",
+          "git_mode": "100644",
+          "sha256": "bd078aa7720f14facfd3152df9f61a34d1fd6c50e72456d51973a9c00d2fd9f0"
+        }
+      ]
+    },
+    {
+      "repository": "eth-infinitism/account-abstraction",
+      "repository_url": "https://github.com/eth-infinitism/account-abstraction",
       "source_path": "contracts/samples/TokenPaymaster.sol",
       "path_kind": "file",
       "commit": "8832d6e04b9f4f706f612261c6e46b3f1745d61a",
@@ -1741,7 +1831,7 @@
           "path": "contracts/samples/TokenPaymaster.sol",
           "git_object": "d84ef53976fb105a0d618f28adc79a5594c0a82a",
           "git_mode": "100644",
-          "sha256": "8719000a13ec512bcf1d828f66df281d3b3a9e2a68a9a892f843efc543c0f96c"
+          "sha256": "50eee4ba93d15788ececcd9d150ca0f8b08e2497dc74db851bd39b966a0c78eb"
         }
       ]
     },
@@ -1756,7 +1846,7 @@
           "path": "contracts/samples/VerifyingPaymaster.sol",
           "git_object": "4232cc0c9feeea0bc207847bc7c57a5c3eee59e7",
           "git_mode": "100644",
-          "sha256": "0f79768fb991b3e249feaefc46c5b5c7c3a96dde8807b465e0bf0f6d01259620"
+          "sha256": "299362a17761f3dc6531596f9ee40216a06fc93acc20a6e21d24ec418355fd4e"
         }
       ]
     },
@@ -1786,7 +1876,7 @@
           "path": "contracts/core/BasePaymaster.sol",
           "git_object": "1202d250a2dead15245865387976229f85335e5c",
           "git_mode": "100644",
-          "sha256": "a2856dacddf6dcebd08fa5f181b48f19bb3111f6ae52d10c149dc39189f9f626"
+          "sha256": "f1efb9d4784c793b4dfa0e72bf5cc082b7d79db078ad4538b3db69e2de6144bd"
         }
       ]
     },
@@ -1801,7 +1891,7 @@
           "path": "contracts/core/EntryPoint.sol",
           "git_object": "a3962eb4ad32f6697606cab63d7183b154270e7a",
           "git_mode": "100644",
-          "sha256": "6ed987e203ee92cba66248e1b17b0e6b2cb09a73c032867b479d0c5adeea16a9"
+          "sha256": "608d5efd43bb32447a6a71a72b375ca061f47845e6f89b9163f448bc0bfc8ba3"
         }
       ]
     },
@@ -1816,7 +1906,7 @@
           "path": "contracts/core/EntryPointSimulations.sol",
           "git_object": "2970defd880abf91de844c2dbe92870970d2febf",
           "git_mode": "100644",
-          "sha256": "a656a8c749bb3dfd13bc6bd37e09dfdb5237b0a4f60d4f8bcb14f1d265a151f8"
+          "sha256": "2ee87c058263e9d38f615e8d0a003e53c93a9b9c301c2fc8c61f7dcd03757f7f"
         }
       ]
     },
@@ -1831,7 +1921,7 @@
           "path": "contracts/core/Helpers.sol",
           "git_object": "720ed30db6843225192efea50488c076527ab28e",
           "git_mode": "100644",
-          "sha256": "3d9eb06d482b50bf9181e00d20bdb217d4c660016fe77fd05fd74eb8f40e0fa7"
+          "sha256": "c439e5294614d0d1aa8b878459a697e882f4902867bc2b47f983bea5d072ac0b"
         }
       ]
     },
@@ -1891,7 +1981,7 @@
           "path": "contracts/core/UserOperationLib.sol",
           "git_object": "ad584236885081f7508f10f520cccc6d3930da08",
           "git_mode": "100644",
-          "sha256": "f975165cc7cc4365408adcf900e8ccafc15b0a8924c39b1caab8e425682295db"
+          "sha256": "ac397b83c44d6ff5699f43c710f8f8383a31ad748f0b8c0250f0ba5c9cd05dfe"
         }
       ]
     },
@@ -1951,7 +2041,7 @@
           "path": "contracts/interfaces/IEntryPoint.sol",
           "git_object": "01e7c48355fcf6cb81a877d7b407758d68a1898a",
           "git_mode": "100644",
-          "sha256": "97a7ad86108b4bc7ab2ea09a5ea75b7f988c550c1f37d3e7d8e6b1a8e65ac7d5"
+          "sha256": "b6538a946aaf7127018ea765bd32d89e8bbf1b1ef7f0afb4f56f760e8601476e"
         }
       ]
     },
@@ -2056,7 +2146,7 @@
           "path": "contracts/samples/TokenPaymaster.sol",
           "git_object": "ad47aa756bd3964c519ab00ab261a60baeca439a",
           "git_mode": "100644",
-          "sha256": "1331b9836c55e6c65c924b847252a56a48c186893be2647a05ab41065c68677f"
+          "sha256": "1e8aa088cbea15ca95c3475239ccd9a2b6dd88d85e5cb2cdfdddf8fdbc4f088a"
         }
       ]
     },
@@ -2071,7 +2161,7 @@
           "path": "contracts/samples/VerifyingPaymaster.sol",
           "git_object": "6fb13cccbc13bbaa14129cc339c9f23a1a5c192d",
           "git_mode": "100644",
-          "sha256": "433d52e4f9900c59a2cba2b6641884c92d93166a4c73909c6b6567b4684f6458"
+          "sha256": "948f890658bb4cd76447f806b3bfed8dfd1e1c1a90031f23d1f8e690e1c998c7"
         }
       ]
     },
@@ -2101,7 +2191,7 @@
           "path": "contracts/samples/bls/BLSSignatureAggregator.sol",
           "git_object": "450849247c4aeb06abf50fcc8cd18ac3c3034463",
           "git_mode": "100644",
-          "sha256": "d43d21adc6918e482e80d34044b5d3086d2f24c459c8a9179865aab106d43423"
+          "sha256": "c1c665c3fa43d06a46fccda7044f72c2ea4e1dab26009f42f7924be5c11e5018"
         }
       ]
     },
@@ -2146,7 +2236,7 @@
           "path": "contracts/samples/utils/OracleHelper.sol",
           "git_object": "20e3b4371ba1bc67470bd302e5bec4eb7715ba3d",
           "git_mode": "100644",
-          "sha256": "7b952085e840cfe9738f4d2ed232ec4323d280b07972a05d0360d01118a75522"
+          "sha256": "8a9c798a92d725d49a677e0b8400270f6e73bd3df0606084a907c51a47093429"
         }
       ]
     },
@@ -2161,7 +2251,7 @@
           "path": "contracts/samples/utils/UniswapHelper.sol",
           "git_object": "b2c51b81e1779b3a7f9f2883da7f839593bdcca3",
           "git_mode": "100644",
-          "sha256": "7ada19a1cbab2c06a1f140d9b49d8d8bd4620b5c5cce34cdd771dba56a132599"
+          "sha256": "e089a7a65e6adbd91810d3770e98bcd4893e9ca5d38a9358948accbcb390e554"
         }
       ]
     },
@@ -2176,7 +2266,7 @@
           "path": "contracts/BasePaymaster.sol",
           "git_object": "cbcf0cfc993aa48eabde74c4fb5c8ee104841800",
           "git_mode": "100644",
-          "sha256": "c883d3483ab8c852574384a462f949157eb8137d1d505d08d751d9943080472b"
+          "sha256": "f41c844737250fed3edd5a4fbd060cdd1844211b4ddb47c134fa7813278065ba"
         }
       ]
     },
@@ -2206,7 +2296,7 @@
           "path": "contracts/EntryPoint.sol",
           "git_object": "0a63e75e54dcbd87126b5c6cb2a1b5214586d58b",
           "git_mode": "100644",
-          "sha256": "cc139ede31bc4d6845b2d9351c7bf10a014585f05904c60c0da3ae10f6114c7e"
+          "sha256": "37fe28f03b6137bd763ee681e29db60a493eac7f4c2a3b1bc043e99c58d5fbbc"
         }
       ]
     },
@@ -2221,7 +2311,7 @@
           "path": "contracts/IPaymaster.sol",
           "git_object": "e767d72281768094868cef891e7b1e8d9c8fef89",
           "git_mode": "100644",
-          "sha256": "b397be61236ee1bba6e2643c89f2fc4645c14b996d4bbd1144ec78854f1a46c8"
+          "sha256": "cf012b80114441561b2e76fbca5d8acb3bf3ac9d5a9b3dbba186e3eb8c36c0cd"
         }
       ]
     },
@@ -2266,7 +2356,7 @@
           "path": "contracts/UserOperation.sol",
           "git_object": "498fd449522786286b85fac7f3825c0a5f19f48d",
           "git_mode": "100644",
-          "sha256": "11748c4a0f4f6d11b05815c9096b6228847d3243a616e18a9bf4436b8c18ed77"
+          "sha256": "250f1cacbea2b6e35cbbaa14b7fd68c730369b91b3ddb42e30977c3e0b4fa7ae"
         }
       ]
     },
@@ -2326,7 +2416,7 @@
           "path": "contracts/samples/TokenPaymaster.sol",
           "git_object": "34c2812674164980100c4358124c6c1219af1843",
           "git_mode": "100644",
-          "sha256": "7f0e54f99f9b71ee4853b82edfb73eebb5c1724c26a13d6cb90a654619964dbf"
+          "sha256": "c6bb28fe53fb254327b496acd94d3468750adee65401aee102c43d788f251ba5"
         }
       ]
     },
@@ -2341,7 +2431,7 @@
           "path": "contracts/samples/VerifyingPaymaster.sol",
           "git_object": "11df979aa06f0768a3ef0b92c8ff4fbb1034c862",
           "git_mode": "100644",
-          "sha256": "e4ac1db1657c32329e9e382e759db29bddba57c96508fdb45735d3af99520e21"
+          "sha256": "b8a6d30438f80ab0501d09b3c4ff8204d1a5ae8604d9b9f79446a2b7a8b0a7b5"
         }
       ]
     },
@@ -2356,7 +2446,7 @@
           "path": "contracts/core/EntryPoint.sol",
           "git_object": "73751726d6bc7df23750b37be8b7809ee01bb559",
           "git_mode": "100644",
-          "sha256": "a3dcf671f4b5d4aedee6c138893838a695028d53820b3a05ba79683fa56c12e7"
+          "sha256": "4902cd6751fdabb0055dff79c1e78969d4390bf5582be770dfbb692fa615b39f"
         }
       ]
     },
@@ -2371,7 +2461,7 @@
           "path": "contracts/core/EntryPointSimulations.sol",
           "git_object": "2242f23ca3c87de9c5520744020669a091775df7",
           "git_mode": "100644",
-          "sha256": "d03bc137ec695a7f693a8978d47ddd869042b810d4d15d588c50814f6077d8a4"
+          "sha256": "d19c4a7f2b9dbc71346fb6fa29a3c60acb2d3b764e7c807b09c698547c56c781"
         }
       ]
     },
@@ -2386,7 +2476,7 @@
           "path": "contracts/core/Helpers.sol",
           "git_object": "ff3272ba23f0d379d64c65e7232e86a80936e123",
           "git_mode": "100644",
-          "sha256": "c42861d76d1b9d735262ca66d2f3ce4b9e964d9fc9a639b82b7f85e85aba9e0a"
+          "sha256": "2c44a1b57faba584043ca5f88d239acbe648800f646cc1b2a800915ca6921d8a"
         }
       ]
     },
@@ -2416,7 +2506,7 @@
           "path": "contracts/utils/Exec.sol",
           "git_object": "f0902489a7ef02d12afc651cbbe019d31f88aadd",
           "git_mode": "100644",
-          "sha256": "6e831b9c09ee064bdb4aa0a9d274d6a838400e031c4ed37a0418e027f8aaf4e5"
+          "sha256": "c0a510bc35cd98fcff8684a2d473c5dfc9794245898f932cf64175c4c1f31deb"
         }
       ]
     },
@@ -2443,7 +2533,7 @@
           "path": "contracts/accounts/SimpleAccountFactory.sol",
           "git_object": "6b5c80f4d9e9a3ef055d103e1f52e78d92243f49",
           "git_mode": "100644",
-          "sha256": "81442a9f821cab6312d1167331f3219f5325c45a8809ba26aa7e48492861ffaa"
+          "sha256": "75fcbaf7f934b47a597d22d70d47d462ce51d28209cbd7ca7fd312978a876967"
         },
         {
           "path": "contracts/accounts/callback/TokenCallbackHandler.sol",
@@ -2461,7 +2551,7 @@
           "path": "contracts/core/BasePaymaster.sol",
           "git_object": "cfe7d30d1db24a566d504f0080d0cb2401a6da93",
           "git_mode": "100644",
-          "sha256": "a05fd8116d6895c7de72504e5699d63a41c804f035fcbfe67e23395d5b03f91f"
+          "sha256": "c0095c4b5dc76df4cb5ecdafe8c31cec9bf9fc32c3677fdde3caa26a6e74afa8"
         },
         {
           "path": "contracts/core/Eip7702Support.sol",
@@ -2473,19 +2563,19 @@
           "path": "contracts/core/EntryPoint.sol",
           "git_object": "dca112f073a3a9cab16b663933abbb367db85f6d",
           "git_mode": "100644",
-          "sha256": "5280641ade935899027135d198343940d2d87b207ffd13a72426deb9d91b0372"
+          "sha256": "d222ba206fe575dafd055e2a1fc7811bca80faf1b325f0215041f80f69fd54c6"
         },
         {
           "path": "contracts/core/EntryPointSimulations.sol",
           "git_object": "0bf73ee4ce5227051b4d27fce9abb789f46cb19b",
           "git_mode": "100644",
-          "sha256": "4e2663bcf8310fc17cac0e5e9411df8de7797fc1857d2d16ffc22372f6387451"
+          "sha256": "f5db7863676e46dfc820b7736935c8c460c3ec7d31e1fb0767fcd701f2e9c51c"
         },
         {
           "path": "contracts/core/Helpers.sol",
           "git_object": "8579008613a5b9f73a791e3cdf388d09fd094b4f",
           "git_mode": "100644",
-          "sha256": "8bafd74b138dca864ded8c8cd7a6ca8c8cb68c2ccb678bff99ee0d83dab7b7af"
+          "sha256": "fda1b5b8d4aff65c860a6ecc4f113e096401664a6c6c75bfebb97df4d6c5d66e"
         },
         {
           "path": "contracts/core/NonceManager.sol",
@@ -2497,19 +2587,19 @@
           "path": "contracts/core/SenderCreator.sol",
           "git_object": "fa9e7510dd3d9ca7ad93c39e6e77ddf73c449ea5",
           "git_mode": "100644",
-          "sha256": "024c68e74098a18724185561723916808861da91a2f4a8cc763fb6d8413acff0"
+          "sha256": "346f1426824b4b884a60e6eb51b3073903e02633a3767babab99d68835243c3d"
         },
         {
           "path": "contracts/core/StakeManager.sol",
           "git_object": "f90210b7e38f907a5ad801c84efe7678d17472cd",
           "git_mode": "100644",
-          "sha256": "56ef93b31c8fb80d1806c69aad5d65f86951df0b145664b5c49018958239b644"
+          "sha256": "354a2bb7039e186656c69bc355562b4d8a00379ea4b7cb462ef6e0c8c415831b"
         },
         {
           "path": "contracts/core/UserOperationLib.sol",
           "git_object": "cfd63825d0540c9faac128d2556a8b32399c5530",
           "git_mode": "100644",
-          "sha256": "f30581f0df0b00709f563b8421f4b864a03fdd642f1b13a28b50d6ff671bc895"
+          "sha256": "c4c947665c0c84f4096b5ca4345cb218a271dbdd67b9cfb664c9dd6d6d7ee5f1"
         },
         {
           "path": "contracts/interfaces/IAccount.sol",
@@ -2533,7 +2623,7 @@
           "path": "contracts/interfaces/IEntryPoint.sol",
           "git_object": "d05d7d55e90e7a10f5282a08a532f92414bfec92",
           "git_mode": "100644",
-          "sha256": "2244d2facaef618f88779aa3b8ace007bdf82a47694ed34e4c736786e9d42caa"
+          "sha256": "782ecfe284fd7ad972b521f743558ea6b048893a5c1e917c08fae204c6118237"
         },
         {
           "path": "contracts/interfaces/IEntryPointSimulations.sol",
@@ -2581,13 +2671,13 @@
           "path": "contracts/legacy/v06/IAggregator06.sol",
           "git_object": "dab1d3040e9e276ea720a43eed89d0f5ddf68331",
           "git_mode": "100644",
-          "sha256": "6812c98d6ebee7a120ae093a3efd93cbab981618f321e58306046d5e89d5ca65"
+          "sha256": "c70b30f0315b8a4a0c402b216afc8fb92f127eacc74dde558df3aa1672f920e3"
         },
         {
           "path": "contracts/legacy/v06/IEntryPoint06.sol",
           "git_object": "3d51e92a531c4a33fb588fcecefcd7edeca5a317",
           "git_mode": "100644",
-          "sha256": "0a52e88816708103745eb549e559f1dfd468849fbe32cc6d6823249dbfd978c8"
+          "sha256": "15f13fb19ec5f7926acc415a9044765a6e9b477e9150cd980de462e98646d0c3"
         },
         {
           "path": "contracts/legacy/v06/INonceManager06.sol",
@@ -2599,7 +2689,7 @@
           "path": "contracts/legacy/v06/IPaymaster06.sol",
           "git_object": "3bcc210d9a28a8b8e07df790b27370b4dc0d2747",
           "git_mode": "100644",
-          "sha256": "93017309949b3d340c1eca6eac952999ea5f2b574c806ea485869ece098a1dd0"
+          "sha256": "70fedd7be612df3bd3cdc378cf930f23fffa352e2aefec327ed55ea9ca434390"
         },
         {
           "path": "contracts/legacy/v06/IStakeManager06.sol",
@@ -2617,13 +2707,13 @@
           "path": "contracts/test/GasCalcPaymasterWithPostOp.sol",
           "git_object": "07eaa4eb5f95beecdb4c0f8367db3197fd4bfede",
           "git_mode": "100644",
-          "sha256": "e91469915d1c80f71c6e48747361db60209ad773759d1cd53e7c5a3c5c66ba27"
+          "sha256": "65ef53a4a538584e9749e23eda80ca4cbc5b846120eeaf023d4c189c615edb48"
         },
         {
           "path": "contracts/test/MaliciousAccount.sol",
           "git_object": "8c64b8a4a91a965e8693645542a7a1b4300dcd97",
           "git_mode": "100644",
-          "sha256": "3a543270eb86358a5dceb89857a897f2f86a56eb222718700f7632f732133391"
+          "sha256": "7e5d1dda75914cfe39b3ddff2c023144bed9f5ce8dc0e3e24a33a33532c679f7"
         },
         {
           "path": "contracts/test/TestAggregatedAccount.sol",
@@ -2635,13 +2725,13 @@
           "path": "contracts/test/TestAggregatedAccountFactory.sol",
           "git_object": "401498edd77cfff546f588e2b8376e154a885e64",
           "git_mode": "100644",
-          "sha256": "f5b35c36182edafa8e63b52f50f10b079f808f3a8b5c36b5207c0ef92b5edfc9"
+          "sha256": "7d589c1974839d6827fa0b856db022e1d1a242fbeb2893dccf7708a40f52b6bc"
         },
         {
           "path": "contracts/test/TestCounter.sol",
           "git_object": "50480ee664b6de28ddf21da4266da6b5d5a94f36",
           "git_mode": "100644",
-          "sha256": "ccab59dadacc095c05c67c4536be1368f361cafa13f21cfa3abde07ff714ba80"
+          "sha256": "610c6af3aad4bbf99f4a7bf3c4ba6cba10f2c082dc04aa303655bb9480ec8a6e"
         },
         {
           "path": "contracts/test/TestERC20.sol",
@@ -2653,19 +2743,19 @@
           "path": "contracts/test/TestEip7702DelegateAccount.sol",
           "git_object": "d7b7c4968658572d2ac79765de9db3f813d961bc",
           "git_mode": "100644",
-          "sha256": "8248f44b36fbcbe39f7c3642f47b12dd0b71eb254eb016485938f9256e6f469a"
+          "sha256": "715d6002e600b3657b04af886ab89001c8a879e82191e05f643c8fa0654233aa"
         },
         {
           "path": "contracts/test/TestExecAccount.sol",
           "git_object": "8f9ecde411d34e53c8ead495f397b25ef00121e9",
           "git_mode": "100644",
-          "sha256": "edaf668b1a341f65b09784e7aad4a40e33c69a46d6d81c17e589d32fc52ae28d"
+          "sha256": "bc82e3ca756313b5dc4222bf0d4a797dac3fff7fe0199a64421af0d655ee2a62"
         },
         {
           "path": "contracts/test/TestExpirePaymaster.sol",
           "git_object": "1110a1ddce356f7e83311a9d12cbf20f1aef8987",
           "git_mode": "100644",
-          "sha256": "e9d1b2dd61601f58b1616bda722fd6c47313cf65217848d11514b96789ebdcfc"
+          "sha256": "eeb3b31a8763196464a159942a02e63b61b46a08c45be7742bceaa31cdd1e5ba"
         },
         {
           "path": "contracts/test/TestExpiryAccount.sol",
@@ -2695,7 +2785,7 @@
           "path": "contracts/test/TestPaymasterWithPostOp.sol",
           "git_object": "e985676d72d97ce9300cb9ab72b6e7e6f0cff2ea",
           "git_mode": "100644",
-          "sha256": "93d5c7b6e2b5b85fab8beea119e5bde437c766bad900c206dc9ce31cde0ee4e9"
+          "sha256": "9fd2e731e60e4f7020731e6c3db88b214ead7c5e4a40e83ec17f1d0df60fae04"
         },
         {
           "path": "contracts/test/TestRevertAccount.sol",
@@ -2743,7 +2833,7 @@
           "path": "contracts/utils/Exec.sol",
           "git_object": "35ff0972ab84fed220b1d3233f774c0e518d5ee7",
           "git_mode": "100644",
-          "sha256": "cfef95a8587c8de8b1b7eb8500ef1a690a596619704b675e369e90cf405211a4"
+          "sha256": "cbfcb5171c3e8aa97d1bc5c8f44a06e6fd980642539de4f7337636ac3814612f"
         }
       ]
     },
@@ -2773,7 +2863,7 @@
           "path": "contracts/core/BasePaymaster.sol",
           "git_object": "1ae3c81c166a94bfeebb25e9789f54d8c25a8d20",
           "git_mode": "100644",
-          "sha256": "dfb7c8a5df550c66fa0dbbab8b59d4cc423022bf6f6bbc2c6a73f78778926ca6"
+          "sha256": "61d8c0afd28cc203f4c6e6e46f01a5cf08ff261162ac8254f4b5b49aeffd8a58"
         }
       ]
     },
@@ -2788,7 +2878,7 @@
           "path": "contracts/core/EntryPoint.sol",
           "git_object": "a25fa7d9497803e4b2f7cc7c6cdf491c1fcabcbe",
           "git_mode": "100644",
-          "sha256": "1a813a5d2af7a1c847fde96ef655a41f50d2498aa4192985505adabf1a7bb172"
+          "sha256": "e380a40e716255f5e7b002b22a6fdfa4eb73c5352161a79f851fd8d77cf7c83f"
         }
       ]
     },
@@ -2863,7 +2953,7 @@
           "path": "contracts/interfaces/IEntryPoint.sol",
           "git_object": "c25288b38b31f320e8c354c6a5168246af170c82",
           "git_mode": "100644",
-          "sha256": "14514b420d5644731f4999fd9b43e90843b3e712f3cbf336b1b8c5cafbda87eb"
+          "sha256": "78d81a6927963fab895d626b191fd390861e81cd39f6501dead3b90a6a63e8a5"
         }
       ]
     },
@@ -2878,7 +2968,7 @@
           "path": "contracts/interfaces/IPaymaster.sol",
           "git_object": "af50367acfc799073ecdbceddf6764b1ec6fd45d",
           "git_mode": "100644",
-          "sha256": "9b047724e53c52d9f6787073447648c2c56298acacb6e9f0aa6a784657ef01e6"
+          "sha256": "489bc8b13a771a1800f49658d4647df593b410620ce72ea7b86f19233ebf78f4"
         }
       ]
     },
@@ -2908,7 +2998,7 @@
           "path": "contracts/interfaces/UserOperation.sol",
           "git_object": "dfff42791f3c542f60cd157896f30f2e967ec70d",
           "git_mode": "100644",
-          "sha256": "d22547aa073bb4717fcd9df1e13922eecafa896ccf1c60d86fcb80a82bfd9d6e"
+          "sha256": "5fc06d0eb36df7bd111a4d4096d27a374a382f625778eaa48c4cb35a6ea2c497"
         }
       ]
     },
@@ -2968,7 +3058,7 @@
           "path": "contracts/samples/SimpleAccountFactory.sol",
           "git_object": "25f37f1524bc2b6b4f44a6566d89101b00ff7fd1",
           "git_mode": "100644",
-          "sha256": "79d5a011d806dc46dd2d90edefb0edec82113ee8ad1b227ab6422c0bb29e4832"
+          "sha256": "5908bffc53bf4dc6c4201072dd6e1121c011caedd9d9e7078293b89670809db7"
         }
       ]
     },
@@ -2983,7 +3073,7 @@
           "path": "contracts/samples/TokenPaymaster.sol",
           "git_object": "452080716f3f3b9a6b3b964c9356c50e64cfe032",
           "git_mode": "100644",
-          "sha256": "0c1edcb18058c438e12e169758f33185ebb03ccfed2a9e73116a96c3588cdd1c"
+          "sha256": "84975df0a8c5f5632f2ef52aa78cbec6a57cae1b24f83a4ca140058220016ed1"
         }
       ]
     },
@@ -2998,7 +3088,7 @@
           "path": "contracts/samples/VerifyingPaymaster.sol",
           "git_object": "556ba5c231f61758d1a2a000998d261481a84114",
           "git_mode": "100644",
-          "sha256": "66f0cfcac97eb214c6f5064d7b99d27bc372cd1fc005cb1360f520aba5416f80"
+          "sha256": "38cc50d617389383530b7171d07a170bdc4bcd4d07e4dc2e0c786b291cbf2a4d"
         }
       ]
     },
@@ -3028,7 +3118,7 @@
           "path": "contracts/samples/bls/BLSAccountFactory.sol",
           "git_object": "4096a3839be10ff251fce6a70be43ec9bf1db4dd",
           "git_mode": "100644",
-          "sha256": "e98fec78ddd2d19fb96875ed9517c72011ff7ae90a29f98ec4923cb834ed100c"
+          "sha256": "6e27624855fd970c157f3fd27d7967624857bd0594000e1086839fc00f9272fb"
         }
       ]
     },
@@ -3043,7 +3133,7 @@
           "path": "contracts/samples/bls/BLSSignatureAggregator.sol",
           "git_object": "60ea291b519aae9346621767caad291347aa09cb",
           "git_mode": "100644",
-          "sha256": "e598ec3871f5ce3adb89f2055f790a6b347c950c475b17b81180aac988d646be"
+          "sha256": "2c69eaef3e83630030b9ff25227e608d147e2fbe8536dfdad76d020c5b37322f"
         }
       ]
     },
@@ -3088,7 +3178,7 @@
           "path": "contracts/samples/gnosis/EIP4337Manager.sol",
           "git_object": "bc3468638e7f429d3b0e97c9677780184a319ef1",
           "git_mode": "100644",
-          "sha256": "8d3ef5a096ed66af3d8984d0e51e4a606f024c3cf17a21f203684b28321e8d3e"
+          "sha256": "7bfaa9e25ed829cdf46a4110533daa9d872b8fdfb7d8e874b6665de2a39d3f3b"
         }
       ]
     },
@@ -3133,7 +3223,7 @@
           "path": "contracts/test/TestAggregatedAccountFactory.sol",
           "git_object": "edaba58cc9bfca5d94708294079e59cafb44426b",
           "git_mode": "100644",
-          "sha256": "0edda5a401ce3cf62b1e323613dc0799825e3d882d03de1d8fa62a14ce99c58e"
+          "sha256": "347f8fb7f6dc59e8ed7b290eb61a2950efd8c1dc7f968ee94758fa673711385d"
         }
       ]
     },
@@ -3163,7 +3253,7 @@
           "path": "contracts/utils/Exec.sol",
           "git_object": "69d653d938aba954a261f521a42f917691d677f6",
           "git_mode": "100644",
-          "sha256": "4bffed22f20d66cf0da5ae78b92c1d06d0041e03fc4a3050feec1a3b9d2ba63a"
+          "sha256": "a3e8e47c0d57c0bd7457787ad3b78292932c1792234249b9069708350a82e559"
         }
       ]
     },
@@ -3184,13 +3274,13 @@
           "path": "contracts/accounts/SimpleAccount.sol",
           "git_object": "82ccebf432ca08ccc9cb7294b58baac93dcfa679",
           "git_mode": "100644",
-          "sha256": "a17c30b7a11bd2dbba5e3a2c353aee7c6f7eaee0ca0d652b9c7ae6261511c7ea"
+          "sha256": "a5eff850880e435db9c7a7a75885e1806dbf15edd5bfc24f1363fcfd19481ad9"
         },
         {
           "path": "contracts/accounts/SimpleAccountFactory.sol",
           "git_object": "524fab59e9df8d99913ffdbd31b85952a2b08b5a",
           "git_mode": "100644",
-          "sha256": "0d8f2b95a7fcb8cd839959db5f4eb2a693c34a5333a204a4cee81156372b7a26"
+          "sha256": "bc06ccf1a9d65fd5636e1ba4b27a4e99b052086fca4c7a340904ca1d462746e8"
         },
         {
           "path": "contracts/accounts/callback/TokenCallbackHandler.sol",
@@ -3202,13 +3292,13 @@
           "path": "contracts/core/BaseAccount.sol",
           "git_object": "275b86d4b9488fcf261cd5840cf824b0452286cb",
           "git_mode": "100644",
-          "sha256": "ae0bf69fdfcd64f19bb0a4e3e0aca08376bb7f054cd1a03fd763af3d186abc8c"
+          "sha256": "064d751470fb8c75de09bba18efdf5a8f0354006f7f67c1a9b39e647624951e9"
         },
         {
           "path": "contracts/core/BasePaymaster.sol",
           "git_object": "5544a4133caffcd1894e9a85fdfb274fb3585c30",
           "git_mode": "100644",
-          "sha256": "1da99bbd71af9b5ca55c00aa3b96e8165876fa5a120b2c843cb53501d4f02174"
+          "sha256": "f63091b4978e34332afdda3d4e2868e6c7725847a64ce7911b72e12ec490f7d8"
         },
         {
           "path": "contracts/core/Eip7702Support.sol",
@@ -3220,31 +3310,31 @@
           "path": "contracts/core/EntryPoint.sol",
           "git_object": "3b4feb6ec0ed1cf41310b24858c81f5012572af9",
           "git_mode": "100644",
-          "sha256": "54c3642d058013b8747b5f23c22a0fd7a65cea515219027e362be79e3face63d"
+          "sha256": "153848aa893900549c7be9d02a4549f5e76724577c61ce1905519e9ab07156d5"
         },
         {
           "path": "contracts/core/EntryPointSimulations.sol",
           "git_object": "23e009bc61b5b0aeb829d824746bc6db22005d6e",
           "git_mode": "100644",
-          "sha256": "bef0332df72963214cfc4e28099bc0102bb26ad61c1ac5728f1210d00942d0ab"
+          "sha256": "b09487f7325ffdffe37f252ff6d551bd857748271e2a1f658d8cd8433d485d26"
         },
         {
           "path": "contracts/core/Helpers.sol",
           "git_object": "b00524b24d0c8baaa6cacfb29a7c7ff603d1ce33",
           "git_mode": "100644",
-          "sha256": "05d24bb7c0fd53038456c6f18549963dc9140d86449eb4704015266fdfe87b33"
+          "sha256": "01e8dd82e30139a6bfc38d6170e6c7921fe2bf816f696595a53141fa6e0dc2bd"
         },
         {
           "path": "contracts/core/NonceManager.sol",
           "git_object": "4c0becd24f6e6d3b1a9b1b1464e94bd10a0a26a6",
           "git_mode": "100644",
-          "sha256": "81f937cdabdd727c4672938272a3b4bec77d669c6d3c73607cd2d58a6bc3117b"
+          "sha256": "dccd2c5ed7a82cc8daa14b4d966ed20bfc72d08dd67fbf1956ee92e76f6946f9"
         },
         {
           "path": "contracts/core/SenderCreator.sol",
           "git_object": "18069895c02db8c0f34d0c1fb5a7e84622b2e60a",
           "git_mode": "100644",
-          "sha256": "8d94fbe0919d7f23cd35f9bb42696d290d337308a85b94743714c6a89c27f631"
+          "sha256": "c658102fb9f2df02f05bca10720e445821661f90d596ef606f3240960eb5ea75"
         },
         {
           "path": "contracts/core/StakeManager.sol",
@@ -3268,7 +3358,7 @@
           "path": "contracts/interfaces/IAccount.sol",
           "git_object": "e396ba8ba3797d198b050029ff4e9672a8665e35",
           "git_mode": "100644",
-          "sha256": "2c1b8edec106515424e725970139d0bdb1f624377e3452c82095310642647ac8"
+          "sha256": "774f30a6088c166b8da6916d84055b66ac07a34f240d7aefbfdc1f01abda3923"
         },
         {
           "path": "contracts/interfaces/IAccountExecute.sol",
@@ -3286,7 +3376,7 @@
           "path": "contracts/interfaces/IEntryPoint.sol",
           "git_object": "7d5f568b12bbf498efe80e929e6db7b631955c18",
           "git_mode": "100644",
-          "sha256": "c3ad3b587695ca853f3cc6720189cec4e88daebce120dbe649739cbb5cbbf283"
+          "sha256": "05c56a261e80627e67e3ee885cf6622ac521e2918feb6f7e0c4ad5fed2bb3d25"
         },
         {
           "path": "contracts/interfaces/IEntryPointSimulations.sol",
@@ -3298,7 +3388,7 @@
           "path": "contracts/interfaces/INonceManager.sol",
           "git_object": "dd13609141117bd13cb1e32c919161a710dd22d1",
           "git_mode": "100644",
-          "sha256": "97dc1995fff7f88c6f3752927dd011bdfa8b34b7d2c26bcd271712cfb88063b4"
+          "sha256": "872a0ea83e7180ea56ae57464129b56cd7f753832d2294adba1f39b2ad750733"
         },
         {
           "path": "contracts/interfaces/IPaymaster.sol",
@@ -3334,13 +3424,13 @@
           "path": "contracts/legacy/v06/IAggregator06.sol",
           "git_object": "edee606d27ab2dc98b916a228d685fef88d9f152",
           "git_mode": "100644",
-          "sha256": "c092c807f99b32ed9d2c0a4748b2e8fae730e4443a616a19cb6f1e3087f85137"
+          "sha256": "20e0c10e52790b58489ccb3997d559d2cd3761f90d0d8cb3410e434bdd7c92c2"
         },
         {
           "path": "contracts/legacy/v06/IEntryPoint06.sol",
           "git_object": "c9caaf4e587e9215cb70b0a7d4372ae96b5eb065",
           "git_mode": "100644",
-          "sha256": "8e3fb8176ac93c28d5e0b4752d999430113322d9ef6f5dd148a300e436e34fef"
+          "sha256": "077cb7f48a3189636ff92baa65ae3981a263e9e616fc74108d4f773c57c1675e"
         },
         {
           "path": "contracts/legacy/v06/INonceManager06.sol",
@@ -3352,7 +3442,7 @@
           "path": "contracts/legacy/v06/IPaymaster06.sol",
           "git_object": "c3d598d712e39b20a901d0f4f775b3b21a159740",
           "git_mode": "100644",
-          "sha256": "b62071792491849bd4b7e26e38456fae82adc5b740dd380ddbbe77390da3d917"
+          "sha256": "a253b950ccb9f07c3f5929fd3a1ca7f51b9cbdd1bfbdd7fb7d7be6b422872e92"
         },
         {
           "path": "contracts/legacy/v06/IStakeManager06.sol",
@@ -3370,13 +3460,13 @@
           "path": "contracts/test/GasCalcPaymasterWithPostOp.sol",
           "git_object": "02a5c13799cca28fd59cba6fce19744b2520f851",
           "git_mode": "100644",
-          "sha256": "d88fdafe01d7e4d02fdeabd757c811bf77b94144cb09091131b00c65dff8f76f"
+          "sha256": "600369b35f388e5edc8ae61fd194b19278a7e3e1ecc9c18df91a7db38951240a"
         },
         {
           "path": "contracts/test/MaliciousAccount.sol",
           "git_object": "f94a8f69cbaf67af8643696c1943128da05a4b23",
           "git_mode": "100644",
-          "sha256": "0ee8608a923b61fa95cd6b1cfb4e888955ea0ed809ccd96d863266407c14de45"
+          "sha256": "5300fae0bb4efaeac4a1abdad27be832b789bf944c2fb17219cdd6ca367bf03a"
         },
         {
           "path": "contracts/test/TestAggregatedAccount.sol",
@@ -3388,13 +3478,13 @@
           "path": "contracts/test/TestAggregatedAccountFactory.sol",
           "git_object": "37a98655b3bdf7f82bafcc144c90a915ac906c64",
           "git_mode": "100644",
-          "sha256": "c23a46a18d38b12827127f9f97dfb9d6405f0d57db6808f1ee93ff070edfd85a"
+          "sha256": "d7f1fe156ab69c1b9d29a1842160ba2c7f852df60364ce9b69d850d0d555bcfe"
         },
         {
           "path": "contracts/test/TestCounter.sol",
           "git_object": "153d04007e34b22dddf6774d7bee2e9e4e686fa0",
           "git_mode": "100644",
-          "sha256": "5e9bf4916ce5bb2aaaf792ffeb9e438781783b9d0b96cbc0d4506fdd31fc868d"
+          "sha256": "3e3731ed6ae5872bfe8ae238645e16b6858827de8017640a4d20a716fc08e96b"
         },
         {
           "path": "contracts/test/TestCurrentUserOpHash.sol",
@@ -3418,7 +3508,7 @@
           "path": "contracts/test/TestExecAccount.sol",
           "git_object": "3dddc0a53a3ed9b6ffefc29dc77d7f46db86c1fc",
           "git_mode": "100644",
-          "sha256": "197f383220ad3c796526b6f9682aed8a109e819925f8a0bc8943eb690d28db02"
+          "sha256": "aea5a3acf862cdc1c791b74dcd478d7d4de4ae17c09d13d29c68c6ecd9d14c49"
         },
         {
           "path": "contracts/test/TestExecAccountFactory.sol",
@@ -3430,7 +3520,7 @@
           "path": "contracts/test/TestExpirePaymaster.sol",
           "git_object": "479e4a67310eccc150cade4528f98ab9ed93bf70",
           "git_mode": "100644",
-          "sha256": "2c7223b72a8cb8086488186351dfb1f3a08896d67d8c2afc0a4c9c392d192e54"
+          "sha256": "a6b1386df5539128ce07d9ea82927838461ced38d956b4dad09941f2849530d7"
         },
         {
           "path": "contracts/test/TestExpiryAccount.sol",
@@ -3466,7 +3556,7 @@
           "path": "contracts/test/TestPaymasterWithSig.sol",
           "git_object": "590baf7da59993b0481b1bd67e20755e2991a7bf",
           "git_mode": "100644",
-          "sha256": "6c867c3e7c4c44709b5cd8fea92d73913295817a9a4fe92e98a1f544b3b8c442"
+          "sha256": "617e8508c94ac9f53873aa495ccfc0247c0a1647fb384e3de847836e8e18680e"
         },
         {
           "path": "contracts/test/TestRevertAccount.sol",
@@ -3514,7 +3604,7 @@
           "path": "contracts/utils/Exec.sol",
           "git_object": "ef06f9db288a993c417574bf254e86c9851cf2e3",
           "git_mode": "100644",
-          "sha256": "82b144fbe4b92ca17348763db0e7351a57de26c95bd3f787146466a1df1d6f14"
+          "sha256": "8f483486ca662c175453c5d0bd594a7e491e5595dae2e54366e5d365bbcd96c7"
         }
       ]
     }
@@ -3563,5 +3653,1996 @@
       "reason": "path kind other is not fetched"
     }
   ],
-  "unavailable": []
+  "unavailable": [],
+  "imports": {
+    "eth-infinitism/account-abstraction": {
+      "57f9a8d7b352d9e18d217513ad4592d36ee9ce11": {
+        "contracts/accounts/Simple7702Account.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/interfaces/IERC1271.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/interfaces/IERC1271.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "../core/Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "../core/BaseAccount.sol",
+            "path": "contracts/core/BaseAccount.sol"
+          }
+        ],
+        "contracts/accounts/SimpleAccount.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol"
+          },
+          {
+            "import": "../core/BaseAccount.sol",
+            "path": "contracts/core/BaseAccount.sol"
+          },
+          {
+            "import": "../core/Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "./callback/TokenCallbackHandler.sol",
+            "path": "contracts/accounts/callback/TokenCallbackHandler.sol"
+          }
+        ],
+        "contracts/accounts/SimpleAccountFactory.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Create2.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Create2.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol"
+          },
+          {
+            "import": "../interfaces/ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          },
+          {
+            "import": "./SimpleAccount.sol",
+            "path": "contracts/accounts/SimpleAccount.sol"
+          }
+        ],
+        "contracts/accounts/callback/TokenCallbackHandler.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC721/IERC721Receiver.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol"
+          }
+        ],
+        "contracts/core/BaseAccount.sol": [
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/BasePaymaster.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable2Step.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable2Step.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "../interfaces/IPaymaster.sol",
+            "path": "contracts/interfaces/IPaymaster.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/Eip7702Support.sol": [
+          {
+            "import": "../interfaces/PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "../core/UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/EntryPoint.sol": [
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "../interfaces/IAccountExecute.sol",
+            "path": "contracts/interfaces/IAccountExecute.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../interfaces/IPaymaster.sol",
+            "path": "contracts/interfaces/IPaymaster.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          },
+          {
+            "import": "./StakeManager.sol",
+            "path": "contracts/core/StakeManager.sol"
+          },
+          {
+            "import": "./NonceManager.sol",
+            "path": "contracts/core/NonceManager.sol"
+          },
+          {
+            "import": "./Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "./SenderCreator.sol",
+            "path": "contracts/core/SenderCreator.sol"
+          },
+          {
+            "import": "./Eip7702Support.sol",
+            "path": "contracts/core/Eip7702Support.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/ReentrancyGuardTransient.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/ReentrancyGuardTransient.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/ERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/ERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/EIP712.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/EIP712.sol"
+          }
+        ],
+        "contracts/core/EntryPointSimulations.sol": [
+          {
+            "import": "./EntryPoint.sol",
+            "path": "contracts/core/EntryPoint.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPointSimulations.sol",
+            "path": "contracts/interfaces/IEntryPointSimulations.sol"
+          }
+        ],
+        "contracts/core/Helpers.sol": [],
+        "contracts/core/NonceManager.sol": [
+          {
+            "import": "../interfaces/INonceManager.sol",
+            "path": "contracts/interfaces/INonceManager.sol"
+          }
+        ],
+        "contracts/core/SenderCreator.sol": [
+          {
+            "import": "../interfaces/ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          }
+        ],
+        "contracts/core/StakeManager.sol": [
+          {
+            "import": "../interfaces/IStakeManager.sol",
+            "path": "contracts/interfaces/IStakeManager.sol"
+          }
+        ],
+        "contracts/core/UserOperationLib.sol": [
+          {
+            "import": "../interfaces/PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          }
+        ],
+        "contracts/interfaces/IAccount.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IAccountExecute.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IAggregator.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IEntryPoint.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./IStakeManager.sol",
+            "path": "contracts/interfaces/IStakeManager.sol"
+          },
+          {
+            "import": "./IAggregator.sol",
+            "path": "contracts/interfaces/IAggregator.sol"
+          },
+          {
+            "import": "./INonceManager.sol",
+            "path": "contracts/interfaces/INonceManager.sol"
+          },
+          {
+            "import": "./ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          }
+        ],
+        "contracts/interfaces/IEntryPointSimulations.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          }
+        ],
+        "contracts/interfaces/INonceManager.sol": [],
+        "contracts/interfaces/IPaymaster.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/ISenderCreator.sol": [],
+        "contracts/interfaces/IStakeManager.sol": [],
+        "contracts/interfaces/PackedUserOperation.sol": [],
+        "contracts/legacy/v06/IAccount06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IAggregator06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IEntryPoint06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          },
+          {
+            "import": "./IStakeManager06.sol",
+            "path": "contracts/legacy/v06/IStakeManager06.sol"
+          },
+          {
+            "import": "./IAggregator06.sol",
+            "path": "contracts/legacy/v06/IAggregator06.sol"
+          },
+          {
+            "import": "./INonceManager06.sol",
+            "path": "contracts/legacy/v06/INonceManager06.sol"
+          }
+        ],
+        "contracts/legacy/v06/INonceManager06.sol": [],
+        "contracts/legacy/v06/IPaymaster06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IStakeManager06.sol": [],
+        "contracts/legacy/v06/UserOperation06.sol": [],
+        "contracts/utils/Exec.sol": []
+      },
+      "6dea6d8752f64914dd95d932f673ba0f9ff8e144": {
+        "contracts/bls/BLSAccount.sol": [
+          {
+            "import": "../samples/SimpleAccount.sol",
+            "path": "contracts/samples/SimpleAccount.sol"
+          },
+          {
+            "import": "./IBLSAccount.sol",
+            "path": "contracts/bls/IBLSAccount.sol"
+          }
+        ],
+        "contracts/bls/BLSAccountFactory.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Create2.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Create2.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "./BLSAccount.sol",
+            "path": "contracts/bls/BLSAccount.sol"
+          }
+        ],
+        "contracts/bls/BLSHelper.sol": [],
+        "contracts/bls/BLSSignatureAggregator.sol": [
+          {
+            "import": "../interfaces/IAggregator.sol",
+            "path": "contracts/interfaces/IAggregator.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "./lib/BLSOpen.sol",
+            "path": "contracts/bls/lib/BLSOpen.sol"
+          },
+          {
+            "import": "./IBLSAccount.sol",
+            "path": "contracts/bls/IBLSAccount.sol"
+          },
+          {
+            "import": "./BLSHelper.sol",
+            "path": "contracts/bls/BLSHelper.sol"
+          },
+          {
+            "import": "hardhat/console.sol",
+            "skipped": "not in the repository: hardhat/console.sol"
+          }
+        ],
+        "contracts/bls/IBLSAccount.sol": [
+          {
+            "import": "../interfaces/IAggregatedAccount.sol",
+            "path": "contracts/interfaces/IAggregatedAccount.sol"
+          }
+        ],
+        "contracts/bls/lib/BLSOpen.sol": [
+          {
+            "import": "./hubble-contracts/contracts/libs/BLS.sol",
+            "path": "contracts/bls/lib/hubble-contracts/contracts/libs/BLS.sol"
+          }
+        ],
+        "contracts/bls/lib/hubble-contracts/contracts/libs/BLS.sol": [
+          {
+            "import": "./ModExp.sol",
+            "path": "contracts/bls/lib/hubble-contracts/contracts/libs/ModExp.sol"
+          },
+          {
+            "import": "./BNPairingPrecompileCostEstimator.sol",
+            "path": "contracts/bls/lib/hubble-contracts/contracts/libs/BNPairingPrecompileCostEstimator.sol"
+          }
+        ],
+        "contracts/bls/lib/hubble-contracts/contracts/libs/BNPairingPrecompileCostEstimator.sol": [],
+        "contracts/bls/lib/hubble-contracts/contracts/libs/ModExp.sol": [],
+        "contracts/core/BaseAccount.sol": [
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          }
+        ],
+        "contracts/core/BasePaymaster.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "../interfaces/IPaymaster.sol",
+            "path": "contracts/interfaces/IPaymaster.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          }
+        ],
+        "contracts/core/EntryPoint.sol": [
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "../interfaces/IPaymaster.sol",
+            "path": "contracts/interfaces/IPaymaster.sol"
+          },
+          {
+            "import": "../interfaces/IAggregatedAccount.sol",
+            "path": "contracts/interfaces/IAggregatedAccount.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "./StakeManager.sol",
+            "path": "contracts/core/StakeManager.sol"
+          },
+          {
+            "import": "./SenderCreator.sol",
+            "path": "contracts/core/SenderCreator.sol"
+          }
+        ],
+        "contracts/core/SenderCreator.sol": [],
+        "contracts/core/StakeManager.sol": [
+          {
+            "import": "../interfaces/IStakeManager.sol",
+            "path": "contracts/interfaces/IStakeManager.sol"
+          }
+        ],
+        "contracts/gnosis/EIP4337Fallback.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/handler/DefaultCallbackHandler.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/handler/DefaultCallbackHandler.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/GnosisSafe.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/GnosisSafe.sol"
+          },
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "./EIP4337Manager.sol",
+            "path": "contracts/gnosis/EIP4337Manager.sol"
+          }
+        ],
+        "contracts/gnosis/EIP4337Manager.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/GnosisSafe.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/GnosisSafe.sol"
+          },
+          {
+            "import": "./EIP4337Fallback.sol",
+            "path": "contracts/gnosis/EIP4337Fallback.sol"
+          },
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          }
+        ],
+        "contracts/gnosis/GnosisAccountFactory.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Create2.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Create2.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/proxies/GnosisSafeProxyFactory.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/proxies/GnosisSafeProxyFactory.sol"
+          },
+          {
+            "import": "./EIP4337Manager.sol",
+            "path": "contracts/gnosis/EIP4337Manager.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          }
+        ],
+        "contracts/interfaces/IAccount.sol": [
+          {
+            "import": "./UserOperation.sol",
+            "path": "contracts/interfaces/UserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IAggregatedAccount.sol": [
+          {
+            "import": "./UserOperation.sol",
+            "path": "contracts/interfaces/UserOperation.sol"
+          },
+          {
+            "import": "./IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "./IAggregator.sol",
+            "path": "contracts/interfaces/IAggregator.sol"
+          }
+        ],
+        "contracts/interfaces/IAggregator.sol": [
+          {
+            "import": "./UserOperation.sol",
+            "path": "contracts/interfaces/UserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/ICreate2Deployer.sol": [],
+        "contracts/interfaces/IEntryPoint.sol": [
+          {
+            "import": "./UserOperation.sol",
+            "path": "contracts/interfaces/UserOperation.sol"
+          },
+          {
+            "import": "./IStakeManager.sol",
+            "path": "contracts/interfaces/IStakeManager.sol"
+          },
+          {
+            "import": "./IAggregator.sol",
+            "path": "contracts/interfaces/IAggregator.sol"
+          }
+        ],
+        "contracts/interfaces/IPaymaster.sol": [
+          {
+            "import": "./UserOperation.sol",
+            "path": "contracts/interfaces/UserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IStakeManager.sol": [],
+        "contracts/interfaces/UserOperation.sol": [],
+        "contracts/samples/DepositPaymaster.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "../core/BasePaymaster.sol",
+            "path": "contracts/core/BasePaymaster.sol"
+          },
+          {
+            "import": "./IOracle.sol",
+            "path": "contracts/samples/IOracle.sol"
+          }
+        ],
+        "contracts/samples/IOracle.sol": [],
+        "contracts/samples/SimpleAccount.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol"
+          },
+          {
+            "import": "../core/BaseAccount.sol",
+            "path": "contracts/core/BaseAccount.sol"
+          }
+        ],
+        "contracts/samples/SimpleAccountFactory.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Create2.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Create2.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol"
+          },
+          {
+            "import": "./SimpleAccount.sol",
+            "path": "contracts/samples/SimpleAccount.sol"
+          }
+        ],
+        "contracts/samples/TestAggregatedAccount.sol": [
+          {
+            "import": "../interfaces/IAggregatedAccount.sol",
+            "path": "contracts/interfaces/IAggregatedAccount.sol"
+          },
+          {
+            "import": "../core/BaseAccount.sol",
+            "path": "contracts/core/BaseAccount.sol"
+          },
+          {
+            "import": "./SimpleAccount.sol",
+            "path": "contracts/samples/SimpleAccount.sol"
+          },
+          {
+            "import": "../interfaces/UserOperation.sol",
+            "path": "contracts/interfaces/UserOperation.sol"
+          }
+        ],
+        "contracts/samples/TestAggregatedAccountFactory.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Create2.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Create2.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol"
+          },
+          {
+            "import": "./TestAggregatedAccount.sol",
+            "path": "contracts/samples/TestAggregatedAccount.sol"
+          }
+        ],
+        "contracts/samples/TestSignatureAggregator.sol": [
+          {
+            "import": "../interfaces/IAggregator.sol",
+            "path": "contracts/interfaces/IAggregator.sol"
+          },
+          {
+            "import": "hardhat/console.sol",
+            "skipped": "not in the repository: hardhat/console.sol"
+          },
+          {
+            "import": "./SimpleAccount.sol",
+            "path": "contracts/samples/SimpleAccount.sol"
+          }
+        ],
+        "contracts/samples/TokenPaymaster.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/ERC20.sol"
+          },
+          {
+            "import": "./SimpleAccount.sol",
+            "path": "contracts/samples/SimpleAccount.sol"
+          },
+          {
+            "import": "../core/BasePaymaster.sol",
+            "path": "contracts/core/BasePaymaster.sol"
+          }
+        ],
+        "contracts/samples/VerifyingPaymaster.sol": [
+          {
+            "import": "../core/BasePaymaster.sol",
+            "path": "contracts/core/BasePaymaster.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          }
+        ],
+        "contracts/utils/Exec.sol": []
+      },
+      "86fcd84cf7263fe384d61d078ee747b16e69a496": {
+        "contracts/accounts/Simple7702Account.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/interfaces/IERC1271.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/interfaces/IERC1271.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "../core/Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "../core/BaseAccount.sol",
+            "path": "contracts/core/BaseAccount.sol"
+          }
+        ],
+        "contracts/accounts/SimpleAccount.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol"
+          },
+          {
+            "import": "../core/BaseAccount.sol",
+            "path": "contracts/core/BaseAccount.sol"
+          },
+          {
+            "import": "../core/Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "./callback/TokenCallbackHandler.sol",
+            "path": "contracts/accounts/callback/TokenCallbackHandler.sol"
+          }
+        ],
+        "contracts/accounts/SimpleAccountFactory.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Create2.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Create2.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol"
+          },
+          {
+            "import": "../interfaces/ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          },
+          {
+            "import": "./SimpleAccount.sol",
+            "path": "contracts/accounts/SimpleAccount.sol"
+          }
+        ],
+        "contracts/accounts/callback/TokenCallbackHandler.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC721/IERC721Receiver.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol"
+          }
+        ],
+        "contracts/core/BaseAccount.sol": [
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/BasePaymaster.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable2Step.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable2Step.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "../interfaces/IPaymaster.sol",
+            "path": "contracts/interfaces/IPaymaster.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "./Stakeable.sol",
+            "path": "contracts/core/Stakeable.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/Eip7702Support.sol": [
+          {
+            "import": "../interfaces/PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "../core/UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/EntryPoint.sol": [
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "../interfaces/IAccountExecute.sol",
+            "path": "contracts/interfaces/IAccountExecute.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../interfaces/IPaymaster.sol",
+            "path": "contracts/interfaces/IPaymaster.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          },
+          {
+            "import": "./StakeManager.sol",
+            "path": "contracts/core/StakeManager.sol"
+          },
+          {
+            "import": "./NonceManager.sol",
+            "path": "contracts/core/NonceManager.sol"
+          },
+          {
+            "import": "./Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "./SenderCreator.sol",
+            "path": "contracts/core/SenderCreator.sol"
+          },
+          {
+            "import": "./Eip7702Support.sol",
+            "path": "contracts/core/Eip7702Support.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/ERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/ERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/EIP712.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/EIP712.sol"
+          }
+        ],
+        "contracts/core/EntryPointSimulations.sol": [
+          {
+            "import": "./EntryPoint.sol",
+            "path": "contracts/core/EntryPoint.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPointSimulations.sol",
+            "path": "contracts/interfaces/IEntryPointSimulations.sol"
+          }
+        ],
+        "contracts/core/Helpers.sol": [
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/NonceManager.sol": [
+          {
+            "import": "../interfaces/INonceManager.sol",
+            "path": "contracts/interfaces/INonceManager.sol"
+          }
+        ],
+        "contracts/core/SenderCreator.sol": [
+          {
+            "import": "../interfaces/ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          }
+        ],
+        "contracts/core/StakeManager.sol": [
+          {
+            "import": "../interfaces/IStakeManager.sol",
+            "path": "contracts/interfaces/IStakeManager.sol"
+          }
+        ],
+        "contracts/core/Stakeable.sol": [
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/access/Ownable2Step.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable2Step.sol"
+          }
+        ],
+        "contracts/core/UserOperationLib.sol": [
+          {
+            "import": "../interfaces/PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          }
+        ],
+        "contracts/interfaces/IAccount.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IAccountExecute.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IAggregator.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IEntryPoint.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./IStakeManager.sol",
+            "path": "contracts/interfaces/IStakeManager.sol"
+          },
+          {
+            "import": "./IAggregator.sol",
+            "path": "contracts/interfaces/IAggregator.sol"
+          },
+          {
+            "import": "./INonceManager.sol",
+            "path": "contracts/interfaces/INonceManager.sol"
+          },
+          {
+            "import": "./ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          }
+        ],
+        "contracts/interfaces/IEntryPointSimulations.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          }
+        ],
+        "contracts/interfaces/INonceManager.sol": [],
+        "contracts/interfaces/IPaymaster.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/ISenderCreator.sol": [],
+        "contracts/interfaces/IStakeManager.sol": [],
+        "contracts/interfaces/PackedUserOperation.sol": [],
+        "contracts/legacy/v06/IAccount06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IAggregator06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IEntryPoint06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          },
+          {
+            "import": "./IStakeManager06.sol",
+            "path": "contracts/legacy/v06/IStakeManager06.sol"
+          },
+          {
+            "import": "./IAggregator06.sol",
+            "path": "contracts/legacy/v06/IAggregator06.sol"
+          },
+          {
+            "import": "./INonceManager06.sol",
+            "path": "contracts/legacy/v06/INonceManager06.sol"
+          }
+        ],
+        "contracts/legacy/v06/INonceManager06.sol": [],
+        "contracts/legacy/v06/IPaymaster06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IStakeManager06.sol": [],
+        "contracts/legacy/v06/UserOperation06.sol": [],
+        "contracts/utils/Exec.sol": []
+      },
+      "8832d6e04b9f4f706f612261c6e46b3f1745d61a": {
+        "contracts/BasePaymaster.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "./IPaymaster.sol",
+            "path": "contracts/IPaymaster.sol"
+          },
+          {
+            "import": "./EntryPoint.sol",
+            "path": "contracts/EntryPoint.sol"
+          }
+        ],
+        "contracts/EntryPoint.sol": [
+          {
+            "import": "./StakeManager.sol",
+            "path": "contracts/StakeManager.sol"
+          },
+          {
+            "import": "./UserOperation.sol",
+            "path": "contracts/UserOperation.sol"
+          },
+          {
+            "import": "./IWallet.sol",
+            "path": "contracts/IWallet.sol"
+          },
+          {
+            "import": "./IPaymaster.sol",
+            "path": "contracts/IPaymaster.sol"
+          }
+        ],
+        "contracts/IPaymaster.sol": [
+          {
+            "import": "./UserOperation.sol",
+            "path": "contracts/UserOperation.sol"
+          }
+        ],
+        "contracts/IWallet.sol": [
+          {
+            "import": "./UserOperation.sol",
+            "path": "contracts/UserOperation.sol"
+          }
+        ],
+        "contracts/StakeManager.sol": [
+          {
+            "import": "hardhat/console.sol",
+            "skipped": "not in the repository: hardhat/console.sol"
+          }
+        ],
+        "contracts/UserOperation.sol": [
+          {
+            "import": "hardhat/console.sol",
+            "skipped": "not in the repository: hardhat/console.sol"
+          }
+        ],
+        "contracts/samples/DepositPaymaster.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "../BasePaymaster.sol",
+            "path": "contracts/BasePaymaster.sol"
+          },
+          {
+            "import": "./IOracle.sol",
+            "path": "contracts/samples/IOracle.sol"
+          }
+        ],
+        "contracts/samples/ECDSA.sol": [],
+        "contracts/samples/IOracle.sol": [],
+        "contracts/samples/SimpleWallet.sol": [
+          {
+            "import": "../IWallet.sol",
+            "path": "contracts/IWallet.sol"
+          },
+          {
+            "import": "../EntryPoint.sol",
+            "path": "contracts/EntryPoint.sol"
+          },
+          {
+            "import": "./ECDSA.sol",
+            "path": "contracts/samples/ECDSA.sol"
+          },
+          {
+            "import": "hardhat/console.sol",
+            "skipped": "not in the repository: hardhat/console.sol"
+          }
+        ],
+        "contracts/samples/SimpleWalletForTokens.sol": [
+          {
+            "import": "./SimpleWallet.sol",
+            "path": "contracts/samples/SimpleWallet.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          }
+        ],
+        "contracts/samples/TokenPaymaster.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/ERC20.sol"
+          },
+          {
+            "import": "./SimpleWalletForTokens.sol",
+            "path": "contracts/samples/SimpleWalletForTokens.sol"
+          },
+          {
+            "import": "hardhat/console.sol",
+            "skipped": "not in the repository: hardhat/console.sol"
+          },
+          {
+            "import": "../BasePaymaster.sol",
+            "path": "contracts/BasePaymaster.sol"
+          }
+        ],
+        "contracts/samples/VerifyingPaymaster.sol": [
+          {
+            "import": "../EntryPoint.sol",
+            "path": "contracts/EntryPoint.sol"
+          },
+          {
+            "import": "../BasePaymaster.sol",
+            "path": "contracts/BasePaymaster.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          }
+        ]
+      },
+      "ed8a5c79b50361b2f1742ee9efecd45f494df597": {
+        "contracts/accounts/Simple7702Account.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/interfaces/IERC1271.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/interfaces/IERC1271.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "../core/Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "../core/BaseAccount.sol",
+            "path": "contracts/core/BaseAccount.sol"
+          }
+        ],
+        "contracts/accounts/SimpleAccount.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol"
+          },
+          {
+            "import": "../core/BaseAccount.sol",
+            "path": "contracts/core/BaseAccount.sol"
+          },
+          {
+            "import": "../core/Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "./callback/TokenCallbackHandler.sol",
+            "path": "contracts/accounts/callback/TokenCallbackHandler.sol"
+          }
+        ],
+        "contracts/accounts/SimpleAccountFactory.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Create2.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Create2.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol"
+          },
+          {
+            "import": "../interfaces/ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          },
+          {
+            "import": "./SimpleAccount.sol",
+            "path": "contracts/accounts/SimpleAccount.sol"
+          }
+        ],
+        "contracts/accounts/callback/TokenCallbackHandler.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC721/IERC721Receiver.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol"
+          }
+        ],
+        "contracts/core/BaseAccount.sol": [
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/BasePaymaster.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "../interfaces/IPaymaster.sol",
+            "path": "contracts/interfaces/IPaymaster.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/Eip7702Support.sol": [
+          {
+            "import": "../interfaces/PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "../core/UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/EntryPoint.sol": [
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "../interfaces/IAccountExecute.sol",
+            "path": "contracts/interfaces/IAccountExecute.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../interfaces/IPaymaster.sol",
+            "path": "contracts/interfaces/IPaymaster.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          },
+          {
+            "import": "./Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "./NonceManager.sol",
+            "path": "contracts/core/NonceManager.sol"
+          },
+          {
+            "import": "./SenderCreator.sol",
+            "path": "contracts/core/SenderCreator.sol"
+          },
+          {
+            "import": "./StakeManager.sol",
+            "path": "contracts/core/StakeManager.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          },
+          {
+            "import": "./Eip7702Support.sol",
+            "path": "contracts/core/Eip7702Support.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/ReentrancyGuardTransient.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/ReentrancyGuardTransient.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/ERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/ERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/EIP712.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/EIP712.sol"
+          }
+        ],
+        "contracts/core/EntryPointSimulations.sol": [
+          {
+            "import": "./EntryPoint.sol",
+            "path": "contracts/core/EntryPoint.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPointSimulations.sol",
+            "path": "contracts/interfaces/IEntryPointSimulations.sol"
+          }
+        ],
+        "contracts/core/Helpers.sol": [],
+        "contracts/core/NonceManager.sol": [
+          {
+            "import": "../interfaces/INonceManager.sol",
+            "path": "contracts/interfaces/INonceManager.sol"
+          }
+        ],
+        "contracts/core/SenderCreator.sol": [
+          {
+            "import": "../interfaces/ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          }
+        ],
+        "contracts/core/StakeManager.sol": [
+          {
+            "import": "../interfaces/IStakeManager.sol",
+            "path": "contracts/interfaces/IStakeManager.sol"
+          }
+        ],
+        "contracts/core/UserOperationLib.sol": [
+          {
+            "import": "../interfaces/PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          }
+        ],
+        "contracts/interfaces/IAccount.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IAccountExecute.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IAggregator.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IEntryPoint.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./IStakeManager.sol",
+            "path": "contracts/interfaces/IStakeManager.sol"
+          },
+          {
+            "import": "./IAggregator.sol",
+            "path": "contracts/interfaces/IAggregator.sol"
+          },
+          {
+            "import": "./INonceManager.sol",
+            "path": "contracts/interfaces/INonceManager.sol"
+          },
+          {
+            "import": "./ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          }
+        ],
+        "contracts/interfaces/IEntryPointSimulations.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          }
+        ],
+        "contracts/interfaces/INonceManager.sol": [],
+        "contracts/interfaces/IPaymaster.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/ISenderCreator.sol": [],
+        "contracts/interfaces/IStakeManager.sol": [],
+        "contracts/interfaces/PackedUserOperation.sol": [],
+        "contracts/legacy/v06/IAccount06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IAggregator06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IEntryPoint06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          },
+          {
+            "import": "./IStakeManager06.sol",
+            "path": "contracts/legacy/v06/IStakeManager06.sol"
+          },
+          {
+            "import": "./IAggregator06.sol",
+            "path": "contracts/legacy/v06/IAggregator06.sol"
+          },
+          {
+            "import": "./INonceManager06.sol",
+            "path": "contracts/legacy/v06/INonceManager06.sol"
+          }
+        ],
+        "contracts/legacy/v06/INonceManager06.sol": [],
+        "contracts/legacy/v06/IPaymaster06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IStakeManager06.sol": [],
+        "contracts/legacy/v06/UserOperation06.sol": [],
+        "contracts/utils/Exec.sol": []
+      },
+      "f54584edd4c627e084d04c315dcabda48a6b9ea9": {
+        "contracts/accounts/Simple7702Account.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/interfaces/IERC1271.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/interfaces/IERC1271.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC1155/utils/ERC1155Holder.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC721/utils/ERC721Holder.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "../core/Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "../core/BaseAccount.sol",
+            "path": "contracts/core/BaseAccount.sol"
+          }
+        ],
+        "contracts/accounts/SimpleAccount.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/utils/UUPSUpgradeable.sol"
+          },
+          {
+            "import": "../core/BaseAccount.sol",
+            "path": "contracts/core/BaseAccount.sol"
+          },
+          {
+            "import": "../core/Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "./callback/TokenCallbackHandler.sol",
+            "path": "contracts/accounts/callback/TokenCallbackHandler.sol"
+          }
+        ],
+        "contracts/accounts/SimpleAccountFactory.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Create2.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Create2.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/ERC1967/ERC1967Proxy.sol"
+          },
+          {
+            "import": "../interfaces/ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          },
+          {
+            "import": "./SimpleAccount.sol",
+            "path": "contracts/accounts/SimpleAccount.sol"
+          }
+        ],
+        "contracts/accounts/callback/TokenCallbackHandler.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC721/IERC721Receiver.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC1155/IERC1155Receiver.sol"
+          }
+        ],
+        "contracts/core/BaseAccount.sol": [
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/BasePaymaster.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable2Step.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable2Step.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "../interfaces/IPaymaster.sol",
+            "path": "contracts/interfaces/IPaymaster.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "./Stakeable.sol",
+            "path": "contracts/core/Stakeable.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/Eip7702Support.sol": [
+          {
+            "import": "../interfaces/PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "../core/UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/EntryPoint.sol": [
+          {
+            "import": "../interfaces/IAccount.sol",
+            "path": "contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "../interfaces/IAccountExecute.sol",
+            "path": "contracts/interfaces/IAccountExecute.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../interfaces/IPaymaster.sol",
+            "path": "contracts/interfaces/IPaymaster.sol"
+          },
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          },
+          {
+            "import": "./StakeManager.sol",
+            "path": "contracts/core/StakeManager.sol"
+          },
+          {
+            "import": "./NonceManager.sol",
+            "path": "contracts/core/NonceManager.sol"
+          },
+          {
+            "import": "./Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          },
+          {
+            "import": "./SenderCreator.sol",
+            "path": "contracts/core/SenderCreator.sol"
+          },
+          {
+            "import": "./Eip7702Support.sol",
+            "path": "contracts/core/Eip7702Support.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/ERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/ERC165.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/EIP712.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/EIP712.sol"
+          }
+        ],
+        "contracts/core/EntryPointSimulations.sol": [
+          {
+            "import": "./EntryPoint.sol",
+            "path": "contracts/core/EntryPoint.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPointSimulations.sol",
+            "path": "contracts/interfaces/IEntryPointSimulations.sol"
+          }
+        ],
+        "contracts/core/Helpers.sol": [
+          {
+            "import": "./UserOperationLib.sol",
+            "path": "contracts/core/UserOperationLib.sol"
+          }
+        ],
+        "contracts/core/NonceManager.sol": [
+          {
+            "import": "../interfaces/INonceManager.sol",
+            "path": "contracts/interfaces/INonceManager.sol"
+          }
+        ],
+        "contracts/core/SenderCreator.sol": [
+          {
+            "import": "../interfaces/ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          },
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "../utils/Exec.sol",
+            "path": "contracts/utils/Exec.sol"
+          }
+        ],
+        "contracts/core/StakeManager.sol": [
+          {
+            "import": "../interfaces/IStakeManager.sol",
+            "path": "contracts/interfaces/IStakeManager.sol"
+          }
+        ],
+        "contracts/core/Stakeable.sol": [
+          {
+            "import": "../interfaces/IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/access/Ownable2Step.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable2Step.sol"
+          }
+        ],
+        "contracts/core/UserOperationLib.sol": [
+          {
+            "import": "../interfaces/PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./Helpers.sol",
+            "path": "contracts/core/Helpers.sol"
+          }
+        ],
+        "contracts/interfaces/IAccount.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IAccountExecute.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IAggregator.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/IEntryPoint.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./IStakeManager.sol",
+            "path": "contracts/interfaces/IStakeManager.sol"
+          },
+          {
+            "import": "./IAggregator.sol",
+            "path": "contracts/interfaces/IAggregator.sol"
+          },
+          {
+            "import": "./INonceManager.sol",
+            "path": "contracts/interfaces/INonceManager.sol"
+          },
+          {
+            "import": "./ISenderCreator.sol",
+            "path": "contracts/interfaces/ISenderCreator.sol"
+          }
+        ],
+        "contracts/interfaces/IEntryPointSimulations.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "./IEntryPoint.sol",
+            "path": "contracts/interfaces/IEntryPoint.sol"
+          }
+        ],
+        "contracts/interfaces/INonceManager.sol": [],
+        "contracts/interfaces/IPaymaster.sol": [
+          {
+            "import": "./PackedUserOperation.sol",
+            "path": "contracts/interfaces/PackedUserOperation.sol"
+          }
+        ],
+        "contracts/interfaces/ISenderCreator.sol": [],
+        "contracts/interfaces/IStakeManager.sol": [],
+        "contracts/interfaces/PackedUserOperation.sol": [],
+        "contracts/legacy/v06/IAccount06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IAggregator06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IEntryPoint06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          },
+          {
+            "import": "./IStakeManager06.sol",
+            "path": "contracts/legacy/v06/IStakeManager06.sol"
+          },
+          {
+            "import": "./IAggregator06.sol",
+            "path": "contracts/legacy/v06/IAggregator06.sol"
+          },
+          {
+            "import": "./INonceManager06.sol",
+            "path": "contracts/legacy/v06/INonceManager06.sol"
+          }
+        ],
+        "contracts/legacy/v06/INonceManager06.sol": [],
+        "contracts/legacy/v06/IPaymaster06.sol": [
+          {
+            "import": "./UserOperation06.sol",
+            "path": "contracts/legacy/v06/UserOperation06.sol"
+          }
+        ],
+        "contracts/legacy/v06/IStakeManager06.sol": [],
+        "contracts/legacy/v06/UserOperation06.sol": [],
+        "contracts/utils/Exec.sol": []
+      }
+    }
+  },
+  "trees": {
+    "eth-infinitism/account-abstraction": {
+      "57f9a8d7b352d9e18d217513ad4592d36ee9ce11": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "accountabstraction",
+          "contracts": "@account-abstraction/contracts"
+        }
+      },
+      "6dea6d8752f64914dd95d932f673ba0f9ff8e144": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "accountabstraction",
+          "contracts": "@account-abstraction/contracts"
+        }
+      },
+      "86fcd84cf7263fe384d61d078ee747b16e69a496": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "accountabstraction",
+          "contracts": "@account-abstraction/contracts"
+        }
+      },
+      "8832d6e04b9f4f706f612261c6e46b3f1745d61a": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "accountabstraction"
+        }
+      },
+      "ed8a5c79b50361b2f1742ee9efecd45f494df597": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "accountabstraction",
+          "contracts": "@account-abstraction/contracts"
+        }
+      },
+      "f54584edd4c627e084d04c315dcabda48a6b9ea9": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "accountabstraction",
+          "contracts": "@account-abstraction/contracts"
+        }
+      }
+    }
+  },
+  "dependencies": {}
 }

@@ -22,7 +22,6 @@ import {
     MAX_REPEATED_STORAGE_CHANGES_COMMITMENT_BYTES,
     PACKED_L2_BLOCK_TIMESTAMP_MASK
 } from "../Config.sol";
-
 import {VerifierParams} from "../Storage.sol";
 import {
     IExecutor,
@@ -385,13 +384,13 @@ contract ExecutorFacet is Base, IExecutor {
     ) internal pure returns (uint256) {
         return uint256(
             keccak256(
-                abi.encodePacked(
-                    _prevBatchCommitment,
-                    _currentBatchCommitment,
-                    _verifierParams.recursionNodeLevelVkHash,
-                    _verifierParams.recursionLeafLevelVkHash
-                )
-            )
+            abi.encodePacked(
+            _prevBatchCommitment,
+            _currentBatchCommitment,
+            _verifierParams.recursionNodeLevelVkHash,
+            _verifierParams.recursionLeafLevelVkHash
+        )
+        )
         ) & INPUT_MASK;
     }
 

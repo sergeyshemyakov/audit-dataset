@@ -2,11 +2,9 @@
 pragma solidity ^0.8.15;
 
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
-
 import {Constants} from "@optimism/src/libraries/Constants.sol";
 import {Types} from "@optimism/src/libraries/Types.sol";
 import {ISemver} from "@optimism/src/universal/ISemver.sol";
-
 import {ISP1Verifier} from "@sp1-contracts/src/ISP1Verifier.sol";
 
 /// @custom:proxied
@@ -344,9 +342,7 @@ contract OPSuccinctL2OutputOracle is Initializable, ISemver {
 
         l2Outputs.push(
             Types.OutputProposal({
-                outputRoot: _outputRoot,
-                timestamp: uint128(block.timestamp),
-                l2BlockNumber: uint128(_l2BlockNumber)
+                outputRoot: _outputRoot, timestamp: uint128(block.timestamp), l2BlockNumber: uint128(_l2BlockNumber)
             })
         );
     }

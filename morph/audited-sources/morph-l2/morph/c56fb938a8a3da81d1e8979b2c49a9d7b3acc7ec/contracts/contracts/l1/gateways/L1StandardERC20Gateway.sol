@@ -3,8 +3,9 @@
 pragma solidity =0.8.24;
 
 import {ClonesUpgradeable} from "@openzeppelin/contracts-upgradeable/proxy/ClonesUpgradeable.sol";
-import {IERC20MetadataUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
+import {
+    IERC20MetadataUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
 
 import {IL2ERC20Gateway} from "../../l2/gateways/IL2ERC20Gateway.sol";
 import {IL1CrossDomainMessenger} from "../IL1CrossDomainMessenger.sol";
@@ -20,11 +21,9 @@ import {L1ERC20Gateway} from "./L1ERC20Gateway.sol";
 /// token will be transfer to the recipient directly. Any ERC20 that requires non-standard functionality
 /// should use a separate gateway.
 contract L1StandardERC20Gateway is L1ERC20Gateway {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The address of MorphStandardERC20 implementation in L2.
     address public l2TokenImplementation;
@@ -38,11 +37,10 @@ contract L1StandardERC20Gateway is L1ERC20Gateway {
     /// pass deploy data on first call to the token.
     mapping(address => address) private tokenMapping;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -70,11 +68,9 @@ contract L1StandardERC20Gateway is L1ERC20Gateway {
         l2TokenFactory = _l2TokenFactory;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function getL2ERC20Address(address _l1Token) public view override returns (address) {
@@ -85,11 +81,9 @@ contract L1StandardERC20Gateway is L1ERC20Gateway {
         return ClonesUpgradeable.predictDeterministicAddress(l2TokenImplementation, _salt, l2TokenFactory);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L1ERC20Gateway
     function _beforeFinalizeWithdrawERC20(address _l1Token, address _l2Token, address, address, uint256, bytes calldata)

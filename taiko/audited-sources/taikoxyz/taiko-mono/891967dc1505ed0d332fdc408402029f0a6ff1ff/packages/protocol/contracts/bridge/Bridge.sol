@@ -257,7 +257,7 @@ contract Bridge is EssentialContract, IBridge {
             reason_ = StatusReason.INVOCATION_PROHIBITED;
         } else {
             uint256 gasLimit = msg.sender == _message.destOwner
-                ? gasleft() // ignore _message.gasLimit
+                ? gasleft()  // ignore _message.gasLimit
                 : _invocationGasLimit(_message, true);
 
             if (_invokeMessageCall(_message, msgHash, gasLimit)) {
@@ -362,10 +362,8 @@ contract Bridge is EssentialContract, IBridge {
         if (_message.srcChainId != block.chainid) {
             return false;
         }
-        return ISignalService(resolve(LibStrings.B_SIGNAL_SERVICE, false)).isSignalSent({
-            _app: address(this),
-            _signal: hashMessage(_message)
-        });
+        return ISignalService(resolve(LibStrings.B_SIGNAL_SERVICE, false))
+            .isSignalSent({_app: address(this), _signal: hashMessage(_message)});
     }
 
     /// @notice Checks if a msgHash has failed on its destination chain.
@@ -552,9 +550,10 @@ contract Bridge is EssentialContract, IBridge {
         private
         returns (uint32 numCacheOps_)
     {
-        try ISignalService(_signalService).proveSignalReceived(
-            _chainId, resolve(_chainId, LibStrings.B_BRIDGE, false), _signal, _proof
-        ) returns (uint256 numCacheOps) {
+        try ISignalService(_signalService)
+            .proveSignalReceived(_chainId, resolve(_chainId, LibStrings.B_BRIDGE, false), _signal, _proof) returns (
+            uint256 numCacheOps
+        ) {
             numCacheOps_ = uint32(numCacheOps);
         } catch {
             revert B_SIGNAL_NOT_RECEIVED();
@@ -573,9 +572,8 @@ contract Bridge is EssentialContract, IBridge {
         view
         returns (bool)
     {
-        try ISignalService(_signalService).verifySignalReceived(
-            _chainId, resolve(_chainId, LibStrings.B_BRIDGE, false), _signal, _proof
-        ) {
+        try ISignalService(_signalService)
+            .verifySignalReceived(_chainId, resolve(_chainId, LibStrings.B_BRIDGE, false), _signal, _proof) {
             return true;
         } catch {
             return false;

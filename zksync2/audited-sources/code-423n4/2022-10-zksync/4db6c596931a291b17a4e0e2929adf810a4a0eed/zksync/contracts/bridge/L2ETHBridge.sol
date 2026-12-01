@@ -44,7 +44,9 @@ contract L2ETHBridge is IL2Bridge {
         address _l1Token,
         uint256 _amount,
         bytes calldata // _data
-    ) external {
+    )
+        external
+    {
         // Only L1 bridge counterpart can initiate and finalize the deposit
         require(msg.sender == l1Bridge, "ni");
         require(_l1Token == CONVENTIONAL_ETH_ADDRESS);

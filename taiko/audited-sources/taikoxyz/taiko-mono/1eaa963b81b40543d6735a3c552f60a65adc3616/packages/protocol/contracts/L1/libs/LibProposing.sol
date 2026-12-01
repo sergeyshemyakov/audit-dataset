@@ -9,7 +9,6 @@ pragma solidity ^0.8.20;
 import "../../4844/IBlobHashReader.sol";
 import "../../common/AddressResolver.sol";
 import "../../libs/LibAddress.sol";
-
 import "../TaikoData.sol";
 import "../hooks/IHook.sol";
 import "../tiers/ITierProvider.sol";

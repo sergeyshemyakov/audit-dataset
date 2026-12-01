@@ -3,9 +3,9 @@ pragma solidity 0.8.28;
 
 import {IBridgehub} from "../bridgehub/IBridgehub.sol";
 import {NotAZKChain, TimeNotReached} from "../common/L1ContractErrors.sol";
-import {AccessControlEnumerablePerChainAddressUpgradeable} from
-    "./AccessControlEnumerablePerChainAddressUpgradeable.sol";
-
+import {
+    AccessControlEnumerablePerChainAddressUpgradeable
+} from "./AccessControlEnumerablePerChainAddressUpgradeable.sol";
 import {IValidatorTimelock} from "./IValidatorTimelock.sol";
 import {IZKChain} from "./chain-interfaces/IZKChain.sol";
 import {LibMap} from "./libraries/LibMap.sol";
@@ -91,11 +91,7 @@ contract ValidatorTimelock is
     }
 
     /// @inheritdoc IValidatorTimelock
-    function getCommittedBatchTimestamp(address _chainAddress, uint256 _l2BatchNumber)
-        external
-        view
-        returns (uint256)
-    {
+    function getCommittedBatchTimestamp(address _chainAddress, uint256 _l2BatchNumber) external view returns (uint256) {
         return committedBatchTimestamp[_chainAddress].get(_l2BatchNumber);
     }
 
@@ -191,7 +187,10 @@ contract ValidatorTimelock is
         address _chainAddress,
         uint256, // _l2BlockNumber (unused in this specific implementation)
         bytes calldata // _l2Block (unused in this specific implementation)
-    ) public onlyRole(_chainAddress, PRECOMMITTER_ROLE) {
+    )
+        public
+        onlyRole(_chainAddress, PRECOMMITTER_ROLE)
+    {
         _propagateToZKChain(_chainAddress);
     }
 
@@ -214,7 +213,10 @@ contract ValidatorTimelock is
     }
 
     /// @inheritdoc IValidatorTimelock
-    function revertBatchesSharedBridge(address _chainAddress, uint256 /*_newLastBatch*/ )
+    function revertBatchesSharedBridge(
+        address _chainAddress,
+        uint256 /*_newLastBatch*/
+    )
         external
         onlyRole(_chainAddress, REVERTER_ROLE)
     {
@@ -227,7 +229,10 @@ contract ValidatorTimelock is
         uint256, // _processBatchFrom (unused in this specific implementation)
         uint256, // _processBatchTo (unused in this specific implementation)
         bytes calldata // _proofData (unused in this specific implementation)
-    ) external onlyRole(_chainAddress, PROVER_ROLE) {
+    )
+        external
+        onlyRole(_chainAddress, PROVER_ROLE)
+    {
         _propagateToZKChain(_chainAddress);
     }
 

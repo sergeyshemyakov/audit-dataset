@@ -3,12 +3,13 @@ pragma solidity ^0.8.28;
 
 /* solhint-disable reason-string */
 
-import "@openzeppelin/contracts/access/Ownable2Step.sol";
-import "@openzeppelin/contracts/utils/introspection/IERC165.sol";
-import "../interfaces/IPaymaster.sol";
 import "../interfaces/IEntryPoint.sol";
+import "../interfaces/IPaymaster.sol";
 import "./Stakeable.sol";
 import "./UserOperationLib.sol";
+import "@openzeppelin/contracts/access/Ownable2Step.sol";
+import "@openzeppelin/contracts/utils/introspection/IERC165.sol";
+
 /**
  * Helper class for creating a paymaster.
  * provides helper methods for staking.
@@ -21,7 +22,7 @@ abstract contract BasePaymaster is IPaymaster, Stakeable {
     uint256 internal constant PAYMASTER_POSTOP_GAS_OFFSET = UserOperationLib.PAYMASTER_POSTOP_GAS_OFFSET;
     uint256 internal constant PAYMASTER_DATA_OFFSET = UserOperationLib.PAYMASTER_DATA_OFFSET;
 
-    error NotFromEntryPoint(address msgSender, address entity,address entryPoint);
+    error NotFromEntryPoint(address msgSender, address entity, address entryPoint);
     error ERC165Error(address entryPoint, bytes4 interfaceId);
     error MustOverride();
 
@@ -45,11 +46,11 @@ abstract contract BasePaymaster is IPaymaster, Stakeable {
     }
 
     /// @inheritdoc IPaymaster
-    function validatePaymasterUserOp(
-        PackedUserOperation calldata userOp,
-        bytes32 userOpHash,
-        uint256 maxCost
-    ) external override returns (bytes memory context, uint256 validationData) {
+    function validatePaymasterUserOp(PackedUserOperation calldata userOp, bytes32 userOpHash, uint256 maxCost)
+        external
+        override
+        returns (bytes memory context, uint256 validationData)
+    {
         _requireFromEntryPoint();
         return _validatePaymasterUserOp(userOp, userOpHash, maxCost);
     }
@@ -60,19 +61,16 @@ abstract contract BasePaymaster is IPaymaster, Stakeable {
      * @param userOpHash - The hash of the user operation.
      * @param maxCost    - The maximum cost of the user operation.
      */
-    function _validatePaymasterUserOp(
-        PackedUserOperation calldata userOp,
-        bytes32 userOpHash,
-        uint256 maxCost
-    ) internal virtual returns (bytes memory context, uint256 validationData);
+    function _validatePaymasterUserOp(PackedUserOperation calldata userOp, bytes32 userOpHash, uint256 maxCost)
+        internal
+        virtual
+        returns (bytes memory context, uint256 validationData);
 
     /// @inheritdoc IPaymaster
-    function postOp(
-        PostOpMode mode,
-        bytes calldata context,
-        uint256 actualGasCost,
-        uint256 actualUserOpFeePerGas
-    ) external override {
+    function postOp(PostOpMode mode, bytes calldata context, uint256 actualGasCost, uint256 actualUserOpFeePerGas)
+        external
+        override
+    {
         _requireFromEntryPoint();
         _postOp(mode, context, actualGasCost, actualUserOpFeePerGas);
     }
@@ -92,12 +90,10 @@ abstract contract BasePaymaster is IPaymaster, Stakeable {
      *                        and maxPriorityFee (and basefee)
      *                        It is not the same as tx.gasprice, which is what the bundler pays.
      */
-    function _postOp(
-        PostOpMode mode,
-        bytes calldata context,
-        uint256 actualGasCost,
-        uint256 actualUserOpFeePerGas
-    ) internal virtual {
+    function _postOp(PostOpMode mode, bytes calldata context, uint256 actualGasCost, uint256 actualUserOpFeePerGas)
+        internal
+        virtual
+    {
         (mode, context, actualGasCost, actualUserOpFeePerGas); // unused params
         // subclass must override this method if validatePaymasterUserOp returns a context
         revert MustOverride();
@@ -115,17 +111,14 @@ abstract contract BasePaymaster is IPaymaster, Stakeable {
      * @param withdrawAddress - Target to send to.
      * @param amount          - Amount to withdraw.
      */
-    function withdrawTo(
-        address payable withdrawAddress,
-        uint256 amount
-    ) public onlyOwner {
+    function withdrawTo(address payable withdrawAddress, uint256 amount) public onlyOwner {
         entryPoint().withdrawTo(withdrawAddress, amount);
     }
 
     /**
      * Return current paymaster's deposit on the entryPoint.
      */
-    function getDeposit() public virtual view returns (uint256) {
+    function getDeposit() public view virtual returns (uint256) {
         return _entryPoint.balanceOf(address(this));
     }
 
@@ -133,12 +126,8 @@ abstract contract BasePaymaster is IPaymaster, Stakeable {
      * Validate the call is made from a valid entrypoint
      */
     function _requireFromEntryPoint() internal virtual {
-        require(msg.sender == address(entryPoint()),
-            NotFromEntryPoint(
-                msg.sender,
-                address(this),
-                address(entryPoint())
-            )
+        require(
+            msg.sender == address(entryPoint()), NotFromEntryPoint(msg.sender, address(this), address(entryPoint()))
         );
     }
 }

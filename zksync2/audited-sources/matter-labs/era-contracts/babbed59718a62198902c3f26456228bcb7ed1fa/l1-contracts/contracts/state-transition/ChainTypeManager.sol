@@ -28,7 +28,6 @@ import {IDiamondInit} from "./chain-interfaces/IDiamondInit.sol";
 import {IExecutor} from "./chain-interfaces/IExecutor.sol";
 import {IZKChain} from "./chain-interfaces/IZKChain.sol";
 import {Diamond} from "./libraries/Diamond.sol";
-
 import {Ownable2StepUpgradeable} from "@openzeppelin/contracts-upgradeable-v4/access/Ownable2StepUpgradeable.sol";
 
 import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
@@ -484,9 +483,10 @@ contract ChainTypeManager is IChainTypeManager, ReentrancyGuard, Ownable2StepUpg
             }
         }
         // genesis upgrade, deploys some contracts, sets chainId
-        IAdmin(zkChainAddress).genesisUpgrade(
-            l1GenesisUpgrade, address(IBridgehub(BRIDGE_HUB).l1CtmDeployer()), _forceDeploymentData, _factoryDeps
-        );
+        IAdmin(zkChainAddress)
+            .genesisUpgrade(
+                l1GenesisUpgrade, address(IBridgehub(BRIDGE_HUB).l1CtmDeployer()), _forceDeploymentData, _factoryDeps
+            );
     }
 
     /// @param _chainId the chainId of the chain
@@ -541,10 +541,7 @@ contract ChainTypeManager is IChainTypeManager, ReentrancyGuard, Ownable2StepUpg
             revert OutdatedProtocolVersion(protocolVersion, _protocolVersion);
         }
         chainAddress = _deployNewChain({
-            _chainId: _chainId,
-            _baseTokenAssetId: _baseTokenAssetId,
-            _admin: _admin,
-            _diamondCut: _diamondCut
+            _chainId: _chainId, _baseTokenAssetId: _baseTokenAssetId, _admin: _admin, _diamondCut: _diamondCut
         });
     }
 
@@ -554,11 +551,15 @@ contract ChainTypeManager is IChainTypeManager, ReentrancyGuard, Ownable2StepUpg
     /// param _depositSender the address of that sent the deposit
     /// param _ctmData the data of the migration
     function forwardedBridgeRecoverFailedTransfer(
-        uint256, /* _chainId */
-        bytes32, /* _assetInfo */
-        address, /* _depositSender */
+        uint256,
+        /* _chainId */
+        bytes32,
+        /* _assetInfo */
+        address,
+        /* _depositSender */
         bytes calldata /* _ctmData */
-    ) external {
+    )
+        external {
         // Function is empty due to the fact that when calling `forwardedBridgeBurn` there are no
         // state updates that occur.
     }

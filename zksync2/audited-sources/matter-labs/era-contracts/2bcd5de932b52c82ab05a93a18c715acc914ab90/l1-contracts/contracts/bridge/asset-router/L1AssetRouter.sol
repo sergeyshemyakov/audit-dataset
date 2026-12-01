@@ -21,7 +21,6 @@ import {IAssetHandler} from "../interfaces/IAssetHandler.sol";
 import {IL1AssetHandler} from "../interfaces/IL1AssetHandler.sol";
 import {IL1ERC20Bridge} from "../interfaces/IL1ERC20Bridge.sol";
 import {FinalizeL1DepositParams, IL1Nullifier} from "../interfaces/IL1Nullifier.sol";
-
 import {IL2SharedBridgeLegacyFunctions} from "../interfaces/IL2SharedBridgeLegacyFunctions.sol";
 import {INativeTokenVault} from "../ntv/INativeTokenVault.sol";
 
@@ -42,7 +41,9 @@ import {DataEncoding} from "../../common/libraries/DataEncoding.sol";
 import {AddressAliasHelper} from "../../vendor/AddressAliasHelper.sol";
 
 import {
-    IBridgehub, L2TransactionRequestDirect, L2TransactionRequestTwoBridgesInner
+    IBridgehub,
+    L2TransactionRequestDirect,
+    L2TransactionRequestTwoBridgesInner
 } from "../../bridgehub/IBridgehub.sol";
 
 import {IL1AssetDeploymentTracker} from "../interfaces/IL1AssetDeploymentTracker.sol";
@@ -188,9 +189,8 @@ contract L1AssetRouter is AssetRouterBase, IL1AssetRouter, ReentrancyGuard {
         bytes32 _assetId,
         address _assetHandlerAddressOnCounterpart
     ) internal view returns (L2TransactionRequestTwoBridgesInner memory request) {
-        IL1AssetDeploymentTracker(assetDeploymentTracker[_assetId]).bridgeCheckCounterpartAddress(
-            _chainId, _assetId, _originalCaller, _assetHandlerAddressOnCounterpart
-        );
+        IL1AssetDeploymentTracker(assetDeploymentTracker[_assetId])
+            .bridgeCheckCounterpartAddress(_chainId, _assetId, _originalCaller, _assetHandlerAddressOnCounterpart);
 
         bytes memory l2Calldata = abi.encodeCall(
             IL2AssetRouter.setAssetHandlerAddress, (block.chainid, _assetId, _assetHandlerAddressOnCounterpart)
@@ -339,9 +339,8 @@ contract L1AssetRouter is AssetRouterBase, IL1AssetRouter, ReentrancyGuard {
         bytes32 _assetId,
         bytes calldata _assetData
     ) external override onlyNullifier nonReentrant whenNotPaused {
-        IL1AssetHandler(assetHandlerAddress[_assetId]).bridgeRecoverFailedTransfer(
-            _chainId, _assetId, _depositSender, _assetData
-        );
+        IL1AssetHandler(assetHandlerAddress[_assetId])
+            .bridgeRecoverFailedTransfer(_chainId, _assetId, _depositSender, _assetData);
 
         emit ClaimedFailedDepositAssetRouter(_chainId, _assetId, _assetData);
     }

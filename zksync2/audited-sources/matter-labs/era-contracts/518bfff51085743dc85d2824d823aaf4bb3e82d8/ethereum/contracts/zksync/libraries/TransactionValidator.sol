@@ -20,8 +20,9 @@ library TransactionValidator {
         bytes memory _encoded,
         uint256 _priorityTxMaxGasLimit
     ) internal pure {
-        uint256 l2GasForTxBody =
-            getTransactionBodyGasLimit(_transaction.gasLimit, _transaction.gasPerPubdataByteLimit, _encoded.length);
+        uint256 l2GasForTxBody = getTransactionBodyGasLimit(
+            _transaction.gasLimit, _transaction.gasPerPubdataByteLimit, _encoded.length
+        );
 
         // Ensuring that the transaction is provable
         require(l2GasForTxBody <= _priorityTxMaxGasLimit, "ui");

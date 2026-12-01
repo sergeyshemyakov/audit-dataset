@@ -4,15 +4,12 @@ pragma solidity 0.8.28;
 
 import {IL1SharedBridgeLegacy} from "../bridge/interfaces/IL1SharedBridgeLegacy.sol";
 import {IBridgehub} from "../bridgehub/IBridgehub.sol";
-
 import {ETH_TOKEN_ADDRESS} from "../common/Config.sol";
 import {IChainTypeManager} from "../state-transition/IChainTypeManager.sol";
 import {PubdataPricingMode} from "../state-transition/chain-deps/ZKChainStorage.sol";
-
 import {IGetters} from "../state-transition/chain-interfaces/IGetters.sol";
 import {Ownable2StepUpgradeable} from "@openzeppelin/contracts-upgradeable-v4/access/Ownable2StepUpgradeable.sol";
 import {IERC20} from "@openzeppelin/contracts-v4/token/ERC20/IERC20.sol";
-
 import {SafeERC20} from "@openzeppelin/contracts-v4/token/ERC20/utils/SafeERC20.sol";
 
 /// @title ChainRegistrar Contract

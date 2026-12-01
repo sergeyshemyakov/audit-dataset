@@ -3,7 +3,6 @@ pragma solidity ^0.8.0;
 pragma abicoder v2;
 
 // OpenZeppelin v4
-
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -21,7 +20,6 @@ import {
 } from "./Globals.sol";
 
 import {Commitments} from "./Commitments.sol";
-
 import {PoseidonT6} from "./Poseidon.sol";
 import {TokenWhitelist} from "./TokenWhitelist.sol";
 import {Verifier} from "./Verifier.sol";
@@ -34,6 +32,7 @@ import {Verifier} from "./Verifier.sol";
  * This contract is written to be run behind a ERC1967-like proxy. Upon deployment of proxy the _data parameter should
  * call the initializeRailgunLogic function.
  */
+
 contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWhitelist, Verifier {
     using SafeERC20 for IERC20;
 
@@ -77,6 +76,7 @@ contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWh
      * @param _transferFee - Flat fee that applies to all transactions
      * @param _owner - governance contract
      */
+
     function initializeRailgunLogic(
         VerifyingKey calldata _vKeySmall,
         VerifyingKey calldata _vKeyLarge,
@@ -107,6 +107,7 @@ contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWh
      * it won't transfer tokens already in the treasury
      * @param _treasury - Address of new treasury contract
      */
+
     function changeTreasury(address payable _treasury) public onlyOwner {
         // Do nothing if the new treasury address is same as the old
         if (treasury != _treasury) {
@@ -124,6 +125,7 @@ contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWh
      * @param _withdrawFee - Withdraw fee
      * @param _transferFee - Flat fee that applies to all transactions
      */
+
     function changeFee(uint256 _depositFee, uint256 _withdrawFee, uint256 _transferFee) public onlyOwner {
         if (_depositFee != depositFee || _withdrawFee != withdrawFee || _transferFee != transferFee) {
             // Change fee
@@ -254,7 +256,9 @@ contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWh
 
             //add commitments to the struct
             for (
-                uint256 commitmientsIter = 0; commitmientsIter < transaction._commitmentsOut.length; commitmientsIter++
+                uint256 commitmientsIter = 0;
+                commitmientsIter < transaction._commitmentsOut.length;
+                commitmientsIter++
             ) {
                 // Throw if commitment hash is invalid
                 require(
@@ -295,6 +299,7 @@ contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWh
      * can't be known in advance (eg. AMM trade where transaction ordering could cause token amounts to change)
      * @param _transactions - list of commitments to generate
      */
+
     function generateDeposit(GeneratedCommitment[] calldata _transactions) external payable {
         // Skip fee transfer if no fee is required
         if (transferFee > 0) {

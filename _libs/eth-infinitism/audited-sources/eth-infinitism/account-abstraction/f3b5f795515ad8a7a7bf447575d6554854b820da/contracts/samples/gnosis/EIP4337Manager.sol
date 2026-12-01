@@ -106,7 +106,9 @@ contract EIP4337Manager is IAccount, GnosisSafeStorage, Executor {
      */
     function setup4337Modules(
         EIP4337Manager manager //the manager (this contract)
-    ) external {
+    )
+        external
+    {
         GnosisSafe safe = GnosisSafe(payable(address(this)));
         require(!safe.isModuleEnabled(manager.entryPoint()), "setup4337Modules: entrypoint already enabled");
         require(!safe.isModuleEnabled(manager.eip4337Fallback()), "setup4337Modules: eip4337Fallback already enabled");
@@ -164,12 +166,12 @@ contract EIP4337Manager is IAccount, GnosisSafeStorage, Executor {
             }
         }
     }
+
     /**
      * enumerate modules, and find the currently active EIP4337 manager (and previous module)
      * @return prev prev module, needed by replaceEIP4337Manager
      * @return manager the current active EIP4337Manager
      */
-
     function getCurrentEIP4337Manager(GnosisSafe safe) public view returns (address prev, address manager) {
         prev = address(SENTINEL_MODULES);
         (address[] memory modules,) = safe.getModulesPaginated(SENTINEL_MODULES, 100);
@@ -177,8 +179,9 @@ contract EIP4337Manager is IAccount, GnosisSafeStorage, Executor {
             address module = modules[i];
             try EIP4337Fallback(module).eip4337manager() returns (address _manager) {
                 return (prev, _manager);
-            } // solhint-disable-next-line no-empty-blocks
-            catch {}
+            }
+                // solhint-disable-next-line no-empty-blocks
+                catch {}
             prev = module;
         }
         return (address(0), address(0));

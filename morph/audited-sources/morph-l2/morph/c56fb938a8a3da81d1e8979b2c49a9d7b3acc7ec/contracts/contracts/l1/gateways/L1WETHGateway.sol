@@ -18,11 +18,9 @@ import {L1ERC20Gateway} from "./L1ERC20Gateway.sol";
 /// On finalizing withdraw, the Ether will be transferred from `L1CrossDomainMessenger`, then
 /// wrapped as WETH and finally transfer to recipient.
 contract L1WETHGateway is L1ERC20Gateway {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of L2 WETH address.
     address public immutable L2_WETH;
@@ -31,11 +29,10 @@ contract L1WETHGateway is L1ERC20Gateway {
     // solhint-disable-next-line var-name-mixedcase
     address public immutable L1_WETH;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(address _l1WETH, address _l2WETH) {
         _disableInitializers();
 
@@ -56,22 +53,18 @@ contract L1WETHGateway is L1ERC20Gateway {
         require(_msgSender() == L1_WETH, "only WETH");
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function getL2ERC20Address(address) public view override returns (address) {
         return L2_WETH;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L1ERC20Gateway
     function _beforeFinalizeWithdrawERC20(

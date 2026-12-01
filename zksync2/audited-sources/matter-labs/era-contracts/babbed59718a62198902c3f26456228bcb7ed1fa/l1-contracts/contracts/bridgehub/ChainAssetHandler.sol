@@ -13,7 +13,6 @@ import {IZKChain} from "../state-transition/chain-interfaces/IZKChain.sol";
 import {BridgehubBurnCTMAssetData, BridgehubMintCTMAssetData, IBridgehub} from "./IBridgehub.sol";
 
 import {L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS} from "../common/Config.sol";
-
 import {ChainIdNotRegistered, MigrationPaused} from "../common/L1ContractErrors.sol";
 import {IMessageRoot} from "./IMessageRoot.sol";
 import {
@@ -144,13 +143,14 @@ contract ChainAssetHandler is
             ctmMintData =
                 IChainTypeManager(ctm).forwardedBridgeBurn(bridgehubBurnData.chainId, bridgehubBurnData.ctmData);
         }
-        bytes memory chainMintData = IZKChain(zkChain).forwardedBridgeBurn(
-            _settlementChainId == L1_CHAIN_ID
-                ? L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS
-                : BRIDGEHUB.getZKChain(_settlementChainId),
-            _originalCaller,
-            bridgehubBurnData.chainData
-        );
+        bytes memory chainMintData = IZKChain(zkChain)
+            .forwardedBridgeBurn(
+                _settlementChainId == L1_CHAIN_ID
+                    ? L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS
+                    : BRIDGEHUB.getZKChain(_settlementChainId),
+                _originalCaller,
+                bridgehubBurnData.chainData
+            );
         BridgehubMintCTMAssetData memory bridgeMintStruct = BridgehubMintCTMAssetData({
             chainId: bridgehubBurnData.chainId,
             baseTokenAssetId: BRIDGEHUB.baseTokenAssetId(bridgehubBurnData.chainId),
@@ -170,7 +170,14 @@ contract ChainAssetHandler is
         uint256, // originChainId
         bytes32 _assetId,
         bytes calldata _bridgehubMintData
-    ) external payable override requireZeroValue(msg.value) onlyAssetRouter whenMigrationsNotPaused {
+    )
+        external
+        payable
+        override
+        requireZeroValue(msg.value)
+        onlyAssetRouter
+        whenMigrationsNotPaused
+    {
         BridgehubMintCTMAssetData memory bridgehubMintData = abi.decode(_bridgehubMintData, (BridgehubMintCTMAssetData));
 
         (address zkChain, address ctm) =
@@ -210,19 +217,21 @@ contract ChainAssetHandler is
 
         (address zkChain, address ctm) = BRIDGEHUB.forwardedBridgeRecoverFailedTransfer(bridgehubBurnData.chainId);
 
-        IChainTypeManager(ctm).forwardedBridgeRecoverFailedTransfer({
-            _chainId: bridgehubBurnData.chainId,
-            _assetInfo: _assetId,
-            _depositSender: _depositSender,
-            _ctmData: bridgehubBurnData.ctmData
-        });
+        IChainTypeManager(ctm)
+            .forwardedBridgeRecoverFailedTransfer({
+                _chainId: bridgehubBurnData.chainId,
+                _assetInfo: _assetId,
+                _depositSender: _depositSender,
+                _ctmData: bridgehubBurnData.ctmData
+            });
 
-        IZKChain(zkChain).forwardedBridgeRecoverFailedTransfer({
-            _chainId: bridgehubBurnData.chainId,
-            _assetInfo: _assetId,
-            _originalCaller: _depositSender,
-            _chainData: bridgehubBurnData.chainData
-        });
+        IZKChain(zkChain)
+            .forwardedBridgeRecoverFailedTransfer({
+                _chainId: bridgehubBurnData.chainId,
+                _assetInfo: _assetId,
+                _originalCaller: _depositSender,
+                _chainData: bridgehubBurnData.chainData
+            });
     }
 
     /*//////////////////////////////////////////////////////////////

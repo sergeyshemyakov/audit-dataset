@@ -317,11 +317,7 @@ contract L1Messenger is IL1Messenger, SystemContractBase {
         bytes32 l2DAValidatorOutputhash = bytes32(0);
         if (_l2DAValidator != address(0)) {
             bytes memory returnData = EfficientCall.call({
-                _gas: gasleft(),
-                _address: _l2DAValidator,
-                _value: 0,
-                _data: _operatorInput,
-                _isSystem: false
+                _gas: gasleft(), _address: _l2DAValidator, _value: 0, _data: _operatorInput, _isSystem: false
             });
 
             l2DAValidatorOutputhash = abi.decode(returnData, (bytes32));

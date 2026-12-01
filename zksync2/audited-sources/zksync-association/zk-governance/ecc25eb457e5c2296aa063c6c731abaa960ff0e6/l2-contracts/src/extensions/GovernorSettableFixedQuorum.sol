@@ -2,7 +2,6 @@
 pragma solidity 0.8.24;
 
 import {Governor} from "@openzeppelin/contracts/governance/Governor.sol";
-
 import {Checkpoints} from "@openzeppelin/contracts/utils/Checkpoints.sol";
 import {SafeCast} from "@openzeppelin/contracts/utils/math/SafeCast.sol";
 

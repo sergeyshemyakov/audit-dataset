@@ -5,7 +5,6 @@ import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/Own
 import {EnumerableSetUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol";
 
 import {Predeploys} from "../../libraries/constants/Predeploys.sol";
-
 import {IMorphToken} from "../system/IMorphToken.sol";
 import {IDistribute} from "./IDistribute.sol";
 import {IL2Staking} from "./IL2Staking.sol";
@@ -14,11 +13,9 @@ import {IRecord} from "./IRecord.sol";
 contract Distribute is IDistribute, OwnableUpgradeable {
     using EnumerableSetUpgradeable for EnumerableSetUpgradeable.AddressSet;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice MorphToken contract address
     address public immutable MORPH_TOKEN_CONTRACT;
@@ -29,11 +26,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
     /// @notice record contract address
     address public immutable RECORD_CONTRACT;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice total minted epoch
     uint256 private mintedEpochCount;
@@ -47,11 +42,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
     /// @notice delegator's unclaimed reward
     mapping(address delegator => Unclaimed) private unclaimed;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /// @notice Ensures that the caller message from l2 staking contract.
     modifier onlyL2StakingContract() {
@@ -66,11 +59,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice constructor
     constructor() {
@@ -79,22 +70,18 @@ contract Distribute is IDistribute, OwnableUpgradeable {
         RECORD_CONTRACT = Predeploys.RECORD;
     }
 
-    /**
-     *
+    /***************
      * Initializer *
-     *
-     */
+     ***************/
 
     /// @notice initializer
     function initialize() public initializer {
         __Ownable_init();
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @dev notify delegation
     /// @param delegatee         delegatee address
@@ -254,11 +241,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
         emit CommissionClaimed(delegatee, end, commission);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice query unclaimed morph reward on a delegatee
     /// @param delegatee     delegatee address
@@ -281,11 +266,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @notice transfer morph token
     function _transfer(address _to, uint256 _amount) internal {
@@ -302,9 +285,8 @@ contract Distribute is IDistribute, OwnableUpgradeable {
 
         for (uint256 i = unclaimed[delegator].unclaimedStart[delegatee]; i <= endEpochIndex; i++) {
             // compute delegator epoch reward
-            reward += (
-                distributions[delegatee][i].delegatorRewardAmount * distributions[delegatee][i].amounts[delegator]
-            ) / distributions[delegatee][i].delegationAmount;
+            reward += (distributions[delegatee][i].delegatorRewardAmount
+                    * distributions[delegatee][i].amounts[delegator]) / distributions[delegatee][i].delegationAmount;
 
             // if claimed end epoch is reached, next distribution has been updated when undelegate
             if (!unclaimed[delegator].undelegated[delegatee] || unclaimed[delegator].unclaimedEnd[delegatee] != i) {

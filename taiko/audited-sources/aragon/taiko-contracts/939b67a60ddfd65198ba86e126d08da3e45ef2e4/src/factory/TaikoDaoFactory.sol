@@ -2,18 +2,15 @@
 pragma solidity ^0.8.17;
 
 import {EmergencyMultisig} from "../EmergencyMultisig.sol";
-
 import {EncryptionRegistry} from "../EncryptionRegistry.sol";
 import {Multisig} from "../Multisig.sol";
 import {OptimisticTokenVotingPlugin} from "../OptimisticTokenVotingPlugin.sol";
 import {SignerList, UPDATE_SIGNER_LIST_SETTINGS_PERMISSION_ID} from "../SignerList.sol";
-
 import {createProxyAndCall} from "../helpers/proxy.sol";
 import {EmergencyMultisigPluginSetup} from "../setup/EmergencyMultisigPluginSetup.sol";
 import {MultisigPluginSetup} from "../setup/MultisigPluginSetup.sol";
 import {OptimisticTokenVotingPluginSetup} from "../setup/OptimisticTokenVotingPluginSetup.sol";
 import {DAO} from "@aragon/osx/core/dao/DAO.sol";
-
 import {PermissionLib} from "@aragon/osx/core/permission/PermissionLib.sol";
 import {DAOFactory} from "@aragon/osx/framework/dao/DAOFactory.sol";
 import {PluginRepo} from "@aragon/osx/framework/plugin/repo/PluginRepo.sol";
@@ -21,7 +18,6 @@ import {PluginRepoFactory} from "@aragon/osx/framework/plugin/repo/PluginRepoFac
 import {IPluginSetup} from "@aragon/osx/framework/plugin/setup/IPluginSetup.sol";
 import {PluginSetupProcessor} from "@aragon/osx/framework/plugin/setup/PluginSetupProcessor.sol";
 import {PluginSetupRef, hashHelpers} from "@aragon/osx/framework/plugin/setup/PluginSetupProcessorHelpers.sol";
-
 import {GovernanceERC20} from "@aragon/osx/token/ERC20/governance/GovernanceERC20.sol";
 import {IVotesUpgradeable} from "@openzeppelin/contracts-upgradeable/governance/utils/IVotesUpgradeable.sol";
 
@@ -126,16 +122,20 @@ contract TaikoDaoFactory {
         (deployment.multisigPlugin, deployment.multisigPluginRepo, preparedMultisigSetupData) =
             prepareMultisig(dao, deployment.signerList);
 
-        (deployment.emergencyMultisigPlugin, deployment.emergencyMultisigPluginRepo, preparedEmergencyMultisigSetupData)
-        = prepareEmergencyMultisig(dao, deployment.signerList);
+        (
+            deployment.emergencyMultisigPlugin,
+            deployment.emergencyMultisigPluginRepo,
+            preparedEmergencyMultisigSetupData
+        ) = prepareEmergencyMultisig(dao, deployment.signerList);
 
         (
             deployment.optimisticTokenVotingPlugin,
             deployment.optimisticTokenVotingPluginRepo,
             preparedOptimisticSetupData
-        ) = prepareOptimisticTokenVoting(
-            dao, address(deployment.multisigPlugin), address(deployment.emergencyMultisigPlugin)
-        );
+        ) =
+            prepareOptimisticTokenVoting(
+                dao, address(deployment.multisigPlugin), address(deployment.emergencyMultisigPlugin)
+            );
 
         // APPLY THE INSTALLATIONS
         grantApplyInstallationPermissions(dao);
@@ -166,8 +166,7 @@ contract TaikoDaoFactory {
         address daoBase = DAOFactory(settings.osxDaoFactory).daoBase();
 
         dao = DAO(
-            payable(
-                createProxyAndCall(
+            payable(createProxyAndCall(
                     address(daoBase),
                     abi.encodeCall(
                         DAO.initialize,
@@ -178,8 +177,7 @@ contract TaikoDaoFactory {
                             "" // DAO URI
                         )
                     )
-                )
-            )
+                ))
         );
 
         // Grant DAO all the needed permissions on itself
@@ -223,30 +221,31 @@ contract TaikoDaoFactory {
         returns (Multisig, PluginRepo, IPluginSetup.PreparedSetupData memory)
     {
         // Publish repo
-        PluginRepo pluginRepo = PluginRepoFactory(settings.pluginRepoFactory).createPluginRepoWithFirstVersion(
-            settings.stdMultisigEnsDomain, address(settings.multisigPluginSetup), address(dao), " ", " "
-        );
+        PluginRepo pluginRepo = PluginRepoFactory(settings.pluginRepoFactory)
+            .createPluginRepoWithFirstVersion(
+                settings.stdMultisigEnsDomain, address(settings.multisigPluginSetup), address(dao), " ", " "
+            );
         dao.grant(address(pluginRepo), address(dao), pluginRepo.MAINTAINER_PERMISSION_ID());
         // UPGRADE_REPO_PERMISSION_ID can be granted eventually
 
-        bytes memory settingsData = settings.multisigPluginSetup.encodeInstallationParameters(
-            Multisig.MultisigSettings(
-                true, // onlyListed
-                settings.minStdApprovals,
-                settings.minStdProposalDuration, // destination minDuration
-                signerList,
-                settings.multisigExpirationPeriod
-            )
-        );
+        bytes memory settingsData = settings.multisigPluginSetup
+            .encodeInstallationParameters(
+                Multisig.MultisigSettings(
+                    true, // onlyListed
+                    settings.minStdApprovals,
+                    settings.minStdProposalDuration, // destination minDuration
+                    signerList,
+                    settings.multisigExpirationPeriod
+                )
+            );
 
-        (address plugin, IPluginSetup.PreparedSetupData memory preparedSetupData) = settings
-            .pluginSetupProcessor
+        (address plugin, IPluginSetup.PreparedSetupData memory preparedSetupData) = settings.pluginSetupProcessor
             .prepareInstallation(
-            address(dao),
-            PluginSetupProcessor.PrepareInstallationParams(
-                PluginSetupRef(PluginRepo.Tag(1, 1), PluginRepo(pluginRepo)), settingsData
-            )
-        );
+                address(dao),
+                PluginSetupProcessor.PrepareInstallationParams(
+                    PluginSetupRef(PluginRepo.Tag(1, 1), PluginRepo(pluginRepo)), settingsData
+                )
+            );
 
         return (Multisig(plugin), pluginRepo, preparedSetupData);
     }
@@ -256,29 +255,34 @@ contract TaikoDaoFactory {
         returns (EmergencyMultisig, PluginRepo, IPluginSetup.PreparedSetupData memory)
     {
         // Publish repo
-        PluginRepo pluginRepo = PluginRepoFactory(settings.pluginRepoFactory).createPluginRepoWithFirstVersion(
-            settings.emergencyMultisigEnsDomain, address(settings.emergencyMultisigPluginSetup), address(dao), " ", " "
-        );
+        PluginRepo pluginRepo = PluginRepoFactory(settings.pluginRepoFactory)
+            .createPluginRepoWithFirstVersion(
+                settings.emergencyMultisigEnsDomain,
+                address(settings.emergencyMultisigPluginSetup),
+                address(dao),
+                " ",
+                " "
+            );
         dao.grant(address(pluginRepo), address(dao), pluginRepo.MAINTAINER_PERMISSION_ID());
         // UPGRADE_REPO_PERMISSION_ID can be granted eventually
 
-        bytes memory settingsData = settings.emergencyMultisigPluginSetup.encodeInstallationParameters(
-            EmergencyMultisig.MultisigSettings(
-                true, // onlyListed
-                settings.minEmergencyApprovals, // minAppovals
-                signerList,
-                settings.multisigExpirationPeriod
-            )
-        );
+        bytes memory settingsData = settings.emergencyMultisigPluginSetup
+            .encodeInstallationParameters(
+                EmergencyMultisig.MultisigSettings(
+                    true, // onlyListed
+                    settings.minEmergencyApprovals, // minAppovals
+                    signerList,
+                    settings.multisigExpirationPeriod
+                )
+            );
 
-        (address plugin, IPluginSetup.PreparedSetupData memory preparedSetupData) = settings
-            .pluginSetupProcessor
+        (address plugin, IPluginSetup.PreparedSetupData memory preparedSetupData) = settings.pluginSetupProcessor
             .prepareInstallation(
-            address(dao),
-            PluginSetupProcessor.PrepareInstallationParams(
-                PluginSetupRef(PluginRepo.Tag(1, 1), PluginRepo(pluginRepo)), settingsData
-            )
-        );
+                address(dao),
+                PluginSetupProcessor.PrepareInstallationParams(
+                    PluginSetupRef(PluginRepo.Tag(1, 1), PluginRepo(pluginRepo)), settingsData
+                )
+            );
 
         return (EmergencyMultisig(plugin), pluginRepo, preparedSetupData);
     }
@@ -288,56 +292,57 @@ contract TaikoDaoFactory {
         returns (OptimisticTokenVotingPlugin, PluginRepo, IPluginSetup.PreparedSetupData memory)
     {
         // Publish repo
-        PluginRepo pluginRepo = PluginRepoFactory(settings.pluginRepoFactory).createPluginRepoWithFirstVersion(
-            settings.optimisticTokenVotingEnsDomain,
-            address(settings.optimisticTokenVotingPluginSetup),
-            address(dao),
-            " ",
-            " "
-        );
+        PluginRepo pluginRepo = PluginRepoFactory(settings.pluginRepoFactory)
+            .createPluginRepoWithFirstVersion(
+                settings.optimisticTokenVotingEnsDomain,
+                address(settings.optimisticTokenVotingPluginSetup),
+                address(dao),
+                " ",
+                " "
+            );
         dao.grant(address(pluginRepo), address(dao), pluginRepo.MAINTAINER_PERMISSION_ID());
         // UPGRADE_REPO_PERMISSION_ID can be granted eventually
 
         // Plugin settings
         bytes memory settingsData;
         {
-            OptimisticTokenVotingPlugin.OptimisticGovernanceSettings memory votingSettings = OptimisticTokenVotingPlugin
-                .OptimisticGovernanceSettings(
-                settings.minVetoRatio,
-                0, // minDuration (the condition contract will enforce it)
-                settings.timelockPeriod,
-                settings.l2InactivityPeriod,
-                settings.l2AggregationGracePeriod,
-                settings.skipL2
-            );
+            OptimisticTokenVotingPlugin.OptimisticGovernanceSettings memory votingSettings =
+                OptimisticTokenVotingPlugin.OptimisticGovernanceSettings(
+                    settings.minVetoRatio,
+                    0, // minDuration (the condition contract will enforce it)
+                    settings.timelockPeriod,
+                    settings.l2InactivityPeriod,
+                    settings.l2AggregationGracePeriod,
+                    settings.skipL2
+                );
 
             OptimisticTokenVotingPluginSetup.TokenSettings memory existingTokenSettings =
                 OptimisticTokenVotingPluginSetup.TokenSettings(address(settings.tokenAddress), "Taiko", "TKO");
             GovernanceERC20.MintSettings memory unusedMintSettings =
                 GovernanceERC20.MintSettings(new address[](0), new uint256[](0));
 
-            settingsData = settings.optimisticTokenVotingPluginSetup.encodeInstallationParams(
-                OptimisticTokenVotingPluginSetup.InstallationParameters(
-                    votingSettings,
-                    existingTokenSettings,
-                    unusedMintSettings,
-                    settings.taikoL1ContractAddress,
-                    settings.taikoBridgeAddress,
-                    settings.minStdProposalDuration,
-                    stdProposer,
-                    emergencyProposer
-                )
-            );
+            settingsData = settings.optimisticTokenVotingPluginSetup
+                .encodeInstallationParams(
+                    OptimisticTokenVotingPluginSetup.InstallationParameters(
+                        votingSettings,
+                        existingTokenSettings,
+                        unusedMintSettings,
+                        settings.taikoL1ContractAddress,
+                        settings.taikoBridgeAddress,
+                        settings.minStdProposalDuration,
+                        stdProposer,
+                        emergencyProposer
+                    )
+                );
         }
 
-        (address plugin, IPluginSetup.PreparedSetupData memory preparedSetupData) = settings
-            .pluginSetupProcessor
+        (address plugin, IPluginSetup.PreparedSetupData memory preparedSetupData) = settings.pluginSetupProcessor
             .prepareInstallation(
-            address(dao),
-            PluginSetupProcessor.PrepareInstallationParams(
-                PluginSetupRef(PluginRepo.Tag(1, 1), PluginRepo(pluginRepo)), settingsData
-            )
-        );
+                address(dao),
+                PluginSetupProcessor.PrepareInstallationParams(
+                    PluginSetupRef(PluginRepo.Tag(1, 1), PluginRepo(pluginRepo)), settingsData
+                )
+            );
 
         return (OptimisticTokenVotingPlugin(plugin), pluginRepo, preparedSetupData);
     }
@@ -356,15 +361,16 @@ contract TaikoDaoFactory {
         PluginRepo pluginRepo,
         IPluginSetup.PreparedSetupData memory preparedSetupData
     ) internal {
-        settings.pluginSetupProcessor.applyInstallation(
-            address(dao),
-            PluginSetupProcessor.ApplyInstallationParams(
-                PluginSetupRef(PluginRepo.Tag(1, 1), pluginRepo),
-                plugin,
-                preparedSetupData.permissions,
-                hashHelpers(preparedSetupData.helpers)
-            )
-        );
+        settings.pluginSetupProcessor
+            .applyInstallation(
+                address(dao),
+                PluginSetupProcessor.ApplyInstallationParams(
+                    PluginSetupRef(PluginRepo.Tag(1, 1), pluginRepo),
+                    plugin,
+                    preparedSetupData.permissions,
+                    hashHelpers(preparedSetupData.helpers)
+                )
+            );
     }
 
     function grantApplyInstallationPermissions(DAO dao) internal {

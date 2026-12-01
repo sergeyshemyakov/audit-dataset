@@ -12,7 +12,6 @@ import {
     PRIORITY_EXPIRATION,
     REQUIRED_L2_GAS_PRICE_PER_PUBDATA
 } from "../../../common/Config.sol";
-
 import {
     AlreadyPermanentRollup,
     BaseTokenPreV31TotalSupplyAlreadySet,
@@ -36,7 +35,6 @@ import {
     TooMuchGas,
     Unauthorized
 } from "../../../common/L1ContractErrors.sol";
-
 import {AllowedBytecodeTypes, IL2ContractDeployer} from "../../../common/interfaces/IL2ContractDeployer.sol";
 import {
     L2_BASE_TOKEN_SYSTEM_CONTRACT_ADDR,
@@ -56,7 +54,6 @@ import {
 } from "../../L1StateTransitionErrors.sol";
 import {IAdmin} from "../../chain-interfaces/IAdmin.sol";
 import {IMailbox} from "../../chain-interfaces/IMailbox.sol";
-
 import {RollupDAManager} from "../../data-availability/RollupDAManager.sol";
 import {Diamond} from "../../libraries/Diamond.sol";
 import {PriorityTree} from "../../libraries/PriorityTree.sol";
@@ -330,10 +327,7 @@ contract AdminFacet is ZKChainBase, IAdmin {
     }
 
     /// @inheritdoc IAdmin
-    function setDAValidatorPair(address _l1DAValidator, L2DACommitmentScheme _l2DACommitmentScheme)
-        external
-        onlyAdmin
-    {
+    function setDAValidatorPair(address _l1DAValidator, L2DACommitmentScheme _l2DACommitmentScheme) external onlyAdmin {
         if (_l1DAValidator == address(0)) {
             revert L1DAValidatorAddressIsZero();
         }
@@ -447,10 +441,11 @@ contract AdminFacet is ZKChainBase, IAdmin {
 
     /// @inheritdoc IAdmin
     function allowEvmEmulation() external onlyAdmin onlyL1 notPriorityMode onlyEra returns (bytes32 canonicalTxHash) {
-        canonicalTxHash = IMailbox(address(this)).requestL2ServiceTransaction(
-            L2_DEPLOYER_SYSTEM_CONTRACT_ADDR,
-            abi.encodeCall(IL2ContractDeployer.setAllowedBytecodeTypesToDeploy, AllowedBytecodeTypes.EraVmAndEVM)
-        );
+        canonicalTxHash = IMailbox(address(this))
+            .requestL2ServiceTransaction(
+                L2_DEPLOYER_SYSTEM_CONTRACT_ADDR,
+                abi.encodeCall(IL2ContractDeployer.setAllowedBytecodeTypesToDeploy, AllowedBytecodeTypes.EraVmAndEVM)
+            );
         emit EnableEvmEmulator();
     }
 
@@ -471,10 +466,11 @@ contract AdminFacet is ZKChainBase, IAdmin {
         // Service transactions cannot fail, so this is safe to set eagerly.
         s.baseTokenHasTotalSupply = true;
 
-        canonicalTxHash = IMailbox(address(this)).requestL2ServiceTransaction(
-            L2_BASE_TOKEN_SYSTEM_CONTRACT_ADDR,
-            abi.encodeCall(IL2BaseTokenZKOS.setZKsyncOSPreV31TotalSupply, (_totalSupply))
-        );
+        canonicalTxHash = IMailbox(address(this))
+            .requestL2ServiceTransaction(
+                L2_BASE_TOKEN_SYSTEM_CONTRACT_ADDR,
+                abi.encodeCall(IL2BaseTokenZKOS.setZKsyncOSPreV31TotalSupply, (_totalSupply))
+            );
         emit ZKsyncOSPreV31TotalSupplySet(_totalSupply);
     }
 

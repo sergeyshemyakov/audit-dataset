@@ -6,12 +6,10 @@ import {EnclaveIdStruct} from "./lib/EnclaveIdStruct.sol";
 import {PEMCertChainLib} from "./lib/PEMCertChainLib.sol";
 import {V3Parser} from "./lib/QuoteV3Auth/V3Parser.sol";
 import {V3Struct} from "./lib/QuoteV3Auth/V3Struct.sol";
-
 import {TCBInfoStruct} from "./lib/TCBInfoStruct.sol";
 import {IPEMCertChainLib} from "./lib/interfaces/IPEMCertChainLib.sol";
 
 // Internal Libraries
-
 import {BytesUtils} from "./utils/BytesUtils.sol";
 import {Base64} from "solady/src/utils/Base64.sol";
 import {LibString} from "solady/src/utils/LibString.sol";
@@ -89,10 +87,7 @@ contract AutomataDcapV3Attestation is IAttestation {
         }
     }
 
-    function configureTcbInfoJson(string calldata fmspc, TCBInfoStruct.TCBInfo calldata tcbInfoInput)
-        public
-        onlyOwner
-    {
+    function configureTcbInfoJson(string calldata fmspc, TCBInfoStruct.TCBInfo calldata tcbInfoInput) public onlyOwner {
         // 2.2M gas
         tcbInfo[fmspc] = tcbInfoInput;
     }

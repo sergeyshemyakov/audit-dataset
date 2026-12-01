@@ -5,7 +5,6 @@ pragma solidity 0.8.24;
 import {SafeCast} from "@openzeppelin/contracts-v4/utils/math/SafeCast.sol";
 
 import {IBridgehub} from "../../../bridgehub/IBridgehub.sol";
-
 import {SemVer} from "../../../common/libraries/SemVer.sol";
 import {UncheckedMath} from "../../../common/libraries/UncheckedMath.sol";
 import {VerifierParams} from "../../../state-transition/chain-interfaces/IVerifier.sol";

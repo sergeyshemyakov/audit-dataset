@@ -11,7 +11,6 @@ import {IL2ERC721Gateway} from "../L2/gateways/IL2ERC721Gateway.sol";
 import {L2ERC721Gateway} from "../L2/gateways/L2ERC721Gateway.sol";
 import {ICrossDomainMessenger} from "../libraries/ICrossDomainMessenger.sol";
 import {AddressAliasHelper} from "../libraries/common/AddressAliasHelper.sol";
-
 import {L1GatewayBaseTest} from "./base/L1GatewayBase.t.sol";
 
 contract L1ERC721GatewayTest is L1GatewayBaseTest, ERC721TokenReceiver {

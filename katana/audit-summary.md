@@ -9,7 +9,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: ChainSecurity
 - Date: 2025-05-08
 - Description: ChainSecurity code assessment of the Vault Bridge Token contracts (VaultBridgeToken, MigrationManager, CustomToken, NativeConverter, WETH variants and transfer-fee helpers) that extend the Unified Bridge with ERC-4626 yield vault deposits. Three versions were reviewed; the LxLy bridge, yield vaults, deployment scripts, tests and configuration were out of scope.
-- Imports of fully audited files: not audited
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/agglayer/vault-bridge"><code>agglayer/vault-bridge</code></a>
 
@@ -25,7 +25,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Cantina
 - Date: 2025-11-04
 - Description: Cantina Managed review of the katana-governance repository, Aragon&#x27;s Katana-specific vKAT governance extensions (AvKATVault, Swapper, VKatMetadata, Factory and the auto-compound and default strategies). Fixes were verified in pull requests #20, #21 and #25.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/aragon/katana-governance"><code>aragon/katana-governance</code></a>
 
@@ -42,7 +42,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Hexens
 - Date: 2026-02-02
 - Description: Hexens full review of the new KAT Vault and the upgradeable LayerZero OFT and OFT adapter contracts used to bridge the KAT token between Katana and BSC. All issues were reported fixed and validated at the listed fix commits.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/katana-network/kat-vault-lz"><code>katana-network/kat-vault-lz</code></a>
 
@@ -65,7 +65,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Report: [2025_03-certora-kat-token-audit-and-formal-verification.md](<reports/2025_03-certora-kat-token-audit-and-formal-verification.md>)
 - Auditor: Certora
 - Description: Certora manual review and formal verification of the KAT token contracts (KatToken, MerkleMinter, PowUtil), the Katana network&#x27;s native ERC-20 with Merkle-based initial minting and capped inflation. An appendix covers a late-stage review of pull request #5, which removed MerkleMinter and reworked KatToken roles and locking.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/katana-network/kat-token"><code>katana-network/kat-token</code></a>
 
@@ -81,7 +81,8 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Report: [2025_04-sigmaprime-vault-bridge-yield-exposed-token-security-assessment.md](<reports/2025_04-sigmaprime-vault-bridge-yield-exposed-token-security-assessment.md>)
 - Auditor: Sigma Prime
 - Description: Sigma Prime time-boxed review of all Solidity files of the Yield Exposed Token repository (the predecessor of Vault Bridge), covering yeTokens on layer X, custom tokens and native converters on layer Y and cross-chain migration through the LxLy bridge. Third-party libraries and dependencies were excluded.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
+- Third-party dependencies: the report says they were not reviewed
 
 ### Repository: <a href="https://github.com/agglayer/vault-bridge"><code>agglayer/vault-bridge</code></a>
 
@@ -95,7 +96,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Report: [2025_05-certora-vault-bridge-manual-audit.md](<reports/2025_05-certora-vault-bridge-manual-audit.md>)
 - Auditor: Certora
 - Description: Certora manual code review of the Vault Bridge v0.5.0 contracts: VaultBridgeToken and MigrationManager on Layer X, CustomToken and NativeConverter on Layer Y, WETH variants, interfaces and token templates. The review covered an initial and an updated commit, followed by a fix review of the final commit.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/agglayer/vault-bridge"><code>agglayer/vault-bridge</code></a>
 
@@ -110,7 +111,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Report: [2025_06-certora-vault-bridge-formal-verification.md](<reports/2025_06-certora-vault-bridge-formal-verification.md>)
 - Auditor: Certora
 - Description: Certora formal verification of the Vault Bridge v0.5.0 contracts, proving solvency, valid-state, integrity and risk-assessment properties for GenericVaultBridgeToken, GenericNativeConverter and MigrationManager. Two informational rounding issues were found and their fixes reviewed.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/agglayer/vault-bridge"><code>agglayer/vault-bridge</code></a>
 
@@ -124,7 +125,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Report: [2025_10-certora-vault-bridge-v1-audit.md](<reports/2025_10-certora-vault-bridge-v1-audit.md>)
 - Auditor: Certora
 - Description: Certora manual review of Vault Bridge V1 (pull request #36), which restructures the protocol into primary-chain contracts (VaultBridgeToken, MigrationManager) and secondary-chain custom tokens and native converters for Agglayer, Polygon and Wormhole transports. Fixes were reviewed at a final commit.
-- Imports of fully audited files: not audited
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/agglayer/vault-bridge"><code>agglayer/vault-bridge</code></a>
 
@@ -138,7 +139,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Report: [2025_11-certora-vault-bridge-v1.1-audit.md](<reports/2025_11-certora-vault-bridge-v1.1-audit.md>)
 - Auditor: Certora
 - Description: Certora manual re-audit of the full Vault Bridge V1.1 scope with a focus on the new LayerZero OFT adapter integration on primary and secondary chains. Fixes were reviewed at a final commit.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/agglayer/vault-bridge"><code>agglayer/vault-bridge</code></a>
 
@@ -152,7 +153,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Report: [2026_02-bailsec-katana-sushistaker-audit.md](<reports/2026_02-bailsec-katana-sushistaker-audit.md>)
 - Auditor: Bailsec
 - Description: Bailsec manual review of the SushiStaker contract, which stakes SushiSwap V3 NonfungiblePositionManager LP positions and redirects their fees to a fee collector while KAT rewards are computed offchain via Merkl. The offchain reward accounting was out of scope.
-- Imports of fully audited files: audited, except the not_audited paths
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/katana-network/sushi-v3-lp-staking-offchainAccounting"><code>katana-network/sushi-v3-lp-staking-offchainAccounting</code></a>
 

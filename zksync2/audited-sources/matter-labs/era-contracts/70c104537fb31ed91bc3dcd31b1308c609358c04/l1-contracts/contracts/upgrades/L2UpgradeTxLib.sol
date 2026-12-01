@@ -6,13 +6,11 @@ import {IERC20Metadata} from "@openzeppelin/contracts-v4/token/ERC20/extensions/
 
 import {IL1AssetRouter} from "../bridge/asset-router/IL1AssetRouter.sol";
 import {INativeTokenVaultBase} from "../bridge/ntv/INativeTokenVaultBase.sol";
-
 import {ETH_TOKEN_ADDRESS} from "../common/Config.sol";
 import {UnexpectedUpgradeSelector} from "../common/L1ContractErrors.sol";
 import {TokenBridgingData, TokenMetadata} from "../common/Messaging.sol";
 import {IBridgehubBase} from "../core/bridgehub/IBridgehubBase.sol";
 import {ZKChainSpecificForceDeploymentsData} from "../state-transition/l2-deps/IL2GenesisUpgrade.sol";
-
 import {Bytes} from "../vendor/Bytes.sol";
 import {IL2V31Upgrade} from "./IL2V31Upgrade.sol";
 import {UnexpectedZKsyncOSFlag} from "./ZkSyncUpgradeErrors.sol";
@@ -97,7 +95,9 @@ library L2UpgradeTxLib {
                 l2LegacySharedBridge: address(0),
                 predeployedL2WethAddress: address(0),
                 baseTokenL1Address: originToken,
-                baseTokenMetadata: TokenMetadata({name: baseTokenName, symbol: baseTokenSymbol, decimals: baseTokenDecimals}),
+                baseTokenMetadata: TokenMetadata({
+                    name: baseTokenName, symbol: baseTokenSymbol, decimals: baseTokenDecimals
+                }),
                 baseTokenBridgingData: TokenBridgingData({
                     assetId: baseTokenAssetId,
                     originChainId: nativeTokenVault.originChainId(baseTokenAssetId),

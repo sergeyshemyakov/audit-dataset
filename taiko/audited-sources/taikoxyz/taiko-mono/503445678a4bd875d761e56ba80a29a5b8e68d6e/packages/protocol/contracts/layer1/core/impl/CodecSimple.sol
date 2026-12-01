@@ -46,11 +46,7 @@ contract CodecSimple is ICodec {
     }
 
     /// @inheritdoc ICodec
-    function decodeProvedEvent(bytes calldata _data)
-        external
-        pure
-        returns (IInbox.ProvedEventPayload memory payload_)
-    {
+    function decodeProvedEvent(bytes calldata _data) external pure returns (IInbox.ProvedEventPayload memory payload_) {
         return abi.decode(_data, (IInbox.ProvedEventPayload));
     }
 

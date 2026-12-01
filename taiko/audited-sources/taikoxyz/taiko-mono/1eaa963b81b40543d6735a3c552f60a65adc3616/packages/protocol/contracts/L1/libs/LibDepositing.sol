@@ -44,9 +44,9 @@ library LibDepositing {
         // range of msg.value is checked by next line.
         state.ethDeposits[slot] = _encodeEthDeposit(_recipient, msg.value);
 
-        emit EthDeposited(
-            TaikoData.EthDeposit({recipient: _recipient, amount: uint96(msg.value), id: state.slotA.numEthDeposits})
-        );
+        emit EthDeposited(TaikoData.EthDeposit({
+                recipient: _recipient, amount: uint96(msg.value), id: state.slotA.numEthDeposits
+            }));
 
         // Unchecked is safe:
         // - uint64 can store up to ~1.8 * 1e19, which can represent 584K years
@@ -118,7 +118,8 @@ library LibDepositing {
         // in LibVerifying)
         unchecked {
             return amount >= config.ethDepositMinAmount && amount <= config.ethDepositMaxAmount
-                && state.slotA.numEthDeposits - state.slotA.nextEthDepositToProcess < config.ethDepositRingBufferSize - 1;
+                && state.slotA.numEthDeposits - state.slotA.nextEthDepositToProcess
+                    < config.ethDepositRingBufferSize - 1;
         }
     }
 

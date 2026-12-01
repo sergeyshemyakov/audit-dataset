@@ -7,7 +7,5 @@ import {VaultBridgeToken} from "../VaultBridgeToken.sol";
 // @todo Document.
 interface IVaultBridgeTokenInitializer {
     // @todo Document.
-    function initialize(VaultBridgeToken.InitializationParameters calldata initParams)
-        external
-        returns (bool success);
+    function initialize(VaultBridgeToken.InitializationParameters calldata initParams) external returns (bool success);
 }

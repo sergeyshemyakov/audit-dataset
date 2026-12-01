@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "railgun",
   "reports": [
     {
@@ -328,7 +328,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "hacken-railgun-contracts-2021-11",
@@ -710,7 +711,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zokyo-railgun-contracts-2021-11",
@@ -987,7 +989,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zokyo-railgun-logic-commitments-2021-11",
@@ -1081,7 +1084,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zokyo-railgun-logic-2022-04",
@@ -1208,7 +1212,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zokyo-rail-token-2022-04",
@@ -1224,7 +1229,8 @@
           "url": "https://etherscan.io/address/0xe76c6c83af64e4c60245d8c7de953df673a7a33d#code"
         }
       ],
-      "scopes": []
+      "scopes": [],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "hashcloak-railgun-v2-circuits-governance-2022-08",
@@ -1305,7 +1311,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zokyo-railgun-voting-2022-09",
@@ -1342,7 +1349,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zokyo-railgun-smart-wallet-2022-12",
@@ -1406,10 +1414,26 @@
                   "status": "audited_with_no_major_findings"
                 }
               ]
+            },
+            "contracts/logic/Verifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4385ec73bf7d0da283123e8a3ac3900216cfc3f0",
+                    "timestamp": "2022-11-12T23:05:11Z",
+                    "url": "https://github.com/Railgun-Privacy/contract/blob/4385ec73bf7d0da283123e8a3ac3900216cfc3f0/contracts/logic/Verifier.sol"
+                  },
+                  "status": "not_audited"
+                }
+              ]
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zokyo-railgun-arbitrum-governance-2023-02",
@@ -1461,7 +1485,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     }
   ]
 }

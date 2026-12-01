@@ -71,11 +71,7 @@ contract L1UsdcBridge is UsdcBridge, ISemver {
         address _owner
     ) public initializer {
         __UsdcBridge_init({
-            _messenger: _messenger,
-            _otherBridge: _otherBridge,
-            _l1Usdc: _l1Usdc,
-            _l2Usdc: _l2Usdc,
-            _owner: _owner
+            _messenger: _messenger, _otherBridge: _otherBridge, _l1Usdc: _l1Usdc, _l2Usdc: _l2Usdc, _owner: _owner
         });
     }
 

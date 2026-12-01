@@ -9,8 +9,9 @@ import {WRAPPED_BASE_TOKEN_IMPL_ADDRESS} from "./Constants.sol";
 import {L2GatewayUpgradeHelper} from "./L2GatewayUpgradeHelper.sol";
 import {IL2SharedBridgeLegacy} from "./interfaces/IL2SharedBridgeLegacy.sol";
 import {UpgradeableBeacon} from "@openzeppelin/contracts-v4/proxy/beacon/UpgradeableBeacon.sol";
-import {ITransparentUpgradeableProxy} from
-    "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
+import {
+    ITransparentUpgradeableProxy
+} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
 import {IERC20Metadata} from "@openzeppelin/contracts-v4/token/ERC20/extensions/IERC20Metadata.sol";
 
 /// @dev Storage slot with the admin of the contract used for EIP1967 proxies (e.g., TUP, BeaconProxy, etc.).
@@ -93,9 +94,7 @@ contract L2GatewayUpgrade {
     /// @param _proxyAddr Address of the TransparentUpgradeableProxy to upgrade.
     /// @param _newImpl Address of the new implementation contract.
     /// @param _additionalData Additional calldata to pass to the `upgradeToAndCall` function, if any.
-    function forceUpgradeTransparentProxy(address _proxyAddr, address _newImpl, bytes memory _additionalData)
-        internal
-    {
+    function forceUpgradeTransparentProxy(address _proxyAddr, address _newImpl, bytes memory _additionalData) internal {
         bytes memory upgradeData;
         if (_additionalData.length > 0) {
             upgradeData = abi.encodeCall(ITransparentUpgradeableProxy.upgradeToAndCall, (_newImpl, _additionalData));

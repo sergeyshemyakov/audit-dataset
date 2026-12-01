@@ -102,7 +102,7 @@ contract DelegateOwner is EssentialContract, IMessageInvocable {
             revert DO_INVALID_TARGET();
         }
 
-        (bool success, bytes memory result) = call.isDelegateCall //
+        (bool success, bytes memory result) = call.isDelegateCall  //
             ? call.target.delegatecall(call.txdata)
             : call.target.call{value: msg.value}(call.txdata);
 

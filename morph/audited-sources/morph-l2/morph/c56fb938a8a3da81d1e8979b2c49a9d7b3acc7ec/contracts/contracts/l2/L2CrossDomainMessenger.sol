@@ -6,7 +6,6 @@ import {ICrossDomainMessenger} from "../libraries/CrossDomainMessenger.sol";
 import {AddressAliasHelper} from "../libraries/common/AddressAliasHelper.sol";
 import {Constants} from "../libraries/constants/Constants.sol";
 import {Predeploys} from "../libraries/constants/Predeploys.sol";
-
 import {IL2CrossDomainMessenger} from "./IL2CrossDomainMessenger.sol";
 import {L2ToL1MessagePasser} from "./system/L2ToL1MessagePasser.sol";
 
@@ -15,11 +14,9 @@ import {L2ToL1MessagePasser} from "./system/L2ToL1MessagePasser.sol";
 ///         L2 on the L2 side. Users are generally encouraged to use this contract instead of lower
 ///         level message passing contracts.
 contract L2CrossDomainMessenger is CrossDomainMessenger, IL2CrossDomainMessenger {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from L2 message hash to the timestamp when the message is sent.
     mapping(bytes32 => uint256) public messageSendTimestamp;
@@ -27,20 +24,18 @@ contract L2CrossDomainMessenger is CrossDomainMessenger, IL2CrossDomainMessenger
     /// @notice Mapping from L1 message hash to a boolean value indicating if the message has been successfully executed.
     mapping(bytes32 => bool) public isL1MessageExecuted;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
 
-    /**
-     *
+    /***************
      * Initializer *
-     *
-     */
+     ***************/
+
     function initialize(address _counterpart) external initializer {
         if (_counterpart == address(0)) {
             revert ErrZeroAddress();
@@ -48,11 +43,9 @@ contract L2CrossDomainMessenger is CrossDomainMessenger, IL2CrossDomainMessenger
         __Messenger_init(_counterpart, address(0));
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc ICrossDomainMessenger
     function sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit)
@@ -94,21 +87,16 @@ contract L2CrossDomainMessenger is CrossDomainMessenger, IL2CrossDomainMessenger
         return L2ToL1MessagePasser(Predeploys.L2_TO_L1_MESSAGE_PASSER).leafNodesCount();
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to send cross domain message.
     /// @param _to The address of account who receive the message.
     /// @param _value The amount of ether passed when call target contract.
     /// @param _message The content of the message.
     /// @param _gasLimit Optional gas limit to complete the message relay on corresponding chain.
-    function _sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit)
-        internal
-        nonReentrant
-    {
+    function _sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit) internal nonReentrant {
         require(msg.value == _value, "msg.value mismatch");
 
         address messagePasser = Predeploys.L2_TO_L1_MESSAGE_PASSER;

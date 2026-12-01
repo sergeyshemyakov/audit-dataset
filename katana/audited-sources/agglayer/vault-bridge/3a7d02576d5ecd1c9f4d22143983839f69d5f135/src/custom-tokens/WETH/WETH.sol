@@ -2,7 +2,6 @@
 pragma solidity 0.8.29;
 
 import {CustomToken} from "../../CustomToken.sol";
-
 import {ILxLyBridge} from "../../etc/ILxLyBridge.sol";
 import {IVersioned} from "../../etc/IVersioned.sol";
 import {IWETH9} from "../../etc/IWETH9.sol";

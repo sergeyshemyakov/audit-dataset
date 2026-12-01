@@ -110,8 +110,5 @@ interface ISignalService {
     /// @param _blockId The chain data's corresponding block id. If this value is 0, use the top
     /// block id.
     /// @return signal_ The signal used for caching slot creation.
-    function signalForChainData(uint64 _chainId, bytes32 _kind, uint64 _blockId)
-        external
-        pure
-        returns (bytes32 signal_);
+    function signalForChainData(uint64 _chainId, bytes32 _kind, uint64 _blockId) external pure returns (bytes32 signal_);
 }

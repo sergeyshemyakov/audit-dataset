@@ -146,8 +146,8 @@ contract L1Messenger is IL1Messenger, ISystemContract {
         // - keccakGasCost(L2_TO_L1_LOG_SERIALIZE_SIZE) and keccakGasCost(64) when reconstructing L2ToL1Log
         // - keccakGasCost(64) and gasSpentOnMessageHashing when reconstructing Messages
         // - at most 2 times keccakGasCost(64) (as merkle tree can contain ~2*N leaves)
-        uint256 gasToPay = pubdataLen * gasPerPubdataBytes + keccakGasCost(L2_TO_L1_LOG_SERIALIZE_SIZE)
-            + 4 * keccakGasCost(64) + gasSpentOnMessageHashing;
+        uint256 gasToPay = pubdataLen * gasPerPubdataBytes + keccakGasCost(L2_TO_L1_LOG_SERIALIZE_SIZE) + 4
+            * keccakGasCost(64) + gasSpentOnMessageHashing;
         SystemContractHelper.burnGas(Utils.safeCastToU32(gasToPay));
         // Call precompile to burn gas to cover the cost of publishing pubdata to L1.
         uint256 precompileParams = SystemContractHelper.packPrecompileParams(0, 0, 0, 0, 0);
@@ -297,8 +297,9 @@ contract L1Messenger is IL1Messenger, ISystemContract {
             _totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + (numberOfStateDiffs * STATE_DIFF_ENTRY_SIZE)];
         calldataPtr += numberOfStateDiffs * STATE_DIFF_ENTRY_SIZE;
 
-        bytes32 stateDiffHash =
-            COMPRESSOR_CONTRACT.verifyCompressedStateDiffs(numberOfStateDiffs, stateDiffs, compressedRepeatedStateDiffs);
+        bytes32 stateDiffHash = COMPRESSOR_CONTRACT.verifyCompressedStateDiffs(
+            numberOfStateDiffs, stateDiffs, compressedRepeatedStateDiffs
+        );
 
         /// Check for calldata strict format
         require(calldataPtr == _totalL2ToL1PubdataAndStateDiffs.length, "Extra data in the totalL2ToL1Pubdata array");

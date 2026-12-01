@@ -28,9 +28,6 @@ interface IBaseToken {
     event Withdrawal(address indexed _l2Sender, address indexed _l1Receiver, uint256 _amount);
 
     event WithdrawalWithMessage(
-        address indexed _l2Sender,
-        address indexed _l1Receiver,
-        uint256 _amount,
-        bytes _additionalData
+        address indexed _l2Sender, address indexed _l1Receiver, uint256 _amount, bytes _additionalData
     );
 }

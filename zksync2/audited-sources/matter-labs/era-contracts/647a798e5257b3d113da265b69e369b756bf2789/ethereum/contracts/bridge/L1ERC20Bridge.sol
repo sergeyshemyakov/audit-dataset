@@ -15,7 +15,6 @@ import "./libraries/BridgeInitializationHelper.sol";
 import "../common/ReentrancyGuard.sol";
 import "../common/libraries/L2ContractHelper.sol";
 import "../common/libraries/UnsafeBytes.sol";
-
 import "../vendor/AddressAliasHelper.sol";
 import "../zksync/interfaces/IZkSync.sol";
 

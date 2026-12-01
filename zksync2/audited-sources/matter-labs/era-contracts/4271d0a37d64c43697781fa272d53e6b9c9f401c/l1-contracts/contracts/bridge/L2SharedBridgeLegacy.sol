@@ -12,7 +12,6 @@ import {
     L2_DEPLOYER_SYSTEM_CONTRACT_ADDR,
     L2_NATIVE_TOKEN_VAULT_ADDR
 } from "../common/l2-helpers/L2ContractAddresses.sol";
-
 import {IContractDeployer, L2ContractHelper} from "../common/l2-helpers/L2ContractHelper.sol";
 import {SystemContractsCaller} from "../common/l2-helpers/SystemContractsCaller.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
@@ -126,13 +125,10 @@ contract L2SharedBridgeLegacy is IL2SharedBridgeLegacy, Initializable {
             revert Unauthorized(msg.sender);
         }
 
-        IL2AssetRouter(L2_ASSET_ROUTER_ADDR).finalizeDepositLegacyBridge({
-            _l1Sender: _l1Sender,
-            _l2Receiver: _l2Receiver,
-            _l1Token: _l1Token,
-            _amount: _amount,
-            _data: _data
-        });
+        IL2AssetRouter(L2_ASSET_ROUTER_ADDR)
+            .finalizeDepositLegacyBridge({
+                _l1Sender: _l1Sender, _l2Receiver: _l2Receiver, _l1Token: _l1Token, _amount: _amount, _data: _data
+            });
 
         address l2Token = IL2NativeTokenVault(L2_NATIVE_TOKEN_VAULT_ADDR).l2TokenAddress(_l1Token);
 

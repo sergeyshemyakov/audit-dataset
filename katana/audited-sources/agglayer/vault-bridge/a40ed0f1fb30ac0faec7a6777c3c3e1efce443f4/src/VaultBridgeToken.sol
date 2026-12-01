@@ -4,21 +4,21 @@ pragma solidity 0.8.29;
 // @remind UPDATE DOCUMENTATION.
 
 // Main functionality.
-
 import {IVaultBridgeTokenInitializer} from "./etc/IVaultBridgeTokenInitializer.sol";
-import {ERC20PermitUpgradeable} from
-    "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
 import {IERC4626} from "@openzeppelin/contracts/interfaces/IERC4626.sol";
 
 // Other functionality.
-
 import {ERC20PermitUser} from "./etc/ERC20PermitUser.sol";
 import {IVersioned} from "./etc/IVersioned.sol";
 import {AccessControlUpgradeable} from "@openzeppelin-contracts-upgradeable/access/AccessControlUpgradeable.sol";
 import {Initializable} from "@openzeppelin-contracts-upgradeable/proxy/utils/Initializable.sol";
 import {PausableUpgradeable} from "@openzeppelin-contracts-upgradeable/utils/PausableUpgradeable.sol";
-import {ReentrancyGuardTransientUpgradeable} from
-    "@openzeppelin-contracts-upgradeable/utils/ReentrancyGuardTransientUpgradeable.sol";
+import {
+    ReentrancyGuardTransientUpgradeable
+} from "@openzeppelin-contracts-upgradeable/utils/ReentrancyGuardTransientUpgradeable.sol";
 
 // Libraries.
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -435,9 +435,8 @@ abstract contract VaultBridgeToken is
             _mint(address(this), shares);
 
             //  Bridge to the receiver.
-            $.lxlyBridge.bridgeAsset(
-                destinationNetworkId, receiver, shares, address(this), forceUpdateGlobalExitRoot, ""
-            );
+            $.lxlyBridge
+                .bridgeAsset(destinationNetworkId, receiver, shares, address(this), forceUpdateGlobalExitRoot, "");
 
             // Update the receiver.
             receiver = address(this);
@@ -773,19 +772,20 @@ abstract contract VaultBridgeToken is
         VaultBridgeTokenStorage storage $ = _getVaultBridgeTokenStorage();
 
         // Claim vbToken from LxLy Bridge.
-        $.lxlyBridge.claimAsset(
-            smtProofLocalExitRoot,
-            smtProofRollupExitRoot,
-            globalIndex,
-            mainnetExitRoot,
-            rollupExitRoot,
-            $.lxlyId,
-            address(this),
-            $.lxlyId,
-            destinationAddress,
-            amount,
-            metadata
-        );
+        $.lxlyBridge
+            .claimAsset(
+                smtProofLocalExitRoot,
+                smtProofRollupExitRoot,
+                globalIndex,
+                mainnetExitRoot,
+                rollupExitRoot,
+                $.lxlyId,
+                address(this),
+                $.lxlyId,
+                destinationAddress,
+                amount,
+                metadata
+            );
 
         // Set the return value.
         assets = convertToAssets(amount);

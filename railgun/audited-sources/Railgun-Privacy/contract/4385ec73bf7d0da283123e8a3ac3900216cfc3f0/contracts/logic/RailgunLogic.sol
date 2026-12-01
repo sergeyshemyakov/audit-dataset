@@ -3,7 +3,6 @@ pragma solidity ^0.8.7;
 pragma abicoder v2;
 
 // OpenZeppelin v4
-
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -23,7 +22,6 @@ import {
 } from "./Globals.sol";
 
 import {Commitments} from "./Commitments.sol";
-
 import {PoseidonT4} from "./Poseidon.sol";
 import {TokenBlocklist} from "./TokenBlocklist.sol";
 import {Verifier} from "./Verifier.sol";
@@ -481,6 +479,7 @@ contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenBl
         // Loop through each commitment
         for (
             uint256 commitmentsIter = 0;
+
             // The last commitment should NOT be accumulated if transaction includes unshield
             // The ciphertext length is validated in the transaction validity function to reflect this
             commitmentsIter < _transaction.boundParams.commitmentCiphertext.length;

@@ -22,7 +22,8 @@ import "../thirdparty/LibUint512Math.sol";
 abstract contract TaikoL2Signer {
     // Constants related to the golden touch signature.
     address public constant GOLDEN_TOUCH_ADDRESS = 0x0000777735367b36bC9B61C50022d9D0700dB4Ec;
-    uint256 public constant GOLDEN_TOUCH_PRIVATEKEY = 0x92954368afd3caa1f3ce3ead0069c1af414054aefe1ef9aeacc1bf426222ce38;
+    uint256 public constant GOLDEN_TOUCH_PRIVATEKEY =
+        0x92954368afd3caa1f3ce3ead0069c1af414054aefe1ef9aeacc1bf426222ce38;
 
     // Precomputed curve constants.
     uint256 private constant GX = 0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798;

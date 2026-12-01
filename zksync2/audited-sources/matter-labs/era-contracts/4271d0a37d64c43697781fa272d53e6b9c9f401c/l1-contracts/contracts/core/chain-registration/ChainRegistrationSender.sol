@@ -15,7 +15,6 @@ import {TWO_BRIDGES_MAGIC_VALUE} from "../../common/Config.sol";
 import {L2_BRIDGEHUB_ADDR} from "../../common/l2-helpers/L2ContractAddresses.sol";
 
 import {Unauthorized, UnsupportedEncodingVersion} from "../../common/L1ContractErrors.sol";
-
 import {IL2Bridgehub} from "../bridgehub/IL2Bridgehub.sol";
 import {
     ChainAlreadyRegistered,

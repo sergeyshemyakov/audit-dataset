@@ -10,7 +10,6 @@ import {PausableUpgradeable} from "@openzeppelin/contracts-upgradeable-v4/securi
 import {IAssetRouterBase} from "../bridge/asset-router/IAssetRouterBase.sol";
 import {IL1AssetRouter} from "../bridge/asset-router/IL1AssetRouter.sol";
 import {IL1BaseTokenAssetHandler} from "../bridge/interfaces/IL1BaseTokenAssetHandler.sol";
-
 import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
 import {DataEncoding} from "../common/libraries/DataEncoding.sol";
 import {IChainTypeManager} from "../state-transition/IChainTypeManager.sol";
@@ -28,7 +27,6 @@ import {
     SETTLEMENT_LAYER_RELAY_SENDER,
     TWO_BRIDGES_MAGIC_VALUE
 } from "../common/Config.sol";
-
 import {
     AssetHandlerNotRegistered,
     AssetIdAlreadyRegistered,
@@ -427,13 +425,14 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
         baseTokenAssetId[_chainId] = _baseTokenAssetId;
         settlementLayer[_chainId] = block.chainid;
 
-        address chainAddress = IChainTypeManager(_chainTypeManager).createNewChain({
-            _chainId: _chainId,
-            _baseTokenAssetId: _baseTokenAssetId,
-            _admin: _admin,
-            _initData: _initData,
-            _factoryDeps: _factoryDeps
-        });
+        address chainAddress = IChainTypeManager(_chainTypeManager)
+            .createNewChain({
+                _chainId: _chainId,
+                _baseTokenAssetId: _baseTokenAssetId,
+                _admin: _admin,
+                _initData: _initData,
+                _factoryDeps: _factoryDeps
+            });
         _registerNewZKChain(_chainId, chainAddress, true);
         messageRoot.addNewChain(_chainId);
 
@@ -601,7 +600,7 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
 
         // slither-disable-next-line arbitrary-send-eth
         L2TransactionRequestTwoBridgesInner memory outputRequest = IL1AssetRouter(_request.secondBridgeAddress)
-            .bridgehubDeposit{value: _request.secondBridgeValue}(
+        .bridgehubDeposit{value: _request.secondBridgeValue}(
             _request.chainId, msg.sender, _request.l2Value, _request.secondBridgeCalldata
         );
 
@@ -625,9 +624,8 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
             })
         );
 
-        IL1AssetRouter(_request.secondBridgeAddress).bridgehubConfirmL2Transaction(
-            _request.chainId, outputRequest.txDataHash, canonicalTxHash
-        );
+        IL1AssetRouter(_request.secondBridgeAddress)
+            .bridgehubConfirmL2Transaction(_request.chainId, outputRequest.txDataHash, canonicalTxHash);
     }
 
     /// @notice This function is used to send a request to the ZK chain.
@@ -718,14 +716,15 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
         TxStatus _status
     ) external view override returns (bool) {
         address zkChain = zkChainMap.get(_chainId);
-        return IZKChain(zkChain).proveL1ToL2TransactionStatus({
-            _l2TxHash: _l2TxHash,
-            _l2BatchNumber: _l2BatchNumber,
-            _l2MessageIndex: _l2MessageIndex,
-            _l2TxNumberInBatch: _l2TxNumberInBatch,
-            _merkleProof: _merkleProof,
-            _status: _status
-        });
+        return IZKChain(zkChain)
+            .proveL1ToL2TransactionStatus({
+                _l2TxHash: _l2TxHash,
+                _l2BatchNumber: _l2BatchNumber,
+                _l2MessageIndex: _l2MessageIndex,
+                _l2TxNumberInBatch: _l2TxNumberInBatch,
+                _merkleProof: _merkleProof,
+                _status: _status
+            });
     }
 
     /// @notice forwards function call to Mailbox based on ChainId

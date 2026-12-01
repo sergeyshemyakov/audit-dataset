@@ -9,6 +9,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Trail of Bits
 - Date: 2024-07-18
 - Description: Fifteen engineer-week Trail of Bits review (April 29 to June 28, 2024) of the Morph L2 stack: the L1/L2 contracts (staking, Rollup, messengers, message queue, withdrawal tree, governance) and L2 node in morph-l2/morph at 1f623e0e, the tx-submitter at 34a89218, and Morph&#x27;s go-ethereum (03fd4c3e) and tendermint (8ff3c98b) forks. A fix review (July 1 to 5, 2024) verified the fix pull requests, with TOB-MORPH-8 and TOB-MORPH-12 left unresolved.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/morph-l2/morph"><code>morph-l2/morph</code></a>
 
@@ -45,6 +46,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Sherlock
 - Date: 2024-09-23
 - Description: Sherlock public contest (September 2 to 23, 2024) of the 54 Morph L1 and L2 contracts (Rollup, L1Staking, cross-domain messengers, gateways, L2 staking, governance and system contracts, and libraries) in morph-l2/morph at commit 22ca805e, with a final commit c56fb938 after fixes. It reported 2 High and 11 Medium issues, all fixed or acknowledged.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/morph-l2/morph"><code>morph-l2/morph</code></a>
 
@@ -67,6 +69,8 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: BlockSec
 - Date: 2025-12-23
 - Description: BlockSec audit of the Morph Emerald upgrade, which adds AltFeeTx transactions for paying gas in registered ERC-20 tokens through the new L2TokenRegistry contract in morph-l2/morph and the matching transaction, fee, txpool, RPC and new precompile/opcode changes in morph-l2/go-ethereum. Only the changes from baseline Version 0 to Version 1 were in scope, with fixes verified at Version 2 (morph e64256ee, go-ethereum 64e9dcd0).
+- Code the report does not list: excluded by the report
+- Third-party dependencies: the report says they were not reviewed
 
 ### Repository: <a href="https://github.com/morph-l2/morph"><code>morph-l2/morph</code></a>
 

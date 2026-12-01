@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "bob",
   "reports": [
     {
@@ -157,7 +157,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "pashov-bob-usdc-bridge-2024-04",
@@ -278,7 +279,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "common-prefix-fusionlock-2024-03",
@@ -378,7 +380,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "ottersec-fusionlock-2024-03",
@@ -433,7 +436,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "trail-of-bits-fusionlock-2024-04",
@@ -470,7 +474,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "veridise-kailua-2025-02",
@@ -835,7 +840,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "excluded"
     },
     {
       "id": "veridise-kailua-2025-05",
@@ -986,7 +992,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "excluded"
     },
     {
       "id": "veridise-kailua-2025-06",
@@ -1251,7 +1258,9 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "excluded",
+      "dependencies": "excluded"
     },
     {
       "id": "veridise-kailua-2025-10",
@@ -1522,7 +1531,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "excluded"
     },
     {
       "id": "veridise-kailua-2026-02",
@@ -1646,7 +1656,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "excluded"
     },
     {
       "id": "cure53-bob-onramp-wp2-2024-04",

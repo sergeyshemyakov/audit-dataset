@@ -2,34 +2,36 @@
 
 pragma solidity 0.8.24;
 
-import {MailboxFacet} from "./facets/Mailbox.sol";
+import {Multicall3} from "../../dev-contracts/Multicall3.sol";
+import {AdminFacet} from "./facets/Admin.sol";
 import {ExecutorFacet} from "./facets/Executor.sol";
 import {GettersFacet} from "./facets/Getters.sol";
-import {AdminFacet} from "./facets/Admin.sol";
-import {Multicall3} from "../../dev-contracts/Multicall3.sol";
+import {MailboxFacet} from "./facets/Mailbox.sol";
 
-import {RollupDAManager} from "../data-availability/RollupDAManager.sol";
 import {RelayedSLDAValidator} from "../data-availability/RelayedSLDAValidator.sol";
+import {RollupDAManager} from "../data-availability/RollupDAManager.sol";
 import {ValidiumL1DAValidator} from "../data-availability/ValidiumL1DAValidator.sol";
 
-import {Verifier} from "../Verifier.sol";
-import {VerifierParams, IVerifier} from "../chain-interfaces/IVerifier.sol";
 import {TestnetVerifier} from "../TestnetVerifier.sol";
 import {ValidatorTimelock} from "../ValidatorTimelock.sol";
+import {Verifier} from "../Verifier.sol";
 import {FeeParams} from "../chain-deps/ZKChainStorage.sol";
+import {IVerifier, VerifierParams} from "../chain-interfaces/IVerifier.sol";
 
-import {DiamondInit} from "./DiamondInit.sol";
 import {L1GenesisUpgrade} from "../../upgrades/L1GenesisUpgrade.sol";
 import {Diamond} from "../libraries/Diamond.sol";
+import {DiamondInit} from "./DiamondInit.sol";
 
 import {ChainTypeManager} from "../ChainTypeManager.sol";
 
 import {L2_BRIDGEHUB_ADDR} from "../../common/L2ContractAddresses.sol";
 
-import {ProxyAdmin} from "@openzeppelin/contracts-v4/proxy/transparent/ProxyAdmin.sol";
-import {TransparentUpgradeableProxy} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
+import {ChainCreationParams, ChainTypeManagerInitializeData, IChainTypeManager} from "../IChainTypeManager.sol";
 import {InitializeDataNewChain as DiamondInitializeDataNewChain} from "../chain-interfaces/IDiamondInit.sol";
-import {ChainTypeManagerInitializeData, ChainCreationParams, IChainTypeManager} from "../IChainTypeManager.sol";
+import {ProxyAdmin} from "@openzeppelin/contracts-v4/proxy/transparent/ProxyAdmin.sol";
+import {
+    TransparentUpgradeableProxy
+} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
 
 /// @notice Configuration parameters for deploying the GatewayCTMDeployer contract.
 struct GatewayCTMDeployerConfig {
@@ -202,21 +204,15 @@ contract GatewayCTMDeployer {
         address _aliasedGovernanceAddress,
         DeployedContracts memory _deployedContracts
     ) internal {
-        _deployedContracts.stateTransition.mailboxFacet = address(
-            new MailboxFacet{salt: _salt}(_eraChainId, _l1ChainId)
-        );
+        _deployedContracts.stateTransition.mailboxFacet =
+            address(new MailboxFacet{salt: _salt}(_eraChainId, _l1ChainId));
         _deployedContracts.stateTransition.executorFacet = address(new ExecutorFacet{salt: _salt}(_l1ChainId));
         _deployedContracts.stateTransition.gettersFacet = address(new GettersFacet{salt: _salt}());
 
-        RollupDAManager rollupDAManager = _deployRollupDAContracts(
-            _salt,
-            _rollupL2DAValidatorAddress,
-            _aliasedGovernanceAddress,
-            _deployedContracts
-        );
-        _deployedContracts.stateTransition.adminFacet = address(
-            new AdminFacet{salt: _salt}(_l1ChainId, rollupDAManager)
-        );
+        RollupDAManager rollupDAManager =
+            _deployRollupDAContracts(_salt, _rollupL2DAValidatorAddress, _aliasedGovernanceAddress, _deployedContracts);
+        _deployedContracts.stateTransition.adminFacet =
+            address(new AdminFacet{salt: _salt}(_l1ChainId, rollupDAManager));
 
         _deployedContracts.stateTransition.diamondInit = address(new DiamondInit{salt: _salt}());
         _deployedContracts.stateTransition.genesisUpgrade = address(new L1GenesisUpgrade{salt: _salt}());
@@ -227,11 +223,9 @@ contract GatewayCTMDeployer {
     /// @param _testnetVerifier Whether testnet verifier should be used.
     /// @param _deployedContracts The struct with deployed contracts, that will be mofiied
     /// in the process of the execution of this function.
-    function _deployVerifier(
-        bytes32 _salt,
-        bool _testnetVerifier,
-        DeployedContracts memory _deployedContracts
-    ) internal {
+    function _deployVerifier(bytes32 _salt, bool _testnetVerifier, DeployedContracts memory _deployedContracts)
+        internal
+    {
         if (_testnetVerifier) {
             _deployedContracts.stateTransition.verifier = address(new TestnetVerifier{salt: _salt}());
         } else {
@@ -278,9 +272,8 @@ contract GatewayCTMDeployer {
         GatewayCTMDeployerConfig memory _config,
         DeployedContracts memory _deployedContracts
     ) internal {
-        _deployedContracts.stateTransition.chainTypeManagerImplementation = address(
-            new ChainTypeManager{salt: _salt}(L2_BRIDGEHUB_ADDR)
-        );
+        _deployedContracts.stateTransition.chainTypeManagerImplementation =
+            address(new ChainTypeManager{salt: _salt}(L2_BRIDGEHUB_ADDR));
         ProxyAdmin proxyAdmin = new ProxyAdmin{salt: _salt}();
         proxyAdmin.transferOwnership(_config.aliasedGovernanceAddress);
         _deployedContracts.stateTransition.chainTypeManagerProxyAdmin = address(proxyAdmin);

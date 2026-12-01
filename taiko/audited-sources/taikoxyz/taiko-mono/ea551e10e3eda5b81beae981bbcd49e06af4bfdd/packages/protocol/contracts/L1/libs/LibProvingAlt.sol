@@ -15,7 +15,6 @@
 pragma solidity 0.8.20;
 
 import "../../common/AddressResolver.sol";
-
 import "../TaikoData.sol";
 import "../tiers/ITierProvider.sol";
 import "../verifiers/IVerifier.sol";
@@ -169,11 +168,7 @@ library LibProvingAlt {
             _overrideWithHigherProof(ts, tran, proof, tier, tko, sameTransition);
 
             emit TransitionProved({
-                blockId: blk.blockId,
-                tran: tran,
-                prover: msg.sender,
-                validityBond: tier.validityBond,
-                tier: proof.tier
+                blockId: blk.blockId, tran: tran, prover: msg.sender, validityBond: tier.validityBond, tier: proof.tier
             });
         } else {
             // New transition and old transition on the same tier - and if this transaction tries to
@@ -192,11 +187,7 @@ library LibProvingAlt {
                 ts.signalRoot = tran.signalRoot;
 
                 emit TransitionProved({
-                    blockId: blk.blockId,
-                    tran: tran,
-                    prover: msg.sender,
-                    validityBond: 0,
-                    tier: proof.tier
+                    blockId: blk.blockId, tran: tran, prover: msg.sender, validityBond: 0, tier: proof.tier
                 });
             } else {
                 // Contesting but not on the highest tier

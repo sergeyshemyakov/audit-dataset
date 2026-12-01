@@ -23,7 +23,7 @@ contract Keystore is IKeystore, UUPSUpgradeable, EIP712Upgradeable, Permissioned
     using LeanIMT for LeanIMTData;
 
     /*///////////////////////////////////////////////////////////////
-                              CONSTANTS
+                                CONSTANTS
     //////////////////////////////////////////////////////////////*/
 
     /// @dev The domain separator (name `PrivacyPoolsKeystore`, version `1`) binds `chainId` and
@@ -34,7 +34,7 @@ contract Keystore is IKeystore, UUPSUpgradeable, EIP712Upgradeable, Permissioned
         keccak256("SetAuthPolicy(address account,uint256 authDigest,uint256 nullifyingKeyHash,uint256 deadline)");
 
     /*///////////////////////////////////////////////////////////////
-                            ERC-7201 STORAGE
+                              ERC-7201 STORAGE
     //////////////////////////////////////////////////////////////*/
 
     /// @notice ERC-7201 storage location for KeystoreRoot
@@ -44,7 +44,7 @@ contract Keystore is IKeystore, UUPSUpgradeable, EIP712Upgradeable, Permissioned
         0xd7904822708f6928a6dec4844279bbaadb35de7dca8467240c2eea392971fc00;
 
     /*///////////////////////////////////////////////////////////////
-                              CONSTRUCTOR
+                                CONSTRUCTOR
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Initializes the Keystore contract with immutable references
@@ -55,7 +55,7 @@ contract Keystore is IKeystore, UUPSUpgradeable, EIP712Upgradeable, Permissioned
     }
 
     /*///////////////////////////////////////////////////////////////
-                              INITIALIZER
+                                INITIALIZER
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IKeystore
@@ -73,7 +73,7 @@ contract Keystore is IKeystore, UUPSUpgradeable, EIP712Upgradeable, Permissioned
     }
 
     /*///////////////////////////////////////////////////////////////
-                          EXTERNAL FUNCTIONS
+                            EXTERNAL FUNCTIONS
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IKeystore
@@ -142,7 +142,7 @@ contract Keystore is IKeystore, UUPSUpgradeable, EIP712Upgradeable, Permissioned
     }
 
     /*///////////////////////////////////////////////////////////////
-                        EXTERNAL VIEW FUNCTIONS
+                          EXTERNAL VIEW FUNCTIONS
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IKeystore
@@ -185,7 +185,7 @@ contract Keystore is IKeystore, UUPSUpgradeable, EIP712Upgradeable, Permissioned
     }
 
     /*///////////////////////////////////////////////////////////////
-                          INTERNAL FUNCTIONS
+                            INTERNAL FUNCTIONS
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc UUPSUpgradeable

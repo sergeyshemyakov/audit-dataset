@@ -3,12 +3,13 @@
 Generated from [audit-summary.json](audit-summary.json). Do not edit manually.
 Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless marked zk, cairo or other.
 
-## Taiko Findings &amp; Analysis Report (Code4rena)
+## Taiko Findings &amp; Analysis Report
 
 - Report: [2024_04-code4rena-taiko.md](<reports/2024_04-code4rena-taiko.md>)
 - Auditor: Code4rena
 - Date: 2024-04-26
 - Description: Code4rena competitive audit (March 6-27, 2024) of the 81 Taiko protocol contracts in the contest mirror repository, covering the L1 rollup libraries, L2 anchor contract, bridge, signal service, vaults, SGX verifier and attestation, governance, airdrop and token-pool contracts. It reports five High and fourteen Medium findings; the sponsor-named fix pull requests in taiko-mono were not reviewed by the wardens.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/code-423n4/2024-03-taiko"><code>code-423n4/2024-03-taiko</code></a>
 
@@ -31,18 +32,19 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/taikoxyz/taiko-mono/commit/0013c194536ed2395060d5e0a266819c57948176"><code>0013c194536ed2395060d5e0a266819c57948176</code></a> | April 3, 2024 | <code>packages/protocol/contracts/team/airdrop/ERC20Airdrop2.sol</code> (explicitly not audited) |
 | <a href="https://github.com/taikoxyz/taiko-mono/commit/bbf6e1c9b7ce4066f0bb164b2a208e583cc6e585"><code>bbf6e1c9b7ce4066f0bb164b2a208e583cc6e585</code></a> | April 4, 2024 | <code>packages/protocol/contracts/bridge/Bridge.sol</code> (explicitly not audited) |
 
-## Taiko Protocol Audit (OpenZeppelin)
+## Taiko Protocol Audit
 
 - Report: [2024_06-openzeppelin-taiko-protocol-audit.md](<reports/2024_06-openzeppelin-taiko-protocol-audit.md>)
 - Auditor: OpenZeppelin
 - Date: 2024-06-19
 - Description: Three-phase OpenZeppelin audit of the Taiko protocol contracts in taiko-mono: phases 1 and 2 at b47fc34 covered TaikoL1/L2 and libraries, tiers and verifiers, bridge, signal service, vaults, governance, token and grants contracts, and phase 3 at dd8725f covered the Bridge, QuotaManager, DelegateOwner, BridgedTaikoToken, BridgedERC20 and ERC20Vault. It reports 2 Critical and 3 High findings (H-02 only partially resolved), with fixes reviewed at the commits named per finding.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/taikoxyz/taiko-mono"><code>taikoxyz/taiko-mono</code></a>
 
 | Revision | Commit date | Audited files or directories |
 | --- | --- | --- |
-| <a href="https://github.com/taikoxyz/taiko-mono/commit/b47fc34cb0e7fe9b7ebd9416b3051a067483b860"><code>b47fc34cb0e7fe9b7ebd9416b3051a067483b860</code></a> | March 1, 2024 | <code>packages/protocol/contracts/L1/ITaikoL1.sol</code><br><code>packages/protocol/contracts/L1/TaikoData.sol</code><br><code>packages/protocol/contracts/L1/TaikoErrors.sol</code><br><code>packages/protocol/contracts/L1/TaikoEvents.sol</code><br><code>packages/protocol/contracts/L1/TaikoL1.sol</code><br><code>packages/protocol/contracts/L1/TaikoToken.sol</code><br><code>packages/protocol/contracts/L1/gov/TaikoGovernor.sol</code><br><code>packages/protocol/contracts/L1/gov/TaikoTimelockController.sol</code><br><code>packages/protocol/contracts/L1/hooks/AssignmentHook.sol</code><br><code>packages/protocol/contracts/L1/hooks/IHook.sol</code><br><code>packages/protocol/contracts/L1/libs/LibDepositing.sol</code><br><code>packages/protocol/contracts/L1/libs/LibProposing.sol</code><br><code>packages/protocol/contracts/L1/libs/LibProving.sol</code><br><code>packages/protocol/contracts/L1/libs/LibUtils.sol</code><br><code>packages/protocol/contracts/L1/libs/LibVerifying.sol</code><br><code>packages/protocol/contracts/L1/provers/GuardianProver.sol</code><br><code>packages/protocol/contracts/L1/provers/Guardians.sol</code><br><code>packages/protocol/contracts/L1/tiers/DevnetTierProvider.sol</code><br><code>packages/protocol/contracts/L1/tiers/ITierProvider.sol</code><br><code>packages/protocol/contracts/L1/tiers/MainnetTierProvider.sol</code><br><code>packages/protocol/contracts/L1/tiers/TestnetTierProvider.sol</code><br><code>packages/protocol/contracts/L2/CrossChainOwned.sol</code><br><code>packages/protocol/contracts/L2/Lib1559Math.sol</code><br><code>packages/protocol/contracts/L2/TaikoL2.sol</code><br><code>packages/protocol/contracts/L2/TaikoL2EIP1559Configurable.sol</code><br><code>packages/protocol/contracts/bridge/Bridge.sol</code><br><code>packages/protocol/contracts/bridge/IBridge.sol</code><br><code>packages/protocol/contracts/common/AddressManager.sol</code><br><code>packages/protocol/contracts/common/AddressResolver.sol</code><br><code>packages/protocol/contracts/common/EssentialContract.sol</code><br><code>packages/protocol/contracts/common/IAddressManager.sol</code><br><code>packages/protocol/contracts/common/IAddressResolver.sol</code><br><code>packages/protocol/contracts/libs/Lib4844.sol</code><br><code>packages/protocol/contracts/libs/LibAddress.sol</code><br><code>packages/protocol/contracts/libs/LibMath.sol</code><br><code>packages/protocol/contracts/libs/LibTrieProof.sol</code><br><code>packages/protocol/contracts/signal/ISignalService.sol</code><br><code>packages/protocol/contracts/signal/LibSignals.sol</code><br><code>packages/protocol/contracts/signal/SignalService.sol</code><br><code>packages/protocol/contracts/team/TimelockTokenPool.sol</code><br><code>packages/protocol/contracts/team/airdrop/ERC20Airdrop.sol</code><br><code>packages/protocol/contracts/team/airdrop/MerkleClaimable.sol</code><br><code>packages/protocol/contracts/thirdparty/nomad-xyz/ExcessivelySafeCall.sol</code><br><code>packages/protocol/contracts/thirdparty/optimism/Bytes.sol</code><br><code>packages/protocol/contracts/thirdparty/optimism/rlp/RLPReader.sol</code><br><code>packages/protocol/contracts/thirdparty/optimism/rlp/RLPWriter.sol</code><br><code>packages/protocol/contracts/thirdparty/optimism/trie/MerkleTrie.sol</code><br><code>packages/protocol/contracts/thirdparty/optimism/trie/SecureMerkleTrie.sol</code><br><code>packages/protocol/contracts/thirdparty/solmate/LibFixedPointMath.sol</code><br><code>packages/protocol/contracts/tokenvault/BaseNFTVault.sol</code><br><code>packages/protocol/contracts/tokenvault/BaseVault.sol</code><br><code>packages/protocol/contracts/tokenvault/BridgedERC1155.sol</code><br><code>packages/protocol/contracts/tokenvault/BridgedERC20.sol</code><br><code>packages/protocol/contracts/tokenvault/BridgedERC20Base.sol</code><br><code>packages/protocol/contracts/tokenvault/BridgedERC721.sol</code><br><code>packages/protocol/contracts/tokenvault/ERC1155Vault.sol</code><br><code>packages/protocol/contracts/tokenvault/ERC20Vault.sol</code><br><code>packages/protocol/contracts/tokenvault/ERC721Vault.sol</code><br><code>packages/protocol/contracts/tokenvault/IBridgedERC20.sol</code><br><code>packages/protocol/contracts/tokenvault/LibBridgedToken.sol</code><br><code>packages/protocol/contracts/tokenvault/adapters/USDCAdapter.sol</code><br><code>packages/protocol/contracts/verifiers/GuardianVerifier.sol</code><br><code>packages/protocol/contracts/verifiers/IVerifier.sol</code><br><code>packages/protocol/contracts/verifiers/SgxVerifier.sol</code> |
+| <a href="https://github.com/taikoxyz/taiko-mono/commit/b47fc34cb0e7fe9b7ebd9416b3051a067483b860"><code>b47fc34cb0e7fe9b7ebd9416b3051a067483b860</code></a> | March 1, 2024 | <code>packages/protocol/contracts/L1/ITaikoL1.sol</code><br><code>packages/protocol/contracts/L1/TaikoData.sol</code><br><code>packages/protocol/contracts/L1/TaikoErrors.sol</code><br><code>packages/protocol/contracts/L1/TaikoEvents.sol</code><br><code>packages/protocol/contracts/L1/TaikoL1.sol</code><br><code>packages/protocol/contracts/L1/TaikoToken.sol</code><br><code>packages/protocol/contracts/L1/gov/TaikoGovernor.sol</code><br><code>packages/protocol/contracts/L1/gov/TaikoTimelockController.sol</code><br><code>packages/protocol/contracts/L1/hooks/AssignmentHook.sol</code><br><code>packages/protocol/contracts/L1/hooks/IHook.sol</code><br><code>packages/protocol/contracts/L1/libs/LibDepositing.sol</code><br><code>packages/protocol/contracts/L1/libs/LibProposing.sol</code><br><code>packages/protocol/contracts/L1/libs/LibProving.sol</code><br><code>packages/protocol/contracts/L1/libs/LibUtils.sol</code><br><code>packages/protocol/contracts/L1/libs/LibVerifying.sol</code><br><code>packages/protocol/contracts/L1/provers/GuardianProver.sol</code><br><code>packages/protocol/contracts/L1/provers/Guardians.sol</code><br><code>packages/protocol/contracts/L1/tiers/DevnetTierProvider.sol</code><br><code>packages/protocol/contracts/L1/tiers/ITierProvider.sol</code><br><code>packages/protocol/contracts/L1/tiers/MainnetTierProvider.sol</code><br><code>packages/protocol/contracts/L1/tiers/TestnetTierProvider.sol</code><br><code>packages/protocol/contracts/L2/CrossChainOwned.sol</code><br><code>packages/protocol/contracts/L2/Lib1559Math.sol</code><br><code>packages/protocol/contracts/L2/TaikoL2.sol</code><br><code>packages/protocol/contracts/L2/TaikoL2EIP1559Configurable.sol</code><br><code>packages/protocol/contracts/bridge/Bridge.sol</code><br><code>packages/protocol/contracts/bridge/IBridge.sol</code><br><code>packages/protocol/contracts/common/AddressManager.sol</code><br><code>packages/protocol/contracts/common/AddressResolver.sol</code><br><code>packages/protocol/contracts/common/EssentialContract.sol</code><br><code>packages/protocol/contracts/common/IAddressManager.sol</code><br><code>packages/protocol/contracts/common/IAddressResolver.sol</code><br><code>packages/protocol/contracts/libs/Lib4844.sol</code><br><code>packages/protocol/contracts/libs/LibAddress.sol</code><br><code>packages/protocol/contracts/libs/LibMath.sol</code><br><code>packages/protocol/contracts/libs/LibTrieProof.sol</code><br><code>packages/protocol/contracts/signal/ISignalService.sol</code><br><code>packages/protocol/contracts/signal/LibSignals.sol</code><br><code>packages/protocol/contracts/signal/SignalService.sol</code><br><code>packages/protocol/contracts/team/TimelockTokenPool.sol</code><br><code>packages/protocol/contracts/team/airdrop/ERC20Airdrop.sol</code><br><code>packages/protocol/contracts/team/airdrop/MerkleClaimable.sol</code><br><code>packages/protocol/contracts/thirdparty/nomad-xyz/ExcessivelySafeCall.sol</code><br><code>packages/protocol/contracts/thirdparty/optimism/Bytes.sol</code><br><code>packages/protocol/contracts/thirdparty/optimism/rlp/RLPReader.sol</code><br><code>packages/protocol/contracts/thirdparty/optimism/rlp/RLPWriter.sol</code><br><code>packages/protocol/contracts/thirdparty/optimism/trie/MerkleTrie.sol</code><br><code>packages/protocol/contracts/thirdparty/optimism/trie/SecureMerkleTrie.sol</code><br><code>packages/protocol/contracts/thirdparty/solmate/LibFixedPointMath.sol</code><br><code>packages/protocol/contracts/tokenvault/BaseNFTVault.sol</code><br><code>packages/protocol/contracts/tokenvault/BaseVault.sol</code><br><code>packages/protocol/contracts/tokenvault/BridgedERC1155.sol</code><br><code>packages/protocol/contracts/tokenvault/BridgedERC20.sol</code><br><code>packages/protocol/contracts/tokenvault/BridgedERC20Base.sol</code><br><code>packages/protocol/contracts/tokenvault/BridgedERC721.sol</code><br><code>packages/protocol/contracts/tokenvault/ERC1155Vault.sol</code><br><code>packages/protocol/contracts/tokenvault/ERC20Vault.sol</code><br><code>packages/protocol/contracts/tokenvault/ERC721Vault.sol</code><br><code>packages/protocol/contracts/tokenvault/IBridgedERC20.sol</code><br><code>packages/protocol/contracts/tokenvault/LibBridgedToken.sol</code><br><code>packages/protocol/contracts/tokenvault/adapters/USDCAdapter.sol</code><br><code>packages/protocol/contracts/verifiers/GuardianVerifier.sol</code><br><code>packages/protocol/contracts/verifiers/IVerifier.sol</code><br><code>packages/protocol/contracts/verifiers/SgxVerifier.sol</code><br><code>packages/protocol/utils/generate_genesis/taikoL2.ts</code> (other) (explicitly not audited) |
 | <a href="https://github.com/taikoxyz/taiko-mono/commit/7423ffa2fb2c5df870be9f1f2cab23c3409e5046"><code>7423ffa2fb2c5df870be9f1f2cab23c3409e5046</code></a> | March 5, 2024 | <code>packages/protocol/contracts/L1/hooks/AssignmentHook.sol</code> |
 | <a href="https://github.com/taikoxyz/taiko-mono/commit/2a0fe9526718bdf799874c7f2b0968f3dda7b6f2"><code>2a0fe9526718bdf799874c7f2b0968f3dda7b6f2</code></a> | March 9, 2024 | <code>packages/protocol/contracts/L1/gov/TaikoGovernor.sol</code> |
 | <a href="https://github.com/taikoxyz/taiko-mono/commit/c64ec193c95113a4c33692289e23e8d9fa864073"><code>c64ec193c95113a4c33692289e23e8d9fa864073</code></a> | March 11, 2024 | <code>packages/protocol/contracts/L1/TaikoToken.sol</code> |
@@ -87,12 +89,13 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/taikoxyz/taiko-mono/commit/8c91db27b57fe2178b710162334f841bde55fbef"><code>8c91db27b57fe2178b710162334f841bde55fbef</code></a> | June 14, 2024 | <code>packages/protocol/contracts/bridge/Bridge.sol</code> |
 | <a href="https://github.com/taikoxyz/taiko-mono/commit/a937ec5d7bbb42721caf9702141164c72cd92c34"><code>a937ec5d7bbb42721caf9702141164c72cd92c34</code></a> | June 18, 2024 | <code>packages/protocol/contracts/bridge/Bridge.sol</code> |
 
-## Taiko Ontake Fork Audit (OpenZeppelin)
+## Taiko Ontake Fork Audit
 
 - Report: [2024_11-openzeppelin-taiko-ontake-fork-audit.md](<reports/2024_11-openzeppelin-taiko-ontake-fork-audit.md>)
 - Auditor: OpenZeppelin
 - Date: 2024-11-13
 - Description: OpenZeppelin diff audit of the Ontake fork changes to the Taiko L1 rollup libraries, TaikoL1, TaikoL2 and Lib1559Math since b47fc34, plus full review of the new LibBonds, LibData and compose verifiers, at fd1c039 of the private taiko-mono-oz-audit mirror (commit also served by taiko-mono). It reports no Critical or High findings; all Medium, Low and Note findings were resolved in follow-up pull requests.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/taikoxyz/taiko-mono-oz-audit"><code>taikoxyz/taiko-mono-oz-audit</code></a>
 
@@ -122,6 +125,8 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Halborn
 - Date: 2025-02-27
 - Description: Draft Halborn assessment of the Taiko DAO Aragon plugins (optimistic token voting, multisig and emergency multisig, SignerList, EncryptionRegistry, DelegationWall, factory and plugin setups) in aragon/taiko-contracts at eed36d3. It reports 3 Low and 12 Informational findings, all pending, including two Low findings dropped from the final report.
+- Code the report does not list: not mentioned by the report
+- Third-party dependencies: the report says they were not reviewed
 
 ### Repository: <a href="https://github.com/aragon/taiko-contracts"><code>aragon/taiko-contracts</code></a>
 
@@ -135,12 +140,14 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Halborn
 - Date: 2025-03-12
 - Description: Halborn assessment of the Pacaya-upgrade contracts TaikoInbox, TaikoWrapper, ForcedInclusionStore and ERC20Vault in taikoxyz/taiko-mono at a1e4ed7, reporting 1 Critical, 1 High, 4 Medium, 2 Low and 1 Informational finding. All findings were marked solved with per-finding remediation commits.
+- Code the report does not list: not mentioned by the report
+- Third-party dependencies: the report says they were not reviewed
 
 ### Repository: <a href="https://github.com/taikoxyz/taiko-mono"><code>taikoxyz/taiko-mono</code></a>
 
 | Revision | Commit date | Audited files or directories |
 | --- | --- | --- |
-| <a href="https://github.com/taikoxyz/taiko-mono/commit/a1e4ed7f3cf72734d518e12ea6aa1df834ac469a"><code>a1e4ed7f3cf72734d518e12ea6aa1df834ac469a</code></a> | February 19, 2025 | <code>packages/protocol/contracts/shared/tokenvault/ERC20Vault.sol</code><br><code>packages/protocol/contracts/layer1/forced-inclusion/TaikoWrapper.sol</code><br><code>packages/protocol/contracts/layer1/forced-inclusion/ForcedInclusionStore.sol</code><br><code>packages/protocol/contracts/layer1/based/TaikoInbox.sol</code> |
+| <a href="https://github.com/taikoxyz/taiko-mono/commit/a1e4ed7f3cf72734d518e12ea6aa1df834ac469a"><code>a1e4ed7f3cf72734d518e12ea6aa1df834ac469a</code></a> | February 19, 2025 | <code>packages/protocol/contracts/shared/tokenvault/ERC20Vault.sol</code><br><code>packages/protocol/contracts/layer1/forced-inclusion/TaikoWrapper.sol</code><br><code>packages/protocol/contracts/layer1/forced-inclusion/ForcedInclusionStore.sol</code><br><code>packages/protocol/contracts/layer1/based/TaikoInbox.sol</code><br><code>packages/protocol/contracts/shared/bridge/Bridge.sol</code> (explicitly not audited) |
 | <a href="https://github.com/taikoxyz/taiko-mono/pull/19013/commits/3e9cd7333311b7eeaf726d8805480ae3df22cdc2"><code>3e9cd7333311b7eeaf726d8805480ae3df22cdc2</code></a> | March 1, 2025 | <code>packages/protocol/contracts/layer1/forced-inclusion/TaikoWrapper.sol</code> |
 | <a href="https://github.com/taikoxyz/taiko-mono/commit/cc06bfae84d8480af0a91e8bdf175b9ed9c52e31"><code>cc06bfae84d8480af0a91e8bdf175b9ed9c52e31</code></a> | March 1, 2025 | <code>packages/protocol/contracts/layer1/forced-inclusion/TaikoWrapper.sol</code> |
 | <a href="https://github.com/taikoxyz/taiko-mono/pull/19017/commits/e913a2cc3a4b6c4dc1dc1ca65ae5a2505558c85d"><code>e913a2cc3a4b6c4dc1dc1ca65ae5a2505558c85d</code></a> | March 1, 2025 | <code>packages/protocol/contracts/layer1/based/TaikoInbox.sol</code> |
@@ -158,6 +165,8 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Halborn
 - Date: 2025-03-24
 - Description: Final Halborn assessment of the Taiko DAO Aragon plugins and factory in aragon/taiko-contracts at eed36d3, with 1 Low and 12 Informational findings. Remediations were reviewed in six commits of pull request #50.
+- Code the report does not list: not mentioned by the report
+- Third-party dependencies: the report says they were not reviewed
 
 ### Repository: <a href="https://github.com/aragon/taiko-contracts"><code>aragon/taiko-contracts</code></a>
 
@@ -177,6 +186,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: OpenZeppelin
 - Date: 2026-01-19
 - Description: OpenZeppelin diff re-audit (2025-12-15 to 2025-12-24) of the redesigned Shasta protocol contracts in taikoxyz/taiko-mono, covering the diff 5034456...430b332, a second diff 430b332...2ad7378 and full reviews of new files at 430b332. It reports 3 Low and 3 Note findings, fixed in pull requests #21161-#21166.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/taikoxyz/taiko-mono"><code>taikoxyz/taiko-mono</code></a>
 
@@ -198,6 +208,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: OpenZeppelin
 - Date: 2026-01-29
 - Description: OpenZeppelin audit (2025-11-10 to 2025-12-05) of the Shasta protocol contracts in taikoxyz/taiko-mono at 5034456: Inbox variants, codecs and libraries, forced inclusion, PreconfWhitelist, SGX/RISC0/SP1 and compose verifiers, Anchor, BondManager and SignalService. It reports 6 Critical, 2 High, 4 Medium, 9 Low and 7 Note findings with fixes in per-finding pull requests.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/taikoxyz/taiko-mono"><code>taikoxyz/taiko-mono</code></a>
 
@@ -218,11 +229,12 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/taikoxyz/taiko-mono/commit/837116bde462c5195f7d4a10731b6c05be68a85c"><code>837116bde462c5195f7d4a10731b6c05be68a85c</code></a> | December 15, 2025 | <code>packages/protocol/contracts/layer1/preconf/impl/PreconfWhitelist.sol</code> |
 | <a href="https://github.com/taikoxyz/taiko-mono/commit/14fe283c9969ea1a273a185f4ed922bf10f8e2bc"><code>14fe283c9969ea1a273a185f4ed922bf10f8e2bc</code></a> | December 15, 2025 | <code>packages/protocol/contracts/layer1/verifiers/SP1Verifier.sol</code><br><code>packages/protocol/contracts/layer1/verifiers/compose/ComposeVerifier.sol</code><br><code>packages/protocol/contracts/shared/fork-router/ForkRouter.sol</code> |
 
-## Taiko Audit Report (QuillAudits)
+## Taiko Audit Report
 
 - Report: [2024_02-quillaudits-taiko-bridge-vaults-audit.md](<reports/2024_02-quillaudits-taiko-bridge-vaults-audit.md>)
 - Auditor: QuillAudits
 - Description: QuillAudits review of the Taiko bridge, signal service, ERC20/ERC721/ERC1155 vaults and bridged token contracts on the based_contestable_zkrollup branch of taiko-mono, reporting four High findings in the Bridge and vaults. Fixes were verified on main at f7a12b8 plus a few follow-up pull requests.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/taikoxyz/taiko-mono"><code>taikoxyz/taiko-mono</code></a>
 
@@ -234,11 +246,13 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/taikoxyz/taiko-mono/commit/80a7d1fedea2c866758dac316f67c65a65ee8f91"><code>80a7d1fedea2c866758dac316f67c65a65ee8f91</code></a> | February 24, 2024 | <code>packages/protocol/contracts/common/AddressManager.sol</code> |
 | <a href="https://github.com/taikoxyz/taiko-mono/tree/based_contestable_zkrollup"><code>based_contestable_zkrollup</code></a> (mutable branch) | — | <code>packages/protocol/contracts/bridge/Bridge.sol</code><br><code>packages/protocol/contracts/signal/SignalService.sol</code><br><code>packages/protocol/contracts/tokenvault/ERC20Vault.sol</code><br><code>packages/protocol/contracts/tokenvault/ERC721Vault.sol</code><br><code>packages/protocol/contracts/tokenvault/ERC1155Vault.sol</code><br><code>packages/protocol/contracts/tokenvault/BridgedERC721.sol</code><br><code>packages/protocol/contracts/tokenvault/BridgedERC1155.sol</code><br><code>packages/protocol/contracts/common/OwnerUUPSUpgradable.sol</code><br><code>packages/protocol/contracts/common/EssentialContract.sol</code><br><code>packages/protocol/contracts/common/AddressManager.sol</code><br><code>packages/protocol/contracts/libs/LibAddress.sol</code> |
 
-## Taiko Smart Contract Security Assessment (Sigma Prime)
+## Taiko Smart Contract Security Assessment
 
 - Report: [2024_02-sigma-prime-taiko-smart-contract-security-assessment.md](<reports/2024_02-sigma-prime-taiko-smart-contract-security-assessment.md>)
 - Auditor: Sigma Prime
 - Description: Sigma Prime security assessment of all Solidity contracts in the taiko-mono protocol directories (4844, bridge, common, L1, L2, libs, signal, thirdparty, tokenvault), covering the contestable rollup, prover assignment hooks, SGX verifier, bridge and vaults. It reports 3 Critical and 5 High findings, all resolved in the listed pull requests and retested at 59c322d.
+- Code the report does not list: not mentioned by the report
+- Third-party dependencies: the report says they were not reviewed
 
 ### Repository: <a href="https://github.com/taikoxyz/taiko-mono"><code>taikoxyz/taiko-mono</code></a>
 

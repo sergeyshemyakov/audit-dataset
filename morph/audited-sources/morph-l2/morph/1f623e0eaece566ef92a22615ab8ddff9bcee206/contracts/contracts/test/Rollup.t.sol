@@ -211,7 +211,8 @@ contract RollupCommitBatchTest is L1MessageBaseTest {
         bitmap = new bytes(64);
         assembly {
             mstore(
-                add(bitmap, add(0x20, 0)), 77194726158210796949047323339125271902179989777093709359638389338608753093160
+                add(bitmap, add(0x20, 0)),
+                77194726158210796949047323339125271902179989777093709359638389338608753093160
             ) // bitmap0
             mstore(add(bitmap, add(0x20, 32)), 42) // bitmap1
         }
@@ -373,16 +374,18 @@ contract RollupTest is L1MessageBaseTest {
         // batch header length too small, revert
         hevm.startPrank(alice);
         hevm.expectRevert("batch header length too small");
-        batchDataInput =
-            IRollup.BatchDataInput(0, new bytes(120), new bytes[](1), new bytes(0), stateRoot, stateRoot, getTreeRoot());
+        batchDataInput = IRollup.BatchDataInput(
+            0, new bytes(120), new bytes[](1), new bytes(0), stateRoot, stateRoot, getTreeRoot()
+        );
         rollup.commitBatch(batchDataInput, batchSignatureInput);
         hevm.stopPrank();
 
         // wrong bitmap length, revert
         hevm.startPrank(alice);
         hevm.expectRevert("wrong bitmap length");
-        batchDataInput =
-            IRollup.BatchDataInput(0, new bytes(122), new bytes[](1), new bytes(0), stateRoot, stateRoot, getTreeRoot());
+        batchDataInput = IRollup.BatchDataInput(
+            0, new bytes(122), new bytes[](1), new bytes(0), stateRoot, stateRoot, getTreeRoot()
+        );
         rollup.commitBatch(batchDataInput, batchSignatureInput);
         hevm.stopPrank();
 

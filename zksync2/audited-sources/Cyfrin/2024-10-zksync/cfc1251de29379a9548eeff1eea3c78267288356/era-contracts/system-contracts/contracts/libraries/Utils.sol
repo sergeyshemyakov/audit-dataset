@@ -2,8 +2,8 @@
 // We use a floating point pragma here so it can be used within other projects that interact with the ZKsync ecosystem without using our exact pragma version.
 pragma solidity ^0.8.20;
 
+import {BytecodeError, MalformedBytecode, Overflow} from "../SystemContractErrors.sol";
 import {EfficientCall} from "./EfficientCall.sol";
-import {MalformedBytecode, BytecodeError, Overflow} from "../SystemContractErrors.sol";
 
 /**
  * @author Matter Labs
@@ -103,8 +103,7 @@ library Utils {
             revert MalformedBytecode(BytecodeError.WordsMustBeOdd);
         }
         hashedBytecode =
-            EfficientCall.sha(_bytecode) &
-            0x00000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF;
+            EfficientCall.sha(_bytecode) & 0x00000000FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF;
         // Setting the version of the hash
         hashedBytecode = (hashedBytecode | bytes32(uint256(1 << 248)));
         // Setting the length

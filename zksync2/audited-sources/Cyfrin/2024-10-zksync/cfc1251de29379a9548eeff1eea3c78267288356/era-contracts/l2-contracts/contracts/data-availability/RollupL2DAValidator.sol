@@ -2,14 +2,14 @@
 
 pragma solidity 0.8.24;
 
+import {PUBDATA_CHUNK_PUBLISHER} from "../L2ContractHelper.sol";
 import {IL2DAValidator} from "../interfaces/IL2DAValidator.sol";
 import {StateDiffL2DAValidator} from "./StateDiffL2DAValidator.sol";
-import {PUBDATA_CHUNK_PUBLISHER} from "../L2ContractHelper.sol";
 
-import {SafeCast} from "@openzeppelin/contracts-v4/utils/math/SafeCast.sol";
 import {EfficientCall} from "@matterlabs/zksync-contracts/l2/system-contracts/libraries/EfficientCall.sol";
+import {SafeCast} from "@openzeppelin/contracts-v4/utils/math/SafeCast.sol";
 
-import {ReconstructionMismatch, PubdataField} from "./DAErrors.sol";
+import {PubdataField, ReconstructionMismatch} from "./DAErrors.sol";
 
 /// Rollup DA validator. It will publish data that would allow to use either calldata or blobs.
 contract RollupL2DAValidator is IL2DAValidator, StateDiffL2DAValidator {
@@ -25,11 +25,8 @@ contract RollupL2DAValidator is IL2DAValidator, StateDiffL2DAValidator {
         // Operator data, that is related to the DA itself
         bytes calldata _totalL2ToL1PubdataAndStateDiffs
     ) external returns (bytes32 outputHash) {
-        (bytes32 stateDiffHash, bytes calldata _totalPubdata, bytes calldata leftover) = _produceStateDiffPubdata(
-            _chainedMessagesHash,
-            _chainedBytecodesHash,
-            _totalL2ToL1PubdataAndStateDiffs
-        );
+        (bytes32 stateDiffHash, bytes calldata _totalPubdata, bytes calldata leftover) =
+            _produceStateDiffPubdata(_chainedMessagesHash, _chainedBytecodesHash, _totalL2ToL1PubdataAndStateDiffs);
 
         /// Check for calldata strict format
         if (leftover.length != 0) {

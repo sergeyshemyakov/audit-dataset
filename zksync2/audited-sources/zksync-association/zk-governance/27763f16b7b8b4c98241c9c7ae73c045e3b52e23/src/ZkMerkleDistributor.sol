@@ -4,7 +4,6 @@ pragma solidity 0.8.24;
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 import {MerkleProof} from "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol";
-
 import {SignatureChecker} from "@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol";
 import {BitMaps} from "@openzeppelin/contracts/utils/structs/BitMaps.sol";
 import {IMintableAndDelegatable} from "src/interfaces/IMintableAndDelegatable.sol";
@@ -185,7 +184,9 @@ contract ZkMerkleDistributor is EIP712, Nonces {
 
         // Use delegateOnBehalf to delegate on behalf of the claimer.
         // Catch delegateOnBehalf reverts caused by a front-run delegateOnBehalf so entire claim doesn't revert.
-        try TOKEN.delegateOnBehalf(msg.sender, _delegateInfo.delegatee, _delegateInfo.expiry, _delegateInfo.signature) {}
+        try TOKEN.delegateOnBehalf(
+            msg.sender, _delegateInfo.delegatee, _delegateInfo.expiry, _delegateInfo.signature
+        ) {}
             catch (bytes memory) {}
     }
 
@@ -237,7 +238,8 @@ contract ZkMerkleDistributor is EIP712, Nonces {
         // Catch delegateOnBehalf reverts caused by a front-run delegateOnBehalf so entire claim doesn't revert.
         try TOKEN.delegateOnBehalf(
             _claimSignatureInfo.claimant, _delegateInfo.delegatee, _delegateInfo.expiry, _delegateInfo.signature
-        ) {} catch (bytes memory) {}
+        ) {}
+            catch (bytes memory) {}
     }
 
     /// @notice Allows the admin to sweep unclaimed tokens to a given address.

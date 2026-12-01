@@ -3,7 +3,6 @@
 pragma solidity ^0.8.0;
 
 import "../common/interfaces/IAllowList.sol";
-
 import "./Config.sol";
 import "./facets/Base.sol";
 import "./interfaces/IExecutor.sol";

@@ -5,7 +5,6 @@ import "forge-std/console2.sol";
 
 import {IRecord} from "../L2/staking/IRecord.sol";
 import {L2Staking} from "../L2/staking/L2Staking.sol";
-
 import {ICrossDomainMessenger} from "../libraries/ICrossDomainMessenger.sol";
 import {Types} from "../libraries/common/Types.sol";
 import {Predeploys} from "../libraries/constants/Predeploys.sol";

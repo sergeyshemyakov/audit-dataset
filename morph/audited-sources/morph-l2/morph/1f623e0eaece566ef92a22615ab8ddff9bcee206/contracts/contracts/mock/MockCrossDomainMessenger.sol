@@ -9,11 +9,10 @@ import {ICrossDomainMessenger} from "../libraries/ICrossDomainMessenger.sol";
 contract MockCrossDomainMessenger is ICrossDomainMessenger {
     address public override xDomainMessageSender;
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
+
     function setXDomainMessageSender(address _xDomainMessageSender) external {
         xDomainMessageSender = _xDomainMessageSender;
     }
@@ -36,8 +35,7 @@ contract MockCrossDomainMessenger is ICrossDomainMessenger {
 
     function sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit, address _refundAddress)
         external
-        payable
-    {}
+        payable {}
 
     function messageNonce() external pure returns (uint256) {
         return 0;

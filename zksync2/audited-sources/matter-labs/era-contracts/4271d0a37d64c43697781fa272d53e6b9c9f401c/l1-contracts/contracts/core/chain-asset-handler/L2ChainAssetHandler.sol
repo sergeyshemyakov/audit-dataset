@@ -7,7 +7,6 @@ import {ETH_TOKEN_ADDRESS} from "../../common/Config.sol";
 import {InvalidCaller} from "../../common/L1ContractErrors.sol";
 import {L2_COMPLEX_UPGRADER_ADDR} from "../../common/l2-helpers/L2ContractAddresses.sol";
 import {DataEncoding} from "../../common/libraries/DataEncoding.sol";
-
 import {IL1Bridgehub} from "../bridgehub/IL1Bridgehub.sol";
 import {IMessageRootBase} from "../message-root/IMessageRoot.sol";
 import {ChainAssetHandlerBase} from "./ChainAssetHandlerBase.sol";

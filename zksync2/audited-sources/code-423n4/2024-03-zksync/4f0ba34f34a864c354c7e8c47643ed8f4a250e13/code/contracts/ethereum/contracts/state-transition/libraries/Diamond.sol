@@ -2,8 +2,8 @@
 
 pragma solidity 0.8.20;
 
-import {SafeCast} from "@openzeppelin/contracts/utils/math/SafeCast.sol";
 import {UncheckedMath} from "../../common/libraries/UncheckedMath.sol";
+import {SafeCast} from "@openzeppelin/contracts/utils/math/SafeCast.sol";
 
 /// @author Matter Labs
 /// @custom:security-contact security@matterlabs.dev
@@ -216,9 +216,7 @@ library Diamond {
         }
 
         ds.selectorToFacet[_selector] = SelectorToFacet({
-            facetAddress: _facet,
-            selectorPosition: selectorPosition,
-            isFreezable: _isSelectorFreezable
+            facetAddress: _facet, selectorPosition: selectorPosition, isFreezable: _isSelectorFreezable
         });
         ds.facetToSelectors[_facet].selectors.push(_selector);
     }

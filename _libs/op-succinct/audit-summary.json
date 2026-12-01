@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "_libs/op-succinct",
   "reports": [
     {
@@ -76,7 +76,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "cantina-op-succinct-lite-2025-03",
@@ -131,7 +132,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zellic-op-succinct-v3-2025-07",
@@ -216,7 +218,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zellic-op-succinct-altda-2026-09",
@@ -427,7 +430,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     }
   ]
 }

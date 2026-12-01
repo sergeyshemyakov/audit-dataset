@@ -3,7 +3,6 @@
 pragma solidity 0.8.24;
 
 import {L2_TO_L1_LOG_SERIALIZE_SIZE, MAX_GAS_PER_TRANSACTION} from "../../common/Config.sol";
-
 import {EmptyAssetId, TooMuchGas, ZeroAddress} from "../../common/L1ContractErrors.sol";
 import {IDiamondInit, InitializeData} from "../chain-interfaces/IDiamondInit.sol";
 import {Diamond} from "../libraries/Diamond.sol";
@@ -24,11 +23,7 @@ contract DiamondInit is ZKChainBase, IDiamondInit {
     /// @notice ZK chain diamond contract initialization
     /// @return Magic 32 bytes, which indicates that the contract logic is expected to be used as a diamond proxy
     /// initializer
-    function initialize(InitializeData calldata _initializeData)
-        external
-        reentrancyGuardInitializer
-        returns (bytes32)
-    {
+    function initialize(InitializeData calldata _initializeData) external reentrancyGuardInitializer returns (bytes32) {
         if (address(_initializeData.verifier) == address(0)) {
             revert ZeroAddress();
         }

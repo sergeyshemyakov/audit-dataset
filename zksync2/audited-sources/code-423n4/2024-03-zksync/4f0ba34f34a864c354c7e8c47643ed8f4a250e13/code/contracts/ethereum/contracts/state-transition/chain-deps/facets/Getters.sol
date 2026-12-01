@@ -2,14 +2,14 @@
 
 pragma solidity 0.8.20;
 
-import {ZkSyncStateTransitionBase} from "./ZkSyncStateTransitionBase.sol";
-import {PubdataPricingMode} from "../ZkSyncStateTransitionStorage.sol";
-import {VerifierParams} from "../../../state-transition/chain-interfaces/IVerifier.sol";
-import {Diamond} from "../../libraries/Diamond.sol";
-import {PriorityQueue, PriorityOperation} from "../../../state-transition/libraries/PriorityQueue.sol";
 import {UncheckedMath} from "../../../common/libraries/UncheckedMath.sol";
+import {VerifierParams} from "../../../state-transition/chain-interfaces/IVerifier.sol";
+import {PriorityOperation, PriorityQueue} from "../../../state-transition/libraries/PriorityQueue.sol";
 import {IGetters} from "../../chain-interfaces/IGetters.sol";
 import {ILegacyGetters} from "../../chain-interfaces/ILegacyGetters.sol";
+import {Diamond} from "../../libraries/Diamond.sol";
+import {PubdataPricingMode} from "../ZkSyncStateTransitionStorage.sol";
+import {ZkSyncStateTransitionBase} from "./ZkSyncStateTransitionBase.sol";
 
 // While formally the following import is not used, it is needed to inherit documentation from it
 import {IZkSyncStateTransitionBase} from "../../chain-interfaces/IZkSyncStateTransitionBase.sol";

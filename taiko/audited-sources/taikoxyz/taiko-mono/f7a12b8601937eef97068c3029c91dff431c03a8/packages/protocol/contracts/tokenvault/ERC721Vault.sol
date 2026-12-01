@@ -82,8 +82,13 @@ contract ERC721Vault is BaseNFTVault, IERC721ReceiverUpgradeable {
     }
 
     /// @inheritdoc IMessageInvocable
-    function onMessageInvocation(bytes calldata data) external payable nonReentrant whenNotPaused 
-    // onlyFromBridge
+    function onMessageInvocation(bytes calldata data)
+        external
+        payable
+        nonReentrant
+        whenNotPaused
+        // onlyFromBridge
+
     {
         (CanonicalNFT memory ctoken, address from, address to, uint256[] memory tokenIds) =
             abi.decode(data, (CanonicalNFT, address, address, uint256[]));
@@ -120,7 +125,8 @@ contract ERC721Vault is BaseNFTVault, IERC721ReceiverUpgradeable {
         override
         nonReentrant
         whenNotPaused
-    // onlyFromBridge
+        // onlyFromBridge
+
     {
         // `onlyFromBridge` checked in checkRecallMessageContext
         checkRecallMessageContext();

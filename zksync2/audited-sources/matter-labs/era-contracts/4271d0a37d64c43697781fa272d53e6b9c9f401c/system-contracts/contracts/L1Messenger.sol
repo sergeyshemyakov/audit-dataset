@@ -4,22 +4,22 @@ pragma solidity 0.8.28;
 
 import {IL1Messenger, L2ToL1Log} from "./interfaces/IL1Messenger.sol";
 
-import {SystemContractBase} from "./abstract/SystemContractBase.sol";
-import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
-import {EfficientCall} from "./libraries/EfficientCall.sol";
-import {L2DAValidator} from "./libraries/L2DAValidator.sol";
-import {Utils} from "./libraries/Utils.sol";
 import {
     COMPUTATIONAL_PRICE_FOR_PUBDATA,
+    L2DACommitmentScheme,
+    L2_L1_LOGS_TREE_DEFAULT_LEAF_HASH,
     L2_TO_L1_LOGS_MERKLE_TREE_LEAVES,
     L2_TO_L1_LOG_SERIALIZE_SIZE,
-    L2_L1_LOGS_TREE_DEFAULT_LEAF_HASH,
-    SystemLogKey,
-    L2DACommitmentScheme
+    SystemLogKey
 } from "./Constants.sol";
 import {KNOWN_CODE_STORAGE_CONTRACT, L2_MESSAGE_ROOT, SYSTEM_CONTEXT_CONTRACT} from "./Contracts.sol";
 import {PubdataField, ReconstructionMismatch, TooManyL2ToL1Logs} from "./SystemContractErrors.sol";
+import {SystemContractBase} from "./abstract/SystemContractBase.sol";
 import {IL2DAValidator} from "./interfaces/IL2DAValidator.sol";
+import {EfficientCall} from "./libraries/EfficientCall.sol";
+import {L2DAValidator} from "./libraries/L2DAValidator.sol";
+import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
+import {Utils} from "./libraries/Utils.sol";
 
 /**
  * @author Matter Labs
@@ -79,11 +79,11 @@ contract L1Messenger is IL1Messenger, SystemContractBase {
     /// @param _key The `key` part of the L2Log.
     /// @param _value The `value` part of the L2Log.
     /// @dev Can be called only by a system contract.
-    function sendL2ToL1Log(
-        bool _isService,
-        bytes32 _key,
-        bytes32 _value
-    ) external onlyCallFromSystemContract returns (uint256 logIdInMerkleTree) {
+    function sendL2ToL1Log(bool _isService, bytes32 _key, bytes32 _value)
+        external
+        onlyCallFromSystemContract
+        returns (uint256 logIdInMerkleTree)
+    {
         L2ToL1Log memory l2ToL1Log = L2ToL1Log({
             l2ShardId: 0,
             isService: _isService,
@@ -160,10 +160,8 @@ contract L1Messenger is IL1Messenger, SystemContractBase {
         // - keccakGasCost(64) and gasSpentOnMessageHashing when reconstructing Messages
         // - at most 1 time keccakGasCost(64) when building the Merkle tree (as merkle tree can contain
         // ~2*N nodes, where the first N nodes are leaves the hash of which is calculated on the previous step).
-        uint256 gasToPay = keccakGasCost(L2_TO_L1_LOG_SERIALIZE_SIZE) +
-            3 * keccakGasCost(64) +
-            gasSpentOnMessageHashing +
-            COMPUTATIONAL_PRICE_FOR_PUBDATA * pubdataLen;
+        uint256 gasToPay = keccakGasCost(L2_TO_L1_LOG_SERIALIZE_SIZE) + 3 * keccakGasCost(64) + gasSpentOnMessageHashing
+            + COMPUTATIONAL_PRICE_FOR_PUBDATA * pubdataLen;
         SystemContractHelper.burnGas(Utils.safeCastToU32(gasToPay), uint32(pubdataLen));
 
         emit L1MessageSent(msg.sender, hash, _message);
@@ -171,9 +169,11 @@ contract L1Messenger is IL1Messenger, SystemContractBase {
 
     /// @dev Can be called only by KnownCodesStorage system contract.
     /// @param _bytecodeHash Hash of bytecode being published to L1.
-    function requestBytecodeL1Publication(
-        bytes32 _bytecodeHash
-    ) external override onlyCallFrom(address(KNOWN_CODE_STORAGE_CONTRACT)) {
+    function requestBytecodeL1Publication(bytes32 _bytecodeHash)
+        external
+        override
+        onlyCallFrom(address(KNOWN_CODE_STORAGE_CONTRACT))
+    {
         chainedL1BytecodesRevealDataHash = keccak256(abi.encode(chainedL1BytecodesRevealDataHash, _bytecodeHash));
 
         uint256 bytecodeLen = Utils.bytecodeLenInBytes(_bytecodeHash);
@@ -185,9 +185,7 @@ contract L1Messenger is IL1Messenger, SystemContractBase {
         }
 
         // We need to charge cost of hashing, as it will be used in `publishPubdataAndClearState`
-        uint256 gasToPay = sha256GasCost(bytecodeLen) +
-            keccakGasCost(64) +
-            COMPUTATIONAL_PRICE_FOR_PUBDATA * pubdataLen;
+        uint256 gasToPay = sha256GasCost(bytecodeLen) + keccakGasCost(64) + COMPUTATIONAL_PRICE_FOR_PUBDATA * pubdataLen;
         SystemContractHelper.burnGas(Utils.safeCastToU32(gasToPay), uint32(pubdataLen));
 
         emit BytecodeL1PublicationRequested(_bytecodeHash);
@@ -204,10 +202,10 @@ contract L1Messenger is IL1Messenger, SystemContractBase {
     ///      part of the committed pubdata.
     /// @dev Performs calculation of L2ToL1Logs merkle tree root, "sends" such root and L2 DA commitment
     /// to L1 using low-level (VM) L2Log.
-    function publishPubdataAndClearState(
-        L2DACommitmentScheme _l2DACommitmentScheme,
-        bytes calldata _operatorInput
-    ) external onlyCallFromBootloader {
+    function publishPubdataAndClearState(L2DACommitmentScheme _l2DACommitmentScheme, bytes calldata _operatorInput)
+        external
+        onlyCallFromBootloader
+    {
         uint256 calldataPtr = 0;
 
         // Note that provided function sig and values of hashes are used only for backward compatibility and sanity checks.
@@ -255,9 +253,7 @@ contract L1Messenger is IL1Messenger, SystemContractBase {
         // Sanity check
         if (inputChainedBytecodesHash != chainedL1BytecodesRevealDataHash) {
             revert ReconstructionMismatch(
-                PubdataField.InputBytecodeHash,
-                chainedL1BytecodesRevealDataHash,
-                inputChainedBytecodesHash
+                PubdataField.InputBytecodeHash, chainedL1BytecodesRevealDataHash, inputChainedBytecodesHash
             );
         }
         calldataPtr += 32;
@@ -288,18 +284,15 @@ contract L1Messenger is IL1Messenger, SystemContractBase {
         // We need to ensure that length is enough to read all logs
         if (length < 4 + numberOfL2ToL1Logs * L2_TO_L1_LOG_SERIALIZE_SIZE) {
             revert ReconstructionMismatch(
-                PubdataField.Length,
-                bytes32(4 + numberOfL2ToL1Logs * L2_TO_L1_LOG_SERIALIZE_SIZE),
-                bytes32(length)
+                PubdataField.Length, bytes32(4 + numberOfL2ToL1Logs * L2_TO_L1_LOG_SERIALIZE_SIZE), bytes32(length)
             );
         }
 
         bytes32[] memory l2ToL1LogsTreeArray = new bytes32[](L2_TO_L1_LOGS_MERKLE_TREE_LEAVES);
         bytes32 reconstructedChainedLogsHash = bytes32(0);
         for (uint256 i = 0; i < numberOfL2ToL1Logs; ++i) {
-            bytes32 hashedLog = EfficientCall.keccak(
-                _operatorInput[calldataPtr:calldataPtr + L2_TO_L1_LOG_SERIALIZE_SIZE]
-            );
+            bytes32 hashedLog =
+                EfficientCall.keccak(_operatorInput[calldataPtr:calldataPtr + L2_TO_L1_LOG_SERIALIZE_SIZE]);
             calldataPtr += L2_TO_L1_LOG_SERIALIZE_SIZE;
             l2ToL1LogsTreeArray[i] = hashedLog;
             reconstructedChainedLogsHash = keccak256(abi.encode(reconstructedChainedLogsHash, hashedLog));
@@ -315,9 +308,8 @@ contract L1Messenger is IL1Messenger, SystemContractBase {
         while (nodesOnCurrentLevel > 1) {
             nodesOnCurrentLevel /= 2;
             for (uint256 i = 0; i < nodesOnCurrentLevel; ++i) {
-                l2ToL1LogsTreeArray[i] = keccak256(
-                    abi.encode(l2ToL1LogsTreeArray[2 * i], l2ToL1LogsTreeArray[2 * i + 1])
-                );
+                l2ToL1LogsTreeArray[i] =
+                    keccak256(abi.encode(l2ToL1LogsTreeArray[2 * i], l2ToL1LogsTreeArray[2 * i + 1]));
             }
         }
         bytes32 localLogsRootHash = l2ToL1LogsTreeArray[0];
@@ -354,9 +346,7 @@ contract L1Messenger is IL1Messenger, SystemContractBase {
             bytes32(uint256(_l2DACommitmentScheme))
         );
         SystemContractHelper.toL1(
-            true,
-            bytes32(uint256(SystemLogKey.L2_DA_VALIDATOR_OUTPUT_HASH_KEY)),
-            l2DAValidatorOutputhash
+            true, bytes32(uint256(SystemLogKey.L2_DA_VALIDATOR_OUTPUT_HASH_KEY)), l2DAValidatorOutputhash
         );
 
         /// Clear logs state

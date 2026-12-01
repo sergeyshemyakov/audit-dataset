@@ -10,7 +10,6 @@ import {UncheckedMath} from "../../../common/libraries/UncheckedMath.sol";
 import {IL1Bridgehub} from "../../../core/bridgehub/IL1Bridgehub.sol";
 import {VerifierParams} from "../../../state-transition/chain-interfaces/IVerifier.sol";
 import {PriorityTree} from "../../../state-transition/libraries/PriorityTree.sol";
-
 import {IGetters} from "../../chain-interfaces/IGetters.sol";
 import {ILegacyGetters} from "../../chain-interfaces/ILegacyGetters.sol";
 import {Diamond} from "../../libraries/Diamond.sol";

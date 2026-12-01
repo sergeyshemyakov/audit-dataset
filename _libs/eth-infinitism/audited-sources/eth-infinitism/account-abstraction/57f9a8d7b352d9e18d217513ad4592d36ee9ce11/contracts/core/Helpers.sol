@@ -4,9 +4,9 @@ pragma solidity ^0.8.28;
 /* solhint-disable no-inline-assembly */
 
 /*
-  * For simulation purposes, validateUserOp (and validatePaymasterUserOp)
-  * must return this value in case of signature failure, instead of revert.
-  */
+ * For simulation purposes, validateUserOp (and validatePaymasterUserOp)
+ * must return this value in case of signature failure, instead of revert.
+ */
 uint256 constant SIG_VALIDATION_FAILED = 1;
 
 /*

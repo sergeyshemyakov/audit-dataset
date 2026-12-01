@@ -9,6 +9,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Cantina (Slowfi, solo review)
 - Date: 2025-08-05
 - Description: Cantina solo security review (July 28-29, 2025) of the Facet ZK fault-proof rollup contract contracts/src/Rollup.sol in 0xFacet/zk-fault-proofs at commit e85de243, covering proposal submission, challenge and canonical-resolution logic together with the fixes landed in PR 23. Ten issues were reported, all Gas Optimization or Informational, and L1Bridge.sol was explicitly treated as out of scope.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/0xFacet/zk-fault-proofs"><code>0xFacet/zk-fault-proofs</code></a>
 
@@ -26,6 +27,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Zellic
 - Date: 2024-11-04
 - Description: Zellic assessment (October 17-23, 2024) of the Facet bridge in 0xFacet/facet-optimism at commit 331bb685, covering the L1 and L2 standard bridge, cross-domain messenger, OptimismPortal and supporting libraries plus the op-node driver, status and sync files that deviate from Optimism. No Critical, High, Medium or Low findings were reported; the single informational finding concerned a deploy script.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/0xFacet/facet-optimism"><code>0xFacet/facet-optimism</code></a>
 
@@ -41,27 +43,13 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/0xFacet/facet-node/blob/f7c6ea669522efd437c92a3f36fae057c73e4bbf/contracts/src/libraries/FacetERC20.sol"><code>f7c6ea669522efd437c92a3f36fae057c73e4bbf</code></a> | October 28, 2024 | <code>contracts/src/libraries/FacetERC20.sol</code> (explicitly not audited) |
 
-## Facet Geth Blockchain Security Assessment
-
-- Report: [Zellic_Facet_Geth_Audit_Report.md](<reports/Zellic_Facet_Geth_Audit_Report.md>)
-- Auditor: Zellic
-- Date: 2024-09-22
-- Description: Zellic assessment (September 5-9, 2024) of the Facet Geth execution client (0xFacet/facet-geth) at commit 06b5f6e0, focusing on the deviations from op-geth that could freeze or leak L2 assets or halt the chain. One Critical finding, a panic in the newly added sqrtWithFloatPrecision precompile in core/vm/contracts.go, was reported and later remediated by removing the precompile.
-
-### Repository: <a href="https://github.com/0xFacet/facet-geth"><code>0xFacet/facet-geth</code></a>
-
-| Revision | Commit date | Audited files or directories |
-| --- | --- | --- |
-| <a href="https://github.com/0xFacet/facet-geth/blob/06b5f6e039ccd79c34c3fb01333d3ccbc8b952db/core/vm/contracts.go"><code>06b5f6e039ccd79c34c3fb01333d3ccbc8b952db</code></a> | August 27, 2024 | <code>core/vm/contracts.go</code> (other) |
-| <a href="https://github.com/0xFacet/facet-geth/blob/bf0753a1f66c7c32f8a819e2e7e27187a3db28b1/core/vm/contracts.go"><code>bf0753a1f66c7c32f8a819e2e7e27187a3db28b1</code></a> | September 9, 2024 | <code>core/vm/contracts.go</code> (other) |
-| <a href="https://github.com/0xFacet/facet-geth/blob/c82cc6e60833cf1ba2040d0bd6145e6586f3e08e/core/vm/contracts.go"><code>c82cc6e60833cf1ba2040d0bd6145e6586f3e08e</code></a> | October 15, 2024 | <code>core/vm/contracts.go</code> (other) |
-
 ## Facet Node Comprehensive Security Assessment
 
 - Report: [Zellic_Facet_Node_Audit_Report.md](<reports/Zellic_Facet_Node_Audit_Report.md>)
 - Auditor: Zellic
 - Date: 2024-11-05
 - Description: Zellic assessment (September 30 - October 7, 2024) of the Facet node in 0xFacet/facet-node at commit 75877a54, covering L1 block import, Facet transaction derivation, the L1 attributes transaction and the FCT gas-token mint calculator. Two Medium findings in RLP decoding of Facet transactions were reported, and a scope extension reviewed the revised FCT mint mechanism together with L1Block.sol and op-node&#x27;s l1_block_info.go.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/0xFacet/facet-node"><code>0xFacet/facet-node</code></a>
 
@@ -89,6 +77,13 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | <a href="https://github.com/0xFacet/facet-optimism/blob/7bd9331b24e23879ebe5f6ebcb85447aaea7baac/packages/contracts-bedrock/src/L2/L1Block.sol"><code>7bd9331b24e23879ebe5f6ebcb85447aaea7baac</code></a> | October 30, 2024 | <code>packages/contracts-bedrock/src/L2/L1Block.sol</code><br><code>op-node/rollup/derive/l1_block_info.go</code> (other) |
 
 ## Irrelevant reports
+
+### Facet Geth Blockchain Security Assessment
+
+- Report: [irrelevant/Zellic_Facet_Geth_Audit_Report.md](<reports/irrelevant/Zellic_Facet_Geth_Audit_Report.md>)
+- Auditor: Zellic
+- Date: 2024-09-22
+- Description: Zellic assessment (September 5–9, 2024) of the Facet Geth execution client in 0xFacet/facet-geth, focusing on deviations from op-geth that could freeze assets or halt the chain. The scope consists entirely of offchain node software.
 
 ### Facet Migrations Smart Contract Security Assessment
 

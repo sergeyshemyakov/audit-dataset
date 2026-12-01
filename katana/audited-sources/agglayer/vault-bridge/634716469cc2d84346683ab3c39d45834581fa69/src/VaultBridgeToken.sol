@@ -2,13 +2,12 @@
 pragma solidity 0.8.28;
 
 // Main functionality.
-
-import {ERC20PermitUpgradeable} from
-    "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
 import {IERC4626} from "@openzeppelin/contracts/interfaces/IERC4626.sol";
 
 // Other functionality.
-
 import {ERC20PermitUser} from "./etc/ERC20PermitUser.sol";
 import {IVersioned} from "./etc/IVersioned.sol";
 import {AccessControlUpgradeable} from "@openzeppelin-contracts-upgradeable/access/AccessControlUpgradeable.sol";
@@ -22,7 +21,6 @@ import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 
 // External contracts.
 import {ILxLyBridge} from "./etc/ILxLyBridge.sol";
-
 import {IVaultBridgeTokenInitializer, NativeConverterInfo} from "./etc/IVaultBridgeTokenInitializer.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {IERC20Metadata} from "@openzeppelin/contracts/token/ERC20/extensions/IERC20Metadata.sol";
@@ -395,9 +393,8 @@ abstract contract VaultBridgeToken is
             _mint(address(this), shares);
 
             //  Bridge to the receiver.
-            $.lxlyBridge.bridgeAsset(
-                destinationNetworkId, receiver, shares, address(this), forceUpdateGlobalExitRoot, ""
-            );
+            $.lxlyBridge
+                .bridgeAsset(destinationNetworkId, receiver, shares, address(this), forceUpdateGlobalExitRoot, "");
 
             // Update the receiver.
             receiver = address(this);
@@ -700,20 +697,21 @@ abstract contract VaultBridgeToken is
 
         // Claim vbToken from LxLy Bridge.
         // @todo Review the hardcoded values.
-        $.lxlyBridge.claimAsset(
-            smtProofLocalExitRoot,
-            smtProofRollupExitRoot,
-            globalIndex,
-            mainnetExitRoot,
-            rollupExitRoot,
-            $.lxlyId,
-            address(this),
-            $.lxlyId,
-            destinationAddress,
-            amount,
-            // Todo: use the old optimization, but first fix test correctly
-            metadata
-        );
+        $.lxlyBridge
+            .claimAsset(
+                smtProofLocalExitRoot,
+                smtProofRollupExitRoot,
+                globalIndex,
+                mainnetExitRoot,
+                rollupExitRoot,
+                $.lxlyId,
+                address(this),
+                $.lxlyId,
+                destinationAddress,
+                amount,
+                // Todo: use the old optimization, but first fix test correctly
+                metadata
+            );
 
         // Set the return value.
         assets = convertToAssets(amount);

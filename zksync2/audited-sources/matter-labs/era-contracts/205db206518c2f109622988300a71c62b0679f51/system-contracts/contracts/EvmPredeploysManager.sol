@@ -2,9 +2,9 @@
 
 pragma solidity 0.8.24;
 
-import {IContractDeployer, ForceDeployment} from "./interfaces/IContractDeployer.sol";
-import {DEPLOYER_SYSTEM_CONTRACT, ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT} from "./Constants.sol";
-import {EVMEmulationNotSupported, InvalidInput, HashMismatch} from "./SystemContractErrors.sol";
+import {ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT, DEPLOYER_SYSTEM_CONTRACT} from "./Constants.sol";
+import {EVMEmulationNotSupported, HashMismatch, InvalidInput} from "./SystemContractErrors.sol";
+import {ForceDeployment, IContractDeployer} from "./interfaces/IContractDeployer.sol";
 import {EfficientCall} from "./libraries/EfficientCall.sol";
 
 /**
@@ -49,8 +49,8 @@ contract EvmPredeploysManager {
     /// @param constructorInput The input data for constructor
     function deployPredeployedContract(address contractAddress, bytes calldata constructorInput) external {
         if (
-            DEPLOYER_SYSTEM_CONTRACT.allowedBytecodeTypesToDeploy() !=
-            IContractDeployer.AllowedBytecodeTypes.EraVmAndEVM
+            DEPLOYER_SYSTEM_CONTRACT.allowedBytecodeTypesToDeploy()
+                != IContractDeployer.AllowedBytecodeTypes.EraVmAndEVM
         ) {
             revert EVMEmulationNotSupported();
         }

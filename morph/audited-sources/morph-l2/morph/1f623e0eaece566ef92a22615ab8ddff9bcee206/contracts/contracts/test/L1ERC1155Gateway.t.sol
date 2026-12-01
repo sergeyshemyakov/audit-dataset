@@ -7,7 +7,6 @@ import {ERC1155TokenReceiver} from "@rari-capital/solmate/src/tokens/ERC1155.sol
 import {IL1ERC1155Gateway} from "../L1/gateways/IL1ERC1155Gateway.sol";
 import {L1ERC1155Gateway} from "../L1/gateways/L1ERC1155Gateway.sol";
 import {IL1MessageQueue} from "../L1/rollup/IL1MessageQueue.sol";
-
 import {IL2ERC1155Gateway} from "../L2/gateways/IL2ERC1155Gateway.sol";
 import {ICrossDomainMessenger} from "../libraries/ICrossDomainMessenger.sol";
 import {AddressAliasHelper} from "../libraries/common/AddressAliasHelper.sol";

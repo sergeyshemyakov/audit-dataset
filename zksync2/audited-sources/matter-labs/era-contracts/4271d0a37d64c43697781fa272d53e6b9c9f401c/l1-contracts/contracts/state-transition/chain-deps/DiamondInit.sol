@@ -27,7 +27,6 @@ import {IChainTypeManager} from "../IChainTypeManager.sol";
 import {IDiamondInit, InitializeData} from "../chain-interfaces/IDiamondInit.sol";
 import {IVerifier} from "../chain-interfaces/IVerifier.sol";
 import {Diamond} from "../libraries/Diamond.sol";
-
 import {PriorityQueue} from "../libraries/PriorityQueue.sol";
 import {PriorityTree} from "../libraries/PriorityTree.sol";
 import {ZKChainBase} from "./facets/ZKChainBase.sol";
@@ -103,8 +102,8 @@ contract DiamondInit is ZKChainBase, IDiamondInit {
 
         // Fetch verifier from CTM based on protocol version to keep CTM as the single source of truth
         // and avoid including the verifier address in the diamond cut init calldata.
-        address verifier =
-            IChainTypeManager(_initializeData.chainTypeManager).protocolVersionVerifier(_initializeData.protocolVersion);
+        address verifier = IChainTypeManager(_initializeData.chainTypeManager)
+            .protocolVersionVerifier(_initializeData.protocolVersion);
         if (verifier == address(0)) {
             revert ZeroAddress();
         }

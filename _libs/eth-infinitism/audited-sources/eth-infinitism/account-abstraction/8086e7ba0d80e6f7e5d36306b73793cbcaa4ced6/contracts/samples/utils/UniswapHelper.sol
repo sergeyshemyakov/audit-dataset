@@ -16,7 +16,9 @@ abstract contract UniswapHelper {
     struct UniswapHelperConfig {
         /// @notice Minimum native asset amount to receive from a single swap
         uint256 minSwapAmount;
+
         uint24 uniswapPoolFee;
+
         uint8 slippage;
     }
 

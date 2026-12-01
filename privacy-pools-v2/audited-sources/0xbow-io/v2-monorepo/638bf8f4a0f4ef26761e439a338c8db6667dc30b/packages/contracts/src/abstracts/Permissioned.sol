@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.32;
-
 import {IAccessControl} from "@openzeppelin/contracts/access/IAccessControl.sol";
 import {ERC165Checker} from "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol";
 import {IPermissioned} from "interfaces/IPermissioned.sol";
@@ -10,13 +9,13 @@ import {IPermissioned} from "interfaces/IPermissioned.sol";
 /// on access router
 abstract contract Permissioned is IPermissioned {
     /*///////////////////////////////////////////////////////////////
-                            IMMUTABLES
+                              IMMUTABLES
     ///////////////////////////////////////////////////////////////*/
     /// @inheritdoc IPermissioned
     IAccessControl public immutable ACCESS_ROUTER;
 
     /*///////////////////////////////////////////////////////////////
-                            MODIFIERS
+                              MODIFIERS
     ///////////////////////////////////////////////////////////////*/
     /// @notice Checks if the caller has the required role
     /// @param _role The role to check
@@ -36,7 +35,7 @@ abstract contract Permissioned is IPermissioned {
     }
 
     /*///////////////////////////////////////////////////////////////
-                        INTERNAL FUNCTIONS
+                          INTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Checks if the caller has the required role

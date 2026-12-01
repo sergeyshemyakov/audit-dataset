@@ -15,7 +15,6 @@
 pragma solidity 0.8.24;
 
 import "../L1/ITaikoL1.sol";
-
 import "../automata-attestation/interfaces/IAttestation.sol";
 import "../automata-attestation/lib/QuoteV3Auth/V3Struct.sol";
 import "../common/EssentialContract.sol";

@@ -3,7 +3,6 @@ pragma solidity ^0.8.0;
 pragma abicoder v2;
 
 // OpenZeppelin v4
-
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 
@@ -16,6 +15,7 @@ import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Ini
  * internally (as internal transactions have a shielded token ID) and
  * withdrawable (to prevent user funds from being locked)
  */
+
 contract TokenWhitelist is Initializable, OwnableUpgradeable {
     // Events for offchain building of whitelist index
     event AddToTokenWhitelist(address indexed token);
@@ -32,6 +32,7 @@ contract TokenWhitelist is Initializable, OwnableUpgradeable {
      * @dev OpenZeppelin initializer ensures this can only be called once
      * @param _tokens - List of tokens to add to whitelist
      */
+
     function initializeTokenWhitelist(address[] calldata _tokens) internal initializer {
         // Push initial token whitelist to map
         addToWhitelist(_tokens);
@@ -44,6 +45,7 @@ contract TokenWhitelist is Initializable, OwnableUpgradeable {
      * @param _tokens - List of tokens to add to whitelist
      * @return success
      */
+
     function addToWhitelist(address[] calldata _tokens) public onlyOwner returns (bool success) {
         // Loop through token array
         for (uint256 i = 0; i < _tokens.length; i++) {
@@ -70,6 +72,7 @@ contract TokenWhitelist is Initializable, OwnableUpgradeable {
      * @param _tokens - List of tokens to remove from whitelist
      * @return success
      */
+
     function removeFromWhitelist(address[] calldata _tokens) external onlyOwner returns (bool success) {
         // Loop through token array
         for (uint256 i = 0; i < _tokens.length; i++) {

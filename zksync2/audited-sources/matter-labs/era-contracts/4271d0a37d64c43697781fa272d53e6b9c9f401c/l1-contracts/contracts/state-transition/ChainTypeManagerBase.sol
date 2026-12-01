@@ -6,7 +6,6 @@ import {SafeCast} from "@openzeppelin/contracts-v4/utils/math/SafeCast.sol";
 import {EnumerableMap} from "@openzeppelin/contracts-v4/utils/structs/EnumerableMap.sol";
 
 import {DEFAULT_L2_LOGS_TREE_ROOT_HASH, EMPTY_STRING_KECCAK, L2_TO_L1_LOG_SERIALIZE_SIZE} from "../common/Config.sol";
-
 import {
     ChainAlreadyLive,
     HashMismatch,
@@ -30,10 +29,8 @@ import {IAdmin} from "./chain-interfaces/IAdmin.sol";
 import {IDiamondInit} from "./chain-interfaces/IDiamondInit.sol";
 import {IExecutor} from "./chain-interfaces/IExecutor.sol";
 import {IMigrator} from "./chain-interfaces/IMigrator.sol";
-
 import {IZKChain} from "./chain-interfaces/IZKChain.sol";
 import {Diamond} from "./libraries/Diamond.sol";
-
 import {Ownable2StepUpgradeable} from "@openzeppelin/contracts-upgradeable-v4/access/Ownable2StepUpgradeable.sol";
 
 import {L2CanonicalTransaction, TxStatus} from "../common/Messaging.sol";
@@ -438,9 +435,7 @@ abstract contract ChainTypeManagerBase is IChainTypeManager, ReentrancyGuard, Ow
         // Create diamond cut data with empty facet cuts but with upgrade contract
         Diamond.FacetCut[] memory emptyFacetCuts = new Diamond.FacetCut[](0);
         Diamond.DiamondCutData memory diamondCut = Diamond.DiamondCutData({
-            facetCuts: emptyFacetCuts,
-            initAddress: _upgradeContract,
-            initCalldata: upgradeCalldata
+            facetCuts: emptyFacetCuts, initAddress: _upgradeContract, initCalldata: upgradeCalldata
         });
 
         // For patch upgrades, chain creation params don't change — carry forward from the old version.
@@ -683,9 +678,10 @@ abstract contract ChainTypeManagerBase is IChainTypeManager, ReentrancyGuard, Ow
             }
         }
         // genesis upgrade, deploys some contracts, sets chainId
-        IAdmin(zkChainAddress).genesisUpgrade(
-            l1GenesisUpgrade, address(IL1Bridgehub(BRIDGE_HUB).l1CtmDeployer()), _forceDeploymentData, _factoryDeps
-        );
+        IAdmin(zkChainAddress)
+            .genesisUpgrade(
+                l1GenesisUpgrade, address(IL1Bridgehub(BRIDGE_HUB).l1CtmDeployer()), _forceDeploymentData, _factoryDeps
+            );
         // Deposits start paused by default to allow immediate Gateway migration.
         // Otherwise, any deposit would trigger the PAUSE_DEPOSITS_TIME_WINDOW_START delay.
         IMigrator(zkChainAddress).pauseDepositsBeforeInitiatingMigration();
@@ -743,10 +739,7 @@ abstract contract ChainTypeManagerBase is IChainTypeManager, ReentrancyGuard, Ow
             revert OutdatedProtocolVersion(protocolVersion, _protocolVersion);
         }
         chainAddress = _deployNewChain({
-            _chainId: _chainId,
-            _baseTokenAssetId: _baseTokenAssetId,
-            _admin: _admin,
-            _diamondCut: _diamondCut
+            _chainId: _chainId, _baseTokenAssetId: _baseTokenAssetId, _admin: _admin, _diamondCut: _diamondCut
         });
     }
 
@@ -756,12 +749,17 @@ abstract contract ChainTypeManagerBase is IChainTypeManager, ReentrancyGuard, Ow
     /// param _depositSender the address of that sent the deposit
     /// param _ctmData the data of the migration
     function forwardedBridgeConfirmTransferResult(
-        uint256, /* _chainId */
-        TxStatus, /* _txStatus */
-        bytes32, /* _assetInfo */
-        address, /* _depositSender */
+        uint256,
+        /* _chainId */
+        TxStatus,
+        /* _txStatus */
+        bytes32,
+        /* _assetInfo */
+        address,
+        /* _depositSender */
         bytes calldata /* _ctmData */
-    ) external {
+    )
+        external {
         // Function is empty due to the fact that when calling `forwardedBridgeBurn` there are no
         // state updates that occur.
     }

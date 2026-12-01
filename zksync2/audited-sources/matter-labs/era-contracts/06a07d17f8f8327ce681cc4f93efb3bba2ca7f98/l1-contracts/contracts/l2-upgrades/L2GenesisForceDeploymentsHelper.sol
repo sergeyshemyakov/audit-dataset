@@ -7,7 +7,6 @@ import {L2AssetRouter} from "../bridge/asset-router/L2AssetRouter.sol";
 import {GWAssetTracker} from "../bridge/asset-tracker/GWAssetTracker.sol";
 import {IL2AssetTracker} from "../bridge/asset-tracker/IL2AssetTracker.sol";
 import {L2AssetTracker} from "../bridge/asset-tracker/L2AssetTracker.sol";
-
 import {IL2SharedBridgeLegacy} from "../bridge/interfaces/IL2SharedBridgeLegacy.sol";
 import {IL2WrappedBaseToken} from "../bridge/interfaces/IL2WrappedBaseToken.sol";
 import {L2NativeTokenVault} from "../bridge/ntv/L2NativeTokenVault.sol";
@@ -36,7 +35,6 @@ import {
     L2_SYSTEM_CONTRACT_PROXY_ADMIN_ADDR,
     L2_WRAPPED_BASE_TOKEN_IMPL_ADDR
 } from "../common/l2-helpers/L2ContractAddresses.sol";
-
 import {L2Bridgehub} from "../core/bridgehub/L2Bridgehub.sol";
 import {L2ChainAssetHandler} from "../core/chain-asset-handler/L2ChainAssetHandler.sol";
 import {L2MessageRoot} from "../core/message-root/L2MessageRoot.sol";
@@ -60,7 +58,6 @@ import {IMessageRootBase} from "../core/message-root/IMessageRoot.sol";
 import {InteropCenter} from "../interop/InteropCenter.sol";
 
 import {UpgradeableBeaconDeployer} from "../bridge/UpgradeableBeaconDeployer.sol";
-
 import {IComplexUpgrader} from "../state-transition/l2-deps/IComplexUpgrader.sol";
 import {ISystemContractProxy} from "./ISystemContractProxy.sol";
 
@@ -82,11 +79,7 @@ library L2GenesisForceDeploymentsHelper {
         bytes32 bytecodeHash = abi.decode(_bytecodeInfo, (bytes32));
         IL2ContractDeployer.ForceDeployment[] memory forceDeployments = new IL2ContractDeployer.ForceDeployment[](1);
         forceDeployments[0] = IL2ContractDeployer.ForceDeployment({
-            bytecodeHash: bytecodeHash,
-            newAddress: _newAddress,
-            callConstructor: false,
-            value: 0,
-            input: hex""
+            bytecodeHash: bytecodeHash, newAddress: _newAddress, callConstructor: false, value: 0, input: hex""
         });
 
         bytes memory data = abi.encodeCall(IL2ContractDeployer.forceDeployOnAddresses, (forceDeployments));
@@ -173,9 +166,8 @@ library L2GenesisForceDeploymentsHelper {
             ISystemContractProxy(_newAddress).forceInitAdmin(L2_SYSTEM_CONTRACT_PROXY_ADMIN_ADDR);
         }
 
-        SystemContractProxyAdmin(L2_SYSTEM_CONTRACT_PROXY_ADMIN_ADDR).upgrade(
-            ITransparentUpgradeableProxy(_newAddress), implAddress
-        );
+        SystemContractProxyAdmin(L2_SYSTEM_CONTRACT_PROXY_ADMIN_ADDR)
+            .upgrade(ITransparentUpgradeableProxy(_newAddress), implAddress);
     }
 
     /// @notice Unified function to force deploy contracts based on whether it's ZKsyncOS or Era.
@@ -278,50 +270,50 @@ library L2GenesisForceDeploymentsHelper {
         ZKChainSpecificForceDeploymentsData memory _additionalForceDeploymentsData,
         address _wrappedBaseTokenAddress
     ) private {
-        L2MessageRoot(L2_MESSAGE_ROOT_ADDR).initL2(
-            _fixedForceDeploymentsData.l1ChainId, _fixedForceDeploymentsData.gatewayChainId
-        );
+        L2MessageRoot(L2_MESSAGE_ROOT_ADDR)
+            .initL2(_fixedForceDeploymentsData.l1ChainId, _fixedForceDeploymentsData.gatewayChainId);
 
-        L2Bridgehub(L2_BRIDGEHUB_ADDR).initL2(
-            _fixedForceDeploymentsData.l1ChainId,
-            _fixedForceDeploymentsData.aliasedL1Governance,
-            _fixedForceDeploymentsData.maxNumberOfZKChains
-        );
+        L2Bridgehub(L2_BRIDGEHUB_ADDR)
+            .initL2(
+                _fixedForceDeploymentsData.l1ChainId,
+                _fixedForceDeploymentsData.aliasedL1Governance,
+                _fixedForceDeploymentsData.maxNumberOfZKChains
+            );
 
         // solhint-disable-next-line func-named-parameters
-        L2AssetRouter(L2_ASSET_ROUTER_ADDR).initL2(
-            _fixedForceDeploymentsData.l1ChainId,
-            _fixedForceDeploymentsData.eraChainId,
-            IL1AssetRouter(_fixedForceDeploymentsData.l1AssetRouter),
-            IL2SharedBridgeLegacy(address(0)), // no legacy bridge for new chains
-            _additionalForceDeploymentsData.baseTokenBridgingData.assetId,
-            _fixedForceDeploymentsData.aliasedL1Governance
-        );
+        L2AssetRouter(L2_ASSET_ROUTER_ADDR)
+            .initL2(
+                _fixedForceDeploymentsData.l1ChainId,
+                _fixedForceDeploymentsData.eraChainId,
+                IL1AssetRouter(_fixedForceDeploymentsData.l1AssetRouter),
+                IL2SharedBridgeLegacy(address(0)), // no legacy bridge for new chains
+                _additionalForceDeploymentsData.baseTokenBridgingData.assetId,
+                _fixedForceDeploymentsData.aliasedL1Governance
+            );
 
         address deployedTokenBeacon;
         if (_fixedForceDeploymentsData.dangerousTestOnlyForcedBeacon == address(0)) {
-            deployedTokenBeacon = UpgradeableBeaconDeployer(L2_NTV_BEACON_DEPLOYER_ADDR).deployUpgradeableBeacon(
-                _fixedForceDeploymentsData.aliasedL1Governance
-            );
+            deployedTokenBeacon = UpgradeableBeaconDeployer(L2_NTV_BEACON_DEPLOYER_ADDR)
+                .deployUpgradeableBeacon(_fixedForceDeploymentsData.aliasedL1Governance);
         } else {
             deployedTokenBeacon = _fixedForceDeploymentsData.dangerousTestOnlyForcedBeacon;
         }
 
         // solhint-disable-next-line func-named-parameters
-        L2NativeTokenVaultZKOS(L2_NATIVE_TOKEN_VAULT_ADDR).initL2(
-            _fixedForceDeploymentsData.l1ChainId,
-            _fixedForceDeploymentsData.aliasedL1Governance,
-            _fixedForceDeploymentsData.l2TokenProxyBytecodeHash,
-            _additionalForceDeploymentsData.l2LegacySharedBridge,
-            deployedTokenBeacon,
-            _wrappedBaseTokenAddress,
-            _additionalForceDeploymentsData.baseTokenBridgingData,
-            _additionalForceDeploymentsData.baseTokenMetadata
-        );
+        L2NativeTokenVaultZKOS(L2_NATIVE_TOKEN_VAULT_ADDR)
+            .initL2(
+                _fixedForceDeploymentsData.l1ChainId,
+                _fixedForceDeploymentsData.aliasedL1Governance,
+                _fixedForceDeploymentsData.l2TokenProxyBytecodeHash,
+                _additionalForceDeploymentsData.l2LegacySharedBridge,
+                deployedTokenBeacon,
+                _wrappedBaseTokenAddress,
+                _additionalForceDeploymentsData.baseTokenBridgingData,
+                _additionalForceDeploymentsData.baseTokenMetadata
+            );
 
-        L2ChainAssetHandler(L2_CHAIN_ASSET_HANDLER_ADDR).initL2(
-            _fixedForceDeploymentsData.l1ChainId, _fixedForceDeploymentsData.aliasedL1Governance
-        );
+        L2ChainAssetHandler(L2_CHAIN_ASSET_HANDLER_ADDR)
+            .initL2(_fixedForceDeploymentsData.l1ChainId, _fixedForceDeploymentsData.aliasedL1Governance);
     }
 
     /// @notice Calls updateL2() on ALL contracts. Used during non-genesis upgrades.
@@ -330,54 +322,56 @@ library L2GenesisForceDeploymentsHelper {
         ZKChainSpecificForceDeploymentsData memory _additionalForceDeploymentsData,
         address _wrappedBaseTokenAddress
     ) private {
-        L2MessageRoot(L2_MESSAGE_ROOT_ADDR).updateL2(
-            _fixedForceDeploymentsData.l1ChainId, _fixedForceDeploymentsData.gatewayChainId
-        );
+        L2MessageRoot(L2_MESSAGE_ROOT_ADDR)
+            .updateL2(_fixedForceDeploymentsData.l1ChainId, _fixedForceDeploymentsData.gatewayChainId);
 
-        L2Bridgehub(L2_BRIDGEHUB_ADDR).updateL2(
-            _fixedForceDeploymentsData.l1ChainId,
-            _fixedForceDeploymentsData.aliasedL1Governance,
-            _fixedForceDeploymentsData.maxNumberOfZKChains
-        );
-
-        // solhint-disable-next-line func-named-parameters
-        L2AssetRouter(L2_ASSET_ROUTER_ADDR).updateL2(
-            _fixedForceDeploymentsData.l1ChainId,
-            _fixedForceDeploymentsData.eraChainId,
-            IL1AssetRouter(_fixedForceDeploymentsData.l1AssetRouter),
-            IL2SharedBridgeLegacy(_getLegacySharedBridge()),
-            _additionalForceDeploymentsData.baseTokenBridgingData.assetId,
-            _fixedForceDeploymentsData.aliasedL1Governance
-        );
+        L2Bridgehub(L2_BRIDGEHUB_ADDR)
+            .updateL2(
+                _fixedForceDeploymentsData.l1ChainId,
+                _fixedForceDeploymentsData.aliasedL1Governance,
+                _fixedForceDeploymentsData.maxNumberOfZKChains
+            );
 
         // solhint-disable-next-line func-named-parameters
-        L2NativeTokenVault(L2_NATIVE_TOKEN_VAULT_ADDR).updateL2(
-            _fixedForceDeploymentsData.l1ChainId,
-            _fixedForceDeploymentsData.aliasedL1Governance,
-            // Legacy Era chains exposed this via an immutable. After the v31 code replacement,
-            // reading it back from storage returns zero, so the L1-provided value is authoritative.
-            _fixedForceDeploymentsData.l2TokenProxyBytecodeHash,
-            _getLegacySharedBridge(),
-            _wrappedBaseTokenAddress,
-            _additionalForceDeploymentsData.baseTokenBridgingData,
-            _additionalForceDeploymentsData.baseTokenMetadata
-        );
+        L2AssetRouter(L2_ASSET_ROUTER_ADDR)
+            .updateL2(
+                _fixedForceDeploymentsData.l1ChainId,
+                _fixedForceDeploymentsData.eraChainId,
+                IL1AssetRouter(_fixedForceDeploymentsData.l1AssetRouter),
+                IL2SharedBridgeLegacy(_getLegacySharedBridge()),
+                _additionalForceDeploymentsData.baseTokenBridgingData.assetId,
+                _fixedForceDeploymentsData.aliasedL1Governance
+            );
 
-        L2ChainAssetHandler(L2_CHAIN_ASSET_HANDLER_ADDR).updateL2(
-            _fixedForceDeploymentsData.l1ChainId, _fixedForceDeploymentsData.aliasedL1Governance
-        );
+        // solhint-disable-next-line func-named-parameters
+        L2NativeTokenVault(L2_NATIVE_TOKEN_VAULT_ADDR)
+            .updateL2(
+                _fixedForceDeploymentsData.l1ChainId,
+                _fixedForceDeploymentsData.aliasedL1Governance,
+                // Legacy Era chains exposed this via an immutable. After the v31 code replacement,
+                // reading it back from storage returns zero, so the L1-provided value is authoritative.
+                _fixedForceDeploymentsData.l2TokenProxyBytecodeHash,
+                _getLegacySharedBridge(),
+                _wrappedBaseTokenAddress,
+                _additionalForceDeploymentsData.baseTokenBridgingData,
+                _additionalForceDeploymentsData.baseTokenMetadata
+            );
+
+        L2ChainAssetHandler(L2_CHAIN_ASSET_HANDLER_ADDR)
+            .updateL2(_fixedForceDeploymentsData.l1ChainId, _fixedForceDeploymentsData.aliasedL1Governance);
     }
 
     function _finalizeDeployments(address _ctmDeployer, FixedForceDeploymentsData memory _fixedForceDeploymentsData)
         private
     {
-        L2Bridgehub(L2_BRIDGEHUB_ADDR).setAddresses({
-            _assetRouter: L2_ASSET_ROUTER_ADDR,
-            _l1CtmDeployer: ICTMDeploymentTracker(_ctmDeployer),
-            _messageRoot: IMessageRootBase(L2_MESSAGE_ROOT_ADDR),
-            _chainAssetHandler: L2_CHAIN_ASSET_HANDLER_ADDR,
-            _chainRegistrationSender: _fixedForceDeploymentsData.aliasedChainRegistrationSender
-        });
+        L2Bridgehub(L2_BRIDGEHUB_ADDR)
+            .setAddresses({
+                _assetRouter: L2_ASSET_ROUTER_ADDR,
+                _l1CtmDeployer: ICTMDeploymentTracker(_ctmDeployer),
+                _messageRoot: IMessageRootBase(L2_MESSAGE_ROOT_ADDR),
+                _chainAssetHandler: L2_CHAIN_ASSET_HANDLER_ADDR,
+                _chainRegistrationSender: _fixedForceDeploymentsData.aliasedChainRegistrationSender
+            });
     }
 
     /// @notice Initializes contracts introduced in v31 using ABI-encoded deployment data.
@@ -407,25 +401,26 @@ library L2GenesisForceDeploymentsHelper {
         FixedForceDeploymentsData memory _fixedForceDeploymentsData,
         ZKChainSpecificForceDeploymentsData memory _additionalForceDeploymentsData
     ) private {
-        L2AssetTracker(L2_ASSET_TRACKER_ADDR).initL2(
-            _fixedForceDeploymentsData.l1ChainId,
-            _additionalForceDeploymentsData.baseTokenBridgingData.assetId,
-            // The only chains that need backfill for the base token's total supply are ZKsync OS
-            // chains that existed before the v31 upgrade (i.e. isGenesis is false).
-            _isZKsyncOS && !_isGenesisUpgrade
-        );
+        L2AssetTracker(L2_ASSET_TRACKER_ADDR)
+            .initL2(
+                _fixedForceDeploymentsData.l1ChainId,
+                _additionalForceDeploymentsData.baseTokenBridgingData.assetId,
+                // The only chains that need backfill for the base token's total supply are ZKsync OS
+                // chains that existed before the v31 upgrade (i.e. isGenesis is false).
+                _isZKsyncOS && !_isGenesisUpgrade
+            );
 
-        GWAssetTracker(GW_ASSET_TRACKER_ADDR).initL2(
-            _fixedForceDeploymentsData.l1ChainId, _fixedForceDeploymentsData.aliasedL1Governance
-        );
+        GWAssetTracker(GW_ASSET_TRACKER_ADDR)
+            .initL2(_fixedForceDeploymentsData.l1ChainId, _fixedForceDeploymentsData.aliasedL1Governance);
 
         InteropHandler(L2_INTEROP_HANDLER_ADDR).initL2(_fixedForceDeploymentsData.l1ChainId);
 
-        InteropCenter(L2_INTEROP_CENTER_ADDR).initL2(
-            _fixedForceDeploymentsData.l1ChainId,
-            _fixedForceDeploymentsData.aliasedL1Governance,
-            _fixedForceDeploymentsData.zkTokenAssetId
-        );
+        InteropCenter(L2_INTEROP_CENTER_ADDR)
+            .initL2(
+                _fixedForceDeploymentsData.l1ChainId,
+                _fixedForceDeploymentsData.aliasedL1Governance,
+                _fixedForceDeploymentsData.zkTokenAssetId
+            );
 
         // Register the base token in the AssetTracker.
         // During genesis, NTV.registerBaseTokenIfNeeded() handles it.
@@ -497,11 +492,10 @@ library L2GenesisForceDeploymentsHelper {
         bytes memory initData =
             getWethInitData(wrappedBaseTokenName, wrappedBaseTokenSymbol, _baseTokenL1Address, _baseTokenAssetId);
 
-        TransparentUpgradeableProxy proxy = new TransparentUpgradeableProxy{salt: bytes32(0)}(
-            // We could've deployed the implementation, but we keep it predeployed for consistency purposes with Era.
-            L2_WRAPPED_BASE_TOKEN_IMPL_ADDR,
-            _aliasedL1Governance,
-            initData
+        TransparentUpgradeableProxy proxy = new TransparentUpgradeableProxy{
+            salt: bytes32(0)
+        }(// We could've deployed the implementation, but we keep it predeployed for consistency purposes with Era.
+            L2_WRAPPED_BASE_TOKEN_IMPL_ADDR, _aliasedL1Governance, initData
         );
 
         return address(proxy);

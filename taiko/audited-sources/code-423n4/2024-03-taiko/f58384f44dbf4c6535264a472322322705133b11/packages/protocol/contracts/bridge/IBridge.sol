@@ -106,10 +106,7 @@ interface IBridge {
     /// @param _message The message to be sent.
     /// @return msgHash_ The hash of the sent message.
     /// @return message_ The updated message sent.
-    function sendMessage(Message calldata _message)
-        external
-        payable
-        returns (bytes32 msgHash_, Message memory message_);
+    function sendMessage(Message calldata _message) external payable returns (bytes32 msgHash_, Message memory message_);
 
     /// @notice Recalls a failed message on its source chain, releasing
     /// associated assets.

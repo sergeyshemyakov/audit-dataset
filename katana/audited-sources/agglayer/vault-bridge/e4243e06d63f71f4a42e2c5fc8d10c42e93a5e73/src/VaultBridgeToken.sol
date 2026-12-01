@@ -4,21 +4,21 @@
 pragma solidity 0.8.29;
 
 // Main functionality.
-
 import {IVaultBridgeTokenInitializer} from "./etc/IVaultBridgeTokenInitializer.sol";
-import {ERC20PermitUpgradeable} from
-    "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
 import {IERC4626} from "@openzeppelin/contracts/interfaces/IERC4626.sol";
 
 // Other functionality.
-
 import {ERC20PermitUser} from "./etc/ERC20PermitUser.sol";
 import {Versioned} from "./etc/Versioned.sol";
 import {AccessControlUpgradeable} from "@openzeppelin-contracts-upgradeable/access/AccessControlUpgradeable.sol";
 import {Initializable} from "@openzeppelin-contracts-upgradeable/proxy/utils/Initializable.sol";
 import {PausableUpgradeable} from "@openzeppelin-contracts-upgradeable/utils/PausableUpgradeable.sol";
-import {ReentrancyGuardTransientUpgradeable} from
-    "@openzeppelin-contracts-upgradeable/utils/ReentrancyGuardTransientUpgradeable.sol";
+import {
+    ReentrancyGuardTransientUpgradeable
+} from "@openzeppelin-contracts-upgradeable/utils/ReentrancyGuardTransientUpgradeable.sol";
 
 // Libraries.
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
@@ -454,9 +454,8 @@ abstract contract VaultBridgeToken is
             _mint(address(this), shares);
 
             //  Bridge to the receiver.
-            $.lxlyBridge.bridgeAsset(
-                destinationNetworkId, receiver, shares, address(this), forceUpdateGlobalExitRoot, ""
-            );
+            $.lxlyBridge
+                .bridgeAsset(destinationNetworkId, receiver, shares, address(this), forceUpdateGlobalExitRoot, "");
 
             // Update the receiver.
             receiver = address(this);
@@ -803,19 +802,20 @@ abstract contract VaultBridgeToken is
         VaultBridgeTokenStorage storage $ = _getVaultBridgeTokenStorage();
 
         // Claim vbToken from LxLy Bridge.
-        $.lxlyBridge.claimAsset(
-            smtProofLocalExitRoot,
-            smtProofRollupExitRoot,
-            globalIndex,
-            mainnetExitRoot,
-            rollupExitRoot,
-            $.lxlyId,
-            address(this),
-            $.lxlyId,
-            destinationAddress,
-            amount,
-            metadata
-        );
+        $.lxlyBridge
+            .claimAsset(
+                smtProofLocalExitRoot,
+                smtProofRollupExitRoot,
+                globalIndex,
+                mainnetExitRoot,
+                rollupExitRoot,
+                $.lxlyId,
+                address(this),
+                $.lxlyId,
+                destinationAddress,
+                amount,
+                metadata
+            );
 
         // Set the return value.
         assets = convertToAssets(amount);
@@ -1023,11 +1023,7 @@ abstract contract VaultBridgeToken is
     /// @param originNetwork The LxLy ID of Layer Y the backing is being migrated from.
     /// @param shares The amount of vbToken required to mint and lock up in LxLy Bridge. Assets from a dedicated migration fees fund may be used to offset any fees incurred on Layer Y during the process. If a migration cannot be completed due to insufficient assets, anyone can donate the underlying token to the migration fees fund. Please refer to `donateForCompletingMigration` for more information.
     /// @param assets The amount of the underlying token migrated from Layer Y (after any fees on Layer Y).
-    function completeMigration(uint32 originNetwork, uint256 shares, uint256 assets)
-        external
-        virtual
-        delegatedToPart2
-    {
+    function completeMigration(uint32 originNetwork, uint256 shares, uint256 assets) external virtual delegatedToPart2 {
         // Silence the Solidity compiler.
         originNetwork;
         shares;
@@ -1157,8 +1153,9 @@ abstract contract VaultBridgeToken is
 
         // Try to deposit into the yield vault.
         try this.performReversibleYieldVaultDeposit(assets) {}
-        // If the deposit failed, decode the revert data.
-        catch (bytes memory data) {
+
+            // If the deposit failed, decode the revert data.
+            catch (bytes memory data) {
             (bool depositSucceeded, bytes memory depositData, bool solvencyCheckPassed) =
                 abi.decode(data, (bool, bytes, bool));
 

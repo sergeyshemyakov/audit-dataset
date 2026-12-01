@@ -72,11 +72,7 @@ contract PseZkVerifier is EssentialContract, IVerifier {
         } else {
             assert(zkProof.pointProof.length == 0);
             instance = calcInstance({
-                tran: tran,
-                prover: ctx.prover,
-                metaHash: ctx.metaHash,
-                txListHash: ctx.blobHash,
-                pointValue: 0
+                tran: tran, prover: ctx.prover, metaHash: ctx.metaHash, txListHash: ctx.blobHash, pointValue: 0
             });
         }
 

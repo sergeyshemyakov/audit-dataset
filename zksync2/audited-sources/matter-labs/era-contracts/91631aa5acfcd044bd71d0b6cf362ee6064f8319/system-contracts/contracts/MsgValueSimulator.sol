@@ -63,9 +63,8 @@ contract MsgValueSimulator is SystemContractBase {
         }
 
         if (value != 0) {
-            (bool success,) = address(REAL_BASE_TOKEN_SYSTEM_CONTRACT).call(
-                abi.encodeCall(REAL_BASE_TOKEN_SYSTEM_CONTRACT.transferFromTo, (msg.sender, to, value))
-            );
+            (bool success,) = address(REAL_BASE_TOKEN_SYSTEM_CONTRACT)
+                .call(abi.encodeCall(REAL_BASE_TOKEN_SYSTEM_CONTRACT.transferFromTo, (msg.sender, to, value)));
 
             // If the transfer of ETH fails, we do the most Ethereum-like behaviour in such situation: revert(0,0)
             if (!success) {

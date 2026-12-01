@@ -1,5 +1,4 @@
 pragma solidity ^0.7.4;
-
 import "../ResolverBase.sol";
 
 abstract contract StealthKeyResolver is ResolverBase {

@@ -2,11 +2,16 @@
 
 pragma solidity 0.8.20;
 
+import {
+    BOOTLOADER_FORMAL_ADDRESS,
+    DEPLOYER_SYSTEM_CONTRACT,
+    INonceHolder,
+    NONCE_HOLDER_SYSTEM_CONTRACT
+} from "./Constants.sol";
 import "./interfaces/IAccount.sol";
-import "./libraries/TransactionHelper.sol";
-import "./libraries/SystemContractHelper.sol";
 import "./libraries/EfficientCall.sol";
-import {BOOTLOADER_FORMAL_ADDRESS, NONCE_HOLDER_SYSTEM_CONTRACT, DEPLOYER_SYSTEM_CONTRACT, INonceHolder} from "./Constants.sol";
+import "./libraries/SystemContractHelper.sol";
+import "./libraries/TransactionHelper.sol";
 
 /**
  * @author Matter Labs
@@ -68,17 +73,24 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32 _suggestedSignedHash,
         Transaction calldata _transaction
-    ) external payable override ignoreNonBootloader ignoreInDelegateCall returns (bytes4 magic) {
+    )
+        external
+        payable
+        override
+        ignoreNonBootloader
+        ignoreInDelegateCall
+        returns (bytes4 magic)
+    {
         magic = _validateTransaction(_suggestedSignedHash, _transaction);
     }
 
     /// @notice Inner method for validating transaction and increasing the nonce
     /// @param _suggestedSignedHash The hash of the transaction signed by the EOA
     /// @param _transaction The transaction.
-    function _validateTransaction(
-        bytes32 _suggestedSignedHash,
-        Transaction calldata _transaction
-    ) internal returns (bytes4 magic) {
+    function _validateTransaction(bytes32 _suggestedSignedHash, Transaction calldata _transaction)
+        internal
+        returns (bytes4 magic)
+    {
         // Note, that nonce holder can only be called with "isSystem" flag.
         SystemContractsCaller.systemCallWithPropagatedRevert(
             uint32(gasleft()),
@@ -113,7 +125,13 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32, // _suggestedSignedHash
         Transaction calldata _transaction
-    ) external payable override ignoreNonBootloader ignoreInDelegateCall {
+    )
+        external
+        payable
+        override
+        ignoreNonBootloader
+        ignoreInDelegateCall
+    {
         _execute(_transaction);
     }
 
@@ -140,11 +158,10 @@ contract DefaultAccount is IAccount {
             bytes4 selector = bytes4(data[:4]);
             // Check that called function is the deployment method,
             // the others deployer method is not supposed to be called from the default account.
-            isSystemCall =
-                selector == DEPLOYER_SYSTEM_CONTRACT.create.selector ||
-                selector == DEPLOYER_SYSTEM_CONTRACT.create2.selector ||
-                selector == DEPLOYER_SYSTEM_CONTRACT.createAccount.selector ||
-                selector == DEPLOYER_SYSTEM_CONTRACT.create2Account.selector;
+            isSystemCall = selector == DEPLOYER_SYSTEM_CONTRACT.create.selector
+                || selector == DEPLOYER_SYSTEM_CONTRACT.create2.selector
+                || selector == DEPLOYER_SYSTEM_CONTRACT.createAccount.selector
+                || selector == DEPLOYER_SYSTEM_CONTRACT.create2Account.selector;
         }
         bool success = EfficientCall.rawCall(gas, to, value, data, isSystemCall);
         if (!success) {
@@ -197,7 +214,12 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32, // _suggestedSignedHash
         Transaction calldata _transaction
-    ) external payable ignoreNonBootloader ignoreInDelegateCall {
+    )
+        external
+        payable
+        ignoreNonBootloader
+        ignoreInDelegateCall
+    {
         bool success = _transaction.payToTheBootloader();
         require(success, "Failed to pay the fee to the operator");
     }
@@ -213,7 +235,12 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32, // _suggestedSignedHash
         Transaction calldata _transaction
-    ) external payable ignoreNonBootloader ignoreInDelegateCall {
+    )
+        external
+        payable
+        ignoreNonBootloader
+        ignoreInDelegateCall
+    {
         _transaction.processPaymasterInput();
     }
 

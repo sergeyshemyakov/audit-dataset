@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "collection": "_libs/zk-kit",
   "sources": [
     {
@@ -14,6 +14,21 @@
           "git_object": "d665f9b279f797ac8f194797551f1bb5e409b383",
           "git_mode": "100644",
           "sha256": "08dde4f207b4e9cbf5142bfbb283a8bcf675d82c887df4b8c74d378c9002151a"
+        }
+      ]
+    },
+    {
+      "repository": "privacy-scaling-explorations/zk-kit",
+      "repository_url": "https://github.com/privacy-scaling-explorations/zk-kit",
+      "source_path": "packages/imt.sol/contracts/Constants.sol",
+      "path_kind": "file",
+      "commit": "215dfb30ba548918181419df5598d0a652901b7c",
+      "files": [
+        {
+          "path": "packages/imt.sol/contracts/Constants.sol",
+          "git_object": "9f3c455789b267edcdd2dff54980de30ed0748ed",
+          "git_mode": "100644",
+          "sha256": "b40ce189557794db058e0d7c1fd2143a79252efdc167f5eeb0a0ec8b1aa39c2a"
         }
       ]
     },
@@ -121,13 +136,13 @@
           "path": "packages/contracts/contracts/base/SemaphoreVerifier.sol",
           "git_object": "a3793b03792084fd6baf145ee47d38bdfd29c8a4",
           "git_mode": "100644",
-          "sha256": "3442612bd8aa76f990273e078a2a6ebc60d3fe5a7ecfe53302915317ae755e2d"
+          "sha256": "6af7afd6922cb0e74b33c7be360489a21d09713186c67df28711cfd2a9fae59f"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphore.sol",
           "git_object": "b68feabc1e764d9b939f2fdb91245982150f2f18",
           "git_mode": "100644",
-          "sha256": "3ce74db053556d48c19809be225116a68946fd95275d65c86a5a0e9e7fc5e985"
+          "sha256": "4b2cdccf6734d289516e96d1193a0482908d3c0dfafab7baa883525d2c2bae58"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphoreGroups.sol",
@@ -172,13 +187,13 @@
           "path": "packages/contracts/contracts/base/SemaphoreVerifier.sol",
           "git_object": "a3793b03792084fd6baf145ee47d38bdfd29c8a4",
           "git_mode": "100644",
-          "sha256": "3442612bd8aa76f990273e078a2a6ebc60d3fe5a7ecfe53302915317ae755e2d"
+          "sha256": "6af7afd6922cb0e74b33c7be360489a21d09713186c67df28711cfd2a9fae59f"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphore.sol",
           "git_object": "b68feabc1e764d9b939f2fdb91245982150f2f18",
           "git_mode": "100644",
-          "sha256": "3ce74db053556d48c19809be225116a68946fd95275d65c86a5a0e9e7fc5e985"
+          "sha256": "4b2cdccf6734d289516e96d1193a0482908d3c0dfafab7baa883525d2c2bae58"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphoreGroups.sol",
@@ -217,13 +232,13 @@
           "path": "packages/contracts/contracts/base/SemaphoreVerifier.sol",
           "git_object": "e74a85d7c176665724c528eeb62a9d5a56950609",
           "git_mode": "100644",
-          "sha256": "e712321f3e0499d374107a6e3b6cc156dda050f627797878f70c694c21685d36"
+          "sha256": "8a4ace5da3d9d4168d46173f98d5cc661ceed39ff8621285071b90796b0abcfa"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphore.sol",
           "git_object": "09dd7949115e0f2ea6781ff76fda6602c66eeb39",
           "git_mode": "100644",
-          "sha256": "16739c7967916c32f9594b18448e75b4cb7d44c395f612c6af16e3d33d66c0ce"
+          "sha256": "807ef1ed55d4d179d26c80f103070ec44680945dce67dbede5e3e746b027a627"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphoreGroups.sol",
@@ -262,13 +277,13 @@
           "path": "packages/contracts/contracts/base/SemaphoreVerifier.sol",
           "git_object": "e74a85d7c176665724c528eeb62a9d5a56950609",
           "git_mode": "100644",
-          "sha256": "e712321f3e0499d374107a6e3b6cc156dda050f627797878f70c694c21685d36"
+          "sha256": "8a4ace5da3d9d4168d46173f98d5cc661ceed39ff8621285071b90796b0abcfa"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphore.sol",
           "git_object": "71edfe6ae5b43212a73ea66dfd25b2c6c9618064",
           "git_mode": "100644",
-          "sha256": "b2796ceef5e0f099d1031ad451a7b71939f290077c9fa89de1317d52ddc098df"
+          "sha256": "ebe8d83aa030cd4db62cbfc151095b0314bf4365c50d1d7d0a0ff9304e8fff9b"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphoreGroups.sol",
@@ -307,13 +322,13 @@
           "path": "packages/contracts/contracts/base/SemaphoreVerifier.sol",
           "git_object": "e74a85d7c176665724c528eeb62a9d5a56950609",
           "git_mode": "100644",
-          "sha256": "e712321f3e0499d374107a6e3b6cc156dda050f627797878f70c694c21685d36"
+          "sha256": "8a4ace5da3d9d4168d46173f98d5cc661ceed39ff8621285071b90796b0abcfa"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphore.sol",
           "git_object": "09dd7949115e0f2ea6781ff76fda6602c66eeb39",
           "git_mode": "100644",
-          "sha256": "16739c7967916c32f9594b18448e75b4cb7d44c395f612c6af16e3d33d66c0ce"
+          "sha256": "807ef1ed55d4d179d26c80f103070ec44680945dce67dbede5e3e746b027a627"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphoreGroups.sol",
@@ -358,13 +373,13 @@
           "path": "packages/contracts/contracts/base/SemaphoreVerifier.sol",
           "git_object": "a3793b03792084fd6baf145ee47d38bdfd29c8a4",
           "git_mode": "100644",
-          "sha256": "3442612bd8aa76f990273e078a2a6ebc60d3fe5a7ecfe53302915317ae755e2d"
+          "sha256": "6af7afd6922cb0e74b33c7be360489a21d09713186c67df28711cfd2a9fae59f"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphore.sol",
           "git_object": "71edfe6ae5b43212a73ea66dfd25b2c6c9618064",
           "git_mode": "100644",
-          "sha256": "b2796ceef5e0f099d1031ad451a7b71939f290077c9fa89de1317d52ddc098df"
+          "sha256": "ebe8d83aa030cd4db62cbfc151095b0314bf4365c50d1d7d0a0ff9304e8fff9b"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphoreGroups.sol",
@@ -403,13 +418,13 @@
           "path": "packages/contracts/contracts/base/SemaphoreVerifier.sol",
           "git_object": "e74a85d7c176665724c528eeb62a9d5a56950609",
           "git_mode": "100644",
-          "sha256": "e712321f3e0499d374107a6e3b6cc156dda050f627797878f70c694c21685d36"
+          "sha256": "8a4ace5da3d9d4168d46173f98d5cc661ceed39ff8621285071b90796b0abcfa"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphore.sol",
           "git_object": "09dd7949115e0f2ea6781ff76fda6602c66eeb39",
           "git_mode": "100644",
-          "sha256": "16739c7967916c32f9594b18448e75b4cb7d44c395f612c6af16e3d33d66c0ce"
+          "sha256": "807ef1ed55d4d179d26c80f103070ec44680945dce67dbede5e3e746b027a627"
         },
         {
           "path": "packages/contracts/contracts/interfaces/ISemaphoreGroups.sol",
@@ -498,5 +513,115 @@
       "reason": "path kind zk is not fetched"
     }
   ],
-  "unavailable": []
+  "unavailable": [],
+  "imports": {
+    "privacy-scaling-explorations/zk-kit": {
+      "215dfb30ba548918181419df5598d0a652901b7c": {
+        "packages/imt.sol/contracts/Constants.sol": [],
+        "packages/imt.sol/contracts/internal/InternalLeanIMT.sol": [
+          {
+            "import": "poseidon-solidity/PoseidonT3.sol",
+            "skipped": "not in the repository: packages/imt.sol/poseidon-solidity/PoseidonT3.sol"
+          },
+          {
+            "import": "../Constants.sol",
+            "path": "packages/imt.sol/contracts/Constants.sol"
+          }
+        ]
+      }
+    },
+    "semaphore-protocol/semaphore": {
+      "8eb19e83fda62644872b2fcfbd85011d3b2c21e2": {
+        "packages/contracts/contracts/Semaphore.sol": [
+          {
+            "import": "./interfaces/ISemaphore.sol",
+            "path": "packages/contracts/contracts/interfaces/ISemaphore.sol"
+          },
+          {
+            "import": "./interfaces/ISemaphoreVerifier.sol",
+            "path": "packages/contracts/contracts/interfaces/ISemaphoreVerifier.sol"
+          },
+          {
+            "import": "./base/SemaphoreGroups.sol",
+            "path": "packages/contracts/contracts/base/SemaphoreGroups.sol"
+          }
+        ],
+        "packages/contracts/contracts/base/SemaphoreGroups.sol": [
+          {
+            "import": "../interfaces/ISemaphoreGroups.sol",
+            "path": "packages/contracts/contracts/interfaces/ISemaphoreGroups.sol"
+          },
+          {
+            "import": "@zk-kit/imt.sol/internal/InternalLeanIMT.sol",
+            "skipped": "not in the repository: packages/contracts/@zk-kit/imt.sol/internal/InternalLeanIMT.sol"
+          }
+        ],
+        "packages/contracts/contracts/base/SemaphoreVerifier.sol": [],
+        "packages/contracts/contracts/interfaces/ISemaphore.sol": [],
+        "packages/contracts/contracts/interfaces/ISemaphoreGroups.sol": [],
+        "packages/contracts/contracts/interfaces/ISemaphoreVerifier.sol": []
+      }
+    }
+  },
+  "trees": {
+    "privacy-scaling-explorations/zk-kit": {
+      "215dfb30ba548918181419df5598d0a652901b7c": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "zk-kit",
+          "packages/baby-jubjub": "@zk-kit/baby-jubjub",
+          "packages/circuits": "@zk-kit/circuits",
+          "packages/eddsa-poseidon": "@zk-kit/eddsa-poseidon",
+          "packages/eddsa-proof": "@zk-kit/eddsa-proof",
+          "packages/groth16": "@zk-kit/groth16",
+          "packages/imt": "@zk-kit/imt",
+          "packages/imt.sol": "imt.sol",
+          "packages/imt.sol/contracts": "@zk-kit/imt.sol",
+          "packages/lazytower": "@zk-kit/lazytower",
+          "packages/lazytower.circom": "@zk-kit/lazytower.circom",
+          "packages/lazytower.sol": "lazytower.sol",
+          "packages/lazytower.sol/contracts": "@zk-kit/lazytower.sol",
+          "packages/poseidon-cipher": "@zk-kit/poseidon-cipher",
+          "packages/poseidon-proof": "@zk-kit/poseidon-proof",
+          "packages/rollup-plugin-rust": "@zk-kit/rollup-plugin-rust",
+          "packages/rollup-plugin-rust/demo": "@zk-kit/hello-wasm",
+          "packages/smt": "@zk-kit/smt",
+          "packages/utils": "@zk-kit/utils"
+        }
+      }
+    },
+    "semaphore-protocol/semaphore": {
+      "8eb19e83fda62644872b2fcfbd85011d3b2c21e2": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "semaphore-protocol",
+          "apps/docs": "semaphore-docs",
+          "apps/subgraph": "semaphore-subgraph",
+          "apps/website": "semaphore-website",
+          "packages/circuits": "@semaphore-protocol/circuits",
+          "packages/cli": "@semaphore-protocol/cli",
+          "packages/cli-template-contracts-hardhat": "@semaphore-protocol/cli-template-contracts-hardhat",
+          "packages/cli-template-monorepo-ethers": "@semaphore-protocol/cli-template-monorepo-ethers",
+          "packages/cli-template-monorepo-ethers/apps/contracts": "monorepo-ethers-contracts",
+          "packages/cli-template-monorepo-ethers/apps/web-app": "monorepo-ethers-web-app",
+          "packages/cli-template-monorepo-subgraph": "@semaphore-protocol/cli-template-monorepo-subgraph",
+          "packages/cli-template-monorepo-subgraph/apps/contracts": "monorepo-subgraph-contracts",
+          "packages/cli-template-monorepo-subgraph/apps/web-app": "monorepo-subgraph-web-app",
+          "packages/contracts": "semaphore-contracts",
+          "packages/contracts/contracts": "@semaphore-protocol/contracts",
+          "packages/core": "@semaphore-protocol/core",
+          "packages/data": "@semaphore-protocol/data",
+          "packages/group": "@semaphore-protocol/group",
+          "packages/hardhat": "@semaphore-protocol/hardhat",
+          "packages/heyauthn": "@semaphore-protocol/heyauthn",
+          "packages/identity": "@semaphore-protocol/identity",
+          "packages/proof": "@semaphore-protocol/proof",
+          "packages/utils": "@semaphore-protocol/utils"
+        }
+      }
+    }
+  },
+  "dependencies": {}
 }

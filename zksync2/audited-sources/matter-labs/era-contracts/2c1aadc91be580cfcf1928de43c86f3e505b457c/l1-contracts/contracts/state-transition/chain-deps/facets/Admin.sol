@@ -5,7 +5,6 @@ pragma solidity 0.8.24;
 // solhint-disable gas-custom-errors, reason-string
 
 import {MAX_GAS_PER_TRANSACTION, ZKChainCommitment} from "../../../common/Config.sol";
-
 import {
     DenominatorIsZero,
     DiamondAlreadyFrozen,
@@ -20,7 +19,6 @@ import {
 } from "../../../common/L1ContractErrors.sol";
 import {PriorityQueue} from "../../../state-transition/libraries/PriorityQueue.sol";
 import {PriorityTree} from "../../../state-transition/libraries/PriorityTree.sol";
-
 import {IL1GenesisUpgrade} from "../../../upgrades/IL1GenesisUpgrade.sol";
 import {IChainTypeManager} from "../../IChainTypeManager.sol";
 import {IAdmin} from "../../chain-interfaces/IAdmin.sol";
@@ -325,9 +323,8 @@ contract AdminFacet is ZKChainBase, IAdmin {
         if (block.chainid == L1_CHAIN_ID) {
             // L1 PTree contains all L1->L2 transactions.
             require(
-                s.priorityTree.isHistoricalRoot(
-                    _commitment.priorityTree.sides[_commitment.priorityTree.sides.length - 1]
-                ),
+                s.priorityTree
+                    .isHistoricalRoot(_commitment.priorityTree.sides[_commitment.priorityTree.sides.length - 1]),
                 "Admin: not historical root"
             );
             require(_contractAlreadyDeployed, "Af: contract not deployed");
@@ -356,9 +353,12 @@ contract AdminFacet is ZKChainBase, IAdmin {
     /// @inheritdoc IAdmin
     /// @dev Note that this function does not check that the caller is the chain admin.
     function forwardedBridgeRecoverFailedTransfer(
-        uint256, /* _chainId */
-        bytes32, /* _assetInfo */
-        address, /* _depositSender */
+        uint256,
+        /* _chainId */
+        bytes32,
+        /* _assetInfo */
+        address,
+        /* _depositSender */
         bytes calldata _chainData
     ) external payable override onlyBridgehub {
         // As of now all we need in this function is the chainId so we encode it and pass it down in the _chainData field

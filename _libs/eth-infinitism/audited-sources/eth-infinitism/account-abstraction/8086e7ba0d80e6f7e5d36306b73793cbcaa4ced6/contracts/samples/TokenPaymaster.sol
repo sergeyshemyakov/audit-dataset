@@ -9,7 +9,6 @@ import "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 import "../core/BasePaymaster.sol";
 import "../core/Helpers.sol";
 import "../interfaces/IEntryPoint.sol";
-
 import "./utils/OracleHelper.sol";
 import "./utils/UniswapHelper.sol";
 
@@ -30,10 +29,13 @@ contract TokenPaymaster is BasePaymaster, UniswapHelper, OracleHelper {
     struct TokenPaymasterConfig {
         /// @notice The price markup percentage applied to the token price (1e26 = 100%). Ranges from 1e26 to 2e26
         uint256 priceMarkup;
+
         /// @notice Exchange tokens to native currency if the EntryPoint balance of this Paymaster falls below this value
         uint128 minEntryPointBalance;
+
         /// @notice Estimated gas cost for refunding tokens after the transaction is completed
         uint48 refundPostopCost;
+
         /// @notice Transactions are only valid as long as the cached price is not older than this value
         uint48 priceMaxAge;
     }

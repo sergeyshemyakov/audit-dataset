@@ -5,18 +5,15 @@ import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/Own
 import {EnumerableSetUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol";
 
 import {Predeploys} from "../../libraries/constants/Predeploys.sol";
-
 import {IMorphToken} from "../system/IMorphToken.sol";
 import {IDistribute} from "./IDistribute.sol";
 
 contract Distribute is IDistribute, OwnableUpgradeable {
     using EnumerableSetUpgradeable for EnumerableSetUpgradeable.AddressSet;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice MorphToken contract address
     address public immutable MORPH_TOKEN_CONTRACT;
@@ -27,11 +24,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
     /// @notice record contract address
     address public immutable RECORD_CONTRACT;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice total minted epoch
     uint256 private mintedEpochCount;
@@ -45,11 +40,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
     /// @notice delegator's unclaimed reward
     mapping(address delegator => Unclaimed) private unclaimed;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /// @notice Ensures that the caller message from l2 staking contract.
     modifier onlyL2StakingContract() {
@@ -63,11 +56,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice constructor
     constructor() {
@@ -77,11 +68,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
         _disableInitializers();
     }
 
-    /**
-     *
+    /***************
      * Initializer *
-     *
-     */
+     ***************/
 
     /// @notice initializer
     /// @param _owner owner
@@ -90,11 +79,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
         _transferOwnership(_owner);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @dev notify delegation
     /// @param delegatee         delegatee address
@@ -195,8 +182,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
     ///  otherwise it must be greater than the last claimed epoch index.
     function claim(address delegatee, address delegator, uint256 targetEpochIndex) external onlyL2StakingContract {
         require(mintedEpochCount != 0, "not minted yet");
-        uint256 endEpochIndex =
-            (targetEpochIndex == 0 || targetEpochIndex > mintedEpochCount - 1) ? mintedEpochCount - 1 : targetEpochIndex;
+        uint256 endEpochIndex = (targetEpochIndex == 0 || targetEpochIndex > mintedEpochCount - 1)
+            ? mintedEpochCount - 1
+            : targetEpochIndex;
         uint256 reward = _claim(delegatee, delegator, endEpochIndex);
         if (reward > 0) {
             _transfer(delegator, reward);
@@ -211,8 +199,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
     ///  otherwise it must be greater than the last claimed epoch index.
     function claimAll(address delegator, uint256 targetEpochIndex) external onlyL2StakingContract {
         require(mintedEpochCount != 0, "not minted yet");
-        uint256 endEpochIndex =
-            (targetEpochIndex == 0 || targetEpochIndex > mintedEpochCount - 1) ? mintedEpochCount - 1 : targetEpochIndex;
+        uint256 endEpochIndex = (targetEpochIndex == 0 || targetEpochIndex > mintedEpochCount - 1)
+            ? mintedEpochCount - 1
+            : targetEpochIndex;
         uint256 reward;
         for (uint256 i = 0; i < unclaimed[delegator].delegatees.length(); i++) {
             address delegatee = unclaimed[delegator].delegatees.at(i);
@@ -233,8 +222,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
     /// @param targetEpochIndex  the epoch index that the user wants to claim up to
     function claimCommission(address delegatee, uint256 targetEpochIndex) external onlyL2StakingContract {
         require(mintedEpochCount != 0, "not minted yet");
-        uint256 end =
-            (targetEpochIndex == 0 || targetEpochIndex > mintedEpochCount - 1) ? mintedEpochCount - 1 : targetEpochIndex;
+        uint256 end = (targetEpochIndex == 0 || targetEpochIndex > mintedEpochCount - 1)
+            ? mintedEpochCount - 1
+            : targetEpochIndex;
         require(nextEpochToClaimCommission[delegatee] <= end, "all commission claimed");
         uint256 commission;
         for (uint256 i = nextEpochToClaimCommission[delegatee]; i <= end; i++) {
@@ -253,11 +243,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
         emit CommissionClaimed(delegatee, end, commission);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice query unclaimed morph reward on a delegatee
     /// @param delegatee     delegatee address
@@ -337,11 +325,9 @@ contract Distribute is IDistribute, OwnableUpgradeable {
         return (delegatees, undelegated, unclaimedStart, unclaimedEnd);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @notice transfer morph token
     function _transfer(address _to, uint256 _amount) internal {
@@ -358,9 +344,8 @@ contract Distribute is IDistribute, OwnableUpgradeable {
 
         for (uint256 i = unclaimed[delegator].unclaimedStart[delegatee]; i <= endEpochIndex; i++) {
             // compute delegator epoch reward
-            reward += (
-                distributions[delegatee][i].delegatorRewardAmount * distributions[delegatee][i].amounts[delegator]
-            ) / distributions[delegatee][i].delegationAmount;
+            reward += (distributions[delegatee][i].delegatorRewardAmount
+                    * distributions[delegatee][i].amounts[delegator]) / distributions[delegatee][i].delegationAmount;
 
             // if claimed end epoch is reached, next distribution has been updated when undelegate
             if (!unclaimed[delegator].undelegated[delegatee] || unclaimed[delegator].unclaimedEnd[delegatee] != i) {

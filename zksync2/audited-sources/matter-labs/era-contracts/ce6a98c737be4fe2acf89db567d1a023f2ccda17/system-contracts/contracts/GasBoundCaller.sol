@@ -2,8 +2,8 @@
 
 pragma solidity 0.8.20;
 
-import {EfficientCall} from "./libraries/EfficientCall.sol";
 import {REAL_SYSTEM_CONTEXT_CONTRACT} from "./Constants.sol";
+import {EfficientCall} from "./libraries/EfficientCall.sol";
 
 /**
  * @author Matter Labs
@@ -54,21 +54,15 @@ contract GasBoundCaller {
         // If the call fails, the `EfficientCall.call` will propagate the revert.
         // Since the revert is propagated, the pubdata published wouldn't change and so no
         // other checks are needed.
-        bytes memory returnData = EfficientCall.call({
-            _gas: gasleft(),
-            _address: _to,
-            _value: msg.value,
-            _data: _data,
-            _isSystem: false
-        });
+        bytes memory returnData =
+            EfficientCall.call({_gas: gasleft(), _address: _to, _value: msg.value, _data: _data, _isSystem: false});
 
         uint256 pubdataPublishedAfter = REAL_SYSTEM_CONTEXT_CONTRACT.getCurrentPubdataSpent();
 
         // It is possible that pubdataPublishedAfter < pubdataPublishedBefore if the call, e.g. removes
         // some of the previously created state diffs
-        uint256 pubdataSpent = pubdataPublishedAfter > pubdataPublishedBefore
-            ? pubdataPublishedAfter - pubdataPublishedBefore
-            : 0;
+        uint256 pubdataSpent =
+            pubdataPublishedAfter > pubdataPublishedBefore ? pubdataPublishedAfter - pubdataPublishedBefore : 0;
 
         uint256 pubdataGasRate = REAL_SYSTEM_CONTEXT_CONTRACT.gasPerPubdataByte();
 

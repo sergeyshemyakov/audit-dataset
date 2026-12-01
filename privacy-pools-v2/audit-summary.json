@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "privacy-pools-v2",
   "reports": [
     {
       "id": "auditware-privacy-pools-v2-2026-08",
       "report_file": "auditware-privacy-pools-v2-code-security-review-2026-08.md",
-      "title": "Privacy Pools v2 — Code Security Review",
+      "title": "Privacy Pools v2 \u2014 Code Security Review",
       "description": "Auditware re-audit of the Privacy Pools v2 contracts focused on the changes since its previous review: the Aave yield wrapper, batch transactions, proof-context binding of the relayer, cold-start relayed registration and stealth addresses. Findings are located in the core contracts, the deployment scripts, the relayer and the SDK, with a retest of the fixes.",
       "isRelevant": true,
       "auditor": "Auditware",
@@ -20,33 +20,9 @@
         {
           "repository": "0xbow-io/v2-monorepo",
           "paths": {
-            "packages/contracts/src": {
-              "path_kind": "directory_recursive",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit",
-                    "commit": "71263ca8acdca0ebd66b4a428733ed90857265cc",
-                    "timestamp": "2026-07-14T15:44:33Z",
-                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/71263ca8acdca0ebd66b4a428733ed90857265cc/packages/contracts/src"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                },
-                {
-                  "revision": {
-                    "kind": "commit",
-                    "commit": "38c16e7b2a6417f7aad584ac0413002e4e7e80a3",
-                    "timestamp": "2026-08-19T21:49:06Z",
-                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/38c16e7b2a6417f7aad584ac0413002e4e7e80a3/packages/contracts/src"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
             "packages/contracts/script/Deploy.s.sol": {
               "path_kind": "file",
-              "kind": "evm",
+              "kind": "other",
               "versions": [
                 {
                   "revision": {
@@ -70,7 +46,7 @@
             },
             "packages/contracts/script/DeployStaging.s.sol": {
               "path_kind": "file",
-              "kind": "evm",
+              "kind": "other",
               "versions": [
                 {
                   "revision": {
@@ -85,7 +61,7 @@
             },
             "packages/contracts/script/helpers/DeploymentVerifier.sol": {
               "path_kind": "file",
-              "kind": "evm",
+              "kind": "other",
               "versions": [
                 {
                   "revision": {
@@ -109,7 +85,7 @@
             },
             "packages/contracts/script/registries/ChainConfigRegistry.sol": {
               "path_kind": "file",
-              "kind": "evm",
+              "kind": "other",
               "versions": [
                 {
                   "revision": {
@@ -178,15 +154,136 @@
                   "status": "partially_audited_without_major_findings"
                 }
               ]
+            },
+            "packages/contracts/src/contracts/PrivacyPoolRelay.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "71263ca8acdca0ebd66b4a428733ed90857265cc",
+                    "timestamp": "2026-07-14T15:44:33Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/71263ca8acdca0ebd66b4a428733ed90857265cc/packages/contracts/src/contracts/PrivacyPoolRelay.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "38c16e7b2a6417f7aad584ac0413002e4e7e80a3",
+                    "timestamp": "2026-08-19T21:49:06Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/38c16e7b2a6417f7aad584ac0413002e4e7e80a3/packages/contracts/src/contracts/PrivacyPoolRelay.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/contracts/Keystore.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "71263ca8acdca0ebd66b4a428733ed90857265cc",
+                    "timestamp": "2026-07-14T15:44:33Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/71263ca8acdca0ebd66b4a428733ed90857265cc/packages/contracts/src/contracts/Keystore.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "38c16e7b2a6417f7aad584ac0413002e4e7e80a3",
+                    "timestamp": "2026-08-19T21:49:06Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/38c16e7b2a6417f7aad584ac0413002e4e7e80a3/packages/contracts/src/contracts/Keystore.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/contracts/PoolVault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "71263ca8acdca0ebd66b4a428733ed90857265cc",
+                    "timestamp": "2026-07-14T15:44:33Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/71263ca8acdca0ebd66b4a428733ed90857265cc/packages/contracts/src/contracts/PoolVault.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "38c16e7b2a6417f7aad584ac0413002e4e7e80a3",
+                    "timestamp": "2026-08-19T21:49:06Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/38c16e7b2a6417f7aad584ac0413002e4e7e80a3/packages/contracts/src/contracts/PoolVault.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/contracts/PPRouter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "71263ca8acdca0ebd66b4a428733ed90857265cc",
+                    "timestamp": "2026-07-14T15:44:33Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/71263ca8acdca0ebd66b4a428733ed90857265cc/packages/contracts/src/contracts/PPRouter.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "38c16e7b2a6417f7aad584ac0413002e4e7e80a3",
+                    "timestamp": "2026-08-19T21:49:06Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/38c16e7b2a6417f7aad584ac0413002e4e7e80a3/packages/contracts/src/contracts/PPRouter.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/contracts/PPYieldTokenZap.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "71263ca8acdca0ebd66b4a428733ed90857265cc",
+                    "timestamp": "2026-07-14T15:44:33Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/71263ca8acdca0ebd66b4a428733ed90857265cc/packages/contracts/src/contracts/PPYieldTokenZap.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "38c16e7b2a6417f7aad584ac0413002e4e7e80a3",
+                    "timestamp": "2026-08-19T21:49:06Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/38c16e7b2a6417f7aad584ac0413002e4e7e80a3/packages/contracts/src/contracts/PPYieldTokenZap.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "consensys-diligence-privacy-pools-v2-2026-09",
       "report_file": "consensys-diligence-privacy-pools-v2-security-review-2026-09.md",
-      "title": "Privacy Pools v2 — security review findings",
+      "title": "Privacy Pools v2 \u2014 security review findings",
       "description": "Consensys Diligence vulnerability-mining review of the Privacy Pools v2 monorepo at the tip of its v2.0 branch, covering the core and swap contracts, the circuits, the relayer services and the SDK. Reports 32 open findings, one of them High, in the RelaySwaps contract.",
       "isRelevant": true,
       "auditor": "Consensys Diligence",
@@ -201,21 +298,6 @@
         {
           "repository": "0xbow-io/v2-monorepo",
           "paths": {
-            "packages/contracts/src": {
-              "path_kind": "directory_recursive",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit",
-                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
-                    "timestamp": "2026-09-08T15:34:57Z",
-                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
             "packages/swaps/contracts/src/IRelaySwaps.sol": {
               "path_kind": "file",
               "kind": "evm",
@@ -249,21 +331,6 @@
                 }
               ]
             },
-            "packages/circuits/circuits": {
-              "path_kind": "directory_recursive",
-              "kind": "zk",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit",
-                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
-                    "timestamp": "2026-09-08T15:34:57Z",
-                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/circuits/circuits"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
             "packages/relayer": {
               "path_kind": "directory_recursive",
               "kind": "other",
@@ -293,10 +360,341 @@
                   "status": "partially_audited_without_major_findings"
                 }
               ]
+            },
+            "packages/circuits/circuits/templates/Ragequit.circom": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/circuits/circuits/templates/Ragequit.circom"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/circuits/circuits/templates/Transact.circom": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/circuits/circuits/templates/Transact.circom"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/circuits/circuits/templates/helpers/ValueConservation.circom": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/circuits/circuits/templates/helpers/ValueConservation.circom"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/script/helpers/DeploymentVerifier.sol": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/script/helpers/DeploymentVerifier.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/script/registries/ChainAssetRegistry.sol": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/script/registries/ChainAssetRegistry.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/script/registries/ChainConfigRegistry.sol": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/script/registries/ChainConfigRegistry.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/abstracts/FeeCalculator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/abstracts/FeeCalculator.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/abstracts/Permissioned.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/abstracts/Permissioned.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/abstracts/RootBufferUpgradeable.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/abstracts/RootBufferUpgradeable.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/contracts/ASPRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/contracts/ASPRegistry.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/contracts/Entrypoint.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/contracts/Entrypoint.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/contracts/Keystore.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/contracts/Keystore.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/contracts/PPRouter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/contracts/PPRouter.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/contracts/PPRouterFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/contracts/PPRouterFactory.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/contracts/PoolVault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/contracts/PoolVault.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/contracts/PrivacyPoolRelay.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/contracts/PrivacyPoolRelay.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/interfaces/IASPRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/interfaces/IASPRegistry.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/interfaces/IKeystore.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/interfaces/IKeystore.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/interfaces/IPPRouter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/interfaces/IPPRouter.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/interfaces/IPPRouterFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/interfaces/IPPRouterFactory.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/interfaces/IPermissioned.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/interfaces/IPermissioned.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "packages/contracts/src/interfaces/IWETH9.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "638bf8f4a0f4ef26761e439a338c8db6667dc30b",
+                    "timestamp": "2026-09-08T15:34:57Z",
+                    "url": "https://github.com/0xbow-io/v2-monorepo/blob/638bf8f4a0f4ef26761e439a338c8db6667dc30b/packages/contracts/src/interfaces/IWETH9.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     }
   ]
 }

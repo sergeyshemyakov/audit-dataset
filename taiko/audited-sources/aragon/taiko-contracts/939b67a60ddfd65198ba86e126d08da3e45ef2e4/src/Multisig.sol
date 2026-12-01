@@ -5,7 +5,6 @@ pragma solidity ^0.8.17;
 import {SafeCastUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/math/SafeCastUpgradeable.sol";
 
 import {IDAO} from "@aragon/osx/core/dao/IDAO.sol";
-
 import {PluginUUPSUpgradeable} from "@aragon/osx/core/plugin/PluginUUPSUpgradeable.sol";
 import {IMembership} from "@aragon/osx/core/plugin/membership/IMembership.sol";
 
@@ -14,7 +13,6 @@ import {SignerList} from "./SignerList.sol";
 import {IMultisig} from "./interfaces/IMultisig.sol";
 import {ISignerList} from "./interfaces/ISignerList.sol";
 import {ProposalUpgradeable} from "@aragon/osx/core/plugin/proposal/ProposalUpgradeable.sol";
-
 import "@openzeppelin/contracts/utils/introspection/IERC165.sol";
 
 /// @title Multisig - Release 1, Build 1
@@ -323,12 +321,13 @@ contract Multisig is IMultisig, PluginUUPSUpgradeable, ProposalUpgradeable {
         proposal_.executed = true;
         emit Executed(_proposalId);
 
-        proposal_.destinationPlugin.createProposal(
-            proposal_.metadataURI,
-            proposal_.destinationActions,
-            0, // allowFailureMap, no single action may fail
-            multisigSettings.destinationProposalDuration
-        );
+        proposal_.destinationPlugin
+            .createProposal(
+                proposal_.metadataURI,
+                proposal_.destinationActions,
+                0, // allowFailureMap, no single action may fail
+                multisigSettings.destinationProposalDuration
+            );
     }
 
     /// @notice Internal function to check if an account can approve. It assumes the queried proposal exists.

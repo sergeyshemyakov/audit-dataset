@@ -18,11 +18,9 @@ import "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol";
 import "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol";
 
 import "../common/ICrossChainSync.sol";
-
 import "../libs/LibAddress.sol";
 import "../libs/LibMath.sol";
 import "../signal/ISignalService.sol";
-
 import "./CrossChainOwned.sol";
 import "./Lib1559Math.sol";
 import "./TaikoL2Signer.sol";
@@ -224,12 +222,18 @@ contract TaikoL2 is CrossChainOwned, TaikoL2Signer, ICrossChainSync {
         inputs[255] = bytes32(block.chainid);
 
         assembly {
-            publicInputHashOld := keccak256(inputs, 8192 /*mul(256, 32)*/ )
+            publicInputHashOld := keccak256(
+                inputs,
+                8192 /*mul(256, 32)*/
+            )
         }
 
         inputs[blockId % 255] = blockhash(blockId);
         assembly {
-            publicInputHashNew := keccak256(inputs, 8192 /*mul(256, 32)*/ )
+            publicInputHashNew := keccak256(
+                inputs,
+                8192 /*mul(256, 32)*/
+            )
         }
     }
 

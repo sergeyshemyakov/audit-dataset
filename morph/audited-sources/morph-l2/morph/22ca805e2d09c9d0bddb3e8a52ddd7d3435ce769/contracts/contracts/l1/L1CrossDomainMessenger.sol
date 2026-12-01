@@ -4,11 +4,9 @@ pragma solidity =0.8.24;
 import {CrossDomainMessenger} from "../libraries/CrossDomainMessenger.sol";
 import {ICrossDomainMessenger} from "../libraries/ICrossDomainMessenger.sol";
 import {IMessageDropCallback} from "../libraries/callbacks/IMessageDropCallback.sol";
-
 import {Verify} from "../libraries/common/Verify.sol";
 import {Constants} from "../libraries/constants/Constants.sol";
 import {Predeploys} from "../libraries/constants/Predeploys.sol";
-
 import {IL1CrossDomainMessenger} from "./IL1CrossDomainMessenger.sol";
 import {IL1MessageQueue} from "./rollup/IL1MessageQueue.sol";
 import {IRollup} from "./rollup/IRollup.sol";
@@ -21,22 +19,19 @@ import {IRollup} from "./rollup/IRollup.sol";
  *         interface instead of interacting with lower-level contracts directly.
  */
 contract L1CrossDomainMessenger is IL1CrossDomainMessenger, CrossDomainMessenger, Verify {
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct ReplayState {
         // The number of replayed times.
         uint128 times;
         // The queue index of latest replayed one. If it is zero, it means the message has not been replayed.
         uint128 lastIndex;
     }
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /**
      * @notice A list of withdrawal hashes which have been successfully finalized.
@@ -74,11 +69,10 @@ contract L1CrossDomainMessenger is IL1CrossDomainMessenger, CrossDomainMessenger
     /// avoid such situation.
     mapping(uint256 => uint256) public prevReplayIndex;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -100,11 +94,9 @@ contract L1CrossDomainMessenger is IL1CrossDomainMessenger, CrossDomainMessenger
         emit UpdateMaxReplayTimes(0, 3);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc ICrossDomainMessenger
     function sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit)
@@ -302,11 +294,9 @@ contract L1CrossDomainMessenger is IL1CrossDomainMessenger, CrossDomainMessenger
         xDomainMessageSender = Constants.DEFAULT_XDOMAIN_MESSAGE_SENDER;
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @dev Updates the rollup contract address.
     /// @param _newRollup The address of the new rollup contract.
@@ -329,11 +319,10 @@ contract L1CrossDomainMessenger is IL1CrossDomainMessenger, CrossDomainMessenger
         emit UpdateMaxReplayTimes(_oldMaxReplayTimes, _newMaxReplayTimes);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
+
     function _sendMessage(address _to, uint256 _value, bytes memory _message, uint256 _gasLimit, address _refundAddress)
         internal
         nonReentrant

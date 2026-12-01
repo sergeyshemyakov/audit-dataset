@@ -1,6 +1,6 @@
 /**
- * Account-Abstraction (EIP-4337) singleton EntryPoint implementation.
- * Only one instance required on each chain.
+ ** Account-Abstraction (EIP-4337) singleton EntryPoint implementation.
+ ** Only one instance required on each chain.
  *
  */
 // SPDX-License-Identifier: GPL-3.0
@@ -14,7 +14,6 @@ import "../interfaces/IPaymaster.sol";
 
 import "../interfaces/IAggregatedAccount.sol";
 import "../interfaces/IEntryPoint.sol";
-
 import "./SenderCreator.sol";
 import "./StakeManager.sol";
 
@@ -114,9 +113,7 @@ contract EntryPoint is IEntryPoint, StakeManager {
      * @param opsPerAggregator the operations to execute, grouped by aggregator (or address(0) for no-aggregator accounts)
      * @param beneficiary the address to receive the fees
      */
-    function handleAggregatedOps(UserOpsPerAggregator[] calldata opsPerAggregator, address payable beneficiary)
-        public
-    {
+    function handleAggregatedOps(UserOpsPerAggregator[] calldata opsPerAggregator, address payable beneficiary) public {
         uint256 opasLen = opsPerAggregator.length;
         uint256 totalOps = 0;
         for (uint256 i = 0; i < opasLen; i++) {
@@ -392,7 +389,9 @@ contract EntryPoint is IEntryPoint, StakeManager {
             }
             try IAccount(sender).validateUserOp{gas: mUserOp.verificationGasLimit}(
                 op, opInfo.userOpHash, aggregator, missingAccountFunds
-            ) returns (uint256 _sigTimeRange) {
+            ) returns (
+                uint256 _sigTimeRange
+            ) {
                 sigTimeRange = _sigTimeRange;
             } catch Error(string memory revertReason) {
                 revert FailedOp(opIndex, address(0), revertReason);
@@ -438,8 +437,11 @@ contract EntryPoint is IEntryPoint, StakeManager {
                 revert FailedOp(opIndex, paymaster, "AA31 paymaster deposit too low");
             }
             paymasterInfo.deposit = uint112(deposit - requiredPreFund);
-            try IPaymaster(paymaster).validatePaymasterUserOp{gas: gas}(op, opInfo.userOpHash, requiredPreFund)
-            returns (bytes memory _context, uint256 _sigTimeRange) {
+            try IPaymaster(paymaster).validatePaymasterUserOp{gas: gas}(
+                op, opInfo.userOpHash, requiredPreFund
+            ) returns (
+                bytes memory _context, uint256 _sigTimeRange
+            ) {
                 context = _context;
                 sigTimeRange = _sigTimeRange;
             } catch Error(string memory revertReason) {
@@ -604,7 +606,8 @@ contract EntryPoint is IEntryPoint, StakeManager {
                         // solhint-disable-next-line no-empty-blocks
                         try IPaymaster(paymaster).postOp{gas: mUserOp.verificationGasLimit}(
                             mode, context, actualGasCost
-                        ) {} catch Error(string memory reason) {
+                        ) {}
+                        catch Error(string memory reason) {
                             revert FailedOp(opIndex, paymaster, reason);
                         } catch {
                             revert FailedOp(opIndex, paymaster, "A50 postOp revert");
@@ -647,23 +650,17 @@ contract EntryPoint is IEntryPoint, StakeManager {
     }
 
     function getOffsetOfMemoryBytes(bytes memory data) internal pure returns (uint256 offset) {
-        assembly {
-            offset := data
-        }
+        assembly { offset := data }
     }
 
     function getMemoryBytesFromOffset(uint256 offset) internal pure returns (bytes memory data) {
-        assembly {
-            data := offset
-        }
+        assembly { data := offset }
     }
 
     //place the NUMBER opcode in the code.
     // this is used as a marker during simulation, as this OP is completely banned from the simulated code of the
     // account and paymaster.
     function numberMarker() internal view {
-        assembly {
-            mstore(0, number())
-        }
+        assembly { mstore(0, number()) }
     }
 }

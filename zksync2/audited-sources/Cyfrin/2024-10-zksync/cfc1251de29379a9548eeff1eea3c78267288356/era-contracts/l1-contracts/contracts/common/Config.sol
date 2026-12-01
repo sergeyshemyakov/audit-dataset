@@ -124,9 +124,8 @@ address constant SETTLEMENT_LAYER_RELAY_SENDER = address(uint160(0x1111111111111
 uint256 constant SUPPORTED_PROOF_METADATA_VERSION = 1;
 
 /// @dev The virtual address of the L1 settlement layer.
-address constant L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS = address(
-    uint160(uint256(keccak256("L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS")) - 1)
-);
+address constant L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS =
+    address(uint160(uint256(keccak256("L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS")) - 1));
 
 struct PriorityTreeCommitment {
     uint256 nextLeafIndex;

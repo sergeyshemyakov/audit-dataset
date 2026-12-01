@@ -5,12 +5,10 @@ pragma abicoder v2;
 import "hardhat/console.sol";
 
 // OpenZeppelin v4
-
 import {Staking} from "../governance/Staking.sol";
 import {Treasury} from "../treasury/Treasury.sol";
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
@@ -204,9 +202,9 @@ contract GovernorRewards is Initializable, OwnableUpgradeable {
 
         // Loop through each requested snapshot and retrieve voting power
         for (uint256 i = 0; i < length; i += 1) {
-            snapshots[i] = staking.globalsSnapshotAt(
-                distributionIntervalToStakingInterval(_startingInterval + i), _hints[i]
-            ).totalVotingPower;
+            snapshots[i] =
+            staking.globalsSnapshotAt(distributionIntervalToStakingInterval(_startingInterval + i), _hints[i])
+            .totalVotingPower;
         }
 
         // Return voting power
@@ -236,9 +234,9 @@ contract GovernorRewards is Initializable, OwnableUpgradeable {
 
         // Loop through each requested snapshot and retrieve voting power
         for (uint256 i = 0; i < length; i += 1) {
-            snapshots[i] = staking.accountSnapshotAt(
-                _account, distributionIntervalToStakingInterval(_startingInterval + i), _hints[i]
-            ).votingPower;
+            snapshots[i] =
+            staking.accountSnapshotAt(_account, distributionIntervalToStakingInterval(_startingInterval + i), _hints[i])
+            .votingPower;
         }
 
         // Return voting power
@@ -363,7 +361,7 @@ contract GovernorRewards is Initializable, OwnableUpgradeable {
                 // Skip if already claimed if we're ignoring claimed amounts
                 if (!_ignoreClaimed || !tokenClaimedMap.get(interval)) {
                     tokenReward += tokenEarmarked[interval] * accountSnapshots[interval - _startingInterval]
-                        / precalculatedGlobalSnapshots[interval - _startingInterval];
+                    / precalculatedGlobalSnapshots[interval - _startingInterval];
                 }
             }
             rewards[token] = tokenReward;

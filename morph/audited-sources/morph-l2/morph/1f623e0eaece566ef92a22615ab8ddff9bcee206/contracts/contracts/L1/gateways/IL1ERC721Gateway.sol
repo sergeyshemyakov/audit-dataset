@@ -4,11 +4,9 @@ pragma solidity =0.8.24;
 
 /// @title The interface for the ERC721 cross chain gateway on layer 1.
 interface IL1ERC721Gateway {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when the ERC721 NFT is transfered to recipient on layer 1.
     /// @param _l1Token The address of ERC721 NFT on layer 1.
@@ -62,11 +60,9 @@ interface IL1ERC721Gateway {
     /// @param tokenIds The list of token ids of the ERC721 NFT refunded.
     event BatchRefundERC721(address indexed token, address indexed recipient, uint256[] tokenIds);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Deposit some ERC721 NFT to caller's account on layer 2.
     /// @param _token The address of ERC721 NFT on layer 1.

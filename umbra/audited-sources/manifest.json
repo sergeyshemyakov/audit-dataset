@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "collection": "umbra",
   "sources": [
     {
@@ -13,7 +13,7 @@
           "path": "contracts/profiles/StealthKeyResolver.sol",
           "git_object": "7d06e31eee500712ef238c130c417ae860a2275d",
           "git_mode": "100644",
-          "sha256": "48b43c308c4e04d7675b36734f23ea014bfdb56c553e3d81695ff3d7454440d3"
+          "sha256": "4880125fff1bedd7e76094d794e3c7e9c6495f289465859ba1427c12dc39125e"
         }
       ]
     },
@@ -28,7 +28,7 @@
           "path": "contracts/contracts/Umbra.sol",
           "git_object": "8ee9f47e72eef4de07fd1076e28be73ff42a385c",
           "git_mode": "100644",
-          "sha256": "f937310258dae1c744f1e98ff109f4218371b6e752727ba3610ca512ccd3fc4d"
+          "sha256": "4800adcf03a07d7f168721f9481fb1f09419929091077fc4dffc2d960a3a7b44"
         }
       ]
     },
@@ -43,7 +43,7 @@
           "path": "contracts/contracts/Umbra.sol",
           "git_object": "5debfc51ff914305e20ec91433f35d597165f2f3",
           "git_mode": "100644",
-          "sha256": "86b5e730c79e01b8c7895cd6d65b59549f548ad569126df671430fe0eadeb485"
+          "sha256": "dfe8b7cebfd59cbdc3a125827ec1eb161d830f13e22980abf616233c513d4475"
         }
       ]
     },
@@ -73,11 +73,47 @@
           "path": "contracts/contracts/Umbra.sol",
           "git_object": "d345bf83ee99dc94a6feef957eecad80ad76016c",
           "git_mode": "100644",
-          "sha256": "bb8ba72626bcef14c5bdb473cbb8da42c31fbaad11bc686aa9ffbf258dc4e2c6"
+          "sha256": "e92f9bb26bfa411c7094a72345016e8098f4085aee727553038f39da3d225d69"
         }
       ]
     }
   ],
   "skipped": [],
-  "unavailable": []
+  "unavailable": [],
+  "imports": {
+    "ScopeLift/umbra-protocol": {
+      "fa2e17367d66a85f20c77299ded5942d9ab64fe0": {
+        "contracts/contracts/IUmbraHookReceiver.sol": [],
+        "contracts/contracts/Umbra.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: contracts/@openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/SafeERC20.sol",
+            "skipped": "not in the repository: contracts/@openzeppelin/contracts/token/ERC20/SafeERC20.sol"
+          },
+          {
+            "import": "./IUmbraHookReceiver.sol",
+            "path": "contracts/contracts/IUmbraHookReceiver.sol"
+          }
+        ]
+      }
+    }
+  },
+  "trees": {
+    "ScopeLift/umbra-protocol": {
+      "fa2e17367d66a85f20c77299ded5942d9ab64fe0": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "umbra",
+          "contracts": "@umbra/contracts",
+          "frontend": "@umbra/frontend",
+          "umbra-js": "@umbra/umbra-js"
+        }
+      }
+    }
+  },
+  "dependencies": {}
 }

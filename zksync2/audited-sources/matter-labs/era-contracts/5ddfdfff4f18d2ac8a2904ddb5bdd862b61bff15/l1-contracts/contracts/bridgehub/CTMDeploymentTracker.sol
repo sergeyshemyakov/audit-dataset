@@ -11,7 +11,6 @@ import {IBridgehub, L2TransactionRequestTwoBridgesInner} from "./IBridgehub.sol"
 import {ICTMDeploymentTracker} from "./ICTMDeploymentTracker.sol";
 
 import {IAssetRouterBase} from "../bridge/asset-router/IAssetRouterBase.sol";
-
 import {TWO_BRIDGES_MAGIC_VALUE} from "../common/Config.sol";
 import {L2_BRIDGEHUB_ADDR} from "../common/L2ContractAddresses.sol";
 import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
@@ -19,12 +18,7 @@ import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
 /// @author Matter Labs
 /// @custom:security-contact security@matterlabs.dev
 /// @dev Contract to be deployed on L1, can link together other contracts based on AssetInfo.
-contract CTMDeploymentTracker is
-    ICTMDeploymentTracker,
-    ReentrancyGuard,
-    Ownable2StepUpgradeable,
-    PausableUpgradeable
-{
+contract CTMDeploymentTracker is ICTMDeploymentTracker, ReentrancyGuard, Ownable2StepUpgradeable, PausableUpgradeable {
     /// @dev Bridgehub smart contract that is used to operate with L2 via asynchronous L2 <-> L1 communication.
     IBridgehub public immutable override BRIDGE_HUB;
 
@@ -132,9 +126,14 @@ contract CTMDeploymentTracker is
         uint256 _chainId,
         address _ctmL1Address,
         address _ctmL2Address
-    ) internal pure returns (L2TransactionRequestTwoBridgesInner memory request) {
-        bytes memory l2TxCalldata =
-            abi.encodeCall(IBridgehub.setAssetHandlerAddress, (bytes32(uint256(uint160(_ctmL1Address))), _ctmL2Address));
+    )
+        internal
+        pure
+        returns (L2TransactionRequestTwoBridgesInner memory request)
+    {
+        bytes memory l2TxCalldata = abi.encodeCall(
+            IBridgehub.setAssetHandlerAddress, (bytes32(uint256(uint160(_ctmL1Address))), _ctmL2Address)
+        );
 
         request = L2TransactionRequestTwoBridgesInner({
             magicValue: TWO_BRIDGES_MAGIC_VALUE,

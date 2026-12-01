@@ -5,11 +5,9 @@ pragma solidity ^0.8.16;
 import {IL1MessageQueue} from "./IL1MessageQueue.sol";
 
 interface IL1MessageQueueWithGasPriceOracle {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when current l2 base fee is updated.
     /// @param oldL2BaseFee The original l2 base fee before update.
@@ -21,11 +19,9 @@ interface IL1MessageQueueWithGasPriceOracle {
     /// @param _newWhitelistChecker The address of new whitelist checker contract.
     event UpdateWhitelistChecker(address indexed _oldWhitelistChecker, address indexed _newWhitelistChecker);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice Return the latest known l2 base fee.
     function l2BaseFee() external view returns (uint256);

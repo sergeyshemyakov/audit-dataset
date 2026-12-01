@@ -3,7 +3,6 @@
 pragma solidity 0.8.24;
 
 import {ProtocolUpgradeHandler} from "./ProtocolUpgradeHandler.sol";
-
 import {IPausable} from "./interfaces/IPausable.sol";
 import {IStateTransitionManager} from "./interfaces/IStateTransitionManager.sol";
 import {IZKsyncEra} from "./interfaces/IZKsyncEra.sol";

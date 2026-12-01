@@ -2,11 +2,18 @@
 
 pragma solidity 0.8.24;
 
+import {InvalidSig, SigField, UnsupportedTxType} from "./SystemContractErrors.sol";
 import {IBootloaderUtilities} from "./interfaces/IBootloaderUtilities.sol";
-import {Transaction, TransactionHelper, EIP_712_TX_TYPE, LEGACY_TX_TYPE, EIP_2930_TX_TYPE, EIP_1559_TX_TYPE} from "./libraries/TransactionHelper.sol";
-import {RLPEncoder} from "./libraries/RLPEncoder.sol";
 import {EfficientCall} from "./libraries/EfficientCall.sol";
-import {UnsupportedTxType, InvalidSig, SigField} from "./SystemContractErrors.sol";
+import {RLPEncoder} from "./libraries/RLPEncoder.sol";
+import {
+    EIP_1559_TX_TYPE,
+    EIP_2930_TX_TYPE,
+    EIP_712_TX_TYPE,
+    LEGACY_TX_TYPE,
+    Transaction,
+    TransactionHelper
+} from "./libraries/TransactionHelper.sol";
 
 /**
  * @author Matter Labs
@@ -22,9 +29,12 @@ contract BootloaderUtilities is IBootloaderUtilities {
     /// @return txHash and signedTxHash of the transaction, i.e. the transaction hash to be used in the explorer and commits to all
     /// the fields of the transaction and the recommended hash to be signed for this transaction.
     /// @dev txHash must be unique for all transactions.
-    function getTransactionHashes(
-        Transaction calldata _transaction
-    ) external view override returns (bytes32 txHash, bytes32 signedTxHash) {
+    function getTransactionHashes(Transaction calldata _transaction)
+        external
+        view
+        override
+        returns (bytes32 txHash, bytes32 signedTxHash)
+    {
         signedTxHash = _transaction.encodeHash();
         if (_transaction.txType == EIP_712_TX_TYPE) {
             txHash = keccak256(bytes.concat(signedTxHash, EfficientCall.keccak(_transaction.signature)));
@@ -109,36 +119,29 @@ contract BootloaderUtilities is IBootloaderUtilities {
 
         bytes memory encodedListLength;
         unchecked {
-            uint256 listLength = encodedNonce.length +
-                encodedGasParam.length +
-                encodedTo.length +
-                encodedValue.length +
-                encodedDataLength.length +
-                _transaction.data.length +
-                rEncoded.length +
-                sEncoded.length +
-                vEncoded.length;
+            uint256 listLength = encodedNonce.length + encodedGasParam.length + encodedTo.length + encodedValue.length
+                + encodedDataLength.length + _transaction.data.length + rEncoded.length + sEncoded.length
+                + vEncoded.length;
 
             // Safe cast, because the length of the list can't be so large.
             encodedListLength = RLPEncoder.encodeListLen(uint64(listLength));
         }
 
-        return
-            keccak256(
-                // solhint-disable-next-line func-named-parameters
-                bytes.concat(
-                    encodedListLength,
-                    encodedNonce,
-                    encodedGasParam,
-                    encodedTo,
-                    encodedValue,
-                    encodedDataLength,
-                    _transaction.data,
-                    vEncoded,
-                    rEncoded,
-                    sEncoded
-                )
-            );
+        return keccak256(
+            // solhint-disable-next-line func-named-parameters
+            bytes.concat(
+                encodedListLength,
+                encodedNonce,
+                encodedGasParam,
+                encodedTo,
+                encodedValue,
+                encodedDataLength,
+                _transaction.data,
+                vEncoded,
+                rEncoded,
+                sEncoded
+            )
+        );
     }
 
     /// @notice Calculates the hash for an EIP2930 transaction.
@@ -158,14 +161,8 @@ contract BootloaderUtilities is IBootloaderUtilities {
                 : RLPEncoder.encodeAddress(address(uint160(_transaction.to)));
             bytes memory encodedValue = RLPEncoder.encodeUint256(_transaction.value);
             // solhint-disable-next-line func-named-parameters
-            encodedFixedLengthParams = bytes.concat(
-                encodedChainId,
-                encodedNonce,
-                encodedGasPrice,
-                encodedGasLimit,
-                encodedTo,
-                encodedValue
-            );
+            encodedFixedLengthParams =
+                bytes.concat(encodedChainId, encodedNonce, encodedGasPrice, encodedGasLimit, encodedTo, encodedValue);
         }
 
         // Encode only the length of the transaction data, and not the data itself,
@@ -209,33 +206,27 @@ contract BootloaderUtilities is IBootloaderUtilities {
 
         bytes memory encodedListLength;
         unchecked {
-            uint256 listLength = encodedFixedLengthParams.length +
-                encodedDataLength.length +
-                _transaction.data.length +
-                encodedAccessListLength.length +
-                rEncoded.length +
-                sEncoded.length +
-                vEncoded.length;
+            uint256 listLength = encodedFixedLengthParams.length + encodedDataLength.length + _transaction.data.length
+                + encodedAccessListLength.length + rEncoded.length + sEncoded.length + vEncoded.length;
 
             // Safe cast, because the length of the list can't be so large.
             encodedListLength = RLPEncoder.encodeListLen(uint64(listLength));
         }
 
-        return
-            keccak256(
-                // solhint-disable-next-line func-named-parameters
-                bytes.concat(
-                    "\x01",
-                    encodedListLength,
-                    encodedFixedLengthParams,
-                    encodedDataLength,
-                    _transaction.data,
-                    encodedAccessListLength,
-                    vEncoded,
-                    rEncoded,
-                    sEncoded
-                )
-            );
+        return keccak256(
+            // solhint-disable-next-line func-named-parameters
+            bytes.concat(
+                "\x01",
+                encodedListLength,
+                encodedFixedLengthParams,
+                encodedDataLength,
+                _transaction.data,
+                encodedAccessListLength,
+                vEncoded,
+                rEncoded,
+                sEncoded
+            )
+        );
     }
 
     /// @notice Calculates the hash for an EIP1559 transaction.
@@ -311,32 +302,26 @@ contract BootloaderUtilities is IBootloaderUtilities {
 
         bytes memory encodedListLength;
         unchecked {
-            uint256 listLength = encodedFixedLengthParams.length +
-                encodedDataLength.length +
-                _transaction.data.length +
-                encodedAccessListLength.length +
-                rEncoded.length +
-                sEncoded.length +
-                vEncoded.length;
+            uint256 listLength = encodedFixedLengthParams.length + encodedDataLength.length + _transaction.data.length
+                + encodedAccessListLength.length + rEncoded.length + sEncoded.length + vEncoded.length;
 
             // Safe cast, because the length of the list can't be so large.
             encodedListLength = RLPEncoder.encodeListLen(uint64(listLength));
         }
 
-        return
-            keccak256(
-                // solhint-disable-next-line func-named-parameters
-                bytes.concat(
-                    "\x02",
-                    encodedListLength,
-                    encodedFixedLengthParams,
-                    encodedDataLength,
-                    _transaction.data,
-                    encodedAccessListLength,
-                    vEncoded,
-                    rEncoded,
-                    sEncoded
-                )
-            );
+        return keccak256(
+            // solhint-disable-next-line func-named-parameters
+            bytes.concat(
+                "\x02",
+                encodedListLength,
+                encodedFixedLengthParams,
+                encodedDataLength,
+                _transaction.data,
+                encodedAccessListLength,
+                vEncoded,
+                rEncoded,
+                sEncoded
+            )
+        );
     }
 }

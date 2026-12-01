@@ -61,9 +61,10 @@ library LibHashOptimized {
     /// @param _checkpoint The checkpoint to hash
     /// @return The hash of the checkpoint
     function hashCheckpoint(ICheckpointStore.Checkpoint memory _checkpoint) internal pure returns (bytes32) {
-        return EfficientHashLib.hash(
-            bytes32(uint256(_checkpoint.blockNumber)), _checkpoint.blockHash, _checkpoint.stateRoot
-        );
+        return
+            EfficientHashLib.hash(
+                bytes32(uint256(_checkpoint.blockNumber)), _checkpoint.blockHash, _checkpoint.stateRoot
+            );
     }
 
     /// @notice Optimized hashing for CoreState structs

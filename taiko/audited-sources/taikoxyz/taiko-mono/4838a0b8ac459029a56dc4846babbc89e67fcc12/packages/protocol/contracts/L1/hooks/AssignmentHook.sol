@@ -75,8 +75,8 @@ contract AssignmentHook is EssentialContract, IHook {
         // Check assignment validity
         if (
             block.timestamp > assignment.expiry || assignment.metaHash != 0 && blk.metaHash != assignment.metaHash
-                || assignment.maxBlockId != 0 && meta.id > assignment.maxBlockId
-                || assignment.maxProposedIn != 0 && block.number > assignment.maxProposedIn
+                || assignment.maxBlockId != 0 && meta.id > assignment.maxBlockId || assignment.maxProposedIn != 0
+                && block.number > assignment.maxProposedIn
         ) {
             revert HOOK_ASSIGNMENT_EXPIRED();
         }

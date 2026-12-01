@@ -5,7 +5,6 @@ pragma solidity =0.8.24;
 import {AddressUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol";
 
 import {IL1ERC20Gateway} from "../../L1/gateways/IL1ERC20Gateway.sol";
-
 import {GatewayBase} from "../../libraries/gateway/GatewayBase.sol";
 import {IMorphERC20Upgradeable} from "../../libraries/token/IMorphERC20Upgradeable.sol";
 import {IMorphStandardERC20Factory} from "../../libraries/token/IMorphStandardERC20Factory.sol";
@@ -22,11 +21,9 @@ import {IL2ERC20Gateway, L2ERC20Gateway} from "./L2ERC20Gateway.sol";
 contract L2StandardERC20Gateway is L2ERC20Gateway {
     using AddressUpgradeable for address;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from l2 token address to l1 token address.
     mapping(address => address) private tokenMapping;
@@ -34,11 +31,9 @@ contract L2StandardERC20Gateway is L2ERC20Gateway {
     /// @notice The address of MorphStandardERC20Factory.
     address public tokenFactory;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
     constructor() {
         _disableInitializers();
     }
@@ -54,11 +49,9 @@ contract L2StandardERC20Gateway is L2ERC20Gateway {
         tokenFactory = _tokenFactory;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function getL1ERC20Address(address _l2Token) external view override returns (address) {
@@ -70,11 +63,9 @@ contract L2StandardERC20Gateway is L2ERC20Gateway {
         return IMorphStandardERC20Factory(tokenFactory).computeL2TokenAddress(address(this), _l1Token);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function finalizeDepositERC20(
@@ -122,11 +113,9 @@ contract L2StandardERC20Gateway is L2ERC20Gateway {
         emit FinalizeDepositERC20(_l1Token, _l2Token, _from, _to, _amount, _callData);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @inheritdoc L2ERC20Gateway
     function _withdraw(address _token, address _to, uint256 _amount, bytes memory _data, uint256 _gasLimit)

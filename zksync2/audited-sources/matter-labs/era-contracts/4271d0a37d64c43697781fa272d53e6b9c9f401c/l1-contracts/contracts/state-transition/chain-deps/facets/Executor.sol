@@ -3,7 +3,6 @@
 pragma solidity 0.8.28;
 
 import {EMPTY_STRING_KECCAK, PUBLIC_INPUT_SHIFT} from "../../../common/Config.sol";
-
 import {
     CanOnlyProcessOneBatch,
     CantExecuteUnprovenBatches,
@@ -17,7 +16,6 @@ import {GW_ASSET_TRACKER} from "../../../common/l2-helpers/L2ContractInterfaces.
 import {UncheckedMath} from "../../../common/libraries/UncheckedMath.sol";
 import {IBridgehubBase} from "../../../core/bridgehub/IBridgehubBase.sol";
 import {IMessageRootBase} from "../../../core/message-root/IMessageRoot.sol";
-
 import {
     CommitBasedInteropNotSupported,
     DependencyRootsRollingHashMismatch,
@@ -31,7 +29,6 @@ import {PriorityOpsBatchInfo, PriorityTree} from "../../libraries/PriorityTree.s
 import {ZKChainBase} from "./ZKChainBase.sol";
 
 // While formally the following import is not used, it is needed to inherit documentation from it
-
 import {InteropRoot, L2Log} from "../../../common/Messaging.sol";
 import {IZKChainBase} from "../../chain-interfaces/IZKChainBase.sol";
 
@@ -302,8 +299,8 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
     ) internal pure returns (uint256) {
         return uint256(
             keccak256(
-                abi.encodePacked(_prevBatchStateCommitment, _currentBatchStateCommitment, _currentBatchCommitment)
-            )
+            abi.encodePacked(_prevBatchStateCommitment, _currentBatchStateCommitment, _currentBatchCommitment)
+        )
         ) >> PUBLIC_INPUT_SHIFT;
     }
 

@@ -13,11 +13,9 @@ import {IGateway} from "./IGateway.sol";
 /// @title GatewayBase
 /// @notice The `GatewayBase` is a base contract for gateway contracts used in both in L1 and L2.
 abstract contract GatewayBase is ReentrancyGuardUpgradeable, OwnableUpgradeable, IGateway {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @inheritdoc IGateway
     address public override counterpart;
@@ -31,11 +29,10 @@ abstract contract GatewayBase is ReentrancyGuardUpgradeable, OwnableUpgradeable,
     /// @dev The storage slots for future usage.
     uint256[46] private __gap;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier onlyCallByCounterpart() {
         address _messenger = messenger; // gas saving
         require(_msgSender() == _messenger, "only messenger can call");
@@ -53,11 +50,10 @@ abstract contract GatewayBase is ReentrancyGuardUpgradeable, OwnableUpgradeable,
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     function _initialize(address _counterpart, address _router, address _messenger) internal {
         require(_counterpart != address(0), "zero counterpart address");
         require(_messenger != address(0), "zero messenger address");
@@ -74,11 +70,9 @@ abstract contract GatewayBase is ReentrancyGuardUpgradeable, OwnableUpgradeable,
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to forward calldata to target contract.
     /// @param _to The address of contract to call.

@@ -2,6 +2,7 @@
 pragma solidity ^0.8.23;
 
 import "./TestPaymasterAcceptAll.sol";
+
 /* solhint-disable no-empty-blocks */
 
 /**

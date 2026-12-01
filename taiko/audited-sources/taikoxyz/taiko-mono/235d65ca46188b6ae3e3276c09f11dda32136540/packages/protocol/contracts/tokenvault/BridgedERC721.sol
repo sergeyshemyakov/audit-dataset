@@ -97,7 +97,12 @@ contract BridgedERC721 is EssentialContract, ERC721Upgradeable {
         return "";
     }
 
-    function _beforeTokenTransfer(address, /*from*/ address to, uint256, /*firstTokenId*/ uint256 /*batchSize*/ )
+    function _beforeTokenTransfer(
+        address, /*from*/
+        address to,
+        uint256, /*firstTokenId*/
+        uint256 /*batchSize*/
+    )
         internal
         virtual
         override

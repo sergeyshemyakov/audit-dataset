@@ -3,7 +3,6 @@
 pragma solidity ^0.8.13;
 
 import {IAllowList} from "../common/interfaces/IAllowList.sol";
-
 import {VerifierParams} from "./Storage.sol";
 import {Verifier} from "./Verifier.sol";
 import {Base} from "./facets/Base.sol";

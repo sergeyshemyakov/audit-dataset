@@ -229,9 +229,10 @@ contract L2NativeTokenVault is IL2NativeTokenVault, NativeTokenVault {
         } else {
             bytes32 constructorInputHash = keccak256(abi.encode(address(bridgedTokenBeacon), ""));
             bytes32 salt = _getCreate2Salt(_tokenOriginChainId, _l1Token);
-            return L2ContractHelper.computeCreate2Address(
-                address(this), salt, l2TokenProxyBytecodeHash, constructorInputHash
-            );
+            return
+                L2ContractHelper.computeCreate2Address(
+                    address(this), salt, l2TokenProxyBytecodeHash, constructorInputHash
+                );
         }
     }
 

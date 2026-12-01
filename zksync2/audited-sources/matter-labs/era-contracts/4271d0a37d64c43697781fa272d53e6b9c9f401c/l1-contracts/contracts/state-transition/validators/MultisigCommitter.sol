@@ -12,14 +12,15 @@ import {
 } from "../../common/L1ContractErrors.sol";
 import {ICommitter} from "../chain-interfaces/ICommitter.sol";
 import {ValidatorTimelock} from "./ValidatorTimelock.sol";
-
 import {IMultisigCommitter} from "./interfaces/IMultisigCommitter.sol";
 import {IValidatorTimelock} from "./interfaces/IValidatorTimelock.sol";
 import {EIP712Upgradeable} from "@openzeppelin/contracts-upgradeable-v4/utils/cryptography/EIP712Upgradeable.sol";
-import {SignatureCheckerUpgradeable} from
-    "@openzeppelin/contracts-upgradeable-v4/utils/cryptography/SignatureCheckerUpgradeable.sol";
-import {EnumerableSetUpgradeable} from
-    "@openzeppelin/contracts-upgradeable-v4/utils/structs/EnumerableSetUpgradeable.sol";
+import {
+    SignatureCheckerUpgradeable
+} from "@openzeppelin/contracts-upgradeable-v4/utils/cryptography/SignatureCheckerUpgradeable.sol";
+import {
+    EnumerableSetUpgradeable
+} from "@openzeppelin/contracts-upgradeable-v4/utils/structs/EnumerableSetUpgradeable.sol";
 
 /// @author Matter Labs
 /// @custom:security-contact security@matterlabs.dev

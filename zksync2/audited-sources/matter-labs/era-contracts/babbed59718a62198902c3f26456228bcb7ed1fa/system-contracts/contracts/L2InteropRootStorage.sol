@@ -5,7 +5,6 @@ pragma solidity ^0.8.24;
 import {SystemContractBase} from "./abstract/SystemContractBase.sol";
 
 event InteropRootAdded(uint256 indexed chainId, uint256 indexed blockNumber, bytes32[] sides);
-
 error SidesLengthNotOne();
 error InteropRootAlreadyExists();
 error MessageRootIsZero();

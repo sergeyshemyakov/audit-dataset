@@ -5,7 +5,6 @@ pragma solidity 0.8.24;
 import {Multisig} from "./Multisig.sol";
 import {IProtocolUpgradeHandler} from "./interfaces/IProtocolUpgradeHandler.sol";
 import {ISecurityCouncil} from "./interfaces/ISecurityCouncil.sol";
-
 import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 
 /// @title Security Council

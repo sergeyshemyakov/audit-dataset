@@ -7,22 +7,20 @@ pragma solidity 0.8.29;
 import {IBridgeMessageReceiver} from "../etc/IBridgeMessageReceiver.sol";
 
 /// @dev Other functionality.
-
 import {InitializationCounterUpgradeable} from "../etc/InitializationCounterUpgradeable.sol";
 import {Versioned} from "../etc/Versioned.sol";
 import {AccessControlUpgradeable} from "@openzeppelin-contracts-upgradeable/access/AccessControlUpgradeable.sol";
 import {Initializable} from "@openzeppelin-contracts-upgradeable/proxy/utils/Initializable.sol";
 import {PausableUpgradeable} from "@openzeppelin-contracts-upgradeable/utils/PausableUpgradeable.sol";
-import {ReentrancyGuardTransientUpgradeable} from
-    "@openzeppelin-contracts-upgradeable/utils/ReentrancyGuardTransientUpgradeable.sol";
+import {
+    ReentrancyGuardTransientUpgradeable
+} from "@openzeppelin-contracts-upgradeable/utils/ReentrancyGuardTransientUpgradeable.sol";
 
 /// @dev Libraries.
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
 /// @dev External contracts.
-
 import {IAgglayerBridge} from "../etc/IAgglayerBridge.sol";
-
 import {IWETH9} from "../etc/IWETH9.sol";
 import {VaultBridgeToken} from "./VaultBridgeToken.sol";
 import {VaultBridgeTokenPart2} from "./VaultBridgeTokenPart2.sol";

@@ -23,11 +23,9 @@ import {GatewayBase} from "../../libraries/gateway/GatewayBase.sol";
 ///
 /// This will be changed if we have more specific scenarios.
 contract L1ERC1155Gateway is ERC1155HolderUpgradeable, GatewayBase, IL1ERC1155Gateway, IMessageDropCallback {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when token mapping for ERC1155 token is updated.
     /// @param l1Token The address of ERC1155 token in layer 1.
@@ -35,20 +33,17 @@ contract L1ERC1155Gateway is ERC1155HolderUpgradeable, GatewayBase, IL1ERC1155Ga
     /// @param newL2Token The address of the new corresponding ERC1155 token in layer 2.
     event UpdateTokenMapping(address indexed l1Token, address indexed oldL2Token, address indexed newL2Token);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from l1 token address to l2 token address for ERC1155 NFT.
     mapping(address => address) public tokenMapping;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -63,11 +58,9 @@ contract L1ERC1155Gateway is ERC1155HolderUpgradeable, GatewayBase, IL1ERC1155Ga
         GatewayBase._initialize(_counterpart, address(0), _messenger);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1ERC1155Gateway
     function depositERC1155(address _token, uint256 _tokenId, uint256 _amount, uint256 _gasLimit)
@@ -163,11 +156,9 @@ contract L1ERC1155Gateway is ERC1155HolderUpgradeable, GatewayBase, IL1ERC1155Ga
         }
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update layer 2 to layer 2 token mapping.
     /// @param _l1Token The address of ERC1155 token on layer 1.
@@ -181,11 +172,9 @@ contract L1ERC1155Gateway is ERC1155HolderUpgradeable, GatewayBase, IL1ERC1155Ga
         emit UpdateTokenMapping(_l1Token, _oldL2Token, _l2Token);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to deposit ERC1155 NFT to layer 2.
     /// @param _token The address of ERC1155 NFT on layer 1.

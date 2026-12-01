@@ -2,11 +2,11 @@
 pragma solidity 0.8.29;
 
 // Main functionality.
-import {ERC20PermitUpgradeable} from
-    "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
 
 // Other functionality.
-
 import {IVersioned} from "./etc/IVersioned.sol";
 import {AccessControlUpgradeable} from "@openzeppelin-contracts-upgradeable/access/AccessControlUpgradeable.sol";
 import {Initializable} from "@openzeppelin-contracts-upgradeable/proxy/utils/Initializable.sol";
@@ -172,12 +172,7 @@ abstract contract CustomToken is
 
     /// @notice Mints Custom Tokens to the recipient.
     /// @notice This function can be called by LxLy Bridge and Native Converter only.
-    function mint(address account, uint256 value)
-        external
-        whenNotPaused
-        onlyLxlyBridgeAndNativeConverter
-        nonReentrant
-    {
+    function mint(address account, uint256 value) external whenNotPaused onlyLxlyBridgeAndNativeConverter nonReentrant {
         // When we migrate backing to Lx, we end up sending tokens to address(0) here.
         // These need to be claimable so the bridge accounting is correct and we allow it here by not reverting.
         if (account == address(0)) {
@@ -189,12 +184,7 @@ abstract contract CustomToken is
 
     /// @notice Burns Custom Tokens from a holder.
     /// @notice This function can be called by LxLy Bridge and Native Converter only.
-    function burn(address account, uint256 value)
-        external
-        whenNotPaused
-        onlyLxlyBridgeAndNativeConverter
-        nonReentrant
-    {
+    function burn(address account, uint256 value) external whenNotPaused onlyLxlyBridgeAndNativeConverter nonReentrant {
         _burn(account, value);
     }
 

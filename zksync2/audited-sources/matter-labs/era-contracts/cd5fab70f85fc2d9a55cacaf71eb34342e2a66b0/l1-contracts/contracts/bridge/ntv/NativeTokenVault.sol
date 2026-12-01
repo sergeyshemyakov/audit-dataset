@@ -210,11 +210,7 @@ abstract contract NativeTokenVault is INativeTokenVault, IAssetHandler, Ownable2
         _handleChainBalanceIncrease(_chainId, _assetId, _amount, false);
 
         emit BridgeBurn({
-            chainId: _chainId,
-            assetId: _assetId,
-            sender: _originalCaller,
-            receiver: _receiver,
-            amount: _amount
+            chainId: _chainId, assetId: _assetId, sender: _originalCaller, receiver: _receiver, amount: _amount
         });
         bytes memory erc20Metadata;
         {
@@ -299,11 +295,7 @@ abstract contract NativeTokenVault is INativeTokenVault, IAssetHandler, Ownable2
         });
 
         emit BridgeBurn({
-            chainId: _chainId,
-            assetId: _assetId,
-            sender: _originalCaller,
-            receiver: _receiver,
-            amount: amount
+            chainId: _chainId, assetId: _assetId, sender: _originalCaller, receiver: _receiver, amount: amount
         });
     }
 

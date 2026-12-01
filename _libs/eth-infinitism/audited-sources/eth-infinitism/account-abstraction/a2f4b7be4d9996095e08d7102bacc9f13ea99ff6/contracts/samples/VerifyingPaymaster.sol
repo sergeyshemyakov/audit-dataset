@@ -53,7 +53,12 @@ contract VerifyingPaymaster is BasePaymaster {
      * verify our external signer signed this request.
      * the "paymasterData" is supposed to be a signature over the entire request params
      */
-    function validatePaymasterUserOp(UserOperation calldata userOp, bytes32, /*requestId*/ uint256 requiredPreFund)
+    function validatePaymasterUserOp(
+        UserOperation calldata userOp,
+        bytes32,
+        /*requestId*/
+        uint256 requiredPreFund
+    )
         external
         view
         override

@@ -134,10 +134,8 @@ interface IExecutor is IZkSyncStateTransitionBase {
     /// - Storing batch commitments.
     /// @param _lastCommittedBatchData Stored data of the last committed batch.
     /// @param _newBatchesData Data of the new batches to be committed.
-    function commitBatches(
-        StoredBatchInfo calldata _lastCommittedBatchData,
-        CommitBatchInfo[] calldata _newBatchesData
-    ) external;
+    function commitBatches(StoredBatchInfo calldata _lastCommittedBatchData, CommitBatchInfo[] calldata _newBatchesData)
+        external;
 
     /// @notice same as `commitBatches` but with the chainId so ValidatorTimelock can sort the inputs.
     function commitBatchesSharedBridge(

@@ -3,7 +3,6 @@ pragma solidity 0.8.15;
 
 // Libraries
 import {Clone} from "@solady/utils/Clone.sol";
-
 import {
     AlreadyInitialized,
     AnchorRootNotFound,
@@ -34,7 +33,6 @@ import "src/fp/lib/Errors.sol";
 import {AggregationOutputs} from "src/lib/Types.sol";
 
 // Interfaces
-
 import {ISP1Verifier} from "@sp1-contracts/src/ISP1Verifier.sol";
 import {IAnchorStateRegistry} from "interfaces/dispute/IAnchorStateRegistry.sol";
 import {IDisputeGame} from "interfaces/dispute/IDisputeGame.sol";

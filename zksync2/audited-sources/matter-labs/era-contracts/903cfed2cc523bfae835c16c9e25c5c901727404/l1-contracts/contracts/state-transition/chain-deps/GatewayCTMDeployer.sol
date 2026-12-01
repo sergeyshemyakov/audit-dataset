@@ -33,7 +33,9 @@ import {ServerNotifier} from "../../governance/ServerNotifier.sol";
 import {ChainCreationParams, ChainTypeManagerInitializeData, IChainTypeManager} from "../IChainTypeManager.sol";
 import {InitializeDataNewChain as DiamondInitializeDataNewChain} from "../chain-interfaces/IDiamondInit.sol";
 import {ProxyAdmin} from "@openzeppelin/contracts-v4/proxy/transparent/ProxyAdmin.sol";
-import {TransparentUpgradeableProxy} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
+import {
+    TransparentUpgradeableProxy
+} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
 
 /// @notice Configuration parameters for deploying the GatewayCTMDeployer contract.
 struct GatewayCTMDeployerConfig {
@@ -427,9 +429,8 @@ contract GatewayCTMDeployer {
         ServerNotifier _serverNotifier,
         DeployedContracts memory _deployedContracts
     ) internal {
-        ServerNotifier(_serverNotifier).setChainTypeManager(
-            IChainTypeManager(_deployedContracts.stateTransition.chainTypeManagerProxy)
-        );
+        ServerNotifier(_serverNotifier)
+            .setChainTypeManager(IChainTypeManager(_deployedContracts.stateTransition.chainTypeManagerProxy));
         // Note, that the governance still has to accept it.
         // It will happen in a separate voting after the deployment is done.
         _serverNotifier.transferOwnership(_aliasedGovernanceAddress);

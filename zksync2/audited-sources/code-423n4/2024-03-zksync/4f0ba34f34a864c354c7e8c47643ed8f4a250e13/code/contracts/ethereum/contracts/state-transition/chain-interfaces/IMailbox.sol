@@ -2,8 +2,14 @@
 
 pragma solidity 0.8.20;
 
+import {
+    BridgehubL2TransactionRequest,
+    L2CanonicalTransaction,
+    L2Log,
+    L2Message,
+    TxStatus
+} from "../../common/Messaging.sol";
 import {IZkSyncStateTransitionBase} from "./IZkSyncStateTransitionBase.sol";
-import {L2CanonicalTransaction, L2Log, L2Message, TxStatus, BridgehubL2TransactionRequest} from "../../common/Messaging.sol";
 
 /// @title The interface of the zkSync Mailbox contract that provides interfaces for L1 <-> L2 interaction.
 /// @author Matter Labs
@@ -28,12 +34,10 @@ interface IMailbox is IZkSyncStateTransitionBase {
     /// @param _log Information about the sent log
     /// @param _proof Merkle proof for inclusion of the L2 log
     /// @return Whether the proof is correct and L2 log is included in batch
-    function proveL2LogInclusion(
-        uint256 _batchNumber,
-        uint256 _index,
-        L2Log memory _log,
-        bytes32[] calldata _proof
-    ) external view returns (bool);
+    function proveL2LogInclusion(uint256 _batchNumber, uint256 _index, L2Log memory _log, bytes32[] calldata _proof)
+        external
+        view
+        returns (bool);
 
     /// @notice Prove that the L1 -> L2 transaction was processed with the specified status.
     /// @param _l2TxHash The L2 canonical transaction hash
@@ -95,20 +99,20 @@ interface IMailbox is IZkSyncStateTransitionBase {
         address _refundRecipient
     ) external payable returns (bytes32 canonicalTxHash);
 
-    function bridgehubRequestL2Transaction(
-        BridgehubL2TransactionRequest calldata _request
-    ) external payable returns (bytes32 canonicalTxHash);
+    function bridgehubRequestL2Transaction(BridgehubL2TransactionRequest calldata _request)
+        external
+        payable
+        returns (bytes32 canonicalTxHash);
 
     /// @notice Estimates the cost in Ether of requesting execution of an L2 transaction from L1
     /// @param _gasPrice expected L1 gas price at which the user requests the transaction execution
     /// @param _l2GasLimit Maximum amount of L2 gas that transaction can consume during execution on L2
     /// @param _l2GasPerPubdataByteLimit The maximum amount of L2 gas that the operator may charge the user for a single byte of pubdata.
     /// @return The estimated ETH spent on L2 gas for the transaction
-    function l2TransactionBaseCost(
-        uint256 _gasPrice,
-        uint256 _l2GasLimit,
-        uint256 _l2GasPerPubdataByteLimit
-    ) external view returns (uint256);
+    function l2TransactionBaseCost(uint256 _gasPrice, uint256 _l2GasLimit, uint256 _l2GasPerPubdataByteLimit)
+        external
+        view
+        returns (uint256);
 
     /// @notice tranfer Eth to shared bridge as part of migration process
     function transferEthToSharedBridge() external;

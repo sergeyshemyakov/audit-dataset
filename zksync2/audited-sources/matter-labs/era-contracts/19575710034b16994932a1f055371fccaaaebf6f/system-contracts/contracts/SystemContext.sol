@@ -244,9 +244,7 @@ contract SystemContext is ISystemContext, ISystemContextDeprecated, ISystemContr
     /// @param _l2BlockNumber The number of the new L2 block.
     /// @param _expectedPrevL2BlockHash The expected hash of the previous L2 block.
     /// @param _isFirstInBatch Whether this method is called for the first time in the batch.
-    function _upgradeL2Blocks(uint128 _l2BlockNumber, bytes32 _expectedPrevL2BlockHash, bool _isFirstInBatch)
-        internal
-    {
+    function _upgradeL2Blocks(uint128 _l2BlockNumber, bytes32 _expectedPrevL2BlockHash, bool _isFirstInBatch) internal {
         require(_isFirstInBatch, "Upgrade transaction must be first");
 
         // This is how it will be commonly done in practice, but it will simplify some logic later

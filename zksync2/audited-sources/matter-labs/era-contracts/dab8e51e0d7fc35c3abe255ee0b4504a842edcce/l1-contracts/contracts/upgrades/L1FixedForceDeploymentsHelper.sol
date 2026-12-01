@@ -3,7 +3,6 @@
 pragma solidity 0.8.28;
 
 import {IL1SharedBridgeLegacy} from "../bridge/interfaces/IL1SharedBridgeLegacy.sol";
-
 import {ETH_TOKEN_ADDRESS} from "../common/Config.sol";
 import {IL1Bridgehub} from "../core/bridgehub/IL1Bridgehub.sol";
 import {ZKChainSpecificForceDeploymentsData} from "../state-transition/l2-deps/IL2GenesisUpgrade.sol";
@@ -103,11 +102,7 @@ abstract contract L1FixedForceDeploymentsHelper {
     ///
     /// For all other cases, this function will panic and so such chains would not be
     /// deployable.
-    function _safeCallTokenMetadataBytes(address _token, bytes memory data)
-        internal
-        view
-        returns (bytes memory, bool)
-    {
+    function _safeCallTokenMetadataBytes(address _token, bytes memory data) internal view returns (bytes memory, bool) {
         // We are not afraid if token returns large calldata, since it affects
         // only the deployment of the chain that uses such a malicious token.
         (bool callSuccess, bytes memory returnData) = _token.staticcall(data);

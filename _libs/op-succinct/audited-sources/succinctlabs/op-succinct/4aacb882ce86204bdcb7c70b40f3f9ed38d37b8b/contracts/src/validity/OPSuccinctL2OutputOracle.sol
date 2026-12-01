@@ -3,7 +3,6 @@ pragma solidity ^0.8.15;
 
 import {AggregationOutputs} from "../lib/Types.sol";
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
-
 import {Claim, GameType, GameTypes} from "@optimism/src/dispute/lib/Types.sol";
 import {Constants} from "@optimism/src/libraries/Constants.sol";
 import {Types} from "@optimism/src/libraries/Types.sol";
@@ -404,9 +403,7 @@ contract OPSuccinctL2OutputOracle is Initializable, ISemver {
 
         l2Outputs.push(
             Types.OutputProposal({
-                outputRoot: _outputRoot,
-                timestamp: uint128(block.timestamp),
-                l2BlockNumber: uint128(_l2BlockNumber)
+                outputRoot: _outputRoot, timestamp: uint128(block.timestamp), l2BlockNumber: uint128(_l2BlockNumber)
             })
         );
     }
@@ -466,9 +463,7 @@ contract OPSuccinctL2OutputOracle is Initializable, ISemver {
 
         l2Outputs.push(
             Types.OutputProposal({
-                outputRoot: _outputRoot,
-                timestamp: uint128(block.timestamp),
-                l2BlockNumber: uint128(_l2BlockNumber)
+                outputRoot: _outputRoot, timestamp: uint128(block.timestamp), l2BlockNumber: uint128(_l2BlockNumber)
             })
         );
     }

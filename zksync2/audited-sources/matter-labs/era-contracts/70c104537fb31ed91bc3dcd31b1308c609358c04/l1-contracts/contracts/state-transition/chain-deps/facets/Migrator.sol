@@ -24,7 +24,6 @@ import {IL1ChainAssetHandler} from "../../../core/chain-asset-handler/IL1ChainAs
 import {IZKChain} from "../../../state-transition/chain-interfaces/IZKChain.sol";
 import {PriorityQueue} from "../../../state-transition/libraries/PriorityQueue.sol";
 import {PriorityTree} from "../../../state-transition/libraries/PriorityTree.sol";
-
 import {IChainTypeManager} from "../../IChainTypeManager.sol";
 import {
     AlreadyMigrated,
@@ -259,11 +258,8 @@ contract MigratorFacet is ZKChainBase, IMigrator {
 
         if (block.chainid == L1_CHAIN_ID) {
             // L1 PTree contains all L1->L2 transactions.
-            if (
-                !s.priorityTree.isHistoricalRoot(
-                    _commitment.priorityTree.sides[_commitment.priorityTree.sides.length - 1]
-                )
-            ) {
+            if (!s.priorityTree
+                    .isHistoricalRoot(_commitment.priorityTree.sides[_commitment.priorityTree.sides.length - 1])) {
                 revert NotHistoricalRoot(_commitment.priorityTree.sides[_commitment.priorityTree.sides.length - 1]);
             }
             if (!_contractAlreadyDeployed) {
@@ -299,10 +295,13 @@ contract MigratorFacet is ZKChainBase, IMigrator {
     /// @inheritdoc IMigrator
     // slither-disable-next-line locked-ether
     function forwardedBridgeConfirmTransferResult(
-        uint256, /* _chainId */
+        uint256,
+        /* _chainId */
         TxStatus _txStatus,
-        bytes32, /* _assetInfo */
-        address, /* _depositSender */
+        bytes32,
+        /* _assetInfo */
+        address,
+        /* _depositSender */
         bytes calldata _chainData
     ) external payable override onlyChainAssetHandler {
         _unpauseDeposits();

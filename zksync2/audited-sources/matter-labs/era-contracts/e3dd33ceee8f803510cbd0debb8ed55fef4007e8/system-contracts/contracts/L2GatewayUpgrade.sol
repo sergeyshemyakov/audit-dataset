@@ -2,13 +2,15 @@
 
 pragma solidity 0.8.24;
 
-import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
 import {FixedForceDeploymentsData, ZKChainSpecificForceDeploymentsData} from "./interfaces/IL2GenesisUpgrade.sol";
+import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
 
 import {L2GatewayUpgradeHelper} from "./L2GatewayUpgradeHelper.sol";
-import {ITransparentUpgradeableProxy} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
 import {IL2SharedBridgeLegacy} from "./interfaces/IL2SharedBridgeLegacy.sol";
 import {UpgradeableBeacon} from "@openzeppelin/contracts-v4/proxy/beacon/UpgradeableBeacon.sol";
+import {
+    ITransparentUpgradeableProxy
+} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
 
 /// @dev Storage slot with the admin of the contract used for EIP1967 proxies (e.g., TUP, BeaconProxy, etc.).
 bytes32 constant PROXY_ADMIN_SLOT = 0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103;
@@ -36,20 +38,14 @@ contract L2GatewayUpgrade {
         bytes memory _additionalForceDeploymentsData
     ) {
         L2GatewayUpgradeHelper.performForceDeployedContractsInit(
-            _ctmDeployer,
-            _fixedForceDeploymentsData,
-            _additionalForceDeploymentsData
+            _ctmDeployer, _fixedForceDeploymentsData, _additionalForceDeploymentsData
         );
 
-        ZKChainSpecificForceDeploymentsData memory additionalForceDeploymentsData = abi.decode(
-            _additionalForceDeploymentsData,
-            (ZKChainSpecificForceDeploymentsData)
-        );
+        ZKChainSpecificForceDeploymentsData memory additionalForceDeploymentsData =
+            abi.decode(_additionalForceDeploymentsData, (ZKChainSpecificForceDeploymentsData));
 
-        FixedForceDeploymentsData memory fixedForceDeploymentsData = abi.decode(
-            _fixedForceDeploymentsData,
-            (FixedForceDeploymentsData)
-        );
+        FixedForceDeploymentsData memory fixedForceDeploymentsData =
+            abi.decode(_fixedForceDeploymentsData, (FixedForceDeploymentsData));
 
         address l2LegacyBridgeAddress = additionalForceDeploymentsData.l2LegacySharedBridge;
         if (l2LegacyBridgeAddress != address(0)) {

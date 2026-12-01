@@ -4,10 +4,8 @@ pragma solidity ^0.8.24;
 import "../../layer1/based/ITaikoInbox.sol";
 import "../../shared/based/ITaiko.sol";
 import "../bridge/IQuotaManager.sol";
-
 import "../libs/LibAddress.sol";
 import "../libs/LibStrings.sol";
-
 import "./BaseVault.sol";
 import "./IBridgedERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -394,16 +392,11 @@ contract ERC20Vault is BaseVault {
         // Transfer the ETH and tokens back to the owner
         uint256 amountToReturn = amount + solverFee;
         address token = _transferTokensOrEther(ctoken, _message.srcOwner, amountToReturn);
-        _message.srcOwner.sendEtherAndVerify(
-            ctoken.addr == address(0) ? _message.value - amountToReturn : _message.value
-        );
+        _message.srcOwner
+            .sendEtherAndVerify(ctoken.addr == address(0) ? _message.value - amountToReturn : _message.value);
 
         emit TokenReleased({
-            msgHash: _msgHash,
-            from: _message.srcOwner,
-            ctoken: ctoken.addr,
-            token: token,
-            amount: amount
+            msgHash: _msgHash, from: _message.srcOwner, ctoken: ctoken.addr, token: token, amount: amount
         });
     }
 

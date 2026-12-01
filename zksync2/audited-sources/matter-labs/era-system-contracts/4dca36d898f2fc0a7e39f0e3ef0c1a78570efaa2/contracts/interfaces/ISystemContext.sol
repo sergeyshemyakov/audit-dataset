@@ -20,6 +20,7 @@ interface ISystemContext {
         /// have to remember the number of the batch when the upgrade to the virtual blocks has been done.
         /// The hashes for virtual blocks before the upgrade are identical to the hashes of the corresponding batches.
         uint128 virtualBlockStartBatch;
+
         /// @notice L2 block when the virtual blocks have caught up with the L2 blocks. Starting from this block,
         /// all the information returned to users for block.timestamp/number, etc should be the information about the L2 blocks and
         /// not virtual blocks.

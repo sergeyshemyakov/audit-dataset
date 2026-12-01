@@ -52,7 +52,8 @@ uint256 constant COMMIT_TIMESTAMP_APPROXIMATION_DELTA =
 uint256 constant INPUT_MASK = $$(~uint256(0) >> 3);
 
 /// @dev Number of security council members that should approve an emergency upgrade
-uint256 constant SECURITY_COUNCIL_APPROVALS_FOR_EMERGENCY_UPGRADE = $$(SECURITY_COUNCIL_APPROVALS_FOR_EMERGENCY_UPGRADE);
+uint256 constant SECURITY_COUNCIL_APPROVALS_FOR_EMERGENCY_UPGRADE =
+    $$(SECURITY_COUNCIL_APPROVALS_FOR_EMERGENCY_UPGRADE);
 
 /// @dev Indicates that the porter may be touched on L2 transactions.
 /// @dev Used as an input to zkp-circuit.

@@ -15,7 +15,6 @@
 pragma solidity 0.8.20;
 
 import "../../common/AddressResolver.sol";
-
 import "../TaikoData.sol";
 import "../tiers/ITierProvider.sol";
 import "../verifiers/IVerifier.sol";
@@ -245,11 +244,7 @@ library LibProving {
             ts.tier = proof.tier;
 
             emit TransitionProved({
-                blockId: blk.blockId,
-                tran: tran,
-                prover: msg.sender,
-                validityBond: 0,
-                tier: proof.tier
+                blockId: blk.blockId, tran: tran, prover: msg.sender, validityBond: 0, tier: proof.tier
             });
         } else if (proof.tier == ts.tier) {
             // Contesting an existing transition requires either the blockHash
@@ -291,11 +286,7 @@ library LibProving {
             ts.contestations += 1;
 
             emit TransitionContested({
-                blockId: blk.blockId,
-                tran: tran,
-                contester: msg.sender,
-                contestBond: tier.contestBond,
-                tier: proof.tier
+                blockId: blk.blockId, tran: tran, contester: msg.sender, contestBond: tier.contestBond, tier: proof.tier
             });
         } else {
             assert(proof.tier > ts.tier);
@@ -398,11 +389,7 @@ library LibProving {
             ts.tier = proof.tier;
 
             emit TransitionProved({
-                blockId: blk.blockId,
-                tran: tran,
-                prover: msg.sender,
-                validityBond: tier.validityBond,
-                tier: proof.tier
+                blockId: blk.blockId, tran: tran, prover: msg.sender, validityBond: tier.validityBond, tier: proof.tier
             });
         }
     }

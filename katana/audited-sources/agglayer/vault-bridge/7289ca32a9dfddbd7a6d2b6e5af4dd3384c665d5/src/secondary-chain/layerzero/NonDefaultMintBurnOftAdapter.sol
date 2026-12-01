@@ -9,16 +9,15 @@ pragma solidity 0.8.29;
 import {OFTCoreUpgradeable} from "@layerzerolabs-oft-evm-upgradeable/contracts/oft/OFTCoreUpgradeable.sol";
 
 // Other functionality.
-
 import {InitializationCounterUpgradeable} from "../../etc/InitializationCounterUpgradeable.sol";
-import {ReentrancyGuardTransientUpgradeable} from
-    "@openzeppelin-contracts-upgradeable/utils/ReentrancyGuardTransientUpgradeable.sol";
+import {
+    ReentrancyGuardTransientUpgradeable
+} from "@openzeppelin-contracts-upgradeable/utils/ReentrancyGuardTransientUpgradeable.sol";
 
 // Libraries.
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 
 // External contracts.
-
 import {IFiatTokenV2_2} from "../../etc/IFiatTokenV2_2.sol";
 import {CustomTokenLayerZero} from "./CustomTokenLayerZero.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -204,7 +203,11 @@ contract NonDefaultMintBurnOftAdapter is
      *      If the 'innerToken' applies something like a transfer fee, the default will NOT work.
      *      A pre/post balance check will need to be done to calculate the amountReceivedLD.
      */
-    function _credit(address _to, uint256 _amountLD, uint32 /* _srcEid */ )
+    function _credit(
+        address _to,
+        uint256 _amountLD,
+        uint32 /* _srcEid */
+    )
         internal
         virtual
         override
@@ -212,8 +215,8 @@ contract NonDefaultMintBurnOftAdapter is
     {
         NonDefaultMintBurnOftAdapterStorage storage $ = _getNonDefaultMintBurnOftAdapterStorage();
         if (_to == address(0x0)) {
-            _to = address(0xdead);
-        } // _mint(...) does not support address(0x0)
+            _to = address(0xdead); // _mint(...) does not support address(0x0)
+        }
         // Mints the tokens and transfers to the recipient.
         CustomTokenLayerZero(address($.token)).mint(_to, _amountLD);
         $.secondaryChainBalance += _amountLD;

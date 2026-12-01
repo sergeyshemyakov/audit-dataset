@@ -56,13 +56,7 @@ contract GenericVbToken is VaultBridgeToken {
     // -----================= ::: DEVELOPER ::: =================-----
 
     /// @dev The underlying token does not have a transfer fee if the transfer fee utility is not set.
-    function _assetsAfterTransferFee(uint256 assetsBeforeTransferFee)
-        internal
-        view
-        virtual
-        override
-        returns (uint256)
-    {
+    function _assetsAfterTransferFee(uint256 assetsBeforeTransferFee) internal view virtual override returns (uint256) {
         if (transferFeeUtil() != address(0)) {
             return ITransferFeeUtils(transferFeeUtil()).assetsAfterTransferFee(assetsBeforeTransferFee);
         } else {

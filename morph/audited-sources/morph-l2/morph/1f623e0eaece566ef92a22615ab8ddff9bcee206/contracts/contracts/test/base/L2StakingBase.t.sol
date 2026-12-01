@@ -5,7 +5,6 @@ import "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.so
 import "forge-std/console2.sol";
 
 import {Distribute} from "../../L2/staking/Distribute.sol";
-
 import {Gov} from "../../L2/staking/Gov.sol";
 import {L2Staking} from "../../L2/staking/L2Staking.sol";
 import {Record} from "../../L2/staking/Record.sol";
@@ -13,7 +12,6 @@ import {Sequencer} from "../../L2/staking/Sequencer.sol";
 import {MorphToken} from "../../L2/system/MorphToken.sol";
 import {Types} from "../../libraries/common/Types.sol";
 import {Predeploys} from "../../libraries/constants/Predeploys.sol";
-
 import {L2MessageBaseTest} from "./L2MessageBase.t.sol";
 
 contract L2StakingBaseTest is L2MessageBaseTest {
@@ -110,39 +108,39 @@ contract L2StakingBaseTest is L2MessageBaseTest {
             stakerInfos[i] = stakerInfo;
             sequencerAddresses.push(stakerInfo.addr);
         }
-        ITransparentUpgradeableProxy(address(sequencerProxy)).upgradeToAndCall(
-            address(sequencerImpl), abi.encodeCall(Sequencer.initialize, (sequencerAddresses))
-        );
-        ITransparentUpgradeableProxy(address(govProxy)).upgradeToAndCall(
-            address(govImpl),
-            abi.encodeCall(
-                Gov.initialize,
-                (
-                    PROPOSAL_INTERVAL, // _proposalInterval
-                    0, // _batchBlockInterval
-                    0, // _batchMaxBytes
-                    finalizationPeriodSeconds, // _batchTimeout
-                    MAX_CHUNKS, // maxChunks
-                    ROLLUP_EPOCH // rollupEpoch
+        ITransparentUpgradeableProxy(address(sequencerProxy))
+            .upgradeToAndCall(address(sequencerImpl), abi.encodeCall(Sequencer.initialize, (sequencerAddresses)));
+        ITransparentUpgradeableProxy(address(govProxy))
+            .upgradeToAndCall(
+                address(govImpl),
+                abi.encodeCall(
+                    Gov.initialize,
+                    (
+                        PROPOSAL_INTERVAL, // _proposalInterval
+                        0, // _batchBlockInterval
+                        0, // _batchMaxBytes
+                        finalizationPeriodSeconds, // _batchTimeout
+                        MAX_CHUNKS, // maxChunks
+                        ROLLUP_EPOCH // rollupEpoch
+                    )
                 )
-            )
-        );
+            );
 
-        ITransparentUpgradeableProxy(address(l2StakingProxy)).upgradeToAndCall(
-            address(l2StakingImpl),
-            abi.encodeCall(L2Staking.initialize, (SEQUENCER_SIZE * 2, ROLLUP_EPOCH, rewardStartTime, stakerInfos))
-        );
+        ITransparentUpgradeableProxy(address(l2StakingProxy))
+            .upgradeToAndCall(
+                address(l2StakingImpl),
+                abi.encodeCall(L2Staking.initialize, (SEQUENCER_SIZE * 2, ROLLUP_EPOCH, rewardStartTime, stakerInfos))
+            );
 
-        ITransparentUpgradeableProxy(address(morphTokenProxy)).upgradeToAndCall(
-            address(morphTokenImpl),
-            abi.encodeCall(MorphToken.initialize, ("Morph", "MPH", 1000000000 ether, 1596535874529))
-        );
-        ITransparentUpgradeableProxy(address(distributeProxy)).upgradeToAndCall(
-            address(distributeImpl), abi.encodeCall(Distribute.initialize, ())
-        );
-        ITransparentUpgradeableProxy(address(recordProxy)).upgradeToAndCall(
-            address(recordImpl), abi.encodeCall(Record.initialize, (oracleAddress))
-        );
+        ITransparentUpgradeableProxy(address(morphTokenProxy))
+            .upgradeToAndCall(
+                address(morphTokenImpl),
+                abi.encodeCall(MorphToken.initialize, ("Morph", "MPH", 1000000000 ether, 1596535874529))
+            );
+        ITransparentUpgradeableProxy(address(distributeProxy))
+            .upgradeToAndCall(address(distributeImpl), abi.encodeCall(Distribute.initialize, ()));
+        ITransparentUpgradeableProxy(address(recordProxy))
+            .upgradeToAndCall(address(recordImpl), abi.encodeCall(Record.initialize, (oracleAddress)));
 
         // set address
         sequencer = Sequencer(payable(address(sequencerProxy)));

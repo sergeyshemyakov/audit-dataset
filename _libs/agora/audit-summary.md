@@ -3,12 +3,14 @@
 Generated from [audit-summary.json](audit-summary.json). Do not edit manually.
 Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless marked zk, cairo or other.
 
-## Smart Contract Audit: Agora Governance (Trust Security)
+## Smart Contract Audit: Agora Governance
 
 - Report: [Trust Security - Agora Governor v1.0.md](<reports/Trust Security - Agora Governor v1.0.md>)
 - Auditor: Trust Security
 - Date: 2024-08-02
 - Description: Trust Security manual audit of eight Agora Governor v1.0 contracts (AgoraGovernor, AgoraTimelock, ProxyAdmin, TokenDistributor, ProposalTypesConfigurator and the VotingModule, ApprovalVotingModule and OptimisticModule voting modules) at a pre-publication commit, followed by a mitigation review and a final review of the fixes. One High finding (TRST-H-1) whose first fix was insufficient and which was verified fixed at the final review hash.
+- Code the report does not list: not mentioned by the report
+- Third-party dependencies: the report says they were reviewed
 
 ### Repository: <a href="https://github.com/voteagora/agora-governor"><code>voteagora/agora-governor</code></a>
 
@@ -25,12 +27,13 @@ _Commit dates unavailable: 8 revision(s) have no timestamp._
 | <a href="https://github.com/voteagora/agora-governor/commit/71e0404569ce976c2dad5322ca2ad82ed702bfd5"><code>71e0404569ce976c2dad5322ca2ad82ed702bfd5</code></a> | — | <code>src/modules/ApprovalVotingModule.sol</code> |
 | <a href="https://github.com/voteagora/agora-governor/commit/2c3d4a6c11a45d43d1e489fc00406e38df67ee0a"><code>2c3d4a6c11a45d43d1e489fc00406e38df67ee0a</code></a> | — | <code>src/AgoraGovernor.sol</code><br><code>src/ProxyAdmin.sol</code><br><code>src/TokenDistributor.sol</code><br><code>src/AgoraTimelock.sol</code><br><code>src/ProposalTypesConfigurator.sol</code><br><code>src/modules/VotingModule.sol</code><br><code>src/modules/ApprovalVotingModule.sol</code><br><code>src/modules/OptimisticModule.sol</code> |
 
-## Agora Partial Delegation Audit (OpenZeppelin)
+## Agora Partial Delegation Audit
 
 - Report: [OpenZeppelin - Agora Partial Delegation v1.0.0.md](<reports/OpenZeppelin - Agora Partial Delegation v1.0.0.md>)
 - Auditor: OpenZeppelin
 - Date: 2024-06-24
 - Description: OpenZeppelin audit of Agora&#x27;s partial-delegation governance token contracts (ERC20VotesPartialDelegationUpgradeable, VotesPartialDelegationUpgradeable, L2GovToken and the IERC5805Modified and IVotesPartialDelegation interfaces) in the voteagora/ERC20VotesPartialDelegationUpgradeable repository, with per-finding fix commits from pull requests 57-67. No Critical, High or Medium issues were found.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/voteagora/ERC20VotesPartialDelegationUpgradeable"><code>voteagora/ERC20VotesPartialDelegationUpgradeable</code></a>
 

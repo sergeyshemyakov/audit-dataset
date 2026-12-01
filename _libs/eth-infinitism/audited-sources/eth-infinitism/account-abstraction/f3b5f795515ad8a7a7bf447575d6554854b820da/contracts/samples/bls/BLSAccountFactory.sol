@@ -31,9 +31,7 @@ contract BLSAccountFactory {
     function createAccount(uint256 salt, uint256[4] calldata aPublicKey) public returns (BLSAccount) {
         // the BLSSignatureAggregator depends on the public-key being the last 4 uint256 of msg.data.
         uint256 slot;
-        assembly {
-            slot := aPublicKey
-        }
+        assembly { slot := aPublicKey }
         require(slot == msg.data.length - 128, "wrong pubkey offset");
 
         address addr = getAddress(salt, aPublicKey);
@@ -42,11 +40,9 @@ contract BLSAccountFactory {
             return BLSAccount(payable(addr));
         }
         return BLSAccount(
-            payable(
-                new ERC1967Proxy{salt: bytes32(salt)}(
+            payable(new ERC1967Proxy{salt: bytes32(salt)}(
                     address(accountImplementation), abi.encodeCall(BLSAccount.initialize, aPublicKey)
-                )
-            )
+                ))
         );
     }
 

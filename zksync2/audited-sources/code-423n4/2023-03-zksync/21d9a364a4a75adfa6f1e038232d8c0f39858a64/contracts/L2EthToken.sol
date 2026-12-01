@@ -9,7 +9,6 @@ import {
     MSG_VALUE_SYSTEM_CONTRACT
 } from "./Constants.sol";
 import {IEthToken} from "./interfaces/IEthToken.sol";
-
 import {IMailbox} from "./interfaces/IMailbox.sol";
 import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
 

@@ -145,7 +145,9 @@ contract FusionLock is Ownable, Pausable {
             // amount of gas (2300), which may not be enough if msg.sender is a smart contract.
             // We should be OK against reentrancy attacks since we follow the checks-effects-
             // interactions pattern
-            (bool sent, /*bytes memory _data*/ ) = payable(msg.sender).call{value: transferAmount}("");
+            (
+                bool sent, /*bytes memory _data*/
+            ) = payable(msg.sender).call{value: transferAmount}("");
             require(sent, "Failed to send eth");
         } else {
             // Transfer ERC20 tokens to the sender.
@@ -179,9 +181,8 @@ contract FusionLock is Ownable, Pausable {
             // Approve tokens for transfer to the bridge.
             IERC20(token).approve(bridgeProxyAddress, transferAmount);
             // Bridge ERC20 tokens to Layer 2.
-            BridgeInterface(bridgeProxyAddress).depositERC20To(
-                token, tokenInfo.l2TokenAddress, msg.sender, transferAmount, minGasLimit, hex""
-            );
+            BridgeInterface(bridgeProxyAddress)
+                .depositERC20To(token, tokenInfo.l2TokenAddress, msg.sender, transferAmount, minGasLimit, hex"");
         }
         emit WithdrawToL2(msg.sender, token, tokenInfo.l2TokenAddress, transferAmount);
     }

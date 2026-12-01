@@ -12,13 +12,14 @@ import {
     WRAPPED_BASE_TOKEN_IMPL_ADDRESS
 } from "./Constants.sol";
 import {ForceDeployment, IContractDeployer} from "./interfaces/IContractDeployer.sol";
-
 import {FixedForceDeploymentsData, ZKChainSpecificForceDeploymentsData} from "./interfaces/IL2GenesisUpgrade.sol";
 import {IL2SharedBridgeLegacy} from "./interfaces/IL2SharedBridgeLegacy.sol";
 import {IL2WrappedBaseToken} from "./interfaces/IL2WrappedBaseToken.sol";
 import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
 
-import {TransparentUpgradeableProxy} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
+import {
+    TransparentUpgradeableProxy
+} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
 
 /// @title L2GenesisForceDeploymentsHelper
 /// @author Matter Labs

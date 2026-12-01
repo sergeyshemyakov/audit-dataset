@@ -101,7 +101,7 @@ contract DiamondCutFacet is Base, IDiamondCut {
             "ao"
         ); // already approved this proposal
         s.diamondCutStorage.securityCouncilMemberLastApprovedProposalId[msg.sender] =
-            s.diamondCutStorage.currentProposalId;
+        s.diamondCutStorage.currentProposalId;
 
         require(s.diamondCutStorage.proposedDiamondCutTimestamp != 0, "f0"); // there is no proposed diamond cut
         require(s.diamondCutStorage.proposedDiamondCutHash == _diamondCutHash, "f1"); // proposed diamond cut do not match to the approved

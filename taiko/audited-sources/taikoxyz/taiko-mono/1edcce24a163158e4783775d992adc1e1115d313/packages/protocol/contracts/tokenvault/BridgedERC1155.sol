@@ -123,7 +123,11 @@ contract BridgedERC1155 is
         uint256[] memory, /*ids*/
         uint256[] memory, /*amounts*/
         bytes memory /*data*/
-    ) internal virtual override {
+    )
+        internal
+        virtual
+        override
+    {
         if (to == address(this)) {
             revert BTOKEN_CANNOT_RECEIVE();
         }

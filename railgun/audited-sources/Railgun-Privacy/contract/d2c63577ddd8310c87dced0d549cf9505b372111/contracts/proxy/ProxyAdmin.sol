@@ -3,7 +3,6 @@ pragma solidity ^0.8.0;
 pragma abicoder v2;
 
 // OpenZeppelin v4
-
 import {PausableUpgradableProxy} from "./Proxy.sol";
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
 

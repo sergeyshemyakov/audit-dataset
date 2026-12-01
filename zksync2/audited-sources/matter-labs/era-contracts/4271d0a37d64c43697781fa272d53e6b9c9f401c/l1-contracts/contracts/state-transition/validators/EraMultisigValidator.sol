@@ -11,7 +11,6 @@ import {
     NotSigner
 } from "../L1StateTransitionErrors.sol";
 import {ValidatorTimelock} from "./ValidatorTimelock.sol";
-
 import {IEraMultisigValidator} from "./interfaces/IEraMultisigValidator.sol";
 import {IValidatorTimelock} from "./interfaces/IValidatorTimelock.sol";
 import {EIP712Upgradeable} from "@openzeppelin/contracts-upgradeable-v4/utils/cryptography/EIP712Upgradeable.sol";

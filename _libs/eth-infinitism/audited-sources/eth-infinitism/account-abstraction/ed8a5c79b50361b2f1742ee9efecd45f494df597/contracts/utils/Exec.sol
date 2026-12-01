@@ -30,7 +30,11 @@ library Exec {
     function getReturnData(uint256 maxLen) internal pure returns (bytes memory returnData) {
         assembly ("memory-safe") {
             let len := returndatasize()
-            if gt(maxLen, 0) { if gt(len, maxLen) { len := maxLen } }
+            if gt(maxLen, 0) {
+                if gt(len, maxLen) {
+                    len := maxLen
+                }
+            }
             let ptr := mload(0x40)
             mstore(0x40, add(ptr, add(len, 0x20)))
             mstore(ptr, len)

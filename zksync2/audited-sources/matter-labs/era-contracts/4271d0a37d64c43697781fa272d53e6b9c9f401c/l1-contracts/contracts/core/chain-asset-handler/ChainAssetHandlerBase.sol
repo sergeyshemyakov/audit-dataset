@@ -24,7 +24,6 @@ import {
     MIGRATION_NUMBER_L1_TO_SETTLEMENT_LAYER,
     MIGRATION_NUMBER_SETTLEMENT_LAYER_TO_L1
 } from "../../common/Config.sol";
-
 import {ChainIdNotRegistered, MigrationPaused, NotAssetRouter} from "../../common/L1ContractErrors.sol";
 import {L2_SYSTEM_CONTEXT_SYSTEM_CONTRACT_ADDR} from "../../common/l2-helpers/L2ContractAddresses.sol";
 import {
@@ -231,13 +230,14 @@ abstract contract ChainAssetHandlerBase is
         bytes memory _ctmMintData,
         bytes memory _chainData
     ) internal returns (bytes memory) {
-        bytes memory chainMintData = IZKChain(_zkChain).forwardedBridgeBurn(
-            _settlementChainId == _l1ChainId()
-                ? L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS
-                : IBridgehubBase(_bridgehub()).getZKChain(_settlementChainId),
-            _originalCaller,
-            _chainData
-        );
+        bytes memory chainMintData = IZKChain(_zkChain)
+            .forwardedBridgeBurn(
+                _settlementChainId == _l1ChainId()
+                    ? L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS
+                    : IBridgehubBase(_bridgehub()).getZKChain(_settlementChainId),
+                _originalCaller,
+                _chainData
+            );
         uint256 currentMigrationNum = migrationNumber[_chainId];
         // Iterated migrations are not supported to avoid asset migration number complications related to token balance migration.
         // This means a chain can migrate to GW and back to L1 but only once.
@@ -321,7 +321,15 @@ abstract contract ChainAssetHandlerBase is
         uint256, // originChainId
         bytes32 _assetId,
         bytes calldata _bridgehubMintData
-    ) external payable override requireZeroValue(msg.value) onlyAssetRouter whenNotPaused whenMigrationsNotPaused {
+    )
+        external
+        payable
+        override
+        requireZeroValue(msg.value)
+        onlyAssetRouter
+        whenNotPaused
+        whenMigrationsNotPaused
+    {
         BridgehubMintCTMAssetData memory bridgehubMintData = abi.decode(_bridgehubMintData, (BridgehubMintCTMAssetData));
 
         uint256 currentMigrationNumber = migrationNumber[bridgehubMintData.chainId];
@@ -341,9 +349,8 @@ abstract contract ChainAssetHandlerBase is
             bridgehubMintData.chainId, bridgehubMintData.batchNumber, bridgehubMintData.migrationNumber
         );
 
-        (address zkChain, address ctm) = IBridgehubBase(_bridgehub()).forwardedBridgeMint(
-            _assetId, bridgehubMintData.chainId, bridgehubMintData.baseTokenBridgingData
-        );
+        (address zkChain, address ctm) = IBridgehubBase(_bridgehub())
+            .forwardedBridgeMint(_assetId, bridgehubMintData.chainId, bridgehubMintData.baseTokenBridgingData);
 
         bool contractAlreadyDeployed = zkChain != address(0);
         if (!contractAlreadyDeployed) {

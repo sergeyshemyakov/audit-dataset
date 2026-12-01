@@ -122,7 +122,11 @@ contract L2AssetRouter is AssetRouterBase, IL2AssetRouter {
         uint256,
         bytes32 _assetId,
         bytes calldata _transferData
-    ) public override onlyAssetRouterCounterpartOrSelf(L1_CHAIN_ID) {
+    )
+        public
+        override
+        onlyAssetRouterCounterpartOrSelf(L1_CHAIN_ID)
+    {
         if (_assetId == BASE_TOKEN_ASSET_ID) {
             revert AssetIdNotSupported(BASE_TOKEN_ASSET_ID);
         }
@@ -154,13 +158,10 @@ contract L2AssetRouter is AssetRouterBase, IL2AssetRouter {
         internal
     {
         address assetHandler = assetHandlerAddress[_assetId];
-        bytes memory _l1bridgeMintData = IAssetHandler(assetHandler).bridgeBurn({
-            _chainId: L1_CHAIN_ID,
-            _msgValue: 0,
-            _assetId: _assetId,
-            _originalCaller: _sender,
-            _data: _assetData
-        });
+        bytes memory _l1bridgeMintData = IAssetHandler(assetHandler)
+            .bridgeBurn({
+                _chainId: L1_CHAIN_ID, _msgValue: 0, _assetId: _assetId, _originalCaller: _sender, _data: _assetData
+            });
 
         bytes memory message;
         if (_alwaysNewMessageFormat || L2_LEGACY_SHARED_BRIDGE == address(0)) {
@@ -169,8 +170,8 @@ contract L2AssetRouter is AssetRouterBase, IL2AssetRouter {
             L2ContractHelper.sendMessageToL1(message);
         } else {
             address l1Token = IBridgedStandardToken(
-                IL2NativeTokenVault(L2_NATIVE_TOKEN_VAULT_ADDR).tokenAddress(_assetId)
-            ).originToken();
+                    IL2NativeTokenVault(L2_NATIVE_TOKEN_VAULT_ADDR).tokenAddress(_assetId)
+                ).originToken();
             if (l1Token == address(0)) {
                 revert AssetIdNotSupported(_assetId);
             }

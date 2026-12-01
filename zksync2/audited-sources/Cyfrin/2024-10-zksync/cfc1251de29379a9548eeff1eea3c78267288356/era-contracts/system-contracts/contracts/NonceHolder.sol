@@ -2,11 +2,19 @@
 
 pragma solidity 0.8.24;
 
-import {INonceHolder} from "./interfaces/INonceHolder.sol";
-import {IContractDeployer} from "./interfaces/IContractDeployer.sol";
-import {SystemContractBase} from "./abstract/SystemContractBase.sol";
 import {DEPLOYER_SYSTEM_CONTRACT} from "./Constants.sol";
-import {NonceIncreaseError, ZeroNonceError, NonceJumpError, ValueMismatch, NonceAlreadyUsed, NonceNotUsed, Unauthorized} from "./SystemContractErrors.sol";
+import {
+    NonceAlreadyUsed,
+    NonceIncreaseError,
+    NonceJumpError,
+    NonceNotUsed,
+    Unauthorized,
+    ValueMismatch,
+    ZeroNonceError
+} from "./SystemContractErrors.sol";
+import {SystemContractBase} from "./abstract/SystemContractBase.sol";
+import {IContractDeployer} from "./interfaces/IContractDeployer.sol";
+import {INonceHolder} from "./interfaces/INonceHolder.sol";
 
 /**
  * @author Matter Labs
@@ -133,7 +141,7 @@ contract NonceHolder is INonceHolder, SystemContractBase {
     /// @return deploymentNonce The deployment nonce of the account.
     function getDeploymentNonce(address _address) external view returns (uint256 deploymentNonce) {
         uint256 addressAsKey = uint256(uint160(_address));
-        (deploymentNonce, ) = _splitRawNonce(rawNonces[addressAsKey]);
+        (deploymentNonce,) = _splitRawNonce(rawNonces[addressAsKey]);
 
         return deploymentNonce;
     }
@@ -152,7 +160,7 @@ contract NonceHolder is INonceHolder, SystemContractBase {
             rawNonces[addressAsKey] = (oldRawNonce + DEPLOY_NONCE_MULTIPLIER);
         }
 
-        (prevDeploymentNonce, ) = _splitRawNonce(oldRawNonce);
+        (prevDeploymentNonce,) = _splitRawNonce(oldRawNonce);
     }
 
     /// @notice A method that checks whether the nonce has been used before.

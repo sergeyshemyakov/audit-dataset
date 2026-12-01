@@ -1,6 +1,6 @@
 /**
- * Account-Abstraction (EIP-4337) singleton EntryPoint implementation.
- * Only one instance required on each chain.
+ ** Account-Abstraction (EIP-4337) singleton EntryPoint implementation.
+ ** Only one instance required on each chain.
  *
  */
 // SPDX-License-Identifier: MIT
@@ -16,8 +16,7 @@ import "./IStakeManager06.sol";
 import "./UserOperation06.sol";
 
 interface IEntryPoint is IStakeManager06, INonceManager06 {
-    /**
-     *
+    /***
      * An event emitted after each successful request
      * @param userOpHash - unique identifier for the request (hash its entire content, except signature).
      * @param sender - the account that generates this request.
@@ -126,6 +125,7 @@ interface IEntryPoint is IStakeManager06, INonceManager06 {
     // UserOps handled, per aggregator
     struct UserOpsPerAggregator {
         UserOperation06[] userOps;
+
         // aggregator address
         IAggregator06 aggregator;
         // aggregated signature
@@ -147,8 +147,7 @@ interface IEntryPoint is IStakeManager06, INonceManager06 {
      * @param opsPerAggregator the operations to execute, grouped by aggregator (or address(0) for no-aggregator accounts)
      * @param beneficiary the address to receive the fees
      */
-    function handleAggregatedOps(UserOpsPerAggregator[] calldata opsPerAggregator, address payable beneficiary)
-        external;
+    function handleAggregatedOps(UserOpsPerAggregator[] calldata opsPerAggregator, address payable beneficiary) external;
 
     /**
      * generate a request Id - unique identifier for this request.

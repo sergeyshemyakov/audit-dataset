@@ -8,6 +8,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Report: [PSE - Semaphore 4.0.0 Audit.md](<reports/PSE - Semaphore 4.0.0 Audit.md>)
 - Auditor: PSE (Privacy &amp; Scaling Explorations)
 - Description: In-house audit performed by PSE (Privacy &amp; Scaling Explorations) in March 2024 of Semaphore v4.0.0-beta.1 (smart contracts, Circom circuits and TypeScript) and of the zk-kit packages it depends on (InternalLeanIMT.sol, binary-merkle-root.circom and related TypeScript libraries) at tag imt.sol-v2.0.0-beta.8. It reports three Critical and three High findings, each with an implemented fix PR.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/semaphore-protocol/semaphore"><code>semaphore-protocol/semaphore</code></a>
 

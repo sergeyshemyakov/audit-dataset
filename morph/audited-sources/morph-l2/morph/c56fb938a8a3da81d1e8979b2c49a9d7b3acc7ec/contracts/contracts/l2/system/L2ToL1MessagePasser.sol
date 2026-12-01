@@ -11,11 +11,9 @@ import {Predeploys} from "../../libraries/constants/Predeploys.sol";
  *         of the L2 output to reduce the cost of proving the existence of sent messages.
  */
 contract L2ToL1MessagePasser is Tree {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when a new message is added to the merkle tree.
     /// @param index The index of the corresponding message.
@@ -23,21 +21,18 @@ contract L2ToL1MessagePasser is Tree {
     /// @param rootHash The hash of the tree root after append the message.
     event AppendMessage(uint256 indexed index, bytes32 indexed messageHash, bytes32 indexed rootHash);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The merkle root of the current merkle tree.
     /// @dev This is actual equal to `branches[n]`.
     bytes32 public messageRoot;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         messageRoot = getTreeRoot();
     }

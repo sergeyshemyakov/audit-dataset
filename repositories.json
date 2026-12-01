@@ -44,6 +44,9 @@
       "url": "https://github.com/5afe/CandideWalletContracts",
       "fork_of": "candidelabs/candide-contracts"
     },
+    "AngleProtocol/merkl-contracts": {
+      "url": "https://github.com/AngleProtocol/merkl-contracts"
+    },
     "ArbitrumFoundation/governance": {
       "url": "https://github.com/ArbitrumFoundation/governance"
     },
@@ -345,8 +348,23 @@
     "aragon/katana-governance": {
       "url": "https://github.com/aragon/katana-governance"
     },
+    "aragon/osx": {
+      "url": "https://github.com/aragon/osx"
+    },
+    "aragon/osx-commons": {
+      "url": "https://github.com/aragon/osx-commons"
+    },
     "aragon/taiko-contracts": {
       "url": "https://github.com/aragon/taiko-contracts"
+    },
+    "aragon/ve-governance": {
+      "url": "https://github.com/aragon/ve-governance"
+    },
+    "automata-network/automata-dcap-attestation": {
+      "url": "https://github.com/automata-network/automata-dcap-attestation"
+    },
+    "automata-network/automata-on-chain-pccs": {
+      "url": "https://github.com/automata-network/automata-on-chain-pccs"
     },
     "axieinfinity/axs-smart-contracts": {
       "url": "https://github.com/axieinfinity/axs-smart-contracts"
@@ -503,6 +521,9 @@
     },
     "elliottech/lighter-prover": {
       "url": "https://github.com/elliottech/lighter-prover"
+    },
+    "ensdomains/ens-contracts": {
+      "url": "https://github.com/ensdomains/ens-contracts"
     },
     "ensdomains/resolvers": {
       "url": "https://github.com/ensdomains/resolvers"

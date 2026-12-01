@@ -3,7 +3,6 @@
 pragma solidity 0.8.20;
 
 import {IBootloaderUtilities} from "./interfaces/IBootloaderUtilities.sol";
-
 import {EfficientCall} from "./libraries/EfficientCall.sol";
 import {RLPEncoder} from "./libraries/RLPEncoder.sol";
 import {
@@ -114,7 +113,8 @@ contract BootloaderUtilities is IBootloaderUtilities {
         bytes memory encodedListLength;
         unchecked {
             uint256 listLength = encodedNonce.length + encodedGasParam.length + encodedTo.length + encodedValue.length
-                + encodedDataLength.length + _transaction.data.length + rEncoded.length + sEncoded.length + vEncoded.length;
+                + encodedDataLength.length + _transaction.data.length + rEncoded.length + sEncoded.length
+                + vEncoded.length;
 
             // Safe cast, because the length of the list can't be so large.
             encodedListLength = RLPEncoder.encodeListLen(uint64(listLength));

@@ -13,12 +13,10 @@ import "./interfaces/IL2ERC20Bridge.sol";
 import "./libraries/BridgeInitializationHelper.sol";
 
 import "../common/AllowListed.sol";
-
 import "../common/ReentrancyGuard.sol";
 import "../common/interfaces/IAllowList.sol";
 import "../common/libraries/L2ContractHelper.sol";
 import "../common/libraries/UnsafeBytes.sol";
-
 import "../vendor/AddressAliasHelper.sol";
 import "../zksync/interfaces/IZkSync.sol";
 
@@ -319,8 +317,8 @@ contract L1ERC20Bridge is IL1Bridge, IL1BridgeLegacy, AllowListed, ReentrancyGua
     function _verifyDepositLimit(address _l1Token, address _depositor, uint256 _amount, bool _claiming) internal {
         IAllowList.Deposit memory limitData = IAllowList(allowList).getTokenDepositLimitData(_l1Token);
         if (!limitData.depositLimitation) {
-            return;
-        } // no deposit limitation is placed for this token
+            return; // no deposit limitation is placed for this token
+        }
 
         if (_claiming) {
             totalDepositedAmountPerUser[_l1Token][_depositor] -= _amount;

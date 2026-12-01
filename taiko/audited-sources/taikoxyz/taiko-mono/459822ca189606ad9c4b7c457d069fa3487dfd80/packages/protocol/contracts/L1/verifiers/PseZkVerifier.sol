@@ -83,11 +83,7 @@ contract PseZkVerifier is EssentialContract, IVerifier {
                 revert L1_BLOB_NOT_USED();
             }
             instance = calcInstance({
-                tran: tran,
-                prover: ctx.prover,
-                metaHash: ctx.metaHash,
-                txListHash: ctx.blobHash,
-                pointValue: 0
+                tran: tran, prover: ctx.prover, metaHash: ctx.metaHash, txListHash: ctx.blobHash, pointValue: 0
             });
         }
 
@@ -98,8 +94,9 @@ contract PseZkVerifier is EssentialContract, IVerifier {
             revert L1_INVALID_PROOF();
         }
 
-        verified =
-            Bytes.equal(Bytes.slice(zkProof.zkp, 32, 32), bytes.concat(bytes16(0), bytes16(uint128(uint256(instance)))));
+        verified = Bytes.equal(
+            Bytes.slice(zkProof.zkp, 32, 32), bytes.concat(bytes16(0), bytes16(uint128(uint256(instance))))
+        );
         if (!verified) {
             revert L1_INVALID_PROOF();
         }

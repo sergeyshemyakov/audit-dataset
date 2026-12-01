@@ -3,7 +3,6 @@ pragma solidity ^0.8.0;
 pragma abicoder v2;
 
 // OpenZeppelin v4
-
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 
@@ -19,6 +18,7 @@ import {Snark} from "./Snark.sol";
  * depositAmount/withdrawAmount max sizes should be checked in RailgunLogic.
  * Note, functions have been split up to prevent exceedign solidity stack size limit.
  */
+
 contract Verifier is Initializable, OwnableUpgradeable {
     // Verifying keys
     VerifyingKey public vKeySmall;
@@ -34,6 +34,7 @@ contract Verifier is Initializable, OwnableUpgradeable {
      * @param _vKeySmall - Initial vkey value for small circuit
      * @param _vKeyLarge - Initial vkey value for large circuit
      */
+
     function initializeVerifier(VerifyingKey calldata _vKeySmall, VerifyingKey calldata _vKeyLarge)
         internal
         initializer
@@ -272,6 +273,7 @@ contract Verifier is Initializable, OwnableUpgradeable {
      * @param _commitmentsOut - output commitments
      * @return valid
      */
+
     function verifyProof(
         // Proof
         SnarkProof calldata _proof,
@@ -343,6 +345,7 @@ contract Verifier is Initializable, OwnableUpgradeable {
      * @notice Changes snark verification key for small transaction circuit
      * @param _vKey - verification key to change to
      */
+
     function setVKeySmall(VerifyingKey calldata _vKey) public onlyOwner {
         // Copy everything manually as solidity can't copy structs to storage
         // Alpha
@@ -377,6 +380,7 @@ contract Verifier is Initializable, OwnableUpgradeable {
      * @notice Changes snark verification key for large transaction circuit
      * @param _vKey - verification key to change to
      */
+
     function setVKeyLarge(VerifyingKey calldata _vKey) public onlyOwner {
         // Copy everything manually as solidity can't copy structs to storage
         // Alpha

@@ -12,7 +12,6 @@ import {
     POINT_EVALUATION_PRECOMPILE_ADDR,
     PUBLIC_INPUT_SHIFT
 } from "../../../common/Config.sol";
-
 import {
     L2_BOOTLOADER_ADDRESS,
     L2_PUBDATA_CHUNK_PUBLISHER_ADDR,
@@ -21,7 +20,6 @@ import {
 } from "../../../common/L2ContractAddresses.sol";
 import {UncheckedMath} from "../../../common/libraries/UncheckedMath.sol";
 import {UnsafeBytes} from "../../../common/libraries/UnsafeBytes.sol";
-
 import {IStateTransitionManager} from "../../IStateTransitionManager.sol";
 import {
     BLS_MODULUS,
@@ -40,7 +38,6 @@ import {
 } from "../../chain-interfaces/IExecutor.sol";
 import {VerifierParams} from "../../chain-interfaces/IVerifier.sol";
 import {PriorityOperation, PriorityQueue} from "../../libraries/PriorityQueue.sol";
-
 import {PubdataPricingMode} from "../ZkSyncHyperchainStorage.sol";
 import {ZkSyncHyperchainBase} from "./ZkSyncHyperchainBase.sol";
 
@@ -101,8 +98,8 @@ contract ExecutorFacet is ZkSyncHyperchainBase, IExecutor {
             );
             blobHashes[0] = logOutput.blob1Hash;
             blobCommitments[0] = bytes32(
-                _newBatch.pubdataCommitments[
-                    _newBatch.pubdataCommitments.length - 32:_newBatch.pubdataCommitments.length
+                _newBatch.pubdataCommitments[_newBatch.pubdataCommitments.length
+                        - 32:_newBatch.pubdataCommitments.length
                 ]
             );
         }
@@ -481,13 +478,13 @@ contract ExecutorFacet is ZkSyncHyperchainBase, IExecutor {
     ) internal pure returns (uint256) {
         return uint256(
             keccak256(
-                abi.encodePacked(
-                    _prevBatchCommitment,
-                    _currentBatchCommitment,
-                    _verifierParams.recursionNodeLevelVkHash,
-                    _verifierParams.recursionLeafLevelVkHash
-                )
-            )
+            abi.encodePacked(
+            _prevBatchCommitment,
+            _currentBatchCommitment,
+            _verifierParams.recursionNodeLevelVkHash,
+            _verifierParams.recursionLeafLevelVkHash
+        )
+        )
         ) >> PUBLIC_INPUT_SHIFT;
     }
 

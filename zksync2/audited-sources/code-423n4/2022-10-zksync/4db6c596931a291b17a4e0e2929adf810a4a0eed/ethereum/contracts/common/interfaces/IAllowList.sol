@@ -30,10 +30,7 @@ interface IAllowList {
 
     function isAccessPublic(address _target) external view returns (bool);
 
-    function hasSpecialAccessToCall(address _caller, address _target, bytes4 _functionSig)
-        external
-        view
-        returns (bool);
+    function hasSpecialAccessToCall(address _caller, address _target, bytes4 _functionSig) external view returns (bool);
 
     function canCall(address _caller, address _target, bytes4 _functionSig) external view returns (bool);
 

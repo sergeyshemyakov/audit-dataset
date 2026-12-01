@@ -35,9 +35,7 @@ import {
     ZeroAddress,
     ZeroChainId
 } from "../../common/L1ContractErrors.sol";
-import {
-    BridgehubL2TransactionRequest, L2Log, L2Message, TokenBridgingData, TxStatus
-} from "../../common/Messaging.sol";
+import {BridgehubL2TransactionRequest, L2Log, L2Message, TokenBridgingData, TxStatus} from "../../common/Messaging.sol";
 import {GW_ASSET_TRACKER, L2_COMPLEX_UPGRADER_ADDR} from "../../common/l2-helpers/L2ContractInterfaces.sol";
 import {AddressAliasHelper} from "../../vendor/AddressAliasHelper.sol";
 import {ICTMDeploymentTracker} from "../ctm-deployment/ICTMDeploymentTracker.sol";
@@ -392,11 +390,7 @@ abstract contract BridgehubBase is IBridgehubBase, ReentrancyGuard, Ownable2Step
         bytes32[] calldata _proof
     ) external view override returns (bool) {
         return messageRoot.proveL2MessageInclusionShared({
-            _chainId: _chainId,
-            _blockOrBatchNumber: _batchNumber,
-            _index: _index,
-            _message: _message,
-            _proof: _proof
+            _chainId: _chainId, _blockOrBatchNumber: _batchNumber, _index: _index, _message: _message, _proof: _proof
         });
     }
 
@@ -415,11 +409,7 @@ abstract contract BridgehubBase is IBridgehubBase, ReentrancyGuard, Ownable2Step
         bytes32[] calldata _proof
     ) external view override returns (bool) {
         return messageRoot.proveL2LogInclusionShared({
-            _chainId: _chainId,
-            _blockOrBatchNumber: _batchNumber,
-            _index: _index,
-            _log: _log,
-            _proof: _proof
+            _chainId: _chainId, _blockOrBatchNumber: _batchNumber, _index: _index, _log: _log, _proof: _proof
         });
     }
 

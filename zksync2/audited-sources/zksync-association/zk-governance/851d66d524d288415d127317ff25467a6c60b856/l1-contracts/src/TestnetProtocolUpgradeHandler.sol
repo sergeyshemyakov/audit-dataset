@@ -3,9 +3,7 @@
 pragma solidity 0.8.24;
 
 import {ProtocolUpgradeHandler} from "./ProtocolUpgradeHandler.sol";
-
 import {IBridgeHub} from "./interfaces/IBridgeHub.sol";
-
 import {IChainAssetHandler} from "./interfaces/IChainAssetHandler.sol";
 import {IChainTypeManager} from "./interfaces/IChainTypeManager.sol";
 import {IPausable} from "./interfaces/IPausable.sol";

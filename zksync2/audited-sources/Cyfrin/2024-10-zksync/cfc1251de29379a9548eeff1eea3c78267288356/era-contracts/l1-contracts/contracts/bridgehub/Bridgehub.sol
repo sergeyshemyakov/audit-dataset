@@ -7,22 +7,75 @@ import {EnumerableMap} from "@openzeppelin/contracts-v4/utils/structs/Enumerable
 import {Ownable2StepUpgradeable} from "@openzeppelin/contracts-upgradeable-v4/access/Ownable2StepUpgradeable.sol";
 import {PausableUpgradeable} from "@openzeppelin/contracts-upgradeable-v4/security/PausableUpgradeable.sol";
 
-import {IBridgehub, L2TransactionRequestDirect, L2TransactionRequestTwoBridgesOuter, L2TransactionRequestTwoBridgesInner, BridgehubMintCTMAssetData, BridgehubBurnCTMAssetData} from "./IBridgehub.sol";
 import {IAssetRouterBase} from "../bridge/asset-router/IAssetRouterBase.sol";
 import {IL1AssetRouter} from "../bridge/asset-router/IL1AssetRouter.sol";
 import {IL1BaseTokenAssetHandler} from "../bridge/interfaces/IL1BaseTokenAssetHandler.sol";
-import {IChainTypeManager} from "../state-transition/IChainTypeManager.sol";
 import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
 import {DataEncoding} from "../common/libraries/DataEncoding.sol";
+import {IChainTypeManager} from "../state-transition/IChainTypeManager.sol";
 import {IZKChain} from "../state-transition/chain-interfaces/IZKChain.sol";
+import {
+    BridgehubBurnCTMAssetData,
+    BridgehubMintCTMAssetData,
+    IBridgehub,
+    L2TransactionRequestDirect,
+    L2TransactionRequestTwoBridgesInner,
+    L2TransactionRequestTwoBridgesOuter
+} from "./IBridgehub.sol";
 
-import {ETH_TOKEN_ADDRESS, TWO_BRIDGES_MAGIC_VALUE, BRIDGEHUB_MIN_SECOND_BRIDGE_ADDRESS, SETTLEMENT_LAYER_RELAY_SENDER, L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS} from "../common/Config.sol";
-import {BridgehubL2TransactionRequest, L2Message, L2Log, TxStatus} from "../common/Messaging.sol";
+import {
+    BRIDGEHUB_MIN_SECOND_BRIDGE_ADDRESS,
+    ETH_TOKEN_ADDRESS,
+    L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS,
+    SETTLEMENT_LAYER_RELAY_SENDER,
+    TWO_BRIDGES_MAGIC_VALUE
+} from "../common/Config.sol";
+import {
+    AssetHandlerNotRegistered,
+    AssetIdAlreadyRegistered,
+    AssetIdNotSupported,
+    BridgeHubAlreadyRegistered,
+    CTMAlreadyRegistered,
+    CTMNotRegistered,
+    CTMNotRegistered,
+    ChainIdAlreadyExists,
+    ChainIdCantBeCurrentChain,
+    ChainIdMismatch,
+    ChainIdNotRegistered,
+    ChainIdTooBig,
+    EmptyAssetId,
+    IncorrectBridgeHubAddress,
+    MigrationPaused,
+    MsgValueMismatch,
+    NoCTMForAssetId,
+    SharedBridgeNotSet,
+    Unauthorized,
+    WrongMagicValue,
+    ZKChainLimitReached,
+    ZeroAddress,
+    ZeroChainId
+} from "../common/L1ContractErrors.sol";
+import {BridgehubL2TransactionRequest, L2Log, L2Message, TxStatus} from "../common/Messaging.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
-import {IMessageRoot} from "./IMessageRoot.sol";
 import {ICTMDeploymentTracker} from "./ICTMDeploymentTracker.sol";
-import {NotL1, NotRelayedSender, NotAssetRouter, TokenNotSet, ChainIdAlreadyPresent, ChainNotPresentInCTM, SecondBridgeAddressTooLow, NotInGatewayMode, SLNotWhitelisted, IncorrectChainAssetId, NotCurrentSL, HyperchainNotRegistered, IncorrectSender, AlreadyCurrentSL, ChainNotLegacy} from "./L1BridgehubErrors.sol";
-import {NoCTMForAssetId, MigrationPaused, AssetIdAlreadyRegistered, CTMNotRegistered, ChainIdNotRegistered, ZKChainLimitReached, CTMAlreadyRegistered, CTMNotRegistered, ZeroChainId, ChainIdTooBig, BridgeHubAlreadyRegistered, MsgValueMismatch, ZeroAddress, Unauthorized, SharedBridgeNotSet, WrongMagicValue, ChainIdAlreadyExists, ChainIdMismatch, ChainIdCantBeCurrentChain, EmptyAssetId, AssetIdNotSupported, IncorrectBridgeHubAddress, AssetHandlerNotRegistered} from "../common/L1ContractErrors.sol";
+import {IMessageRoot} from "./IMessageRoot.sol";
+import {
+    AlreadyCurrentSL,
+    ChainIdAlreadyPresent,
+    ChainNotLegacy,
+    ChainNotPresentInCTM,
+    HyperchainNotRegistered,
+    IncorrectChainAssetId,
+    IncorrectSender,
+    NotAssetRouter,
+    NotCurrentSL,
+    NotInGatewayMode,
+    NotL1,
+    NotRelayedSender,
+    SLNotWhitelisted,
+    SecondBridgeAddressTooLow,
+    TokenNotSet
+} from "./L1BridgehubErrors.sol";
 
 /// @author Matter Labs
 /// @custom:security-contact security@matterlabs.dev
@@ -208,11 +261,10 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
     /// @param _assetRouter the shared bridge address
     /// @param _l1CtmDeployer the ctm deployment tracker address. Note, that the address of the L1 CTM deployer is provided.
     /// @param _messageRoot the message root address
-    function setAddresses(
-        address _assetRouter,
-        ICTMDeploymentTracker _l1CtmDeployer,
-        IMessageRoot _messageRoot
-    ) external onlyOwner {
+    function setAddresses(address _assetRouter, ICTMDeploymentTracker _l1CtmDeployer, IMessageRoot _messageRoot)
+        external
+        onlyOwner
+    {
         assetRouter = _assetRouter;
         l1CtmDeployer = _l1CtmDeployer;
         messageRoot = _messageRoot;
@@ -293,10 +345,11 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
     /// @notice Used to register a chain as a settlement layer.
     /// @param _newSettlementLayerChainId the chainId of the chain
     /// @param _isWhitelisted whether the chain is a whitelisted settlement layer
-    function registerSettlementLayer(
-        uint256 _newSettlementLayerChainId,
-        bool _isWhitelisted
-    ) external onlyOwner onlyL1 {
+    function registerSettlementLayer(uint256 _newSettlementLayerChainId, bool _isWhitelisted)
+        external
+        onlyOwner
+        onlyL1
+    {
         whitelistedSettlementLayers[_newSettlementLayerChainId] = _isWhitelisted;
         emit SettlementLayerRegistered(_newSettlementLayerChainId, _isWhitelisted);
     }
@@ -361,13 +414,14 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
         baseTokenAssetId[_chainId] = _baseTokenAssetId;
         settlementLayer[_chainId] = block.chainid;
 
-        address chainAddress = IChainTypeManager(_chainTypeManager).createNewChain({
-            _chainId: _chainId,
-            _baseTokenAssetId: _baseTokenAssetId,
-            _admin: _admin,
-            _initData: _initData,
-            _factoryDeps: _factoryDeps
-        });
+        address chainAddress = IChainTypeManager(_chainTypeManager)
+            .createNewChain({
+                _chainId: _chainId,
+                _baseTokenAssetId: _baseTokenAssetId,
+                _admin: _admin,
+                _initData: _initData,
+                _factoryDeps: _factoryDeps
+            });
         _registerNewZKChain(_chainId, chainAddress, true);
         messageRoot.addNewChain(_chainId);
 
@@ -449,9 +503,15 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
     /// the msg.sender has approved mintValue allowance for the nativeTokenVault.
     /// This means this is not ideal for contract calls, as the contract would have to handle token allowance of the base Token.
     /// In case allowance is provided to the Asset Router, then it will be transferred to NTV.
-    function requestL2TransactionDirect(
-        L2TransactionRequestDirect calldata _request
-    ) external payable override nonReentrant whenNotPaused onlyL1 returns (bytes32 canonicalTxHash) {
+    function requestL2TransactionDirect(L2TransactionRequestDirect calldata _request)
+        external
+        payable
+        override
+        nonReentrant
+        whenNotPaused
+        onlyL1
+        returns (bytes32 canonicalTxHash)
+    {
         // Note: If the ZK chain with corresponding `chainId` is not yet created,
         // the transaction will revert on `bridgehubRequestL2Transaction` as call to zero address.
         {
@@ -468,10 +528,7 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
 
             // slither-disable-next-line arbitrary-send-eth
             IL1AssetRouter(assetRouter).bridgehubDepositBaseToken{value: msg.value}(
-                _request.chainId,
-                tokenAssetId,
-                msg.sender,
-                _request.mintValue
+                _request.chainId, tokenAssetId, msg.sender, _request.mintValue
             );
         }
 
@@ -503,9 +560,15 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
     /// the user to approve for each token only its respective bridge
     /// @notice This function is great for contract calls to L2, the secondBridge can be any contract.
     /// @param _request the request for the L2 transaction
-    function requestL2TransactionTwoBridges(
-        L2TransactionRequestTwoBridgesOuter calldata _request
-    ) external payable override nonReentrant whenNotPaused onlyL1 returns (bytes32 canonicalTxHash) {
+    function requestL2TransactionTwoBridges(L2TransactionRequestTwoBridgesOuter calldata _request)
+        external
+        payable
+        override
+        nonReentrant
+        whenNotPaused
+        onlyL1
+        returns (bytes32 canonicalTxHash)
+    {
         if (_request.secondBridgeAddress <= BRIDGEHUB_MIN_SECOND_BRIDGE_ADDRESS) {
             revert SecondBridgeAddressTooLow(_request.secondBridgeAddress, BRIDGEHUB_MIN_SECOND_BRIDGE_ADDRESS);
         }
@@ -527,20 +590,14 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
 
             // slither-disable-next-line arbitrary-send-eth
             IL1AssetRouter(assetRouter).bridgehubDepositBaseToken{value: baseTokenMsgValue}(
-                _request.chainId,
-                tokenAssetId,
-                msg.sender,
-                _request.mintValue
+                _request.chainId, tokenAssetId, msg.sender, _request.mintValue
             );
         }
 
         // slither-disable-next-line arbitrary-send-eth
         L2TransactionRequestTwoBridgesInner memory outputRequest = IL1AssetRouter(_request.secondBridgeAddress)
-            .bridgehubDeposit{value: _request.secondBridgeValue}(
-            _request.chainId,
-            msg.sender,
-            _request.l2Value,
-            _request.secondBridgeCalldata
+        .bridgehubDeposit{value: _request.secondBridgeValue}(
+            _request.chainId, msg.sender, _request.l2Value, _request.secondBridgeCalldata
         );
 
         if (outputRequest.magicValue != TWO_BRIDGES_MAGIC_VALUE) {
@@ -563,11 +620,8 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
             })
         );
 
-        IL1AssetRouter(_request.secondBridgeAddress).bridgehubConfirmL2Transaction(
-            _request.chainId,
-            outputRequest.txDataHash,
-            canonicalTxHash
-        );
+        IL1AssetRouter(_request.secondBridgeAddress)
+            .bridgehubConfirmL2Transaction(_request.chainId, outputRequest.txDataHash, canonicalTxHash);
     }
 
     /// @notice This function is used to send a request to the ZK chain.
@@ -575,11 +629,10 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
     /// @param _refundRecipient the refund recipient
     /// @param _request the request
     /// @return canonicalTxHash the canonical transaction hash
-    function _sendRequest(
-        uint256 _chainId,
-        address _refundRecipient,
-        BridgehubL2TransactionRequest memory _request
-    ) internal returns (bytes32 canonicalTxHash) {
+    function _sendRequest(uint256 _chainId, address _refundRecipient, BridgehubL2TransactionRequest memory _request)
+        internal
+        returns (bytes32 canonicalTxHash)
+    {
         address refundRecipient = AddressAliasHelper.actualRefundRecipient(_refundRecipient, msg.sender);
         _request.refundRecipient = refundRecipient;
         address zkChain = zkChainMap.get(_chainId);
@@ -591,11 +644,11 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
     /// @param _chainId the chainId of the chain
     /// @param _canonicalTxHash the canonical transaction hash
     /// @param _expirationTimestamp the expiration timestamp for the transaction
-    function forwardTransactionOnGateway(
-        uint256 _chainId,
-        bytes32 _canonicalTxHash,
-        uint64 _expirationTimestamp
-    ) external override onlySettlementLayerRelayedSender {
+    function forwardTransactionOnGateway(uint256 _chainId, bytes32 _canonicalTxHash, uint64 _expirationTimestamp)
+        external
+        override
+        onlySettlementLayerRelayedSender
+    {
         if (L1_CHAIN_ID == block.chainid) {
             revert NotInGatewayMode();
         }
@@ -659,8 +712,8 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
         TxStatus _status
     ) external view override returns (bool) {
         address zkChain = zkChainMap.get(_chainId);
-        return
-            IZKChain(zkChain).proveL1ToL2TransactionStatus({
+        return IZKChain(zkChain)
+            .proveL1ToL2TransactionStatus({
                 _l2TxHash: _l2TxHash,
                 _l2BatchNumber: _l2BatchNumber,
                 _l2MessageIndex: _l2MessageIndex,
@@ -718,17 +771,16 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
             revert IncorrectSender(_originalCaller, IZKChain(zkChain).getAdmin());
         }
 
-        bytes memory ctmMintData = IChainTypeManager(chainTypeManager[bridgehubData.chainId]).forwardedBridgeBurn(
-            bridgehubData.chainId,
-            bridgehubData.ctmData
-        );
-        bytes memory chainMintData = IZKChain(zkChain).forwardedBridgeBurn(
-            _settlementChainId == L1_CHAIN_ID
-                ? L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS
-                : zkChainMap.get(_settlementChainId),
-            _originalCaller,
-            bridgehubData.chainData
-        );
+        bytes memory ctmMintData = IChainTypeManager(chainTypeManager[bridgehubData.chainId])
+            .forwardedBridgeBurn(bridgehubData.chainId, bridgehubData.ctmData);
+        bytes memory chainMintData = IZKChain(zkChain)
+            .forwardedBridgeBurn(
+                _settlementChainId == L1_CHAIN_ID
+                    ? L1_SETTLEMENT_LAYER_VIRTUAL_ADDRESS
+                    : zkChainMap.get(_settlementChainId),
+                _originalCaller,
+                bridgehubData.chainData
+            );
         BridgehubMintCTMAssetData memory bridgeMintStruct = BridgehubMintCTMAssetData({
             chainId: bridgehubData.chainId,
             baseTokenAssetId: baseTokenAssetId[bridgehubData.chainId],
@@ -747,7 +799,13 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
         uint256, // originChainId
         bytes32 _assetId,
         bytes calldata _bridgehubMintData
-    ) external payable override onlyAssetRouter whenMigrationsNotPaused {
+    )
+        external
+        payable
+        override
+        onlyAssetRouter
+        whenMigrationsNotPaused
+    {
         BridgehubMintCTMAssetData memory bridgehubData = abi.decode(_bridgehubMintData, (BridgehubMintCTMAssetData));
 
         address ctm = ctmAssetIdToAddress[_assetId];
@@ -786,29 +844,32 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2StepUpgradeable, Paus
     // / @param _chainId the chainId of the chain
     /// @param _assetId the assetId of the chain's CTM
     /// @param _data the data for the recovery.
-    function bridgeRecoverFailedTransfer(
-        uint256,
-        bytes32 _assetId,
-        address _depositSender,
-        bytes calldata _data
-    ) external payable override onlyAssetRouter onlyL1 {
+    function bridgeRecoverFailedTransfer(uint256, bytes32 _assetId, address _depositSender, bytes calldata _data)
+        external
+        payable
+        override
+        onlyAssetRouter
+        onlyL1
+    {
         BridgehubBurnCTMAssetData memory bridgehubData = abi.decode(_data, (BridgehubBurnCTMAssetData));
 
         settlementLayer[bridgehubData.chainId] = block.chainid;
 
-        IChainTypeManager(chainTypeManager[bridgehubData.chainId]).forwardedBridgeRecoverFailedTransfer({
-            _chainId: bridgehubData.chainId,
-            _assetInfo: _assetId,
-            _depositSender: _depositSender,
-            _ctmData: bridgehubData.ctmData
-        });
+        IChainTypeManager(chainTypeManager[bridgehubData.chainId])
+            .forwardedBridgeRecoverFailedTransfer({
+                _chainId: bridgehubData.chainId,
+                _assetInfo: _assetId,
+                _depositSender: _depositSender,
+                _ctmData: bridgehubData.ctmData
+            });
 
-        IZKChain(getZKChain(bridgehubData.chainId)).forwardedBridgeRecoverFailedTransfer({
-            _chainId: bridgehubData.chainId,
-            _assetInfo: _assetId,
-            _originalCaller: _depositSender,
-            _chainData: bridgehubData.chainData
-        });
+        IZKChain(getZKChain(bridgehubData.chainId))
+            .forwardedBridgeRecoverFailedTransfer({
+                _chainId: bridgehubData.chainId,
+                _assetInfo: _assetId,
+                _originalCaller: _depositSender,
+                _chainData: bridgehubData.chainData
+            });
     }
 
     /// @dev Registers an already deployed chain with the bridgehub

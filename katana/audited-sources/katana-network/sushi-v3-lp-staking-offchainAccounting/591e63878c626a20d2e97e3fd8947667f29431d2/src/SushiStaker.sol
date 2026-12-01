@@ -291,14 +291,12 @@ contract SushiStaker is Initializable, OwnableUpgradeable, ReentrancyGuard, IERC
         (,, address token0, address token1, uint24 fee,,,,,,,) = $.sushiNft.positions(tokenId);
 
         // Collect all available fees directly to recipient
-        (uint256 amount0, uint256 amount1) = $.sushiNft.collect(
-            INonfungiblePositionManager.CollectParams({
-                tokenId: tokenId,
-                recipient: recipient,
-                amount0Max: type(uint128).max,
-                amount1Max: type(uint128).max
-            })
-        );
+        (uint256 amount0, uint256 amount1) = $.sushiNft
+            .collect(
+                INonfungiblePositionManager.CollectParams({
+                    tokenId: tokenId, recipient: recipient, amount0Max: type(uint128).max, amount1Max: type(uint128).max
+                })
+            );
 
         // Emit event if any fees were collected
         if (amount0 > 0 || amount1 > 0) {

@@ -2,7 +2,6 @@
 pragma solidity 0.8.28;
 
 import {ReentrancyGuard} from "../../common/ReentrancyGuard.sol";
-
 import {ICommitter} from "../chain-interfaces/ICommitter.sol";
 import {IExecutor} from "../chain-interfaces/IExecutor.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable-v4/proxy/utils/Initializable.sol";
@@ -41,12 +40,10 @@ contract PermissionlessValidator is ReentrancyGuard, Initializable {
         bytes calldata _proveData,
         bytes calldata _executeData
     ) external nonReentrant {
-        ICommitter(_chainAddress).commitBatchesSharedBridge(
-            _chainAddress, _processBatchFrom, _processBatchTo, _commitData
-        );
+        ICommitter(_chainAddress)
+            .commitBatchesSharedBridge(_chainAddress, _processBatchFrom, _processBatchTo, _commitData);
         IExecutor(_chainAddress).proveBatchesSharedBridge(_chainAddress, _processBatchFrom, _processBatchTo, _proveData);
-        IExecutor(_chainAddress).executeBatchesSharedBridge(
-            _chainAddress, _processBatchFrom, _processBatchTo, _executeData
-        );
+        IExecutor(_chainAddress)
+            .executeBatchesSharedBridge(_chainAddress, _processBatchFrom, _processBatchTo, _executeData);
     }
 }

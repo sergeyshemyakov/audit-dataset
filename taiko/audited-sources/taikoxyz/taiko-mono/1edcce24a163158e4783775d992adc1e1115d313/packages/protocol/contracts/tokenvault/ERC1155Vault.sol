@@ -94,8 +94,13 @@ contract ERC1155Vault is BaseNFTVault, ERC1155ReceiverUpgradeable {
     }
 
     /// @inheritdoc IMessageInvocable
-    function onMessageInvocation(bytes calldata data) external payable nonReentrant whenNotPaused 
-    // onlyFromBridge
+    function onMessageInvocation(bytes calldata data)
+        external
+        payable
+        nonReentrant
+        whenNotPaused
+        // onlyFromBridge
+
     {
         (CanonicalNFT memory ctoken, address from, address to, uint256[] memory tokenIds, uint256[] memory amounts) =
             abi.decode(data, (CanonicalNFT, address, address, uint256[], uint256[]));
@@ -133,7 +138,8 @@ contract ERC1155Vault is BaseNFTVault, ERC1155ReceiverUpgradeable {
         override
         nonReentrant
         whenNotPaused
-    // onlyFromBridge
+        // onlyFromBridge
+
     {
         // `onlyFromBridge` checked in checkRecallMessageContext
         checkRecallMessageContext();
@@ -229,13 +235,10 @@ contract ERC1155Vault is BaseNFTVault, ERC1155ReceiverUpgradeable {
                     ctoken.symbol = _symbol;
                 } catch {}
                 for (uint256 i; i < op.tokenIds.length; ++i) {
-                    ERC1155(op.token).safeTransferFrom({
-                        from: msg.sender,
-                        to: address(this),
-                        id: op.tokenIds[i],
-                        amount: op.amounts[i],
-                        data: ""
-                    });
+                    ERC1155(op.token)
+                        .safeTransferFrom({
+                            from: msg.sender, to: address(this), id: op.tokenIds[i], amount: op.amounts[i], data: ""
+                        });
                 }
             }
         }

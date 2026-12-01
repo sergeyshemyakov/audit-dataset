@@ -7,7 +7,6 @@ pragma solidity 0.8.29;
 import {IBridgeMessageReceiver} from "./etc/IBridgeMessageReceiver.sol";
 
 /// @dev Other functionality.
-
 import {IVersioned} from "./etc/IVersioned.sol";
 import {AccessControlUpgradeable} from "@openzeppelin-contracts-upgradeable/access/AccessControlUpgradeable.sol";
 import {Initializable} from "@openzeppelin-contracts-upgradeable/proxy/utils/Initializable.sol";
@@ -202,9 +201,8 @@ contract MigrationManager is
             /* Unset tokens. */
             else {
                 // Revoke the approval of vbToken.
-                $.nativeConvertersConfiguration[layerYLxlyId][nativeConverter].underlyingToken.forceApprove(
-                    address(oldTokens.vbToken), 0
-                );
+                $.nativeConvertersConfiguration[layerYLxlyId][nativeConverter].underlyingToken
+                    .forceApprove(address(oldTokens.vbToken), 0);
 
                 // Unset the tokens.
                 delete $.nativeConvertersConfiguration[layerYLxlyId][nativeConverter];

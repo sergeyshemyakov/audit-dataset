@@ -2,15 +2,39 @@
 
 pragma solidity 0.8.24;
 
-import {ImmutableData} from "./interfaces/IImmutableSimulator.sol";
+import {
+    ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT,
+    BASE_TOKEN_SYSTEM_CONTRACT,
+    COMPLEX_UPGRADER_CONTRACT,
+    CREATE2_PREFIX,
+    CREATE_PREFIX,
+    FORCE_DEPLOYER,
+    IMMUTABLE_SIMULATOR_SYSTEM_CONTRACT,
+    KNOWN_CODE_STORAGE_CONTRACT,
+    MAX_SYSTEM_CONTRACT_ADDRESS,
+    NONCE_HOLDER_SYSTEM_CONTRACT,
+    SYSTEM_CONTEXT_CONTRACT
+} from "./Constants.sol";
 import {IContractDeployer} from "./interfaces/IContractDeployer.sol";
-import {CREATE2_PREFIX, CREATE_PREFIX, NONCE_HOLDER_SYSTEM_CONTRACT, ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT, FORCE_DEPLOYER, MAX_SYSTEM_CONTRACT_ADDRESS, KNOWN_CODE_STORAGE_CONTRACT, BASE_TOKEN_SYSTEM_CONTRACT, IMMUTABLE_SIMULATOR_SYSTEM_CONTRACT, COMPLEX_UPGRADER_CONTRACT, SYSTEM_CONTEXT_CONTRACT} from "./Constants.sol";
+import {ImmutableData} from "./interfaces/IImmutableSimulator.sol";
 
-import {Utils} from "./libraries/Utils.sol";
+import {
+    EVMEmulationNotSupported,
+    EmptyBytes32,
+    HashIsNonZero,
+    InvalidAllowedBytecodeTypesMode,
+    InvalidNonceOrderingChange,
+    NonEmptyAccount,
+    NonEmptyMsgValue,
+    NotAllowedToDeployInKernelSpace,
+    Unauthorized,
+    UnknownCodeHash,
+    ValueMismatch
+} from "./SystemContractErrors.sol";
+import {SystemContractBase} from "./abstract/SystemContractBase.sol";
 import {EfficientCall} from "./libraries/EfficientCall.sol";
 import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
-import {SystemContractBase} from "./abstract/SystemContractBase.sol";
-import {Unauthorized, InvalidAllowedBytecodeTypesMode, InvalidNonceOrderingChange, ValueMismatch, EmptyBytes32, EVMEmulationNotSupported, NotAllowedToDeployInKernelSpace, HashIsNonZero, NonEmptyAccount, UnknownCodeHash, NonEmptyMsgValue} from "./SystemContractErrors.sol";
+import {Utils} from "./libraries/Utils.sol";
 
 /**
  * @author Matter Labs
@@ -64,8 +88,8 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
 
         // It is an EOA, it is still an account.
         if (
-            _address > address(MAX_SYSTEM_CONTRACT_ADDRESS) &&
-            ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT.getRawCodeHash(_address) == 0
+            _address > address(MAX_SYSTEM_CONTRACT_ADDRESS)
+                && ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT.getRawCodeHash(_address) == 0
         ) {
             return AccountAbstractionVersion.Version1;
         }
@@ -94,8 +118,8 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
         AccountInfo memory currentInfo = accountInfo[msg.sender];
 
         if (
-            _nonceOrdering != AccountNonceOrdering.Arbitrary ||
-            currentInfo.nonceOrdering != AccountNonceOrdering.Sequential
+            _nonceOrdering != AccountNonceOrdering.Arbitrary
+                || currentInfo.nonceOrdering != AccountNonceOrdering.Sequential
         ) {
             revert InvalidNonceOrderingChange();
         }
@@ -112,12 +136,12 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
     /// @param _salt The create2 salt.
     /// @param _input The constructor data.
     /// @return newAddress The derived address of the account.
-    function getNewAddressCreate2(
-        address _sender,
-        bytes32 _bytecodeHash,
-        bytes32 _salt,
-        bytes calldata _input
-    ) public view override returns (address newAddress) {
+    function getNewAddressCreate2(address _sender, bytes32 _bytecodeHash, bytes32 _salt, bytes calldata _input)
+        public
+        view
+        override
+        returns (address newAddress)
+    {
         // No collision is possible with the Ethereum's CREATE2, since
         // the prefix begins with 0x20....
         bytes32 constructorInputHash = EfficientCall.keccak(_input);
@@ -133,15 +157,15 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
     /// @notice Calculates the address of a deployed contract via create
     /// @param _sender The account that deploys the contract.
     /// @param _senderNonce The deploy nonce of the sender's account.
-    function getNewAddressCreate(
-        address _sender,
-        uint256 _senderNonce
-    ) public pure override returns (address newAddress) {
+    function getNewAddressCreate(address _sender, uint256 _senderNonce)
+        public
+        pure
+        override
+        returns (address newAddress)
+    {
         // No collision is possible with the Ethereum's CREATE, since
         // the prefix begins with 0x63....
-        bytes32 hash = keccak256(
-            bytes.concat(CREATE_PREFIX, bytes32(uint256(uint160(_sender))), bytes32(_senderNonce))
-        );
+        bytes32 hash = keccak256(bytes.concat(CREATE_PREFIX, bytes32(uint256(uint160(_sender))), bytes32(_senderNonce)));
 
         newAddress = address(uint160(uint256(hash)));
     }
@@ -150,11 +174,12 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
     /// @param _salt The CREATE2 salt
     /// @param _bytecodeHash The correctly formatted hash of the bytecode.
     /// @param _input The constructor calldata
-    function create2(
-        bytes32 _salt,
-        bytes32 _bytecodeHash,
-        bytes calldata _input
-    ) external payable override returns (address) {
+    function create2(bytes32 _salt, bytes32 _bytecodeHash, bytes calldata _input)
+        external
+        payable
+        override
+        returns (address)
+    {
         return create2Account(_salt, _bytecodeHash, _input, AccountAbstractionVersion.None);
     }
 
@@ -165,11 +190,12 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
     /// It is not used anywhere and it needed simply for the consistency for the compiler
     /// Note: this method may be callable only in system mode,
     /// that is checked in the `createAccount` by `onlySystemCall` modifier.
-    function create(
-        bytes32 _salt,
-        bytes32 _bytecodeHash,
-        bytes calldata _input
-    ) external payable override returns (address) {
+    function create(bytes32 _salt, bytes32 _bytecodeHash, bytes calldata _input)
+        external
+        payable
+        override
+        returns (address)
+    {
         return createAccount(_salt, _bytecodeHash, _input, AccountAbstractionVersion.None);
     }
 
@@ -202,10 +228,13 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
     /// Note: this method may be callable only in system mode.
     /// @return The amount of EVM gas used.
     /// @return The address of created contract.
-    function create2EVM(
-        bytes32 _salt,
-        bytes calldata _initCode
-    ) external payable override onlySystemCall returns (uint256, address) {
+    function create2EVM(bytes32 _salt, bytes calldata _initCode)
+        external
+        payable
+        override
+        onlySystemCall
+        returns (uint256, address)
+    {
         NONCE_HOLDER_SYSTEM_CONTRACT.incrementDeploymentNonce(msg.sender);
         // No collision is possible with the zksync's non-EVM CREATE2, since the prefixes are different
         bytes32 bytecodeHash = EfficientCall.keccak(_initCode);
@@ -220,10 +249,11 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
     /// @param _salt The CREATE2 salt.
     /// @param _evmBytecodeHash The keccak of EVM code to be deployed (initCode).
     /// Note: this method may be callable only by the EVM emulator.
-    function precreateEvmAccountFromEmulator(
-        bytes32 _salt,
-        bytes32 _evmBytecodeHash
-    ) public onlySystemCallFromEvmEmulator returns (address newAddress) {
+    function precreateEvmAccountFromEmulator(bytes32 _salt, bytes32 _evmBytecodeHash)
+        public
+        onlySystemCallFromEvmEmulator
+        returns (address newAddress)
+    {
         if (_getAllowedBytecodeTypesMode() != AllowedBytecodeTypes.EraVmAndEVM) {
             revert EVMEmulationNotSupported();
         }
@@ -246,11 +276,14 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
     /// @param _initCode The EVM code to be deployed (initCode).
     /// Note: only possible revert case should be due to revert in the called constructor.
     /// Note: this method may be callable only by the EVM emulator.
-    function createEvmFromEmulator(
-        address _newAddress,
-        bytes calldata _initCode
-    ) external payable onlySystemCallFromEvmEmulator returns (uint256, address) {
-        uint256 constructorReturnEvmGas = _performDeployOnAddressEVM(msg.sender, _newAddress, AccountAbstractionVersion.None, _initCode);
+    function createEvmFromEmulator(address _newAddress, bytes calldata _initCode)
+        external
+        payable
+        onlySystemCallFromEvmEmulator
+        returns (uint256, address)
+    {
+        uint256 constructorReturnEvmGas =
+            _performDeployOnAddressEVM(msg.sender, _newAddress, AccountAbstractionVersion.None, _initCode);
         return (constructorReturnEvmGas, _newAddress);
     }
 
@@ -362,16 +395,15 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
     /// @param newAllowedBytecodeTypes The new allowed bytecode types mode.
     function setAllowedBytecodeTypesToDeploy(uint256 newAllowedBytecodeTypes) external {
         if (
-            msg.sender != FORCE_DEPLOYER &&
-            msg.sender != address(COMPLEX_UPGRADER_CONTRACT) &&
-            msg.sender != address(SYSTEM_CONTEXT_CONTRACT)
+            msg.sender != FORCE_DEPLOYER && msg.sender != address(COMPLEX_UPGRADER_CONTRACT)
+                && msg.sender != address(SYSTEM_CONTEXT_CONTRACT)
         ) {
             revert Unauthorized(msg.sender);
         }
 
         if (
-            newAllowedBytecodeTypes != uint256(AllowedBytecodeTypes.EraVm) &&
-            newAllowedBytecodeTypes != uint256(AllowedBytecodeTypes.EraVmAndEVM)
+            newAllowedBytecodeTypes != uint256(AllowedBytecodeTypes.EraVm)
+                && newAllowedBytecodeTypes != uint256(AllowedBytecodeTypes.EraVmAndEVM)
         ) {
             revert InvalidAllowedBytecodeTypesMode();
         }
@@ -412,11 +444,10 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
         _performDeployOnAddress(_bytecodeHash, _newAddress, _aaVersion, _input, true);
     }
 
-    function _evmDeployOnAddress(
-        address _sender,
-        address _newAddress,
-        bytes calldata _initCode
-    ) internal returns (uint256 constructorReturnEvmGas) {
+    function _evmDeployOnAddress(address _sender, address _newAddress, bytes calldata _initCode)
+        internal
+        returns (uint256 constructorReturnEvmGas)
+    {
         if (_getAllowedBytecodeTypesMode() != AllowedBytecodeTypes.EraVmAndEVM) {
             revert EVMEmulationNotSupported();
         }
@@ -557,11 +588,10 @@ contract ContractDeployer is IContractDeployer, SystemContractBase {
     /// @param _sender The msg.sender to be used in the constructor.
     /// @param _newAddress The address of the deployed contract.
     /// @param _input The constructor calldata.
-    function _constructEVMContract(
-        address _sender,
-        address _newAddress,
-        bytes calldata _input
-    ) internal returns (uint256 constructorReturnEvmGas) {
+    function _constructEVMContract(address _sender, address _newAddress, bytes calldata _input)
+        internal
+        returns (uint256 constructorReturnEvmGas)
+    {
         uint256 value = msg.value;
         // 1. Transfer the balance to the new address on the constructor call.
         if (value > 0) {

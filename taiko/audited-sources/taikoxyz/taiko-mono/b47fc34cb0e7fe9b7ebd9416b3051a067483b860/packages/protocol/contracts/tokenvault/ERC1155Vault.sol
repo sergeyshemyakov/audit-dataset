@@ -234,13 +234,10 @@ contract ERC1155Vault is BaseNFTVault, ERC1155ReceiverUpgradeable {
                     ctoken_.symbol = _symbol;
                 } catch {}
                 for (uint256 i; i < _op.tokenIds.length; ++i) {
-                    IERC1155(_op.token).safeTransferFrom({
-                        from: msg.sender,
-                        to: address(this),
-                        id: _op.tokenIds[i],
-                        amount: _op.amounts[i],
-                        data: ""
-                    });
+                    IERC1155(_op.token)
+                        .safeTransferFrom({
+                            from: msg.sender, to: address(this), id: _op.tokenIds[i], amount: _op.amounts[i], data: ""
+                        });
                 }
             }
         }

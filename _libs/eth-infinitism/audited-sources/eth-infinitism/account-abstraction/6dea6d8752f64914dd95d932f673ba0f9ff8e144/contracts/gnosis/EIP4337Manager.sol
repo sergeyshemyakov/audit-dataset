@@ -35,7 +35,8 @@ contract EIP4337Manager is GnosisSafe, IAccount {
     function validateUserOp(
         UserOperation calldata userOp,
         bytes32 userOpHash,
-        address, /*aggregator*/
+        address,
+        /*aggregator*/
         uint256 missingAccountFunds
     ) external override returns (uint256 sigTimeRange) {
         address _msgSender = address(bytes20(msg.data[msg.data.length - 20:]));
@@ -68,7 +69,9 @@ contract EIP4337Manager is GnosisSafe, IAccount {
      */
     function setup4337Modules(
         EIP4337Manager manager //the manager (this contract)
-    ) external {
+    )
+        external
+    {
         GnosisSafe safe = GnosisSafe(payable(this));
         safe.enableModule(manager.entryPoint());
         safe.enableModule(manager.eip4337Fallback());

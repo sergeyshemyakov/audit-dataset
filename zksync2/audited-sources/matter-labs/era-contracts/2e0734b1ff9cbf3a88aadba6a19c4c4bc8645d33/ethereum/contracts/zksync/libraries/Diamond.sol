@@ -215,9 +215,7 @@ library Diamond {
         }
 
         ds.selectorToFacet[_selector] = SelectorToFacet({
-            facetAddress: _facet,
-            selectorPosition: selectorPosition,
-            isFreezable: _isSelectorFreezable
+            facetAddress: _facet, selectorPosition: selectorPosition, isFreezable: _isSelectorFreezable
         });
         ds.facetToSelectors[_facet].selectors.push(_selector);
     }

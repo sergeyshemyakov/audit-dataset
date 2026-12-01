@@ -8,7 +8,6 @@ import {IAssetRouterShared} from "../../bridge/asset-router/IAssetRouterShared.s
 import {InvalidFunctionSignature} from "../../bridge/asset-tracker/AssetTrackerErrors.sol";
 import {IAssetTrackerDataEncoding} from "../../bridge/asset-tracker/IAssetTrackerDataEncoding.sol";
 import {IL1ERC20Bridge} from "../../bridge/interfaces/IL1ERC20Bridge.sol";
-
 import {INativeTokenVaultBase} from "../../bridge/ntv/INativeTokenVaultBase.sol";
 import {GatewayToL1TokenBalanceMigrationData, L1ToGatewayTokenBalanceMigrationData} from "../../common/Messaging.sol";
 import {
@@ -21,7 +20,6 @@ import {
     UnsupportedEncodingVersion
 } from "../L1ContractErrors.sol";
 import {L2_NATIVE_TOKEN_VAULT_ADDR} from "../l2-helpers/L2ContractAddresses.sol";
-
 import {UnsafeBytes} from "./UnsafeBytes.sol";
 
 /**
@@ -245,8 +243,9 @@ library DataEncoding {
         bool _hasSettlingMintingChains,
         uint256 _newSLBalance
     ) internal pure returns (bytes memory) {
-        return
-            abi.encode(_chainId, _assetId, _amount, _migratingChainIsMinter, _hasSettlingMintingChains, _newSLBalance);
+        return abi.encode(
+            _chainId, _assetId, _amount, _migratingChainIsMinter, _hasSettlingMintingChains, _newSLBalance
+        );
     }
 
     /// @notice Decodes the asset tracker data into its component parts.
@@ -344,9 +343,10 @@ library DataEncoding {
         bytes memory _transferData
     ) internal pure returns (bytes memory) {
         // solhint-disable-next-line func-named-parameters
-        return abi.encodePacked(
-            IAssetRouterShared.finalizeDeposit.selector, _messageSourceChainId, _assetId, _transferData
-        );
+        return
+            abi.encodePacked(
+                IAssetRouterShared.finalizeDeposit.selector, _messageSourceChainId, _assetId, _transferData
+            );
     }
 
     function decodeAssetRouterFinalizeDepositData(bytes memory _l2ToL1message)

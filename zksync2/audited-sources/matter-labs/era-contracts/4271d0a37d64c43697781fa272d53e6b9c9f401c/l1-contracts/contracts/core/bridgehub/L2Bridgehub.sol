@@ -13,7 +13,6 @@ import {ICTMDeploymentTracker} from "../ctm-deployment/ICTMDeploymentTracker.sol
 import {IMessageRootBase} from "../message-root/IMessageRoot.sol";
 import {BridgehubBase} from "./BridgehubBase.sol";
 import {IL2Bridgehub} from "./IL2Bridgehub.sol";
-
 import {NotInGatewayMode, NotRelayedSender} from "./L1BridgehubErrors.sol";
 
 /// @author Matter Labs
@@ -86,10 +85,7 @@ contract L2Bridgehub is BridgehubBase, IL2Bridgehub {
     /// @notice used to register chains on L2 for the purpose of interop.
     /// @param _chainId the chainId of the chain to be registered.
     /// @param _baseTokenAssetId the base token asset id of the chain.
-    function registerChainForInterop(uint256 _chainId, bytes32 _baseTokenAssetId)
-        external
-        onlyChainRegistrationSender
-    {
+    function registerChainForInterop(uint256 _chainId, bytes32 _baseTokenAssetId) external onlyChainRegistrationSender {
         baseTokenAssetId[_chainId] = _baseTokenAssetId;
     }
 

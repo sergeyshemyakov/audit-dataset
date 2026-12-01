@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "facet",
   "reports": [
     {
@@ -88,7 +88,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zellic-facet-bridge-2024-11-04",
@@ -386,14 +387,15 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zellic-facet-geth-2024-09-22",
-      "report_file": "Zellic_Facet_Geth_Audit_Report.md",
+      "report_file": "irrelevant/Zellic_Facet_Geth_Audit_Report.md",
       "title": "Facet Geth Blockchain Security Assessment",
-      "description": "Zellic assessment (September 5-9, 2024) of the Facet Geth execution client (0xFacet/facet-geth) at commit 06b5f6e0, focusing on the deviations from op-geth that could freeze or leak L2 assets or halt the chain. One Critical finding, a panic in the newly added sqrtWithFloatPrecision precompile in core/vm/contracts.go, was reported and later remediated by removing the precompile.",
-      "isRelevant": true,
+      "description": "Zellic assessment (September 5\u20139, 2024) of the Facet Geth execution client in 0xFacet/facet-geth, focusing on deviations from op-geth that could freeze assets or halt the chain. The scope consists entirely of offchain node software.",
+      "isRelevant": false,
       "auditor": "Zellic",
       "report_date": "2024-09-22",
       "repositories": [
@@ -402,49 +404,7 @@
           "url": "https://github.com/0xFacet/facet-geth"
         }
       ],
-      "scopes": [
-        {
-          "repository": "0xFacet/facet-geth",
-          "paths": {
-            "core/vm/contracts.go": {
-              "path_kind": "file",
-              "kind": "other",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit",
-                    "commit": "06b5f6e039ccd79c34c3fb01333d3ccbc8b952db",
-                    "timestamp": "2024-08-27T15:49:12Z",
-                    "url": "https://github.com/0xFacet/facet-geth/blob/06b5f6e039ccd79c34c3fb01333d3ccbc8b952db/core/vm/contracts.go"
-                  },
-                  "status": "audited_with_major_findings",
-                  "major_finding_ids": [
-                    "3.1"
-                  ]
-                },
-                {
-                  "revision": {
-                    "kind": "commit",
-                    "commit": "bf0753a1f66c7c32f8a819e2e7e27187a3db28b1",
-                    "timestamp": "2024-09-09T21:57:53Z",
-                    "url": "https://github.com/0xFacet/facet-geth/blob/bf0753a1f66c7c32f8a819e2e7e27187a3db28b1/core/vm/contracts.go"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                },
-                {
-                  "revision": {
-                    "kind": "commit",
-                    "commit": "c82cc6e60833cf1ba2040d0bd6145e6586f3e08e",
-                    "timestamp": "2024-10-15T20:14:33Z",
-                    "url": "https://github.com/0xFacet/facet-geth/blob/c82cc6e60833cf1ba2040d0bd6145e6586f3e08e/core/vm/contracts.go"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            }
-          }
-        }
-      ]
+      "scopes": []
     },
     {
       "id": "zellic-facet-migrations-2024-10-21",
@@ -860,7 +820,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     }
   ]
 }

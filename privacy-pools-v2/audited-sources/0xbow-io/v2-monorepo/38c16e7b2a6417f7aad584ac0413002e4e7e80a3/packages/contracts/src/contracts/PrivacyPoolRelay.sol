@@ -18,7 +18,7 @@ contract PrivacyPoolRelay is IPrivacyPoolRelay {
     using SafeTransferLib for address;
 
     /*///////////////////////////////////////////////////////////////
-                            CONSTANTS
+                              CONSTANTS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Maximum number of transacts allowed in a single relayBatch call
@@ -28,7 +28,7 @@ contract PrivacyPoolRelay is IPrivacyPoolRelay {
     uint256 internal constant _MAX_BATCH = 10;
 
     /*///////////////////////////////////////////////////////////////
-                            IMMUTABLES
+                              IMMUTABLES
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPrivacyPoolRelay
@@ -41,7 +41,7 @@ contract PrivacyPoolRelay is IPrivacyPoolRelay {
     IERC5564Announcer public immutable ANNOUNCER;
 
     /*///////////////////////////////////////////////////////////////
-                            CONSTRUCTOR
+                              CONSTRUCTOR
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Initializes the PrivacyPoolRelay contract with immutable references
@@ -67,7 +67,7 @@ contract PrivacyPoolRelay is IPrivacyPoolRelay {
     }
 
     /*///////////////////////////////////////////////////////////////
-                        EXTERNAL FUNCTIONS
+                          EXTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPrivacyPoolRelay
@@ -210,7 +210,7 @@ contract PrivacyPoolRelay is IPrivacyPoolRelay {
     }
 
     /*///////////////////////////////////////////////////////////////
-                      EXTERNAL VIEW FUNCTIONS
+                        EXTERNAL VIEW FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPrivacyPoolRelay
@@ -219,7 +219,7 @@ contract PrivacyPoolRelay is IPrivacyPoolRelay {
     }
 
     /*///////////////////////////////////////////////////////////////
-                        INTERNAL FUNCTIONS
+                          INTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Shared relay logic: relayer pays gas, pool transacts, funds routed to recipient and optional fee

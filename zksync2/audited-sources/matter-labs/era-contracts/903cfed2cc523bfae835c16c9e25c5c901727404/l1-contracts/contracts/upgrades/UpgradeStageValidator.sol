@@ -2,7 +2,6 @@
 pragma solidity ^0.8.18;
 
 import {IBridgehub} from "../bridgehub/IBridgehub.sol";
-
 import {MigrationPaused, MigrationsNotPaused, ProtocolIdMismatch, ZeroAddress} from "../common/L1ContractErrors.sol";
 import {IChainTypeManager} from "../state-transition/IChainTypeManager.sol";
 

@@ -2,8 +2,9 @@
 
 pragma solidity 0.8.24;
 
-import {ERC20PermitUpgradeable} from
-    "@openzeppelin/contracts-upgradeable-v4/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin/contracts-upgradeable-v4/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol";
 
 import {L2_NATIVE_TOKEN_VAULT_ADDR} from "../common/L2ContractAddresses.sol";
 import {IBridgedStandardToken} from "./interfaces/IBridgedStandardToken.sol";

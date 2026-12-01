@@ -2,11 +2,9 @@
 pragma solidity =0.8.24;
 
 interface IL1Staking {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice staker registered
     /// @param addr     staker address
@@ -57,11 +55,9 @@ interface IL1Staking {
     /// @param newPercentage    new percentage
     event RewardPercentageUpdated(uint256 oldPercentage, uint256 newPercentage);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice staking value
     function getStakers() external view returns (address[] memory);
@@ -85,11 +81,9 @@ interface IL1Staking {
         bytes calldata signature
     ) external view returns (bool);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice challenger win, slash sequencers
     /// @param sequencers  the sequencers to slash

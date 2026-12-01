@@ -2,7 +2,6 @@
 pragma solidity ^0.8.15;
 
 import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";
-
 import {console} from "forge-std/console.sol";
 import {IDisputeGameFactory} from "interfaces/dispute/IDisputeGameFactory.sol";
 import {Timestamp} from "src/dispute/lib/LibUDT.sol";

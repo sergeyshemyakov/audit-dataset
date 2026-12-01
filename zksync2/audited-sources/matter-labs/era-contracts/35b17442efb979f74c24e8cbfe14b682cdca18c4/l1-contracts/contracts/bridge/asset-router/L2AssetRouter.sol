@@ -12,7 +12,6 @@ import {IL2SharedBridgeLegacy} from "../interfaces/IL2SharedBridgeLegacy.sol";
 import {IL2NativeTokenVault} from "../ntv/IL2NativeTokenVault.sol";
 
 import {IBridgehub} from "../../bridgehub/IBridgehub.sol";
-
 import {ReentrancyGuard} from "../../common/ReentrancyGuard.sol";
 import {AddressAliasHelper} from "../../vendor/AddressAliasHelper.sol";
 
@@ -200,8 +199,8 @@ contract L2AssetRouter is AssetRouterBase, IL2AssetRouter, ReentrancyGuard {
             txHash = L2ContractHelper.sendMessageToL1(message);
         } else {
             address l1Token = IBridgedStandardToken(
-                IL2NativeTokenVault(L2_NATIVE_TOKEN_VAULT_ADDR).tokenAddress(_assetId)
-            ).originToken();
+                    IL2NativeTokenVault(L2_NATIVE_TOKEN_VAULT_ADDR).tokenAddress(_assetId)
+                ).originToken();
             if (l1Token == address(0)) {
                 revert AssetIdNotSupported(_assetId);
             }
@@ -255,11 +254,7 @@ contract L2AssetRouter is AssetRouterBase, IL2AssetRouter, ReentrancyGuard {
         bytes calldata _data
     ) external payable onlyAssetRouterCounterpart(L1_CHAIN_ID) {
         _translateLegacyFinalizeDeposit({
-            _l1Sender: _l1Sender,
-            _l2Receiver: _l2Receiver,
-            _l1Token: _l1Token,
-            _amount: _amount,
-            _data: _data
+            _l1Sender: _l1Sender, _l2Receiver: _l2Receiver, _l1Token: _l1Token, _amount: _amount, _data: _data
         });
     }
 
@@ -271,11 +266,7 @@ contract L2AssetRouter is AssetRouterBase, IL2AssetRouter, ReentrancyGuard {
         bytes calldata _data
     ) external onlyLegacyBridge {
         _translateLegacyFinalizeDeposit({
-            _l1Sender: _l1Sender,
-            _l2Receiver: _l2Receiver,
-            _l1Token: _l1Token,
-            _amount: _amount,
-            _data: _data
+            _l1Sender: _l1Sender, _l2Receiver: _l2Receiver, _l1Token: _l1Token, _amount: _amount, _data: _data
         });
     }
 

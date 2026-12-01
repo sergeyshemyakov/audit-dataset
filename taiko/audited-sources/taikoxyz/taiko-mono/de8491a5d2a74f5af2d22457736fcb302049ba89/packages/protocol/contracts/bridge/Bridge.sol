@@ -174,9 +174,7 @@ contract Bridge is EssentialContract, IBridge {
 
             // Reset the context after the message call
             _ctx = Context({
-                msgHash: bytes32(PLACEHOLDER),
-                from: address(uint160(PLACEHOLDER)),
-                srcChainId: uint64(PLACEHOLDER)
+                msgHash: bytes32(PLACEHOLDER), from: address(uint160(PLACEHOLDER)), srcChainId: uint64(PLACEHOLDER)
             });
         } else {
             message.owner.sendEther(message.value);
@@ -301,10 +299,8 @@ contract Bridge is EssentialContract, IBridge {
         if (message.srcChainId != block.chainid) {
             return false;
         }
-        return ISignalService(resolve("signal_service", false)).isSignalSent({
-            app: address(this),
-            signal: hashMessage(message)
-        });
+        return ISignalService(resolve("signal_service", false))
+            .isSignalSent({app: address(this), signal: hashMessage(message)});
     }
 
     /// @notice Checks if a msgHash has failed on its destination chain.
@@ -384,9 +380,7 @@ contract Bridge is EssentialContract, IBridge {
 
         // Reset the context after the message call
         _ctx = Context({
-            msgHash: bytes32(PLACEHOLDER),
-            from: address(uint160(PLACEHOLDER)),
-            srcChainId: uint64(PLACEHOLDER)
+            msgHash: bytes32(PLACEHOLDER), from: address(uint160(PLACEHOLDER)), srcChainId: uint64(PLACEHOLDER)
         });
     }
 
@@ -420,10 +414,7 @@ contract Bridge is EssentialContract, IBridge {
         returns (bool)
     {
         return signalService.proveSignalReceived({
-            srcChainId: srcChainId,
-            app: resolve(srcChainId, "bridge", false),
-            signal: signal,
-            proof: proof
+            srcChainId: srcChainId, app: resolve(srcChainId, "bridge", false), signal: signal, proof: proof
         });
     }
 

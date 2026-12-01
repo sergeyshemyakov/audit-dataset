@@ -12,12 +12,7 @@ import "@openzeppelin/contracts/utils/Strings.sol";
 /// @notice An upgradeable ERC20 contract that represents tokens bridged from
 /// another chain.
 /// @custom:security-contact security@taiko.xyz
-contract BridgedERC20 is
-    BridgedERC20Base,
-    IERC20MetadataUpgradeable,
-    ERC20SnapshotUpgradeable,
-    ERC20VotesUpgradeable
-{
+contract BridgedERC20 is BridgedERC20Base, IERC20MetadataUpgradeable, ERC20SnapshotUpgradeable, ERC20VotesUpgradeable {
     /// @dev Slot 1.
     address public srcToken;
 

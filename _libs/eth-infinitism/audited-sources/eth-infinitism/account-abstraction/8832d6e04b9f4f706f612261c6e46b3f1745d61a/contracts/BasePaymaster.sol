@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.7;
-
 import "./EntryPoint.sol";
 import "./IPaymaster.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";

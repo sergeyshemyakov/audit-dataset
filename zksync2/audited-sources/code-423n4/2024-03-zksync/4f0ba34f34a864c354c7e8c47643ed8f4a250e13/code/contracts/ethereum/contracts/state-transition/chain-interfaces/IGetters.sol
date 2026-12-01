@@ -2,9 +2,9 @@
 
 pragma solidity 0.8.20;
 
-import {PriorityOperation} from "../libraries/PriorityQueue.sol";
-import {VerifierParams} from "../chain-interfaces/IVerifier.sol";
 import {PubdataPricingMode} from "../chain-deps/ZkSyncStateTransitionStorage.sol";
+import {VerifierParams} from "../chain-interfaces/IVerifier.sol";
+import {PriorityOperation} from "../libraries/PriorityQueue.sol";
 import {IZkSyncStateTransitionBase} from "./IZkSyncStateTransitionBase.sol";
 
 /// @title The interface of the Getters Contract that implements functions for getting contract state from outside the blockchain.

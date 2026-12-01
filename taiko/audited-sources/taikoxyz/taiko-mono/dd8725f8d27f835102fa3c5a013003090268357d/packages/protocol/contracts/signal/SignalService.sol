@@ -100,7 +100,7 @@ contract SignalService is EssentialContract, ISignalService {
         returns (uint256 numCacheOps_)
     {
         CacheAction[] memory actions = // actions for caching
-         _verifySignalReceived(_chainId, _app, _signal, _proof, true);
+            _verifySignalReceived(_chainId, _app, _signal, _proof, true);
 
         for (uint256 i; i < actions.length; ++i) {
             numCacheOps_ += _cache(actions[i]);
@@ -109,10 +109,7 @@ contract SignalService is EssentialContract, ISignalService {
 
     /// @inheritdoc ISignalService
     /// @dev This function may revert.
-    function verifySignalReceived(uint64 _chainId, address _app, bytes32 _signal, bytes calldata _proof)
-        external
-        view
-    {
+    function verifySignalReceived(uint64 _chainId, address _app, bytes32 _signal, bytes calldata _proof) external view {
         _verifySignalReceived(_chainId, _app, _signal, _proof, false);
     }
 
@@ -305,8 +302,9 @@ contract SignalService is EssentialContract, ISignalService {
             isFullProof = hop.accountProof.length != 0;
 
             if (_prepareCaching) {
-                actions[i] =
-                    CacheAction(hop.rootHash, signalRoot, chainId, hop.blockId, isFullProof, isLastHop, hop.cacheOption);
+                actions[i] = CacheAction(
+                    hop.rootHash, signalRoot, chainId, hop.blockId, isFullProof, isLastHop, hop.cacheOption
+                );
             }
 
             signal = signalForChainData(

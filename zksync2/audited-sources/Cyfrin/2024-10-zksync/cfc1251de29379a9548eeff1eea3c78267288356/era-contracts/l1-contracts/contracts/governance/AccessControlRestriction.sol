@@ -3,7 +3,6 @@
 pragma solidity 0.8.24;
 
 import {AccessToFallbackDenied, AccessToFunctionDenied, ZeroAddress} from "../common/L1ContractErrors.sol";
-
 import {Call} from "./Common.sol";
 import {IAccessControlRestriction} from "./IAccessControlRestriction.sol";
 import {Restriction} from "./restriction/Restriction.sol";

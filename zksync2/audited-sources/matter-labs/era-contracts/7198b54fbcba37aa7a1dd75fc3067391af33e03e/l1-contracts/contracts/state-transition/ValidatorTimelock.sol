@@ -149,7 +149,10 @@ contract ValidatorTimelock is IExecutor, Ownable2Step {
         uint256, // _processBatchFrom
         uint256, // _processBatchTo
         bytes calldata
-    ) external onlyValidator(_chainId) {
+    )
+        external
+        onlyValidator(_chainId)
+    {
         _propagateToZKChain(_chainId);
     }
 

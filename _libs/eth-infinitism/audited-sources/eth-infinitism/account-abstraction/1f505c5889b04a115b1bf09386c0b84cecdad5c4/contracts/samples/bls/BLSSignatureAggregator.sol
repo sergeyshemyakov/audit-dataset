@@ -4,7 +4,6 @@ pragma abicoder v2;
 
 import "../../interfaces/IAggregator.sol";
 import "../../interfaces/IEntryPoint.sol";
-
 import "./BLSHelper.sol";
 import "./IBLSAccount.sol";
 import {BLSOpen} from "./lib/BLSOpen.sol";
@@ -122,6 +121,7 @@ contract BLSSignatureAggregator is IAggregator {
     function _getPublicKeyHash(uint256[4] memory publicKey) internal pure returns (bytes32) {
         return keccak256(abi.encode(publicKey));
     }
+
     /**
      * validate signature of a single userOp
      * This method is called after EntryPoint.simulateValidation() returns an aggregator.
@@ -130,7 +130,6 @@ contract BLSSignatureAggregator is IAggregator {
      * @return sigForUserOp the value to put into the signature field of the userOp when calling handleOps.
      *    (usually empty, unless account and aggregator support some kind of "multisig"
      */
-
     function validateUserOpSignature(UserOperation calldata userOp) external view returns (bytes memory sigForUserOp) {
         uint256[2] memory signature = abi.decode(userOp.signature, (uint256[2]));
         uint256[4] memory pubkey = getUserOpPublicKey(userOp);

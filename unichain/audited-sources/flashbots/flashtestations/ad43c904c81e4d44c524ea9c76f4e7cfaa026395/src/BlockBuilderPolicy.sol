@@ -2,7 +2,6 @@
 pragma solidity 0.8.28;
 
 import {FlashtestationRegistry} from "./FlashtestationRegistry.sol";
-
 import {IBlockBuilderPolicy, WorkloadId} from "./interfaces/IBlockBuilderPolicy.sol";
 import {IFlashtestationRegistry} from "./interfaces/IFlashtestationRegistry.sol";
 import "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";

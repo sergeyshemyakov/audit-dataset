@@ -67,17 +67,15 @@ contract Delegator is Ownable {
      * @return if caller has permission
      */
     function checkPermission(address _caller, address _contract, bytes4 _selector) public view returns (bool) {
-        /* 
-    See comment on permissions mapping for structure
-    Comments below use * to signify wildcard and . notation to seperate contract/function
+        /*
+        See comment on permissions mapping for structure
+        Comments below use * to signify wildcard and . notation to seperate contract/function
         */
-        return (
-            _caller == Ownable.owner() || permissions[_caller][_contract][_selector] // Owner always has global permissions
+        return (_caller == Ownable.owner() || permissions[_caller][_contract][_selector] // Owner always has global permissions
                 || permissions[_caller][_contract][0x0] // Permission for function is given
                 || permissions[_caller][address(0)][_selector] // Permission for _contract.* is given
-                || permissions[_caller][address(0)][0x0]
-        ) // Global permission is given
-        ;
+                || permissions[_caller][address(0)][0x0] // Global permission is given
+        );
     }
 
     /**

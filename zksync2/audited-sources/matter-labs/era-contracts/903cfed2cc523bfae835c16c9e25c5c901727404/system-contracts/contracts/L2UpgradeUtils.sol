@@ -3,10 +3,10 @@
 pragma solidity 0.8.28;
 
 import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
-
 import {UpgradeableBeacon} from "@openzeppelin/contracts-v4/proxy/beacon/UpgradeableBeacon.sol";
-import {ITransparentUpgradeableProxy} from
-    "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
+import {
+    ITransparentUpgradeableProxy
+} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
 
 /// @dev Storage slot with the admin of the contract used for EIP1967 proxies (e.g., TUP, BeaconProxy, etc.).
 bytes32 constant PROXY_ADMIN_SLOT = 0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103;
@@ -22,9 +22,7 @@ library L2UpgradeUtils {
     /// @param _proxyAddr Address of the TransparentUpgradeableProxy to upgrade.
     /// @param _newImpl Address of the new implementation contract.
     /// @param _additionalData Additional calldata to pass to the `upgradeToAndCall` function, if any.
-    function forceUpgradeTransparentProxy(address _proxyAddr, address _newImpl, bytes memory _additionalData)
-        internal
-    {
+    function forceUpgradeTransparentProxy(address _proxyAddr, address _newImpl, bytes memory _additionalData) internal {
         bytes memory upgradeData;
         if (_additionalData.length > 0) {
             upgradeData = abi.encodeCall(ITransparentUpgradeableProxy.upgradeToAndCall, (_newImpl, _additionalData));

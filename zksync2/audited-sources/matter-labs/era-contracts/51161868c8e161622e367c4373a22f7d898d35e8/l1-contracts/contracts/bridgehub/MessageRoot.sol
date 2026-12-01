@@ -5,12 +5,14 @@ pragma solidity 0.8.28;
 import {Initializable} from "@openzeppelin/contracts-v4/proxy/utils/Initializable.sol";
 
 import {DynamicIncrementalMerkle} from "../common/libraries/DynamicIncrementalMerkle.sol";
-
 import {FullMerkle} from "../common/libraries/FullMerkle.sol";
 import {IBridgehub} from "./IBridgehub.sol";
 import {IMessageRoot} from "./IMessageRoot.sol";
 import {
-    ChainExists, MessageRootNotRegistered, OnlyBridgehubOrChainAssetHandler, OnlyChain
+    ChainExists,
+    MessageRootNotRegistered,
+    OnlyBridgehubOrChainAssetHandler,
+    OnlyChain
 } from "./L1BridgehubErrors.sol";
 
 import {MessageHashing} from "../common/libraries/MessageHashing.sol";

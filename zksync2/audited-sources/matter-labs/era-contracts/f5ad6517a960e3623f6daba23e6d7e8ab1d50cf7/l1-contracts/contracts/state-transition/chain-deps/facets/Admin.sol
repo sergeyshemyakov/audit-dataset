@@ -3,7 +3,6 @@
 pragma solidity 0.8.24;
 
 import {MAX_GAS_PER_TRANSACTION} from "../../../common/Config.sol";
-
 import {
     ChainAlreadyLive,
     DenominatorIsZero,

@@ -3,7 +3,6 @@ pragma solidity ^0.8.0;
 pragma abicoder v2;
 
 // OpenZeppelin v4
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
@@ -50,7 +49,6 @@ contract Staking {
         uint256 totalVotingPower;
         uint256 totalStaked;
     }
-
     GlobalsSnapshot[] private globalsSnapshots;
 
     // Stake
@@ -74,13 +72,13 @@ contract Staking {
         uint256 interval;
         uint256 votingPower;
     }
-
     mapping(address => AccountSnapshot[]) private accountSnapshots;
 
     /**
      * @notice Sets staking token
      * @param _stakingToken - time to get interval of
      */
+
     constructor(IERC20 _stakingToken) {
         stakingToken = _stakingToken;
 
@@ -92,6 +90,7 @@ contract Staking {
      * @notice Gets total voting power in system
      * @return totalVotingPower
      */
+
     function totalVotingPower() public view returns (uint256) {
         return ~votingPower[address(0)];
     }
@@ -101,6 +100,7 @@ contract Staking {
      * @param _account - address to retrieve stakes array of
      * @return length
      */
+
     function stakesLength(address _account) external view returns (uint256) {
         return stakes[_account].length;
     }
@@ -110,6 +110,7 @@ contract Staking {
      * @param _time - time to get interval of
      * @return interval
      */
+
     function intervalAtTime(uint256 _time) public view returns (uint256) {
         require(_time >= DEPLOY_TIME, "Staking: Requested time is before contract was deployed");
         return (_time - DEPLOY_TIME) / SNAPSHOT_INTERVAL;
@@ -119,6 +120,7 @@ contract Staking {
      * @notice Gets current interval
      * @return interval
      */
+
     function currentInterval() public view returns (uint256) {
         return intervalAtTime(block.timestamp);
     }
@@ -127,6 +129,7 @@ contract Staking {
      * @notice Returns interval of latest global snapshot
      * @return Latest global snapshot interval
      */
+
     function latestGlobalsSnapshotInterval() public view returns (uint256) {
         if (globalsSnapshots.length > 0) {
             // If a snapshot exists return the interval it was taken
@@ -142,6 +145,7 @@ contract Staking {
      * @param _account - account to get latest snapshot of
      * @return Latest account snapshot interval
      */
+
     function latestAccountSnapshotInterval(address _account) public view returns (uint256) {
         if (accountSnapshots[_account].length > 0) {
             // If a snapshot exists return the interval it was taken
@@ -157,6 +161,7 @@ contract Staking {
      * @param _account - account to get snapshot array length of
      * @return Snapshot array length
      */
+
     function accountSnapshotLength(address _account) external view returns (uint256) {
         return accountSnapshots[_account].length;
     }
@@ -165,6 +170,7 @@ contract Staking {
      * @notice Returns length of snapshot array
      * @return Snapshot array length
      */
+
     function globalsSnapshotLength() external view returns (uint256) {
         return globalsSnapshots.length;
     }
@@ -174,6 +180,7 @@ contract Staking {
      * @param _index - account to get latest snapshot of
      * @return Globals snapshot
      */
+
     function globalsSnapshot(uint256 _index) external view returns (GlobalsSnapshot memory) {
         return globalsSnapshots[_index];
     }
@@ -223,6 +230,7 @@ contract Staking {
      * @param _stakeID - stake to delegate
      * @param _to - address to delegate to
      */
+
     function delegate(uint256 _stakeID, address _to) public {
         StakeStruct storage _stake = stakes[msg.sender][_stakeID];
 
@@ -252,6 +260,7 @@ contract Staking {
      * @notice Delegates voting power of stake back to self
      * @param _stakeID - stake to delegate back to self
      */
+
     function undelegate(uint256 _stakeID) external {
         delegate(_stakeID, msg.sender);
     }
@@ -261,6 +270,7 @@ contract Staking {
      * @param _interval - interval to get state at
      * @return state
      */
+
     function globalsSnapshotAtSearch(uint256 _interval) internal view returns (GlobalsSnapshot memory) {
         require(_interval <= currentInterval(), "Staking: Interval out of bounds");
 
@@ -306,6 +316,7 @@ contract Staking {
      * @param _hint - off-chain computed index of interval
      * @return state
      */
+
     function globalsSnapshotAt(uint256 _interval, uint256 _hint) external view returns (GlobalsSnapshot memory) {
         require(_interval <= currentInterval(), "Staking: Interval out of bounds");
 
@@ -416,6 +427,7 @@ contract Staking {
      * @param _amount - Amount to stake
      * @return stake ID
      */
+
     function stake(uint256 _amount) public returns (uint256) {
         // Check if amount is not 0
         require(_amount > 0, "Staking: Amount not set");
@@ -448,6 +460,7 @@ contract Staking {
      * @notice Unlock stake tokens
      * @param _stakeID - Stake to unlock
      */
+
     function unlock(uint256 _stakeID) public {
         require(stakes[msg.sender][_stakeID].staketime != 0, "Staking: Stake doesn't exist");
 
@@ -470,6 +483,7 @@ contract Staking {
      * @notice Claim stake token
      * @param _stakeID - Stake to claim
      */
+
     function claim(uint256 _stakeID) public {
         require(
             stakes[msg.sender][_stakeID].locktime != 0 && stakes[msg.sender][_stakeID].locktime < block.timestamp,

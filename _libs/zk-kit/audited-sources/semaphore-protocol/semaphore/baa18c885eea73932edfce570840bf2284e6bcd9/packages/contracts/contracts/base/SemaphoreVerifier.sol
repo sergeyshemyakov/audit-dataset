@@ -283,15 +283,24 @@ contract SemaphoreVerifier {
                 g1_mulAccC(_pVk, mload(add(vkPoints, 192)), mload(add(vkPoints, 224)), calldataload(add(pubSignals, 0)))
 
                 g1_mulAccC(
-                    _pVk, mload(add(vkPoints, 256)), mload(add(vkPoints, 288)), calldataload(add(pubSignals, 32))
+                    _pVk,
+                    mload(add(vkPoints, 256)),
+                    mload(add(vkPoints, 288)),
+                    calldataload(add(pubSignals, 32))
                 )
 
                 g1_mulAccC(
-                    _pVk, mload(add(vkPoints, 320)), mload(add(vkPoints, 352)), calldataload(add(pubSignals, 64))
+                    _pVk,
+                    mload(add(vkPoints, 320)),
+                    mload(add(vkPoints, 352)),
+                    calldataload(add(pubSignals, 64))
                 )
 
                 g1_mulAccC(
-                    _pVk, mload(add(vkPoints, 384)), mload(add(vkPoints, 416)), calldataload(add(pubSignals, 96))
+                    _pVk,
+                    mload(add(vkPoints, 384)),
+                    mload(add(vkPoints, 416)),
+                    calldataload(add(pubSignals, 96))
                 )
 
                 // -A

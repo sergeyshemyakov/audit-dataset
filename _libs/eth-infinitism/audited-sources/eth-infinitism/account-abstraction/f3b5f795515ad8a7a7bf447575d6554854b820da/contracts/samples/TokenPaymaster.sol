@@ -70,7 +70,12 @@ contract TokenPaymaster is BasePaymaster, ERC20 {
      * verify the sender has enough tokens.
      * (since the paymaster is also the token, there is no notion of "approval")
      */
-    function _validatePaymasterUserOp(UserOperation calldata userOp, bytes32, /*userOpHash*/ uint256 requiredPreFund)
+    function _validatePaymasterUserOp(
+        UserOperation calldata userOp,
+        bytes32,
+        /*userOpHash*/
+        uint256 requiredPreFund
+    )
         internal
         view
         override

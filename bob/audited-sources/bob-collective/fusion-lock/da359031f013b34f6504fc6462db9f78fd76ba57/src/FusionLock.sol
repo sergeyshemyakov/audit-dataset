@@ -3,7 +3,6 @@ pragma solidity 0.8.24;
 
 import "@openzeppelin/contracts/access/Ownable.sol";
 import "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
-
 import {Address} from "@openzeppelin/contracts/utils/Address.sol";
 import "@openzeppelin/contracts/utils/Pausable.sol";
 
@@ -193,9 +192,8 @@ contract FusionLock is Ownable, Pausable {
             // Approve tokens for transfer to the bridge.
             IERC20(token).approve(bridgeAddress, transferAmount);
             // Bridge ERC20 tokens to Layer 2.
-            BridgeInterface(bridgeAddress).depositERC20To(
-                token, tokenInfo.l2TokenAddress, receiver, transferAmount, minGasLimit, hex""
-            );
+            BridgeInterface(bridgeAddress)
+                .depositERC20To(token, tokenInfo.l2TokenAddress, receiver, transferAmount, minGasLimit, hex"");
         }
         emit WithdrawToL2(msg.sender, receiver, token, tokenInfo.l2TokenAddress, transferAmount);
     }
@@ -242,10 +240,7 @@ contract FusionLock is Ownable, Pausable {
      *                                that cannot use the L1StandardBridge contract. Note that the
      *                                override is expected to implement the same BridgeInterface.
      */
-    function allow(address l1TokenAddress, address l2TokenAddress, address l1BridgeAddressOverride)
-        external
-        onlyOwner
-    {
+    function allow(address l1TokenAddress, address l2TokenAddress, address l1BridgeAddressOverride) external onlyOwner {
         require(!isWithdrawalTimeStarted(), "Withdrawal has started, token allowance cannot be modified");
         _allow(l1TokenAddress, l2TokenAddress, l1BridgeAddressOverride);
     }

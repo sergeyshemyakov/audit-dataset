@@ -1,12 +1,12 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "unichain",
   "reports": [
     {
       "id": "cantina-unichain-contracts-2024-10",
       "report_file": "Cantina - Unichain contracts Security Review 2024-10-16.md",
       "title": "Unichain contracts Security Review (October 2024)",
-      "description": "Cantina Managed review of the Unichain fee-splitting and staking contracts (FeeSplitter, NetFeeSplitter, L1Splitter, L2StakeManager, RewardDistributor) in the unichain-contracts repository. Initial review conducted October 3-7, 2024 with fix verification of the reported issues.",
+      "description": "Cantina Managed review of the Unichain fee-splitting contracts at the recorded repository revision, with verification of reported fixes. Coverage records the files identified in the report.",
       "isRelevant": true,
       "auditor": "Cantina",
       "report_date": "2024-10-16",
@@ -20,8 +20,8 @@
         {
           "repository": "Uniswap/unichain-contracts",
           "paths": {
-            "src": {
-              "path_kind": "directory_recursive",
+            "src/FeeSplitter/NetFeeSplitter.sol": {
+              "path_kind": "file",
               "kind": "evm",
               "versions": [
                 {
@@ -48,18 +48,33 @@
                 {
                   "revision": {
                     "kind": "commit",
-                    "commit": "9aec08780500f4cd5c233c76dccbb3f1be7fb9b5",
-                    "timestamp": "2024-10-07T23:28:28Z",
-                    "url": "https://github.com/Uniswap/unichain-contracts/commit/9aec08780500f4cd5c233c76dccbb3f1be7fb9b5"
+                    "commit": "d9dffca7ec2e8fe0591950331ff4715153770d99",
+                    "timestamp": "2024-10-07T23:31:15Z",
+                    "url": "https://github.com/Uniswap/unichain-contracts/commit/d9dffca7ec2e8fe0591950331ff4715153770d99"
                   },
                   "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/FeeSplitter/FeeSplitter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b7d5bbb0ea0ea2a90d21ce3368b773b8015d1607",
+                    "timestamp": "2024-10-03T00:45:18Z",
+                    "url": "https://github.com/Uniswap/unichain-contracts/commit/b7d5bbb0ea0ea2a90d21ce3368b773b8015d1607"
+                  },
+                  "status": "audited_with_no_major_findings"
                 },
                 {
                   "revision": {
                     "kind": "commit",
-                    "commit": "d9dffca7ec2e8fe0591950331ff4715153770d99",
-                    "timestamp": "2024-10-07T23:31:15Z",
-                    "url": "https://github.com/Uniswap/unichain-contracts/commit/d9dffca7ec2e8fe0591950331ff4715153770d99"
+                    "commit": "9aec08780500f4cd5c233c76dccbb3f1be7fb9b5",
+                    "timestamp": "2024-10-07T23:28:28Z",
+                    "url": "https://github.com/Uniswap/unichain-contracts/commit/9aec08780500f4cd5c233c76dccbb3f1be7fb9b5"
                   },
                   "status": "partially_audited_without_major_findings"
                 },
@@ -73,16 +88,32 @@
                   "status": "partially_audited_without_major_findings"
                 }
               ]
+            },
+            "src/FeeSplitter/L1Splitter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b7d5bbb0ea0ea2a90d21ce3368b773b8015d1607",
+                    "timestamp": "2024-10-03T00:45:18Z",
+                    "url": "https://github.com/Uniswap/unichain-contracts/commit/b7d5bbb0ea0ea2a90d21ce3368b773b8015d1607"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "cantina-unichain-contracts-2024-11",
       "report_file": "Cantina - Unichain contracts Security Review 2024-11-05.md",
       "title": "Unichain contracts Security Review (November 2024)",
-      "description": "Follow-up Cantina Managed review of the Unichain fee-splitting and staking contracts at a later revision of the unichain-contracts repository, conducted October 31 to November 2, 2024. Re-examines the code after the changes that followed the October 2024 review, with fix verification.",
+      "description": "Cantina Managed review of the Unichain fee-splitting contracts at the recorded repository revision, with verification of reported fixes. Coverage records the files identified in the report.",
       "isRelevant": true,
       "auditor": "Cantina",
       "report_date": "2024-11-05",
@@ -96,8 +127,23 @@
         {
           "repository": "Uniswap/unichain-contracts",
           "paths": {
-            "src": {
-              "path_kind": "directory_recursive",
+            "src/FeeSplitter/L1Splitter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "935f521c0710d5e6055bb046355cd99fab301f26",
+                    "timestamp": "2024-10-29T23:13:27Z",
+                    "url": "https://github.com/Uniswap/unichain-contracts/commit/935f521c0710d5e6055bb046355cd99fab301f26"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/FeeSplitter/NetFeeSplitter.sol": {
+              "path_kind": "file",
               "kind": "evm",
               "versions": [
                 {
@@ -128,10 +174,35 @@
                   "status": "partially_audited_without_major_findings"
                 }
               ]
+            },
+            "src/interfaces/FeeSplitter/INetFeeSplitter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "935f521c0710d5e6055bb046355cd99fab301f26",
+                    "timestamp": "2024-10-29T23:13:27Z",
+                    "url": "https://github.com/Uniswap/unichain-contracts/commit/935f521c0710d5e6055bb046355cd99fab301f26"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d7db41e68e73bc7e58bfff9cae6f4e8f695030da",
+                    "timestamp": "2024-11-01T13:28:26Z",
+                    "url": "https://github.com/Uniswap/unichain-contracts/commit/d7db41e68e73bc7e58bfff9cae6f4e8f695030da"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-flashtestations-2025-08",
@@ -180,7 +251,7 @@
                     "timestamp": "2025-08-15T20:59:35Z",
                     "url": "https://github.com/flashbots/flashtestations/commit/0140167c80d8a93ac025e25e59e9e3518c82e939"
                   },
-                  "status": "audited_with_no_major_findings"
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -303,7 +374,7 @@
                     "timestamp": "2025-08-15T20:59:35Z",
                     "url": "https://github.com/flashbots/flashtestations/commit/0140167c80d8a93ac025e25e59e9e3518c82e939"
                   },
-                  "status": "audited_with_no_major_findings"
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -453,7 +524,7 @@
                     "timestamp": "2025-08-15T20:59:35Z",
                     "url": "https://github.com/flashbots/flashtestations/commit/0140167c80d8a93ac025e25e59e9e3518c82e939"
                   },
-                  "status": "audited_with_no_major_findings"
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -495,7 +566,7 @@
                     "timestamp": "2025-08-15T20:59:35Z",
                     "url": "https://github.com/flashbots/flashtestations/commit/0140167c80d8a93ac025e25e59e9e3518c82e939"
                   },
-                  "status": "audited_with_no_major_findings"
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -528,7 +599,7 @@
                     "timestamp": "2025-08-15T20:59:35Z",
                     "url": "https://github.com/flashbots/flashtestations/commit/0140167c80d8a93ac025e25e59e9e3518c82e939"
                   },
-                  "status": "audited_with_no_major_findings"
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -588,7 +659,7 @@
             },
             "script/BlockBuilderPolicy.s.sol": {
               "path_kind": "file",
-              "kind": "evm",
+              "kind": "other",
               "versions": [
                 {
                   "revision": {
@@ -606,13 +677,13 @@
                     "timestamp": "2025-08-15T20:59:35Z",
                     "url": "https://github.com/flashbots/flashtestations/commit/0140167c80d8a93ac025e25e59e9e3518c82e939"
                   },
-                  "status": "audited_with_no_major_findings"
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             },
             "script/FlashtestationRegistry.s.sol": {
               "path_kind": "file",
-              "kind": "evm",
+              "kind": "other",
               "versions": [
                 {
                   "revision": {
@@ -630,13 +701,13 @@
                     "timestamp": "2025-08-15T20:59:35Z",
                     "url": "https://github.com/flashbots/flashtestations/commit/0140167c80d8a93ac025e25e59e9e3518c82e939"
                   },
-                  "status": "audited_with_no_major_findings"
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             },
             "script/Interactions.s.sol": {
               "path_kind": "file",
-              "kind": "evm",
+              "kind": "other",
               "versions": [
                 {
                   "revision": {
@@ -654,7 +725,7 @@
                     "timestamp": "2025-08-15T20:59:35Z",
                     "url": "https://github.com/flashbots/flashtestations/commit/0140167c80d8a93ac025e25e59e9e3518c82e939"
                   },
-                  "status": "audited_with_no_major_findings"
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -669,7 +740,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "nethermind-rollup-boost-2025-06",

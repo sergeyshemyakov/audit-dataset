@@ -9,11 +9,9 @@ import {IL2Staking} from "../staking/IL2Staking.sol";
 import {IMorphToken} from "./IMorphToken.sol";
 
 contract MorphToken is IMorphToken, OwnableUpgradeable {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice daily inflation ratio precision
     uint256 private constant PRECISION = 1e16;
@@ -27,11 +25,9 @@ contract MorphToken is IMorphToken, OwnableUpgradeable {
     /// @notice record contract address
     address public immutable RECORD_CONTRACT;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice name
     string private _name;
@@ -57,11 +53,9 @@ contract MorphToken is IMorphToken, OwnableUpgradeable {
     /// @notice inflation minted epochs count
     uint256 private _inflationMintedEpochs;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /// @notice Ensures that the caller message from record contract.
     modifier onlyRecordContract() {
@@ -69,11 +63,9 @@ contract MorphToken is IMorphToken, OwnableUpgradeable {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice constructor
     constructor() {
@@ -82,11 +74,9 @@ contract MorphToken is IMorphToken, OwnableUpgradeable {
         RECORD_CONTRACT = Predeploys.RECORD;
     }
 
-    /**
-     *
+    /**************
      * Initialize *
-     *
-     */
+     **************/
 
     /// @dev See {IMorphToken-initialize}.
     function initialize(
@@ -105,11 +95,9 @@ contract MorphToken is IMorphToken, OwnableUpgradeable {
         emit UpdateEpochInflationRate(dailyInflationRate_, 0);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @dev See {IMorphToken-setRate}.
     function updateRate(uint256 newRate, uint256 effectiveEpochIndex) public onlyOwner {
@@ -163,11 +151,9 @@ contract MorphToken is IMorphToken, OwnableUpgradeable {
         _burn(_msgSender(), amount);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @dev See {IMorphToken-approve}.
     ///
@@ -240,11 +226,9 @@ contract MorphToken is IMorphToken, OwnableUpgradeable {
         return true;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @dev Returns the name of the token.
     function name() public view returns (string memory) {
@@ -318,11 +302,9 @@ contract MorphToken is IMorphToken, OwnableUpgradeable {
         return _allowances[owner][spender];
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Moves `amount` of tokens from `from` to `to`.
     ///

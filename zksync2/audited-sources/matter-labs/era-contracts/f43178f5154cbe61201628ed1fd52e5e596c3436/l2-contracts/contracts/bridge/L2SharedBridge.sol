@@ -6,9 +6,7 @@ import {UpgradeableBeacon} from "@openzeppelin/contracts/proxy/beacon/Upgradeabl
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
 
 import {IL1SharedBridge} from "./interfaces/IL1SharedBridge.sol";
-
 import {IL2AssetHandler} from "./interfaces/IL2AssetHandler.sol";
-
 import {IL2NativeTokenVault} from "./interfaces/IL2NativeTokenVault.sol";
 import {IL2SharedBridge} from "./interfaces/IL2SharedBridge.sol";
 import {IL2StandardToken} from "./interfaces/IL2StandardToken.sol";
@@ -122,13 +120,10 @@ contract L2SharedBridge is IL2SharedBridge, ILegacyL2SharedBridge, Initializable
     /// @param _assetData The data that is passed to the asset handler contract
     function withdraw(bytes32 _assetId, bytes memory _assetData) public override {
         address assetHandler = assetHandlerAddress[_assetId];
-        bytes memory _bridgeMintData = IL2AssetHandler(assetHandler).bridgeBurn({
-            _chainId: L1_CHAIN_ID,
-            _mintValue: 0,
-            _assetId: _assetId,
-            _prevMsgSender: msg.sender,
-            _data: _assetData
-        });
+        bytes memory _bridgeMintData = IL2AssetHandler(assetHandler)
+            .bridgeBurn({
+                _chainId: L1_CHAIN_ID, _mintValue: 0, _assetId: _assetId, _prevMsgSender: msg.sender, _data: _assetData
+            });
 
         bytes memory message = _getL1WithdrawMessage(_assetId, _bridgeMintData);
         L2ContractHelper.sendMessageToL1(message);

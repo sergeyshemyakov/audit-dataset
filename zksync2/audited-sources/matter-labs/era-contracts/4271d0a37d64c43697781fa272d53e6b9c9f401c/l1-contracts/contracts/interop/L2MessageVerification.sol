@@ -3,7 +3,6 @@
 pragma solidity ^0.8.24;
 
 import {MessageVerification} from "../common/MessageVerification.sol";
-
 import {L2_INTEROP_ROOT_STORAGE} from "../common/l2-helpers/L2ContractInterfaces.sol";
 import {MessageHashing, ProofData} from "../common/libraries/MessageHashing.sol";
 import {DepthMoreThanOneForRecursiveMerkleProof} from "../core/bridgehub/L1BridgehubErrors.sol";

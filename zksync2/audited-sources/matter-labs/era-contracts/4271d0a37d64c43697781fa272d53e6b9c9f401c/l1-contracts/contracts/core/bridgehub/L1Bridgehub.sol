@@ -8,11 +8,8 @@ import {EnumerableMap} from "@openzeppelin/contracts-v4/utils/structs/Enumerable
 import {IAssetRouterBase} from "../../bridge/asset-router/IAssetRouterBase.sol";
 import {IAssetRouterShared} from "../../bridge/asset-router/IAssetRouterShared.sol";
 import {IL1AssetRouter} from "../../bridge/asset-router/IL1AssetRouter.sol";
-
 import {IL1CrossChainSender} from "../../bridge/interfaces/IL1CrossChainSender.sol";
-import {
-    BRIDGEHUB_MIN_SECOND_BRIDGE_ADDRESS, ETH_TOKEN_ADDRESS, TWO_BRIDGES_MAGIC_VALUE
-} from "../../common/Config.sol";
+import {BRIDGEHUB_MIN_SECOND_BRIDGE_ADDRESS, ETH_TOKEN_ADDRESS, TWO_BRIDGES_MAGIC_VALUE} from "../../common/Config.sol";
 import {SettlementLayersMustSettleOnL1} from "../../common/L1ContractErrors.sol";
 import {
     ChainIdAlreadyExists,
@@ -34,7 +31,6 @@ import {
     L2TransactionRequestTwoBridgesOuter
 } from "./IBridgehubBase.sol";
 import {IL1Bridgehub} from "./IL1Bridgehub.sol";
-
 import {SecondBridgeAddressTooLow} from "./L1BridgehubErrors.sol";
 
 /// @author Matter Labs
@@ -129,13 +125,14 @@ contract L1Bridgehub is BridgehubBase, IL1Bridgehub {
         baseTokenAssetId[_chainId] = _baseTokenAssetId;
         settlementLayer[_chainId] = block.chainid;
 
-        address chainAddress = IChainTypeManager(_chainTypeManager).createNewChain({
-            _chainId: _chainId,
-            _baseTokenAssetId: _baseTokenAssetId,
-            _admin: _admin,
-            _initData: _initData,
-            _factoryDeps: _factoryDeps
-        });
+        address chainAddress = IChainTypeManager(_chainTypeManager)
+            .createNewChain({
+                _chainId: _chainId,
+                _baseTokenAssetId: _baseTokenAssetId,
+                _admin: _admin,
+                _initData: _initData,
+                _factoryDeps: _factoryDeps
+            });
         // It is an additional protection against a malicious chain type manager
         if (chainAddress == address(0)) {
             revert ZeroAddress();
@@ -244,7 +241,7 @@ contract L1Bridgehub is BridgehubBase, IL1Bridgehub {
 
         // slither-disable-next-line arbitrary-send-eth
         L2TransactionRequestTwoBridgesInner memory outputRequest = IL1CrossChainSender(_request.secondBridgeAddress)
-            .bridgehubDeposit{value: _request.secondBridgeValue}(
+        .bridgehubDeposit{value: _request.secondBridgeValue}(
             _request.chainId, msg.sender, _request.l2Value, _request.secondBridgeCalldata
         );
 
@@ -268,9 +265,8 @@ contract L1Bridgehub is BridgehubBase, IL1Bridgehub {
             })
         );
 
-        IL1AssetRouter(_request.secondBridgeAddress).bridgehubConfirmL2Transaction(
-            _request.chainId, outputRequest.txDataHash, canonicalTxHash
-        );
+        IL1AssetRouter(_request.secondBridgeAddress)
+            .bridgehubConfirmL2Transaction(_request.chainId, outputRequest.txDataHash, canonicalTxHash);
     }
 
     /// @notice Sets contract addresses

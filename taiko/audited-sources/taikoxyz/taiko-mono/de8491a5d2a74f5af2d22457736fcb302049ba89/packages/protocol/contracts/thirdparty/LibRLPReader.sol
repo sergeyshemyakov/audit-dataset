@@ -353,7 +353,9 @@ library LibRLPReader {
 
             dst := add(result, 32)
 
-            for { let i := 0 } lt(i, _length) { i := add(i, 32) } { mstore(add(dst, i), mload(add(src, i))) }
+            for { let i := 0 } lt(i, _length) { i := add(i, 32) } {
+                mstore(add(dst, i), mload(add(src, i)))
+            }
         }
 
         // Pick out the remaining bytes.

@@ -50,9 +50,7 @@ library LibVerifying {
     /// @param _state The state to initialize.
     /// @param _config The configuration for the Taiko protocol.
     /// @param _genesisBlockHash The block hash of the genesis block.
-    function init(TaikoData.State storage _state, TaikoData.Config memory _config, bytes32 _genesisBlockHash)
-        internal
-    {
+    function init(TaikoData.State storage _state, TaikoData.Config memory _config, bytes32 _genesisBlockHash) internal {
         if (!_isConfigValid(_config)) {
             revert L1_INVALID_CONFIG();
         }
@@ -163,11 +161,9 @@ library LibVerifying {
                         tierProvider = _resolver.resolve("tier_provider", false);
                     }
 
-                    if (
-                        !LibUtils.isPostDeadline(
+                    if (!LibUtils.isPostDeadline(
                             ts.timestamp, b.lastUnpausedAt, ITierProvider(tierProvider).getTier(ts.tier).cooldownWindow
-                        )
-                    ) {
+                        )) {
                         // If cooldownWindow is 0, the block can theoretically
                         // be proved and verified within the same L1 block.
                         break;
@@ -200,7 +196,7 @@ library LibVerifying {
                 if (blk.livenessBond != 0) {
                     // livenessBond could have been returned in proving by guardian
                     bondToReturn += ts.prover != blk.assignedProver
-                        ? blk.livenessBond >> 1 // half is burnt
+                        ? blk.livenessBond >> 1  // half is burnt
                         : blk.livenessBond;
                 }
 
@@ -255,7 +251,11 @@ library LibVerifying {
         ISignalService signalService = ISignalService(_resolver.resolve("signal_service", false));
 
         (uint64 lastSyncedBlock,) =
-            signalService.getSyncedChainData(_config.chainId, LibSignals.STATE_ROOT, 0 /* latest block Id*/ );
+            signalService.getSyncedChainData(
+                _config.chainId,
+                LibSignals.STATE_ROOT,
+                0 /* latest block Id*/
+            );
 
         if (_lastVerifiedBlockId > lastSyncedBlock + _config.blockSyncThreshold) {
             _state.slotA.lastSyncedBlockId = _lastVerifiedBlockId;

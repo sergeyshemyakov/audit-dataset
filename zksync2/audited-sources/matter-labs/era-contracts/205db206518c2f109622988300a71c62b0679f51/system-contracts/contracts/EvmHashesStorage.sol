@@ -2,9 +2,9 @@
 
 pragma solidity 0.8.24;
 
-import {IEvmHashesStorage} from "./interfaces/IEvmHashesStorage.sol";
-import {SystemContractBase} from "./abstract/SystemContractBase.sol";
 import {DEPLOYER_SYSTEM_CONTRACT} from "./Constants.sol";
+import {SystemContractBase} from "./abstract/SystemContractBase.sol";
+import {IEvmHashesStorage} from "./interfaces/IEvmHashesStorage.sol";
 
 /**
  * @author Matter Labs
@@ -16,10 +16,11 @@ contract EvmHashesStorage is IEvmHashesStorage, SystemContractBase {
     /// @dev No checks are made for the correctness of the data, this is the responsibility of the caller
     /// @param versionedBytecodeHash The versioned bytecode hash
     /// @param evmBytecodeHash The keccak of bytecode
-    function storeEvmCodeHash(
-        bytes32 versionedBytecodeHash,
-        bytes32 evmBytecodeHash
-    ) external override onlyCallFrom(address(DEPLOYER_SYSTEM_CONTRACT)) {
+    function storeEvmCodeHash(bytes32 versionedBytecodeHash, bytes32 evmBytecodeHash)
+        external
+        override
+        onlyCallFrom(address(DEPLOYER_SYSTEM_CONTRACT))
+    {
         assembly {
             sstore(versionedBytecodeHash, evmBytecodeHash)
         }

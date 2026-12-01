@@ -15,7 +15,6 @@ import {
     PACKED_NUMBER_OF_L2_TRANSACTIONS_LOG_SPLIT_BITS,
     TESTNET_COMMIT_TIMESTAMP_NOT_OLDER
 } from "../../../common/Config.sol";
-
 import {
     BatchNumberMismatch,
     BatchTimestampGreaterThanLastL2BlockTimestamp,
@@ -57,7 +56,10 @@ import {UnsafeBytes} from "../../../common/libraries/UnsafeBytes.sol";
 import {IChainTypeManager} from "../../IChainTypeManager.sol";
 import {MismatchL2DACommitmentScheme, SettlementLayerChainIdMismatch} from "../../L1StateTransitionErrors.sol";
 import {
-    CommitBatchInfo, CommitBatchInfoZKsyncOS, ICommitter, PrecommitInfo
+    CommitBatchInfo,
+    CommitBatchInfoZKsyncOS,
+    ICommitter,
+    PrecommitInfo
 } from "../../chain-interfaces/ICommitter.sol";
 import {
     IExecutor,
@@ -69,7 +71,6 @@ import {
     SystemLogKey,
     TOTAL_BLOBS_IN_COMMITMENT
 } from "../../chain-interfaces/IExecutor.sol";
-
 import {IL1DAValidator, L1DAValidatorOutput} from "../../chain-interfaces/IL1DAValidator.sol";
 import {BatchDecoder} from "../../libraries/BatchDecoder.sol";
 import {StoredBatchHashing} from "../StoredBatchHashing.sol";
@@ -119,7 +120,13 @@ contract CommitterFacet is ZKChainBase, ICommitter {
         address, // addr
         uint256 _batchNumber,
         bytes calldata _precommitData
-    ) external nonReentrant onlyValidator notPriorityMode onlySettlementLayer {
+    )
+        external
+        nonReentrant
+        onlyValidator
+        notPriorityMode
+        onlySettlementLayer
+    {
         // Block precommitments for ZKsync OS as they are not supported
         require(!s.zksyncOS, ZKsyncOSPrecommitsNotSupported());
         uint256 expectedBatchNumber = s.totalBatchesCommitted + 1;
@@ -318,13 +325,14 @@ contract CommitterFacet is ZKChainBase, ICommitter {
         // Get the chained hash of priority transaction hashes.
         LogProcessingOutput memory logOutput = _processL2Logs(_newBatch, _expectedSystemContractUpgradeTxHash);
 
-        L1DAValidatorOutput memory daOutput = IL1DAValidator(s.l1DAValidator).checkDA({
-            _chainId: s.chainId,
-            _batchNumber: uint256(_newBatch.batchNumber),
-            _l2DAValidatorOutputHash: logOutput.l2DAValidatorOutputHash,
-            _operatorDAInput: _newBatch.operatorDAInput,
-            _maxBlobsSupported: TOTAL_BLOBS_IN_COMMITMENT
-        });
+        L1DAValidatorOutput memory daOutput = IL1DAValidator(s.l1DAValidator)
+            .checkDA({
+                _chainId: s.chainId,
+                _batchNumber: uint256(_newBatch.batchNumber),
+                _l2DAValidatorOutputHash: logOutput.l2DAValidatorOutputHash,
+                _operatorDAInput: _newBatch.operatorDAInput,
+                _maxBlobsSupported: TOTAL_BLOBS_IN_COMMITMENT
+            });
 
         if (_previousBatch.batchHash != logOutput.previousBatchHash) {
             revert HashMismatch(logOutput.previousBatchHash, _previousBatch.batchHash);
@@ -400,23 +408,22 @@ contract CommitterFacet is ZKChainBase, ICommitter {
             // we can just ignore l1 da validator output with ZKsync OS:
             // - used state diffs hash correctness verified within state transition program
             // - blob commitments/linear hashes verification not supported, we use different way and custom DA validator for blobs with ZKsync OS
-            L1DAValidatorOutput memory daOutput = IL1DAValidator(s.l1DAValidator).checkDA({
-                _chainId: s.chainId,
-                _batchNumber: uint256(_newBatch.batchNumber),
-                _l2DAValidatorOutputHash: _newBatch.daCommitment,
-                _operatorDAInput: _newBatch.operatorDAInput,
-                _maxBlobsSupported: TOTAL_BLOBS_IN_COMMITMENT
-            });
+            L1DAValidatorOutput memory daOutput = IL1DAValidator(s.l1DAValidator)
+                .checkDA({
+                    _chainId: s.chainId,
+                    _batchNumber: uint256(_newBatch.batchNumber),
+                    _l2DAValidatorOutputHash: _newBatch.daCommitment,
+                    _operatorDAInput: _newBatch.operatorDAInput,
+                    _maxBlobsSupported: TOTAL_BLOBS_IN_COMMITMENT
+                });
 
             // Theoretically, we can just ignore it, all the DA validators, except `RollupL1DAValidator`, always return a 0 array,
             // and `RollupL1DAValidator` will fail if we try to submit blobs with ZKsync OS, so it also returns zeroes here.
             // However, we are double-checking that the L1 DA validator doesn't rely on "EraVM like" blobs verification, just in case.
             if (
                 daOutput.blobsLinearHashes.length != daOutput.blobsOpeningCommitments.length
-                    || (
-                        daOutput.blobsLinearHashes.length != 0
-                            && daOutput.blobsLinearHashes.length != TOTAL_BLOBS_IN_COMMITMENT
-                    )
+                    || (daOutput.blobsLinearHashes.length != 0
+                        && daOutput.blobsLinearHashes.length != TOTAL_BLOBS_IN_COMMITMENT)
             ) {
                 revert InvalidNumberOfBlobs(
                     TOTAL_BLOBS_IN_COMMITMENT,
@@ -518,9 +525,7 @@ contract CommitterFacet is ZKChainBase, ICommitter {
     /// @param _batchNumber The batch number whose precommitment is being verified.
     /// @param _expectedL2TxsStatusRollingHash The expected rolling hash of L2 transaction statuses for the batch.
     /// @dev Note, that precommitments are only supported for Era VM.
-    function _verifyAndResetBatchPrecommitment(uint256 _batchNumber, bytes32 _expectedL2TxsStatusRollingHash)
-        internal
-    {
+    function _verifyAndResetBatchPrecommitment(uint256 _batchNumber, bytes32 _expectedL2TxsStatusRollingHash) internal {
         bytes32 storedPrecommitment = s.precommitmentForTheLatestBatch;
         // The default value for the `storedPrecommitment` is expected to be `DEFAULT_PRECOMMITMENT_FOR_THE_LAST_BATCH`.
         // However, in case we did accidentally put 0 there, we want to handle this case as well.
@@ -707,7 +712,9 @@ contract CommitterFacet is ZKChainBase, ICommitter {
                 let ptr := add(_packedTxPrecommitments, 32)
                 let ptrTo := add(ptr, length)
 
-                for {} lt(ptr, ptrTo) { ptr := add(ptr, precommitmentLength) } {
+                for {} lt(ptr, ptrTo) {
+                    ptr := add(ptr, precommitmentLength)
+                } {
                     let txPrecommitment := keccak256(ptr, precommitmentLength)
 
                     // Storing the precommitment for the transaction and recalculating the rolling hash
@@ -765,9 +772,9 @@ contract CommitterFacet is ZKChainBase, ICommitter {
 
         bytes32 l2ToL1LogsHash = keccak256(_batch.systemLogs);
 
-        return abi
-            // solhint-disable-next-line func-named-parameters
-            .encodePacked(
+        return
+        // solhint-disable-next-line func-named-parameters
+        abi.encodePacked(
             l2ToL1LogsHash,
             _stateDiffHash,
             _batch.bootloaderHeapInitialContentsHash,

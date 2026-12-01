@@ -6,19 +6,17 @@ import "./UserOperationLib.sol";
 
 using UserOperationLib for bytes;
 
- /*
-  * For simulation purposes, validateUserOp (and validatePaymasterUserOp)
-  * must return this value in case of signature failure, instead of revert.
-  */
+/*
+ * For simulation purposes, validateUserOp (and validatePaymasterUserOp)
+ * must return this value in case of signature failure, instead of revert.
+ */
 uint256 constant SIG_VALIDATION_FAILED = 1;
-
 
 /*
  * For simulation purposes, validateUserOp (and validatePaymasterUserOp)
  * return this value on success.
  */
 uint256 constant SIG_VALIDATION_SUCCESS = 0;
-
 
 /**
  * Returned data from validateUserOp.
@@ -43,9 +41,7 @@ struct ValidationData {
  * @param validationData - The packed validation data.
  * @return data - The unpacked in-memory validation data.
  */
-function _parseValidationData(
-    uint256 validationData
-) pure returns (ValidationData memory data) {
+function _parseValidationData(uint256 validationData) pure returns (ValidationData memory data) {
     address aggregator = address(uint160(validationData));
     uint48 validUntil = uint48(validationData >> 160);
     if (validUntil == 0) {
@@ -60,13 +56,8 @@ function _parseValidationData(
  * @param data - The ValidationData to pack.
  * @return the packed validation data.
  */
-function _packValidationData(
-    ValidationData memory data
-) pure returns (uint256) {
-    return
-        uint160(data.aggregator) |
-        (uint256(data.validUntil) << 160) |
-        (uint256(data.validAfter) << (160 + 48));
+function _packValidationData(ValidationData memory data) pure returns (uint256) {
+    return uint160(data.aggregator) | (uint256(data.validUntil) << 160) | (uint256(data.validAfter) << (160 + 48));
 }
 
 /**
@@ -76,15 +67,9 @@ function _packValidationData(
  * @param validAfter - First timestamp this UserOperation is valid.
  * @return the packed validation data.
  */
-function _packValidationData(
-    bool sigFailed,
-    uint48 validUntil,
-    uint48 validAfter
-) pure returns (uint256) {
-    return
-        (sigFailed ?  SIG_VALIDATION_FAILED : SIG_VALIDATION_SUCCESS) |
-        (uint256(validUntil) << 160) |
-        (uint256(validAfter) << (160 + 48));
+function _packValidationData(bool sigFailed, uint48 validUntil, uint48 validAfter) pure returns (uint256) {
+    return (sigFailed ? SIG_VALIDATION_FAILED : SIG_VALIDATION_SUCCESS) | (uint256(validUntil) << 160)
+        | (uint256(validAfter) << (160 + 48));
 }
 
 /**
@@ -142,12 +127,15 @@ function paymasterDataKeccak(bytes calldata data) pure returns (bytes32 ret) {
     if (pmSignatureLength > 0) {
         unchecked {
             //keccak everything up to the paymasterSignature, but still append the sig magic.
-            return calldataKeccakWithSuffix(data, data.length - (pmSignatureLength + UserOperationLib.PAYMASTER_SUFFIX_LEN), UserOperationLib.PAYMASTER_SIG_MAGIC);
+            return calldataKeccakWithSuffix(
+                data,
+                data.length - (pmSignatureLength + UserOperationLib.PAYMASTER_SUFFIX_LEN),
+                UserOperationLib.PAYMASTER_SIG_MAGIC
+            );
         }
     }
     return calldataKeccak(data);
 }
-
 
 /**
  * The minimum of two numbers.
@@ -155,9 +143,9 @@ function paymasterDataKeccak(bytes calldata data) pure returns (bytes32 ret) {
  * @param b - Second number.
  * @return - the minimum value.
  */
-    function min(uint256 a, uint256 b) pure returns (uint256) {
-        return a < b ? a : b;
-    }
+function min(uint256 a, uint256 b) pure returns (uint256) {
+    return a < b ? a : b;
+}
 
 /**
  * standard solidity memory allocation finalization.
@@ -165,18 +153,17 @@ function paymasterDataKeccak(bytes calldata data) pure returns (bytes32 ret) {
  * @param memPointer - The current memory pointer
  * @param allocationSize - Bytes allocated from memPointer.
  */
-    function finalizeAllocation(uint256 memPointer, uint256 allocationSize) pure {
+function finalizeAllocation(uint256 memPointer, uint256 allocationSize) pure {
+    assembly ("memory-safe") {
+        finalize_allocation(memPointer, allocationSize)
 
-        assembly ("memory-safe"){
-            finalize_allocation(memPointer, allocationSize)
+        function finalize_allocation(memPtr, size) {
+            let newFreePtr := add(memPtr, round_up_to_mul_of_32(size))
+            mstore(64, newFreePtr)
+        }
 
-            function finalize_allocation(memPtr, size) {
-                let newFreePtr := add(memPtr, round_up_to_mul_of_32(size))
-                mstore(64, newFreePtr)
-            }
-
-            function round_up_to_mul_of_32(value) -> result {
-                result := and(add(value, 31), not(31))
-            }
+        function round_up_to_mul_of_32(value) -> result {
+            result := and(add(value, 31), not(31))
         }
     }
+}

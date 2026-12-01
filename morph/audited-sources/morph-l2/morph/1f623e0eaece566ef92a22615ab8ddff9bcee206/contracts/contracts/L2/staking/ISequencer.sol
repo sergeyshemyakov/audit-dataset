@@ -4,20 +4,16 @@ pragma solidity =0.8.24;
 import "../../libraries/common/Types.sol";
 
 interface ISequencer {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice event of sequencer update
     event SequencerSetUpdated(address[] sequencerSet, uint256 blockHeight);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice get current sequencer set
     function getCurrentSequencerSet() external view returns (address[] memory);
@@ -52,11 +48,9 @@ interface ISequencer {
     /// @notice get the encoded sequencer set bytes
     function getSequencerSetBytes() external view returns (bytes memory);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice update sequencer set
     function updateSequencerSet(address[] calldata newSequencerSet) external;

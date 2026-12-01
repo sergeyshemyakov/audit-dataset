@@ -2,7 +2,6 @@
 pragma solidity 0.8.29;
 
 // Other functionality.
-
 import {ERC20PermitUser} from "./etc/ERC20PermitUser.sol";
 import {IVersioned} from "./etc/IVersioned.sol";
 import {AccessControlUpgradeable} from "@openzeppelin-contracts-upgradeable/access/AccessControlUpgradeable.sol";
@@ -16,7 +15,6 @@ import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 
 // External contracts.
 import {CustomToken} from "./CustomToken.sol";
-
 import {MigrationManager} from "./MigrationManager.sol";
 import {ILxLyBridge} from "./etc/ILxLyBridge.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -381,9 +379,10 @@ abstract contract NativeConverter is
             _sendUnderlyingToken(receiver, assets);
         } else {
             // Bridge to the receiver.
-            $.lxlyBridge.bridgeAsset(
-                destinationNetworkId, receiver, assets, address($.underlyingToken), forceUpdateGlobalExitRoot, ""
-            );
+            $.lxlyBridge
+                .bridgeAsset(
+                    destinationNetworkId, receiver, assets, address($.underlyingToken), forceUpdateGlobalExitRoot, ""
+                );
         }
     }
 
@@ -445,12 +444,13 @@ abstract contract NativeConverter is
         $.lxlyBridge.bridgeAsset($.layerXLxlyId, $.migrationManager, assets, address($.underlyingToken), true, "");
 
         // Bridge a message to Migration Manager on Layer X to complete the migration.
-        $.lxlyBridge.bridgeMessage(
-            $.layerXLxlyId,
-            $.migrationManager,
-            true,
-            abi.encode(MigrationManager.CrossNetworkInstruction.COMPLETE_MIGRATION, abi.encode(shares, assets))
-        );
+        $.lxlyBridge
+            .bridgeMessage(
+                $.layerXLxlyId,
+                $.migrationManager,
+                true,
+                abi.encode(MigrationManager.CrossNetworkInstruction.COMPLETE_MIGRATION, abi.encode(shares, assets))
+            );
 
         // Emit the event.
         emit MigrationStarted(shares, assets);

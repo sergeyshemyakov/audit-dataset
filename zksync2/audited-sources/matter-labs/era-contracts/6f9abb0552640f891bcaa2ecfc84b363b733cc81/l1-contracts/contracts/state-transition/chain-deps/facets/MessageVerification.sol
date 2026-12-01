@@ -3,7 +3,6 @@
 pragma solidity ^0.8.24;
 
 import {L2_L1_LOGS_TREE_DEFAULT_LEAF_HASH} from "../../../common/Config.sol";
-
 import {HashedLogIsDefault} from "../../../common/L1ContractErrors.sol";
 import {L2Log, L2Message} from "../../../common/Messaging.sol";
 import {L2_TO_L1_MESSENGER_SYSTEM_CONTRACT_ADDR} from "../../../common/l2-helpers/L2ContractAddresses.sol";
@@ -111,11 +110,7 @@ abstract contract MessageVerification is IMessageVerification {
         bytes32[] calldata _proof
     ) public view virtual returns (bool) {
         return _proveL2LogInclusion({
-            _chainId: _chainId,
-            _blockOrBatchNumber: _blockOrBatchNumber,
-            _index: _index,
-            _log: _log,
-            _proof: _proof
+            _chainId: _chainId, _blockOrBatchNumber: _blockOrBatchNumber, _index: _index, _log: _log, _proof: _proof
         });
     }
 }

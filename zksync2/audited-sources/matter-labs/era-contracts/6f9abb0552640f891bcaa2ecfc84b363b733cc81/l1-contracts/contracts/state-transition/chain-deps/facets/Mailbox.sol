@@ -149,11 +149,7 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification {
             revert InvalidChainId();
         }
         return super.proveL2LogInclusionShared({
-            _chainId: _chainId,
-            _blockOrBatchNumber: _blockOrBatchNumber,
-            _index: _index,
-            _log: _log,
-            _proof: _proof
+            _chainId: _chainId, _blockOrBatchNumber: _blockOrBatchNumber, _index: _index, _log: _log, _proof: _proof
         });
     }
 
@@ -164,11 +160,7 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification {
         returns (bool)
     {
         return _proveL2LogInclusion({
-            _chainId: s.chainId,
-            _blockOrBatchNumber: _batchNumber,
-            _index: _index,
-            _log: _log,
-            _proof: _proof
+            _chainId: s.chainId, _blockOrBatchNumber: _batchNumber, _index: _index, _log: _log, _proof: _proof
         });
     }
 
@@ -252,11 +244,7 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification {
         bytes32[] calldata _proof
     ) internal view override returns (bool) {
         ProofData memory proofData = MessageHashing.getProofData({
-            _chainId: _chainId,
-            _batchNumber: _batchNumber,
-            _leafProofMask: _leafProofMask,
-            _leaf: _leaf,
-            _proof: _proof
+            _chainId: _chainId, _batchNumber: _batchNumber, _leafProofMask: _leafProofMask, _leaf: _leaf, _proof: _proof
         });
 
         // If the `finalProofNode` is true, then we assume that this is L1 contract of the top-level
@@ -286,12 +274,13 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification {
         }
         address settlementLayerAddress = IBridgehub(s.bridgehub).getZKChain(proofData.settlementLayerChainId);
 
-        return IMailbox(settlementLayerAddress).proveL2LeafInclusion(
-            proofData.settlementLayerBatchNumber,
-            proofData.settlementLayerBatchRootMask,
-            proofData.chainIdLeaf,
-            MessageHashing.extractSliceUntilEnd(_proof, proofData.ptr)
-        );
+        return IMailbox(settlementLayerAddress)
+            .proveL2LeafInclusion(
+                proofData.settlementLayerBatchNumber,
+                proofData.settlementLayerBatchRootMask,
+                proofData.chainIdLeaf,
+                MessageHashing.extractSliceUntilEnd(_proof, proofData.ptr)
+            );
     }
 
     /// @inheritdoc IMailboxImpl
@@ -346,9 +335,7 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification {
         }
 
         BridgehubL2TransactionRequest memory wrappedRequest = _wrapRequest({
-            _chainId: _chainId,
-            _canonicalTxHash: _canonicalTxHash,
-            _expirationTimestamp: _expirationTimestamp
+            _chainId: _chainId, _canonicalTxHash: _canonicalTxHash, _expirationTimestamp: _expirationTimestamp
         });
         canonicalTxHash = _requestL2TransactionFree(wrappedRequest);
     }
@@ -411,11 +398,12 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification {
 
         if (s.settlementLayer != address(0)) {
             // slither-disable-next-line unused-return
-            IMailbox(s.settlementLayer).requestL2TransactionToGatewayMailbox({
-                _chainId: s.chainId,
-                _canonicalTxHash: canonicalTxHash,
-                _expirationTimestamp: uint64(block.timestamp + PRIORITY_EXPIRATION)
-            });
+            IMailbox(s.settlementLayer)
+                .requestL2TransactionToGatewayMailbox({
+                    _chainId: s.chainId,
+                    _canonicalTxHash: canonicalTxHash,
+                    _expirationTimestamp: uint64(block.timestamp + PRIORITY_EXPIRATION)
+                });
         }
     }
 
@@ -426,16 +414,15 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification {
     {
         // Check that the transaction is allowed by the filterer (if the filterer is set).
         if (s.transactionFilterer != address(0)) {
-            if (
-                !ITransactionFilterer(s.transactionFilterer).isTransactionAllowed({
-                    sender: _request.sender,
-                    contractL2: _request.contractL2,
-                    mintValue: _request.mintValue,
-                    l2Value: _request.l2Value,
-                    l2Calldata: _request.l2Calldata,
-                    refundRecipient: _request.refundRecipient
-                })
-            ) {
+            if (!ITransactionFilterer(s.transactionFilterer)
+                    .isTransactionAllowed({
+                        sender: _request.sender,
+                        contractL2: _request.contractL2,
+                        mintValue: _request.mintValue,
+                        l2Value: _request.l2Value,
+                        l2Calldata: _request.l2Calldata,
+                        refundRecipient: _request.refundRecipient
+                    })) {
                 revert TransactionNotAllowed();
             }
         }
@@ -488,11 +475,12 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification {
         _writePriorityOp(transaction, _params.request.factoryDeps, canonicalTxHash, _params.expirationTimestamp);
         if (s.settlementLayer != address(0)) {
             // slither-disable-next-line unused-return
-            IMailbox(s.settlementLayer).requestL2TransactionToGatewayMailbox({
-                _chainId: s.chainId,
-                _canonicalTxHash: canonicalTxHash,
-                _expirationTimestamp: _params.expirationTimestamp
-            });
+            IMailbox(s.settlementLayer)
+                .requestL2TransactionToGatewayMailbox({
+                    _chainId: s.chainId,
+                    _canonicalTxHash: canonicalTxHash,
+                    _expirationTimestamp: _params.expirationTimestamp
+                });
         }
     }
 
@@ -577,13 +565,14 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification {
 
     function _writePriorityOpHash(bytes32 _canonicalTxHash, uint64 _expirationTimestamp) internal {
         if (_isPriorityQueueActive()) {
-            s.priorityQueue.pushBack(
-                PriorityOperation({
-                    canonicalTxHash: _canonicalTxHash,
-                    expirationTimestamp: _expirationTimestamp,
-                    layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
-                })
-            );
+            s.priorityQueue
+                .pushBack(
+                    PriorityOperation({
+                        canonicalTxHash: _canonicalTxHash,
+                        expirationTimestamp: _expirationTimestamp,
+                        layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
+                    })
+                );
         }
         s.priorityTree.push(_canonicalTxHash);
     }
@@ -603,14 +592,15 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification {
             revert OnlyEraSupported();
         }
         address sharedBridge = IBridgehub(s.bridgehub).assetRouter();
-        IL1AssetRouter(sharedBridge).finalizeWithdrawal({
-            _chainId: ERA_CHAIN_ID,
-            _l2BatchNumber: _l2BatchNumber,
-            _l2MessageIndex: _l2MessageIndex,
-            _l2TxNumberInBatch: _l2TxNumberInBatch,
-            _message: _message,
-            _merkleProof: _merkleProof
-        });
+        IL1AssetRouter(sharedBridge)
+            .finalizeWithdrawal({
+                _chainId: ERA_CHAIN_ID,
+                _l2BatchNumber: _l2BatchNumber,
+                _l2MessageIndex: _l2MessageIndex,
+                _l2TxNumberInBatch: _l2TxNumberInBatch,
+                _message: _message,
+                _merkleProof: _merkleProof
+            });
     }
 
     /// @inheritdoc IMailboxImpl

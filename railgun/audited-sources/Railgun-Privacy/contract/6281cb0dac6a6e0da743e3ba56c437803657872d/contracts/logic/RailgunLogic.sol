@@ -3,7 +3,6 @@ pragma solidity ^0.8.0;
 pragma abicoder v2;
 
 // OpenZeppelin v4
-
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -22,6 +21,7 @@ import {Verifier} from "./Verifier.sol";
  * This contract is written to be run behind a ERC1967-like proxy. Upon deployment of proxy the _data parameter should
  * call the initializeRailgunLogic function.
  */
+
 contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWhitelist, Verifier {
     // NOTE: The order of instantiation MUST stay the same across upgrades
     // add new variables to the bottom of the list
@@ -44,6 +44,7 @@ contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWh
      * @param _fee - fee per transaction (in wei)
      * @param _owner - governance contract
      */
+
     function initializeRailgunLogic(
         VerifyingKey calldata _vKeySmall,
         VerifyingKey calldata _vKeyLarge,
@@ -73,6 +74,7 @@ contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWh
      * @param _treasury - Address of new treasury contract
      * @return success
      */
+
     function changeTreasury(address payable _treasury) public onlyOwner returns (bool success) {
         // Change treasury
         treasury = _treasury;
@@ -88,6 +90,7 @@ contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWh
      * @param _fee - New fee (in wei)
      * @return success
      */
+
     function changeFee(uint256 _fee) public onlyOwner returns (bool success) {
         // Change fee
         fee = _fee;
@@ -115,6 +118,7 @@ contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWh
      * @param _commitmentsOut - output commitments
      * @return success
      */
+
     function transact(
         // Proof
         SnarkProof calldata _proof,
@@ -215,6 +219,7 @@ contract RailgunLogic is Initializable, OwnableUpgradeable, Commitments, TokenWh
      * @param _amount - amount of commitment
      * @param _token - token ID of commitment
      */
+
     function generateDeposit(uint256[2] calldata _pubkey, uint256 _serial, uint256 _amount, address _token)
         external
         returns (bool success)

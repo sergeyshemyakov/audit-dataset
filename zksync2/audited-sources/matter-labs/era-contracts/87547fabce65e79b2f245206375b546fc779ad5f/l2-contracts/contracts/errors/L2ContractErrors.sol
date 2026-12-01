@@ -41,5 +41,4 @@ enum BytecodeError {
     DictionaryLength
 }
 // 0xd92e233d
-
 error ZeroAddress();

@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "collection": "morph",
   "sources": [
     {
@@ -13,55 +13,55 @@
           "path": "contracts/contracts/L1/IL1CrossDomainMessenger.sol",
           "git_object": "ed86d01a9d93cfd0ca34de6834ac1bfa5a42e6a2",
           "git_mode": "100644",
-          "sha256": "70482cf95df4144765700efc463b6fbb449430689f94a4e52becd470c01cea8b"
+          "sha256": "4242b54eb27ee5165b3959c9d7a79298354ec60c341e1059644386a99f759975"
         },
         {
           "path": "contracts/contracts/L1/L1CrossDomainMessenger.sol",
           "git_object": "a76caf32a80bc6a00261ec32c45ce3cef5732aa4",
           "git_mode": "100644",
-          "sha256": "114ba63fa95e31617204cfb5cea242549777868317f9e61b52f3366ceee50037"
+          "sha256": "d9524d2e85d137e50eb2f4fb432d4d65ba4344ad7d889143bcdbfc6d75662490"
         },
         {
           "path": "contracts/contracts/L1/gateways/EnforcedTxGateway.sol",
           "git_object": "231f441fd9eeb68bb9191b77d65ab11007399094",
           "git_mode": "100644",
-          "sha256": "3108e861908dc1100cda00d7e05337f6a89687c2a6be33eb697c081871c2255c"
+          "sha256": "731e496619f64b9cf76cb1dd46b8bc45c6a888a7d3a6756c0bff33a90f5e3e4d"
         },
         {
           "path": "contracts/contracts/L1/gateways/IL1ERC1155Gateway.sol",
           "git_object": "38d8922f98126009d0df5c6614d879c0a6b6c00b",
           "git_mode": "100644",
-          "sha256": "b803cb2da0c2a5b193a5892b48b603a4c052fbea5de1c79fe162345429bbdcb4"
+          "sha256": "39f642c6f4d42dc50fc52395427f814dfbcdd82cb0834d37e44667d8c2abc410"
         },
         {
           "path": "contracts/contracts/L1/gateways/IL1ERC20Gateway.sol",
           "git_object": "7d5267e826f6716c2ec12f27ab4fcb43934aa7ba",
           "git_mode": "100644",
-          "sha256": "162dd39a4ff16f9bb5fef5834c3f12c0c16c7d22e150644dda6a72c74e26f8e1"
+          "sha256": "d3ffb5e4c1b5de49e26fcf3715c52be04ae891191116133076238b73e8b72803"
         },
         {
           "path": "contracts/contracts/L1/gateways/IL1ERC721Gateway.sol",
           "git_object": "815ecd5a6c747b61a73817457b6852c7f793c56c",
           "git_mode": "100644",
-          "sha256": "a1d32a6eb80598b9ea770c5a3fa8184540856042a67abfe0c92d82af48276f22"
+          "sha256": "b57d6a02c1aee074ed7836ce620bad0f1cd8cbbf37afc4d7c762164c5833c5be"
         },
         {
           "path": "contracts/contracts/L1/gateways/IL1ETHGateway.sol",
           "git_object": "fe200f22d1a808df075f1c73b664b326d53c6c3c",
           "git_mode": "100644",
-          "sha256": "3f24eb6a0e6f5989ded864236e7dd6c22eab98c11db720a3fe75489918e40b24"
+          "sha256": "86d69e5e6d519c6f3eb7bfb56c11be4bb3e5cbb59b558dd188ec23f86f014746"
         },
         {
           "path": "contracts/contracts/L1/gateways/IL1GatewayRouter.sol",
           "git_object": "11376f1e772ab2b17fe4b9c0b198d69ecd110846",
           "git_mode": "100644",
-          "sha256": "97a7640e357504f6c2ef863fb88f2f424a7854b470baaef6e16fb5afd8951c7d"
+          "sha256": "56718c833c3b7f6616016c2cab757126728a773bd2bcb2f4511ee27fa98cf818"
         },
         {
           "path": "contracts/contracts/L1/gateways/L1CustomERC20Gateway.sol",
           "git_object": "958d41db1bb656b6a65dc5e7b7c7b59c97f1f919",
           "git_mode": "100644",
-          "sha256": "ea2e82920328b0455887c7b0a9c720809c5d441b4879dbc4c5c58faf77fed869"
+          "sha256": "68c3c94bd4e87e055032b6af241034d766b727148918173059cbf5292fdc2f98"
         },
         {
           "path": "contracts/contracts/L1/gateways/L1DAIGateway.sol",
@@ -73,43 +73,43 @@
           "path": "contracts/contracts/L1/gateways/L1ERC1155Gateway.sol",
           "git_object": "b8d06066752e74b31820ff8406765135c1cdc675",
           "git_mode": "100644",
-          "sha256": "8431a347b3f657f2336125cd883eb9eb685916eb5d72f1bc30abb4e2edb1d08c"
+          "sha256": "a899c12b4d77f9412b686a9f4723a5d911814fa40a1506739836c06c3ac273b4"
         },
         {
           "path": "contracts/contracts/L1/gateways/L1ERC20Gateway.sol",
           "git_object": "e6027dcf2d8082bcf22ce701effdf061efc5fe0e",
           "git_mode": "100644",
-          "sha256": "279d32f42f8c26566af8bdeb41e08153dcf4e63ceec738c3d8866b21f7028331"
+          "sha256": "f3bbe1db145e50f33925f7dbe7d8772c5f87bcff2c5d68dda20bd2d6043d49e5"
         },
         {
           "path": "contracts/contracts/L1/gateways/L1ERC721Gateway.sol",
           "git_object": "bb8a3f4a53c5b37d22b9de035c419f665256e2b0",
           "git_mode": "100644",
-          "sha256": "63c87156a0c0de096c7d976df626fccae410c7e4a0049fe5411671c10e249330"
+          "sha256": "440d8744cfa19d6f33243f99c79ac69beaeb3c6dd70f6890e76c085e8a4e301c"
         },
         {
           "path": "contracts/contracts/L1/gateways/L1ETHGateway.sol",
           "git_object": "167bac01b0f38ce9abd6706705fec0b9a14dd026",
           "git_mode": "100644",
-          "sha256": "5af774dbfa5e16575f42da0415ec442f74e1a9cff6a3e46a21e24ff2ee74c4d5"
+          "sha256": "abd10f485c8c4cb08f231e750b2ec6c1dd2f9abb33a612de32cc636fa67cc249"
         },
         {
           "path": "contracts/contracts/L1/gateways/L1GatewayRouter.sol",
           "git_object": "f4ab77cd1f4fa53e95b98641ca14e775b96f6d79",
           "git_mode": "100644",
-          "sha256": "c409520dc0a33498e91fb2f6f0d2c8c4350770093819c0416324b3eb2e703227"
+          "sha256": "1b0a2c989fa7a087fd85c8fd8bdc66779159491d708ce3c865d523967031f1e5"
         },
         {
           "path": "contracts/contracts/L1/gateways/L1StandardERC20Gateway.sol",
           "git_object": "c9c17ceb8159e1aa8597a8cfd9d5783909a4f1aa",
           "git_mode": "100644",
-          "sha256": "d7b085f8f915a83952c164d0f000bc69d860d08db274d04a1cf3999d0df71b9c"
+          "sha256": "6de3f44fd997e56a58236fe87a7984e9de1a4293c021cc17506cc8e696ad1f94"
         },
         {
           "path": "contracts/contracts/L1/gateways/L1WETHGateway.sol",
           "git_object": "35d46af8a336c79afa659acd440e2973349080b5",
           "git_mode": "100644",
-          "sha256": "4ae20c67aa45a5e4e6eb6550e4558f8ac3f9065fecd988d445f3916d40e801d4"
+          "sha256": "8c05bb6457b27991d575937f431a70fa17387b2c310e04db6eefbfa5ee5a7e6d"
         },
         {
           "path": "contracts/contracts/L1/rollup/BLS.sol",
@@ -121,97 +121,97 @@
           "path": "contracts/contracts/L1/rollup/IL1MessageQueue.sol",
           "git_object": "20a207ab02f831b167d98c30a308b8664e6eb251",
           "git_mode": "100644",
-          "sha256": "0ad2ee5fc9f11474970df163fe3235c38cf294a2f20adff6e3c3f369df75c9ca"
+          "sha256": "264cb3498f45c8c6cdc3194cd0979052c4688d0abdda946a7486d2649f6608ec"
         },
         {
           "path": "contracts/contracts/L1/rollup/IL1MessageQueueWithGasPriceOracle.sol",
           "git_object": "652a5f5b6169277d5feaa746d51a4bf438eb6975",
           "git_mode": "100644",
-          "sha256": "6f054df5b286721e848c8c66dfb6a680eab0ec1e2598a0de0e43c8048fe98a77"
+          "sha256": "ff9ceb53187a21974ce801857358568b0e182cf71686b658d6a4404ac7abf687"
         },
         {
           "path": "contracts/contracts/L1/rollup/IRollup.sol",
           "git_object": "e3d59e52e81fc9606234624e7e0cbf1658ada7b8",
           "git_mode": "100644",
-          "sha256": "523fedabff29f732aaec6c780ad22521b6054f224c37ceaf02dbe45273892c79"
+          "sha256": "442f47879e7593f2ddd262ee2388687215ff19439420391941af315f11fdcc56"
         },
         {
           "path": "contracts/contracts/L1/rollup/L1MessageQueueWithGasPriceOracle.sol",
           "git_object": "35d365c3263f8ebd48508a3dce30a5f4388c6bb2",
           "git_mode": "100644",
-          "sha256": "6bd8340feac116b2cece0d8d9db46001a83b812947f80d998d7bb508980117cb"
+          "sha256": "7e423cda33c3353b4284372d5465ea6287276f5586f3055ed0fc9ffb9f72c3b8"
         },
         {
           "path": "contracts/contracts/L1/rollup/MultipleVersionRollupVerifier.sol",
           "git_object": "ab93df2f629312efcfc54da7326ac951bdfbe457",
           "git_mode": "100644",
-          "sha256": "a785ae0a36efe3eb234f4cee135ec4da45bb86a8dfa5476d02459edb85fa7871"
+          "sha256": "0b75426dc4be7e95501ce21d66c18473cf1bcbece5abd7baa083c837c7aeee88"
         },
         {
           "path": "contracts/contracts/L1/rollup/Rollup.sol",
           "git_object": "252600009a93c0401a95301bb1cb80af9bc26707",
           "git_mode": "100644",
-          "sha256": "aa016158f8cb1bb28916cceaa605f0fd9a2c562a0c855b74a6824e7ab94f8920"
+          "sha256": "a513e9f98dd10c7c0c04f616b6448e5fa24c53151d424e6c66839b3f644175c4"
         },
         {
           "path": "contracts/contracts/L1/staking/IL1Staking.sol",
           "git_object": "4a2f94ca8bf1bb9d9219722348d927067a0537a1",
           "git_mode": "100644",
-          "sha256": "ea22dc03a41d2acbf4ed0b501fe605cf7267bee5aaa9e81d626b0865c8a364e6"
+          "sha256": "11296bc537d1a178ba6731fc8e735b64e928a4e58fec065657ae9b28b222f4f6"
         },
         {
           "path": "contracts/contracts/L1/staking/L1Staking.sol",
           "git_object": "dbcb34ba76448db9a4836aac20908f41292eff4d",
           "git_mode": "100644",
-          "sha256": "860e00a79bb12920759d6ffd73da2acef0d7fd49f33b4cb18f9b146c1ac82856"
+          "sha256": "386aa3a9b8e94c3e23b94d826166e3e6434c1d4526a70bd5811db2c52c8c7850"
         },
         {
           "path": "contracts/contracts/L2/IL2CrossDomainMessenger.sol",
           "git_object": "88d8a7b3ff66b4a85754d54498f4d32a141c5e5e",
           "git_mode": "100644",
-          "sha256": "f5e9d6dfff8629ca6eafd78f1335756f077ebd2fcc99e2d781b34762a187248c"
+          "sha256": "59fee5fdfdaa6d07022818fc66aeecc64c09cb9392f957bbf3f1968e3974390c"
         },
         {
           "path": "contracts/contracts/L2/L2CrossDomainMessenger.sol",
           "git_object": "e8541937a6669479404354e0948a297846a41635",
           "git_mode": "100644",
-          "sha256": "7e088e9b2b5618bdfc37eb9a5329f2477cba92918f1fe2404962ecedcb53a514"
+          "sha256": "31ad1ccd946d2c9e0d43d274f6752865fac7a2af7507d43baa7ceda1b5a4466d"
         },
         {
           "path": "contracts/contracts/L2/gateways/IL2ERC1155Gateway.sol",
           "git_object": "88df1cb70e3ce77a7d3edff7f7914962af74fb5e",
           "git_mode": "100644",
-          "sha256": "cc5ab755dcfbbaf1489e5a7e6e60ae6fef93d4edc497a49641493276d2380645"
+          "sha256": "a1f1fd4a4d23e7b05002d6b2d7e58cc46dc7bc545990638a9165191cf019402b"
         },
         {
           "path": "contracts/contracts/L2/gateways/IL2ERC20Gateway.sol",
           "git_object": "4e5bc8a3851354bbbd756728c8ab7285e5982ce5",
           "git_mode": "100644",
-          "sha256": "8a260f8d95ed919328bd79e688619d204cdd3ddcdca0f86dd77e33eb2d6074ed"
+          "sha256": "b3d9049abd170bc59ac54f1859b099959426317dbb0ae5b43c87222432ab1e4c"
         },
         {
           "path": "contracts/contracts/L2/gateways/IL2ERC721Gateway.sol",
           "git_object": "2b557992dd40e4010f8ff2b01e9183401bd72f61",
           "git_mode": "100644",
-          "sha256": "668c126b5ff7e10a79e8908a98af8bcb9d3d250244fc796b838294f651c6ac4f"
+          "sha256": "ea300e60e14cfb2efe4a01ecbcf6eb84238744747485119ce2a400d94a84c277"
         },
         {
           "path": "contracts/contracts/L2/gateways/IL2ETHGateway.sol",
           "git_object": "9c3b577c3a1300a481b9045bcca6554456cfbe2c",
           "git_mode": "100644",
-          "sha256": "0e65ce000fb9e41eb1709dc8e08e0560fb28d8300ef52e0783354f67c50754e3"
+          "sha256": "8350ebdd0475250c3ac89bc4579068a0b880a208cc672a3021fa08534c577677"
         },
         {
           "path": "contracts/contracts/L2/gateways/IL2GatewayRouter.sol",
           "git_object": "18aca3287fcf55b3a8fcdd3fafad0abee87e74f6",
           "git_mode": "100644",
-          "sha256": "ca5697c4fdc0f5160c13317a74f465d6ea22992662bfb9461dd860a0cc409c92"
+          "sha256": "3095fb54f6499bc996d34567f9d467c0d11128bea5d8b381a739503d27dcedbd"
         },
         {
           "path": "contracts/contracts/L2/gateways/L2CustomERC20Gateway.sol",
           "git_object": "2cadc5598ef177e1fabf68ce124b99dccf217da8",
           "git_mode": "100644",
-          "sha256": "3f9b43b81969e13658c11fdf3d1e1284cf11e48df5806fa29f2ea21f3ab81f5f"
+          "sha256": "a2bfed86fad9aad2b9f78ddbeab5df9551996cb020c1827e1c8e2d20db85e88e"
         },
         {
           "path": "contracts/contracts/L2/gateways/L2DAIGateway.sol",
@@ -223,109 +223,109 @@
           "path": "contracts/contracts/L2/gateways/L2ERC1155Gateway.sol",
           "git_object": "7316306199d935784cb7df123569a76007f512b8",
           "git_mode": "100644",
-          "sha256": "b6c6da41ae38f48e5b05f8aff0e790d1717a83a5fd2294fdebefe8f5d3f2d200"
+          "sha256": "9c6839777afbde2b6c83b572e6111bb53dd8ed71cf3843c764ed3d887a2a4b0b"
         },
         {
           "path": "contracts/contracts/L2/gateways/L2ERC20Gateway.sol",
           "git_object": "b41804859c4f3816d71fbd442b0ad70b332f5287",
           "git_mode": "100644",
-          "sha256": "16981505993d65f5da815bd7dfa41c00caa58875d78e2f8763c35eb949bd24e1"
+          "sha256": "57807eb9b0e6401d45d74e42b56bd711c8ea7cbb8a84b0175f954afb580f99ef"
         },
         {
           "path": "contracts/contracts/L2/gateways/L2ERC721Gateway.sol",
           "git_object": "e5590d61c37e6ae3a2a55813c24964abe8a979fa",
           "git_mode": "100644",
-          "sha256": "37b4a35d5fe01df001aa70a27066048aeab467a786618bfd752ef6858f84e2c8"
+          "sha256": "230c9b48f6581443db0bdd2d2d63d933d3a4aba71002efe18e140a2e55b02641"
         },
         {
           "path": "contracts/contracts/L2/gateways/L2ETHGateway.sol",
           "git_object": "8a029da423034df545eb51631bca8dbe940b5849",
           "git_mode": "100644",
-          "sha256": "9a282a838023d1b37e4691d41b7951b0252e2c7bf9f784c86f1fcf038b80071f"
+          "sha256": "42e82a66309186df1bd4593f42d732ca2481aec5d18af18e8b56c051f18c8489"
         },
         {
           "path": "contracts/contracts/L2/gateways/L2GatewayRouter.sol",
           "git_object": "b944c1a53f3b770380cb22b58868fc2c1f792e59",
           "git_mode": "100644",
-          "sha256": "cb1f3db5bc1a16f8cd1996ff1298e36d987e0c8558bd1e5f3ce4547d4caa7624"
+          "sha256": "83ad03ec9e840c93b94a17aa4ba85235a16a1fb418710abc306d5057c4846ba6"
         },
         {
           "path": "contracts/contracts/L2/gateways/L2StandardERC20Gateway.sol",
           "git_object": "7622f17876dcd985778bd1c29b3280fc6ca5a4e6",
           "git_mode": "100644",
-          "sha256": "3279ef162cb580ec33231ae77cad8296ce05a52bfa51dc8134622c3cb8f126a3"
+          "sha256": "f84f4e3958558d35ff402b30db7991a62e580bdf340847402a0561c92d0c10c8"
         },
         {
           "path": "contracts/contracts/L2/gateways/L2WETHGateway.sol",
           "git_object": "a28f767cbf98775add0ffd6e72a1740d5ba72129",
           "git_mode": "100644",
-          "sha256": "bce0895d37a24ccee768034a0c1c1f44355e2d8c175bfcd518e7530fff116932"
+          "sha256": "9a80ad6d9b4bbb0030ef609773be43ee440eaea531bc3379a5c56f8f0f425b95"
         },
         {
           "path": "contracts/contracts/L2/gateways/L2WithdrawLockERC20Gateway.sol",
           "git_object": "728cdb22ee6ad13e6b70eb819f0d3f84713a5816",
           "git_mode": "100644",
-          "sha256": "33defe62459164c5a9ea43090a9fa6d064d148b7e42ac196f9cff56539ee0d6d"
+          "sha256": "91c0e4728036b3d9adecc69ca51b07796473289c9543893f7ac55c5a034d5030"
         },
         {
           "path": "contracts/contracts/L2/staking/Distribute.sol",
           "git_object": "259ed9ce567c54e8c2f757bf7fe8a2dd33548323",
           "git_mode": "100644",
-          "sha256": "e773ea33997b397dd34b03941c917b23aba6e2d3f9751751dc4959f07ed25f59"
+          "sha256": "9b6050a64ff6e018f9882b42aefb7935f298e847f30e0ff79558611750ba5a9f"
         },
         {
           "path": "contracts/contracts/L2/staking/Gov.sol",
           "git_object": "2172dec75a14a64d8c285290d8575ccc8f95ac81",
           "git_mode": "100644",
-          "sha256": "e9331139e5ed6fda26feff7e30f7af25dadee0454905ef71310839a71d2162ad"
+          "sha256": "142bc8a34722398189f9ae74ca6cf66f42a3c40ffb68265c46efebfc03e2f0f9"
         },
         {
           "path": "contracts/contracts/L2/staking/IDistribute.sol",
           "git_object": "78312f95b32137626c9eb7e005e8489835eddcc1",
           "git_mode": "100644",
-          "sha256": "a940768356cc97d2172338d36e072428709dc16624ee29415af8878491d20a66"
+          "sha256": "d48e1483ed1a78ab1ead2781c1af56ce13297d13fb386b08985d90e3c5b22827"
         },
         {
           "path": "contracts/contracts/L2/staking/IGov.sol",
           "git_object": "c2f9287171878075d3284a3272c27efd93e4e76a",
           "git_mode": "100644",
-          "sha256": "ce86542f938e31af48ec0ee588793217cf845b0c545dc764b7a11c4caab01c2c"
+          "sha256": "fc94041673fada71a552bd64be66acbc3e165695ca84555a118ee353a1f24272"
         },
         {
           "path": "contracts/contracts/L2/staking/IL2Staking.sol",
           "git_object": "cb4d5305db38cfe4a53b4a56e60e0afcb5ed5d68",
           "git_mode": "100644",
-          "sha256": "04f23ac211e3f941be40f2cacba98f39a27e768f07653ba6ebbf4ab7c2c86fcf"
+          "sha256": "ecea4802e594e8e32b478b62c12698c42624e1e69c9b424f6bcfeb9ec1846e49"
         },
         {
           "path": "contracts/contracts/L2/staking/IRecord.sol",
           "git_object": "5a818606ea4828b063fa69560ea11fbb0f53353d",
           "git_mode": "100644",
-          "sha256": "b77a5d74dfc44a7b42d42415ee8dd76f95a348e7d849eb476062f876264227a4"
+          "sha256": "e1bf47ecdd9c169e90981ecb512ef7f3ae26ea3ac6e6fcd6d777088f1436dffd"
         },
         {
           "path": "contracts/contracts/L2/staking/ISequencer.sol",
           "git_object": "163822fbf7a638ab2cab4f50181785282fe05209",
           "git_mode": "100644",
-          "sha256": "c8c9007d703773ac7f4be8a6974842872a8cc19dd5c249db390a8d7e59411c6c"
+          "sha256": "3f4507279aa276ea9355bc1e251bb44cd02b884c67ad3c5bb30a0a589086a4ab"
         },
         {
           "path": "contracts/contracts/L2/staking/L2Staking.sol",
           "git_object": "2596f4b98f258bbe210b24b6ba7ffb7b9a14972a",
           "git_mode": "100644",
-          "sha256": "cd033c9dc5467b26e864102fc7a48893867be3b5c36817d24e9887ef952f40a1"
+          "sha256": "dab985da74d7086a72b8dfe418667739ae8315acb48fe95f95478441429ac620"
         },
         {
           "path": "contracts/contracts/L2/staking/Record.sol",
           "git_object": "427f5225d3e84669c77b155f5f83635ea9e6df03",
           "git_mode": "100644",
-          "sha256": "43460f52fdcffe9d86d92142c38aa543ba75b10d549a4738d14ca568c9e38c06"
+          "sha256": "8f4047a73f0720cafe27bb67dfefe6245ff4961e32ee7f555669fbcf9c520ba8"
         },
         {
           "path": "contracts/contracts/L2/staking/Sequencer.sol",
           "git_object": "0ad6931eff83553d8c9dd642aaf680085184585d",
           "git_mode": "100644",
-          "sha256": "d8a45115d163c0c07b60fa6f074deecbfaabad09a0dc21a2df6cd7bb4fab8da2"
+          "sha256": "e646ddd0e8d5fc8524ae2f0c830f00ff8aea8c63a4683596cb05760d3d552099"
         },
         {
           "path": "contracts/contracts/L2/system/GasPriceOracle.sol",
@@ -337,25 +337,25 @@
           "path": "contracts/contracts/L2/system/IMorphToken.sol",
           "git_object": "c575adb7f7dcb318547429026b0504928d0d19b8",
           "git_mode": "100644",
-          "sha256": "02e383278df96e82acc7b075f994ee888fafb2edd4772472ef9446d95ff372cd"
+          "sha256": "7066bcc6f75a539dee532a394aed1ccacec6d5b645c2b85994ac7b72e36150c1"
         },
         {
           "path": "contracts/contracts/L2/system/L2ToL1MessagePasser.sol",
           "git_object": "2a3aae421297551f2f18b71ada847de3fd96c187",
           "git_mode": "100644",
-          "sha256": "7e65f25dab27dc70ab999057745269921c0972bff9e17ce3f2760a88d1490f8c"
+          "sha256": "4edc3c13f12ccba0a7e61900b6cdfa89a3abbd62efa3a7cb7dea986380bf4c4a"
         },
         {
           "path": "contracts/contracts/L2/system/L2TxFeeVault.sol",
           "git_object": "d6a659fc50f0c285a466dfef215457ad16784fee",
           "git_mode": "100644",
-          "sha256": "8e4b697342dbe1bc6f6706883450678b828b449acd8e3cd6f635de091ed42ada"
+          "sha256": "b72a2a66533b5c486955ed80b8a13b55448da6d7d84b743421793acb262792d3"
         },
         {
           "path": "contracts/contracts/L2/system/MorphToken.sol",
           "git_object": "e709906091d607199abb92db4f1104d962eb7914",
           "git_mode": "100644",
-          "sha256": "71b92d16af43aac8e11be6e5197c8658572747406ef12cea39dbbabced3850ca"
+          "sha256": "ecbaa5eba311c97896846d1da4cb359147d149daccabe5b776167d5ea6f0092c"
         },
         {
           "path": "contracts/contracts/L2/system/WrappedEther.sol",
@@ -403,19 +403,19 @@
           "path": "contracts/contracts/libraries/CrossDomainMessenger.sol",
           "git_object": "4d92071b58102a729f61c5784f5a5982b547f30c",
           "git_mode": "100644",
-          "sha256": "ca07167a505ded462a8d12d0f0585ae2a8c4db6c8b18cf49dfcfcea56be8beb4"
+          "sha256": "adb31026f11c23bc2b54c8a07426e452e6c9f152a43473cec0caab52f8381d76"
         },
         {
           "path": "contracts/contracts/libraries/External.sol",
           "git_object": "e691511ab597d30e0b6b7d23ec9533f9f698ab77",
           "git_mode": "100644",
-          "sha256": "18f22f15e63deab30621630e9d632a53a7d1c12c676c65748764c08a7d5c8d11"
+          "sha256": "2af60422ad85a3b8b10ffd1d1d6aa0452183901cec285e4d5a64e86a4ebbfbf3"
         },
         {
           "path": "contracts/contracts/libraries/ICrossDomainMessenger.sol",
           "git_object": "11024634bb76a03f581596425f1cdc53d3f42486",
           "git_mode": "100644",
-          "sha256": "fa8c4d456ae6088676ab750f60aa9fca6295cbbee8ef6173569b54eb0f0fa5f0"
+          "sha256": "0cc6ff79d68d0940b4a78e18c03b85f92d8594acf983a022f5bb224542776345"
         },
         {
           "path": "contracts/contracts/libraries/callbacks/IERC677Receiver.sol",
@@ -439,7 +439,7 @@
           "path": "contracts/contracts/libraries/codec/BatchHeaderCodecV0.sol",
           "git_object": "abef5b05075e2f908e89c862e758b38e67216e12",
           "git_mode": "100644",
-          "sha256": "b8bd7ad97d974266d14a3dab5fbe84b19a04ee21f78011ab50697070ef6d20b9"
+          "sha256": "af444767ecf964277801b07b93812d7e7788500933100104d1fe081bee5fa95c"
         },
         {
           "path": "contracts/contracts/libraries/codec/ChunkCodecV0.sol",
@@ -463,7 +463,7 @@
           "path": "contracts/contracts/libraries/common/OwnableBase.sol",
           "git_object": "47d4b1c9d691869751cee0bd876ff18041ac17f1",
           "git_mode": "100644",
-          "sha256": "11ca53d552873ec1ead81688513cc77d061105d46bea6c4d89e37a98df1208ea"
+          "sha256": "297a68bede2c9b74cb86702992b41832057ba4d01351009769a6cf9266e3ecba"
         },
         {
           "path": "contracts/contracts/libraries/common/Tree.sol",
@@ -505,7 +505,7 @@
           "path": "contracts/contracts/libraries/gateway/GatewayBase.sol",
           "git_object": "04fa2c2b20bb2c5d3e44797dde40942205a01b18",
           "git_mode": "100644",
-          "sha256": "87a0f49ed8508f94b7981f7c6fc8c7fd1e5acfb4540fcc9aa7ddcaefe520c276"
+          "sha256": "c6484e3488ee9ec53cc0d74e87b5d95a58fa0b7193128b9cb0000cf6a6f942eb"
         },
         {
           "path": "contracts/contracts/libraries/gateway/IGateway.sol",
@@ -547,7 +547,7 @@
           "path": "contracts/contracts/libraries/token/IMorphERC20Upgradeable.sol",
           "git_object": "3db35e72efe7f3b2116de8b807c2a005262ed1fc",
           "git_mode": "100644",
-          "sha256": "47b9789f65c82fda43e0302d2a1f47488bb7abfbc57105c96749997b546bf9c5"
+          "sha256": "f44c9feac29ba656880c92dee383eacfc1203f7b5b4e53d1305fbbd536ed167c"
         },
         {
           "path": "contracts/contracts/libraries/token/IMorphERC721.sol",
@@ -571,7 +571,7 @@
           "path": "contracts/contracts/libraries/token/MorphStandardERC20.sol",
           "git_object": "f8e3b4108472aff2ab779306e5931dbdd9f668f8",
           "git_mode": "100644",
-          "sha256": "db658250265938c484c7b5b0712303524fc02cb7a2c3221c85e6a605e3a21ab0"
+          "sha256": "0878b47e394c42ee932321b1f27231557764bdb2f4396812ad5f916716edf993"
         },
         {
           "path": "contracts/contracts/libraries/token/MorphStandardERC20Factory.sol",
@@ -595,13 +595,13 @@
           "path": "contracts/contracts/libraries/verifier/RollupVerifier.sol",
           "git_object": "65cd9dd8048d27620c7a7503ae04666bf50f70ee",
           "git_mode": "100644",
-          "sha256": "e8154e65761d91261e87a7994ee253258ac15123f48d8322e6d5f45fa7aee5e8"
+          "sha256": "4468d8eb44de332e13b6ee6795bac7d668c6758a55fac01b72b6e3b4086695cd"
         },
         {
           "path": "contracts/contracts/libraries/verifier/ZkEvmVerifierV1.sol",
           "git_object": "ca88590337a58254c849a1fe18b54d60263df8dd",
           "git_mode": "100644",
-          "sha256": "f28ea8455faf6571671dd783203e0f9eb08624543d9f5ae362acabd33e549748"
+          "sha256": "ce6f5ba0d87a1547df819d32a4ef5b35a2d8aff2a07506b3886943e76a0cb905"
         },
         {
           "path": "contracts/contracts/misc/EmptyContract.sol",
@@ -625,7 +625,7 @@
           "path": "contracts/contracts/mock/MockCrossDomainMessenger.sol",
           "git_object": "e9d70c68e5b98e4e63f6982d06020cd596375bb8",
           "git_mode": "100644",
-          "sha256": "f8e78ac2f66869632648c077069d955e8ed3432705cec482a6750b50cc940ef0"
+          "sha256": "9a235b245d50b54e63a36828f8740580f78f043d217da07e70af00bc26aaffe8"
         },
         {
           "path": "contracts/contracts/mock/MockRollup.sol",
@@ -667,61 +667,61 @@
           "path": "contracts/contracts/test/L1CrossDomainMessenger.t.sol",
           "git_object": "c0af97826c02d19300ec6cdee5e27b186241761a",
           "git_mode": "100644",
-          "sha256": "77a34e6e2b5fc86e898594b154c28cd9d4e8d77688f641d1877f15f5ec41e9ec"
+          "sha256": "7e1d55c45c41297ab6c1cf8cf1fb8c9460ff2cb1dad03c16a0ada96d15be7267"
         },
         {
           "path": "contracts/contracts/test/L1CustomERC20Gateway.t.sol",
           "git_object": "ae717c22f742edd2f83ed7d63e847b70599ad223",
           "git_mode": "100644",
-          "sha256": "b2c72ecf11706f97556d8213f830d8d4e2d40e1b8cc02d45e5e1bf72b64206d5"
+          "sha256": "173856489c0056205051a66b45c2e9f8f9ef5b1e0a667baebb7a7909c51e845d"
         },
         {
           "path": "contracts/contracts/test/L1ERC1155Gateway.t.sol",
           "git_object": "482e1357947d8b732e52c2ed8416fe5bee0e9015",
           "git_mode": "100644",
-          "sha256": "87698f3bbe93c5bbe9ddcc8b1f4d25c517d63a38ec5fa093fa43ca093e27c7a0"
+          "sha256": "b3c500b88fb9a03e3ccc563d8018d3858e060f86d6b2d9923e499e229c0bad13"
         },
         {
           "path": "contracts/contracts/test/L1ERC721Gateway.t.sol",
           "git_object": "b6b37a9de0f5b369af7394dc41ee21d6d1d32d2c",
           "git_mode": "100644",
-          "sha256": "916a12dec974fe95a86c4cc743a2197fa16f31f26a026a109cb53380eec9952c"
+          "sha256": "e61bd6569d5d255921927ce965f3c53bd18513fa33f8c585d0094f649e78e8e8"
         },
         {
           "path": "contracts/contracts/test/L1ETHGateway.t.sol",
           "git_object": "fbe4248cbe8142a312298891f20782509145f091",
           "git_mode": "100644",
-          "sha256": "1a2d70655ebc8dc7d63c939e80bd5ad1ee0214c0abc6987dfff4de917e78954c"
+          "sha256": "a501f8816a3e12626389274324d8c0b0b3a99e1ef50ed83922a4853b70086c4d"
         },
         {
           "path": "contracts/contracts/test/L1GatewayRouter.t.sol",
           "git_object": "e82b827b3c64fd871b64c69ad6170f0729ffd1dd",
           "git_mode": "100644",
-          "sha256": "e2eb0a37f026686859063493137ee61814bf0476e304ccb9333295983f9c2906"
+          "sha256": "b0d0ddf2b2cd406b3c3c40a42a77385bdb87e990c7f6a32b6daa7695eff26adf"
         },
         {
           "path": "contracts/contracts/test/L1MessageQueue.t.sol",
           "git_object": "8790b8ca29a410afe6cc13d46b3330d91e383991",
           "git_mode": "100644",
-          "sha256": "a0bd42dfacfc3e290d7304d76dbdda69d370f4b67b3900900070980e99937bd6"
+          "sha256": "2fe9d8249ef5b4b1251fd6027014505522fea2a29ee092fbb37e43c49bfdbbdf"
         },
         {
           "path": "contracts/contracts/test/L1Staking.t.sol",
           "git_object": "6ea75ca3be440049d5275ffbf69442dcb984535d",
           "git_mode": "100644",
-          "sha256": "1af0c45f189bb8e44261a1795acec3e8aae10c93f3a6eb4a8fecca2826cc9ffc"
+          "sha256": "7735184aa7e8b7be69c91ca55dbd78721146485fa786ca09113ba33f3e0389d4"
         },
         {
           "path": "contracts/contracts/test/L1StandardERC20Gateway.t.sol",
           "git_object": "a870f13c1825f2f25c2df69507c72d65c34c7917",
           "git_mode": "100644",
-          "sha256": "2cda0ee373559398193a139bd68ce9bd5ac0fa212039da248298720ab61df6e9"
+          "sha256": "ec7a162c42c0580da5565de586c0fb382a4ad36e51f5c1256c2b307432f9dfd2"
         },
         {
           "path": "contracts/contracts/test/L1WETHGateway.t.sol",
           "git_object": "26567d322f4f5341a0436ab5c14369417b48441b",
           "git_mode": "100644",
-          "sha256": "32776a13ecd68ad4f42e9e257415e9b7ff5d1a23da15bfcd860faf7cc4a7cad7"
+          "sha256": "b494b44bc3414e840f7960a2ca7e6b13b3f829c53fbc77970df648b02a2a8354"
         },
         {
           "path": "contracts/contracts/test/L2CrossDomainMessenger.t.sol",
@@ -733,25 +733,25 @@
           "path": "contracts/contracts/test/L2CustomERC20Gateway.t.sol",
           "git_object": "4858360dc3981d463fba351ca28de70359aef34a",
           "git_mode": "100644",
-          "sha256": "6edcf7518c222c374eff4eb5579ee06cd90a3df7fbcbb9a0e53386cfba0b4a45"
+          "sha256": "f678f1812169030c48a4a41b4a50e64c5337936024334bd4afba2bf1e5db86e1"
         },
         {
           "path": "contracts/contracts/test/L2ERC1155Gateway.t.sol",
           "git_object": "ea3209eb80facc3a983bf151b099294c0d15e9e0",
           "git_mode": "100644",
-          "sha256": "aaad483bcc94bf9820bacf49c4a75f565694f86ee9922a8be2209103b874e500"
+          "sha256": "94af247ce25e2275ec3f22028e80e24fd6852384d1a213835242ee362a510712"
         },
         {
           "path": "contracts/contracts/test/L2ERC721Gateway.t.sol",
           "git_object": "c6edba145abbe19e9343393195ecd54d3d6e7df0",
           "git_mode": "100644",
-          "sha256": "d241bfcdac7381c769b581fc32bcf40676142e43860930f757554b5374f9a9ad"
+          "sha256": "f6d0362f790986eded9bd4b3275928046ab82dd2d3e015ca0dbcd257aba9735f"
         },
         {
           "path": "contracts/contracts/test/L2ETHGateway.t.sol",
           "git_object": "e2f8b6b2c877dd42383f40e34d4fb808fba6f53c",
           "git_mode": "100644",
-          "sha256": "21f90a16ee2512e58d41aec749041dcd7badb5530cb3c64ecacc391e0587b461"
+          "sha256": "504e844681fc21037bc172a2a265c28bb3ea126d0d3f3a44dc0b1f0e7e7c5322"
         },
         {
           "path": "contracts/contracts/test/L2GatewayRouter.t.sol",
@@ -763,13 +763,13 @@
           "path": "contracts/contracts/test/L2Staking.t.sol",
           "git_object": "268d5f71646ff8971e97b695c2083e7037d125a5",
           "git_mode": "100644",
-          "sha256": "3a8ae4c6f31e2ccc3730240890064ff95d6c3c517048d9237ce29e178bb14857"
+          "sha256": "ec7dbac3b57278211c385b7b5bbc88ee70b32d8a43ab68a85093a97663cea732"
         },
         {
           "path": "contracts/contracts/test/L2StandardERC20Gateway.t.sol",
           "git_object": "5896e87ad67843733e960bae64cb863691977c92",
           "git_mode": "100644",
-          "sha256": "5f632913bb48f3d3bce61458371580cc71a4a57b44a45cc7e6a5574de277cc87"
+          "sha256": "ee947113f1aad6e5876b8bbc1062200a105edff741c6f8520be893703a3b81d5"
         },
         {
           "path": "contracts/contracts/test/L2TxFeeVault.t.sol",
@@ -781,7 +781,7 @@
           "path": "contracts/contracts/test/L2WETHGateway.t.sol",
           "git_object": "56c4327d439c934df0347350dec427b594cd9169",
           "git_mode": "100644",
-          "sha256": "f605a13eee4427a441faaf3dfa6729552b096e37dc86eb92c0a09601046e84bf"
+          "sha256": "025fbca7d20218642aac7885ac353d6089542fbcd919d1e8f1ad4cb8fa80b520"
         },
         {
           "path": "contracts/contracts/test/MorphToken.t.sol",
@@ -805,7 +805,7 @@
           "path": "contracts/contracts/test/Rollup.t.sol",
           "git_object": "53750ea7cf4b01718c17054180d1cc7305936a18",
           "git_mode": "100644",
-          "sha256": "3f682af1d91fb4be75ed86c28bbeec8cbb0c9e6072bf0a23d75d2dddee7f519f"
+          "sha256": "ac9c5d031b922e50de79dd74bf5a625e8a488df81ac0320c2864ebade6cbd402"
         },
         {
           "path": "contracts/contracts/test/Sequencer.t.sol",
@@ -823,7 +823,7 @@
           "path": "contracts/contracts/test/base/CommonTest.t.sol",
           "git_object": "fd8b09f623194606dc3c31d587430f8dbf8cd446",
           "git_mode": "100644",
-          "sha256": "3fdc5dfab11d173937cd6f4b4051edb13ea6cee207ce6272315a3152cd56a947"
+          "sha256": "584d6a795e97a2b27a99b19dca3fe5e6df488b02560502551eed251ecff69004"
         },
         {
           "path": "contracts/contracts/test/base/FFI.t.sol",
@@ -835,13 +835,13 @@
           "path": "contracts/contracts/test/base/L1GatewayBase.t.sol",
           "git_object": "1447cc3b151223191a3a8ab10c8d5034843b4de6",
           "git_mode": "100644",
-          "sha256": "00dd16acd050188ff74a12f9f6869b096c728d5f56b35fd8ac02441582c53cae"
+          "sha256": "46b2523fb0d37d28d9361ec8c932734f1f1e2b025dd86810c805077097f96713"
         },
         {
           "path": "contracts/contracts/test/base/L1MessageBase.t.sol",
           "git_object": "722e0a86dd1aeb3a2560eb6d9b1be4b9322db1ba",
           "git_mode": "100644",
-          "sha256": "5961da301315b5573ee86d2d34b95a45824220b20acdcc97321d909361ead799"
+          "sha256": "919122b7b06b21b8c620ce0bc0257a8318fe5b64441fb7d69d353dc009e754c4"
         },
         {
           "path": "contracts/contracts/test/base/L2GasPriceOracle.t.sol",
@@ -853,19 +853,19 @@
           "path": "contracts/contracts/test/base/L2GatewayBase.t.sol",
           "git_object": "29b1d37d4bd81da3cae5d3c409f626f0eaecfd07",
           "git_mode": "100644",
-          "sha256": "79b62265d0a27b145e442f7dc6d9828d4b5963a8ce1fa09c1b44486392dc654b"
+          "sha256": "d385783a03f7feba3e3a882c62c9c8111811a8080b4fbd4da2a34014272e295e"
         },
         {
           "path": "contracts/contracts/test/base/L2MessageBase.t.sol",
           "git_object": "d82af8247cda19b38efbfbad02b0a0a8e6285790",
           "git_mode": "100644",
-          "sha256": "945344070daf4836064ebd9b2d7788319b0096fcb93dd2f91413f471530d848d"
+          "sha256": "ab0d4e0f3c078988ab998c634b41ef247c0aaaf260ff6cb4ab1cc4870eb60063"
         },
         {
           "path": "contracts/contracts/test/base/L2StakingBase.t.sol",
           "git_object": "8e82c2ac5d57b8e9b46d5c761728463876abdb42",
           "git_mode": "100644",
-          "sha256": "9cdaa0e6bfd5af574f393bfec948d6ea3b914cc12661cb62dc9ad208d51eaf2d"
+          "sha256": "426f9aff1791fb78f39a1973b70ea8cfc92d4f8fa912075143d4c62c17733648"
         },
         {
           "path": "contracts/contracts/test/base/L2ToL1MessagePasser.t.sol",
@@ -886,7 +886,7 @@
           "path": "contracts/contracts/L1/rollup/L1MessageQueueWithGasPriceOracle.sol",
           "git_object": "35d365c3263f8ebd48508a3dce30a5f4388c6bb2",
           "git_mode": "100644",
-          "sha256": "6bd8340feac116b2cece0d8d9db46001a83b812947f80d998d7bb508980117cb"
+          "sha256": "7e423cda33c3353b4284372d5465ea6287276f5586f3055ed0fc9ffb9f72c3b8"
         }
       ]
     },
@@ -901,7 +901,7 @@
           "path": "contracts/contracts/L1/rollup/Rollup.sol",
           "git_object": "252600009a93c0401a95301bb1cb80af9bc26707",
           "git_mode": "100644",
-          "sha256": "aa016158f8cb1bb28916cceaa605f0fd9a2c562a0c855b74a6824e7ab94f8920"
+          "sha256": "a513e9f98dd10c7c0c04f616b6448e5fa24c53151d424e6c66839b3f644175c4"
         }
       ]
     },
@@ -916,7 +916,7 @@
           "path": "contracts/contracts/L1/staking/L1Staking.sol",
           "git_object": "dbcb34ba76448db9a4836aac20908f41292eff4d",
           "git_mode": "100644",
-          "sha256": "860e00a79bb12920759d6ffd73da2acef0d7fd49f33b4cb18f9b146c1ac82856"
+          "sha256": "386aa3a9b8e94c3e23b94d826166e3e6434c1d4526a70bd5811db2c52c8c7850"
         }
       ]
     },
@@ -931,7 +931,7 @@
           "path": "contracts/contracts/L2/staking/Distribute.sol",
           "git_object": "259ed9ce567c54e8c2f757bf7fe8a2dd33548323",
           "git_mode": "100644",
-          "sha256": "e773ea33997b397dd34b03941c917b23aba6e2d3f9751751dc4959f07ed25f59"
+          "sha256": "9b6050a64ff6e018f9882b42aefb7935f298e847f30e0ff79558611750ba5a9f"
         }
       ]
     },
@@ -946,7 +946,7 @@
           "path": "contracts/contracts/L2/staking/Gov.sol",
           "git_object": "2172dec75a14a64d8c285290d8575ccc8f95ac81",
           "git_mode": "100644",
-          "sha256": "e9331139e5ed6fda26feff7e30f7af25dadee0454905ef71310839a71d2162ad"
+          "sha256": "142bc8a34722398189f9ae74ca6cf66f42a3c40ffb68265c46efebfc03e2f0f9"
         }
       ]
     },
@@ -961,7 +961,7 @@
           "path": "contracts/contracts/L2/staking/L2Staking.sol",
           "git_object": "2596f4b98f258bbe210b24b6ba7ffb7b9a14972a",
           "git_mode": "100644",
-          "sha256": "cd033c9dc5467b26e864102fc7a48893867be3b5c36817d24e9887ef952f40a1"
+          "sha256": "dab985da74d7086a72b8dfe418667739ae8315acb48fe95f95478441429ac620"
         }
       ]
     },
@@ -976,7 +976,7 @@
           "path": "contracts/contracts/L2/system/L2TxFeeVault.sol",
           "git_object": "d6a659fc50f0c285a466dfef215457ad16784fee",
           "git_mode": "100644",
-          "sha256": "8e4b697342dbe1bc6f6706883450678b828b449acd8e3cd6f635de091ed42ada"
+          "sha256": "b72a2a66533b5c486955ed80b8a13b55448da6d7d84b743421793acb262792d3"
         }
       ]
     },
@@ -991,7 +991,82 @@
           "path": "contracts/contracts/L2/system/MorphToken.sol",
           "git_object": "e709906091d607199abb92db4f1104d962eb7914",
           "git_mode": "100644",
-          "sha256": "71b92d16af43aac8e11be6e5197c8658572747406ef12cea39dbbabced3850ca"
+          "sha256": "ecbaa5eba311c97896846d1da4cb359147d149daccabe5b776167d5ea6f0092c"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/interfaces/IFiatToken.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/interfaces/IFiatToken.sol",
+          "git_object": "785482dfd9c3bd6136c275c7183ae62e332b6ac9",
+          "git_mode": "100644",
+          "sha256": "d50c32473cf2d6829479afe2fa1a5ab91fa7ea155dd8c083a25f1c0bb91af50a"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/interfaces/IUSDCBurnableSourceBridge.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/interfaces/IUSDCBurnableSourceBridge.sol",
+          "git_object": "d01e30091975d2d4e9fabbf213591f2ee5eddf27",
+          "git_mode": "100644",
+          "sha256": "02c86b11572077209773bcfcb964b7824e7a1c42cca0c7e9726ea49a6bfad565"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/interfaces/IUSDCDestinationBridge.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/interfaces/IUSDCDestinationBridge.sol",
+          "git_object": "027d4cf204ee1bbd316ecfc83161ffff46a3efb1",
+          "git_mode": "100644",
+          "sha256": "0ceb87595d446d73fd1301e92930112b5c0be8ab7cee1da1eab2e5fef8a5069c"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/interfaces/IWETH.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/interfaces/IWETH.sol",
+          "git_object": "d41d46e521584f07e6c18f6066b37842e72c9b90",
+          "git_mode": "100644",
+          "sha256": "dbd8801613ef93407269c209e9dd5e74eee96124f77ac84df06c99b323cc63b7"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l1/IL1CrossDomainMessenger.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l1/IL1CrossDomainMessenger.sol",
+          "git_object": "37da9c72b6942cc18b32d2bc21c2cdc42eb05e3f",
+          "git_mode": "100644",
+          "sha256": "86519135f19080fcd709e3cd3f3c43d4ce64686949bb405a3ee995486ad5885f"
         }
       ]
     },
@@ -1006,7 +1081,7 @@
           "path": "contracts/contracts/l1/L1CrossDomainMessenger.sol",
           "git_object": "86686b62457f61ee5183f7448367bea73ec5e43f",
           "git_mode": "100644",
-          "sha256": "bd98a16b5fbbcf84170e650a795f099a786222de142e8ef51a67df74549dc034"
+          "sha256": "ea1e2ccc7a0d2ec893866b2e22e6c1e0d6186bcac6cacfe95b1c48f5a5194429"
         }
       ]
     },
@@ -1021,7 +1096,82 @@
           "path": "contracts/contracts/l1/gateways/EnforcedTxGateway.sol",
           "git_object": "8429883c5b84c53668b0f4d62e3b8ae345deadbc",
           "git_mode": "100644",
-          "sha256": "3108e861908dc1100cda00d7e05337f6a89687c2a6be33eb697c081871c2255c"
+          "sha256": "731e496619f64b9cf76cb1dd46b8bc45c6a888a7d3a6756c0bff33a90f5e3e4d"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l1/gateways/IL1ERC1155Gateway.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l1/gateways/IL1ERC1155Gateway.sol",
+          "git_object": "bca9b60fd992ff36c45c642d62071083b5864f26",
+          "git_mode": "100644",
+          "sha256": "73e1e2e14c11f7eb6e56adbd7f1ac3ccd6cf3b0ccdb1a702df57132a9930f79b"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol",
+          "git_object": "08a90e363259dd45ea7bcfc533748205cb4b2154",
+          "git_mode": "100644",
+          "sha256": "d3ffb5e4c1b5de49e26fcf3715c52be04ae891191116133076238b73e8b72803"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l1/gateways/IL1ERC721Gateway.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l1/gateways/IL1ERC721Gateway.sol",
+          "git_object": "5e09a63dd308c5ab336c8f3aa4d54e22e59e200a",
+          "git_mode": "100644",
+          "sha256": "6375aa5898d3280581def0b1ea0368c6af1303964fd6e25b470e0f52c58c13ef"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l1/gateways/IL1ETHGateway.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l1/gateways/IL1ETHGateway.sol",
+          "git_object": "3abde880dc18baffdfb24c7a07d9c0bba399ff88",
+          "git_mode": "100644",
+          "sha256": "86d69e5e6d519c6f3eb7bfb56c11be4bb3e5cbb59b558dd188ec23f86f014746"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l1/gateways/IL1GatewayRouter.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l1/gateways/IL1GatewayRouter.sol",
+          "git_object": "3709be5a4e9b6a068e2de5951436391308510bec",
+          "git_mode": "100644",
+          "sha256": "56718c833c3b7f6616016c2cab757126728a773bd2bcb2f4511ee27fa98cf818"
         }
       ]
     },
@@ -1036,7 +1186,7 @@
           "path": "contracts/contracts/l1/gateways/L1CustomERC20Gateway.sol",
           "git_object": "ac78dd0b258d43ac096d77b54126c0b84fa1608e",
           "git_mode": "100644",
-          "sha256": "3bd017d81310fee3e1789294857d1d4733160054dfebe2c8fcdadb0bd6c2db53"
+          "sha256": "41728f663dd6739c3a07f64a50333d0e1150096fcab3eaeb28049e92627f5793"
         }
       ]
     },
@@ -1051,7 +1201,7 @@
           "path": "contracts/contracts/l1/gateways/L1ERC1155Gateway.sol",
           "git_object": "14c99ea9f7e4a466b3d125f1086f01133843088b",
           "git_mode": "100644",
-          "sha256": "ed00594bbddcaa242059fb998bcd67054cf024db7368c7f9a38480a26a3a0215"
+          "sha256": "0598da0655275395bf677a96c707302975e8fb1032449623098ee67fc9793e5c"
         }
       ]
     },
@@ -1066,7 +1216,7 @@
           "path": "contracts/contracts/l1/gateways/L1ERC20Gateway.sol",
           "git_object": "ed469db0c8901cc0ff7c37414876d35f0e214628",
           "git_mode": "100644",
-          "sha256": "9bd230f5aed1d88933e4a0d582bc74d4f61a6b786731cfc92b160ec1454fd793"
+          "sha256": "c86b4c68d43f99f20867d9f316eb0e9b9e4599371259d585a6ccdc56511c4b9a"
         }
       ]
     },
@@ -1081,7 +1231,7 @@
           "path": "contracts/contracts/l1/gateways/L1ERC721Gateway.sol",
           "git_object": "e3f4f9d790dc3a6bbd56551284617082b42714d5",
           "git_mode": "100644",
-          "sha256": "81d748243a11a78cdd03947c7905ff6c1dbed6fecc68096d1464ab4470c625a6"
+          "sha256": "cdb09e65bd665966ae21d3df7a15d4af48b87ed82b990c5d1c0fd80bcf6581b0"
         }
       ]
     },
@@ -1096,7 +1246,7 @@
           "path": "contracts/contracts/l1/gateways/L1ETHGateway.sol",
           "git_object": "a0bfcfb72b605902675254a34ccf94898faf92f9",
           "git_mode": "100644",
-          "sha256": "170e5f042018ffc8a8ad91f6361d0443c1aec148701ef3883348705afcc97032"
+          "sha256": "a90a3b054bcadec882399c211537ee16bc6df43f8bf29263e9b69c02bb265559"
         }
       ]
     },
@@ -1111,7 +1261,7 @@
           "path": "contracts/contracts/l1/gateways/L1GatewayRouter.sol",
           "git_object": "8db8026be7a90cf8a4d38b6d0b58f6f7995017e8",
           "git_mode": "100644",
-          "sha256": "449ec76788472a4beb0be5afb64ded31df6a9e062fb8e37903ab7401cdcc5762"
+          "sha256": "54ed1b1d786076692a059a8f54692d6f6db476a8cb2205fdbbb51ce7cde6607b"
         }
       ]
     },
@@ -1126,7 +1276,7 @@
           "path": "contracts/contracts/l1/gateways/L1ReverseCustomGateway.sol",
           "git_object": "bebe90675e2cd10fd6b91238a74fa76e7ef9b545",
           "git_mode": "100644",
-          "sha256": "c727b92b0bc123288d211c0e0ee3e35f0f54d06f7fc72366ebfeecd04e97831c"
+          "sha256": "1a92b07cb2397096fdcc52ba422eaf64252a0215159c1c4a406dd7fb5fc7d8a6"
         }
       ]
     },
@@ -1141,7 +1291,7 @@
           "path": "contracts/contracts/l1/gateways/L1StandardERC20Gateway.sol",
           "git_object": "ee34bd80652e311f291eb1454bd0f196610986a7",
           "git_mode": "100644",
-          "sha256": "fa08390e7782043c1515a716615ed6480fa3c37a4bae80d25fdab5cddade7e37"
+          "sha256": "2682151d780fd9813ff83a1ac3f6c3959d8a23f5cb86aa98b942a5829ef3cb2b"
         }
       ]
     },
@@ -1156,7 +1306,7 @@
           "path": "contracts/contracts/l1/gateways/L1WETHGateway.sol",
           "git_object": "2797fd1173bbc0c1b54a5d2ba4c9c7cfaabc9300",
           "git_mode": "100644",
-          "sha256": "8f83ba53b541e8f4d10e476ab3a6be949cce5c6a191e27f7ff7551cb38858fae"
+          "sha256": "67653c8674a95dcef56e64a3a896722883ba39d934af442853c5ec0c7e6f6ef1"
         }
       ]
     },
@@ -1171,7 +1321,52 @@
           "path": "contracts/contracts/l1/gateways/usdc/L1USDCGateway.sol",
           "git_object": "a236bfa86a9e3aab5cc43b7c8dbe45d6bd17f108",
           "git_mode": "100644",
-          "sha256": "ee2f3a1c91efc4c87ba76e94dda08dde12b1c2d18d7b9f217149234490a3b4c2"
+          "sha256": "d29db5fcdc411f96ae0dcc760365050e4ce98165ad774886eb10c40bc9acaeb3"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l1/rollup/IL1MessageQueue.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l1/rollup/IL1MessageQueue.sol",
+          "git_object": "96b1e0006c74f2c73bd6c1f192c5894f054744fd",
+          "git_mode": "100644",
+          "sha256": "264cb3498f45c8c6cdc3194cd0979052c4688d0abdda946a7486d2649f6608ec"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l1/rollup/IL1MessageQueueWithGasPriceOracle.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l1/rollup/IL1MessageQueueWithGasPriceOracle.sol",
+          "git_object": "a4f043ed4a2d6c85f15ab78eb1641ca27f3a17ec",
+          "git_mode": "100644",
+          "sha256": "df96643843b8e7d75276627fdd12b3000e8a33d02ae02c99f89b92f448325d83"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l1/rollup/IRollup.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l1/rollup/IRollup.sol",
+          "git_object": "dd441c04c0a94b8b85cb2fe1f93ce41b075d038e",
+          "git_mode": "100644",
+          "sha256": "f19f0dda6509a899145650dec126082e15df8b622c0750014082e94128b663f5"
         }
       ]
     },
@@ -1186,7 +1381,7 @@
           "path": "contracts/contracts/l1/rollup/L1MessageQueueWithGasPriceOracle.sol",
           "git_object": "fdc9d25c437810a348094418c1d43805be0f62d5",
           "git_mode": "100644",
-          "sha256": "b882babe344901dab901748cac34e11b510afdb989a7394830c8082b585b0c75"
+          "sha256": "e3ed1116dd5e79cd49e8141fad1b6e84fc4302711f93f671384feefe802f5d72"
         }
       ]
     },
@@ -1201,7 +1396,7 @@
           "path": "contracts/contracts/l1/rollup/MultipleVersionRollupVerifier.sol",
           "git_object": "d97c16623322b2fd4c7d9f1302a0e20bc386f3fc",
           "git_mode": "100644",
-          "sha256": "56fa172179a7cfcaa9890a67e45e56a4599e0515d3a9072b0f3dc8cf4d610e8c"
+          "sha256": "6ebbd0e52d1480d1ff9150145951b36db359fedb0f6f6df2ca96bddd8a875467"
         }
       ]
     },
@@ -1216,7 +1411,22 @@
           "path": "contracts/contracts/l1/rollup/Rollup.sol",
           "git_object": "32773eb265e8682c6fbf041698e0542c7773dfbc",
           "git_mode": "100644",
-          "sha256": "c290ef1e6e2b3561c93a7648820d0590e98fd2433b283ea028f1dbdcbaec85b4"
+          "sha256": "bc4a99b4faf17fc91f4173a4d1896b64dab68d41a320091c7c596da3ba7a4c25"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l1/staking/IL1Staking.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l1/staking/IL1Staking.sol",
+          "git_object": "885481c664e402f7d73fb5d5e8047dd8d7719a1b",
+          "git_mode": "100644",
+          "sha256": "352962b1e16a75501bd9c5ed6dee2bbe13a40331242d5b7f302eb04c2f2cf1d2"
         }
       ]
     },
@@ -1231,7 +1441,22 @@
           "path": "contracts/contracts/l1/staking/L1Staking.sol",
           "git_object": "4a856973665d7448ec5979c7c0b1faab005fc3a4",
           "git_mode": "100644",
-          "sha256": "f5d7cc85850789a8bfecd2b1b35cc25c9ea92dae8bf4aca9bc46bc3d3c476337"
+          "sha256": "15a5e433abec20c84742e7278371823669408d6d44e55c8f9e4ccc9c92be220c"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol",
+          "git_object": "c2d236ee3beac7f9cc47a698748a6a9125c57825",
+          "git_mode": "100644",
+          "sha256": "59fee5fdfdaa6d07022818fc66aeecc64c09cb9392f957bbf3f1968e3974390c"
         }
       ]
     },
@@ -1246,7 +1471,82 @@
           "path": "contracts/contracts/l2/L2CrossDomainMessenger.sol",
           "git_object": "5ac2a82f510d5a8632360d36ee5274d61dd8db19",
           "git_mode": "100644",
-          "sha256": "7e088e9b2b5618bdfc37eb9a5329f2477cba92918f1fe2404962ecedcb53a514"
+          "sha256": "31ad1ccd946d2c9e0d43d274f6752865fac7a2af7507d43baa7ceda1b5a4466d"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/gateways/IL2ERC1155Gateway.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/gateways/IL2ERC1155Gateway.sol",
+          "git_object": "ac366d64fd5498fc1432fc4513457d6ec78ae8ab",
+          "git_mode": "100644",
+          "sha256": "5774d8893f35197e0bc3071cb23712c54e599f85cf5ef7ea1a2324fcd458938f"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol",
+          "git_object": "e808577d9b946d6c40f8e3d2e74a0915815951c0",
+          "git_mode": "100644",
+          "sha256": "b3d9049abd170bc59ac54f1859b099959426317dbb0ae5b43c87222432ab1e4c"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/gateways/IL2ERC721Gateway.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/gateways/IL2ERC721Gateway.sol",
+          "git_object": "47d5f171a097b34a5f21c3438b6122dc45a2f82f",
+          "git_mode": "100644",
+          "sha256": "70c889b4257a1bc85b81f738e6c3594dbbe8d83f05b8d9a416baa0b2e5ea6563"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/gateways/IL2ETHGateway.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/gateways/IL2ETHGateway.sol",
+          "git_object": "3e45925ef58e7093a009e4299724a8f881fec9c6",
+          "git_mode": "100644",
+          "sha256": "8350ebdd0475250c3ac89bc4579068a0b880a208cc672a3021fa08534c577677"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/gateways/IL2GatewayRouter.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/gateways/IL2GatewayRouter.sol",
+          "git_object": "08392e6c0219b88be62e73b7dbaf5e98be98e4a5",
+          "git_mode": "100644",
+          "sha256": "780499dc2dcc84415b5e3b2a993b369feccd91b671e2586d9b2d64da20233778"
         }
       ]
     },
@@ -1261,7 +1561,7 @@
           "path": "contracts/contracts/l2/gateways/L2CustomERC20Gateway.sol",
           "git_object": "84f2fdba45b9ca2339f21a4169dedd4cc9baa93a",
           "git_mode": "100644",
-          "sha256": "8b7748d5586495bae235051102b5e00ab729ddd1a71f6281573641e656bdbbc4"
+          "sha256": "6c69fc9922213d7618de90b4b4ff1361dc3345f98694572e8f9810ba2f74c207"
         }
       ]
     },
@@ -1276,7 +1576,7 @@
           "path": "contracts/contracts/l2/gateways/L2ERC1155Gateway.sol",
           "git_object": "c1cd66065689d9ff073a9de654a06f44d3a6dbd5",
           "git_mode": "100644",
-          "sha256": "eb2ffc55d60891a343a0daf707f66c42008847e50b823c9018daf52a7fb6dda4"
+          "sha256": "355f97a57eae1a8a3c049b030a310f6595da7c716a1431c10c62a8a203115f8a"
         }
       ]
     },
@@ -1291,7 +1591,7 @@
           "path": "contracts/contracts/l2/gateways/L2ERC20Gateway.sol",
           "git_object": "072952412c6b16acb61193ab02a65412b74765c9",
           "git_mode": "100644",
-          "sha256": "16981505993d65f5da815bd7dfa41c00caa58875d78e2f8763c35eb949bd24e1"
+          "sha256": "57807eb9b0e6401d45d74e42b56bd711c8ea7cbb8a84b0175f954afb580f99ef"
         }
       ]
     },
@@ -1306,7 +1606,7 @@
           "path": "contracts/contracts/l2/gateways/L2ERC721Gateway.sol",
           "git_object": "db83134b49abb49e574a35f9fe610e0734d98681",
           "git_mode": "100644",
-          "sha256": "0c736b075a245781fce9fd832c40f0df558b7290ee77346317eec97460fff2db"
+          "sha256": "f9a9d815ec2ccd6f7eddfebbd2af833587c0a0a23b0343d01e4d161035e0a942"
         }
       ]
     },
@@ -1321,7 +1621,7 @@
           "path": "contracts/contracts/l2/gateways/L2ETHGateway.sol",
           "git_object": "4c4db7ff97c6347de471abc8780fcf58421b5a4e",
           "git_mode": "100644",
-          "sha256": "6ef56bb6f6922a45fe8074dd83d6f0bc351a6f1f249488b65f855cb77352ecb5"
+          "sha256": "063e15ef413370fd122c43bd8d2533bc557f82da828c2faeac60fbeab19114d8"
         }
       ]
     },
@@ -1336,7 +1636,7 @@
           "path": "contracts/contracts/l2/gateways/L2GatewayRouter.sol",
           "git_object": "9e2d4ef48533fcee4d248886bf43c55c9b480027",
           "git_mode": "100644",
-          "sha256": "d089ce4a5dbd74a1beea753a20edd99d745d57f1d5fc59b3bbb09ae76cd45d5b"
+          "sha256": "2db3de3856b372933862857af5fa399533cd72e5c1050df517a35e637c7c5dfb"
         }
       ]
     },
@@ -1351,7 +1651,7 @@
           "path": "contracts/contracts/l2/gateways/L2ReverseCustomGateway.sol",
           "git_object": "8a942c070fcb5191ae163dabf9db580a19b81937",
           "git_mode": "100644",
-          "sha256": "a289f63cb3f6b3780e6004feea822397f4d00ce2d5b8928ec386794fb8d1086c"
+          "sha256": "9778fa8d54234aed826186ae31443b934f46fb9b486fc268bf1721dd2ea66fd4"
         }
       ]
     },
@@ -1366,7 +1666,7 @@
           "path": "contracts/contracts/l2/gateways/L2StandardERC20Gateway.sol",
           "git_object": "83f8ed9f520c1ff5842ad35fba2b52b6d7a70114",
           "git_mode": "100644",
-          "sha256": "ab1861339276334480b325b9d4452fb78f285e748a67468d82e8c4b93f421efc"
+          "sha256": "48eaf3c68ae458b06f308273d525c1870aa92bc032970c362333aeace268d794"
         }
       ]
     },
@@ -1381,7 +1681,7 @@
           "path": "contracts/contracts/l2/gateways/L2WETHGateway.sol",
           "git_object": "cad3b18cf581f9d691976f0bff8c4e613dff0ba7",
           "git_mode": "100644",
-          "sha256": "7f1c860ae6c0a5a7fe51601a621ec5743f91a30efd23f69f247c0366d80a7ed7"
+          "sha256": "09e8ba19c1917b907e2c22818902817b62823c8beab64ea76f6f45b806a54251"
         }
       ]
     },
@@ -1396,7 +1696,7 @@
           "path": "contracts/contracts/l2/gateways/L2WithdrawLockERC20Gateway.sol",
           "git_object": "795fa715fa3b9e095e3c885aa68506051866656c",
           "git_mode": "100644",
-          "sha256": "c396d18e272608c2e547b56e839962deb505e0d19d03981d6672264d5245c00e"
+          "sha256": "02dc5c1f0c6bde48e9ca43634514a1878ac520d034cf007d0fff7d7ab3f6270e"
         }
       ]
     },
@@ -1411,7 +1711,7 @@
           "path": "contracts/contracts/l2/gateways/usdc/L2USDCGateway.sol",
           "git_object": "71644321a8abf01aad79809d1cb4c5a376ac7803",
           "git_mode": "100644",
-          "sha256": "e4d74c8d8cb5bd2997ad36dbe5c2958175d585e27470db157c403406937a2fdd"
+          "sha256": "3e31716834ce7f91912db3e2e64804e70219f6887672e14652a54b22129b1068"
         }
       ]
     },
@@ -1426,7 +1726,7 @@
           "path": "contracts/contracts/l2/staking/Distribute.sol",
           "git_object": "135682e148fb033fa393c980e63f8b4ad0cc611b",
           "git_mode": "100644",
-          "sha256": "a39863a506583e35fc1c8fc770d59f748ae42c0e584a5a2e35169a1dd07a26d8"
+          "sha256": "5cdc6deb09e6d8348feb05cf182c0a94a8a680b85cbc75d6d60d0ef526ae65ba"
         }
       ]
     },
@@ -1441,7 +1741,82 @@
           "path": "contracts/contracts/l2/staking/Gov.sol",
           "git_object": "51f4df4e20080ffff6de89fb9e2830aa1e3e30eb",
           "git_mode": "100644",
-          "sha256": "5193c8baa43552550aaa5a1f673e696b21f19e06f01dbdf725192efb6d934a0d"
+          "sha256": "f0b1e5e0fb2c79b210a023376d3ea68a8258793b9b63f9e442fcbfb325a56b3f"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/staking/IDistribute.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/staking/IDistribute.sol",
+          "git_object": "6a420410733c23103af775233487d6dd20971db1",
+          "git_mode": "100644",
+          "sha256": "92c092906037440bfe95d2c64116b9f29fa6fbbb0ab1a0c61b04ccb0fabc9a28"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/staking/IGov.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/staking/IGov.sol",
+          "git_object": "dd227a6c812b10bfd59699d7ff555cdbe36f2053",
+          "git_mode": "100644",
+          "sha256": "a527776eed534d912f0e43ce63839722ebdc3542e03928994629de0ff2b5f68a"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/staking/IL2Staking.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/staking/IL2Staking.sol",
+          "git_object": "31ba16cb2982b37de906069e90cc2f35270841a6",
+          "git_mode": "100644",
+          "sha256": "7b1e4779ba4d60a9d1853929160979b6228a669c326e9dd8f58a24145ee9374d"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/staking/IRecord.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/staking/IRecord.sol",
+          "git_object": "63d7d0d727a49dfba0945bca68dd099b4a6d9373",
+          "git_mode": "100644",
+          "sha256": "302cb7587364ad33ff4a5be4a16173ef403edab6df8ed57af685acb48fcad751"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/staking/ISequencer.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/staking/ISequencer.sol",
+          "git_object": "c3e7d02c35277ce24837966b2303f9ba2b451deb",
+          "git_mode": "100644",
+          "sha256": "e4704a7446c96c830c751a1b1f900d5666e0627e378ec32178408bdc57378fe1"
         }
       ]
     },
@@ -1456,7 +1831,7 @@
           "path": "contracts/contracts/l2/staking/L2Staking.sol",
           "git_object": "54fc633d3d66d4d14ffe2a986650e9c24655f156",
           "git_mode": "100644",
-          "sha256": "5258b9928633ddaa8188d8bba9c10cd715d76285db1e087fad31df90730a22d3"
+          "sha256": "ad7c903ae664dc3b8dc81a6be0739ab5b70e9b4a9f2ffde2039d456999bc660f"
         }
       ]
     },
@@ -1471,7 +1846,7 @@
           "path": "contracts/contracts/l2/staking/Record.sol",
           "git_object": "1d218f69b892246f3e06580d0c5d0f457cfd97f8",
           "git_mode": "100644",
-          "sha256": "581bcb3595c4251bda93af586d49119ce20c7fb9a0ff32e3f1b393c3085a40b2"
+          "sha256": "15e7b179b67fbb9318c600206be26a2e2707c6d2d1f8db189971ec3dc63b1717"
         }
       ]
     },
@@ -1486,7 +1861,7 @@
           "path": "contracts/contracts/l2/staking/Sequencer.sol",
           "git_object": "69736117fb0767392aa5982b51537352d7faccdc",
           "git_mode": "100644",
-          "sha256": "0dc121e4dca64f22c441db77819ce1dd4a26df70caea83da3dd346b576da591e"
+          "sha256": "fc8366db37c7256335e19271003818fcae9613fe65fb4bf44c439c951aefabad"
         }
       ]
     },
@@ -1501,7 +1876,22 @@
           "path": "contracts/contracts/l2/system/GasPriceOracle.sol",
           "git_object": "b0dbce6da477a09a5b7f43da285993cdcc4ec6ec",
           "git_mode": "100644",
-          "sha256": "2f72204d3ab87ce094fef5d8901c65e2cb054e5f4ce3d59378e5ec16e2d948ea"
+          "sha256": "1ff66e2e4e94f3b00fbf9da6dfc61edb205c057913f34269a63519ab245d32df"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/system/IMorphToken.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/system/IMorphToken.sol",
+          "git_object": "2c95581d1377384351867899318472e014689be9",
+          "git_mode": "100644",
+          "sha256": "c2a2bdc97512b740271e460ac6a544ac80b1db2816f15f6085fb70da7c96924f"
         }
       ]
     },
@@ -1516,7 +1906,7 @@
           "path": "contracts/contracts/l2/system/L2ToL1MessagePasser.sol",
           "git_object": "53c17f234311cc075a3ada7729bb91234b5d20ce",
           "git_mode": "100644",
-          "sha256": "b5975262b2895377fc8283048ef091867295efc652f354a891a483086d66d375"
+          "sha256": "7a5f295805447c6a07311a2e5835e4852a78c73fa913e15e2b42677d520a2c57"
         }
       ]
     },
@@ -1531,7 +1921,7 @@
           "path": "contracts/contracts/l2/system/L2TxFeeVault.sol",
           "git_object": "0c10c012866b5bcfaf1d180a3c984674c4eacda4",
           "git_mode": "100644",
-          "sha256": "36762106c95a73f40b3c57f5cba683f8aaafe8bd2414cc16b95ead2082dc9ea4"
+          "sha256": "dccba3786e925c384a4b70f03736c78d735d019934a93f44ac4e081183bd5a4f"
         }
       ]
     },
@@ -1546,7 +1936,7 @@
           "path": "contracts/contracts/l2/system/MorphToken.sol",
           "git_object": "273b6a777073f550e67545d7e402a5e250da2d9d",
           "git_mode": "100644",
-          "sha256": "905d33630b5fc8736f4cc8b75d43aaba9dde5791485b471e47b44f193f1cc93c"
+          "sha256": "ba75307a46b27ec8b78b78ab896b5e72230f460594b4b249111708298c8f3efa"
         }
       ]
     },
@@ -1576,7 +1966,7 @@
           "path": "contracts/contracts/libraries/CrossDomainMessenger.sol",
           "git_object": "57f02b0ed2d0a826d5df17a69b19b8a9cf99ed30",
           "git_mode": "100644",
-          "sha256": "2e5e0b326b5d89fea1c17de1b80a7a5d175f7ff1329b55b82e4c3140f25729b8"
+          "sha256": "c12265a6c6ab2c84c3ceec31395875c894fb86deedc30a75ce46a196ff4a739f"
         }
       ]
     },
@@ -1591,7 +1981,67 @@
           "path": "contracts/contracts/libraries/External.sol",
           "git_object": "cd77e519ca2cc731758dd225944f502a8f7a2d01",
           "git_mode": "100644",
-          "sha256": "4452fc3a00ebd18b354c0949b13863bfea35403c59b9ab47a3c53a0e73782982"
+          "sha256": "35173dddbcba41f89f0bf19667ce44b5667ba701862e8b95e812e31ed76b95b5"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/ICrossDomainMessenger.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/ICrossDomainMessenger.sol",
+          "git_object": "9ec8f339db35a429788562b7008d87c31425dde3",
+          "git_mode": "100644",
+          "sha256": "0cc6ff79d68d0940b4a78e18c03b85f92d8594acf983a022f5bb224542776345"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/callbacks/IERC677Receiver.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/callbacks/IERC677Receiver.sol",
+          "git_object": "fba8d1c9ed4a7ee1c13e132c38c97f4443e896c9",
+          "git_mode": "100644",
+          "sha256": "027d5839b2574afab1b60667b92dfca92501dfede7c6e9c8640bda7f12fc60cf"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/callbacks/IGatewayCallback.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/callbacks/IGatewayCallback.sol",
+          "git_object": "c138ca636e9b10eeebae186d2cc728f063d49189",
+          "git_mode": "100644",
+          "sha256": "8b18e88ed134379b489b284d7b07f7df2c1b91c6c357fb5173043dc71465e57c"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/callbacks/IMessageDropCallback.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/callbacks/IMessageDropCallback.sol",
+          "git_object": "52925e8e44c06688e24b93b8f266157b65d0cd1c",
+          "git_mode": "100644",
+          "sha256": "f1c9708821bd4d0c75ed6da6e26de3831a29f324964515a812b33cc89b6946a7"
         }
       ]
     },
@@ -1606,7 +2056,7 @@
           "path": "contracts/contracts/libraries/codec/BatchHeaderCodecV0.sol",
           "git_object": "07596d8267a5d917ca28f99ed07a70a16c8fb30b",
           "git_mode": "100644",
-          "sha256": "44645e4cdbe15d22adbefe63c111a5704f90a6b45b0d5bc36b35e2cae9e8b5ba"
+          "sha256": "3c306dc1f30f9438cf701a612a6482da6287616a877facde80e49ed0418ce008"
         }
       ]
     },
@@ -1643,6 +2093,21 @@
     {
       "repository": "morph-l2/morph",
       "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/common/IWhitelist.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/common/IWhitelist.sol",
+          "git_object": "b3278aff1d70f0061dfdb34e134a23b4ebfed584",
+          "git_mode": "100644",
+          "sha256": "4c10719038fa4adeb6b099896b01279d93a1d9af92ecce4fb7bccfd7604ae558"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
       "source_path": "contracts/contracts/libraries/common/OwnableBase.sol",
       "path_kind": "file",
       "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
@@ -1651,7 +2116,7 @@
           "path": "contracts/contracts/libraries/common/OwnableBase.sol",
           "git_object": "f7572d908dedfa3be5d7a80adff3f966e1cbe301",
           "git_mode": "100644",
-          "sha256": "11ca53d552873ec1ead81688513cc77d061105d46bea6c4d89e37a98df1208ea"
+          "sha256": "297a68bede2c9b74cb86702992b41832057ba4d01351009769a6cf9266e3ecba"
         }
       ]
     },
@@ -1718,6 +2183,36 @@
     {
       "repository": "morph-l2/morph",
       "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/constants/Constants.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/constants/Constants.sol",
+          "git_object": "704978e84088b01d86887c31410791b1b6c53358",
+          "git_mode": "100644",
+          "sha256": "c980393d90a24c070763acb77cfd0874175b185d55219069245d4227abe96b66"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/constants/Predeploys.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/constants/Predeploys.sol",
+          "git_object": "f467f56f70bbdcb7ead048dd061ac6c4700864a2",
+          "git_mode": "100644",
+          "sha256": "01ecb3ef71d13449c1c977ace2e92c7c71f58f50ed6bdbebd54b7d1d39f189a2"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
       "source_path": "contracts/contracts/libraries/gateway/GatewayBase.sol",
       "path_kind": "file",
       "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
@@ -1726,7 +2221,22 @@
           "path": "contracts/contracts/libraries/gateway/GatewayBase.sol",
           "git_object": "9f5f176721ad2ae72bfbf7b06806876302d5eb89",
           "git_mode": "100644",
-          "sha256": "87a0f49ed8508f94b7981f7c6fc8c7fd1e5acfb4540fcc9aa7ddcaefe520c276"
+          "sha256": "c6484e3488ee9ec53cc0d74e87b5d95a58fa0b7193128b9cb0000cf6a6f942eb"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/gateway/IGateway.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/gateway/IGateway.sol",
+          "git_object": "91b1be581da977807da4c447362fab6e2ae53172",
+          "git_mode": "100644",
+          "sha256": "3237a5315541fb0d9a2ea7d0e9acbd964927814229832a52126678149ec8dd1d"
         }
       ]
     },
@@ -1748,6 +2258,96 @@
     {
       "repository": "morph-l2/morph",
       "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/token/IMorphERC1155.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/token/IMorphERC1155.sol",
+          "git_object": "a9eb7919c106e95ea0c155d1e4230ef3a262b5f7",
+          "git_mode": "100644",
+          "sha256": "a809c1ceaa3745a81ce42fbc86519d02a4c6eae8d981139911748ee07ed30ed7"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/token/IMorphERC1155Extension.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/token/IMorphERC1155Extension.sol",
+          "git_object": "43e3f80476ad4d3dd76ae3d5085c3dd08da678ea",
+          "git_mode": "100644",
+          "sha256": "c7ca1c15a247b35c80f27dae541ea606d855fb155faa9885a5947f2e15c34f2f"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/token/IMorphERC20Upgradeable.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/token/IMorphERC20Upgradeable.sol",
+          "git_object": "3c8b43276d92d07b0f6ec6c0579a3c22117205f1",
+          "git_mode": "100644",
+          "sha256": "f44c9feac29ba656880c92dee383eacfc1203f7b5b4e53d1305fbbd536ed167c"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/token/IMorphERC721.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/token/IMorphERC721.sol",
+          "git_object": "8497c703ee6150f6ed7eb9e25b20d6c554357fd5",
+          "git_mode": "100644",
+          "sha256": "e005156288c382c81aefef93d6a3632e67113bfd33fa1eb2f08835cce8d6c618"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/token/IMorphERC721Extension.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/token/IMorphERC721Extension.sol",
+          "git_object": "555048c1f73400b71410fc4ebf3d970c0045615f",
+          "git_mode": "100644",
+          "sha256": "4e5cd543f9208b91bc93899d82a824a7746d0e53bfdafd4d50fc70a90cecf75a"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/token/IMorphStandardERC20Factory.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/token/IMorphStandardERC20Factory.sol",
+          "git_object": "711602f636900db4e10d620f362ad322bd7e587b",
+          "git_mode": "100644",
+          "sha256": "69e8ac934463ed391ab40199cdbb4d1aa73bb77cc7267fd0b6b9430aab771add"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
       "source_path": "contracts/contracts/libraries/token/MorphStandardERC20.sol",
       "path_kind": "file",
       "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
@@ -1756,7 +2356,7 @@
           "path": "contracts/contracts/libraries/token/MorphStandardERC20.sol",
           "git_object": "f151b7d0a6396b2c8349dd5bf206e0be401f64e6",
           "git_mode": "100644",
-          "sha256": "db658250265938c484c7b5b0712303524fc02cb7a2c3221c85e6a605e3a21ab0"
+          "sha256": "0878b47e394c42ee932321b1f27231557764bdb2f4396812ad5f916716edf993"
         }
       ]
     },
@@ -1778,6 +2378,36 @@
     {
       "repository": "morph-l2/morph",
       "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/verifier/IRollupVerifier.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/verifier/IRollupVerifier.sol",
+          "git_object": "29473e6f586a6da92120abed4ec67419ca0a4dd7",
+          "git_mode": "100644",
+          "sha256": "255135f8af2c149f70212aea0dc533e77caaf9826f3bc1d80b52ad59819f6a12"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/libraries/verifier/IZkEvmVerifier.sol",
+      "path_kind": "file",
+      "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
+      "files": [
+        {
+          "path": "contracts/contracts/libraries/verifier/IZkEvmVerifier.sol",
+          "git_object": "708e1c63db6a1fe335c20db78d0a90bedc6367c2",
+          "git_mode": "100644",
+          "sha256": "be65523279f14ef15f8b78b68714d415837def776750d1a3f9c55b6c8f360661"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
       "source_path": "contracts/contracts/libraries/verifier/RollupVerifier.sol",
       "path_kind": "file",
       "commit": "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769",
@@ -1786,7 +2416,7 @@
           "path": "contracts/contracts/libraries/verifier/RollupVerifier.sol",
           "git_object": "70326e601e06d5833d6574bc4ad6d6a2be91754b",
           "git_mode": "100644",
-          "sha256": "4806afde66aaf0d1a5aef489952627114f40d1114657d5957c02bed552bec3c2"
+          "sha256": "125f763a48f97aad86609d1d8146ea20025f7a2509b25e02d7cadee4e18ed8fe"
         }
       ]
     },
@@ -1801,7 +2431,22 @@
           "path": "contracts/contracts/libraries/verifier/ZkEvmVerifierV1.sol",
           "git_object": "fdd18d20dfd632954c35424892e27fa47d9ece86",
           "git_mode": "100644",
-          "sha256": "f28ea8455faf6571671dd783203e0f9eb08624543d9f5ae362acabd33e549748"
+          "sha256": "ce6f5ba0d87a1547df819d32a4ef5b35a2d8aff2a07506b3886943e76a0cb905"
+        }
+      ]
+    },
+    {
+      "repository": "morph-l2/morph",
+      "repository_url": "https://github.com/morph-l2/morph",
+      "source_path": "contracts/contracts/l2/system/IL2TokenRegistry.sol",
+      "path_kind": "file",
+      "commit": "26233deddf5c77e811a73cfcfb797a2579ed9112",
+      "files": [
+        {
+          "path": "contracts/contracts/l2/system/IL2TokenRegistry.sol",
+          "git_object": "7ed2dd0a41d6beb62c93dd6387a3de6ddecb3891",
+          "git_mode": "100644",
+          "sha256": "6e5383111736d2c29d8a0a0c056e241d73223b391753e72d2d9d02f9b96473c1"
         }
       ]
     },
@@ -1816,7 +2461,7 @@
           "path": "contracts/contracts/l2/system/L2TokenRegistry.sol",
           "git_object": "698f70851dd119268e8d2970dd5d8895a4078323",
           "git_mode": "100644",
-          "sha256": "a82c647c24dae28aa4da6934679d84914b82121a7a79dcf885d71e3cd2a0f41e"
+          "sha256": "9ee4e61bc41b85e8dd45a584d20084a01942837305e9dbbc4cab3a4223892804"
         }
       ]
     },
@@ -1831,7 +2476,7 @@
           "path": "contracts/contracts/l1/rollup/Rollup.sol",
           "git_object": "1693b18dde113168794c8c6b069365d3c10d39fb",
           "git_mode": "100644",
-          "sha256": "4ab5571519600e8e70c5377dd80ade2c2b78f64c59a7d76f26fa250ecdd73fd9"
+          "sha256": "9fda9ecc007459a032ad3cbae274e29998e073f396dd26bd328bd83d8a05fccd"
         }
       ]
     },
@@ -1846,7 +2491,7 @@
           "path": "contracts/contracts/l2/staking/L2Staking.sol",
           "git_object": "3f6d67cb6c5f10bb4b5bf95a847ba33a77fe97c2",
           "git_mode": "100644",
-          "sha256": "e6e4048012c3365bb8768c7b65057e27b8bc6efe956c29e02ed3bd399edca19a"
+          "sha256": "b051ed58a4309529705972c0526a972104735cafba7d60832fd781f46bd5febd"
         }
       ]
     },
@@ -1861,7 +2506,7 @@
           "path": "contracts/contracts/l2/staking/Distribute.sol",
           "git_object": "f761a0164df8b10d4222aea32b93197df027e149",
           "git_mode": "100644",
-          "sha256": "2c112722276c89e16e8a6f929b0d4988cbc4d08fe64c97124021edd3763acce3"
+          "sha256": "19db7fb961ba52ec27748885986e59313c35df0a35a25991e6203ba0ff764088"
         }
       ]
     },
@@ -1876,7 +2521,7 @@
           "path": "contracts/contracts/l2/staking/L2Staking.sol",
           "git_object": "26a70d4a890b0922d0c686b911a80a184a2437dd",
           "git_mode": "100644",
-          "sha256": "5688cd90c6ce371df3fb432a492e0e02849d3d5b37ed8c630f9897985d39b871"
+          "sha256": "88fd3194a7ca856ae2f0e5b32dbdad83721dacbdf47aaaa4bb16d9a01357da58"
         }
       ]
     },
@@ -1891,7 +2536,7 @@
           "path": "contracts/contracts/l1/rollup/Rollup.sol",
           "git_object": "995f6282423458800f24cbd9d1536e8cf364e75b",
           "git_mode": "100644",
-          "sha256": "9e6a9ea6076ddfae6ec353c68b63e56e513968cc97ae9f61f14fbdcb13ae1029"
+          "sha256": "8f00a248baf84bdad7b355cd11c3608d2eba438fd4db1c2a229f749d2da54cd3"
         }
       ]
     },
@@ -1906,7 +2551,7 @@
           "path": "contracts/contracts/l1/rollup/Rollup.sol",
           "git_object": "6b17f86b77573d3dc4e30815a14b5d0f8d75b01d",
           "git_mode": "100644",
-          "sha256": "636ad59b80884ab27a315e487b5b0d023f794ea65cc45150285803c7eed3a91e"
+          "sha256": "741880fea64f33ab4bed487aa8ab1389deec0a2878fdf70215842ef2cf5611e3"
         }
       ]
     },
@@ -1921,7 +2566,7 @@
           "path": "contracts/contracts/l2/staking/Gov.sol",
           "git_object": "7edf13a072534f99670f6f2d54e26eccf8ac18d8",
           "git_mode": "100644",
-          "sha256": "2c254099530a3bdc4e2b7a6ce1e80cb29f9dac46c8ae377d0d3b399866da0533"
+          "sha256": "427080ceb445cc37ca5b9f2378648388ff85f464a46a6a80d373f9f1293d949d"
         }
       ]
     },
@@ -1936,7 +2581,7 @@
           "path": "contracts/contracts/l1/staking/L1Staking.sol",
           "git_object": "dce9d36c4d0980186d139836e098f2a61e2a18b2",
           "git_mode": "100644",
-          "sha256": "38d4630638cf1da5c29354b0dcf7a9b8eaad38ccadbbf852e89d1e9970e6e8b0"
+          "sha256": "758c0c8e494db6a4819d7b33e8ff09fbc548aca4c9517cc59381677393eac025"
         }
       ]
     },
@@ -1951,7 +2596,7 @@
           "path": "contracts/contracts/l2/staking/Distribute.sol",
           "git_object": "7ffe61780783456fb09406d0f59bb668551f0c32",
           "git_mode": "100644",
-          "sha256": "e27e44bbf6661864d692cca07498fd987662c9dc74ae915fa728da59b85da597"
+          "sha256": "044e0a0598c648297126348b986072ac5b48dc994aeb8ab876ebe16283b07ba5"
         }
       ]
     },
@@ -1966,7 +2611,7 @@
           "path": "contracts/contracts/l1/rollup/Rollup.sol",
           "git_object": "6823991fd6fd251a9a9d3e8f62e89fda20b6b508",
           "git_mode": "100644",
-          "sha256": "ba32e0d4e52cd6407c0c75a673bb005b04d9b806d675d0039f52f07e7b530074"
+          "sha256": "afcd3386e677b467321b010811645caf3f1c9d064dd895d0282a2dc68c5f051a"
         }
       ]
     },
@@ -1981,7 +2626,7 @@
           "path": "contracts/contracts/l2/staking/Distribute.sol",
           "git_object": "c7b132cad6c381727ac4e9556f658575ee2409d6",
           "git_mode": "100644",
-          "sha256": "966fcb18cbe925ff48772a49fb56a34ce5d2c0b526819e0519c11665e589ffe7"
+          "sha256": "d396bfdb2abdfaf65afc8d3a18419d9d4cd65b429da29937c3a393929be3c339"
         }
       ]
     },
@@ -1996,7 +2641,7 @@
           "path": "contracts/contracts/l2/staking/Gov.sol",
           "git_object": "996d74418fa070187e4bd843230b012b19bd8161",
           "git_mode": "100644",
-          "sha256": "24f903bbd02772e7cd95c07ea4c1882bb6125e98288c6a408e366039b6cd8983"
+          "sha256": "cae11560d5328152e6bf81b71f583e2dc9aa7b3135aee218d5045338fb681283"
         }
       ]
     },
@@ -2011,7 +2656,7 @@
           "path": "contracts/contracts/l1/gateways/L1ReverseCustomGateway.sol",
           "git_object": "0493147be28caca05bca4c564f7ce79166d80857",
           "git_mode": "100644",
-          "sha256": "726776f859783ed3a5cdd15f7aa4343b772ba7e7b09d9b2bbbe1a5522c9b0791"
+          "sha256": "f43781027eaccaaa703469c65e4e6f2388d99a7f67144dcc5d303fbbe720cd09"
         }
       ]
     },
@@ -2026,7 +2671,7 @@
           "path": "contracts/contracts/l1/L1CrossDomainMessenger.sol",
           "git_object": "475e981d2ff8ca036e6915349910fe114e384866",
           "git_mode": "100644",
-          "sha256": "cfffabd73bd1d4c66da3c5b4c76b9a099c46d5fbd321f0cf2e87f196989a676d"
+          "sha256": "88a36c6b2980aee530fd7a4a6e223400bd34bd551f1622873a404f2abab79e4b"
         }
       ]
     },
@@ -2041,7 +2686,7 @@
           "path": "contracts/contracts/l1/gateways/EnforcedTxGateway.sol",
           "git_object": "431ca72929d1f172776ca9a4281dc8ea1f9298ac",
           "git_mode": "100644",
-          "sha256": "955d041aea1d7c9dde3b2884f7a29ae3ceb576d2847aed39818d77fa4967c0c0"
+          "sha256": "7b05682dd1a8c41c7583a8180c9452cb59bf0e41d538784b8ba8254f14f713be"
         }
       ]
     },
@@ -2056,7 +2701,7 @@
           "path": "contracts/contracts/l1/gateways/L1CustomERC20Gateway.sol",
           "git_object": "ac78dd0b258d43ac096d77b54126c0b84fa1608e",
           "git_mode": "100644",
-          "sha256": "3bd017d81310fee3e1789294857d1d4733160054dfebe2c8fcdadb0bd6c2db53"
+          "sha256": "41728f663dd6739c3a07f64a50333d0e1150096fcab3eaeb28049e92627f5793"
         }
       ]
     },
@@ -2071,7 +2716,7 @@
           "path": "contracts/contracts/l1/gateways/L1ERC1155Gateway.sol",
           "git_object": "14c99ea9f7e4a466b3d125f1086f01133843088b",
           "git_mode": "100644",
-          "sha256": "ed00594bbddcaa242059fb998bcd67054cf024db7368c7f9a38480a26a3a0215"
+          "sha256": "0598da0655275395bf677a96c707302975e8fb1032449623098ee67fc9793e5c"
         }
       ]
     },
@@ -2086,7 +2731,7 @@
           "path": "contracts/contracts/l1/gateways/L1ERC20Gateway.sol",
           "git_object": "ed469db0c8901cc0ff7c37414876d35f0e214628",
           "git_mode": "100644",
-          "sha256": "9bd230f5aed1d88933e4a0d582bc74d4f61a6b786731cfc92b160ec1454fd793"
+          "sha256": "c86b4c68d43f99f20867d9f316eb0e9b9e4599371259d585a6ccdc56511c4b9a"
         }
       ]
     },
@@ -2101,7 +2746,7 @@
           "path": "contracts/contracts/l1/gateways/L1ERC721Gateway.sol",
           "git_object": "e3f4f9d790dc3a6bbd56551284617082b42714d5",
           "git_mode": "100644",
-          "sha256": "81d748243a11a78cdd03947c7905ff6c1dbed6fecc68096d1464ab4470c625a6"
+          "sha256": "cdb09e65bd665966ae21d3df7a15d4af48b87ed82b990c5d1c0fd80bcf6581b0"
         }
       ]
     },
@@ -2116,7 +2761,7 @@
           "path": "contracts/contracts/l1/gateways/L1ETHGateway.sol",
           "git_object": "a0bfcfb72b605902675254a34ccf94898faf92f9",
           "git_mode": "100644",
-          "sha256": "170e5f042018ffc8a8ad91f6361d0443c1aec148701ef3883348705afcc97032"
+          "sha256": "a90a3b054bcadec882399c211537ee16bc6df43f8bf29263e9b69c02bb265559"
         }
       ]
     },
@@ -2131,7 +2776,7 @@
           "path": "contracts/contracts/l1/gateways/L1GatewayRouter.sol",
           "git_object": "8db8026be7a90cf8a4d38b6d0b58f6f7995017e8",
           "git_mode": "100644",
-          "sha256": "449ec76788472a4beb0be5afb64ded31df6a9e062fb8e37903ab7401cdcc5762"
+          "sha256": "54ed1b1d786076692a059a8f54692d6f6db476a8cb2205fdbbb51ce7cde6607b"
         }
       ]
     },
@@ -2146,7 +2791,7 @@
           "path": "contracts/contracts/l1/gateways/L1ReverseCustomGateway.sol",
           "git_object": "0493147be28caca05bca4c564f7ce79166d80857",
           "git_mode": "100644",
-          "sha256": "726776f859783ed3a5cdd15f7aa4343b772ba7e7b09d9b2bbbe1a5522c9b0791"
+          "sha256": "f43781027eaccaaa703469c65e4e6f2388d99a7f67144dcc5d303fbbe720cd09"
         }
       ]
     },
@@ -2161,7 +2806,7 @@
           "path": "contracts/contracts/l1/gateways/L1StandardERC20Gateway.sol",
           "git_object": "ee34bd80652e311f291eb1454bd0f196610986a7",
           "git_mode": "100644",
-          "sha256": "fa08390e7782043c1515a716615ed6480fa3c37a4bae80d25fdab5cddade7e37"
+          "sha256": "2682151d780fd9813ff83a1ac3f6c3959d8a23f5cb86aa98b942a5829ef3cb2b"
         }
       ]
     },
@@ -2176,7 +2821,7 @@
           "path": "contracts/contracts/l1/gateways/L1WETHGateway.sol",
           "git_object": "2797fd1173bbc0c1b54a5d2ba4c9c7cfaabc9300",
           "git_mode": "100644",
-          "sha256": "8f83ba53b541e8f4d10e476ab3a6be949cce5c6a191e27f7ff7551cb38858fae"
+          "sha256": "67653c8674a95dcef56e64a3a896722883ba39d934af442853c5ec0c7e6f6ef1"
         }
       ]
     },
@@ -2191,7 +2836,7 @@
           "path": "contracts/contracts/l1/gateways/usdc/L1USDCGateway.sol",
           "git_object": "a236bfa86a9e3aab5cc43b7c8dbe45d6bd17f108",
           "git_mode": "100644",
-          "sha256": "ee2f3a1c91efc4c87ba76e94dda08dde12b1c2d18d7b9f217149234490a3b4c2"
+          "sha256": "d29db5fcdc411f96ae0dcc760365050e4ce98165ad774886eb10c40bc9acaeb3"
         }
       ]
     },
@@ -2206,7 +2851,7 @@
           "path": "contracts/contracts/l1/rollup/L1MessageQueueWithGasPriceOracle.sol",
           "git_object": "de353fe91a1d302d6ad2c2ad5cd4213fa55bc8ce",
           "git_mode": "100644",
-          "sha256": "78dc9db2f123eaad9517c4fff930156333f608bd5f6993be47d3b7466c2d46c9"
+          "sha256": "71a70aad3afe2bcd67086b0ceff9fc8544e925d649d28bc48c35a921775ebda2"
         }
       ]
     },
@@ -2221,7 +2866,7 @@
           "path": "contracts/contracts/l1/rollup/MultipleVersionRollupVerifier.sol",
           "git_object": "80af5af3167c8fa8377c8c013f4c168707a0a68c",
           "git_mode": "100644",
-          "sha256": "dc1c881f37d3aa23680d1bc93c0314e6aed481d7e4b4b2c87c7d09dc36770947"
+          "sha256": "ba4ff78401b816dc5a6a8a16780ff8c2cb86c7dbd78a68b176af19efd30ab871"
         }
       ]
     },
@@ -2236,7 +2881,7 @@
           "path": "contracts/contracts/l1/rollup/Rollup.sol",
           "git_object": "c9f932418739476f1971725892b4f47dab47ddd2",
           "git_mode": "100644",
-          "sha256": "06a9555fd0acfc9fc39b4f5c505b285b4e5867bca6dba666422179f232d78b70"
+          "sha256": "44d555ca1adc558565b608800e576a60c0ff08b3fe2af4056a89b171a76cd009"
         }
       ]
     },
@@ -2251,7 +2896,7 @@
           "path": "contracts/contracts/l1/staking/L1Staking.sol",
           "git_object": "9f8af443a4e7654cdd729b48664fa950a1855895",
           "git_mode": "100644",
-          "sha256": "d4506b718f5deeb25c4197c1f0da5eadaad12392c9feb0b003632c4772835b87"
+          "sha256": "354b5a4a724d4099fa3ea62340c81622dc0473456c0c81ffacb60be10f418cde"
         }
       ]
     },
@@ -2266,7 +2911,7 @@
           "path": "contracts/contracts/l2/L2CrossDomainMessenger.sol",
           "git_object": "5ac2a82f510d5a8632360d36ee5274d61dd8db19",
           "git_mode": "100644",
-          "sha256": "7e088e9b2b5618bdfc37eb9a5329f2477cba92918f1fe2404962ecedcb53a514"
+          "sha256": "31ad1ccd946d2c9e0d43d274f6752865fac7a2af7507d43baa7ceda1b5a4466d"
         }
       ]
     },
@@ -2281,7 +2926,7 @@
           "path": "contracts/contracts/l2/gateways/L2CustomERC20Gateway.sol",
           "git_object": "84f2fdba45b9ca2339f21a4169dedd4cc9baa93a",
           "git_mode": "100644",
-          "sha256": "8b7748d5586495bae235051102b5e00ab729ddd1a71f6281573641e656bdbbc4"
+          "sha256": "6c69fc9922213d7618de90b4b4ff1361dc3345f98694572e8f9810ba2f74c207"
         }
       ]
     },
@@ -2296,7 +2941,7 @@
           "path": "contracts/contracts/l2/gateways/L2ERC1155Gateway.sol",
           "git_object": "c1cd66065689d9ff073a9de654a06f44d3a6dbd5",
           "git_mode": "100644",
-          "sha256": "eb2ffc55d60891a343a0daf707f66c42008847e50b823c9018daf52a7fb6dda4"
+          "sha256": "355f97a57eae1a8a3c049b030a310f6595da7c716a1431c10c62a8a203115f8a"
         }
       ]
     },
@@ -2311,7 +2956,7 @@
           "path": "contracts/contracts/l2/gateways/L2ERC20Gateway.sol",
           "git_object": "072952412c6b16acb61193ab02a65412b74765c9",
           "git_mode": "100644",
-          "sha256": "16981505993d65f5da815bd7dfa41c00caa58875d78e2f8763c35eb949bd24e1"
+          "sha256": "57807eb9b0e6401d45d74e42b56bd711c8ea7cbb8a84b0175f954afb580f99ef"
         }
       ]
     },
@@ -2326,7 +2971,7 @@
           "path": "contracts/contracts/l2/gateways/L2ERC721Gateway.sol",
           "git_object": "db83134b49abb49e574a35f9fe610e0734d98681",
           "git_mode": "100644",
-          "sha256": "0c736b075a245781fce9fd832c40f0df558b7290ee77346317eec97460fff2db"
+          "sha256": "f9a9d815ec2ccd6f7eddfebbd2af833587c0a0a23b0343d01e4d161035e0a942"
         }
       ]
     },
@@ -2341,7 +2986,7 @@
           "path": "contracts/contracts/l2/gateways/L2ETHGateway.sol",
           "git_object": "4c4db7ff97c6347de471abc8780fcf58421b5a4e",
           "git_mode": "100644",
-          "sha256": "6ef56bb6f6922a45fe8074dd83d6f0bc351a6f1f249488b65f855cb77352ecb5"
+          "sha256": "063e15ef413370fd122c43bd8d2533bc557f82da828c2faeac60fbeab19114d8"
         }
       ]
     },
@@ -2356,7 +3001,7 @@
           "path": "contracts/contracts/l2/gateways/L2GatewayRouter.sol",
           "git_object": "9e2d4ef48533fcee4d248886bf43c55c9b480027",
           "git_mode": "100644",
-          "sha256": "d089ce4a5dbd74a1beea753a20edd99d745d57f1d5fc59b3bbb09ae76cd45d5b"
+          "sha256": "2db3de3856b372933862857af5fa399533cd72e5c1050df517a35e637c7c5dfb"
         }
       ]
     },
@@ -2371,7 +3016,7 @@
           "path": "contracts/contracts/l2/gateways/L2ReverseCustomGateway.sol",
           "git_object": "8a942c070fcb5191ae163dabf9db580a19b81937",
           "git_mode": "100644",
-          "sha256": "a289f63cb3f6b3780e6004feea822397f4d00ce2d5b8928ec386794fb8d1086c"
+          "sha256": "9778fa8d54234aed826186ae31443b934f46fb9b486fc268bf1721dd2ea66fd4"
         }
       ]
     },
@@ -2386,7 +3031,7 @@
           "path": "contracts/contracts/l2/gateways/L2StandardERC20Gateway.sol",
           "git_object": "83f8ed9f520c1ff5842ad35fba2b52b6d7a70114",
           "git_mode": "100644",
-          "sha256": "ab1861339276334480b325b9d4452fb78f285e748a67468d82e8c4b93f421efc"
+          "sha256": "48eaf3c68ae458b06f308273d525c1870aa92bc032970c362333aeace268d794"
         }
       ]
     },
@@ -2401,7 +3046,7 @@
           "path": "contracts/contracts/l2/gateways/L2WETHGateway.sol",
           "git_object": "cad3b18cf581f9d691976f0bff8c4e613dff0ba7",
           "git_mode": "100644",
-          "sha256": "7f1c860ae6c0a5a7fe51601a621ec5743f91a30efd23f69f247c0366d80a7ed7"
+          "sha256": "09e8ba19c1917b907e2c22818902817b62823c8beab64ea76f6f45b806a54251"
         }
       ]
     },
@@ -2416,7 +3061,7 @@
           "path": "contracts/contracts/l2/gateways/L2WithdrawLockERC20Gateway.sol",
           "git_object": "795fa715fa3b9e095e3c885aa68506051866656c",
           "git_mode": "100644",
-          "sha256": "c396d18e272608c2e547b56e839962deb505e0d19d03981d6672264d5245c00e"
+          "sha256": "02dc5c1f0c6bde48e9ca43634514a1878ac520d034cf007d0fff7d7ab3f6270e"
         }
       ]
     },
@@ -2431,7 +3076,7 @@
           "path": "contracts/contracts/l2/gateways/usdc/L2USDCGateway.sol",
           "git_object": "71644321a8abf01aad79809d1cb4c5a376ac7803",
           "git_mode": "100644",
-          "sha256": "e4d74c8d8cb5bd2997ad36dbe5c2958175d585e27470db157c403406937a2fdd"
+          "sha256": "3e31716834ce7f91912db3e2e64804e70219f6887672e14652a54b22129b1068"
         }
       ]
     },
@@ -2446,7 +3091,7 @@
           "path": "contracts/contracts/l2/staking/Distribute.sol",
           "git_object": "c7b132cad6c381727ac4e9556f658575ee2409d6",
           "git_mode": "100644",
-          "sha256": "966fcb18cbe925ff48772a49fb56a34ce5d2c0b526819e0519c11665e589ffe7"
+          "sha256": "d396bfdb2abdfaf65afc8d3a18419d9d4cd65b429da29937c3a393929be3c339"
         }
       ]
     },
@@ -2461,7 +3106,7 @@
           "path": "contracts/contracts/l2/staking/Gov.sol",
           "git_object": "7edf13a072534f99670f6f2d54e26eccf8ac18d8",
           "git_mode": "100644",
-          "sha256": "2c254099530a3bdc4e2b7a6ce1e80cb29f9dac46c8ae377d0d3b399866da0533"
+          "sha256": "427080ceb445cc37ca5b9f2378648388ff85f464a46a6a80d373f9f1293d949d"
         }
       ]
     },
@@ -2476,7 +3121,7 @@
           "path": "contracts/contracts/l2/staking/L2Staking.sol",
           "git_object": "72daad1e9e6a2f2680ebd84ea9d7a29016bba2a6",
           "git_mode": "100644",
-          "sha256": "216f56205ff219f9a5758e6ce6b3833b324c1b90c7f2fd87d2bf256fb502daa9"
+          "sha256": "9d3df05251d839225d504f5778eab9efa835d3cb179757b3ef0335a6644291ce"
         }
       ]
     },
@@ -2491,7 +3136,7 @@
           "path": "contracts/contracts/l2/staking/Record.sol",
           "git_object": "1d218f69b892246f3e06580d0c5d0f457cfd97f8",
           "git_mode": "100644",
-          "sha256": "581bcb3595c4251bda93af586d49119ce20c7fb9a0ff32e3f1b393c3085a40b2"
+          "sha256": "15e7b179b67fbb9318c600206be26a2e2707c6d2d1f8db189971ec3dc63b1717"
         }
       ]
     },
@@ -2506,7 +3151,7 @@
           "path": "contracts/contracts/l2/staking/Sequencer.sol",
           "git_object": "69736117fb0767392aa5982b51537352d7faccdc",
           "git_mode": "100644",
-          "sha256": "0dc121e4dca64f22c441db77819ce1dd4a26df70caea83da3dd346b576da591e"
+          "sha256": "fc8366db37c7256335e19271003818fcae9613fe65fb4bf44c439c951aefabad"
         }
       ]
     },
@@ -2521,7 +3166,7 @@
           "path": "contracts/contracts/l2/system/GasPriceOracle.sol",
           "git_object": "1d3bd5b188295cd9066cc8e042847ddbfe986224",
           "git_mode": "100644",
-          "sha256": "14a786e980cad804e098b82838948a13315147a4b90ea482f6da9a2abf26c94c"
+          "sha256": "85475e3cbd9e4a0e353b26b6dc7595675679b7da3a75138ee3127b87ab28514b"
         }
       ]
     },
@@ -2536,7 +3181,7 @@
           "path": "contracts/contracts/l2/system/L2ToL1MessagePasser.sol",
           "git_object": "53c17f234311cc075a3ada7729bb91234b5d20ce",
           "git_mode": "100644",
-          "sha256": "b5975262b2895377fc8283048ef091867295efc652f354a891a483086d66d375"
+          "sha256": "7a5f295805447c6a07311a2e5835e4852a78c73fa913e15e2b42677d520a2c57"
         }
       ]
     },
@@ -2551,7 +3196,7 @@
           "path": "contracts/contracts/l2/system/L2TxFeeVault.sol",
           "git_object": "0c10c012866b5bcfaf1d180a3c984674c4eacda4",
           "git_mode": "100644",
-          "sha256": "36762106c95a73f40b3c57f5cba683f8aaafe8bd2414cc16b95ead2082dc9ea4"
+          "sha256": "dccba3786e925c384a4b70f03736c78d735d019934a93f44ac4e081183bd5a4f"
         }
       ]
     },
@@ -2566,7 +3211,7 @@
           "path": "contracts/contracts/l2/system/MorphToken.sol",
           "git_object": "d2a98933aea35da21c25b8d302abaff11f7c9f8a",
           "git_mode": "100644",
-          "sha256": "b923691727ba0f2b51eb3d5a8eb35dca241b3b2ae6ce2dfaa5739a4bd9d44848"
+          "sha256": "c291b4b2e6c437750a78f11da56b135267a9fe3a1401e190860b02451f1c1700"
         }
       ]
     },
@@ -2596,7 +3241,7 @@
           "path": "contracts/contracts/libraries/CrossDomainMessenger.sol",
           "git_object": "57f02b0ed2d0a826d5df17a69b19b8a9cf99ed30",
           "git_mode": "100644",
-          "sha256": "2e5e0b326b5d89fea1c17de1b80a7a5d175f7ff1329b55b82e4c3140f25729b8"
+          "sha256": "c12265a6c6ab2c84c3ceec31395875c894fb86deedc30a75ce46a196ff4a739f"
         }
       ]
     },
@@ -2611,7 +3256,7 @@
           "path": "contracts/contracts/libraries/External.sol",
           "git_object": "cd77e519ca2cc731758dd225944f502a8f7a2d01",
           "git_mode": "100644",
-          "sha256": "4452fc3a00ebd18b354c0949b13863bfea35403c59b9ab47a3c53a0e73782982"
+          "sha256": "35173dddbcba41f89f0bf19667ce44b5667ba701862e8b95e812e31ed76b95b5"
         }
       ]
     },
@@ -2656,7 +3301,7 @@
           "path": "contracts/contracts/libraries/common/OwnableBase.sol",
           "git_object": "f7572d908dedfa3be5d7a80adff3f966e1cbe301",
           "git_mode": "100644",
-          "sha256": "11ca53d552873ec1ead81688513cc77d061105d46bea6c4d89e37a98df1208ea"
+          "sha256": "297a68bede2c9b74cb86702992b41832057ba4d01351009769a6cf9266e3ecba"
         }
       ]
     },
@@ -2731,7 +3376,7 @@
           "path": "contracts/contracts/libraries/gateway/GatewayBase.sol",
           "git_object": "9f5f176721ad2ae72bfbf7b06806876302d5eb89",
           "git_mode": "100644",
-          "sha256": "87a0f49ed8508f94b7981f7c6fc8c7fd1e5acfb4540fcc9aa7ddcaefe520c276"
+          "sha256": "c6484e3488ee9ec53cc0d74e87b5d95a58fa0b7193128b9cb0000cf6a6f942eb"
         }
       ]
     },
@@ -2761,7 +3406,7 @@
           "path": "contracts/contracts/libraries/token/MorphStandardERC20.sol",
           "git_object": "f151b7d0a6396b2c8349dd5bf206e0be401f64e6",
           "git_mode": "100644",
-          "sha256": "db658250265938c484c7b5b0712303524fc02cb7a2c3221c85e6a605e3a21ab0"
+          "sha256": "0878b47e394c42ee932321b1f27231557764bdb2f4396812ad5f916716edf993"
         }
       ]
     },
@@ -2791,7 +3436,7 @@
           "path": "contracts/contracts/libraries/verifier/RollupVerifier.sol",
           "git_object": "70326e601e06d5833d6574bc4ad6d6a2be91754b",
           "git_mode": "100644",
-          "sha256": "4806afde66aaf0d1a5aef489952627114f40d1114657d5957c02bed552bec3c2"
+          "sha256": "125f763a48f97aad86609d1d8146ea20025f7a2509b25e02d7cadee4e18ed8fe"
         }
       ]
     },
@@ -2806,7 +3451,7 @@
           "path": "contracts/contracts/libraries/verifier/ZkEvmVerifierV1.sol",
           "git_object": "52da6a8c095194b1fdb95dc31c14c99573921214",
           "git_mode": "100644",
-          "sha256": "0b37ee21951ab4f1b83df782c502b208df8f46266a53673d28354b7005972ecd"
+          "sha256": "ebf2fed5b90a97b5f2edda41a922d971626b829df87319f14a36bc2d89a27baf"
         }
       ]
     },
@@ -2821,7 +3466,7 @@
           "path": "contracts/contracts/l2/staking/Distribute.sol",
           "git_object": "ffab411407bd37e44cceea6a1956c07f8c7d1785",
           "git_mode": "100644",
-          "sha256": "e5bd55e815411354c73b92514c9f50c4d41d1446e6bb9a210943e2fc04dde710"
+          "sha256": "4e1b49f5f93869fbb1c9d960f0a189b8476acd4b2943685e36f19fed23987f04"
         }
       ]
     },
@@ -2836,7 +3481,7 @@
           "path": "contracts/contracts/l1/rollup/Rollup.sol",
           "git_object": "4e40aaa87f05e1229cd2601ad78850bb90bfc7ae",
           "git_mode": "100644",
-          "sha256": "0308516c6775cd53cb4114a4109527f22e94f80ef572b1084473c5cbcc5bc499"
+          "sha256": "f896753ac497b5cd53d1abd7bb906e77b621d6a31b5b9c411352ccf192397b36"
         }
       ]
     },
@@ -2851,7 +3496,7 @@
           "path": "contracts/contracts/l2/staking/Distribute.sol",
           "git_object": "35382d8b26251dbf24081ad893c490917d69e826",
           "git_mode": "100644",
-          "sha256": "870d33a3d7f13597f834451612ce190e2b8d28a4eea2016f9fb82075abf22d38"
+          "sha256": "2d479803e0707b92ec797d00264a0d270a0e6cd29e146d4618dfde9685053adc"
         }
       ]
     },
@@ -2866,7 +3511,7 @@
           "path": "contracts/contracts/l2/staking/L2Staking.sol",
           "git_object": "3e0984ec7778d714bbd5783527a8533c863a408a",
           "git_mode": "100644",
-          "sha256": "0f687436f39c7ad85b5c7308c0fe40fa197ac99f2274db5fbad16e48cf5efdf1"
+          "sha256": "fb0e50885c4c2b8f5b78572fa71b44db5d511a8e30a8bb68160bcc9626cea91b"
         }
       ]
     },
@@ -2881,7 +3526,7 @@
           "path": "contracts/contracts/l2/system/MorphToken.sol",
           "git_object": "91fd57574bdd642296fa9c887dfbbebc2744a935",
           "git_mode": "100644",
-          "sha256": "1399a8c748556096e22bd10d81ea3026bc3e3d696e7400496d11cb8538f4b535"
+          "sha256": "155dae8c0d9384a138e818ef20795400cec1557f32d096008dfd587f7fb505d3"
         }
       ]
     },
@@ -2896,7 +3541,7 @@
           "path": "contracts/contracts/l1/rollup/Rollup.sol",
           "git_object": "be70b3ce42d640c2ed12f603af3802b130d29ff9",
           "git_mode": "100644",
-          "sha256": "9faa15de50266a968ab9138de107aed9a2ab5465e9452b1670bb54ed45a9112c"
+          "sha256": "a735efaa8f248b3684597885a318082b43137b5e6dbdaa689a03635813f520e7"
         }
       ]
     },
@@ -2911,7 +3556,7 @@
           "path": "contracts/contracts/l2/staking/L2Staking.sol",
           "git_object": "339bb88bf42b9851e39948447f7f048adeec7db1",
           "git_mode": "100644",
-          "sha256": "1c6c31e994ba57b565e73f171941d04bf8520f808dd9ca8f0540573aacc3cbcb"
+          "sha256": "3698070ee3015c0377a785b65e7fd9ae141611dec932ede2ec59bab3cd6880c4"
         }
       ]
     },
@@ -2926,7 +3571,7 @@
           "path": "contracts/contracts/l2/system/L2TokenRegistry.sol",
           "git_object": "3ea5ac4b161f249efa9bd01b7ec3d3f0efeb271d",
           "git_mode": "100644",
-          "sha256": "108b45ff92f386237506d6b39c5a89ecbf1cb1e75db6d6719b5ff5ac38e9d267"
+          "sha256": "27077c39ac29c23ea07297b9c1b100caa5e0c47e49b2d4ec17e51008e8fe483b"
         }
       ]
     },
@@ -2941,7 +3586,7 @@
           "path": "contracts/contracts/l2/system/L2TxFeeVault.sol",
           "git_object": "7dffd3772b52f16d1f663dcbe421e2d37b4e2c4f",
           "git_mode": "100644",
-          "sha256": "2c243ce1e5563a26c4e1d64f60a521116bb7b8cf7a779ee72d170dce5f005f30"
+          "sha256": "3cbb68fe69bf01a4d8c981fa9d42296c883043fb29824e7bf8d915929e90d970"
         }
       ]
     }
@@ -3312,5 +3957,1465 @@
       "reason": "path kind other is not fetched"
     }
   ],
-  "unavailable": []
+  "unavailable": [],
+  "imports": {
+    "morph-l2/morph": {
+      "1f623e0eaece566ef92a22615ab8ddff9bcee206": {
+        "contracts/contracts/L1/staking/IL1Staking.sol": [],
+        "contracts/contracts/L1/staking/L1Staking.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "../../libraries/common/Types.sol",
+            "path": "contracts/contracts/libraries/common/Types.sol"
+          },
+          {
+            "import": "../../libraries/staking/Staking.sol",
+            "path": "contracts/contracts/libraries/staking/Staking.sol"
+          },
+          {
+            "import": "./IL1Staking.sol",
+            "path": "contracts/contracts/L1/staking/IL1Staking.sol"
+          },
+          {
+            "import": "../../L2/staking/IL2Staking.sol",
+            "path": "contracts/contracts/L2/staking/IL2Staking.sol"
+          }
+        ],
+        "contracts/contracts/L2/IL2CrossDomainMessenger.sol": [
+          {
+            "import": "../libraries/ICrossDomainMessenger.sol",
+            "path": "contracts/contracts/libraries/ICrossDomainMessenger.sol"
+          }
+        ],
+        "contracts/contracts/L2/staking/Distribute.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "./IL2Staking.sol",
+            "path": "contracts/contracts/L2/staking/IL2Staking.sol"
+          },
+          {
+            "import": "./IRecord.sol",
+            "path": "contracts/contracts/L2/staking/IRecord.sol"
+          },
+          {
+            "import": "./IDistribute.sol",
+            "path": "contracts/contracts/L2/staking/IDistribute.sol"
+          },
+          {
+            "import": "../system/IMorphToken.sol",
+            "path": "contracts/contracts/L2/system/IMorphToken.sol"
+          }
+        ],
+        "contracts/contracts/L2/staking/Gov.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "./ISequencer.sol",
+            "path": "contracts/contracts/L2/staking/ISequencer.sol"
+          },
+          {
+            "import": "./IGov.sol",
+            "path": "contracts/contracts/L2/staking/IGov.sol"
+          },
+          {
+            "import": "./IL2Staking.sol",
+            "path": "contracts/contracts/L2/staking/IL2Staking.sol"
+          }
+        ],
+        "contracts/contracts/L2/staking/IDistribute.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol"
+          }
+        ],
+        "contracts/contracts/L2/staking/IGov.sol": [],
+        "contracts/contracts/L2/staking/IL2Staking.sol": [
+          {
+            "import": "../../libraries/common/Types.sol",
+            "path": "contracts/contracts/libraries/common/Types.sol"
+          }
+        ],
+        "contracts/contracts/L2/staking/IRecord.sol": [
+          {
+            "import": "../../libraries/common/Types.sol",
+            "path": "contracts/contracts/libraries/common/Types.sol"
+          }
+        ],
+        "contracts/contracts/L2/staking/ISequencer.sol": [
+          {
+            "import": "../../libraries/common/Types.sol",
+            "path": "contracts/contracts/libraries/common/Types.sol"
+          }
+        ],
+        "contracts/contracts/L2/staking/L2Staking.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/common/Types.sol",
+            "path": "contracts/contracts/libraries/common/Types.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "../../libraries/staking/Staking.sol",
+            "path": "contracts/contracts/libraries/staking/Staking.sol"
+          },
+          {
+            "import": "./IL2Staking.sol",
+            "path": "contracts/contracts/L2/staking/IL2Staking.sol"
+          },
+          {
+            "import": "./ISequencer.sol",
+            "path": "contracts/contracts/L2/staking/ISequencer.sol"
+          },
+          {
+            "import": "./IDistribute.sol",
+            "path": "contracts/contracts/L2/staking/IDistribute.sol"
+          },
+          {
+            "import": "../system/IMorphToken.sol",
+            "path": "contracts/contracts/L2/system/IMorphToken.sol"
+          }
+        ],
+        "contracts/contracts/L2/system/IMorphToken.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol"
+          }
+        ],
+        "contracts/contracts/L2/system/L2TxFeeVault.sol": [
+          {
+            "import": "../IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/L2/IL2CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../../libraries/common/OwnableBase.sol",
+            "path": "contracts/contracts/libraries/common/OwnableBase.sol"
+          }
+        ],
+        "contracts/contracts/L2/system/MorphToken.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "../staking/IL2Staking.sol",
+            "path": "contracts/contracts/L2/staking/IL2Staking.sol"
+          },
+          {
+            "import": "./IMorphToken.sol",
+            "path": "contracts/contracts/L2/system/IMorphToken.sol"
+          }
+        ],
+        "contracts/contracts/libraries/ICrossDomainMessenger.sol": [],
+        "contracts/contracts/libraries/common/OwnableBase.sol": [],
+        "contracts/contracts/libraries/common/Types.sol": [],
+        "contracts/contracts/libraries/constants/Predeploys.sol": [],
+        "contracts/contracts/libraries/staking/Staking.sol": [
+          {
+            "import": "../ICrossDomainMessenger.sol",
+            "path": "contracts/contracts/libraries/ICrossDomainMessenger.sol"
+          }
+        ]
+      },
+      "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769": {
+        "contracts/contracts/interfaces/IFiatToken.sol": [],
+        "contracts/contracts/interfaces/IUSDCBurnableSourceBridge.sol": [],
+        "contracts/contracts/interfaces/IUSDCDestinationBridge.sol": [],
+        "contracts/contracts/interfaces/IWETH.sol": [],
+        "contracts/contracts/l1/IL1CrossDomainMessenger.sol": [
+          {
+            "import": "../libraries/ICrossDomainMessenger.sol",
+            "path": "contracts/contracts/libraries/ICrossDomainMessenger.sol"
+          }
+        ],
+        "contracts/contracts/l1/L1CrossDomainMessenger.sol": [
+          {
+            "import": "../libraries/callbacks/IMessageDropCallback.sol",
+            "path": "contracts/contracts/libraries/callbacks/IMessageDropCallback.sol"
+          },
+          {
+            "import": "../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "../libraries/constants/Constants.sol",
+            "path": "contracts/contracts/libraries/constants/Constants.sol"
+          },
+          {
+            "import": "../libraries/CrossDomainMessenger.sol",
+            "path": "contracts/contracts/libraries/CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../libraries/ICrossDomainMessenger.sol",
+            "path": "contracts/contracts/libraries/ICrossDomainMessenger.sol"
+          },
+          {
+            "import": "./rollup/IL1MessageQueue.sol",
+            "path": "contracts/contracts/l1/rollup/IL1MessageQueue.sol"
+          },
+          {
+            "import": "./rollup/IRollup.sol",
+            "path": "contracts/contracts/l1/rollup/IRollup.sol"
+          },
+          {
+            "import": "../libraries/common/Verify.sol",
+            "path": "contracts/contracts/libraries/common/Verify.sol"
+          },
+          {
+            "import": "./IL1CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l1/IL1CrossDomainMessenger.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/EnforcedTxGateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/cryptography/ECDSAUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/cryptography/ECDSAUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/cryptography/EIP712Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol"
+          },
+          {
+            "import": "../rollup/IL1MessageQueue.sol",
+            "path": "contracts/contracts/l1/rollup/IL1MessageQueue.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/IL1ERC1155Gateway.sol": [],
+        "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol": [],
+        "contracts/contracts/l1/gateways/IL1ERC721Gateway.sol": [],
+        "contracts/contracts/l1/gateways/IL1ETHGateway.sol": [],
+        "contracts/contracts/l1/gateways/IL1GatewayRouter.sol": [
+          {
+            "import": "./IL1ETHGateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ETHGateway.sol"
+          },
+          {
+            "import": "./IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/L1CustomERC20Gateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol"
+          },
+          {
+            "import": "../../l2/gateways/IL2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol"
+          },
+          {
+            "import": "../IL1CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l1/IL1CrossDomainMessenger.sol"
+          },
+          {
+            "import": "./IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          },
+          {
+            "import": "./L1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/L1ERC20Gateway.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/L1ERC1155Gateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC1155/IERC1155Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC1155/IERC1155Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC1155/utils/ERC1155HolderUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC1155/utils/ERC1155HolderUpgradeable.sol"
+          },
+          {
+            "import": "../../l2/gateways/IL2ERC1155Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC1155Gateway.sol"
+          },
+          {
+            "import": "../IL1CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l1/IL1CrossDomainMessenger.sol"
+          },
+          {
+            "import": "./IL1ERC1155Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC1155Gateway.sol"
+          },
+          {
+            "import": "../../libraries/callbacks/IMessageDropCallback.sol",
+            "path": "contracts/contracts/libraries/callbacks/IMessageDropCallback.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/L1ERC20Gateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol"
+          },
+          {
+            "import": "./IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "./IL1GatewayRouter.sol",
+            "path": "contracts/contracts/l1/gateways/IL1GatewayRouter.sol"
+          },
+          {
+            "import": "../../libraries/callbacks/IMessageDropCallback.sol",
+            "path": "contracts/contracts/libraries/callbacks/IMessageDropCallback.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          },
+          {
+            "import": "../../l2/gateways/IL2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/L1ERC721Gateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC721/IERC721Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC721/IERC721Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC721/utils/ERC721HolderUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC721/utils/ERC721HolderUpgradeable.sol"
+          },
+          {
+            "import": "../../l2/gateways/IL2ERC721Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC721Gateway.sol"
+          },
+          {
+            "import": "../IL1CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l1/IL1CrossDomainMessenger.sol"
+          },
+          {
+            "import": "./IL1ERC721Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC721Gateway.sol"
+          },
+          {
+            "import": "../../libraries/callbacks/IMessageDropCallback.sol",
+            "path": "contracts/contracts/libraries/callbacks/IMessageDropCallback.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/L1ETHGateway.sol": [
+          {
+            "import": "../../l2/gateways/IL2ETHGateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ETHGateway.sol"
+          },
+          {
+            "import": "../IL1CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l1/IL1CrossDomainMessenger.sol"
+          },
+          {
+            "import": "./IL1ETHGateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ETHGateway.sol"
+          },
+          {
+            "import": "../../libraries/callbacks/IMessageDropCallback.sol",
+            "path": "contracts/contracts/libraries/callbacks/IMessageDropCallback.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/L1GatewayRouter.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol"
+          },
+          {
+            "import": "./IL1ETHGateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ETHGateway.sol"
+          },
+          {
+            "import": "./IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "./IL1GatewayRouter.sol",
+            "path": "contracts/contracts/l1/gateways/IL1GatewayRouter.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/L1ReverseCustomGateway.sol": [
+          {
+            "import": "../../l2/gateways/IL2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol"
+          },
+          {
+            "import": "../IL1CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l1/IL1CrossDomainMessenger.sol"
+          },
+          {
+            "import": "./IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "../../libraries/token/IMorphERC20Upgradeable.sol",
+            "path": "contracts/contracts/libraries/token/IMorphERC20Upgradeable.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          },
+          {
+            "import": "./L1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/L1ERC20Gateway.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/L1StandardERC20Gateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/ClonesUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/proxy/ClonesUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol"
+          },
+          {
+            "import": "../../l2/gateways/IL2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol"
+          },
+          {
+            "import": "../IL1CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l1/IL1CrossDomainMessenger.sol"
+          },
+          {
+            "import": "./IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          },
+          {
+            "import": "./L1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/L1ERC20Gateway.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/L1WETHGateway.sol": [
+          {
+            "import": "../../interfaces/IWETH.sol",
+            "path": "contracts/contracts/interfaces/IWETH.sol"
+          },
+          {
+            "import": "../../l2/gateways/IL2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol"
+          },
+          {
+            "import": "../IL1CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l1/IL1CrossDomainMessenger.sol"
+          },
+          {
+            "import": "./IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          },
+          {
+            "import": "./L1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/L1ERC20Gateway.sol"
+          }
+        ],
+        "contracts/contracts/l1/gateways/usdc/L1USDCGateway.sol": [
+          {
+            "import": "../../../interfaces/IFiatToken.sol",
+            "path": "contracts/contracts/interfaces/IFiatToken.sol"
+          },
+          {
+            "import": "../../../interfaces/IUSDCBurnableSourceBridge.sol",
+            "path": "contracts/contracts/interfaces/IUSDCBurnableSourceBridge.sol"
+          },
+          {
+            "import": "../../../l2/gateways/IL2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol"
+          },
+          {
+            "import": "../../IL1CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l1/IL1CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "../../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          },
+          {
+            "import": "../L1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/L1ERC20Gateway.sol"
+          }
+        ],
+        "contracts/contracts/l1/rollup/IL1MessageQueue.sol": [],
+        "contracts/contracts/l1/rollup/IL1MessageQueueWithGasPriceOracle.sol": [],
+        "contracts/contracts/l1/rollup/IRollup.sol": [],
+        "contracts/contracts/l1/rollup/L1MessageQueueWithGasPriceOracle.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/structs/BitMapsUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/structs/BitMapsUpgradeable.sol"
+          },
+          {
+            "import": "./IL1MessageQueue.sol",
+            "path": "contracts/contracts/l1/rollup/IL1MessageQueue.sol"
+          },
+          {
+            "import": "./IL1MessageQueueWithGasPriceOracle.sol",
+            "path": "contracts/contracts/l1/rollup/IL1MessageQueueWithGasPriceOracle.sol"
+          },
+          {
+            "import": "../../libraries/common/AddressAliasHelper.sol",
+            "path": "contracts/contracts/libraries/common/AddressAliasHelper.sol"
+          },
+          {
+            "import": "../../libraries/common/IWhitelist.sol",
+            "path": "contracts/contracts/libraries/common/IWhitelist.sol"
+          }
+        ],
+        "contracts/contracts/l1/rollup/MultipleVersionRollupVerifier.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "./IRollup.sol",
+            "path": "contracts/contracts/l1/rollup/IRollup.sol"
+          },
+          {
+            "import": "../../libraries/verifier/IRollupVerifier.sol",
+            "path": "contracts/contracts/libraries/verifier/IRollupVerifier.sol"
+          },
+          {
+            "import": "../../libraries/verifier/IZkEvmVerifier.sol",
+            "path": "contracts/contracts/libraries/verifier/IZkEvmVerifier.sol"
+          }
+        ],
+        "contracts/contracts/l1/rollup/Rollup.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/codec/BatchHeaderCodecV0.sol",
+            "path": "contracts/contracts/libraries/codec/BatchHeaderCodecV0.sol"
+          },
+          {
+            "import": "../../libraries/codec/ChunkCodecV0.sol",
+            "path": "contracts/contracts/libraries/codec/ChunkCodecV0.sol"
+          },
+          {
+            "import": "../../libraries/verifier/IRollupVerifier.sol",
+            "path": "contracts/contracts/libraries/verifier/IRollupVerifier.sol"
+          },
+          {
+            "import": "./IL1MessageQueue.sol",
+            "path": "contracts/contracts/l1/rollup/IL1MessageQueue.sol"
+          },
+          {
+            "import": "./IRollup.sol",
+            "path": "contracts/contracts/l1/rollup/IRollup.sol"
+          },
+          {
+            "import": "../staking/IL1Staking.sol",
+            "path": "contracts/contracts/l1/staking/IL1Staking.sol"
+          }
+        ],
+        "contracts/contracts/l1/staking/IL1Staking.sol": [],
+        "contracts/contracts/l1/staking/L1Staking.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "../../libraries/common/Types.sol",
+            "path": "contracts/contracts/libraries/common/Types.sol"
+          },
+          {
+            "import": "../../libraries/staking/Staking.sol",
+            "path": "contracts/contracts/libraries/staking/Staking.sol"
+          },
+          {
+            "import": "./IL1Staking.sol",
+            "path": "contracts/contracts/l1/staking/IL1Staking.sol"
+          },
+          {
+            "import": "../../l2/staking/IL2Staking.sol",
+            "path": "contracts/contracts/l2/staking/IL2Staking.sol"
+          }
+        ],
+        "contracts/contracts/l2/IL2CrossDomainMessenger.sol": [
+          {
+            "import": "../libraries/ICrossDomainMessenger.sol",
+            "path": "contracts/contracts/libraries/ICrossDomainMessenger.sol"
+          }
+        ],
+        "contracts/contracts/l2/L2CrossDomainMessenger.sol": [
+          {
+            "import": "../libraries/common/AddressAliasHelper.sol",
+            "path": "contracts/contracts/libraries/common/AddressAliasHelper.sol"
+          },
+          {
+            "import": "../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "../libraries/constants/Constants.sol",
+            "path": "contracts/contracts/libraries/constants/Constants.sol"
+          },
+          {
+            "import": "../libraries/CrossDomainMessenger.sol",
+            "path": "contracts/contracts/libraries/CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../libraries/CrossDomainMessenger.sol",
+            "path": "contracts/contracts/libraries/CrossDomainMessenger.sol"
+          },
+          {
+            "import": "./system/L2ToL1MessagePasser.sol",
+            "path": "contracts/contracts/l2/system/L2ToL1MessagePasser.sol"
+          },
+          {
+            "import": "./IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/IL2ERC1155Gateway.sol": [],
+        "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol": [],
+        "contracts/contracts/l2/gateways/IL2ERC721Gateway.sol": [],
+        "contracts/contracts/l2/gateways/IL2ETHGateway.sol": [],
+        "contracts/contracts/l2/gateways/IL2GatewayRouter.sol": [
+          {
+            "import": "./IL2ETHGateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ETHGateway.sol"
+          },
+          {
+            "import": "./IL2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/L2CustomERC20Gateway.sol": [
+          {
+            "import": "./L2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/L2ERC20Gateway.sol"
+          },
+          {
+            "import": "../IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../../l1/gateways/IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          },
+          {
+            "import": "../../libraries/token/IMorphERC20Upgradeable.sol",
+            "path": "contracts/contracts/libraries/token/IMorphERC20Upgradeable.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/L2ERC1155Gateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC1155/utils/ERC1155HolderUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC1155/utils/ERC1155HolderUpgradeable.sol"
+          },
+          {
+            "import": "./IL2ERC1155Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC1155Gateway.sol"
+          },
+          {
+            "import": "../IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../../l1/gateways/IL1ERC1155Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC1155Gateway.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          },
+          {
+            "import": "../../libraries/token/IMorphERC1155.sol",
+            "path": "contracts/contracts/libraries/token/IMorphERC1155.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/L2ERC20Gateway.sol": [
+          {
+            "import": "./IL2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/L2ERC721Gateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC721/utils/ERC721HolderUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC721/utils/ERC721HolderUpgradeable.sol"
+          },
+          {
+            "import": "./IL2ERC721Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC721Gateway.sol"
+          },
+          {
+            "import": "../IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../../l1/gateways/IL1ERC721Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC721Gateway.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          },
+          {
+            "import": "../../libraries/token/IMorphERC721.sol",
+            "path": "contracts/contracts/libraries/token/IMorphERC721.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/L2ETHGateway.sol": [
+          {
+            "import": "../../l1/gateways/IL1ETHGateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ETHGateway.sol"
+          },
+          {
+            "import": "../IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol"
+          },
+          {
+            "import": "./IL2ETHGateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ETHGateway.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/L2GatewayRouter.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol"
+          },
+          {
+            "import": "./IL2GatewayRouter.sol",
+            "path": "contracts/contracts/l2/gateways/IL2GatewayRouter.sol"
+          },
+          {
+            "import": "./IL2ETHGateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ETHGateway.sol"
+          },
+          {
+            "import": "./IL2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/L2ReverseCustomGateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol"
+          },
+          {
+            "import": "./IL2GatewayRouter.sol",
+            "path": "contracts/contracts/l2/gateways/IL2GatewayRouter.sol"
+          },
+          {
+            "import": "./L2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/L2ERC20Gateway.sol"
+          },
+          {
+            "import": "../IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../../l1/gateways/IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/L2StandardERC20Gateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/AddressUpgradeable.sol"
+          },
+          {
+            "import": "./L2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/L2ERC20Gateway.sol"
+          },
+          {
+            "import": "../IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../../l1/gateways/IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "../../libraries/token/IMorphERC20Upgradeable.sol",
+            "path": "contracts/contracts/libraries/token/IMorphERC20Upgradeable.sol"
+          },
+          {
+            "import": "../../libraries/token/MorphStandardERC20.sol",
+            "path": "contracts/contracts/libraries/token/MorphStandardERC20.sol"
+          },
+          {
+            "import": "../../libraries/token/IMorphStandardERC20Factory.sol",
+            "path": "contracts/contracts/libraries/token/IMorphStandardERC20Factory.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/L2WETHGateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol"
+          },
+          {
+            "import": "./L2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/L2ERC20Gateway.sol"
+          },
+          {
+            "import": "../IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../../interfaces/IWETH.sol",
+            "path": "contracts/contracts/interfaces/IWETH.sol"
+          },
+          {
+            "import": "../../l1/gateways/IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/L2WithdrawLockERC20Gateway.sol": [
+          {
+            "import": "./L2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/L2ERC20Gateway.sol"
+          },
+          {
+            "import": "../IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../../l1/gateways/IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          },
+          {
+            "import": "../../libraries/token/IMorphERC20Upgradeable.sol",
+            "path": "contracts/contracts/libraries/token/IMorphERC20Upgradeable.sol"
+          }
+        ],
+        "contracts/contracts/l2/gateways/usdc/L2USDCGateway.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol"
+          },
+          {
+            "import": "../../../interfaces/IFiatToken.sol",
+            "path": "contracts/contracts/interfaces/IFiatToken.sol"
+          },
+          {
+            "import": "../../../interfaces/IUSDCDestinationBridge.sol",
+            "path": "contracts/contracts/interfaces/IUSDCDestinationBridge.sol"
+          },
+          {
+            "import": "../../../l1/gateways/IL1ERC20Gateway.sol",
+            "path": "contracts/contracts/l1/gateways/IL1ERC20Gateway.sol"
+          },
+          {
+            "import": "../IL2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/IL2ERC20Gateway.sol"
+          },
+          {
+            "import": "../../IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../../../libraries/gateway/GatewayBase.sol",
+            "path": "contracts/contracts/libraries/gateway/GatewayBase.sol"
+          },
+          {
+            "import": "../L2ERC20Gateway.sol",
+            "path": "contracts/contracts/l2/gateways/L2ERC20Gateway.sol"
+          }
+        ],
+        "contracts/contracts/l2/staking/Distribute.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "./IDistribute.sol",
+            "path": "contracts/contracts/l2/staking/IDistribute.sol"
+          },
+          {
+            "import": "../system/IMorphToken.sol",
+            "path": "contracts/contracts/l2/system/IMorphToken.sol"
+          }
+        ],
+        "contracts/contracts/l2/staking/Gov.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "./ISequencer.sol",
+            "path": "contracts/contracts/l2/staking/ISequencer.sol"
+          },
+          {
+            "import": "./IGov.sol",
+            "path": "contracts/contracts/l2/staking/IGov.sol"
+          }
+        ],
+        "contracts/contracts/l2/staking/IDistribute.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol"
+          }
+        ],
+        "contracts/contracts/l2/staking/IGov.sol": [],
+        "contracts/contracts/l2/staking/IL2Staking.sol": [
+          {
+            "import": "../../libraries/common/Types.sol",
+            "path": "contracts/contracts/libraries/common/Types.sol"
+          }
+        ],
+        "contracts/contracts/l2/staking/IRecord.sol": [],
+        "contracts/contracts/l2/staking/ISequencer.sol": [],
+        "contracts/contracts/l2/staking/L2Staking.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/common/Types.sol",
+            "path": "contracts/contracts/libraries/common/Types.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "../../libraries/staking/Staking.sol",
+            "path": "contracts/contracts/libraries/staking/Staking.sol"
+          },
+          {
+            "import": "./IL2Staking.sol",
+            "path": "contracts/contracts/l2/staking/IL2Staking.sol"
+          },
+          {
+            "import": "./ISequencer.sol",
+            "path": "contracts/contracts/l2/staking/ISequencer.sol"
+          },
+          {
+            "import": "./IDistribute.sol",
+            "path": "contracts/contracts/l2/staking/IDistribute.sol"
+          },
+          {
+            "import": "../system/IMorphToken.sol",
+            "path": "contracts/contracts/l2/system/IMorphToken.sol"
+          }
+        ],
+        "contracts/contracts/l2/staking/Record.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "../system/IMorphToken.sol",
+            "path": "contracts/contracts/l2/system/IMorphToken.sol"
+          },
+          {
+            "import": "./IL2Staking.sol",
+            "path": "contracts/contracts/l2/staking/IL2Staking.sol"
+          },
+          {
+            "import": "./IDistribute.sol",
+            "path": "contracts/contracts/l2/staking/IDistribute.sol"
+          },
+          {
+            "import": "./IRecord.sol",
+            "path": "contracts/contracts/l2/staking/IRecord.sol"
+          }
+        ],
+        "contracts/contracts/l2/staking/Sequencer.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "./ISequencer.sol",
+            "path": "contracts/contracts/l2/staking/ISequencer.sol"
+          }
+        ],
+        "contracts/contracts/l2/system/GasPriceOracle.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/access/Ownable.sol"
+          }
+        ],
+        "contracts/contracts/l2/system/IMorphToken.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol"
+          }
+        ],
+        "contracts/contracts/l2/system/L2ToL1MessagePasser.sol": [
+          {
+            "import": "../../libraries/common/Tree.sol",
+            "path": "contracts/contracts/libraries/common/Tree.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          }
+        ],
+        "contracts/contracts/l2/system/L2TxFeeVault.sol": [
+          {
+            "import": "../IL2CrossDomainMessenger.sol",
+            "path": "contracts/contracts/l2/IL2CrossDomainMessenger.sol"
+          },
+          {
+            "import": "../../libraries/common/OwnableBase.sol",
+            "path": "contracts/contracts/libraries/common/OwnableBase.sol"
+          }
+        ],
+        "contracts/contracts/l2/system/MorphToken.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "../../libraries/constants/Predeploys.sol",
+            "path": "contracts/contracts/libraries/constants/Predeploys.sol"
+          },
+          {
+            "import": "../staking/IL2Staking.sol",
+            "path": "contracts/contracts/l2/staking/IL2Staking.sol"
+          },
+          {
+            "import": "./IMorphToken.sol",
+            "path": "contracts/contracts/l2/system/IMorphToken.sol"
+          }
+        ],
+        "contracts/contracts/l2/system/WrappedEther.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/token/ERC20/ERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/extensions/draft-ERC20Permit.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/token/ERC20/extensions/draft-ERC20Permit.sol"
+          }
+        ],
+        "contracts/contracts/libraries/CrossDomainMessenger.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/security/PausableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "./constants/Constants.sol",
+            "path": "contracts/contracts/libraries/constants/Constants.sol"
+          },
+          {
+            "import": "./ICrossDomainMessenger.sol",
+            "path": "contracts/contracts/libraries/ICrossDomainMessenger.sol"
+          }
+        ],
+        "contracts/contracts/libraries/External.sol": [
+          {
+            "import": "@openzeppelin/contracts/governance/TimelockController.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/governance/TimelockController.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/proxy/transparent/ProxyAdmin.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/metatx/MinimalForwarder.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/metatx/MinimalForwarder.sol"
+          },
+          {
+            "import": "@rari-capital/solmate/src/tokens/WETH.sol",
+            "skipped": "not in the repository: contracts/node_modules/@rari-capital/solmate/src/tokens/WETH.sol"
+          }
+        ],
+        "contracts/contracts/libraries/ICrossDomainMessenger.sol": [],
+        "contracts/contracts/libraries/callbacks/IERC677Receiver.sol": [],
+        "contracts/contracts/libraries/callbacks/IGatewayCallback.sol": [],
+        "contracts/contracts/libraries/callbacks/IMessageDropCallback.sol": [],
+        "contracts/contracts/libraries/codec/BatchHeaderCodecV0.sol": [],
+        "contracts/contracts/libraries/codec/ChunkCodecV0.sol": [],
+        "contracts/contracts/libraries/common/AddressAliasHelper.sol": [],
+        "contracts/contracts/libraries/common/IWhitelist.sol": [],
+        "contracts/contracts/libraries/common/OwnableBase.sol": [],
+        "contracts/contracts/libraries/common/Tree.sol": [],
+        "contracts/contracts/libraries/common/Types.sol": [],
+        "contracts/contracts/libraries/common/Verify.sol": [],
+        "contracts/contracts/libraries/common/Whitelist.sol": [
+          {
+            "import": "./OwnableBase.sol",
+            "path": "contracts/contracts/libraries/common/OwnableBase.sol"
+          },
+          {
+            "import": "./IWhitelist.sol",
+            "path": "contracts/contracts/libraries/common/IWhitelist.sol"
+          }
+        ],
+        "contracts/contracts/libraries/constants/Constants.sol": [],
+        "contracts/contracts/libraries/constants/Predeploys.sol": [],
+        "contracts/contracts/libraries/gateway/GatewayBase.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "./IGateway.sol",
+            "path": "contracts/contracts/libraries/gateway/IGateway.sol"
+          },
+          {
+            "import": "../ICrossDomainMessenger.sol",
+            "path": "contracts/contracts/libraries/ICrossDomainMessenger.sol"
+          },
+          {
+            "import": "../callbacks/IGatewayCallback.sol",
+            "path": "contracts/contracts/libraries/callbacks/IGatewayCallback.sol"
+          },
+          {
+            "import": "../constants/Constants.sol",
+            "path": "contracts/contracts/libraries/constants/Constants.sol"
+          }
+        ],
+        "contracts/contracts/libraries/gateway/IGateway.sol": [],
+        "contracts/contracts/libraries/staking/Staking.sol": [
+          {
+            "import": "../ICrossDomainMessenger.sol",
+            "path": "contracts/contracts/libraries/ICrossDomainMessenger.sol"
+          }
+        ],
+        "contracts/contracts/libraries/token/IMorphERC1155.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC1155/IERC1155.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/token/ERC1155/IERC1155.sol"
+          },
+          {
+            "import": "./IMorphERC1155Extension.sol",
+            "path": "contracts/contracts/libraries/token/IMorphERC1155Extension.sol"
+          }
+        ],
+        "contracts/contracts/libraries/token/IMorphERC1155Extension.sol": [],
+        "contracts/contracts/libraries/token/IMorphERC20Upgradeable.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-IERC20PermitUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-IERC20PermitUpgradeable.sol"
+          }
+        ],
+        "contracts/contracts/libraries/token/IMorphERC721.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC721/IERC721.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/token/ERC721/IERC721.sol"
+          },
+          {
+            "import": "./IMorphERC721Extension.sol",
+            "path": "contracts/contracts/libraries/token/IMorphERC721Extension.sol"
+          }
+        ],
+        "contracts/contracts/libraries/token/IMorphERC721Extension.sol": [],
+        "contracts/contracts/libraries/token/IMorphStandardERC20Factory.sol": [],
+        "contracts/contracts/libraries/token/MorphStandardERC20.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/ERC20Upgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol"
+          },
+          {
+            "import": "./IMorphERC20Upgradeable.sol",
+            "path": "contracts/contracts/libraries/token/IMorphERC20Upgradeable.sol"
+          },
+          {
+            "import": "../callbacks/IERC677Receiver.sol",
+            "path": "contracts/contracts/libraries/callbacks/IERC677Receiver.sol"
+          }
+        ],
+        "contracts/contracts/libraries/token/MorphStandardERC20Factory.sol": [
+          {
+            "import": "@openzeppelin/contracts/proxy/Clones.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/proxy/Clones.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "./IMorphStandardERC20Factory.sol",
+            "path": "contracts/contracts/libraries/token/IMorphStandardERC20Factory.sol"
+          }
+        ],
+        "contracts/contracts/libraries/verifier/IRollupVerifier.sol": [],
+        "contracts/contracts/libraries/verifier/IZkEvmVerifier.sol": [],
+        "contracts/contracts/libraries/verifier/RollupVerifier.sol": [],
+        "contracts/contracts/libraries/verifier/ZkEvmVerifierV1.sol": [
+          {
+            "import": "./IZkEvmVerifier.sol",
+            "path": "contracts/contracts/libraries/verifier/IZkEvmVerifier.sol"
+          }
+        ]
+      },
+      "26233deddf5c77e811a73cfcfb797a2579ed9112": {
+        "contracts/contracts/l2/system/IL2TokenRegistry.sol": [],
+        "contracts/contracts/l2/system/L2TokenRegistry.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/security/ReentrancyGuardUpgradeable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol",
+            "skipped": "not in the repository: contracts/node_modules/@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol"
+          },
+          {
+            "import": "./IL2TokenRegistry.sol",
+            "path": "contracts/contracts/l2/system/IL2TokenRegistry.sol"
+          }
+        ]
+      }
+    }
+  },
+  "trees": {
+    "morph-l2/morph": {
+      "1f623e0eaece566ef92a22615ab8ddff9bcee206": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "contracts": "@morph-l2/contracts",
+          "gas-oracle": "l2-contracts",
+          "prover/shadow-proving/shadow-rollup-contract": "@morph-l2/shadow-proving"
+        }
+      },
+      "22ca805e2d09c9d0bddb3e8a52ddd7d3435ce769": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "contracts": "@morph-l2/contracts",
+          "gas-oracle": "l2-contracts",
+          "prover/shadow-proving/contract": "@morph-l2/shadow-proving"
+        }
+      },
+      "26233deddf5c77e811a73cfcfb797a2579ed9112": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "contracts": "@morph-l2/contracts",
+          "gas-oracle": "l2-contracts"
+        }
+      }
+    }
+  },
+  "dependencies": {}
 }

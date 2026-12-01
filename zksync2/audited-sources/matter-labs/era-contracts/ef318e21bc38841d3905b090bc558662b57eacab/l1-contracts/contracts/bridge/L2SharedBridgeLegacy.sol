@@ -12,7 +12,6 @@ import {
     L2_ASSET_ROUTER_ADDR,
     L2_NATIVE_TOKEN_VAULT_ADDR
 } from "../common/L2ContractAddresses.sol";
-
 import {IContractDeployer, L2ContractHelper} from "../common/libraries/L2ContractHelper.sol";
 import {SystemContractsCaller} from "../common/libraries/SystemContractsCaller.sol";
 

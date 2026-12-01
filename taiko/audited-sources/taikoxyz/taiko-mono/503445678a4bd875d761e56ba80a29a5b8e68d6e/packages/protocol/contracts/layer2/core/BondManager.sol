@@ -64,11 +64,7 @@ contract BondManager is EssentialContract, IBondManager {
     // ---------------------------------------------------------------
 
     /// @inheritdoc IBondManager
-    function debitBond(address _address, uint256 _bond)
-        external
-        onlyFrom(authorized)
-        returns (uint256 amountDebited_)
-    {
+    function debitBond(address _address, uint256 _bond) external onlyFrom(authorized) returns (uint256 amountDebited_) {
         amountDebited_ = _debitBond(_address, _bond);
         if (amountDebited_ > 0) {
             emit BondDebited(_address, amountDebited_);

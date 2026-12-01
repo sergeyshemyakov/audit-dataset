@@ -108,13 +108,7 @@ contract YeUSDT is YieldExposedToken {
 
     // @note Review and document.
     /// @dev USDT has a transfer fee.
-    function _assetsAfterTransferFee(uint256 assetsBeforeTransferFee)
-        internal
-        view
-        virtual
-        override
-        returns (uint256)
-    {
+    function _assetsAfterTransferFee(uint256 assetsBeforeTransferFee) internal view virtual override returns (uint256) {
         YeUSDTStorage storage $ = _getYeUSDTStorage();
 
         if ($.cachedBasisPointsRate == 0) {

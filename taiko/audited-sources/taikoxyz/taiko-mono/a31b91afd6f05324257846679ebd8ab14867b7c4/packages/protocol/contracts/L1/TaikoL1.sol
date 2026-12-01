@@ -15,7 +15,6 @@
 pragma solidity 0.8.20;
 
 import "../common/EssentialContract.sol";
-
 import "./ITaikoL1.sol";
 import "./TaikoErrors.sol";
 import "./TaikoEvents.sol";

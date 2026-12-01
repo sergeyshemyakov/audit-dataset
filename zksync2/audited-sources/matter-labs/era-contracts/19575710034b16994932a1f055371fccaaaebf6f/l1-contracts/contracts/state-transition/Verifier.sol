@@ -345,7 +345,12 @@ contract Verifier is IVerifier {
         uint256[] calldata, // _publicInputs
         uint256[] calldata, // _proof
         uint256[] calldata // _recursiveAggregationInput
-    ) public view virtual returns (bool) {
+    )
+        public
+        view
+        virtual
+        returns (bool)
+    {
         // No memory was accessed yet, so keys can be loaded into the right place and not corrupt any other memory.
         _loadVerificationKey();
 
@@ -441,15 +446,23 @@ contract Verifier is IVerifier {
                 mstore(0x60, mload(add(dest, 0x20)))
                 success := and(success, staticcall(gas(), 6, 0x00, 0x80, dest, 0x40))
 
-                if iszero(success) { revertWithMessage(22, "pointMulAndAddIntoDest") }
+                if iszero(success) {
+                    revertWithMessage(22, "pointMulAndAddIntoDest")
+                }
             }
 
             /// @dev Negates an elliptic curve point by changing the sign of the y-coordinate.
             function pointNegate(point) {
                 let pY := mload(add(point, 0x20))
                 switch pY
-                case 0 { if mload(point) { revertWithMessage(26, "pointNegate: invalid point") } }
-                default { mstore(add(point, 0x20), sub(Q_MOD, pY)) }
+                case 0 {
+                    if mload(point) {
+                        revertWithMessage(26, "pointNegate: invalid point")
+                    }
+                }
+                default {
+                    mstore(add(point, 0x20), sub(Q_MOD, pY))
+                }
             }
 
             /*//////////////////////////////////////////////////////////////
@@ -694,7 +707,9 @@ contract Verifier is IVerifier {
                 }
 
                 // Revert if a proof is not valid
-                if iszero(isValid) { revertWithMessage(27, "loadProof: Proof is invalid") }
+                if iszero(isValid) {
+                    revertWithMessage(27, "loadProof: Proof is invalid")
+                }
             }
 
             /*//////////////////////////////////////////////////////////////
@@ -874,7 +889,9 @@ contract Verifier is IVerifier {
 
                 let vanishing := addmod(mload(STATE_Z_IN_DOMAIN_SIZE), sub(R_MOD, 1), R_MOD)
                 let lhs := mulmod(mload(PROOF_QUOTIENT_POLY_OPENING_AT_Z_SLOT), vanishing, R_MOD)
-                if iszero(eq(lhs, result)) { revertWithMessage(27, "invalid quotient evaluation") }
+                if iszero(eq(lhs, result)) {
+                    revertWithMessage(27, "invalid quotient evaluation")
+                }
             }
 
             /// @notice Evaluating L_{polyNum}(at) out of domain
@@ -882,12 +899,16 @@ contract Verifier is IVerifier {
             /// L_i(omega^i) = 1 and L_i(omega^j) = 0 for all j != i
             function evaluateLagrangePolyOutOfDomain(polyNum, at) -> res {
                 let omegaPower := 1
-                if polyNum { omegaPower := modexp(OMEGA, polyNum) }
+                if polyNum {
+                    omegaPower := modexp(OMEGA, polyNum)
+                }
 
                 res := addmod(modexp(at, DOMAIN_SIZE), sub(R_MOD, 1), R_MOD)
 
                 // Vanishing polynomial can not be zero at point `at`
-                if iszero(res) { revertWithMessage(28, "invalid vanishing polynomial") }
+                if iszero(res) {
+                    revertWithMessage(28, "invalid vanishing polynomial")
+                }
                 res := mulmod(res, omegaPower, R_MOD)
                 let denominator := addmod(at, sub(R_MOD, omegaPower), R_MOD)
                 denominator := mulmod(denominator, DOMAIN_SIZE, R_MOD)
@@ -898,12 +919,11 @@ contract Verifier is IVerifier {
             /// @notice Compute permutation contribution to linearisation polynomial's constant term
             function permutationQuotientContribution() -> res {
                 // res = alpha^4 * z_perm(z*omega)
-                res :=
-                    mulmod(
-                        mload(STATE_POWER_OF_ALPHA_4_SLOT),
-                        mload(PROOF_COPY_PERMUTATION_GRAND_PRODUCT_OPENING_AT_Z_OMEGA_SLOT),
-                        R_MOD
-                    )
+                res := mulmod(
+                    mload(STATE_POWER_OF_ALPHA_4_SLOT),
+                    mload(PROOF_COPY_PERMUTATION_GRAND_PRODUCT_OPENING_AT_Z_OMEGA_SLOT),
+                    R_MOD
+                )
 
                 {
                     let gamma := mload(STATE_GAMMA_SLOT)
@@ -914,24 +934,33 @@ contract Verifier is IVerifier {
                         // res *= sigma_0(z) * beta + gamma + a(z)
                         factorMultiplier := mulmod(mload(PROOF_COPY_PERMUTATION_POLYS_0_OPENING_AT_Z_SLOT), beta, R_MOD)
                         factorMultiplier := addmod(factorMultiplier, gamma, R_MOD)
-                        factorMultiplier :=
-                            addmod(factorMultiplier, mload(PROOF_STATE_POLYS_0_OPENING_AT_Z_SLOT), R_MOD)
+                        factorMultiplier := addmod(
+                            factorMultiplier,
+                            mload(PROOF_STATE_POLYS_0_OPENING_AT_Z_SLOT),
+                            R_MOD
+                        )
                         res := mulmod(res, factorMultiplier, R_MOD)
                     }
                     {
                         // res *= sigma_1(z) * beta + gamma + b(z)
                         factorMultiplier := mulmod(mload(PROOF_COPY_PERMUTATION_POLYS_1_OPENING_AT_Z_SLOT), beta, R_MOD)
                         factorMultiplier := addmod(factorMultiplier, gamma, R_MOD)
-                        factorMultiplier :=
-                            addmod(factorMultiplier, mload(PROOF_STATE_POLYS_1_OPENING_AT_Z_SLOT), R_MOD)
+                        factorMultiplier := addmod(
+                            factorMultiplier,
+                            mload(PROOF_STATE_POLYS_1_OPENING_AT_Z_SLOT),
+                            R_MOD
+                        )
                         res := mulmod(res, factorMultiplier, R_MOD)
                     }
                     {
                         // res *= sigma_2(z) * beta + gamma + c(z)
                         factorMultiplier := mulmod(mload(PROOF_COPY_PERMUTATION_POLYS_2_OPENING_AT_Z_SLOT), beta, R_MOD)
                         factorMultiplier := addmod(factorMultiplier, gamma, R_MOD)
-                        factorMultiplier :=
-                            addmod(factorMultiplier, mload(PROOF_STATE_POLYS_2_OPENING_AT_Z_SLOT), R_MOD)
+                        factorMultiplier := addmod(
+                            factorMultiplier,
+                            mload(PROOF_STATE_POLYS_2_OPENING_AT_Z_SLOT),
+                            R_MOD
+                        )
                         res := mulmod(res, factorMultiplier, R_MOD)
                     }
 
@@ -992,7 +1021,11 @@ contract Verifier is IVerifier {
 
             /// @notice Compute main gate contribution to linearisation polynomial commitment multiplied by v
             function mainGateLinearisationContributionWithV(
-                dest, stateOpening0AtZ, stateOpening1AtZ, stateOpening2AtZ, stateOpening3AtZ
+                dest,
+                stateOpening0AtZ,
+                stateOpening1AtZ,
+                stateOpening2AtZ,
+                stateOpening3AtZ
             ) {
                 // += a(z) * [q_a]
                 pointMulIntoDest(VK_GATE_SETUP_0_X_SLOT, stateOpening0AtZ, dest)
@@ -1018,7 +1051,11 @@ contract Verifier is IVerifier {
 
             /// @notice Compute custom gate contribution to linearisation polynomial commitment multiplied by v
             function addAssignRescueCustomGateLinearisationContributionWithV(
-                dest, stateOpening0AtZ, stateOpening1AtZ, stateOpening2AtZ, stateOpening3AtZ
+                dest,
+                stateOpening0AtZ,
+                stateOpening1AtZ,
+                stateOpening2AtZ,
+                stateOpening3AtZ
             ) {
                 let accumulator
                 let intermediateValue
@@ -1044,7 +1081,11 @@ contract Verifier is IVerifier {
 
             /// @notice Compute copy-permutation contribution to linearisation polynomial commitment multiplied by v
             function addAssignPermutationLinearisationContributionWithV(
-                dest, stateOpening0AtZ, stateOpening1AtZ, stateOpening2AtZ, stateOpening3AtZ
+                dest,
+                stateOpening0AtZ,
+                stateOpening1AtZ,
+                stateOpening2AtZ,
+                stateOpening3AtZ
             ) {
                 // alpha^4
                 let factor := mload(STATE_POWER_OF_ALPHA_4_SLOT)
@@ -1058,18 +1099,27 @@ contract Verifier is IVerifier {
                     factor := mulmod(factor, intermediateValue, R_MOD)
 
                     // (b(z) + beta * z * k0 + gamma)
-                    intermediateValue :=
-                        addmod(addmod(mulmod(zMulBeta, NON_RESIDUES_0, R_MOD), gamma, R_MOD), stateOpening1AtZ, R_MOD)
+                    intermediateValue := addmod(
+                        addmod(mulmod(zMulBeta, NON_RESIDUES_0, R_MOD), gamma, R_MOD),
+                        stateOpening1AtZ,
+                        R_MOD
+                    )
                     factor := mulmod(factor, intermediateValue, R_MOD)
 
                     // (c(z) + beta * z * k1 + gamma)
-                    intermediateValue :=
-                        addmod(addmod(mulmod(zMulBeta, NON_RESIDUES_1, R_MOD), gamma, R_MOD), stateOpening2AtZ, R_MOD)
+                    intermediateValue := addmod(
+                        addmod(mulmod(zMulBeta, NON_RESIDUES_1, R_MOD), gamma, R_MOD),
+                        stateOpening2AtZ,
+                        R_MOD
+                    )
                     factor := mulmod(factor, intermediateValue, R_MOD)
 
                     // (d(z) + beta * z * k2 + gamma)
-                    intermediateValue :=
-                        addmod(addmod(mulmod(zMulBeta, NON_RESIDUES_2, R_MOD), gamma, R_MOD), stateOpening3AtZ, R_MOD)
+                    intermediateValue := addmod(
+                        addmod(mulmod(zMulBeta, NON_RESIDUES_2, R_MOD), gamma, R_MOD),
+                        stateOpening3AtZ,
+                        R_MOD
+                    )
                     factor := mulmod(factor, intermediateValue, R_MOD)
                 }
 
@@ -1094,7 +1144,9 @@ contract Verifier is IVerifier {
                     let intermediateValue :=
                         addmod(
                             addmod(
-                                mulmod(mload(PROOF_COPY_PERMUTATION_POLYS_0_OPENING_AT_Z_SLOT), beta, R_MOD), gamma, R_MOD
+                                mulmod(mload(PROOF_COPY_PERMUTATION_POLYS_0_OPENING_AT_Z_SLOT), beta, R_MOD),
+                                gamma,
+                                R_MOD
                             ),
                             stateOpening0AtZ,
                             R_MOD
@@ -1102,25 +1154,27 @@ contract Verifier is IVerifier {
                     factor := mulmod(factor, intermediateValue, R_MOD)
 
                     // *= (b(z) + beta * sigma_1(z) + gamma)
-                    intermediateValue :=
+                    intermediateValue := addmod(
                         addmod(
-                            addmod(
-                                mulmod(mload(PROOF_COPY_PERMUTATION_POLYS_1_OPENING_AT_Z_SLOT), beta, R_MOD), gamma, R_MOD
-                            ),
-                            stateOpening1AtZ,
+                            mulmod(mload(PROOF_COPY_PERMUTATION_POLYS_1_OPENING_AT_Z_SLOT), beta, R_MOD),
+                            gamma,
                             R_MOD
-                        )
+                        ),
+                        stateOpening1AtZ,
+                        R_MOD
+                    )
                     factor := mulmod(factor, intermediateValue, R_MOD)
 
                     // *= (c(z) + beta * sigma_2(z) + gamma)
-                    intermediateValue :=
+                    intermediateValue := addmod(
                         addmod(
-                            addmod(
-                                mulmod(mload(PROOF_COPY_PERMUTATION_POLYS_2_OPENING_AT_Z_SLOT), beta, R_MOD), gamma, R_MOD
-                            ),
-                            stateOpening2AtZ,
+                            mulmod(mload(PROOF_COPY_PERMUTATION_POLYS_2_OPENING_AT_Z_SLOT), beta, R_MOD),
+                            gamma,
                             R_MOD
-                        )
+                        ),
+                        stateOpening2AtZ,
+                        R_MOD
+                    )
                     factor := mulmod(factor, intermediateValue, R_MOD)
                 }
 
@@ -1133,7 +1187,10 @@ contract Verifier is IVerifier {
 
             /// @notice Compute lookup contribution to linearisation polynomial commitment multiplied by v
             function addAssignLookupLinearisationContributionWithV(
-                dest, stateOpening0AtZ, stateOpening1AtZ, stateOpening2AtZ
+                dest,
+                stateOpening0AtZ,
+                stateOpening1AtZ,
+                stateOpening2AtZ
             ) {
                 // alpha^6 * v * z_lookup(z*omega) * (z - omega^{n-1}) * [s]
                 let factor := mload(PROOF_LOOKUP_GRAND_PRODUCT_OPENING_AT_Z_OMEGA_SLOT)
@@ -1168,12 +1225,11 @@ contract Verifier is IVerifier {
                     currentEta := mulmod(currentEta, eta, R_MOD)
 
                     // add type of table
-                    fReconstructed :=
-                        addmod(
-                            fReconstructed,
-                            mulmod(mload(PROOF_LOOKUP_TABLE_TYPE_POLY_OPENING_AT_Z_SLOT), currentEta, R_MOD),
-                            R_MOD
-                        )
+                    fReconstructed := addmod(
+                        fReconstructed,
+                        mulmod(mload(PROOF_LOOKUP_TABLE_TYPE_POLY_OPENING_AT_Z_SLOT), currentEta, R_MOD),
+                        R_MOD
+                    )
                     fReconstructed := mulmod(fReconstructed, mload(PROOF_LOOKUP_SELECTOR_POLY_OPENING_AT_Z_SLOT), R_MOD)
                     fReconstructed := addmod(fReconstructed, mload(STATE_GAMMA_LOOKUP_SLOT), R_MOD)
                 }
@@ -1186,16 +1242,18 @@ contract Verifier is IVerifier {
                 factor := mulmod(factor, mload(STATE_Z_MINUS_LAST_OMEGA_SLOT), R_MOD)
 
                 // += alpha^7 * L_0(z)
-                factor :=
-                    addmod(factor, mulmod(mload(STATE_L_0_AT_Z_SLOT), mload(STATE_POWER_OF_ALPHA_7_SLOT), R_MOD), R_MOD)
+                factor := addmod(
+                    factor,
+                    mulmod(mload(STATE_L_0_AT_Z_SLOT), mload(STATE_POWER_OF_ALPHA_7_SLOT), R_MOD),
+                    R_MOD
+                )
 
                 // += alpha^8 * L_{n-1}(z)
-                factor :=
-                    addmod(
-                        factor,
-                        mulmod(mload(STATE_L_N_MINUS_ONE_AT_Z_SLOT), mload(STATE_POWER_OF_ALPHA_8_SLOT), R_MOD),
-                        R_MOD
-                    )
+                factor := addmod(
+                    factor,
+                    mulmod(mload(STATE_L_N_MINUS_ONE_AT_Z_SLOT), mload(STATE_POWER_OF_ALPHA_8_SLOT), R_MOD),
+                    R_MOD
+                )
 
                 // Here we can optimize one scalar multiplication by aggregating coefficients near [z_lookup] during
                 // computing [F]
@@ -1266,19 +1324,34 @@ contract Verifier is IVerifier {
                     let stateOpening3AtZ := mload(PROOF_STATE_POLYS_3_OPENING_AT_Z_SLOT)
 
                     mainGateLinearisationContributionWithV(
-                        QUERIES_AT_Z_1_X_SLOT, stateOpening0AtZ, stateOpening1AtZ, stateOpening2AtZ, stateOpening3AtZ
+                        QUERIES_AT_Z_1_X_SLOT,
+                        stateOpening0AtZ,
+                        stateOpening1AtZ,
+                        stateOpening2AtZ,
+                        stateOpening3AtZ
                     )
 
                     addAssignRescueCustomGateLinearisationContributionWithV(
-                        QUERIES_AT_Z_1_X_SLOT, stateOpening0AtZ, stateOpening1AtZ, stateOpening2AtZ, stateOpening3AtZ
+                        QUERIES_AT_Z_1_X_SLOT,
+                        stateOpening0AtZ,
+                        stateOpening1AtZ,
+                        stateOpening2AtZ,
+                        stateOpening3AtZ
                     )
 
                     addAssignPermutationLinearisationContributionWithV(
-                        QUERIES_AT_Z_1_X_SLOT, stateOpening0AtZ, stateOpening1AtZ, stateOpening2AtZ, stateOpening3AtZ
+                        QUERIES_AT_Z_1_X_SLOT,
+                        stateOpening0AtZ,
+                        stateOpening1AtZ,
+                        stateOpening2AtZ,
+                        stateOpening3AtZ
                     )
 
                     addAssignLookupLinearisationContributionWithV(
-                        QUERIES_AT_Z_1_X_SLOT, stateOpening0AtZ, stateOpening1AtZ, stateOpening2AtZ
+                        QUERIES_AT_Z_1_X_SLOT,
+                        stateOpening0AtZ,
+                        stateOpening1AtZ,
+                        stateOpening2AtZ
                     )
                 }
 
@@ -1336,111 +1409,114 @@ contract Verifier is IVerifier {
                 let aggregatedOpeningAtZ := mload(PROOF_QUOTIENT_POLY_OPENING_AT_Z_SLOT)
                 {
                     function updateAggregationChallenge(
-                        queriesCommitmentPoint, valueAtZ, curAggregationChallenge, curAggregatedOpeningAtZ
+                        queriesCommitmentPoint,
+                        valueAtZ,
+                        curAggregationChallenge,
+                        curAggregatedOpeningAtZ
                     ) -> newAggregationChallenge, newAggregatedOpeningAtZ {
                         newAggregationChallenge := mulmod(curAggregationChallenge, mload(STATE_V_SLOT), R_MOD)
                         pointMulAndAddIntoDest(queriesCommitmentPoint, newAggregationChallenge, AGGREGATED_AT_Z_X_SLOT)
-                        newAggregatedOpeningAtZ :=
-                            addmod(curAggregatedOpeningAtZ, mulmod(newAggregationChallenge, mload(valueAtZ), R_MOD), R_MOD)
+                        newAggregatedOpeningAtZ := addmod(
+                            curAggregatedOpeningAtZ,
+                            mulmod(newAggregationChallenge, mload(valueAtZ), R_MOD),
+                            R_MOD
+                        )
                     }
 
                     // We don't need to multiply by v, because we have already computed v * [D1]
                     pointAddIntoDest(AGGREGATED_AT_Z_X_SLOT, QUERIES_AT_Z_1_X_SLOT, AGGREGATED_AT_Z_X_SLOT)
                     aggregationChallenge := mulmod(aggregationChallenge, mload(STATE_V_SLOT), R_MOD)
-                    aggregatedOpeningAtZ :=
-                        addmod(
-                            aggregatedOpeningAtZ,
-                            mulmod(aggregationChallenge, mload(PROOF_LINEARISATION_POLY_OPENING_AT_Z_SLOT), R_MOD),
-                            R_MOD
-                        )
+                    aggregatedOpeningAtZ := addmod(
+                        aggregatedOpeningAtZ,
+                        mulmod(aggregationChallenge, mload(PROOF_LINEARISATION_POLY_OPENING_AT_Z_SLOT), R_MOD),
+                        R_MOD
+                    )
 
                     aggregationChallenge, aggregatedOpeningAtZ :=
                         updateAggregationChallenge(
-                            PROOF_STATE_POLYS_0_X_SLOT,
-                            PROOF_STATE_POLYS_0_OPENING_AT_Z_SLOT,
-                            aggregationChallenge,
-                            aggregatedOpeningAtZ
-                        )
+                        PROOF_STATE_POLYS_0_X_SLOT,
+                        PROOF_STATE_POLYS_0_OPENING_AT_Z_SLOT,
+                        aggregationChallenge,
+                        aggregatedOpeningAtZ
+                    )
                     aggregationChallenge, aggregatedOpeningAtZ :=
                         updateAggregationChallenge(
-                            PROOF_STATE_POLYS_1_X_SLOT,
-                            PROOF_STATE_POLYS_1_OPENING_AT_Z_SLOT,
-                            aggregationChallenge,
-                            aggregatedOpeningAtZ
-                        )
+                        PROOF_STATE_POLYS_1_X_SLOT,
+                        PROOF_STATE_POLYS_1_OPENING_AT_Z_SLOT,
+                        aggregationChallenge,
+                        aggregatedOpeningAtZ
+                    )
                     aggregationChallenge, aggregatedOpeningAtZ :=
                         updateAggregationChallenge(
-                            PROOF_STATE_POLYS_2_X_SLOT,
-                            PROOF_STATE_POLYS_2_OPENING_AT_Z_SLOT,
-                            aggregationChallenge,
-                            aggregatedOpeningAtZ
-                        )
+                        PROOF_STATE_POLYS_2_X_SLOT,
+                        PROOF_STATE_POLYS_2_OPENING_AT_Z_SLOT,
+                        aggregationChallenge,
+                        aggregatedOpeningAtZ
+                    )
 
                     // Here we can optimize one scalar multiplication by aggregating coefficients near [d]
                     // We will sum them and add and make one scalar multiplication: (coeff1 + coeff2) * [d]
                     aggregationChallenge := mulmod(aggregationChallenge, mload(STATE_V_SLOT), R_MOD)
                     firstDCoeff := aggregationChallenge
-                    aggregatedOpeningAtZ :=
-                        addmod(
-                            aggregatedOpeningAtZ,
-                            mulmod(aggregationChallenge, mload(PROOF_STATE_POLYS_3_OPENING_AT_Z_SLOT), R_MOD),
-                            R_MOD
-                        )
+                    aggregatedOpeningAtZ := addmod(
+                        aggregatedOpeningAtZ,
+                        mulmod(aggregationChallenge, mload(PROOF_STATE_POLYS_3_OPENING_AT_Z_SLOT), R_MOD),
+                        R_MOD
+                    )
 
                     aggregationChallenge, aggregatedOpeningAtZ :=
                         updateAggregationChallenge(
-                            VK_GATE_SELECTORS_0_X_SLOT,
-                            PROOF_GATE_SELECTORS_0_OPENING_AT_Z_SLOT,
-                            aggregationChallenge,
-                            aggregatedOpeningAtZ
-                        )
+                        VK_GATE_SELECTORS_0_X_SLOT,
+                        PROOF_GATE_SELECTORS_0_OPENING_AT_Z_SLOT,
+                        aggregationChallenge,
+                        aggregatedOpeningAtZ
+                    )
                     aggregationChallenge, aggregatedOpeningAtZ :=
                         updateAggregationChallenge(
-                            VK_PERMUTATION_0_X_SLOT,
-                            PROOF_COPY_PERMUTATION_POLYS_0_OPENING_AT_Z_SLOT,
-                            aggregationChallenge,
-                            aggregatedOpeningAtZ
-                        )
+                        VK_PERMUTATION_0_X_SLOT,
+                        PROOF_COPY_PERMUTATION_POLYS_0_OPENING_AT_Z_SLOT,
+                        aggregationChallenge,
+                        aggregatedOpeningAtZ
+                    )
                     aggregationChallenge, aggregatedOpeningAtZ :=
                         updateAggregationChallenge(
-                            VK_PERMUTATION_1_X_SLOT,
-                            PROOF_COPY_PERMUTATION_POLYS_1_OPENING_AT_Z_SLOT,
-                            aggregationChallenge,
-                            aggregatedOpeningAtZ
-                        )
+                        VK_PERMUTATION_1_X_SLOT,
+                        PROOF_COPY_PERMUTATION_POLYS_1_OPENING_AT_Z_SLOT,
+                        aggregationChallenge,
+                        aggregatedOpeningAtZ
+                    )
                     aggregationChallenge, aggregatedOpeningAtZ :=
                         updateAggregationChallenge(
-                            VK_PERMUTATION_2_X_SLOT,
-                            PROOF_COPY_PERMUTATION_POLYS_2_OPENING_AT_Z_SLOT,
-                            aggregationChallenge,
-                            aggregatedOpeningAtZ
-                        )
+                        VK_PERMUTATION_2_X_SLOT,
+                        PROOF_COPY_PERMUTATION_POLYS_2_OPENING_AT_Z_SLOT,
+                        aggregationChallenge,
+                        aggregatedOpeningAtZ
+                    )
 
                     // Here we can optimize one scalar multiplication by aggregating coefficients near [t]
                     // We will sum them and add and make one scalar multiplication: (coeff1 + coeff2) * [t]
                     aggregationChallenge := mulmod(aggregationChallenge, mload(STATE_V_SLOT), R_MOD)
                     firstTCoeff := aggregationChallenge
-                    aggregatedOpeningAtZ :=
-                        addmod(
-                            aggregatedOpeningAtZ,
-                            mulmod(aggregationChallenge, mload(PROOF_LOOKUP_T_POLY_OPENING_AT_Z_SLOT), R_MOD),
-                            R_MOD
-                        )
+                    aggregatedOpeningAtZ := addmod(
+                        aggregatedOpeningAtZ,
+                        mulmod(aggregationChallenge, mload(PROOF_LOOKUP_T_POLY_OPENING_AT_Z_SLOT), R_MOD),
+                        R_MOD
+                    )
 
                     aggregationChallenge, aggregatedOpeningAtZ :=
                         updateAggregationChallenge(
-                            VK_LOOKUP_SELECTOR_X_SLOT,
-                            PROOF_LOOKUP_SELECTOR_POLY_OPENING_AT_Z_SLOT,
-                            aggregationChallenge,
-                            aggregatedOpeningAtZ
-                        )
+                        VK_LOOKUP_SELECTOR_X_SLOT,
+                        PROOF_LOOKUP_SELECTOR_POLY_OPENING_AT_Z_SLOT,
+                        aggregationChallenge,
+                        aggregatedOpeningAtZ
+                    )
                     aggregationChallenge, aggregatedOpeningAtZ :=
                         updateAggregationChallenge(
-                            VK_LOOKUP_TABLE_TYPE_X_SLOT,
-                            PROOF_LOOKUP_TABLE_TYPE_POLY_OPENING_AT_Z_SLOT,
-                            aggregationChallenge,
-                            aggregatedOpeningAtZ
-                        )
+                        VK_LOOKUP_TABLE_TYPE_X_SLOT,
+                        PROOF_LOOKUP_TABLE_TYPE_POLY_OPENING_AT_Z_SLOT,
+                        aggregationChallenge,
+                        aggregatedOpeningAtZ
+                    )
                 }
                 mstore(AGGREGATED_OPENING_AT_Z_SLOT, aggregatedOpeningAtZ)
 
@@ -1455,10 +1531,16 @@ contract Verifier is IVerifier {
                     )
 
                 pointMulIntoDest(
-                    PROOF_COPY_PERMUTATION_GRAND_PRODUCT_X_SLOT, copyPermutationCoeff, AGGREGATED_AT_Z_OMEGA_X_SLOT
+                    PROOF_COPY_PERMUTATION_GRAND_PRODUCT_X_SLOT,
+                    copyPermutationCoeff,
+                    AGGREGATED_AT_Z_OMEGA_X_SLOT
                 )
                 let aggregatedOpeningAtZOmega :=
-                    mulmod(mload(PROOF_COPY_PERMUTATION_GRAND_PRODUCT_OPENING_AT_Z_OMEGA_SLOT), aggregationChallenge, R_MOD)
+                    mulmod(
+                        mload(PROOF_COPY_PERMUTATION_GRAND_PRODUCT_OPENING_AT_Z_OMEGA_SLOT),
+                        aggregationChallenge,
+                        R_MOD
+                    )
 
                 {
                     function updateAggregationChallenge(
@@ -1472,46 +1554,45 @@ contract Verifier is IVerifier {
                         let finalCoeff :=
                             addmod(previousCoeff, mulmod(newAggregationChallenge, mload(STATE_U_SLOT), R_MOD), R_MOD)
                         pointMulAndAddIntoDest(queriesCommitmentPoint, finalCoeff, AGGREGATED_AT_Z_OMEGA_X_SLOT)
-                        newAggregatedOpeningAtZ_Omega :=
-                            addmod(
-                                curAggregatedOpeningAtZ_Omega,
-                                mulmod(newAggregationChallenge, mload(valueAtZ_Omega), R_MOD),
-                                R_MOD
-                            )
+                        newAggregatedOpeningAtZ_Omega := addmod(
+                            curAggregatedOpeningAtZ_Omega,
+                            mulmod(newAggregationChallenge, mload(valueAtZ_Omega), R_MOD),
+                            R_MOD
+                        )
                     }
 
                     aggregationChallenge, aggregatedOpeningAtZOmega :=
                         updateAggregationChallenge(
-                            PROOF_STATE_POLYS_3_X_SLOT,
-                            PROOF_STATE_POLYS_3_OPENING_AT_Z_OMEGA_SLOT,
-                            firstDCoeff,
-                            aggregationChallenge,
-                            aggregatedOpeningAtZOmega
-                        )
+                        PROOF_STATE_POLYS_3_X_SLOT,
+                        PROOF_STATE_POLYS_3_OPENING_AT_Z_OMEGA_SLOT,
+                        firstDCoeff,
+                        aggregationChallenge,
+                        aggregatedOpeningAtZOmega
+                    )
                     aggregationChallenge, aggregatedOpeningAtZOmega :=
                         updateAggregationChallenge(
-                            PROOF_LOOKUP_S_POLY_X_SLOT,
-                            PROOF_LOOKUP_S_POLY_OPENING_AT_Z_OMEGA_SLOT,
-                            mload(LOOKUP_S_FIRST_AGGREGATED_COMMITMENT_COEFF),
-                            aggregationChallenge,
-                            aggregatedOpeningAtZOmega
-                        )
+                        PROOF_LOOKUP_S_POLY_X_SLOT,
+                        PROOF_LOOKUP_S_POLY_OPENING_AT_Z_OMEGA_SLOT,
+                        mload(LOOKUP_S_FIRST_AGGREGATED_COMMITMENT_COEFF),
+                        aggregationChallenge,
+                        aggregatedOpeningAtZOmega
+                    )
                     aggregationChallenge, aggregatedOpeningAtZOmega :=
                         updateAggregationChallenge(
-                            PROOF_LOOKUP_GRAND_PRODUCT_X_SLOT,
-                            PROOF_LOOKUP_GRAND_PRODUCT_OPENING_AT_Z_OMEGA_SLOT,
-                            mload(LOOKUP_GRAND_PRODUCT_FIRST_AGGREGATED_COMMITMENT_COEFF),
-                            aggregationChallenge,
-                            aggregatedOpeningAtZOmega
-                        )
+                        PROOF_LOOKUP_GRAND_PRODUCT_X_SLOT,
+                        PROOF_LOOKUP_GRAND_PRODUCT_OPENING_AT_Z_OMEGA_SLOT,
+                        mload(LOOKUP_GRAND_PRODUCT_FIRST_AGGREGATED_COMMITMENT_COEFF),
+                        aggregationChallenge,
+                        aggregatedOpeningAtZOmega
+                    )
                     aggregationChallenge, aggregatedOpeningAtZOmega :=
                         updateAggregationChallenge(
-                            QUERIES_T_POLY_AGGREGATED_X_SLOT,
-                            PROOF_LOOKUP_T_POLY_OPENING_AT_Z_OMEGA_SLOT,
-                            firstTCoeff,
-                            aggregationChallenge,
-                            aggregatedOpeningAtZOmega
-                        )
+                        QUERIES_T_POLY_AGGREGATED_X_SLOT,
+                        PROOF_LOOKUP_T_POLY_OPENING_AT_Z_OMEGA_SLOT,
+                        firstTCoeff,
+                        aggregationChallenge,
+                        aggregatedOpeningAtZOmega
+                    )
                 }
                 mstore(AGGREGATED_OPENING_AT_Z_OMEGA_SLOT, aggregatedOpeningAtZOmega)
 
@@ -1520,7 +1601,9 @@ contract Verifier is IVerifier {
 
                 // [F]
                 pointAddIntoDest(
-                    AGGREGATED_AT_Z_X_SLOT, AGGREGATED_AT_Z_OMEGA_X_SLOT, PAIRING_PAIR_WITH_GENERATOR_X_SLOT
+                    AGGREGATED_AT_Z_X_SLOT,
+                    AGGREGATED_AT_Z_OMEGA_X_SLOT,
+                    PAIRING_PAIR_WITH_GENERATOR_X_SLOT
                 )
 
                 // [E] = (aggregatedOpeningAtZ + u * aggregatedOpeningAtZOmega) * [1]
@@ -1566,7 +1649,9 @@ contract Verifier is IVerifier {
                 // +z * [W] + u * z * omega * [W']
                 pointMulAndAddIntoDest(PROOF_OPENING_PROOF_AT_Z_X_SLOT, z, PAIRING_PAIR_WITH_GENERATOR_X_SLOT)
                 pointMulAndAddIntoDest(
-                    PROOF_OPENING_PROOF_AT_Z_OMEGA_X_SLOT, mulmod(zOmega, u, R_MOD), PAIRING_PAIR_WITH_GENERATOR_X_SLOT
+                    PROOF_OPENING_PROOF_AT_Z_OMEGA_X_SLOT,
+                    mulmod(zOmega, u, R_MOD),
+                    PAIRING_PAIR_WITH_GENERATOR_X_SLOT
                 )
 
                 // [W] + u * [W']
@@ -1601,8 +1686,12 @@ contract Verifier is IVerifier {
                     mstore(0x160, G2_ELEMENTS_1_Y2)
 
                     let success := staticcall(gas(), 8, 0, 0x180, 0x00, 0x20)
-                    if iszero(success) { revertWithMessage(32, "finalPairing: precompile failure") }
-                    if iszero(mload(0)) { revertWithMessage(29, "finalPairing: pairing failure") }
+                    if iszero(success) {
+                        revertWithMessage(32, "finalPairing: precompile failure")
+                    }
+                    if iszero(mload(0)) {
+                        revertWithMessage(29, "finalPairing: pairing failure")
+                    }
                 }
             }
 

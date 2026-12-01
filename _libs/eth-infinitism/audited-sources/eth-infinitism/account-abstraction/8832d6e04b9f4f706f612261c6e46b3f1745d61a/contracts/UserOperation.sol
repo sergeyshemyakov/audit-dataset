@@ -4,6 +4,8 @@ pragma solidity ^0.8.7;
 import "hardhat/console.sol";
 
 struct UserOperation {
+
+
     address sender;
     uint256 nonce;
     bytes initCode;
@@ -20,9 +22,7 @@ struct UserOperation {
 
 library UserOperationLib {
     function getSender(UserOperation calldata userOp) internal pure returns (address ret) {
-        assembly {
-            ret := calldataload(userOp)
-        }
+        assembly { ret := calldataload(userOp) }
     }
 
     //relayer/miner might submit the TX with higher priorityFee, but the user should not

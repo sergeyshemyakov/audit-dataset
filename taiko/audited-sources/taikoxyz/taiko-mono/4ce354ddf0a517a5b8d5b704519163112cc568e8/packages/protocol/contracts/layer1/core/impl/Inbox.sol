@@ -508,8 +508,9 @@ contract Inbox is IInbox, IForcedInclusionStore, EssentialContract {
                 _dequeueAndProcessForcedInclusions($, _feeRecipient, result_.sources, head, lastProcessedAt, toProcess);
 
             if (_numForcedInclusionsRequested < _minForcedInclusionCount && available > toProcess) {
-                bool isOldestInclusionDue =
-                    LibForcedInclusion.isOldestForcedInclusionDue($, head, tail, lastProcessedAt, _forcedInclusionDelay);
+                bool isOldestInclusionDue = LibForcedInclusion.isOldestForcedInclusionDue(
+                    $, head, tail, lastProcessedAt, _forcedInclusionDelay
+                );
                 require(!isOldestInclusionDue, UnprocessedForcedInclusionIsDue());
             }
 

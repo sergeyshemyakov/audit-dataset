@@ -236,7 +236,6 @@ library Math {
         Down, // Toward negative infinity
         Up, // Toward infinity
         Zero // Toward zero
-
     }
 
     /**
@@ -2524,14 +2523,13 @@ library LibPosition {
             _position := or(_position, shr(8, _position))
             _position := or(_position, shr(16, _position))
 
-            depth_ :=
-                or(
-                    depth_,
-                    byte(
-                        shr(251, mul(_position, shl(224, 0x07c4acdd))),
-                        0x0009010a0d15021d0b0e10121619031e080c141c0f111807131b17061a05041f
-                    )
+            depth_ := or(
+                depth_,
+                byte(
+                    shr(251, mul(_position, shl(224, 0x07c4acdd))),
+                    0x0009010a0d15021d0b0e10121619031e080c141c0f111807131b17061a05041f
                 )
+            )
         }
     }
 
@@ -2889,16 +2887,15 @@ library SafeCall {
     function send(address _target, uint256 _gas, uint256 _value) internal returns (bool) {
         bool _success;
         assembly {
-            _success :=
-                call(
-                    _gas, // gas
-                    _target, // recipient
-                    _value, // ether value
-                    0, // inloc
-                    0, // inlen
-                    0, // outloc
-                    0 // outlen
-                )
+            _success := call(
+                _gas, // gas
+                _target, // recipient
+                _value, // ether value
+                0, // inloc
+                0, // inlen
+                0, // outloc
+                0 // outlen
+            )
         }
         return _success;
     }
@@ -2911,16 +2908,15 @@ library SafeCall {
     function call(address _target, uint256 _gas, uint256 _value, bytes memory _calldata) internal returns (bool) {
         bool _success;
         assembly {
-            _success :=
-                call(
-                    _gas, // gas
-                    _target, // recipient
-                    _value, // ether value
-                    add(_calldata, 32), // inloc
-                    mload(_calldata), // inlen
-                    0, // outloc
-                    0 // outlen
-                )
+            _success := call(
+                _gas, // gas
+                _target, // recipient
+                _value, // ether value
+                add(_calldata, 32), // inloc
+                mload(_calldata), // inlen
+                0, // outloc
+                0 // outlen
+            )
         }
         return _success;
     }
@@ -2998,16 +2994,15 @@ library SafeCall {
             // `_minGas` does not account for the `memory_expansion_cost` and `code_execution_cost`
             // factors of the dynamic cost of the `CALL` opcode), the call will receive at least
             // the minimum amount of gas specified.
-            _success :=
-                call(
-                    gas(), // gas
-                    _target, // recipient
-                    _value, // ether value
-                    add(_calldata, 32), // inloc
-                    mload(_calldata), // inlen
-                    0x00, // outloc
-                    0x00 // outlen
-                )
+            _success := call(
+                gas(), // gas
+                _target, // recipient
+                _value, // ether value
+                add(_calldata, 32), // inloc
+                mload(_calldata), // inlen
+                0x00, // outloc
+                0x00 // outlen
+            )
         }
         return _success;
     }
@@ -3622,7 +3617,8 @@ abstract contract Initializable_1 {
     modifier initializer() {
         bool isTopLevelCall = !_initializing;
         require(
-            (isTopLevelCall && _initialized < 1) || (!AddressUpgradeable.isContract(address(this)) && _initialized == 1),
+            (isTopLevelCall && _initialized < 1)
+                || (!AddressUpgradeable.isContract(address(this)) && _initialized == 1),
             "Initializable: contract is already initialized"
         );
         _initialized = 1;
@@ -4045,11 +4041,7 @@ library LibGameId {
     /// @param _timestamp The timestamp of the game's creation.
     /// @param _gameProxy The game proxy address.
     /// @return gameId_ The packed GameId.
-    function pack(GameType _gameType, Timestamp _timestamp, address _gameProxy)
-        internal
-        pure
-        returns (GameId gameId_)
-    {
+    function pack(GameType _gameType, Timestamp _timestamp, address _gameProxy) internal pure returns (GameId gameId_) {
         assembly {
             gameId_ := or(or(shl(224, _gameType), shl(160, _timestamp)), _gameProxy)
         }
@@ -4264,8 +4256,7 @@ library RLPReader {
             // We don't need to check itemCount < out.length explicitly because Solidity already
             // handles this check on our behalf, we'd just be wasting gas.
             out_[itemCount] = RLPItem({
-                length: itemLength + itemOffset,
-                ptr: MemoryPointer.wrap(MemoryPointer.unwrap(_in.ptr) + offset)
+                length: itemLength + itemOffset, ptr: MemoryPointer.wrap(MemoryPointer.unwrap(_in.ptr) + offset)
             });
 
             itemCount += 1;
@@ -6273,11 +6264,7 @@ contract DisputeGameFactory is OwnableUpgradeable, IDisputeGameFactory, ISemver 
                 bytes memory extraData = IDisputeGame(proxy).extraData();
                 Claim rootClaim = IDisputeGame(proxy).rootClaim();
                 games_[games_.length - 1] = GameSearchResult({
-                    index: i,
-                    metadata: id,
-                    timestamp: timestamp,
-                    rootClaim: rootClaim,
-                    extraData: extraData
+                    index: i, metadata: id, timestamp: timestamp, rootClaim: rootClaim, extraData: extraData
                 });
                 if (games_.length >= _n) {
                     break;
@@ -6472,22 +6459,23 @@ contract Safe is
         address guard = getGuard();
         {
             if (guard != address(0)) {
-                Guard(guard).checkTransaction(
-                    // Transaction info
-                    to,
-                    value,
-                    data,
-                    operation,
-                    safeTxGas,
-                    // Payment info
-                    baseGas,
-                    gasPrice,
-                    gasToken,
-                    refundReceiver,
-                    // Signature info
-                    signatures,
-                    msg.sender
-                );
+                Guard(guard)
+                    .checkTransaction(
+                        // Transaction info
+                        to,
+                        value,
+                        data,
+                        operation,
+                        safeTxGas,
+                        // Payment info
+                        baseGas,
+                        gasPrice,
+                        gasToken,
+                        refundReceiver,
+                        // Signature info
+                        signatures,
+                        msg.sender
+                    );
             }
         }
         // We require some gas to emit the events (at least 2500) after the execution and some to perform code until the execution (500)

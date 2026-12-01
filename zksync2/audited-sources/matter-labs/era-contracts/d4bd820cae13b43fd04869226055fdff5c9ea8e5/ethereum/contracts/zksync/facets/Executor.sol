@@ -386,13 +386,13 @@ contract ExecutorFacet is Base, IExecutor {
     ) internal pure returns (uint256) {
         return uint256(
             keccak256(
-                abi.encodePacked(
-                    _prevBatchCommitment,
-                    _currentBatchCommitment,
-                    _verifierParams.recursionNodeLevelVkHash,
-                    _verifierParams.recursionLeafLevelVkHash
-                )
-            )
+            abi.encodePacked(
+            _prevBatchCommitment,
+            _currentBatchCommitment,
+            _verifierParams.recursionNodeLevelVkHash,
+            _verifierParams.recursionLeafLevelVkHash
+        )
+        )
         ) >> PUBLIC_INPUT_SHIFT;
     }
 

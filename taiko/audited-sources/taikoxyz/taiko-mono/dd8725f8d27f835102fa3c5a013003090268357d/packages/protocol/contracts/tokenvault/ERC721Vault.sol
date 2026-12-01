@@ -3,7 +3,6 @@ pragma solidity 0.8.24;
 
 import "../common/LibStrings.sol";
 import "../libs/LibAddress.sol";
-
 import "./BaseNFTVault.sol";
 import "./IBridgedERC721.sol";
 import "@openzeppelin/contracts/token/ERC721/IERC721.sol";

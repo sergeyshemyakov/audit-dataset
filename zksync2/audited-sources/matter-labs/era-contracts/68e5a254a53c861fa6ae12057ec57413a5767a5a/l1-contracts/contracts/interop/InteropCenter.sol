@@ -23,7 +23,6 @@ import {
 } from "../common/l2-helpers/L2ContractInterfaces.sol";
 
 import {SETTLEMENT_LAYER_RELAY_SENDER, SUPPORTED_INTEROP_ATTRIBUTES} from "../common/Config.sol";
-
 import {MsgValueMismatch, NotL2ToL2, Unauthorized, ZeroAddress} from "../common/L1ContractErrors.sol";
 import {
     BUNDLE_IDENTIFIER,
@@ -38,7 +37,6 @@ import {
     InteropCallStarterInternal
 } from "../common/Messaging.sol";
 import {L2_BOOTLOADER_ADDRESS} from "../common/l2-helpers/L2ContractAddresses.sol";
-
 import {NotInGatewayMode} from "../core/bridgehub/L1BridgehubErrors.sol";
 
 import {
@@ -58,7 +56,6 @@ import {InteroperableAddress} from "../vendor/draft-InteroperableAddress.sol";
 import {AttributesDecoder} from "./AttributesDecoder.sol";
 import {IERC7786Attributes} from "./IERC7786Attributes.sol";
 import {IERC7786GatewaySource} from "./IERC7786GatewaySource.sol";
-
 import {ERC7930_V1_MIN_LENGTH} from "./InteropConstants.sol";
 import {InteropDataEncoding} from "./InteropDataEncoding.sol";
 
@@ -269,9 +266,7 @@ contract InteropCenter is
             (CallAttributes memory callAttributes,) =
                 parseAttributes(_callStarters[i].callAttributes, AttributeParsingRestrictions.OnlyCallAttributes);
             callStartersInternal[i] = InteropCallStarterInternal({
-                to: recipientAddress,
-                data: _callStarters[i].data,
-                callAttributes: callAttributes
+                to: recipientAddress, data: _callStarters[i].data, callAttributes: callAttributes
             });
         }
         // solhint-disable-next-line no-unused-vars
@@ -374,9 +369,10 @@ contract InteropCenter is
 
             // Handle cross-chain token deposit for different base tokens
             if (_totalBurnedCallsValue > 0) {
-                IAssetRouterShared(L2_ASSET_ROUTER_ADDR).bridgehubDepositBaseToken(
-                    _destinationChainId, _destinationBaseTokenAssetId, msg.sender, _totalBurnedCallsValue
-                );
+                IAssetRouterShared(L2_ASSET_ROUTER_ADDR)
+                    .bridgehubDepositBaseToken(
+                        _destinationChainId, _destinationBaseTokenAssetId, msg.sender, _totalBurnedCallsValue
+                    );
             }
         }
         // Accumulate the fee for later withdrawal via claimProtocolFees().
@@ -509,9 +505,10 @@ contract InteropCenter is
 
         if (_callStarter.callAttributes.indirectCall) {
             // slither-disable-next-line arbitrary-send-eth
-            InteropCallStarter memory actualCallStarter = IL2CrossChainSender(recipientAddress).initiateIndirectCall{
-                value: _callStarter.callAttributes.indirectCallMessageValue
-            }(_destinationChainId, _sender, _callStarter.callAttributes.interopCallValue, _callStarter.data);
+            InteropCallStarter memory actualCallStarter = IL2CrossChainSender(recipientAddress)
+            .initiateIndirectCall{value: _callStarter.callAttributes.indirectCallMessageValue}(
+                _destinationChainId, _sender, _callStarter.callAttributes.interopCallValue, _callStarter.data
+            );
             // solhint-disable-next-line no-unused-vars
             // slither-disable-next-line unused-return
             (CallAttributes memory indirectCallAttributes,) = this.parseAttributes(
@@ -564,9 +561,7 @@ contract InteropCenter is
 
         _balanceChange.baseTokenAssetId = L2_BRIDGEHUB.baseTokenAssetId(_chainId);
         GW_ASSET_TRACKER.handleChainBalanceIncreaseOnGateway({
-            _chainId: _chainId,
-            _canonicalTxHash: _canonicalTxHash,
-            _balanceChange: _balanceChange
+            _chainId: _chainId, _canonicalTxHash: _canonicalTxHash, _balanceChange: _balanceChange
         });
 
         IZKChain(zkChain).bridgehubRequestL2TransactionOnGateway(_canonicalTxHash, _expirationTimestamp);

@@ -3,7 +3,6 @@
 pragma solidity ^0.8.13;
 
 import "../../common/interfaces/IAllowList.sol";
-
 import "../Storage.sol";
 import "../Verifier.sol";
 import "./IBase.sol";

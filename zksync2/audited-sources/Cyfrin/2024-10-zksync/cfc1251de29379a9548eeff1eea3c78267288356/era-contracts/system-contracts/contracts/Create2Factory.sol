@@ -3,7 +3,6 @@
 pragma solidity 0.8.24;
 
 import {REAL_DEPLOYER_SYSTEM_CONTRACT} from "./Constants.sol";
-
 import {IContractDeployer} from "./interfaces/IContractDeployer.sol";
 import {ICreate2Factory} from "./interfaces/ICreate2Factory.sol";
 import {EfficientCall} from "./libraries/EfficientCall.sol";
@@ -19,7 +18,11 @@ contract Create2Factory is ICreate2Factory {
         bytes32, // _salt
         bytes32, // _bytecodeHash
         bytes calldata // _input
-    ) external payable returns (address) {
+    )
+        external
+        payable
+        returns (address)
+    {
         _relayCall();
     }
 
@@ -31,7 +34,11 @@ contract Create2Factory is ICreate2Factory {
         bytes32, // _bytecodeHash
         bytes calldata, // _input
         IContractDeployer.AccountAbstractionVersion // _aaVersion
-    ) external payable returns (address) {
+    )
+        external
+        payable
+        returns (address)
+    {
         _relayCall();
     }
 
@@ -48,7 +55,9 @@ contract Create2Factory is ICreate2Factory {
 
         assembly {
             returndatacopy(0, 0, returndatasize())
-            if success { return(0, returndatasize()) }
+            if success {
+                return(0, returndatasize())
+            }
             revert(0, returndatasize())
         }
     }

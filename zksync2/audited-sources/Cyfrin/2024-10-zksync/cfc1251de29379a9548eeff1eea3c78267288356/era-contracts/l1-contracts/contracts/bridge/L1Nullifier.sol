@@ -26,7 +26,6 @@ import {IGetters} from "../state-transition/chain-interfaces/IGetters.sol";
 import {IMailbox} from "../state-transition/chain-interfaces/IMailbox.sol";
 
 import {IBridgehub} from "../bridgehub/IBridgehub.sol";
-
 import {
     AddressAlreadySet,
     DepositDoesNotExist,
@@ -44,7 +43,10 @@ import {
 import {L2_ASSET_ROUTER_ADDR, L2_BASE_TOKEN_SYSTEM_CONTRACT_ADDR} from "../common/L2ContractAddresses.sol";
 import {DataEncoding} from "../common/libraries/DataEncoding.sol";
 import {
-    EthTransferFailed, NativeTokenVaultAlreadySet, WrongL2Sender, WrongMsgLength
+    EthTransferFailed,
+    NativeTokenVaultAlreadySet,
+    WrongL2Sender,
+    WrongMsgLength
 } from "./L1BridgeContractErrors.sol";
 
 /// @author Matter Labs
@@ -96,8 +98,9 @@ contract L1Nullifier is IL1Nullifier, ReentrancyGuard, Ownable2StepUpgradeable, 
     // keccak256(abi.encode(account, tokenAddress, amount)) for legacy transfers
     // keccak256(abi.encode(_originalCaller, assetId, transferData)) for new transfers
     /// @dev Tracks deposit transactions to L2 to enable users to claim their funds if a deposit fails.
-    mapping(uint256 chainId => mapping(bytes32 l2DepositTxHash => bytes32 depositDataHash)) public override
-        depositHappened;
+    mapping(uint256 chainId => mapping(bytes32 l2DepositTxHash => bytes32 depositDataHash))
+        public
+        override depositHappened;
 
     /// @dev Tracks the processing status of L2 to L1 messages, indicating whether a message has already been finalized.
     mapping(
@@ -454,11 +457,7 @@ contract L1Nullifier is IL1Nullifier, ReentrancyGuard, Ownable2StepUpgradeable, 
     /// @param _chainId The chain ID of the transaction to check.
     /// @param _l2BatchNumber The L2 batch number for the withdrawal.
     /// @return Whether withdrawal was initiated on ZKsync Era before diamond proxy upgrade.
-    function _isPreSharedBridgeEraEthWithdrawal(uint256 _chainId, uint256 _l2BatchNumber)
-        internal
-        view
-        returns (bool)
-    {
+    function _isPreSharedBridgeEraEthWithdrawal(uint256 _chainId, uint256 _l2BatchNumber) internal view returns (bool) {
         if ((_chainId == ERA_CHAIN_ID) && eraPostDiamondUpgradeFirstBatch == 0) {
             revert SharedBridgeValueNotSet(SharedBridgeKey.PostUpgradeFirstBatch);
         }
@@ -515,13 +514,9 @@ contract L1Nullifier is IL1Nullifier, ReentrancyGuard, Ownable2StepUpgradeable, 
             revert SharedBridgeValueNotSet(SharedBridgeKey.LegacyBridgeLastDepositBatch);
         }
         return (_chainId == ERA_CHAIN_ID)
-            && (
-                _l2BatchNumber < eraLegacyBridgeLastDepositBatch
-                    || (
-                        _l2TxNumberInBatch <= eraLegacyBridgeLastDepositTxNumber
-                            && _l2BatchNumber == eraLegacyBridgeLastDepositBatch
-                    )
-            );
+            && (_l2BatchNumber < eraLegacyBridgeLastDepositBatch
+                || (_l2TxNumberInBatch <= eraLegacyBridgeLastDepositTxNumber
+                    && _l2BatchNumber == eraLegacyBridgeLastDepositBatch));
     }
 
     /// @notice Verifies the validity of a withdrawal message from L2 and returns withdrawal details.
@@ -688,10 +683,7 @@ contract L1Nullifier is IL1Nullifier, ReentrancyGuard, Ownable2StepUpgradeable, 
         });
 
         l1AssetRouter.bridgeRecoverFailedTransfer({
-            _chainId: _chainId,
-            _depositSender: _depositSender,
-            _assetId: assetId,
-            _assetData: assetData
+            _chainId: _chainId, _depositSender: _depositSender, _assetId: assetId, _assetData: assetData
         });
     }
 
@@ -739,10 +731,7 @@ contract L1Nullifier is IL1Nullifier, ReentrancyGuard, Ownable2StepUpgradeable, 
         });
 
         l1AssetRouter.bridgeRecoverFailedTransfer({
-            _chainId: ERA_CHAIN_ID,
-            _depositSender: _depositSender,
-            _assetId: assetId,
-            _assetData: assetData
+            _chainId: ERA_CHAIN_ID, _depositSender: _depositSender, _assetId: assetId, _assetData: assetData
         });
     }
 

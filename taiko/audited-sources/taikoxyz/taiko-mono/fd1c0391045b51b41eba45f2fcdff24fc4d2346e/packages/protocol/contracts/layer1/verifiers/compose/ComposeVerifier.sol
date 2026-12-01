@@ -70,9 +70,8 @@ abstract contract ComposeVerifier is EssentialContract, IVerifier {
                 revert CV_SUB_VERIFIER_NOT_FOUND();
             }
 
-            IVerifier(subProofs[i].verifier).verifyProof(
-                _ctx, _tran, TaikoData.TierProof(_proof.tier, subProofs[i].proof)
-            );
+            IVerifier(subProofs[i].verifier)
+                .verifyProof(_ctx, _tran, TaikoData.TierProof(_proof.tier, subProofs[i].proof));
         }
     }
 
@@ -107,9 +106,8 @@ abstract contract ComposeVerifier is EssentialContract, IVerifier {
                 revert CV_SUB_VERIFIER_NOT_FOUND();
             }
 
-            IVerifier(subProofs[i].verifier).verifyBatchProof(
-                _ctxs, TaikoData.TierProof(_proof.tier, subProofs[i].proof)
-            );
+            IVerifier(subProofs[i].verifier)
+                .verifyBatchProof(_ctxs, TaikoData.TierProof(_proof.tier, subProofs[i].proof));
         }
     }
 

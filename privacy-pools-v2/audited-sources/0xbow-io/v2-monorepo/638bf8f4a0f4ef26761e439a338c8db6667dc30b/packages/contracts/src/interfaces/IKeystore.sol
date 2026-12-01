@@ -11,7 +11,7 @@ import {LeanIMTData} from "lean-imt/LeanIMT.sol";
 ///      Each superseded root stores an absolute `validUntil` deadline at supersession time
 interface IKeystore is IPermissioned, ITreeUpdates {
     /*///////////////////////////////////////////////////////////////
-                              STRUCTS
+                                STRUCTS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice ERC-7201 namespaced storage for Keystore root tracking
@@ -34,7 +34,7 @@ interface IKeystore is IPermissioned, ITreeUpdates {
     }
 
     /*///////////////////////////////////////////////////////////////
-                              EVENTS
+                                EVENTS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Emitted when a user sets their authentication policy
@@ -73,7 +73,7 @@ interface IKeystore is IPermissioned, ITreeUpdates {
     event MaxKeystoreTreeSizeUpdated(uint256 _previousSize, uint256 _newSize);
 
     /*///////////////////////////////////////////////////////////////
-                              ERRORS
+                                ERRORS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Thrown when a user attempts to set an auth policy when one already exists
@@ -101,7 +101,7 @@ interface IKeystore is IPermissioned, ITreeUpdates {
     error Keystore_SignatureExpired();
 
     /*///////////////////////////////////////////////////////////////
-                          EXTERNAL FUNCTIONS
+                            EXTERNAL FUNCTIONS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Initializes the Keystore contract
@@ -174,7 +174,7 @@ interface IKeystore is IPermissioned, ITreeUpdates {
     function setMaxKeystoreTreeSize(uint256 _maxKeystoreTreeSize) external;
 
     /*///////////////////////////////////////////////////////////////
-                        EXTERNAL VIEW FUNCTIONS
+                          EXTERNAL VIEW FUNCTIONS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice The EIP-712 type hash for a relayed `setAuthPolicyWithSig` authorization

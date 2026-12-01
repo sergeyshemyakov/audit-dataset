@@ -23,6 +23,7 @@ contract Distributor is Ownable {
      * @param _admin - address to accept vesting calls from
      * @param _vestLockImplementation - implementation address for vestlock contract
      */
+
     constructor(address _admin, address _vestLockImplementation) {
         // Set initial admin
         Ownable.transferOwnership(_admin);
@@ -36,6 +37,7 @@ contract Distributor is Ownable {
      * @param _beneficiary - beneficiary
      * @param _releaseTime - release time
      */
+
     function createVestLock(address _beneficiary, uint256 _releaseTime) external onlyOwner {
         // Deploy clone
         VestLock vestLock = VestLock(payable(Clones.clone(vestLockImplementation)));

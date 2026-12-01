@@ -10,7 +10,6 @@ import "./interfaces/IContractDeployer.sol";
 import "./interfaces/IEthToken.sol";
 import "./interfaces/IImmutableSimulator.sol";
 import "./interfaces/IKnownCodesStorage.sol";
-
 import "./interfaces/IL1Messenger.sol";
 import "./interfaces/INonceHolder.sol";
 import "./interfaces/ISystemContext.sol";

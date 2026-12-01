@@ -8,14 +8,12 @@ import {
     INonceHolder,
     NONCE_HOLDER_SYSTEM_CONTRACT
 } from "./Constants.sol";
-
 import {FailedToPayOperator, InsufficientFunds, InvalidSig, SigField} from "./SystemContractErrors.sol";
 import {ACCOUNT_VALIDATION_SUCCESS_MAGIC, IAccount} from "./interfaces/IAccount.sol";
 import {EfficientCall} from "./libraries/EfficientCall.sol";
 import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
 import {SystemContractsCaller} from "./libraries/SystemContractsCaller.sol";
 import {Transaction, TransactionHelper} from "./libraries/TransactionHelper.sol";
-
 import {Utils} from "./libraries/Utils.sol";
 
 /**
@@ -78,7 +76,14 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32 _suggestedSignedHash,
         Transaction calldata _transaction
-    ) external payable override ignoreNonBootloader ignoreInDelegateCall returns (bytes4 magic) {
+    )
+        external
+        payable
+        override
+        ignoreNonBootloader
+        ignoreInDelegateCall
+        returns (bytes4 magic)
+    {
         magic = _validateTransaction(_suggestedSignedHash, _transaction);
     }
 
@@ -125,7 +130,13 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32, // _suggestedSignedHash
         Transaction calldata _transaction
-    ) external payable override ignoreNonBootloader ignoreInDelegateCall {
+    )
+        external
+        payable
+        override
+        ignoreNonBootloader
+        ignoreInDelegateCall
+    {
         _execute(_transaction);
     }
 
@@ -215,7 +226,12 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32, // _suggestedSignedHash
         Transaction calldata _transaction
-    ) external payable ignoreNonBootloader ignoreInDelegateCall {
+    )
+        external
+        payable
+        ignoreNonBootloader
+        ignoreInDelegateCall
+    {
         bool success = _transaction.payToTheBootloader();
         if (!success) {
             revert FailedToPayOperator();
@@ -233,7 +249,12 @@ contract DefaultAccount is IAccount {
         bytes32, // _txHash
         bytes32, // _suggestedSignedHash
         Transaction calldata _transaction
-    ) external payable ignoreNonBootloader ignoreInDelegateCall {
+    )
+        external
+        payable
+        ignoreNonBootloader
+        ignoreInDelegateCall
+    {
         _transaction.processPaymasterInput();
     }
 

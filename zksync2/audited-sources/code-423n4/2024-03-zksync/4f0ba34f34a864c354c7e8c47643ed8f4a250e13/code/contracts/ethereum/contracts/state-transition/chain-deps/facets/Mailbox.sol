@@ -4,22 +4,42 @@ pragma solidity 0.8.20;
 
 import {Math} from "@openzeppelin/contracts/utils/math/Math.sol";
 
-import {IMailbox} from "../../chain-interfaces/IMailbox.sol";
-import {Merkle} from "../../libraries/Merkle.sol";
-import {PriorityQueue, PriorityOperation} from "../../libraries/PriorityQueue.sol";
-import {TransactionValidator} from "../../libraries/TransactionValidator.sol";
-import {WritePriorityOpParams, L2CanonicalTransaction, L2Message, L2Log, TxStatus, BridgehubL2TransactionRequest} from "../../../common/Messaging.sol";
-import {FeeParams, PubdataPricingMode} from "../ZkSyncStateTransitionStorage.sol";
+import {
+    ERA_CHAIN_ID,
+    ETH_TOKEN_ADDRESS,
+    L1_GAS_PER_PUBDATA_BYTE,
+    L2_L1_LOGS_TREE_DEFAULT_LEAF_HASH,
+    MAX_NEW_FACTORY_DEPS,
+    PRIORITY_EXPIRATION,
+    PRIORITY_OPERATION_L2_TX_TYPE,
+    REQUIRED_L2_GAS_PRICE_PER_PUBDATA
+} from "../../../common/Config.sol";
+import {
+    L2_BASE_TOKEN_SYSTEM_CONTRACT_ADDR,
+    L2_BOOTLOADER_ADDRESS,
+    L2_TO_L1_MESSENGER_SYSTEM_CONTRACT_ADDR
+} from "../../../common/L2ContractAddresses.sol";
+import {
+    BridgehubL2TransactionRequest,
+    L2CanonicalTransaction,
+    L2Log,
+    L2Message,
+    TxStatus,
+    WritePriorityOpParams
+} from "../../../common/Messaging.sol";
+import {L2ContractHelper} from "../../../common/libraries/L2ContractHelper.sol";
 import {UncheckedMath} from "../../../common/libraries/UncheckedMath.sol";
 import {UnsafeBytes} from "../../../common/libraries/UnsafeBytes.sol";
-import {L2ContractHelper} from "../../../common/libraries/L2ContractHelper.sol";
 import {AddressAliasHelper} from "../../../vendor/AddressAliasHelper.sol";
+import {IMailbox} from "../../chain-interfaces/IMailbox.sol";
+import {Merkle} from "../../libraries/Merkle.sol";
+import {PriorityOperation, PriorityQueue} from "../../libraries/PriorityQueue.sol";
+import {TransactionValidator} from "../../libraries/TransactionValidator.sol";
+import {FeeParams, PubdataPricingMode} from "../ZkSyncStateTransitionStorage.sol";
 import {ZkSyncStateTransitionBase} from "./ZkSyncStateTransitionBase.sol";
-import {REQUIRED_L2_GAS_PRICE_PER_PUBDATA, L1_GAS_PER_PUBDATA_BYTE, L2_L1_LOGS_TREE_DEFAULT_LEAF_HASH, PRIORITY_OPERATION_L2_TX_TYPE, PRIORITY_EXPIRATION, MAX_NEW_FACTORY_DEPS, ETH_TOKEN_ADDRESS, ERA_CHAIN_ID} from "../../../common/Config.sol";
-import {L2_BOOTLOADER_ADDRESS, L2_TO_L1_MESSENGER_SYSTEM_CONTRACT_ADDR, L2_BASE_TOKEN_SYSTEM_CONTRACT_ADDR} from "../../../common/L2ContractAddresses.sol";
 
-import {IBridgehub} from "../../../bridgehub/IBridgehub.sol";
 import {IL1SharedBridge} from "../../../bridge/interfaces/IL1SharedBridge.sol";
+import {IBridgehub} from "../../../bridgehub/IBridgehub.sol";
 
 // While formally the following import is not used, it is needed to inherit documentation from it
 import {IZkSyncStateTransitionBase} from "../../chain-interfaces/IZkSyncStateTransitionBase.sol";
@@ -44,9 +64,12 @@ contract MailboxFacet is ZkSyncStateTransitionBase, IMailbox {
     }
 
     /// @notice when requesting transactions through the bridgehub
-    function bridgehubRequestL2Transaction(
-        BridgehubL2TransactionRequest memory _request
-    ) external payable onlyBridgehub returns (bytes32 canonicalTxHash) {
+    function bridgehubRequestL2Transaction(BridgehubL2TransactionRequest memory _request)
+        external
+        payable
+        onlyBridgehub
+        returns (bytes32 canonicalTxHash)
+    {
         canonicalTxHash = _requestL2TransactionSender(_request);
     }
 
@@ -61,12 +84,11 @@ contract MailboxFacet is ZkSyncStateTransitionBase, IMailbox {
     }
 
     /// @inheritdoc IMailbox
-    function proveL2LogInclusion(
-        uint256 _batchNumber,
-        uint256 _index,
-        L2Log memory _log,
-        bytes32[] calldata _proof
-    ) external view returns (bool) {
+    function proveL2LogInclusion(uint256 _batchNumber, uint256 _index, L2Log memory _log, bytes32[] calldata _proof)
+        external
+        view
+        returns (bool)
+    {
         return _proveL2LogInclusion(_batchNumber, _index, _log, _proof);
     }
 
@@ -101,12 +123,11 @@ contract MailboxFacet is ZkSyncStateTransitionBase, IMailbox {
     }
 
     /// @dev Prove that a specific L2 log was sent in a specific L2 batch number
-    function _proveL2LogInclusion(
-        uint256 _batchNumber,
-        uint256 _index,
-        L2Log memory _log,
-        bytes32[] calldata _proof
-    ) internal view returns (bool) {
+    function _proveL2LogInclusion(uint256 _batchNumber, uint256 _index, L2Log memory _log, bytes32[] calldata _proof)
+        internal
+        view
+        returns (bool)
+    {
         require(_batchNumber <= s.totalBatchesExecuted, "xx");
 
         bytes32 hashedLog = keccak256(
@@ -128,23 +149,22 @@ contract MailboxFacet is ZkSyncStateTransitionBase, IMailbox {
 
     /// @dev Convert arbitrary-length message to the raw l2 log
     function _L2MessageToLog(L2Message memory _message) internal pure returns (L2Log memory) {
-        return
-            L2Log({
-                l2ShardId: 0,
-                isService: true,
-                txNumberInBatch: _message.txNumberInBatch,
-                sender: L2_TO_L1_MESSENGER_SYSTEM_CONTRACT_ADDR,
-                key: bytes32(uint256(uint160(_message.sender))),
-                value: keccak256(_message.data)
-            });
+        return L2Log({
+            l2ShardId: 0,
+            isService: true,
+            txNumberInBatch: _message.txNumberInBatch,
+            sender: L2_TO_L1_MESSENGER_SYSTEM_CONTRACT_ADDR,
+            key: bytes32(uint256(uint160(_message.sender))),
+            value: keccak256(_message.data)
+        });
     }
 
     /// @inheritdoc IMailbox
-    function l2TransactionBaseCost(
-        uint256 _gasPrice,
-        uint256 _l2GasLimit,
-        uint256 _l2GasPerPubdataByteLimit
-    ) public view returns (uint256) {
+    function l2TransactionBaseCost(uint256 _gasPrice, uint256 _l2GasLimit, uint256 _l2GasPerPubdataByteLimit)
+        public
+        view
+        returns (uint256)
+    {
         uint256 l2GasPrice = _deriveL2GasPrice(_gasPrice, _l2GasPerPubdataByteLimit);
         return l2GasPrice * _l2GasLimit;
     }
@@ -156,17 +176,16 @@ contract MailboxFacet is ZkSyncStateTransitionBase, IMailbox {
     function _deriveL2GasPrice(uint256 _l1GasPrice, uint256 _gasPerPubdata) internal view returns (uint256) {
         FeeParams memory feeParams = s.feeParams;
         require(s.baseTokenGasPriceMultiplierDenominator > 0, "Mailbox: baseTokenGasPriceDenominator not set");
-        uint256 l1GasPriceConverted = (_l1GasPrice * s.baseTokenGasPriceMultiplierNominator) /
-            s.baseTokenGasPriceMultiplierDenominator;
+        uint256 l1GasPriceConverted =
+            (_l1GasPrice * s.baseTokenGasPriceMultiplierNominator) / s.baseTokenGasPriceMultiplierDenominator;
         uint256 pubdataPriceBaseToken;
         if (feeParams.pubdataPricingMode == PubdataPricingMode.Rollup) {
             pubdataPriceBaseToken = L1_GAS_PER_PUBDATA_BYTE * l1GasPriceConverted;
         }
 
         uint256 batchOverheadBaseToken = uint256(feeParams.batchOverheadL1Gas) * l1GasPriceConverted;
-        uint256 fullPubdataPriceBaseToken = pubdataPriceBaseToken +
-            batchOverheadBaseToken /
-            uint256(feeParams.maxPubdataPerBatch);
+        uint256 fullPubdataPriceBaseToken =
+            pubdataPriceBaseToken + batchOverheadBaseToken / uint256(feeParams.maxPubdataPerBatch);
 
         uint256 l2GasPrice = feeParams.minimalL2GasPrice + batchOverheadBaseToken / uint256(feeParams.maxL2GasPerBatch);
         uint256 minL2GasPriceBaseToken = (fullPubdataPriceBaseToken + _gasPerPubdata - 1) / _gasPerPubdata;
@@ -183,14 +202,10 @@ contract MailboxFacet is ZkSyncStateTransitionBase, IMailbox {
         bytes32[] calldata _merkleProof
     ) external nonReentrant {
         require(s.chainId == ERA_CHAIN_ID, "finalizeEthWithdrawal only available for Era on mailbox");
-        IL1SharedBridge(s.baseTokenBridge).finalizeWithdrawal(
-            ERA_CHAIN_ID,
-            _l2BatchNumber,
-            _l2MessageIndex,
-            _l2TxNumberInBatch,
-            _message,
-            _merkleProof
-        );
+        IL1SharedBridge(s.baseTokenBridge)
+            .finalizeWithdrawal(
+                ERA_CHAIN_ID, _l2BatchNumber, _l2MessageIndex, _l2TxNumberInBatch, _message, _merkleProof
+            );
     }
 
     ///  @inheritdoc IMailbox
@@ -218,16 +233,15 @@ contract MailboxFacet is ZkSyncStateTransitionBase, IMailbox {
             })
         );
         IL1SharedBridge(s.baseTokenBridge).bridgehubDepositBaseToken{value: msg.value}(
-            s.chainId,
-            msg.sender,
-            ETH_TOKEN_ADDRESS,
-            msg.value
+            s.chainId, msg.sender, ETH_TOKEN_ADDRESS, msg.value
         );
     }
 
-    function _requestL2TransactionSender(
-        BridgehubL2TransactionRequest memory _request
-    ) internal nonReentrant returns (bytes32 canonicalTxHash) {
+    function _requestL2TransactionSender(BridgehubL2TransactionRequest memory _request)
+        internal
+        nonReentrant
+        returns (bytes32 canonicalTxHash)
+    {
         // Change the sender address if it is a smart contract to prevent address collision between L1 and L2.
         // Please note, currently zkSync address derivation is different from Ethereum one, but it may be changed in the future.
         address l2Sender = _request.sender;
@@ -323,29 +337,23 @@ contract MailboxFacet is ZkSyncStateTransitionBase, IMailbox {
         bytes memory transactionEncoding = abi.encode(transaction);
 
         TransactionValidator.validateL1ToL2Transaction(
-            transaction,
-            transactionEncoding,
-            s.priorityTxMaxGasLimit,
-            s.feeParams.priorityTxMaxPubdata
+            transaction, transactionEncoding, s.priorityTxMaxGasLimit, s.feeParams.priorityTxMaxPubdata
         );
 
         canonicalTxHash = keccak256(transactionEncoding);
 
-        s.priorityQueue.pushBack(
-            PriorityOperation({
-                canonicalTxHash: canonicalTxHash,
-                expirationTimestamp: _priorityOpParams.expirationTimestamp,
-                layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
-            })
-        );
+        s.priorityQueue
+            .pushBack(
+                PriorityOperation({
+                    canonicalTxHash: canonicalTxHash,
+                    expirationTimestamp: _priorityOpParams.expirationTimestamp,
+                    layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
+                })
+            );
 
         // Data that is needed for the operator to simulate priority queue offchain
         emit NewPriorityRequest(
-            _priorityOpParams.txId,
-            canonicalTxHash,
-            _priorityOpParams.expirationTimestamp,
-            transaction,
-            _factoryDeps
+            _priorityOpParams.txId, canonicalTxHash, _priorityOpParams.expirationTimestamp, transaction, _factoryDeps
         );
     }
 

@@ -117,9 +117,7 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler {
     ) external {
         bytes memory upgradeMessage = abi.encode(_proposal);
         IZkSyncEra.L2Message memory l2ToL1Message = IZkSyncEra.L2Message({
-            txNumberInBatch: _l2TxNumberInBatch,
-            sender: L2_PROTOCOL_GOVERNOR,
-            data: upgradeMessage
+            txNumberInBatch: _l2TxNumberInBatch, sender: L2_PROTOCOL_GOVERNOR, data: upgradeMessage
         });
         bool success = ZKSYNC_ERA.proveL2MessageInclusion(_l2BatchNumber, _l2MessageIndex, l2ToL1Message, _proof);
         require(success, "Failed to check upgrade proposal initiation");
@@ -223,9 +221,7 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler {
         );
         // 2. Effects
         UpgradeStatus memory newUpgStatus = UpgradeStatus({
-            state: UpgradeState.Done,
-            timestamp: uint48(block.timestamp),
-            guardiansApproval: upgStatus.guardiansApproval
+            state: UpgradeState.Done, timestamp: uint48(block.timestamp), guardiansApproval: upgStatus.guardiansApproval
         });
         upgradeStatus[id] = newUpgStatus;
         // 3. Interactions

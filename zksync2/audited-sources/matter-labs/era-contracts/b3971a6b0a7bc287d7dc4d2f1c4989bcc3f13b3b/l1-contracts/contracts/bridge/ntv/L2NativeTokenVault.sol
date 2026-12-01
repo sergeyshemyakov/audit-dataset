@@ -193,9 +193,10 @@ contract L2NativeTokenVault is IL2NativeTokenVault, NativeTokenVault {
         if (address(L2_LEGACY_SHARED_BRIDGE) != address(0)) {
             return L2_LEGACY_SHARED_BRIDGE.l2TokenAddress(_l1Token);
         } else {
-            return L2ContractHelper.computeCreate2Address(
-                address(this), salt, l2TokenProxyBytecodeHash, constructorInputHash
-            );
+            return
+                L2ContractHelper.computeCreate2Address(
+                    address(this), salt, l2TokenProxyBytecodeHash, constructorInputHash
+                );
         }
     }
 

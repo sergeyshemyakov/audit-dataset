@@ -81,11 +81,7 @@ abstract contract AddressResolver {
     /// address is `address(0)`.
     /// @return addr Address associated with the given name on the specified
     /// chain.
-    function _resolve(uint64 chainId, bytes32 name, bool allowZeroAddress)
-        private
-        view
-        returns (address payable addr)
-    {
+    function _resolve(uint64 chainId, bytes32 name, bool allowZeroAddress) private view returns (address payable addr) {
         if (addressManager == address(0)) {
             revert RESOLVER_INVALID_MANAGER();
         }

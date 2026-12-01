@@ -18,7 +18,6 @@ import {
     SERVICE_TRANSACTION_SENDER,
     SETTLEMENT_LAYER_RELAY_SENDER
 } from "../../../common/Config.sol";
-
 import {
     AddressNotZero,
     GasPerPubdataMismatch,
@@ -44,7 +43,6 @@ import {L2ContractHelper} from "../../../common/l2-helpers/L2ContractHelper.sol"
 import {MessageHashing} from "../../../common/libraries/MessageHashing.sol";
 import {UncheckedMath} from "../../../common/libraries/UncheckedMath.sol";
 import {AddressAliasHelper} from "../../../vendor/AddressAliasHelper.sol";
-
 import {DepositsPaused, NotL1, NotSettlementLayer, NotZKChain} from "../../L1StateTransitionErrors.sol";
 import {IEIP7702Checker} from "../../chain-interfaces/IEIP7702Checker.sol";
 import {ITransactionFilterer} from "../../chain-interfaces/ITransactionFilterer.sol";
@@ -53,7 +51,6 @@ import {TransactionValidator} from "../../libraries/TransactionValidator.sol";
 import {ZKChainBase} from "./ZKChainBase.sol";
 
 // While formally the following import is not used, it is needed to inherit documentation from it
-
 import {BALANCE_CHANGE_VERSION} from "../../../bridge/asset-tracker/IAssetTrackerBase.sol";
 import {IL1AssetTracker} from "../../../bridge/asset-tracker/IL1AssetTracker.sol";
 import {INativeTokenVaultBase} from "../../../bridge/ntv/INativeTokenVaultBase.sol";
@@ -180,11 +177,7 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification, IMailbo
             revert InvalidChainId();
         }
         return super.proveL2LogInclusionShared({
-            _chainId: _chainId,
-            _blockOrBatchNumber: _blockOrBatchNumber,
-            _index: _index,
-            _log: _log,
-            _proof: _proof
+            _chainId: _chainId, _blockOrBatchNumber: _blockOrBatchNumber, _index: _index, _log: _log, _proof: _proof
         });
     }
 
@@ -195,11 +188,7 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification, IMailbo
         returns (bool)
     {
         return _proveL2LogInclusion({
-            _chainId: s.chainId,
-            _blockOrBatchNumber: _batchNumber,
-            _index: _index,
-            _log: _log,
-            _proof: _proof
+            _chainId: s.chainId, _blockOrBatchNumber: _batchNumber, _index: _index, _log: _log, _proof: _proof
         });
     }
 
@@ -270,13 +259,13 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification, IMailbo
         // No gas optimization here as the usage of the method is discouraged and the Bridgehub one should be used.
         return MessageVerification(address(IBridgehubBase(s.bridgehub).messageRoot()))
             .proveL2LeafInclusionSharedRecursive({
-            _chainId: _chainId,
-            _blockOrBatchNumber: _batchNumber,
-            _leafProofMask: _leafProofMask,
-            _leaf: _leaf,
-            _proof: _proof,
-            _depth: _depth
-        });
+                _chainId: _chainId,
+                _blockOrBatchNumber: _batchNumber,
+                _leafProofMask: _leafProofMask,
+                _leaf: _leaf,
+                _proof: _proof,
+                _depth: _depth
+            });
     }
 
     /// @inheritdoc IMailboxImpl
@@ -412,13 +401,14 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification, IMailbo
 
         if (s.settlementLayer != address(0)) {
             // slither-disable-next-line unused-return
-            IMailbox(s.settlementLayer).requestL2TransactionToGatewayMailboxWithBalanceChange({
-                _chainId: s.chainId,
-                _canonicalTxHash: canonicalTxHash,
-                _expirationTimestamp: 0,
-                _baseTokenAmount: 0,
-                _getBalanceChange: false
-            });
+            IMailbox(s.settlementLayer)
+                .requestL2TransactionToGatewayMailboxWithBalanceChange({
+                    _chainId: s.chainId,
+                    _canonicalTxHash: canonicalTxHash,
+                    _expirationTimestamp: 0,
+                    _baseTokenAmount: 0,
+                    _getBalanceChange: false
+                });
         }
     }
 
@@ -429,16 +419,15 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification, IMailbo
     {
         // Check that the transaction is allowed by the filterer (if the filterer is set).
         if (s.transactionFilterer != address(0)) {
-            if (
-                !ITransactionFilterer(s.transactionFilterer).isTransactionAllowed({
-                    sender: _request.sender,
-                    contractL2: _request.contractL2,
-                    mintValue: _request.mintValue,
-                    l2Value: _request.l2Value,
-                    l2Calldata: _request.l2Calldata,
-                    refundRecipient: _request.refundRecipient
-                })
-            ) {
+            if (!ITransactionFilterer(s.transactionFilterer)
+                    .isTransactionAllowed({
+                        sender: _request.sender,
+                        contractL2: _request.contractL2,
+                        mintValue: _request.mintValue,
+                        l2Value: _request.l2Value,
+                        l2Calldata: _request.l2Calldata,
+                        refundRecipient: _request.refundRecipient
+                    })) {
                 revert TransactionNotAllowed();
             }
         }
@@ -503,13 +492,14 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification, IMailbo
             bool getBalanceChange = _params.request.sender == AddressAliasHelper.applyL1ToL2Alias(assetRouter);
 
             // slither-disable-next-line unused-return
-            IMailbox(s.settlementLayer).requestL2TransactionToGatewayMailboxWithBalanceChange({
-                _chainId: s.chainId,
-                _canonicalTxHash: canonicalTxHash,
-                _expirationTimestamp: 0,
-                _baseTokenAmount: _params.request.mintValue,
-                _getBalanceChange: getBalanceChange
-            });
+            IMailbox(s.settlementLayer)
+                .requestL2TransactionToGatewayMailboxWithBalanceChange({
+                    _chainId: s.chainId,
+                    _canonicalTxHash: canonicalTxHash,
+                    _expirationTimestamp: 0,
+                    _baseTokenAmount: _params.request.mintValue,
+                    _getBalanceChange: getBalanceChange
+                });
         }
     }
 
@@ -574,7 +564,8 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification, IMailbo
     /// @notice Deposits are paused when a chain migrates to/from GW.
     function depositsPaused() public view returns (bool) {
         return _isInDepositsPausedWindow(PAUSE_DEPOSITS_TIME_WINDOW_START)
-            || (block.chainid == L1_CHAIN_ID && IL1ChainAssetHandler(CHAIN_ASSET_HANDLER).isMigrationInProgress(s.chainId));
+            || (block.chainid == L1_CHAIN_ID
+                && IL1ChainAssetHandler(CHAIN_ASSET_HANDLER).isMigrationInProgress(s.chainId));
     }
 
     /// @notice Stores a transaction record in storage & send event about that
@@ -620,14 +611,15 @@ contract MailboxFacet is ZKChainBase, IMailboxImpl, MessageVerification, IMailbo
             revert OnlyEraSupported();
         }
         address sharedBridge = address(IBridgehubBase(s.bridgehub).assetRouter());
-        IL1AssetRouter(sharedBridge).finalizeWithdrawal({
-            _chainId: ERA_CHAIN_ID,
-            _l2BatchNumber: _l2BatchNumber,
-            _l2MessageIndex: _l2MessageIndex,
-            _l2TxNumberInBatch: _l2TxNumberInBatch,
-            _message: _message,
-            _merkleProof: _merkleProof
-        });
+        IL1AssetRouter(sharedBridge)
+            .finalizeWithdrawal({
+                _chainId: ERA_CHAIN_ID,
+                _l2BatchNumber: _l2BatchNumber,
+                _l2MessageIndex: _l2MessageIndex,
+                _l2TxNumberInBatch: _l2TxNumberInBatch,
+                _message: _message,
+                _merkleProof: _merkleProof
+            });
     }
 
     /// @inheritdoc IMailboxLegacy

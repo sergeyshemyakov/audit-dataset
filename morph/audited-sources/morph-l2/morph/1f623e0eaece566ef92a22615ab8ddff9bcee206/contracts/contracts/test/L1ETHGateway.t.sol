@@ -7,7 +7,6 @@ import {IL2ETHGateway} from "../L2/gateways/IL2ETHGateway.sol";
 import {ICrossDomainMessenger} from "../libraries/ICrossDomainMessenger.sol";
 import {AddressAliasHelper} from "../libraries/common/AddressAliasHelper.sol";
 import {Predeploys} from "../libraries/constants/Predeploys.sol";
-
 import {L1GatewayBaseTest} from "./base/L1GatewayBase.t.sol";
 
 contract L1ETHGatewayTest is L1GatewayBaseTest {

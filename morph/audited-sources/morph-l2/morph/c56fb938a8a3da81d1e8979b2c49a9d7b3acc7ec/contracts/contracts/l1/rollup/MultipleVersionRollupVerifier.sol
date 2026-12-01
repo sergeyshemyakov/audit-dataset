@@ -9,11 +9,9 @@ import {IZkEvmVerifier} from "../../libraries/verifier/IZkEvmVerifier.sol";
 import {IRollup} from "./IRollup.sol";
 
 contract MultipleVersionRollupVerifier is IRollupVerifier, Ownable {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when the address of verifier is updated.
     /// @param version The version of the verifier.
@@ -21,11 +19,9 @@ contract MultipleVersionRollupVerifier is IRollupVerifier, Ownable {
     /// @param verifier The address of new verifier.
     event UpdateVerifier(uint256 version, uint256 startBatchIndex, address verifier);
 
-    /**
-     *
+    /**********
      * Errors *
-     *
-     */
+     **********/
 
     /// @dev Thrown when the given address is `address(0)`.
     error ErrorZeroAddress();
@@ -39,20 +35,17 @@ contract MultipleVersionRollupVerifier is IRollupVerifier, Ownable {
     /// @dev Verifier not found
     error ErrorVerifierNotFound();
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The address of rollup contract.
     address public rollup;
 
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
+
     struct Verifier {
         // The start batch index for the verifier.
         uint64 startBatchIndex;
@@ -60,11 +53,9 @@ contract MultipleVersionRollupVerifier is IRollupVerifier, Ownable {
         address verifier;
     }
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from verifier version to the list of legacy zkevm verifiers.
     /// The verifiers are sorted by batchIndex in increasing order.
@@ -73,11 +64,10 @@ contract MultipleVersionRollupVerifier is IRollupVerifier, Ownable {
     /// @notice Mapping from verifier version to the lastest used zkevm verifier.
     mapping(uint256 version => Verifier) public latestVerifier;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor(uint256[] memory _versions, address[] memory _verifiers) {
         for (uint256 i = 0; i < _versions.length; i++) {
             if (_verifiers[i] == address(0)) {
@@ -95,11 +85,9 @@ contract MultipleVersionRollupVerifier is IRollupVerifier, Ownable {
         rollup = _rollup;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice Return the number of legacy verifiers.
     function legacyVerifiersLength(uint256 _version) external view returns (uint256) {
@@ -136,11 +124,9 @@ contract MultipleVersionRollupVerifier is IRollupVerifier, Ownable {
         return _verifier.verifier;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IRollupVerifier
     function verifyAggregateProof(
@@ -154,11 +140,9 @@ contract MultipleVersionRollupVerifier is IRollupVerifier, Ownable {
         IZkEvmVerifier(_verifier).verifyBatch(_aggrProof, _publicInputHash);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the address of zkevm verifier.
     /// @param _startBatchIndex The start batch index when the verifier will be used.

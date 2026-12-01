@@ -385,10 +385,8 @@ contract Bridge is EssentialContract, IBridge {
         if (_message.srcChainId != block.chainid) {
             return false;
         }
-        return ISignalService(resolve(LibStrings.B_SIGNAL_SERVICE, false)).isSignalSent({
-            _app: address(this),
-            _signal: hashMessage(_message)
-        });
+        return ISignalService(resolve(LibStrings.B_SIGNAL_SERVICE, false))
+            .isSignalSent({_app: address(this), _signal: hashMessage(_message)});
     }
 
     /// @notice Checks if a msgHash has failed on its destination chain.
@@ -563,9 +561,10 @@ contract Bridge is EssentialContract, IBridge {
         private
         returns (uint32 numCacheOps_)
     {
-        try ISignalService(_signalService).proveSignalReceived(
-            _chainId, resolve(_chainId, LibStrings.B_BRIDGE, false), _signal, _proof
-        ) returns (uint256 numCacheOps) {
+        try ISignalService(_signalService)
+            .proveSignalReceived(_chainId, resolve(_chainId, LibStrings.B_BRIDGE, false), _signal, _proof) returns (
+            uint256 numCacheOps
+        ) {
             numCacheOps_ = uint32(numCacheOps);
         } catch {
             revert B_SIGNAL_NOT_RECEIVED();
@@ -619,9 +618,8 @@ contract Bridge is EssentialContract, IBridge {
         view
         returns (bool)
     {
-        try ISignalService(_signalService).verifySignalReceived(
-            _chainId, resolve(_chainId, LibStrings.B_BRIDGE, false), _signal, _proof
-        ) {
+        try ISignalService(_signalService)
+            .verifySignalReceived(_chainId, resolve(_chainId, LibStrings.B_BRIDGE, false), _signal, _proof) {
             return true;
         } catch {
             return false;
@@ -634,11 +632,7 @@ contract Bridge is EssentialContract, IBridge {
         }
     }
 
-    function _unableToInvokeMessageCall(Message calldata _message, address _signalService)
-        private
-        view
-        returns (bool)
-    {
+    function _unableToInvokeMessageCall(Message calldata _message, address _signalService) private view returns (bool) {
         if (_message.to == address(0)) {
             return true;
         }

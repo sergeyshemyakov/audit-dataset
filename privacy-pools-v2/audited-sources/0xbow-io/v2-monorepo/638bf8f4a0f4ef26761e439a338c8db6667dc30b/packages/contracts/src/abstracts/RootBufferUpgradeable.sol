@@ -8,7 +8,7 @@ import {IRootBuffer} from "interfaces/IRootBuffer.sol";
 /// @notice Abstract contract that manages a circular buffer of merkle roots
 abstract contract RootBufferUpgradeable is IRootBuffer, Initializable {
     /*///////////////////////////////////////////////////////////////
-                              STORAGE
+                                STORAGE
     //////////////////////////////////////////////////////////////*/
 
     /// @notice ERC-7201 storage location for RootBuffer
@@ -26,7 +26,7 @@ abstract contract RootBufferUpgradeable is IRootBuffer, Initializable {
     }
 
     /*///////////////////////////////////////////////////////////////
-                            INITIALIZER
+                              INITIALIZER
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Initializes the root buffer with a given history size
@@ -42,7 +42,7 @@ abstract contract RootBufferUpgradeable is IRootBuffer, Initializable {
     }
 
     /*///////////////////////////////////////////////////////////////
-                          EXTERNAL FUNCTIONS
+                            EXTERNAL FUNCTIONS
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IRootBuffer
@@ -80,7 +80,7 @@ abstract contract RootBufferUpgradeable is IRootBuffer, Initializable {
     }
 
     /*///////////////////////////////////////////////////////////////
-                          INTERNAL FUNCTIONS
+                            INTERNAL FUNCTIONS
     //////////////////////////////////////////////////////////////*/
 
     /// @notice Stores a new root in the circular buffer

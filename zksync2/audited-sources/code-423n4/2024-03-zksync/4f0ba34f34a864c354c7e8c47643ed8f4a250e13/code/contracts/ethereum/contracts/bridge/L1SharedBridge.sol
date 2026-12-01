@@ -13,9 +13,7 @@ import {IL1ERC20Bridge} from "./interfaces/IL1ERC20Bridge.sol";
 import {IL1SharedBridge} from "./interfaces/IL1SharedBridge.sol";
 import {IL2Bridge} from "./interfaces/IL2Bridge.sol";
 
-import {
-    IBridgehub, L2TransactionRequestDirect, L2TransactionRequestTwoBridgesInner
-} from "../bridgehub/IBridgehub.sol";
+import {IBridgehub, L2TransactionRequestDirect, L2TransactionRequestTwoBridgesInner} from "../bridgehub/IBridgehub.sol";
 import {
     ERA_CHAIN_ID,
     ERA_DIAMOND_PROXY,
@@ -23,12 +21,10 @@ import {
     ETH_TOKEN_ADDRESS,
     TWO_BRIDGES_MAGIC_VALUE
 } from "../common/Config.sol";
-
 import {L2_BASE_TOKEN_SYSTEM_CONTRACT_ADDR} from "../common/L2ContractAddresses.sol";
 import {L2Message, TxStatus} from "../common/Messaging.sol";
 import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
 import {UnsafeBytes} from "../common/libraries/UnsafeBytes.sol";
-
 import {IGetters} from "../state-transition/chain-interfaces/IGetters.sol";
 import {IMailbox} from "../state-transition/chain-interfaces/IMailbox.sol";
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
@@ -59,8 +55,9 @@ contract L1SharedBridge is IL1SharedBridge, ReentrancyGuard, Initializable, Owna
 
     /// @dev A mapping chainId => L2 deposit transaction hash => keccak256(abi.encode(account, tokenAddress, amount))
     /// @dev Tracks deposit transactions from L2 to enable users to claim their funds if a deposit fails.
-    mapping(uint256 chainId => mapping(bytes32 l2DepositTxHash => bytes32 depositDataHash)) public override
-        depositHappened;
+    mapping(uint256 chainId => mapping(bytes32 l2DepositTxHash => bytes32 depositDataHash))
+        public
+        override depositHappened;
 
     /// @dev Tracks the processing status of L2 to L1 messages, indicating whether a message has already been finalized.
     mapping(
@@ -191,7 +188,13 @@ contract L1SharedBridge is IL1SharedBridge, ReentrancyGuard, Initializable, Owna
         address _prevMsgSender,
         uint256, // l2Value, needed for Weth deposits in the future
         bytes calldata _data
-    ) external payable override onlyBridgehub returns (L2TransactionRequestTwoBridgesInner memory request) {
+    )
+        external
+        payable
+        override
+        onlyBridgehub
+        returns (L2TransactionRequestTwoBridgesInner memory request)
+    {
         require(l2BridgeAddress[_chainId] != address(0), "ShB l2 bridge not deployed");
 
         (address _l1Token, uint256 _depositAmount, address _l2Receiver) = abi.decode(_data, (address, uint256, address));
@@ -423,9 +426,7 @@ contract L1SharedBridge is IL1SharedBridge, ReentrancyGuard, Initializable, Owna
         }
 
         MessageParams memory messageParams = MessageParams({
-            l2BatchNumber: _l2BatchNumber,
-            l2MessageIndex: _l2MessageIndex,
-            l2TxNumberInBatch: _l2TxNumberInBatch
+            l2BatchNumber: _l2BatchNumber, l2MessageIndex: _l2MessageIndex, l2TxNumberInBatch: _l2TxNumberInBatch
         });
         (l1Receiver, l1Token, amount) = _checkWithdrawal(_chainId, messageParams, _message, _merkleProof);
 

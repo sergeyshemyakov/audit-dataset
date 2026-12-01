@@ -24,7 +24,7 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 /// router (owner self-harm). Mirrors `PPYieldTokenZapFactory`.
 contract PPRouterFactory is Ownable, IPPRouterFactory {
     /*///////////////////////////////////////////////////////////////
-                          STATE VARIABLES
+                            STATE VARIABLES
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPPRouterFactory
@@ -46,7 +46,7 @@ contract PPRouterFactory is Ownable, IPPRouterFactory {
     address[] internal _allRouters;
 
     /*///////////////////////////////////////////////////////////////
-                          CONSTRUCTOR
+                            CONSTRUCTOR
     ///////////////////////////////////////////////////////////////*/
 
     /// @param _pool The trusted Aave v3 pool whose wrappers may get a router
@@ -69,7 +69,7 @@ contract PPRouterFactory is Ownable, IPPRouterFactory {
     }
 
     /*///////////////////////////////////////////////////////////////
-                          ACTIONS
+                            ACTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPPRouterFactory
@@ -83,7 +83,7 @@ contract PPRouterFactory is Ownable, IPPRouterFactory {
     }
 
     /*///////////////////////////////////////////////////////////////
-                          VIEWS
+                            VIEWS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPPRouterFactory
@@ -103,7 +103,7 @@ contract PPRouterFactory is Ownable, IPPRouterFactory {
     }
 
     /*///////////////////////////////////////////////////////////////
-                        INTERNAL FUNCTIONS
+                          INTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Validates the wrapper and deploys its router in the requested mode

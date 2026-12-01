@@ -274,15 +274,15 @@ contract ExecutorFacet is Base, IExecutor {
     ) internal pure returns (uint256) {
         return uint256(
             keccak256(
-                abi.encodePacked(
-                    _prevBlockCommitment,
-                    _currentBlockCommitment,
-                    _verifierParams.recursionNodeLevelVkHash,
-                    _verifierParams.recursionLeafLevelVkHash,
-                    _verifierParams.recursionCircuitsSetVksHash,
-                    _proof.recurisiveAggregationInput
-                )
-            )
+            abi.encodePacked(
+            _prevBlockCommitment,
+            _currentBlockCommitment,
+            _verifierParams.recursionNodeLevelVkHash,
+            _verifierParams.recursionLeafLevelVkHash,
+            _verifierParams.recursionCircuitsSetVksHash,
+            _proof.recurisiveAggregationInput
+        )
+        )
         ) & INPUT_MASK;
     }
 

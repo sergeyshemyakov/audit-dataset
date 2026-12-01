@@ -1,6 +1,6 @@
 /**
- * Account-Abstraction (EIP-4337) singleton EntryPoint implementation.
- * Only one instance required on each chain.
+ ** Account-Abstraction (EIP-4337) singleton EntryPoint implementation.
+ ** Only one instance required on each chain.
  *
  */
 // SPDX-License-Identifier: GPL-3.0
@@ -19,13 +19,11 @@ contract EntryPoint is StakeManager {
     enum PaymentMode {
         paymasterDeposit, // if paymaster is set, use paymaster's deposit to pay.
         walletDeposit // pay with wallet deposit.
-
     }
 
     address public immutable create2factory;
 
-    /**
-     *
+    /***
      * An event emitted after each successful request
      * @param requestId - unique identifier for the request (hash its entire content, except signature).
      * @param sender - the account that generates this request.
@@ -113,9 +111,7 @@ contract EntryPoint is StakeManager {
                 uint256 prefund;
                 PaymentMode paymentMode;
                 (prefund, paymentMode, context) = _validatePrepayment(i, op, requestId);
-                assembly {
-                    contextOffset := context
-                }
+                assembly { contextOffset := context }
                 opInfos[i] = UserOpInfo(
                     requestId, prefund, paymentMode, contextOffset, preGas - gasleft() + op.preVerificationGas
                 );
@@ -129,9 +125,7 @@ contract EntryPoint is StakeManager {
                 UserOpInfo memory opInfo = opInfos[i];
                 uint256 contextOffset = opInfo.contextOffset;
                 bytes memory context;
-                assembly {
-                    context := contextOffset
-                }
+                assembly { context := contextOffset }
 
                 try this.innerHandleOp(op, opInfo, context) returns (uint256 _actualGasCost) {
                     collected += _actualGasCost;

@@ -2,21 +2,75 @@
 
 pragma solidity 0.8.24;
 
-import {ZKChainBase} from "./ZKChainBase.sol";
 import {IBridgehub} from "../../../bridgehub/IBridgehub.sol";
 import {IMessageRoot} from "../../../bridgehub/IMessageRoot.sol";
-import {COMMIT_TIMESTAMP_NOT_OLDER, COMMIT_TIMESTAMP_APPROXIMATION_DELTA, EMPTY_STRING_KECCAK, L2_TO_L1_LOG_SERIALIZE_SIZE, MAX_L2_TO_L1_LOGS_COMMITMENT_BYTES, PACKED_L2_BLOCK_TIMESTAMP_MASK, PUBLIC_INPUT_SHIFT} from "../../../common/Config.sol";
-import {IExecutor, L2_LOG_ADDRESS_OFFSET, L2_LOG_KEY_OFFSET, L2_LOG_VALUE_OFFSET, SystemLogKey, LogProcessingOutput, TOTAL_BLOBS_IN_COMMITMENT} from "../../chain-interfaces/IExecutor.sol";
-import {PriorityQueue, PriorityOperation} from "../../libraries/PriorityQueue.sol";
-import {BatchDecoder} from "../../libraries/BatchDecoder.sol";
+import {
+    COMMIT_TIMESTAMP_APPROXIMATION_DELTA,
+    COMMIT_TIMESTAMP_NOT_OLDER,
+    EMPTY_STRING_KECCAK,
+    L2_TO_L1_LOG_SERIALIZE_SIZE,
+    MAX_L2_TO_L1_LOGS_COMMITMENT_BYTES,
+    PACKED_L2_BLOCK_TIMESTAMP_MASK,
+    PUBLIC_INPUT_SHIFT
+} from "../../../common/Config.sol";
+import {
+    BatchHashMismatch,
+    BatchNumberMismatch,
+    CanOnlyProcessOneBatch,
+    CantExecuteUnprovenBatches,
+    CantRevertExecutedBatch,
+    HashMismatch,
+    InvalidLogSender,
+    InvalidNumberOfBlobs,
+    InvalidProof,
+    InvalidProtocolVersion,
+    L2TimestampTooBig,
+    LogAlreadyProcessed,
+    MissingSystemLogs,
+    NonIncreasingTimestamp,
+    NonSequentialBatch,
+    PriorityOperationsRollingHashMismatch,
+    RevertedBatchNotAfterNewLastBatch,
+    SystemLogsSizeTooBig,
+    TimeNotReached,
+    TimestampError,
+    TxHashMismatch,
+    UnexpectedSystemLog,
+    UpgradeBatchNumberIsNotZero,
+    ValueMismatch,
+    VerifiedBatchesExceedsCommittedBatches
+} from "../../../common/L1ContractErrors.sol";
+import {
+    L2_BOOTLOADER_ADDRESS,
+    L2_SYSTEM_CONTEXT_SYSTEM_CONTRACT_ADDR,
+    L2_TO_L1_MESSENGER_SYSTEM_CONTRACT_ADDR
+} from "../../../common/L2ContractAddresses.sol";
 import {UncheckedMath} from "../../../common/libraries/UncheckedMath.sol";
 import {UnsafeBytes} from "../../../common/libraries/UnsafeBytes.sol";
-import {L2_BOOTLOADER_ADDRESS, L2_TO_L1_MESSENGER_SYSTEM_CONTRACT_ADDR, L2_SYSTEM_CONTEXT_SYSTEM_CONTRACT_ADDR} from "../../../common/L2ContractAddresses.sol";
 import {IChainTypeManager} from "../../IChainTypeManager.sol";
-import {PriorityTree, PriorityOpsBatchInfo} from "../../libraries/PriorityTree.sol";
+import {
+    ChainWasMigrated,
+    InvalidBatchesDataLength,
+    MismatchL2DAValidator,
+    MismatchNumberOfLayer1Txs,
+    PriorityOpsDataItemHashesLengthIsNotZero,
+    PriorityOpsDataLeftPathLengthIsNotZero,
+    PriorityOpsDataRightPathLengthIsNotZero
+} from "../../L1StateTransitionErrors.sol";
+import {
+    IExecutor,
+    L2_LOG_ADDRESS_OFFSET,
+    L2_LOG_KEY_OFFSET,
+    L2_LOG_VALUE_OFFSET,
+    LogProcessingOutput,
+    SystemLogKey,
+    TOTAL_BLOBS_IN_COMMITMENT
+} from "../../chain-interfaces/IExecutor.sol";
 import {IL1DAValidator, L1DAValidatorOutput} from "../../chain-interfaces/IL1DAValidator.sol";
-import {MissingSystemLogs, BatchNumberMismatch, TimeNotReached, ValueMismatch, HashMismatch, NonIncreasingTimestamp, TimestampError, InvalidLogSender, TxHashMismatch, UnexpectedSystemLog, LogAlreadyProcessed, InvalidProtocolVersion, CanOnlyProcessOneBatch, BatchHashMismatch, UpgradeBatchNumberIsNotZero, NonSequentialBatch, CantExecuteUnprovenBatches, SystemLogsSizeTooBig, InvalidNumberOfBlobs, VerifiedBatchesExceedsCommittedBatches, InvalidProof, RevertedBatchNotAfterNewLastBatch, CantRevertExecutedBatch, L2TimestampTooBig, PriorityOperationsRollingHashMismatch} from "../../../common/L1ContractErrors.sol";
-import {ChainWasMigrated, InvalidBatchesDataLength, MismatchL2DAValidator, MismatchNumberOfLayer1Txs, PriorityOpsDataLeftPathLengthIsNotZero, PriorityOpsDataRightPathLengthIsNotZero, PriorityOpsDataItemHashesLengthIsNotZero} from "../../L1StateTransitionErrors.sol";
+import {BatchDecoder} from "../../libraries/BatchDecoder.sol";
+import {PriorityOperation, PriorityQueue} from "../../libraries/PriorityQueue.sol";
+import {PriorityOpsBatchInfo, PriorityTree} from "../../libraries/PriorityTree.sol";
+import {ZKChainBase} from "./ZKChainBase.sol";
 
 // While formally the following import is not used, it is needed to inherit documentation from it
 import {IZKChainBase} from "../../chain-interfaces/IZKChainBase.sol";
@@ -65,13 +119,14 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
         // Get the chained hash of priority transaction hashes.
         LogProcessingOutput memory logOutput = _processL2Logs(_newBatch, _expectedSystemContractUpgradeTxHash);
 
-        L1DAValidatorOutput memory daOutput = IL1DAValidator(s.l1DAValidator).checkDA({
-            _chainId: s.chainId,
-            _batchNumber: uint256(_newBatch.batchNumber),
-            _l2DAValidatorOutputHash: logOutput.l2DAValidatorOutputHash,
-            _operatorDAInput: _newBatch.operatorDAInput,
-            _maxBlobsSupported: TOTAL_BLOBS_IN_COMMITMENT
-        });
+        L1DAValidatorOutput memory daOutput = IL1DAValidator(s.l1DAValidator)
+            .checkDA({
+                _chainId: s.chainId,
+                _batchNumber: uint256(_newBatch.batchNumber),
+                _l2DAValidatorOutputHash: logOutput.l2DAValidatorOutputHash,
+                _operatorDAInput: _newBatch.operatorDAInput,
+                _maxBlobsSupported: TOTAL_BLOBS_IN_COMMITMENT
+            });
 
         if (_previousBatch.batchHash != logOutput.previousBatchHash) {
             revert HashMismatch(logOutput.previousBatchHash, _previousBatch.batchHash);
@@ -90,23 +145,19 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
 
         // Create batch commitment for the proof verification
         bytes32 commitment = _createBatchCommitment(
-            _newBatch,
-            daOutput.stateDiffHash,
-            daOutput.blobsOpeningCommitments,
-            daOutput.blobsLinearHashes
+            _newBatch, daOutput.stateDiffHash, daOutput.blobsOpeningCommitments, daOutput.blobsLinearHashes
         );
 
-        return
-            StoredBatchInfo({
-                batchNumber: _newBatch.batchNumber,
-                batchHash: _newBatch.newStateRoot,
-                indexRepeatedStorageChanges: _newBatch.indexRepeatedStorageChanges,
-                numberOfLayer1Txs: _newBatch.numberOfLayer1Txs,
-                priorityOperationsHash: _newBatch.priorityOperationsHash,
-                l2LogsTreeRoot: logOutput.l2LogsTreeRoot,
-                timestamp: _newBatch.timestamp,
-                commitment: commitment
-            });
+        return StoredBatchInfo({
+            batchNumber: _newBatch.batchNumber,
+            batchHash: _newBatch.newStateRoot,
+            indexRepeatedStorageChanges: _newBatch.indexRepeatedStorageChanges,
+            numberOfLayer1Txs: _newBatch.numberOfLayer1Txs,
+            priorityOperationsHash: _newBatch.priorityOperationsHash,
+            l2LogsTreeRoot: logOutput.l2LogsTreeRoot,
+            timestamp: _newBatch.timestamp,
+            commitment: commitment
+        });
     }
 
     /// @notice checks that the timestamps of both the new batch and the new L2 block are correct.
@@ -150,10 +201,11 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
     /// @dev The logs processed here should line up such that only one log for each key from the
     ///      SystemLogKey enum in Constants.sol is processed per new batch.
     /// @dev Data returned from here will be used to form the batch commitment.
-    function _processL2Logs(
-        CommitBatchInfo memory _newBatch,
-        bytes32 _expectedSystemContractUpgradeTxHash
-    ) internal view returns (LogProcessingOutput memory logOutput) {
+    function _processL2Logs(CommitBatchInfo memory _newBatch, bytes32 _expectedSystemContractUpgradeTxHash)
+        internal
+        view
+        returns (LogProcessingOutput memory logOutput)
+    {
         // Copy L2 to L1 logs into memory.
         bytes memory emittedL2Logs = _newBatch.systemLogs;
 
@@ -166,11 +218,11 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
         for (uint256 i = 0; i < logsLength; i = i.uncheckedAdd(L2_TO_L1_LOG_SERIALIZE_SIZE)) {
             // Extract the values to be compared to/used such as the log sender, key, and value
             // slither-disable-next-line unused-return
-            (address logSender, ) = UnsafeBytes.readAddress(emittedL2Logs, i + L2_LOG_ADDRESS_OFFSET);
+            (address logSender,) = UnsafeBytes.readAddress(emittedL2Logs, i + L2_LOG_ADDRESS_OFFSET);
             // slither-disable-next-line unused-return
-            (uint256 logKey, ) = UnsafeBytes.readUint256(emittedL2Logs, i + L2_LOG_KEY_OFFSET);
+            (uint256 logKey,) = UnsafeBytes.readUint256(emittedL2Logs, i + L2_LOG_KEY_OFFSET);
             // slither-disable-next-line unused-return
-            (bytes32 logValue, ) = UnsafeBytes.readBytes32(emittedL2Logs, i + L2_LOG_VALUE_OFFSET);
+            (bytes32 logValue,) = UnsafeBytes.readBytes32(emittedL2Logs, i + L2_LOG_VALUE_OFFSET);
 
             // Ensure that the log hasn't been processed already
             if (_checkBit(processedLogs, uint8(logKey))) {
@@ -257,8 +309,8 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
         if (!IChainTypeManager(s.chainTypeManager).protocolVersionIsActive(s.protocolVersion)) {
             revert InvalidProtocolVersion();
         }
-        (StoredBatchInfo memory lastCommittedBatchData, CommitBatchInfo[] memory newBatchesData) = BatchDecoder
-            .decodeAndCheckCommitData(_commitData, _processFrom, _processTo);
+        (StoredBatchInfo memory lastCommittedBatchData, CommitBatchInfo[] memory newBatchesData) =
+            BatchDecoder.decodeAndCheckCommitData(_commitData, _processFrom, _processTo);
         // With the new changes for EIP-4844, namely the restriction on number of blobs per block, we only allow for a single batch to be committed at a time.
         // Note: Don't need to check that `_processFrom` == `_processTo` because there is only one batch,
         // and so the range checked in the `decodeAndCheckCommitData` is enough.
@@ -269,8 +321,7 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
         if (s.storedBatchHashes[s.totalBatchesCommitted] != _hashStoredBatchInfo(lastCommittedBatchData)) {
             // incorrect previous batch data
             revert BatchHashMismatch(
-                s.storedBatchHashes[s.totalBatchesCommitted],
-                _hashStoredBatchInfo(lastCommittedBatchData)
+                s.storedBatchHashes[s.totalBatchesCommitted], _hashStoredBatchInfo(lastCommittedBatchData)
             );
         }
 
@@ -280,9 +331,7 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
             _commitBatchesWithoutSystemContractsUpgrade(lastCommittedBatchData, newBatchesData);
         } else {
             _commitBatchesWithSystemContractsUpgrade(
-                lastCommittedBatchData,
-                newBatchesData,
-                systemContractsUpgradeTxHash
+                lastCommittedBatchData, newBatchesData, systemContractsUpgradeTxHash
             );
         }
 
@@ -337,11 +386,8 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
         for (uint256 i = 0; i < _newBatchesData.length; i = i.uncheckedInc()) {
             // The upgrade transaction must only be included in the first batch.
             bytes32 expectedUpgradeTxHash = i == 0 ? _systemContractUpgradeTxHash : bytes32(0);
-            _lastCommittedBatchData = _commitOneBatch(
-                _lastCommittedBatchData,
-                _newBatchesData[i],
-                expectedUpgradeTxHash
-            );
+            _lastCommittedBatchData =
+                _commitOneBatch(_lastCommittedBatchData, _newBatchesData[i], expectedUpgradeTxHash);
 
             s.storedBatchHashes[_lastCommittedBatchData.batchNumber] = _hashStoredBatchInfo(_lastCommittedBatchData);
             emit BlockCommit(
@@ -451,8 +497,8 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
         uint256 _processTo,
         bytes calldata _executeData
     ) external nonReentrant onlyValidator chainOnCurrentBridgehub {
-        (StoredBatchInfo[] memory batchesData, PriorityOpsBatchInfo[] memory priorityOpsData) = BatchDecoder
-            .decodeAndCheckExecuteData(_executeData, _processFrom, _processTo);
+        (StoredBatchInfo[] memory batchesData, PriorityOpsBatchInfo[] memory priorityOpsData) =
+            BatchDecoder.decodeAndCheckExecuteData(_executeData, _processFrom, _processTo);
         uint256 nBatches = batchesData.length;
         if (batchesData.length != priorityOpsData.length) {
             revert InvalidBatchesDataLength(batchesData.length, priorityOpsData.length);
@@ -496,11 +542,8 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
         uint256 _processBatchTo,
         bytes calldata _proofData
     ) external nonReentrant onlyValidator chainOnCurrentBridgehub {
-        (
-            StoredBatchInfo memory prevBatch,
-            StoredBatchInfo[] memory committedBatches,
-            uint256[] memory proof
-        ) = BatchDecoder.decodeAndCheckProofData(_proofData, _processBatchFrom, _processBatchTo);
+        (StoredBatchInfo memory prevBatch, StoredBatchInfo[] memory committedBatches, uint256[] memory proof) =
+            BatchDecoder.decodeAndCheckProofData(_proofData, _processBatchFrom, _processBatchTo);
 
         // Save the variables into the stack to save gas on reading them later
         uint256 currentTotalBatchesVerified = s.totalBatchesVerified;
@@ -519,8 +562,7 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
             currentTotalBatchesVerified = currentTotalBatchesVerified.uncheckedInc();
             if (_hashStoredBatchInfo(committedBatches[i]) != s.storedBatchHashes[currentTotalBatchesVerified]) {
                 revert BatchHashMismatch(
-                    s.storedBatchHashes[currentTotalBatchesVerified],
-                    _hashStoredBatchInfo(committedBatches[i])
+                    s.storedBatchHashes[currentTotalBatchesVerified], _hashStoredBatchInfo(committedBatches[i])
                 );
             }
 
@@ -552,12 +594,12 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
     }
 
     /// @dev Gets zk proof public input
-    function _getBatchProofPublicInput(
-        bytes32 _prevBatchCommitment,
-        bytes32 _currentBatchCommitment
-    ) internal pure returns (uint256) {
-        return
-            uint256(keccak256(abi.encodePacked(_prevBatchCommitment, _currentBatchCommitment))) >> PUBLIC_INPUT_SHIFT;
+    function _getBatchProofPublicInput(bytes32 _prevBatchCommitment, bytes32 _currentBatchCommitment)
+        internal
+        pure
+        returns (uint256)
+    {
+        return uint256(keccak256(abi.encodePacked(_prevBatchCommitment, _currentBatchCommitment))) >> PUBLIC_INPUT_SHIFT;
     }
 
     /// @inheritdoc IExecutor
@@ -596,34 +638,31 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
     ) internal view returns (bytes32) {
         bytes32 passThroughDataHash = keccak256(_batchPassThroughData(_newBatchData));
         bytes32 metadataHash = keccak256(_batchMetaParameters());
-        bytes32 auxiliaryOutputHash = keccak256(
-            _batchAuxiliaryOutput(_newBatchData, _stateDiffHash, _blobCommitments, _blobHashes)
-        );
+        bytes32 auxiliaryOutputHash =
+            keccak256(_batchAuxiliaryOutput(_newBatchData, _stateDiffHash, _blobCommitments, _blobHashes));
 
         return keccak256(abi.encode(passThroughDataHash, metadataHash, auxiliaryOutputHash));
     }
 
     function _batchPassThroughData(CommitBatchInfo memory _batch) internal pure returns (bytes memory) {
-        return
-            abi.encodePacked(
-                // solhint-disable-next-line func-named-parameters
-                _batch.indexRepeatedStorageChanges,
-                _batch.newStateRoot,
-                uint64(0), // index repeated storage changes in zkPorter
-                bytes32(0) // zkPorter batch hash
-            );
+        return abi.encodePacked(
+            // solhint-disable-next-line func-named-parameters
+            _batch.indexRepeatedStorageChanges,
+            _batch.newStateRoot,
+            uint64(0), // index repeated storage changes in zkPorter
+            bytes32(0) // zkPorter batch hash
+        );
     }
 
     function _batchMetaParameters() internal view returns (bytes memory) {
         bytes32 l2DefaultAccountBytecodeHash = s.l2DefaultAccountBytecodeHash;
-        return
-            abi.encodePacked(
-                s.zkPorterIsAvailable,
-                s.l2BootloaderBytecodeHash,
-                l2DefaultAccountBytecodeHash,
-                // VM 1.5.0 requires us to pass the EVM simulator code hash. For now it is the same as the default account.
-                l2DefaultAccountBytecodeHash
-            );
+        return abi.encodePacked(
+            s.zkPorterIsAvailable,
+            s.l2BootloaderBytecodeHash,
+            l2DefaultAccountBytecodeHash,
+            // VM 1.5.0 requires us to pass the EVM simulator code hash. For now it is the same as the default account.
+            l2DefaultAccountBytecodeHash
+        );
     }
 
     function _batchAuxiliaryOutput(
@@ -639,24 +678,25 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
         bytes32 l2ToL1LogsHash = keccak256(_batch.systemLogs);
 
         return
-            // solhint-disable-next-line func-named-parameters
-            abi.encodePacked(
-                l2ToL1LogsHash,
-                _stateDiffHash,
-                _batch.bootloaderHeapInitialContentsHash,
-                _batch.eventsQueueStateHash,
-                _encodeBlobAuxiliaryOutput(_blobCommitments, _blobHashes)
-            );
+        // solhint-disable-next-line func-named-parameters
+        abi.encodePacked(
+            l2ToL1LogsHash,
+            _stateDiffHash,
+            _batch.bootloaderHeapInitialContentsHash,
+            _batch.eventsQueueStateHash,
+            _encodeBlobAuxiliaryOutput(_blobCommitments, _blobHashes)
+        );
     }
 
     /// @dev Encodes the commitment to blobs to be used in the auxiliary output of the batch commitment
     /// @param _blobCommitments - the commitments to the blobs
     /// @param _blobHashes - the hashes of the blobs
     /// @param blobAuxOutputWords - The circuit commitment to the blobs split into 32-byte words
-    function _encodeBlobAuxiliaryOutput(
-        bytes32[] memory _blobCommitments,
-        bytes32[] memory _blobHashes
-    ) internal pure returns (bytes32[] memory blobAuxOutputWords) {
+    function _encodeBlobAuxiliaryOutput(bytes32[] memory _blobCommitments, bytes32[] memory _blobHashes)
+        internal
+        pure
+        returns (bytes32[] memory blobAuxOutputWords)
+    {
         // These invariants should be checked by the caller of this function, but we double check
         // just in case.
         if (_blobCommitments.length != TOTAL_BLOBS_IN_COMMITMENT || _blobHashes.length != TOTAL_BLOBS_IN_COMMITMENT) {

@@ -9,7 +9,6 @@ import {
     STATE_DIFF_ENTRY_SIZE
 } from "../Constants.sol";
 import {COMPRESSOR_CONTRACT, PUBDATA_CHUNK_PUBLISHER} from "../Contracts.sol";
-
 import {InvalidDACommitmentScheme, PubdataField, ReconstructionMismatch} from "../SystemContractErrors.sol";
 import {EfficientCall} from "../libraries/EfficientCall.sol";
 import {Utils} from "./Utils.sol";

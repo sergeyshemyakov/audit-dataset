@@ -29,8 +29,12 @@ interface IAssetRouterBase {
         bytes bridgeMintCalldata
     );
 
-    event BridgehubWithdrawalInitiated( // Todo: What's the point of emitting hash?
-    uint256 chainId, address indexed sender, bytes32 indexed assetId, bytes32 assetDataHash);
+    event BridgehubWithdrawalInitiated(
+        uint256 chainId,
+        address indexed sender,
+        bytes32 indexed assetId,
+        bytes32 assetDataHash // Todo: What's the point of emitting hash?
+    );
 
     event AssetDeploymentTrackerRegistered(
         bytes32 indexed assetId, bytes32 indexed additionalData, address assetDeploymentTracker

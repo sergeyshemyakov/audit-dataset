@@ -26,7 +26,6 @@ import {IMailbox, TxStatus} from "../interfaces/IMailbox.sol";
 import {Merkle} from "../libraries/Merkle.sol";
 import {PriorityOperation, PriorityQueue} from "../libraries/PriorityQueue.sol";
 import {TransactionValidator} from "../libraries/TransactionValidator.sol";
-
 import {Base} from "./Base.sol";
 
 // While formally the following import is not used, it is needed to inherit documentation from it
@@ -319,13 +318,14 @@ contract MailboxFacet is Base, IMailbox {
 
         canonicalTxHash = keccak256(transactionEncoding);
 
-        s.priorityQueue.pushBack(
-            PriorityOperation({
-                canonicalTxHash: canonicalTxHash,
-                expirationTimestamp: _priorityOpParams.expirationTimestamp,
-                layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
-            })
-        );
+        s.priorityQueue
+            .pushBack(
+                PriorityOperation({
+                    canonicalTxHash: canonicalTxHash,
+                    expirationTimestamp: _priorityOpParams.expirationTimestamp,
+                    layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
+                })
+            );
 
         // Data that is needed for the operator to simulate priority queue offchain
         emit NewPriorityRequest(

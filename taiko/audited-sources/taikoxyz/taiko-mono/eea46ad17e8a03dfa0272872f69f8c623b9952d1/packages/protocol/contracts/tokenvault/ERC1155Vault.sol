@@ -235,17 +235,15 @@ contract ERC1155Vault is BaseNFTVault, ERC1155ReceiverUpgradeable {
                     ctoken_.symbol = _symbol;
                 } catch {}
 
-                IERC1155(_op.token).safeBatchTransferFrom({
-                    from: msg.sender,
-                    to: address(this),
-                    ids: _op.tokenIds,
-                    amounts: _op.amounts,
-                    data: ""
-                });
+                IERC1155(_op.token)
+                    .safeBatchTransferFrom({
+                        from: msg.sender, to: address(this), ids: _op.tokenIds, amounts: _op.amounts, data: ""
+                    });
             }
         }
-        msgData_ =
-            abi.encodeCall(this.onMessageInvocation, abi.encode(ctoken_, msg.sender, _op.to, _op.tokenIds, _op.amounts));
+        msgData_ = abi.encodeCall(
+            this.onMessageInvocation, abi.encode(ctoken_, msg.sender, _op.to, _op.tokenIds, _op.amounts)
+        );
     }
 
     /// @dev Retrieve or deploy a bridged ERC1155 token contract.

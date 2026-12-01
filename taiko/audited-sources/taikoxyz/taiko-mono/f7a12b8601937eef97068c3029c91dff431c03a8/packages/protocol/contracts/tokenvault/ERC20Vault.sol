@@ -15,7 +15,6 @@
 pragma solidity 0.8.24;
 
 import "../bridge/IBridge.sol";
-
 import "./BaseVault.sol";
 import "./BridgedERC20.sol";
 import "@openzeppelin/contracts/token/ERC20/ERC20.sol";
@@ -217,8 +216,13 @@ contract ERC20Vault is BaseVault {
     }
 
     /// @inheritdoc IMessageInvocable
-    function onMessageInvocation(bytes calldata data) external payable nonReentrant whenNotPaused 
-    // onlyFromBridge
+    function onMessageInvocation(bytes calldata data)
+        external
+        payable
+        nonReentrant
+        whenNotPaused
+        // onlyFromBridge
+
     {
         (CanonicalERC20 memory ctoken, address from, address to, uint256 amount) =
             abi.decode(data, (CanonicalERC20, address, address, uint256));
@@ -253,7 +257,8 @@ contract ERC20Vault is BaseVault {
         override
         nonReentrant
         whenNotPaused
-    // onlyFromBridge
+        // onlyFromBridge
+
     {
         // `onlyFromBridge` checked in checkRecallMessageContext
         checkRecallMessageContext();
@@ -266,17 +271,16 @@ contract ERC20Vault is BaseVault {
         address token = _transferTokens(ctoken, message.srcOwner, amount);
         message.srcOwner.sendEther(message.value);
 
-        emit TokenReleased({msgHash: msgHash, from: message.srcOwner, ctoken: ctoken.addr, token: token, amount: amount});
+        emit TokenReleased({
+            msgHash: msgHash, from: message.srcOwner, ctoken: ctoken.addr, token: token, amount: amount
+        });
     }
 
     function name() public pure override returns (bytes32) {
         return "erc20_vault";
     }
 
-    function _transferTokens(CanonicalERC20 memory ctoken, address to, uint256 amount)
-        private
-        returns (address token)
-    {
+    function _transferTokens(CanonicalERC20 memory ctoken, address to, uint256 amount) private returns (address token) {
         if (ctoken.chainId == block.chainid) {
             token = ctoken.addr;
             ERC20(token).safeTransfer(to, amount);
@@ -310,11 +314,7 @@ contract ERC20Vault is BaseVault {
             // If it's a canonical token
             ERC20 t = ERC20(token);
             ctoken = CanonicalERC20({
-                chainId: uint64(block.chainid),
-                addr: token,
-                decimals: t.decimals(),
-                symbol: t.symbol(),
-                name: t.name()
+                chainId: uint64(block.chainid), addr: token, decimals: t.decimals(), symbol: t.symbol(), name: t.name()
             });
 
             // Query the balance then query it again to get the actual amount of

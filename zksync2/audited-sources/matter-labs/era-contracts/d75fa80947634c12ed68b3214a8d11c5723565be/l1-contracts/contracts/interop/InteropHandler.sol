@@ -29,7 +29,6 @@ import {
 } from "../common/l2-helpers/L2ContractInterfaces.sol";
 import {IERC7786Recipient} from "./IERC7786Recipient.sol";
 import {IInteropHandler} from "./IInteropHandler.sol";
-
 import {InteropDataEncoding} from "./InteropDataEncoding.sol";
 import {
     BundleAlreadyProcessed,
@@ -97,10 +96,9 @@ contract InteropHandler is IInteropHandler, IERC7786Recipient, ReentrancyGuard {
             // Note, that in case the executionAddress wasn't specified in the bundle then executing is permissionless, as documented in Messaging.sol
             // It's also possible that the caller is InteropHandler itself, in case the execution was initiated through receiveMessage.
             require(
-                (
-                    msg.sender == address(this)
-                        || ((executionChainId == block.chainid || executionChainId == 0) && executionAddress == msg.sender)
-                ),
+                (msg.sender == address(this)
+                        || ((executionChainId == block.chainid || executionChainId == 0)
+                            && executionAddress == msg.sender)),
                 ExecutingNotAllowed(
                     bundleHash,
                     InteroperableAddress.formatEvmV1(block.chainid, msg.sender),
@@ -244,12 +242,9 @@ contract InteropHandler is IInteropHandler, IERC7786Recipient, ReentrancyGuard {
         L2_TO_L1_MESSENGER_SYSTEM_CONTRACT.sendToL1(
             abi.encodeCall(
                 IAssetTrackerDataEncoding.receiveInteropCallExecuted,
-                (
-                    InteropCallExecutedMessage({
-                        destinationBaseTokenAssetId: _destinationBaseTokenAssetId,
-                        interopCall: _interopCall
-                    })
-                )
+                (InteropCallExecutedMessage({
+                        destinationBaseTokenAssetId: _destinationBaseTokenAssetId, interopCall: _interopCall
+                    }))
             )
         );
     }
@@ -363,7 +358,12 @@ contract InteropHandler is IInteropHandler, IERC7786Recipient, ReentrancyGuard {
     /// @param sender ERC-7930 interoperable address of the message sender.
     /// @param payload ABI-encoded function call data with selector and parameters.
     /// @return selector The function selector of this receiveMessage function, as per ERC-7786.
-    function receiveMessage(bytes32, /* receiveId */ bytes calldata sender, bytes calldata payload)
+    function receiveMessage(
+        bytes32,
+        /* receiveId */
+        bytes calldata sender,
+        bytes calldata payload
+    )
         external
         payable
         override

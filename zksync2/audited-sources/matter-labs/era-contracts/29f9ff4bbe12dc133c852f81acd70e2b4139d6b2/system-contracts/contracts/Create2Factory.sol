@@ -3,8 +3,8 @@
 pragma solidity 0.8.20;
 
 import {REAL_DEPLOYER_SYSTEM_CONTRACT} from "./Constants.sol";
-import {EfficientCall} from "./libraries/EfficientCall.sol";
 import {IContractDeployer} from "./interfaces/IContractDeployer.sol";
+import {EfficientCall} from "./libraries/EfficientCall.sol";
 
 /// @custom:security-contact security@matterlabs.dev
 /// @author Matter Labs
@@ -17,7 +17,11 @@ contract Create2Factory {
         bytes32, // _salt
         bytes32, // _bytecodeHash
         bytes calldata // _input
-    ) external payable returns (address) {
+    )
+        external
+        payable
+        returns (address)
+    {
         _relayCall();
     }
 
@@ -29,7 +33,11 @@ contract Create2Factory {
         bytes32, // _bytecodeHash
         bytes calldata, // _input
         IContractDeployer.AccountAbstractionVersion // _aaVersion
-    ) external payable returns (address) {
+    )
+        external
+        payable
+        returns (address)
+    {
         _relayCall();
     }
 

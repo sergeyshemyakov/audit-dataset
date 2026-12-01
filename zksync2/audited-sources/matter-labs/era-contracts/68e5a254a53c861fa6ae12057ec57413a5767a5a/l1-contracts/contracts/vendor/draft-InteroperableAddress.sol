@@ -189,9 +189,8 @@ library InteroperableAddress {
      */
     function tryParseEvmV1(bytes memory self) internal pure returns (bool success, uint256 chainId, address addr) {
         (bool success_, bytes2 chainType_, bytes memory chainReference_, bytes memory addr_) = tryParseV1(self);
-        return (
-            success_ && chainType_ == 0x0000 && chainReference_.length < 33 && (addr_.length == 0 || addr_.length == 20)
-        )
+        return (success_ && chainType_ == 0x0000 && chainReference_.length < 33
+                && (addr_.length == 0 || addr_.length == 20))
             ? (true, uint256(bytes32(chainReference_)) >> (256 - 8 * chainReference_.length), address(bytes20(addr_)))
             : (false, 0, address(0));
     }
@@ -206,9 +205,8 @@ library InteroperableAddress {
     {
         (bool success_, bytes2 chainType_, bytes calldata chainReference_, bytes calldata addr_) =
             tryParseV1Calldata(self);
-        return (
-            success_ && chainType_ == 0x0000 && chainReference_.length < 33 && (addr_.length == 0 || addr_.length == 20)
-        )
+        return (success_ && chainType_ == 0x0000 && chainReference_.length < 33
+                && (addr_.length == 0 || addr_.length == 20))
             ? (true, uint256(bytes32(chainReference_)) >> (256 - 8 * chainReference_.length), address(bytes20(addr_)))
             : (false, 0, address(0));
     }

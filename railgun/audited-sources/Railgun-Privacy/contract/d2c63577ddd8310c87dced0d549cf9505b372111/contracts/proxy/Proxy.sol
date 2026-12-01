@@ -3,7 +3,6 @@ pragma solidity ^0.8.0;
 pragma abicoder v2;
 
 // OpenZeppelin v4
-
 import {Address} from "@openzeppelin/contracts/utils/Address.sol";
 import {StorageSlot} from "@openzeppelin/contracts/utils/StorageSlot.sol";
 
@@ -30,6 +29,7 @@ contract PausableUpgradableProxy {
      * Implementation is set as 0x0 and contract is created as paused
      * @dev Implementation must be set before unpausing
      */
+
     constructor(address _admin) {
         // Set initial value for admin
         StorageSlot.getAddressSlot(ADMIN_SLOT).value = _admin;
@@ -44,6 +44,7 @@ contract PausableUpgradableProxy {
     /**
      * @notice Reverts if proxy is paused
      */
+
     modifier notPaused() {
         // Revert if the contract is paused
         require(!StorageSlot.getBooleanSlot(PAUSED_SLOT).value, "Proxy: Contract is paused");
@@ -53,6 +54,7 @@ contract PausableUpgradableProxy {
     /**
      * @notice Delegates call to implementation
      */
+
     function delegate() internal notPaused {
         // Get implementation
         address implementation = StorageSlot.getAddressSlot(IMPLEMENTATION_SLOT).value;
@@ -82,6 +84,7 @@ contract PausableUpgradableProxy {
      * @notice Prevents calls unless caller is owner
      * @dev This should be on all external/public functions that aren't the fallback
      */
+
     modifier onlyOwner() {
         if (msg.sender == StorageSlot.getAddressSlot(ADMIN_SLOT).value) {
             _;

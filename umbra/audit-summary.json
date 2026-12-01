@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "umbra",
   "reports": [
     {
@@ -87,6 +87,36 @@
                   "status": "audited_with_no_major_findings"
                 }
               ]
+            },
+            "umbra-js": {
+              "path_kind": "directory_recursive",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fa2e17367d66a85f20c77299ded5942d9ab64fe0",
+                    "timestamp": "2021-03-19T22:37:10Z",
+                    "url": "https://github.com/ScopeLift/umbra-protocol/tree/fa2e17367d66a85f20c77299ded5942d9ab64fe0/umbra-js"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            },
+            "contracts/contracts/open_gsn": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fa2e17367d66a85f20c77299ded5942d9ab64fe0",
+                    "timestamp": "2021-03-19T22:37:10Z",
+                    "url": "https://github.com/ScopeLift/umbra-protocol/tree/fa2e17367d66a85f20c77299ded5942d9ab64fe0/contracts/contracts/open_gsn"
+                  },
+                  "status": "not_audited"
+                }
+              ]
             }
           }
         },
@@ -110,7 +140,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "excluded"
     }
   ]
 }

@@ -9,12 +9,10 @@ import "./interfaces/IL1Bridge.sol";
 import "./interfaces/IL2Bridge.sol";
 
 import "../common/AllowListed.sol";
-
 import "../common/L2ContractHelper.sol";
 import "../common/ReentrancyGuard.sol";
 import "../common/interfaces/IAllowList.sol";
 import "../common/libraries/UnsafeBytes.sol";
-
 import "../vendor/AddressAliasHelper.sol";
 import "../zksync/interfaces/IMailbox.sol";
 
@@ -120,8 +118,9 @@ contract L1ERC20Bridge is IL1Bridge, AllowListed, ReentrancyGuard {
         bytes memory _constructorData,
         bytes[] memory _factoryDeps
     ) internal returns (address deployedAddress) {
-        bytes memory deployCalldata =
-            abi.encodeCall(IContractDeployer.create2, (bytes32(0), _bytecodeHash, _constructorData));
+        bytes memory deployCalldata = abi.encodeCall(
+            IContractDeployer.create2, (bytes32(0), _bytecodeHash, _constructorData)
+        );
         zkSyncMailbox.requestL2Transaction(
             DEPLOYER_SYSTEM_CONTRACT_ADDRESS,
             0,

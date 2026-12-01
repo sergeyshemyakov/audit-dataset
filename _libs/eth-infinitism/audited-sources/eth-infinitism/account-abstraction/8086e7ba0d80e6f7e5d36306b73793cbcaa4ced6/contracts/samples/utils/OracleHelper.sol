@@ -16,21 +16,30 @@ abstract contract OracleHelper {
     uint256 private constant PRICE_DENOMINATOR = 1e26;
 
     struct OracleHelperConfig {
+
+
         /// @notice The price cache will be returned without even fetching the oracles for this number of seconds
         uint48 cacheTimeToLive;
+
         /// @notice The maximum acceptable age of the price oracle round
         uint48 maxOracleRoundAge;
+
         /// @notice The Oracle contract used to fetch the latest token prices
         IOracle tokenOracle;
+
         /// @notice The Oracle contract used to fetch the latest native asset prices. Only needed if tokenToNativeOracle flag is not set.
         IOracle nativeOracle;
+
         /// @notice If 'true' we will fetch price directly from tokenOracle
         /// @notice If 'false' we will use nativeOracle to establish a token price through a shared third currency
         bool tokenToNativeOracle;
+
         /// @notice 'false' if price is bridging-asset-per-token (or native-asset-per-token), 'true' if price is tokens-per-bridging-asset
         bool tokenOracleReverse;
+
         /// @notice 'false' if price is bridging-asset-per-native-asset, 'true' if price is native-asset-per-bridging-asset
         bool nativeOracleReverse;
+
         /// @notice The price update threshold percentage from PRICE_DENOMINATOR that triggers a price update (1e26 = 100%)
         uint256 priceUpdateThreshold;
     }

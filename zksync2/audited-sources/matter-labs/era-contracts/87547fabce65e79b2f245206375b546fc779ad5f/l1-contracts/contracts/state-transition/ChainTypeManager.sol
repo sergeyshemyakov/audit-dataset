@@ -17,7 +17,6 @@ import {
     ZeroAddress
 } from "../common/L1ContractErrors.sol";
 import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
-
 import {SemVer} from "../common/libraries/SemVer.sol";
 import {ChainCreationParams, ChainTypeManagerInitializeData, IChainTypeManager} from "./IChainTypeManager.sol";
 import {
@@ -34,7 +33,6 @@ import {IDiamondInit} from "./chain-interfaces/IDiamondInit.sol";
 import {IExecutor} from "./chain-interfaces/IExecutor.sol";
 import {IZKChain} from "./chain-interfaces/IZKChain.sol";
 import {Diamond} from "./libraries/Diamond.sol";
-
 import {Ownable2StepUpgradeable} from "@openzeppelin/contracts-upgradeable-v4/access/Ownable2StepUpgradeable.sol";
 
 /// @title State Transition Manager contract
@@ -441,9 +439,10 @@ contract ChainTypeManager is IChainTypeManager, ReentrancyGuard, Ownable2StepUpg
             }
         }
         // genesis upgrade, deploys some contracts, sets chainId
-        IAdmin(zkChainAddress).genesisUpgrade(
-            l1GenesisUpgrade, address(IBridgehub(BRIDGE_HUB).l1CtmDeployer()), _forceDeploymentData, _factoryDeps
-        );
+        IAdmin(zkChainAddress)
+            .genesisUpgrade(
+                l1GenesisUpgrade, address(IBridgehub(BRIDGE_HUB).l1CtmDeployer()), _forceDeploymentData, _factoryDeps
+            );
     }
 
     /// @param _chainId the chainId of the chain
@@ -527,11 +526,15 @@ contract ChainTypeManager is IChainTypeManager, ReentrancyGuard, Ownable2StepUpg
     /// param _depositSender the address of that sent the deposit
     /// param _ctmData the data of the migration
     function forwardedBridgeRecoverFailedTransfer(
-        uint256, /* _chainId */
-        bytes32, /* _assetInfo */
-        address, /* _depositSender */
+        uint256,
+        /* _chainId */
+        bytes32,
+        /* _assetInfo */
+        address,
+        /* _depositSender */
         bytes calldata /* _ctmData */
-    ) external {
+    )
+        external {
         // Function is empty due to the fact that when calling `forwardedBridgeBurn` there are no
         // state updates that occur.
     }

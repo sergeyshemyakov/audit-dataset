@@ -2,12 +2,30 @@
 
 pragma solidity 0.8.24;
 
-import {ISystemContext} from "./interfaces/ISystemContext.sol";
+import {BOOTLOADER_FORMAL_ADDRESS, COMPLEX_UPGRADER_CONTRACT, SystemLogKey} from "./Constants.sol";
 import {SystemContractBase} from "./abstract/SystemContractBase.sol";
+import {ISystemContext} from "./interfaces/ISystemContext.sol";
 import {ISystemContextDeprecated} from "./interfaces/ISystemContextDeprecated.sol";
 import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
-import {BOOTLOADER_FORMAL_ADDRESS, SystemLogKey, COMPLEX_UPGRADER_CONTRACT} from "./Constants.sol";
-import {InconsistentNewBatchTimestamp, InvalidNewL2BlockNumber, IncorrectVirtualBlockInsideMiniblock, IncorrectSameL2BlockPrevBlockHash, IncorrectSameL2BlockTimestamp, CannotReuseL2BlockNumberFromPreviousBatch, NoVirtualBlocks, L2BlockAndBatchTimestampMismatch, UpgradeTransactionMustBeFirst, L2BlockNumberZero, PreviousL2BlockHashIsIncorrect, CannotInitializeFirstVirtualBlock, IncorrectL2BlockHash, NonMonotonicL2BlockTimestamp, CurrentBatchNumberMustBeGreaterThanZero, TimestampsShouldBeIncremental, ProvidedBatchNumberIsNotCorrect} from "contracts/SystemContractErrors.sol";
+import {
+    CannotInitializeFirstVirtualBlock,
+    CannotReuseL2BlockNumberFromPreviousBatch,
+    CurrentBatchNumberMustBeGreaterThanZero,
+    InconsistentNewBatchTimestamp,
+    IncorrectL2BlockHash,
+    IncorrectSameL2BlockPrevBlockHash,
+    IncorrectSameL2BlockTimestamp,
+    IncorrectVirtualBlockInsideMiniblock,
+    InvalidNewL2BlockNumber,
+    L2BlockAndBatchTimestampMismatch,
+    L2BlockNumberZero,
+    NoVirtualBlocks,
+    NonMonotonicL2BlockTimestamp,
+    PreviousL2BlockHashIsIncorrect,
+    ProvidedBatchNumberIsNotCorrect,
+    TimestampsShouldBeIncremental,
+    UpgradeTransactionMustBeFirst
+} from "contracts/SystemContractErrors.sol";
 
 /**
  * @author Matter Labs
@@ -153,8 +171,8 @@ contract SystemContext is ISystemContext, ISystemContextDeprecated, SystemContra
             // for virtual blocks before 256 virtual blocks are produced.
             hash = batchHashes[_block];
         } else if (
-            _block >= currentVirtualBlockUpgradeInfo.virtualBlockFinishL2Block &&
-            currentVirtualBlockUpgradeInfo.virtualBlockFinishL2Block > 0
+            _block >= currentVirtualBlockUpgradeInfo.virtualBlockFinishL2Block
+                && currentVirtualBlockUpgradeInfo.virtualBlockFinishL2Block > 0
         ) {
             hash = _getLatest257L2blockHash(_block);
         } else {
@@ -271,11 +289,9 @@ contract SystemContext is ISystemContext, ISystemContextDeprecated, SystemContra
     /// @param _l2BlockNumber The number of the new L2 block.
     /// @param _maxVirtualBlocksToCreate The maximum number of virtual blocks to create with this L2 block.
     /// @param _newTimestamp The timestamp of the new L2 block, which is also the timestamp of the new virtual block.
-    function _setVirtualBlock(
-        uint128 _l2BlockNumber,
-        uint128 _maxVirtualBlocksToCreate,
-        uint128 _newTimestamp
-    ) internal {
+    function _setVirtualBlock(uint128 _l2BlockNumber, uint128 _maxVirtualBlocksToCreate, uint128 _newTimestamp)
+        internal
+    {
         if (virtualBlockUpgradeInfo.virtualBlockFinishL2Block != 0) {
             // No need to to do anything about virtual blocks anymore
             // All the info is the same as for L2 blocks.
@@ -387,8 +403,7 @@ contract SystemContext is ISystemContext, ISystemContextDeprecated, SystemContra
             }
             if (_expectedPrevL2BlockHash != _getLatest257L2blockHash(_l2BlockNumber - 1)) {
                 revert IncorrectSameL2BlockPrevBlockHash(
-                    _expectedPrevL2BlockHash,
-                    _getLatest257L2blockHash(_l2BlockNumber - 1)
+                    _expectedPrevL2BlockHash, _getLatest257L2blockHash(_l2BlockNumber - 1)
                 );
             }
             if (_maxVirtualBlocksToCreate != 0) {
@@ -399,10 +414,7 @@ contract SystemContext is ISystemContext, ISystemContextDeprecated, SystemContra
             bytes32 prevL2BlockHash = _getLatest257L2blockHash(currentL2BlockNumber - 1);
 
             bytes32 pendingL2BlockHash = _calculateL2BlockHash(
-                currentL2BlockNumber,
-                currentL2BlockTimestamp,
-                prevL2BlockHash,
-                currentL2BlockTxsRollingHash
+                currentL2BlockNumber, currentL2BlockTimestamp, prevL2BlockHash, currentL2BlockTxsRollingHash
             );
 
             if (_expectedPrevL2BlockHash != pendingL2BlockHash) {
@@ -442,9 +454,7 @@ contract SystemContext is ISystemContext, ISystemContextDeprecated, SystemContra
         uint256 packedTimestamps = (uint256(currentBatchTimestamp) << 128) | currentL2BlockTimestamp;
 
         SystemContractHelper.toL1(
-            false,
-            bytes32(uint256(SystemLogKey.PACKED_BATCH_AND_L2_BLOCK_TIMESTAMP_KEY)),
-            bytes32(packedTimestamps)
+            false, bytes32(uint256(SystemLogKey.PACKED_BATCH_AND_L2_BLOCK_TIMESTAMP_KEY)), bytes32(packedTimestamps)
         );
     }
 
@@ -466,12 +476,10 @@ contract SystemContext is ISystemContext, ISystemContextDeprecated, SystemContra
     /// @dev While _expectedNewNumber can be derived as prevBatchNumber + 1, we still
     /// manually supply it here for consistency checks.
     /// @dev The correctness of the _prevBatchHash and _newTimestamp should be enforced on L1.
-    function setNewBatch(
-        bytes32 _prevBatchHash,
-        uint128 _newTimestamp,
-        uint128 _expectedNewNumber,
-        uint256 _baseFee
-    ) external onlyCallFromBootloader {
+    function setNewBatch(bytes32 _prevBatchHash, uint128 _newTimestamp, uint128 _expectedNewNumber, uint256 _baseFee)
+        external
+        onlyCallFromBootloader
+    {
         (uint128 previousBatchNumber, uint128 previousBatchTimestamp) = getBatchNumberAndTimestamp();
         if (_newTimestamp <= previousBatchTimestamp) {
             revert TimestampsShouldBeIncremental(_newTimestamp, previousBatchTimestamp);
@@ -497,11 +505,10 @@ contract SystemContext is ISystemContext, ISystemContextDeprecated, SystemContra
 
     /// @notice A testing method that manually sets the current blocks' number and timestamp.
     /// @dev Should be used only for testing / ethCalls and should never be used in production.
-    function unsafeOverrideBatch(
-        uint256 _newTimestamp,
-        uint256 _number,
-        uint256 _baseFee
-    ) external onlyCallFromBootloader {
+    function unsafeOverrideBatch(uint256 _newTimestamp, uint256 _number, uint256 _baseFee)
+        external
+        onlyCallFromBootloader
+    {
         BlockInfo memory newBlockInfo = BlockInfo({number: uint128(_number), timestamp: uint128(_newTimestamp)});
         currentBatchInfo = newBlockInfo;
 

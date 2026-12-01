@@ -48,9 +48,7 @@ interface IL1Messenger {
 
     function sendToL1(bytes calldata _message) external returns (bytes32);
 
-    function sendL2ToL1Log(bool _isService, bytes32 _key, bytes32 _value)
-        external
-        returns (uint256 logIdInMerkleTree);
+    function sendL2ToL1Log(bool _isService, bytes32 _key, bytes32 _value) external returns (uint256 logIdInMerkleTree);
 
     // This function is expected to be called only by the KnownCodesStorage system contract
     function requestBytecodeL1Publication(bytes32 _bytecodeHash) external;

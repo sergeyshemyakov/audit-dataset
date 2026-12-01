@@ -247,18 +247,18 @@ library BatchDecoder {
         uint8 encodingVersion = uint8(_executeData[0]);
         if (encodingVersion == SUPPORTED_ENCODING_VERSION) {
             (executeData, priorityOpsData, dependencyRoots, logs, messages, multichainBatchRoots, settlementFeePayer) =
-            abi.decode(
-                _executeData[1:],
-                (
-                    IExecutor.StoredBatchInfo[],
-                    PriorityOpsBatchInfo[],
-                    InteropRoot[][],
-                    L2Log[][],
-                    bytes[][],
-                    bytes32[],
-                    address
-                )
-            );
+                abi.decode(
+                    _executeData[1:],
+                    (
+                        IExecutor.StoredBatchInfo[],
+                        PriorityOpsBatchInfo[],
+                        InteropRoot[][],
+                        L2Log[][],
+                        bytes[][],
+                        bytes32[],
+                        address
+                    )
+                );
         } else {
             revert UnsupportedExecuteBatchEncoding(encodingVersion);
         }
@@ -290,8 +290,9 @@ library BatchDecoder {
             address settlementFeePayer
         )
     {
-        (executeData, priorityOpsData, dependencyRoots, logs, messages, multichainBatchRoots, settlementFeePayer) =
-            _decodeExecuteData(_executeData);
+        (
+            executeData, priorityOpsData, dependencyRoots, logs, messages, multichainBatchRoots, settlementFeePayer
+        ) = _decodeExecuteData(_executeData);
 
         if (executeData.length == 0) {
             revert EmptyData();

@@ -5,7 +5,6 @@ pragma solidity 0.8.28;
 import {IERC20} from "@openzeppelin/contracts-v4/token/ERC20/IERC20.sol";
 
 import {FinalizeL1DepositParams, IL1Nullifier} from "../../bridge/interfaces/IL1Nullifier.sol";
-
 import {IL1NativeTokenVault} from "../../bridge/ntv/IL1NativeTokenVault.sol";
 import {InvalidChainId, InvalidProof, Unauthorized, ZeroAddress} from "../../common/L1ContractErrors.sol";
 import {
@@ -14,13 +13,11 @@ import {
     MigrationConfirmationData
 } from "../../common/Messaging.sol";
 import {GW_ASSET_TRACKER_ADDR, L2_ASSET_TRACKER_ADDR} from "../../common/l2-helpers/L2ContractAddresses.sol";
-
 import {IBridgehubBase} from "../../core/bridgehub/IBridgehubBase.sol";
 import {
     IMessageRootBase,
     V31_UPGRADE_CHAIN_BATCH_NUMBER_PLACEHOLDER_VALUE
 } from "../../core/message-root/IMessageRoot.sol";
-
 import {IMailbox} from "../../state-transition/chain-interfaces/IMailbox.sol";
 import {INativeTokenVaultBase} from "../ntv/INativeTokenVaultBase.sol";
 
@@ -217,7 +214,10 @@ contract L1AssetTracker is AssetTrackerBase, IL1AssetTracker {
         bytes32 _assetId,
         uint256 _amount,
         uint256 // _tokenOriginChainId
-    ) external onlyNativeTokenVault {
+    )
+        external
+        onlyNativeTokenVault
+    {
         _requireRegistered(_assetId);
         uint256 currentSettlementLayer = BRIDGE_HUB.settlementLayer(_chainId);
         if (_tokenCanSkipMigrationOnSettlementLayer(_chainId, _assetId)) {

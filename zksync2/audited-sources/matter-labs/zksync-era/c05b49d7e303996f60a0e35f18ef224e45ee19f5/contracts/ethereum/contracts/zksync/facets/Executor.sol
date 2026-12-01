@@ -212,9 +212,10 @@ contract ExecutorFacet is Base, IExecutor {
             }
         }
 
-        bool success = s.verifier.verifyAggregatedBlockProof(
-            _proof.recursiveInput, _proof.proof, _proof.vkIndexes, _proof.commitments, _proof.subproofsLimbs
-        );
+        bool success = s.verifier
+            .verifyAggregatedBlockProof(
+                _proof.recursiveInput, _proof.proof, _proof.vkIndexes, _proof.commitments, _proof.subproofsLimbs
+            );
         require(success, "p"); // Aggregated proof verification fail
 
         require(currentTotalBlocksVerified <= s.totalBlocksCommitted, "q");

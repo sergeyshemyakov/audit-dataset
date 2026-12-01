@@ -2,11 +2,16 @@
 
 pragma solidity 0.8.20;
 
-import {IBaseToken} from "./interfaces/IBaseToken.sol";
+import {
+    BOOTLOADER_FORMAL_ADDRESS,
+    DEPLOYER_SYSTEM_CONTRACT,
+    L1_MESSENGER_CONTRACT,
+    MSG_VALUE_SYSTEM_CONTRACT
+} from "./Constants.sol";
+import {InsufficientFunds, Unauthorized} from "./SystemContractErrors.sol";
 import {SystemContractBase} from "./abstract/SystemContractBase.sol";
-import {MSG_VALUE_SYSTEM_CONTRACT, DEPLOYER_SYSTEM_CONTRACT, BOOTLOADER_FORMAL_ADDRESS, L1_MESSENGER_CONTRACT} from "./Constants.sol";
+import {IBaseToken} from "./interfaces/IBaseToken.sol";
 import {IMailbox} from "./interfaces/IMailbox.sol";
-import {Unauthorized, InsufficientFunds} from "./SystemContractErrors.sol";
 
 /**
  * @author Matter Labs
@@ -32,9 +37,8 @@ contract L2BaseToken is IBaseToken, SystemContractBase {
     /// later on.
     function transferFromTo(address _from, address _to, uint256 _amount) external override {
         if (
-            msg.sender != MSG_VALUE_SYSTEM_CONTRACT &&
-            msg.sender != address(DEPLOYER_SYSTEM_CONTRACT) &&
-            msg.sender != BOOTLOADER_FORMAL_ADDRESS
+            msg.sender != MSG_VALUE_SYSTEM_CONTRACT && msg.sender != address(DEPLOYER_SYSTEM_CONTRACT)
+                && msg.sender != BOOTLOADER_FORMAL_ADDRESS
         ) {
             revert Unauthorized(msg.sender);
         }
@@ -118,12 +122,11 @@ contract L2BaseToken is IBaseToken, SystemContractBase {
     }
 
     /// @dev Get the message to be sent to L1 to initiate a withdrawal.
-    function _getExtendedWithdrawMessage(
-        address _to,
-        uint256 _amount,
-        address _sender,
-        bytes memory _additionalData
-    ) internal pure returns (bytes memory) {
+    function _getExtendedWithdrawMessage(address _to, uint256 _amount, address _sender, bytes memory _additionalData)
+        internal
+        pure
+        returns (bytes memory)
+    {
         // solhint-disable-next-line func-named-parameters
         return abi.encodePacked(IMailbox.finalizeEthWithdrawal.selector, _to, _amount, _sender, _additionalData);
     }

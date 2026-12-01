@@ -4,7 +4,6 @@ pragma solidity 0.8.24;
 import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 import {MerkleProof} from "@openzeppelin/contracts/utils/cryptography/MerkleProof.sol";
-
 import {SignatureChecker} from "@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol";
 import {BitMaps} from "@openzeppelin/contracts/utils/structs/BitMaps.sol";
 import {IMintableAndDelegatable} from "src/interfaces/IMintableAndDelegatable.sol";
@@ -197,7 +196,8 @@ contract ZkMerkleDistributor is EIP712, Nonces {
             _delegateInfo.v,
             _delegateInfo.r,
             _delegateInfo.s
-        ) {} catch (bytes memory) {}
+        ) {}
+            catch (bytes memory) {}
     }
 
     /// @notice Claims on behalf of another account, using the ERC-712 or ERC-1271 signature standard.
@@ -257,7 +257,8 @@ contract ZkMerkleDistributor is EIP712, Nonces {
             _delegateInfo.v,
             _delegateInfo.r,
             _delegateInfo.s
-        ) {} catch (bytes memory) {}
+        ) {}
+            catch (bytes memory) {}
     }
 
     /// @notice Allows the admin to sweep unclaimed tokens to a given address.

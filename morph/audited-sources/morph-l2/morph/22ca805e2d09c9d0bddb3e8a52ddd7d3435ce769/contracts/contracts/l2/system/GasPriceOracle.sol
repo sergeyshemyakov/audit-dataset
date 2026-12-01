@@ -74,7 +74,7 @@ contract GasPriceOracle is Ownable {
     event BlobScalarUpdated(uint256 scalar);
 
     /*//////////////////////////////////////////////////////////////
-                               Errors 
+                               Errors
     //////////////////////////////////////////////////////////////*/
     /// @dev Thrown when the blob fee scalar exceed MAX_BLOB_SCALAR.
     error ErrExceedMaxBlobScalar();
@@ -233,7 +233,7 @@ contract GasPriceOracle is Ownable {
     }
 
     /*//////////////////////////////////////////////////////////////
-                        * Internal Functions * 
+                        * Internal Functions *
     //////////////////////////////////////////////////////////////*/
 
     /// @dev Internal function to computes the amount of L1 gas used for a transaction before Curie fork.

@@ -17,7 +17,6 @@ import {
     PUBLIC_INPUT_SHIFT,
     TESTNET_COMMIT_TIMESTAMP_NOT_OLDER
 } from "../../../common/Config.sol";
-
 import {
     BatchHashMismatch,
     BatchNumberMismatch,
@@ -83,7 +82,6 @@ import {PriorityOpsBatchInfo, PriorityTree} from "../../libraries/PriorityTree.s
 import {ZKChainBase} from "./ZKChainBase.sol";
 
 // While formally the following import is not used, it is needed to inherit documentation from it
-
 import {InteropRoot} from "../../../common/Messaging.sol";
 import {IZKChainBase} from "../../chain-interfaces/IZKChainBase.sol";
 
@@ -137,13 +135,14 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
         // Get the chained hash of priority transaction hashes.
         LogProcessingOutput memory logOutput = _processL2Logs(_newBatch, _expectedSystemContractUpgradeTxHash);
 
-        L1DAValidatorOutput memory daOutput = IL1DAValidator(s.l1DAValidator).checkDA({
-            _chainId: s.chainId,
-            _batchNumber: uint256(_newBatch.batchNumber),
-            _l2DAValidatorOutputHash: logOutput.l2DAValidatorOutputHash,
-            _operatorDAInput: _newBatch.operatorDAInput,
-            _maxBlobsSupported: TOTAL_BLOBS_IN_COMMITMENT
-        });
+        L1DAValidatorOutput memory daOutput = IL1DAValidator(s.l1DAValidator)
+            .checkDA({
+                _chainId: s.chainId,
+                _batchNumber: uint256(_newBatch.batchNumber),
+                _l2DAValidatorOutputHash: logOutput.l2DAValidatorOutputHash,
+                _operatorDAInput: _newBatch.operatorDAInput,
+                _maxBlobsSupported: TOTAL_BLOBS_IN_COMMITMENT
+            });
 
         if (_previousBatch.batchHash != logOutput.previousBatchHash) {
             revert HashMismatch(logOutput.previousBatchHash, _previousBatch.batchHash);
@@ -202,9 +201,7 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
     /// @notice Verifies that a stored precommitment for a given batch matches the expected rolling hash.
     /// @param _batchNumber The batch number whose precommitment is being verified.
     /// @param _expectedL2TxsStatusRollingHash The expected rolling hash of L2 transaction statuses for the batch.
-    function _verifyAndResetBatchPrecommitment(uint256 _batchNumber, bytes32 _expectedL2TxsStatusRollingHash)
-        internal
-    {
+    function _verifyAndResetBatchPrecommitment(uint256 _batchNumber, bytes32 _expectedL2TxsStatusRollingHash) internal {
         bytes32 storedPrecommitment = s.precommitmentForTheLatestBatch;
         // The default value for the `storedPrecommitment` is expected to be `DEFAULT_PRECOMMITMENT_FOR_THE_LAST_BATCH`.
         // However, in case we did accidentally put 0 there, we want to handle this case as well.
@@ -374,7 +371,12 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
         address, // addr
         uint256 _batchNumber,
         bytes calldata _precommitData
-    ) external nonReentrant onlyValidator onlySettlementLayer {
+    )
+        external
+        nonReentrant
+        onlyValidator
+        onlySettlementLayer
+    {
         uint256 expectedBatchNumber = s.totalBatchesCommitted + 1;
         if (_batchNumber != expectedBatchNumber) {
             revert InvalidBatchNumber(_batchNumber, expectedBatchNumber);
@@ -429,7 +431,9 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
                 let ptr := add(_packedTxPrecommitments, 32)
                 let ptrTo := add(ptr, length)
 
-                for {} lt(ptr, ptrTo) { ptr := add(ptr, precommitmentLength) } {
+                for {} lt(ptr, ptrTo) {
+                    ptr := add(ptr, precommitmentLength)
+                } {
                     let txPrecommitment := keccak256(ptr, precommitmentLength)
 
                     // Storing the precommitment for the transaction and recalculating the rolling hash
@@ -840,9 +844,9 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
 
         bytes32 l2ToL1LogsHash = keccak256(_batch.systemLogs);
 
-        return abi
-            // solhint-disable-next-line func-named-parameters
-            .encodePacked(
+        return
+        // solhint-disable-next-line func-named-parameters
+        abi.encodePacked(
             l2ToL1LogsHash,
             _stateDiffHash,
             _batch.bootloaderHeapInitialContentsHash,

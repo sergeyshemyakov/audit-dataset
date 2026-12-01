@@ -2,7 +2,6 @@
 pragma solidity 0.8.28;
 
 import {NativeConverter} from "../../NativeConverter.sol";
-
 import {IVersioned} from "../../etc/IVersioned.sol";
 import {ZETH} from "./zETH.sol";
 
@@ -62,17 +61,18 @@ contract WETHNativeConverter is NativeConverter {
         lxlyBridge().bridgeAsset{value: amount}(layerXLxlyId(), address(yeToken()), amount, address(0), true, "");
 
         // Bridge a message to Migration Manager on Layer X to complete the migration.
-        lxlyBridge().bridgeMessage(
-            layerXLxlyId(),
-            address(yeToken()),
-            true,
-            abi.encode(
-                CrossNetworkInstruction.CUSTOM,
-                CustomCrossNetworkInstruction.WRAP_COIN_AND_COMPLETE_MIGRATION,
-                amountOfCustomToken,
-                amount
-            )
-        );
+        lxlyBridge()
+            .bridgeMessage(
+                layerXLxlyId(),
+                address(yeToken()),
+                true,
+                abi.encode(
+                    CrossNetworkInstruction.CUSTOM,
+                    CustomCrossNetworkInstruction.WRAP_COIN_AND_COMPLETE_MIGRATION,
+                    amountOfCustomToken,
+                    amount
+                )
+            );
 
         // Emit the event.
         emit MigrationStarted(msg.sender, amountOfCustomToken, amount);

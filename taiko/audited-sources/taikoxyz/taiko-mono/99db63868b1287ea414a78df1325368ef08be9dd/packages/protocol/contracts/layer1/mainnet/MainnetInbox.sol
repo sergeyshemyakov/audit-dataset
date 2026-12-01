@@ -40,8 +40,7 @@ contract MainnetInbox is Inbox {
         uint64 _livenessBond,
         uint48 _withdrawalDelay
     )
-        Inbox(
-            Config({
+        Inbox(Config({
                 proofVerifier: _proofVerifier,
                 proposerChecker: _proposerChecker,
                 proverWhitelist: _proverWhitelist,
@@ -60,8 +59,7 @@ contract MainnetInbox is Inbox {
                 forcedInclusionFeeDoubleThreshold: 50, // fee doubles at 50 pending
                 minCheckpointDelay: 384 seconds, // 1 epoch
                 permissionlessInclusionMultiplier: 5
-            })
-        )
+            }))
     {}
 
     // ---------------------------------------------------------------

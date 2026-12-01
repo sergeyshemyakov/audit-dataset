@@ -55,10 +55,7 @@ interface ICodec {
     /// @param _data The bytes to decode
     /// @return payload_ The decoded ProvedEventPayload
     /// @dev Reverts on malformed or truncated input data
-    function decodeProvedEvent(bytes calldata _data)
-        external
-        pure
-        returns (IInbox.ProvedEventPayload memory payload_);
+    function decodeProvedEvent(bytes calldata _data) external pure returns (IInbox.ProvedEventPayload memory payload_);
 
     // ---------------------------------------------------------------
     // ProposeInputDecoder Functions

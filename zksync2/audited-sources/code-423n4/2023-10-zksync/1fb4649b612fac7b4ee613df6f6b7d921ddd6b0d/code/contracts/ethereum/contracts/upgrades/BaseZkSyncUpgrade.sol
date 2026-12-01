@@ -3,7 +3,6 @@
 pragma solidity ^0.8.13;
 
 import "../common/libraries/L2ContractHelper.sol";
-
 import {MAX_NEW_FACTORY_DEPS, SYSTEM_UPGRADE_L2_TX_TYPE} from "../zksync/Config.sol";
 import "../zksync/facets/Base.sol";
 import "../zksync/interfaces/IMailbox.sol";

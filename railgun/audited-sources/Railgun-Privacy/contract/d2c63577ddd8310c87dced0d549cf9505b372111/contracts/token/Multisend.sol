@@ -24,6 +24,7 @@ contract Multisend {
      * @param token - token to send
      * @param transfers - array of addresses/amounts
      */
+
     function multisend(IERC20 token, Transfer[] calldata transfers) public {
         for (uint256 i = 0; i < transfers.length; i++) {
             token.safeTransferFrom(msg.sender, transfers[i].to, transfers[i].amount);

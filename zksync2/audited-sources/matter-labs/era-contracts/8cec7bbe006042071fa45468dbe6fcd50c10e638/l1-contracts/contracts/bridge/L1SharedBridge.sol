@@ -18,16 +18,13 @@ import {IL1SharedBridge} from "./interfaces/IL1SharedBridge.sol";
 import {IL2Bridge} from "./interfaces/IL2Bridge.sol";
 import {IL2BridgeLegacy} from "./interfaces/IL2BridgeLegacy.sol";
 
-import {
-    IBridgehub, L2TransactionRequestDirect, L2TransactionRequestTwoBridgesInner
-} from "../bridgehub/IBridgehub.sol";
+import {IBridgehub, L2TransactionRequestDirect, L2TransactionRequestTwoBridgesInner} from "../bridgehub/IBridgehub.sol";
 import {ETH_TOKEN_ADDRESS, NATIVE_TOKEN_VAULT_VIRTUAL_ADDRESS, TWO_BRIDGES_MAGIC_VALUE} from "../common/Config.sol";
 import {L2_BASE_TOKEN_SYSTEM_CONTRACT_ADDR} from "../common/L2ContractAddresses.sol";
 import {L2Message, TxStatus} from "../common/Messaging.sol";
 import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
 import {UnsafeBytes} from "../common/libraries/UnsafeBytes.sol";
 import {IMailbox} from "../state-transition/chain-interfaces/IMailbox.sol";
-
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
 
 /// @author Matter Labs
@@ -79,8 +76,9 @@ contract L1SharedBridge is IL1SharedBridge, ReentrancyGuard, Ownable2StepUpgrade
 
     /// @dev A mapping chainId => L2 deposit transaction hash => keccak256(abi.encode(account, tokenAddress, amount))
     /// @dev Tracks deposit transactions from L2 to enable users to claim their funds if a deposit fails.
-    mapping(uint256 chainId => mapping(bytes32 l2DepositTxHash => bytes32 depositDataHash)) public override
-        depositHappened;
+    mapping(uint256 chainId => mapping(bytes32 l2DepositTxHash => bytes32 depositDataHash))
+        public
+        override depositHappened;
 
     /// @dev Tracks the processing status of L2 to L1 messages, indicating whether a message has already been finalized.
     mapping(
@@ -478,9 +476,7 @@ contract L1SharedBridge is IL1SharedBridge, ReentrancyGuard, Ownable2StepUpgrade
         bytes memory transferData;
         {
             MessageParams memory messageParams = MessageParams({
-                l2BatchNumber: _l2BatchNumber,
-                l2MessageIndex: _l2MessageIndex,
-                l2TxNumberInBatch: _l2TxNumberInBatch
+                l2BatchNumber: _l2BatchNumber, l2MessageIndex: _l2MessageIndex, l2TxNumberInBatch: _l2TxNumberInBatch
             });
             (assetId, transferData) = _checkWithdrawal(_chainId, messageParams, _message, _merkleProof);
         }
@@ -623,13 +619,9 @@ contract L1SharedBridge is IL1SharedBridge, ReentrancyGuard, Ownable2StepUpgrade
             "ShB: last deposit time not set for Era"
         );
         return (_chainId == ERA_CHAIN_ID)
-            && (
-                _l2BatchNumber < eraLegacyBridgeLastDepositBatch
-                    || (
-                        _l2TxNumberInBatch < eraLegacyBridgeLastDepositTxNumber
-                            && _l2BatchNumber == eraLegacyBridgeLastDepositBatch
-                    )
-            );
+            && (_l2BatchNumber < eraLegacyBridgeLastDepositBatch
+                || (_l2TxNumberInBatch < eraLegacyBridgeLastDepositTxNumber
+                    && _l2BatchNumber == eraLegacyBridgeLastDepositBatch));
     }
 
     /// @dev Verifies the validity of a withdrawal message from L2 and returns details of the withdrawal.

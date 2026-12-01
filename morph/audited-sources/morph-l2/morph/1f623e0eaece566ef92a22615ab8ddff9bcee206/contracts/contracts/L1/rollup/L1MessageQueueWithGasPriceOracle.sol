@@ -13,11 +13,9 @@ import {IL1MessageQueueWithGasPriceOracle} from "./IL1MessageQueueWithGasPriceOr
 contract L1MessageQueueWithGasPriceOracle is OwnableUpgradeable, IL1MessageQueue, IL1MessageQueueWithGasPriceOracle {
     using BitMapsUpgradeable for BitMapsUpgradeable.BitMap;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice The intrinsic gas for transaction.
     uint256 private constant INTRINSIC_GAS_TX = 21000;
@@ -34,11 +32,9 @@ contract L1MessageQueueWithGasPriceOracle is OwnableUpgradeable, IL1MessageQueue
     /// @notice The address EnforcedTxGateway contract.
     address public immutable ENFORCED_TX_GATEWAAY;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @inheritdoc IL1MessageQueueWithGasPriceOracle
     uint256 public override l2BaseFee;
@@ -61,21 +57,18 @@ contract L1MessageQueueWithGasPriceOracle is OwnableUpgradeable, IL1MessageQueue
     /// @inheritdoc IL1MessageQueueWithGasPriceOracle
     address public whitelistChecker;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier onlyMessenger() {
         require(_msgSender() == MESSENGER, "Only callable by the L1CrossDomainMessenger");
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice Constructor for `L1MessageQueue` implementation contract.
     ///
@@ -99,11 +92,9 @@ contract L1MessageQueueWithGasPriceOracle is OwnableUpgradeable, IL1MessageQueue
         whitelistChecker = _whitelistChecker;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL1MessageQueue
     function nextCrossDomainMessageIndex() external view returns (uint256) {
@@ -278,11 +269,9 @@ contract L1MessageQueueWithGasPriceOracle is OwnableUpgradeable, IL1MessageQueue
         return _isMessageSkipped(_queueIndex) && droppedMessageBitmap.get(_queueIndex);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Allows whitelistCheckered caller to modify the l2 base fee.
     /// @param _newL2BaseFee The new l2 base fee.
@@ -362,11 +351,9 @@ contract L1MessageQueueWithGasPriceOracle is OwnableUpgradeable, IL1MessageQueue
         emit DropTransaction(_index);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the max gas limit.
     /// @dev This function can only called by contract owner.
@@ -386,11 +373,9 @@ contract L1MessageQueueWithGasPriceOracle is OwnableUpgradeable, IL1MessageQueue
         whitelistChecker = _newWhitelistChecker;
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to queue a L1 transaction.
     /// @param _sender The address of sender who will initiate this transaction in L2.

@@ -23,7 +23,9 @@ contract ComplexUpgrader is IComplexUpgrader {
         require(_delegateTo.code.length > 0, "Delegatee is an EOA");
         (bool success, bytes memory returnData) = _delegateTo.delegatecall(_calldata);
         assembly {
-            if iszero(success) { revert(add(returnData, 0x20), mload(returnData)) }
+            if iszero(success) {
+                revert(add(returnData, 0x20), mload(returnData))
+            }
         }
     }
 }

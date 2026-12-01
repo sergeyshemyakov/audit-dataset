@@ -99,16 +99,10 @@ contract ConsensusRegistry is IConsensusRegistry, Initializable, Ownable2StepUpg
         nodeOwners.push(_nodeOwner);
         nodes[_nodeOwner] = Node({
             attesterLatest: AttesterAttr({
-                removed: false,
-                active: _isAttesterActive,
-                weight: _attesterWeight,
-                pubKey: _attesterPubKey
+                removed: false, active: _isAttesterActive, weight: _attesterWeight, pubKey: _attesterPubKey
             }),
             attesterSnapshot: AttesterAttr({
-                active: false,
-                removed: false,
-                weight: 0,
-                pubKey: Secp256k1PublicKey({tag: bytes1(0), x: bytes32(0)})
+                active: false, removed: false, weight: 0, pubKey: Secp256k1PublicKey({tag: bytes1(0), x: bytes32(0)})
             }),
             attesterLastUpdateCommit: attestersCommit,
             validatorLatest: ValidatorAttr({
@@ -387,9 +381,7 @@ contract ConsensusRegistry is IConsensusRegistry, Initializable, Ownable2StepUpg
                 validatorsCommit > node.validatorLastUpdateCommit ? node.validatorLatest : node.validatorSnapshot;
             if (validator.active && !validator.removed) {
                 committee[count] = CommitteeValidator({
-                    weight: validator.weight,
-                    pubKey: validator.pubKey,
-                    proofOfPossession: validator.proofOfPossession
+                    weight: validator.weight, pubKey: validator.pubKey, proofOfPossession: validator.proofOfPossession
                 });
                 ++count;
             }

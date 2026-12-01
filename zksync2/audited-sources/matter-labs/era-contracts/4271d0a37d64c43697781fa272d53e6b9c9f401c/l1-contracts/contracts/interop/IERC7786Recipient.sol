@@ -10,5 +10,8 @@ interface IERC7786Recipient {
         bytes32 receiveId, // Unique identifier
         bytes calldata sender, // ERC-7930 address
         bytes calldata payload
-    ) external payable returns (bytes4);
+    )
+        external
+        payable
+        returns (bytes4);
 }

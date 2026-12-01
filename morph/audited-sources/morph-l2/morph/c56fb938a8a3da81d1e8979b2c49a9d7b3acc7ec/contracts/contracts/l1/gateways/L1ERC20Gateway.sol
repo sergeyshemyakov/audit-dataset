@@ -18,20 +18,16 @@ import {GatewayBase} from "../../libraries/gateway/GatewayBase.sol";
 abstract contract L1ERC20Gateway is IL1ERC20Gateway, IMessageDropCallback, GatewayBase {
     using SafeERC20Upgradeable for IERC20Upgradeable;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @dev The storage slots for future usage.
     uint256[50] private __gap;
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1ERC20Gateway
     function depositERC20(address _token, uint256 _amount, uint256 _gasLimit) external payable override {
@@ -89,11 +85,9 @@ abstract contract L1ERC20Gateway is IL1ERC20Gateway, IMessageDropCallback, Gatew
         emit RefundERC20(_token, _receiver, _amount);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function hook to perform checks and actions before finalizing the withdrawal.
     /// @param _l1Token The address of corresponding L1 token in L1.

@@ -2,13 +2,12 @@
 pragma solidity 0.8.28;
 
 // Main functionality.
-
-import {ERC20PermitUpgradeable} from
-    "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
 import {IERC4626} from "@openzeppelin/contracts/interfaces/IERC4626.sol";
 
 // Other functionality.
-
 import {ERC20PermitUser} from "./etc/ERC20PermitUser.sol";
 import {IVersioned} from "./etc/IVersioned.sol";
 import {OwnableUpgradeable} from "@openzeppelin-contracts-upgradeable/access/OwnableUpgradeable.sol";
@@ -377,9 +376,8 @@ abstract contract YieldExposedToken is
             _mint(address(this), shares);
 
             //  Bridge to the receiver.
-            $.lxlyBridge.bridgeAsset(
-                destinationNetworkId, receiver, shares, address(this), forceUpdateGlobalExitRoot, ""
-            );
+            $.lxlyBridge
+                .bridgeAsset(destinationNetworkId, receiver, shares, address(this), forceUpdateGlobalExitRoot, "");
 
             // Update the receiver.
             receiver = address(this);
@@ -534,11 +532,7 @@ abstract contract YieldExposedToken is
     /// @notice Withdraw a specific amount of the underlying token by burning the required amount of yeToken.
     /// @notice Transfer fees of the underlying token may apply.
     /// @notice Withdrawal fees of the yield vault may apply.
-    function withdraw(uint256 assets, address receiver, address owner)
-        external
-        whenNotPaused
-        returns (uint256 shares)
-    {
+    function withdraw(uint256 assets, address receiver, address owner) external whenNotPaused returns (uint256 shares) {
         return _withdraw(assets, receiver, owner);
     }
 
@@ -629,19 +623,20 @@ abstract contract YieldExposedToken is
         address receiver
     ) external whenNotPaused returns (uint256 shares) {
         // Claim yeToken from LxLy Bridge.
-        lxlyBridge().claimAsset(
-            smtProofLocalExitRoot,
-            smtProofRollupExitRoot,
-            globalIndex,
-            mainnetExitRoot,
-            rollupExitRoot,
-            originNetwork,
-            originTokenAddress,
-            destinationNetwork,
-            address(this),
-            amount,
-            metadata
-        );
+        lxlyBridge()
+            .claimAsset(
+                smtProofLocalExitRoot,
+                smtProofRollupExitRoot,
+                globalIndex,
+                mainnetExitRoot,
+                rollupExitRoot,
+                originNetwork,
+                originTokenAddress,
+                destinationNetwork,
+                address(this),
+                amount,
+                metadata
+            );
 
         // Withdraw the underlying token to the receiver.
         return _withdraw(amount, receiver, destinationAddress);

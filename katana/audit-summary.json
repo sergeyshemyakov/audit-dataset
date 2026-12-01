@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "katana",
   "reports": [
     {
@@ -8,7 +8,6 @@
       "title": "Code Assessment of the Vault Bridge Token Smart Contracts",
       "description": "ChainSecurity code assessment of the Vault Bridge Token contracts (VaultBridgeToken, MigrationManager, CustomToken, NativeConverter, WETH variants and transfer-fee helpers) that extend the Unified Bridge with ERC-4626 yield vault deposits. Three versions were reviewed; the LxLy bridge, yield vaults, deployment scripts, tests and configuration were out of scope.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "ChainSecurity",
       "report_date": "2025-05-08",
       "repositories": [
@@ -503,7 +502,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "excluded"
     },
     {
       "id": "cantina-katana-governance-2025-11",
@@ -511,7 +511,6 @@
       "title": "Aragon Katana Security Review",
       "description": "Cantina Managed review of the katana-governance repository, Aragon's Katana-specific vKAT governance extensions (AvKATVault, Swapper, VKatMetadata, Factory and the auto-compound and default strategies). Fixes were verified in pull requests #20, #21 and #25.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Cantina",
       "report_date": "2025-11-04",
       "repositories": [
@@ -574,7 +573,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "hexens-kat-vault-lz-oft-2026-01",
@@ -582,7 +582,6 @@
       "title": "Security Review Report for Katana (KAT Vault and LayerZero OFT)",
       "description": "Hexens full review of the new KAT Vault and the upgradeable LayerZero OFT and OFT adapter contracts used to bridge the KAT token between Katana and BSC. All issues were reported fixed and validated at the listed fix commits.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Hexens",
       "report_date": "2026-02-02",
       "repositories": [
@@ -654,7 +653,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "certora-kat-token-2025-03",
@@ -662,7 +662,6 @@
       "title": "Kat Token Security Assessment (Manual Audit and Formal Verification)",
       "description": "Certora manual review and formal verification of the KAT token contracts (KatToken, MerkleMinter, PowUtil), the Katana network's native ERC-20 with Merkle-based initial minting and capped inflation. An appendix covers a late-stage review of pull request #5, which removed MerkleMinter and reworked KatToken roles and locking.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Certora",
       "report_date": null,
       "repositories": [
@@ -758,7 +757,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "sigmaprime-yield-exposed-token-2025-04",
@@ -766,7 +766,6 @@
       "title": "Yield Exposed Token Security Assessment Report (v2.0)",
       "description": "Sigma Prime time-boxed review of all Solidity files of the Yield Exposed Token repository (the predecessor of Vault Bridge), covering yeTokens on layer X, custom tokens and native converters on layer Y and cross-chain migration through the LxLy bridge. Third-party libraries and dependencies were excluded.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Sigma Prime",
       "report_date": null,
       "repositories": [
@@ -809,7 +808,9 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded"
     },
     {
       "id": "certora-vault-bridge-2025-05",
@@ -817,7 +818,6 @@
       "title": "Vault Bridge Security Assessment (Manual Audit)",
       "description": "Certora manual code review of the Vault Bridge v0.5.0 contracts: VaultBridgeToken and MigrationManager on Layer X, CustomToken and NativeConverter on Layer Y, WETH variants, interfaces and token templates. The review covered an initial and an updated commit, followed by a fix review of the final commit.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Certora",
       "report_date": null,
       "repositories": [
@@ -1876,7 +1876,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "certora-vault-bridge-fv-2025-06",
@@ -1884,7 +1885,6 @@
       "title": "Vault Bridge Security Assessment (Formal Verification)",
       "description": "Certora formal verification of the Vault Bridge v0.5.0 contracts, proving solvency, valid-state, integrity and risk-assessment properties for GenericVaultBridgeToken, GenericNativeConverter and MigrationManager. Two informational rounding issues were found and their fixes reviewed.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Certora",
       "report_date": null,
       "repositories": [
@@ -2352,7 +2352,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "certora-vault-bridge-v1-2025-10",
@@ -2360,7 +2361,6 @@
       "title": "Polygon Vault Bridge V1 Security Assessment",
       "description": "Certora manual review of Vault Bridge V1 (pull request #36), which restructures the protocol into primary-chain contracts (VaultBridgeToken, MigrationManager) and secondary-chain custom tokens and native converters for Agglayer, Polygon and Wormhole transports. Fixes were reviewed at a final commit.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "Certora",
       "report_date": null,
       "repositories": [
@@ -2927,7 +2927,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "certora-vault-bridge-v1-1-2025-11",
@@ -2935,7 +2936,6 @@
       "title": "Polygon Vault Bridge V1.1 Security Assessment",
       "description": "Certora manual re-audit of the full Vault Bridge V1.1 scope with a focus on the new LayerZero OFT adapter integration on primary and secondary chains. Fixes were reviewed at a final commit.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Certora",
       "report_date": null,
       "repositories": [
@@ -3766,7 +3766,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "bailsec-sushistaker-2026-02",
@@ -3774,7 +3775,6 @@
       "title": "Katana SushiStaker Audit Report",
       "description": "Bailsec manual review of the SushiStaker contract, which stakes SushiSwap V3 NonfungiblePositionManager LP positions and redirects their fees to a fee collector while KAT rewards are computed offchain via Merkl. The offchain reward accounting was out of scope.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Bailsec",
       "report_date": null,
       "repositories": [
@@ -3816,7 +3816,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     }
   ]
 }

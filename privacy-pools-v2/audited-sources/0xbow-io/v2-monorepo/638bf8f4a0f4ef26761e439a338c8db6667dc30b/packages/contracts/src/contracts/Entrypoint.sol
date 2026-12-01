@@ -19,7 +19,7 @@ contract Entrypoint is IEntrypoint, UUPSUpgradeable, Permissioned {
     using SafeTransferLib for address;
 
     /*///////////////////////////////////////////////////////////////
-                              STORAGE
+                                STORAGE
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice ERC-7201 storage location for Entrypoint
@@ -29,7 +29,7 @@ contract Entrypoint is IEntrypoint, UUPSUpgradeable, Permissioned {
         0x61fa3262fa493105ad395cc10b8413cae88ff4e1081692c2320663f8246ca400;
 
     /*///////////////////////////////////////////////////////////////
-                            CONSTRUCTOR
+                              CONSTRUCTOR
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Initializes the Entrypoint contract with immutable references
@@ -40,7 +40,7 @@ contract Entrypoint is IEntrypoint, UUPSUpgradeable, Permissioned {
     }
 
     /*///////////////////////////////////////////////////////////////
-                            INITIALIZER
+                              INITIALIZER
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IEntrypoint
@@ -50,7 +50,7 @@ contract Entrypoint is IEntrypoint, UUPSUpgradeable, Permissioned {
     }
 
     /*///////////////////////////////////////////////////////////////
-                        EXTERNAL FUNCTIONS
+                          EXTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IEntrypoint
@@ -153,7 +153,7 @@ contract Entrypoint is IEntrypoint, UUPSUpgradeable, Permissioned {
     function _authorizeUpgrade(address) internal override checkAccess(UPGRADER_ROLE) {}
 
     /*///////////////////////////////////////////////////////////////
-                        INTERNAL FUNCTIONS
+                          INTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Returns a pointer to the ERC-7201 namespaced storage for Entrypoint

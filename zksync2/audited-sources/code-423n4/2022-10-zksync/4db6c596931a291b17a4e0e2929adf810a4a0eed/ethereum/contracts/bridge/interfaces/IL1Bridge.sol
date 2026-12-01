@@ -14,10 +14,7 @@ interface IL1Bridge {
 
     function isWithdrawalFinalized(uint256 _l2BlockNumber, uint256 _l2MessageIndex) external view returns (bool);
 
-    function deposit(address _l2Receiver, address _l1Token, uint256 _amount)
-        external
-        payable
-        returns (bytes32 txHash);
+    function deposit(address _l2Receiver, address _l1Token, uint256 _amount) external payable returns (bytes32 txHash);
 
     function claimFailedDeposit(
         address _depositSender,

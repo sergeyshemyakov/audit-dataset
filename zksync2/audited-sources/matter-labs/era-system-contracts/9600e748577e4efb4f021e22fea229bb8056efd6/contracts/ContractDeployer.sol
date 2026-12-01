@@ -176,7 +176,13 @@ contract ContractDeployer is IContractDeployer, ISystemContract {
         bytes32, // salt
         bytes32 _bytecodeHash,
         bytes calldata _input
-    ) external payable override onlySystemCall returns (address) {
+    )
+        external
+        payable
+        override
+        onlySystemCall
+        returns (address)
+    {
         uint256 senderNonce = NONCE_HOLDER_SYSTEM_CONTRACT.incrementDeploymentNonce(msg.sender);
         address newAddress = getNewAddressCreate(msg.sender, senderNonce);
 

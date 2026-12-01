@@ -2,7 +2,6 @@
 pragma solidity ^0.8.15;
 
 import {OPSuccinctL2OutputOracle} from "./OPSuccinctL2OutputOracle.sol";
-
 import {GameNotInProgress, OutOfOrderResolution} from "@optimism/src/dispute/lib/Errors.sol";
 import {Claim, GameStatus, GameType, GameTypes, Hash, Timestamp} from "@optimism/src/dispute/lib/Types.sol";
 import {Clone} from "@solady/utils/Clone.sol";

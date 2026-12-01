@@ -127,15 +127,16 @@ contract WETHNativeConverter is NativeConverter {
         );
 
         // Bridge a message to Migration Manager on Layer X to complete the migration.
-        lxlyBridge().bridgeMessage(
-            layerXLxlyId(),
-            address(migrationManager()),
-            true,
-            abi.encode(
-                MigrationManager.CrossNetworkInstruction.WRAP_GAS_TOKEN_AND_COMPLETE_MIGRATION,
-                abi.encode(amountOfCustomToken, amount)
-            )
-        );
+        lxlyBridge()
+            .bridgeMessage(
+                layerXLxlyId(),
+                address(migrationManager()),
+                true,
+                abi.encode(
+                    MigrationManager.CrossNetworkInstruction.WRAP_GAS_TOKEN_AND_COMPLETE_MIGRATION,
+                    abi.encode(amountOfCustomToken, amount)
+                )
+            );
 
         // Emit the event.
         emit MigrationStarted(amountOfCustomToken, amount);

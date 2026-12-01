@@ -3,7 +3,6 @@ pragma solidity 0.8.24;
 
 import "../../common/IAddressResolver.sol";
 import "../../libs/LibAddress.sol";
-
 import "../TaikoData.sol";
 import "../hooks/IHook.sol";
 import "../tiers/ITierProvider.sol";

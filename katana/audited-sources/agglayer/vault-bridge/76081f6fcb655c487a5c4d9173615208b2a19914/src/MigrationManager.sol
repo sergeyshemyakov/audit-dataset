@@ -4,7 +4,6 @@ pragma solidity 0.8.29;
 // @todo REVIEW.
 
 /// @dev Other functionality.
-
 import {IVersioned} from "./etc/IVersioned.sol";
 import {AccessControlUpgradeable} from "@openzeppelin-contracts-upgradeable/access/AccessControlUpgradeable.sol";
 import {Initializable} from "@openzeppelin-contracts-upgradeable/proxy/utils/Initializable.sol";

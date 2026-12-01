@@ -19,17 +19,14 @@ import {ProposedUpgrade} from "../upgrades/BaseZkSyncUpgrade.sol";
 import {IDefaultUpgrade} from "../upgrades/IDefaultUpgrade.sol";
 import {IStateTransitionManager, StateTransitionManagerInitializeData} from "./IStateTransitionManager.sol";
 import {DiamondProxy} from "./chain-deps/DiamondProxy.sol";
-
 import {FeeParams} from "./chain-deps/ZkSyncHyperchainStorage.sol";
 import {IAdmin} from "./chain-interfaces/IAdmin.sol";
 import {IDiamondInit} from "./chain-interfaces/IDiamondInit.sol";
 import {IExecutor} from "./chain-interfaces/IExecutor.sol";
-
 import {VerifierParams} from "./chain-interfaces/IVerifier.sol";
 import {IZkSyncHyperchain} from "./chain-interfaces/IZkSyncHyperchain.sol";
 import {ISystemContext} from "./l2-deps/ISystemContext.sol";
 import {Diamond} from "./libraries/Diamond.sol";
-
 import {Ownable2StepUpgradeable} from "@openzeppelin/contracts-upgradeable/access/Ownable2StepUpgradeable.sol";
 
 /// @title State Transition Manager contract

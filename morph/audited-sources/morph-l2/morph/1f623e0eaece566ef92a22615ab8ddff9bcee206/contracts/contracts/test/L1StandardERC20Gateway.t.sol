@@ -9,7 +9,6 @@ import {IL2ERC20Gateway} from "../L2/gateways/IL2ERC20Gateway.sol";
 import {ICrossDomainMessenger} from "../libraries/ICrossDomainMessenger.sol";
 import {AddressAliasHelper} from "../libraries/common/AddressAliasHelper.sol";
 import {Predeploys} from "../libraries/constants/Predeploys.sol";
-
 import {FeeOnTransferToken} from "../mock/tokens/FeeOnTransferToken.sol";
 import {TransferReentrantToken} from "../mock/tokens/TransferReentrantToken.sol";
 import {L1GatewayBaseTest} from "./base/L1GatewayBase.t.sol";

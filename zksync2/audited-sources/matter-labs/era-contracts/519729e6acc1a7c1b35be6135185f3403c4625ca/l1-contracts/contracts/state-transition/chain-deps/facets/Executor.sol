@@ -15,7 +15,6 @@ import {
     PACKED_L2_BLOCK_TIMESTAMP_MASK,
     PUBLIC_INPUT_SHIFT
 } from "../../../common/Config.sol";
-
 import {
     BatchHashMismatch,
     BatchNumberMismatch,
@@ -60,11 +59,9 @@ import {
     SystemLogKey,
     TOTAL_BLOBS_IN_COMMITMENT
 } from "../../chain-interfaces/IExecutor.sol";
-
 import {IL1DAValidator, L1DAValidatorOutput} from "../../chain-interfaces/IL1DAValidator.sol";
 import {BatchDecoder} from "../../libraries/BatchDecoder.sol";
 import {PriorityOperation, PriorityQueue} from "../../libraries/PriorityQueue.sol";
-
 import {PriorityOpsBatchInfo, PriorityTree} from "../../libraries/PriorityTree.sol";
 import {ZKChainBase} from "./ZKChainBase.sol";
 
@@ -105,13 +102,14 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
         // Get the chained hash of priority transaction hashes.
         LogProcessingOutput memory logOutput = _processL2Logs(_newBatch, _expectedSystemContractUpgradeTxHash);
 
-        L1DAValidatorOutput memory daOutput = IL1DAValidator(s.l1DAValidator).checkDA({
-            _chainId: s.chainId,
-            _batchNumber: uint256(_newBatch.batchNumber),
-            _l2DAValidatorOutputHash: logOutput.l2DAValidatorOutputHash,
-            _operatorDAInput: _newBatch.operatorDAInput,
-            _maxBlobsSupported: TOTAL_BLOBS_IN_COMMITMENT
-        });
+        L1DAValidatorOutput memory daOutput = IL1DAValidator(s.l1DAValidator)
+            .checkDA({
+                _chainId: s.chainId,
+                _batchNumber: uint256(_newBatch.batchNumber),
+                _l2DAValidatorOutputHash: logOutput.l2DAValidatorOutputHash,
+                _operatorDAInput: _newBatch.operatorDAInput,
+                _maxBlobsSupported: TOTAL_BLOBS_IN_COMMITMENT
+            });
 
         if (_previousBatch.batchHash != logOutput.previousBatchHash) {
             revert HashMismatch(logOutput.previousBatchHash, _previousBatch.batchHash);
@@ -649,9 +647,9 @@ contract ExecutorFacet is ZKChainBase, IExecutor {
 
         bytes32 l2ToL1LogsHash = keccak256(_batch.systemLogs);
 
-        return abi
-            // solhint-disable-next-line func-named-parameters
-            .encodePacked(
+        return
+        // solhint-disable-next-line func-named-parameters
+        abi.encodePacked(
             l2ToL1LogsHash,
             _stateDiffHash,
             _batch.bootloaderHeapInitialContentsHash,

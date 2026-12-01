@@ -14,12 +14,10 @@ import {IL1AssetHandler} from "../interfaces/IL1AssetHandler.sol";
 import {IL1CrossChainSender} from "../interfaces/IL1CrossChainSender.sol";
 import {IL1ERC20Bridge} from "../interfaces/IL1ERC20Bridge.sol";
 import {IL1Nullifier} from "../interfaces/IL1Nullifier.sol";
-
 import {IL2SharedBridgeLegacyFunctions} from "../interfaces/IL2SharedBridgeLegacyFunctions.sol";
 import {INativeTokenVaultBase} from "../ntv/INativeTokenVaultBase.sol";
 
 import {ETH_TOKEN_ADDRESS, TWO_BRIDGES_MAGIC_VALUE} from "../../common/Config.sol";
-
 import {
     AddressAlreadySet,
     LegacyBridgeUsesNonNativeToken,
@@ -203,9 +201,8 @@ contract L1AssetRouter is AssetRouterBase, IL1AssetRouter, ReentrancyGuard {
         bytes32 _assetId,
         address _assetHandlerAddressOnCounterpart
     ) internal view returns (L2TransactionRequestTwoBridgesInner memory request) {
-        IL1AssetDeploymentTracker(assetDeploymentTracker[_assetId]).bridgeCheckCounterpartAddress(
-            _chainId, _assetId, _originalCaller, _assetHandlerAddressOnCounterpart
-        );
+        IL1AssetDeploymentTracker(assetDeploymentTracker[_assetId])
+            .bridgeCheckCounterpartAddress(_chainId, _assetId, _originalCaller, _assetHandlerAddressOnCounterpart);
 
         bytes memory l2Calldata = abi.encodeCall(
             IL2AssetRouter.setAssetHandlerAddress, (block.chainid, _assetId, _assetHandlerAddressOnCounterpart)
@@ -307,13 +304,14 @@ contract L1AssetRouter is AssetRouterBase, IL1AssetRouter, ReentrancyGuard {
         bytes32 _assetId,
         bytes calldata _assetData
     ) external override onlyNullifier nonReentrant whenNotPaused {
-        IL1AssetHandler(assetHandlerAddress[_assetId]).bridgeConfirmTransferResult({
-            _chainId: _chainId,
-            _txStatus: _txStatus,
-            _assetId: _assetId,
-            _depositSender: _depositSender,
-            _data: _assetData
-        });
+        IL1AssetHandler(assetHandlerAddress[_assetId])
+            .bridgeConfirmTransferResult({
+                _chainId: _chainId,
+                _txStatus: _txStatus,
+                _assetId: _assetId,
+                _depositSender: _depositSender,
+                _data: _assetData
+            });
 
         if (_txStatus == TxStatus.Failure) {
             emit ClaimedFailedDepositAssetRouter(_chainId, _assetId, _assetData);

@@ -12,7 +12,6 @@ import {
     POINT_EVALUATION_PRECOMPILE_ADDR,
     PUBLIC_INPUT_SHIFT
 } from "../../../common/Config.sol";
-
 import {
     L2_BOOTLOADER_ADDRESS,
     L2_PUBDATA_CHUNK_PUBLISHER_ADDR,
@@ -21,7 +20,6 @@ import {
 } from "../../../common/L2ContractAddresses.sol";
 import {UncheckedMath} from "../../../common/libraries/UncheckedMath.sol";
 import {UnsafeBytes} from "../../../common/libraries/UnsafeBytes.sol";
-
 import {IStateTransitionManager} from "../../IStateTransitionManager.sol";
 import {
     BLOB_SIZE_BYTES,
@@ -41,7 +39,6 @@ import {
 } from "../../chain-interfaces/IExecutor.sol";
 import {VerifierParams} from "../../chain-interfaces/IVerifier.sol";
 import {PriorityOperation, PriorityQueue} from "../../libraries/PriorityQueue.sol";
-
 import {PubdataPricingMode} from "../ZkSyncStateTransitionStorage.sol";
 import {ZkSyncStateTransitionBase} from "./ZkSyncStateTransitionBase.sol";
 
@@ -92,8 +89,8 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
                 "wp"
             );
             blobCommitments[0] = bytes32(
-                _newBatch.pubdataCommitments[
-                    _newBatch.pubdataCommitments.length - 32:_newBatch.pubdataCommitments.length
+                _newBatch.pubdataCommitments[_newBatch.pubdataCommitments.length
+                        - 32:_newBatch.pubdataCommitments.length
                 ]
             );
         }
@@ -469,13 +466,13 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
     ) internal pure returns (uint256) {
         return uint256(
             keccak256(
-                abi.encodePacked(
-                    _prevBatchCommitment,
-                    _currentBatchCommitment,
-                    _verifierParams.recursionNodeLevelVkHash,
-                    _verifierParams.recursionLeafLevelVkHash
-                )
-            )
+            abi.encodePacked(
+            _prevBatchCommitment,
+            _currentBatchCommitment,
+            _verifierParams.recursionNodeLevelVkHash,
+            _verifierParams.recursionLeafLevelVkHash
+        )
+        )
         ) >> PUBLIC_INPUT_SHIFT;
     }
 
@@ -523,9 +520,9 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
     }
 
     function _batchPassThroughData(CommitBatchInfo calldata _batch) internal pure returns (bytes memory) {
-        return abi
-            // solhint-disable-next-line func-named-parameters
-            .encodePacked(
+        return
+        // solhint-disable-next-line func-named-parameters
+        abi.encodePacked(
             _batch.indexRepeatedStorageChanges,
             _batch.newStateRoot,
             uint64(0), // index repeated storage changes in zkPorter
@@ -554,9 +551,9 @@ contract ExecutorFacet is ZkSyncStateTransitionBase, IExecutor {
 
         bytes32 l2ToL1LogsHash = keccak256(_batch.systemLogs);
 
-        return abi
-            // solhint-disable-next-line func-named-parameters
-            .encodePacked(
+        return
+        // solhint-disable-next-line func-named-parameters
+        abi.encodePacked(
             l2ToL1LogsHash,
             _stateDiffHash,
             _batch.bootloaderHeapInitialContentsHash,

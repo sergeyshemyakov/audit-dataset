@@ -8,20 +8,16 @@ import {Predeploys} from "../../libraries/constants/Predeploys.sol";
 import {ISequencer} from "./ISequencer.sol";
 
 contract Sequencer is ISequencer, OwnableUpgradeable {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice l2 staking contract address
     address public immutable L2_STAKING_CONTRACT;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The hash of latest three sequencer set.
     bytes32 public sequencerSetVerifyHash;
@@ -35,11 +31,9 @@ contract Sequencer is ISequencer, OwnableUpgradeable {
     uint256 public blockHeight2;
     address[] public sequencerSet2;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /// @notice only L2Staking contract
     modifier onlyL2StakingContract() {
@@ -47,22 +41,18 @@ contract Sequencer is ISequencer, OwnableUpgradeable {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice constructor
     constructor() {
         L2_STAKING_CONTRACT = Predeploys.L2_STAKING;
     }
 
-    /**
-     *
+    /***************
      * Initializer *
-     *
-     */
+     ***************/
 
     /// @notice Initializer.
     /// @param _sequencerSet  initial sequencer set, must be same as initial staker set in l2 staking contract
@@ -78,11 +68,9 @@ contract Sequencer is ISequencer, OwnableUpgradeable {
         emit SequencerSetUpdated(_sequencerSet, 0);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice update sequencer set. If new sequencer set is nil, layer2 will stop producing blocks
     function updateSequencerSet(address[] calldata newSequencerSet) public onlyL2StakingContract {
@@ -103,17 +91,16 @@ contract Sequencer is ISequencer, OwnableUpgradeable {
         // ************************************************
         // update SEQUENCER_VERIFY_HASH
         // ************************************************
-        sequencerSetVerifyHash =
-            keccak256(abi.encode(blockHeight0, sequencerSet0, blockHeight1, sequencerSet1, blockHeight2, sequencerSet2));
+        sequencerSetVerifyHash = keccak256(
+            abi.encode(blockHeight0, sequencerSet0, blockHeight1, sequencerSet1, blockHeight2, sequencerSet2)
+        );
 
         emit SequencerSetUpdated(newSequencerSet, block.number + 2);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice get current sequencer set
     function getCurrentSequencerSet() external view returns (address[] memory) {
@@ -188,11 +175,9 @@ contract Sequencer is ISequencer, OwnableUpgradeable {
         return abi.encode(blockHeight0, sequencerSet0, blockHeight1, sequencerSet1, blockHeight2, sequencerSet2);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @notice whether the address is the address list
     function _contains(address[] memory addressList, address addr) internal pure returns (bool) {

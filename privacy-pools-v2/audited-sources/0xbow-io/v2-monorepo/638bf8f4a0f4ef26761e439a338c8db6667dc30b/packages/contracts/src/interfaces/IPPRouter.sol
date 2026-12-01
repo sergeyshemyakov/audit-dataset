@@ -40,13 +40,13 @@ import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 /// substituted by the submitter (it is a property of the router instance, not of the call).
 interface IPPRouter {
     /*///////////////////////////////////////////////////////////////
-                            STRUCTS
+                              STRUCTS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice How a withdrawal's proceeds are split, decoded from the transact `data`
 
     /*///////////////////////////////////////////////////////////////
-                            EVENTS
+                              EVENTS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Emitted when a deposit is wrapped and shielded in one call
@@ -87,7 +87,7 @@ interface IPPRouter {
     );
 
     /*///////////////////////////////////////////////////////////////
-                            ERRORS
+                              ERRORS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Thrown when a constructor argument is the zero address
@@ -146,7 +146,7 @@ interface IPPRouter {
     error PPRouter_DirectEthTransfer();
 
     /*///////////////////////////////////////////////////////////////
-                            MUTATIVE
+                              MUTATIVE
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Wrap underlying to exactly the committed pp-share value and shield it through the pool
@@ -223,7 +223,7 @@ interface IPPRouter {
     ) external payable returns (uint256 _underlyingToRecipient, uint256 _underlyingFee);
 
     /*///////////////////////////////////////////////////////////////
-                            VIEWS
+                              VIEWS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice The pp-share wrapper this router shields into

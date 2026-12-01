@@ -19,11 +19,9 @@ import {IL1AssetTracker} from "../asset-tracker/IL1AssetTracker.sol";
 import {IBridgedStandardToken} from "../interfaces/IBridgedStandardToken.sol";
 import {IL1AssetHandler} from "../interfaces/IL1AssetHandler.sol";
 import {IL1Nullifier} from "../interfaces/IL1Nullifier.sol";
-
 import {IWETH9} from "../interfaces/IWETH9.sol";
 
 import {ETH_TOKEN_ADDRESS} from "../../common/Config.sol";
-
 import {TxStatus} from "../../common/Messaging.sol";
 import {L2_NATIVE_TOKEN_VAULT_ADDR} from "../../common/l2-helpers/L2ContractAddresses.sol";
 import {DataEncoding} from "../../common/libraries/DataEncoding.sol";
@@ -216,8 +214,8 @@ contract L1NativeTokenVault is IL1NativeTokenVault, IL1AssetHandler, NativeToken
         address _receiver,
         address _nativeToken
     ) internal override returns (bytes memory _bridgeMintData) {
-        bool depositChecked =
-            IL1AssetRouter(address(ASSET_ROUTER)).transferFundsToNTV(_assetId, _depositAmount, _originalCaller);
+        bool depositChecked = IL1AssetRouter(address(ASSET_ROUTER))
+            .transferFundsToNTV(_assetId, _depositAmount, _originalCaller);
         _bridgeMintData = super._bridgeBurnNativeToken({
             _chainId: _chainId,
             _assetId: _assetId,

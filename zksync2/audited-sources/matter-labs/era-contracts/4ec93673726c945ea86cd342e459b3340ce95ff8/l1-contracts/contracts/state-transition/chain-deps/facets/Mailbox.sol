@@ -195,9 +195,10 @@ contract MailboxFacet is ZkSyncHyperchainBase, IMailbox {
         bytes32[] calldata _merkleProof
     ) external nonReentrant {
         require(s.chainId == ERA_CHAIN_ID, "finalizeEthWithdrawal only available for Era on mailbox");
-        IL1SharedBridge(s.baseTokenBridge).finalizeWithdrawal(
-            ERA_CHAIN_ID, _l2BatchNumber, _l2MessageIndex, _l2TxNumberInBatch, _message, _merkleProof
-        );
+        IL1SharedBridge(s.baseTokenBridge)
+            .finalizeWithdrawal(
+                ERA_CHAIN_ID, _l2BatchNumber, _l2MessageIndex, _l2TxNumberInBatch, _message, _merkleProof
+            );
     }
 
     ///  @inheritdoc IMailbox
@@ -323,13 +324,14 @@ contract MailboxFacet is ZkSyncHyperchainBase, IMailbox {
 
         canonicalTxHash = keccak256(transactionEncoding);
 
-        s.priorityQueue.pushBack(
-            PriorityOperation({
-                canonicalTxHash: canonicalTxHash,
-                expirationTimestamp: _priorityOpParams.expirationTimestamp,
-                layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
-            })
-        );
+        s.priorityQueue
+            .pushBack(
+                PriorityOperation({
+                    canonicalTxHash: canonicalTxHash,
+                    expirationTimestamp: _priorityOpParams.expirationTimestamp,
+                    layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
+                })
+            );
 
         // Data that is needed for the operator to simulate priority queue offchain
         emit NewPriorityRequest(

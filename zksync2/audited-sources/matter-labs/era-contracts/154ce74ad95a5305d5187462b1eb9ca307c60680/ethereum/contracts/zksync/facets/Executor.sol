@@ -21,7 +21,6 @@ import {
     MAX_L2_TO_L1_LOGS_COMMITMENT_BYTES,
     MAX_REPEATED_STORAGE_CHANGES_COMMITMENT_BYTES
 } from "../Config.sol";
-
 import {VerifierParams} from "../Storage.sol";
 import {IExecutor} from "../interfaces/IExecutor.sol";
 import {PairingsBn254} from "../libraries/PairingsBn254.sol";
@@ -375,15 +374,15 @@ contract ExecutorFacet is Base, IExecutor {
     ) internal pure returns (uint256) {
         return uint256(
             keccak256(
-                abi.encodePacked(
-                    _prevBlockCommitment,
-                    _currentBlockCommitment,
-                    _verifierParams.recursionNodeLevelVkHash,
-                    _verifierParams.recursionLeafLevelVkHash,
-                    _verifierParams.recursionCircuitsSetVksHash,
-                    _proof.recursiveAggregationInput
-                )
-            )
+            abi.encodePacked(
+            _prevBlockCommitment,
+            _currentBlockCommitment,
+            _verifierParams.recursionNodeLevelVkHash,
+            _verifierParams.recursionLeafLevelVkHash,
+            _verifierParams.recursionCircuitsSetVksHash,
+            _proof.recursiveAggregationInput
+        )
+        )
         ) & INPUT_MASK;
     }
 

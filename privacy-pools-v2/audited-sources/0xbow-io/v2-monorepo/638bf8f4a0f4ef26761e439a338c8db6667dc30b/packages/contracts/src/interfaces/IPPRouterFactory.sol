@@ -15,7 +15,7 @@ import {IPoolVault} from "interfaces/IPoolVault.sol";
 /// deployment carries no custody risk.
 interface IPPRouterFactory {
     /*///////////////////////////////////////////////////////////////
-                            EVENTS
+                              EVENTS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Emitted when a new router is deployed
@@ -25,7 +25,7 @@ interface IPPRouterFactory {
     event RouterCreated(address indexed _vault, address indexed _router, address indexed _underlying);
 
     /*///////////////////////////////////////////////////////////////
-                            ERRORS
+                              ERRORS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Thrown when a constructor argument is the zero address
@@ -41,7 +41,7 @@ interface IPPRouterFactory {
     error PPRouterFactory_RenounceDisabled();
 
     /*///////////////////////////////////////////////////////////////
-                            ACTIONS
+                              ACTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Deploys a {PPRouter} for `_vault`, unwrapping withdrawals through `_zap` (owner only)
@@ -66,7 +66,7 @@ interface IPPRouterFactory {
     function createRouterNative(address _vault, address _zap) external returns (address _router);
 
     /*///////////////////////////////////////////////////////////////
-                            VIEWS
+                              VIEWS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice The trusted Aave v3 pool; only wrappers over its aTokens can get a router here

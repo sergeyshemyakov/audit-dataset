@@ -6,7 +6,6 @@ import "./interfaces/IL1Bridge.sol";
 import "./interfaces/IL2Bridge.sol";
 
 import "../common/AllowListed.sol";
-
 import "../common/L2ContractHelper.sol";
 import "../common/ReentrancyGuard.sol";
 import "../common/interfaces/IAllowList.sol";

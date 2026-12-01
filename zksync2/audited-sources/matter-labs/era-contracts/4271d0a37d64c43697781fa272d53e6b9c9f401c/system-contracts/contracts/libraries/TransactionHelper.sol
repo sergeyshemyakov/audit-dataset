@@ -7,7 +7,6 @@ import {SafeERC20} from "@openzeppelin/contracts-v4/token/ERC20/utils/SafeERC20.
 
 import {BOOTLOADER_FORMAL_ADDRESS} from "../Constants.sol";
 import {BASE_TOKEN_SYSTEM_CONTRACT} from "../Contracts.sol";
-
 import {InvalidInput, UnsupportedPaymasterFlow, UnsupportedTxType} from "../SystemContractErrors.sol";
 import {IPaymasterFlow} from "../interfaces/IPaymasterFlow.sol";
 import {EfficientCall} from "./EfficientCall.sol";
@@ -166,8 +165,9 @@ library TransactionHelper {
         }
 
         // "to" field is empty if it is EVM deploy tx
-        bytes memory encodedTo =
-            _transaction.reserved[1] == 1 ? bytes(hex"80") : RLPEncoder.encodeAddress(address(uint160(_transaction.to)));
+        bytes memory encodedTo = _transaction.reserved[1] == 1
+            ? bytes(hex"80")
+            : RLPEncoder.encodeAddress(address(uint160(_transaction.to)));
         bytes memory encodedValue = RLPEncoder.encodeUint256(_transaction.value);
         // Encode only the length of the transaction data, and not the data itself,
         // so as not to copy to memory a potentially huge transaction data twice.

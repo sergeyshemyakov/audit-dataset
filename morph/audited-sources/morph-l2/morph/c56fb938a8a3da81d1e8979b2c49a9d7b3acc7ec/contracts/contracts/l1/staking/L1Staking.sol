@@ -11,11 +11,9 @@ import {Staking} from "../../libraries/staking/Staking.sol";
 import {IL1Staking} from "./IL1Staking.sol";
 
 contract L1Staking is IL1Staking, Staking, OwnableUpgradeable, ReentrancyGuardUpgradeable {
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice rollup Contract
     address public rollupContract;
@@ -74,11 +72,9 @@ contract L1Staking is IL1Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
     /// @notice nonce of staking L1 => L2 msg
     uint256 public nonce;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /// @notice whether in whitelist
     modifier inWhitelist(address addr) {
@@ -92,22 +88,18 @@ contract L1Staking is IL1Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @param _messenger   Address of CrossDomainMessenger on this network.
     constructor(address payable _messenger) Staking(_messenger, payable(Predeploys.L2_STAKING)) {
         _disableInitializers();
     }
 
-    /**
-     *
+    /***************
      * Initializer *
-     *
-     */
+     ***************/
 
     /// @notice initializer
     /// @param _rollupContract    rollup contract address
@@ -150,11 +142,9 @@ contract L1Staking is IL1Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         emit RewardPercentageUpdated(0, _rewardPercentage);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice update whitelist
     function updateWhitelist(address[] calldata add, address[] calldata remove) external onlyOwner {
@@ -323,11 +313,9 @@ contract L1Staking is IL1Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         _cleanStakerStore();
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice claim withdrawal
     /// @param receiver  receiver address
@@ -343,11 +331,9 @@ contract L1Staking is IL1Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         _transfer(receiver, stakingValue);
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice verify BLS signature
     function verifySignature(
@@ -355,7 +341,11 @@ contract L1Staking is IL1Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         address[] calldata, // sequencerSet
         bytes32, // msgHash
         bytes calldata // signature
-    ) external pure returns (bool) {
+    )
+        external
+        pure
+        returns (bool)
+    {
         // TODO verify BLS signature
         return true;
     }
@@ -454,11 +444,9 @@ contract L1Staking is IL1Staking, Staking, OwnableUpgradeable, ReentrancyGuardUp
         }
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @notice add stater
     /// @param addr  staker address

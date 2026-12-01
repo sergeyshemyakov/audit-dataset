@@ -176,8 +176,8 @@ contract L1NativeTokenVault is IL1NativeTokenVault, IL1AssetHandler, NativeToken
         address _receiver,
         address _nativeToken
     ) internal override returns (bytes memory _bridgeMintData) {
-        bool depositChecked =
-            IL1AssetRouter(address(ASSET_ROUTER)).transferFundsToNTV(_assetId, _depositAmount, _originalCaller);
+        bool depositChecked = IL1AssetRouter(address(ASSET_ROUTER))
+            .transferFundsToNTV(_assetId, _depositAmount, _originalCaller);
         _bridgeMintData = super._bridgeBurnNativeToken({
             _chainId: _chainId,
             _assetId: _assetId,

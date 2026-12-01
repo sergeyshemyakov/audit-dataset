@@ -164,9 +164,7 @@ interface IChainTypeManager {
 
     function getSemverProtocolVersion() external view returns (uint32, uint32, uint32);
 
-    function forwardedBridgeBurn(uint256 _chainId, bytes calldata _data)
-        external
-        returns (bytes memory _bridgeMintData);
+    function forwardedBridgeBurn(uint256 _chainId, bytes calldata _data) external returns (bytes memory _bridgeMintData);
 
     function forwardedBridgeMint(uint256 _chainId, bytes calldata _data) external returns (address);
 

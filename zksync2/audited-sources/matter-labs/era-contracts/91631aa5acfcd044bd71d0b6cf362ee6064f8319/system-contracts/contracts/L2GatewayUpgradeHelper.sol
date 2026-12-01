@@ -2,15 +2,23 @@
 
 pragma solidity 0.8.24;
 
-import {DEPLOYER_SYSTEM_CONTRACT, L2_BRIDGE_HUB, L2_ASSET_ROUTER, L2_MESSAGE_ROOT, L2_NATIVE_TOKEN_VAULT_ADDR} from "./Constants.sol";
-import {IContractDeployer, ForceDeployment} from "./interfaces/IContractDeployer.sol";
-import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
+import {
+    DEPLOYER_SYSTEM_CONTRACT,
+    L2_ASSET_ROUTER,
+    L2_BRIDGE_HUB,
+    L2_MESSAGE_ROOT,
+    L2_NATIVE_TOKEN_VAULT_ADDR
+} from "./Constants.sol";
+import {L2_ASSET_ROUTER, WRAPPED_BASE_TOKEN_IMPL_ADDRESS} from "./Constants.sol";
+import {ForceDeployment, IContractDeployer} from "./interfaces/IContractDeployer.sol";
 import {FixedForceDeploymentsData, ZKChainSpecificForceDeploymentsData} from "./interfaces/IL2GenesisUpgrade.sol";
 import {IL2SharedBridgeLegacy} from "./interfaces/IL2SharedBridgeLegacy.sol";
-import {WRAPPED_BASE_TOKEN_IMPL_ADDRESS, L2_ASSET_ROUTER} from "./Constants.sol";
 import {IL2WrappedBaseToken} from "./interfaces/IL2WrappedBaseToken.sol";
+import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
 
-import {TransparentUpgradeableProxy} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
+import {
+    TransparentUpgradeableProxy
+} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
 
 /// @title L2GatewayUpgradeHelper
 /// @author Matter Labs
@@ -30,10 +38,8 @@ library L2GatewayUpgradeHelper {
         bytes memory _additionalForceDeploymentsData
     ) internal {
         // Decode and retrieve the force deployments data.
-        ForceDeployment[] memory forceDeployments = _getForceDeploymentsData(
-            _fixedForceDeploymentsData,
-            _additionalForceDeploymentsData
-        );
+        ForceDeployment[] memory forceDeployments =
+            _getForceDeploymentsData(_fixedForceDeploymentsData, _additionalForceDeploymentsData);
 
         // Force deploy the contracts on specified addresses.
         IContractDeployer(DEPLOYER_SYSTEM_CONTRACT).forceDeployOnAddresses{value: msg.value}(forceDeployments);
@@ -46,17 +52,12 @@ library L2GatewayUpgradeHelper {
         address bridgehubOwner = L2_BRIDGE_HUB.owner();
 
         // Prepare calldata to set addresses in BridgeHub.
-        bytes memory data = abi.encodeCall(
-            L2_BRIDGE_HUB.setAddresses,
-            (L2_ASSET_ROUTER, _ctmDeployer, address(L2_MESSAGE_ROOT))
-        );
+        bytes memory data =
+            abi.encodeCall(L2_BRIDGE_HUB.setAddresses, (L2_ASSET_ROUTER, _ctmDeployer, address(L2_MESSAGE_ROOT)));
 
         // Execute the call to set addresses in BridgeHub.
-        (bool success, bytes memory returnData) = SystemContractHelper.mimicCall(
-            address(L2_BRIDGE_HUB),
-            bridgehubOwner,
-            data
-        );
+        (bool success, bytes memory returnData) =
+            SystemContractHelper.mimicCall(address(L2_BRIDGE_HUB), bridgehubOwner, data);
 
         // Revert with the original revert reason if the call failed.
         if (!success) {
@@ -80,14 +81,10 @@ library L2GatewayUpgradeHelper {
         bytes memory _additionalForceDeploymentsData
     ) internal returns (ForceDeployment[] memory forceDeployments) {
         // Decode the fixed and additional force deployments data.
-        FixedForceDeploymentsData memory fixedForceDeploymentsData = abi.decode(
-            _fixedForceDeploymentsData,
-            (FixedForceDeploymentsData)
-        );
-        ZKChainSpecificForceDeploymentsData memory additionalForceDeploymentsData = abi.decode(
-            _additionalForceDeploymentsData,
-            (ZKChainSpecificForceDeploymentsData)
-        );
+        FixedForceDeploymentsData memory fixedForceDeploymentsData =
+            abi.decode(_fixedForceDeploymentsData, (FixedForceDeploymentsData));
+        ZKChainSpecificForceDeploymentsData memory additionalForceDeploymentsData =
+            abi.decode(_additionalForceDeploymentsData, (ZKChainSpecificForceDeploymentsData));
 
         forceDeployments = new ForceDeployment[](4);
 
@@ -147,9 +144,8 @@ library L2GatewayUpgradeHelper {
             // In production, the `fixedForceDeploymentsData.dangerousTestOnlyForcedBeacon` must always
             // be equal to 0. It is only for simplifying testing.
             if (fixedForceDeploymentsData.dangerousTestOnlyForcedBeacon == address(0)) {
-                deployedTokenBeacon = address(
-                    IL2SharedBridgeLegacy(additionalForceDeploymentsData.l2LegacySharedBridge).l2TokenBeacon()
-                );
+                deployedTokenBeacon =
+                    address(IL2SharedBridgeLegacy(additionalForceDeploymentsData.l2LegacySharedBridge).l2TokenBeacon());
             } else {
                 deployedTokenBeacon = fixedForceDeploymentsData.dangerousTestOnlyForcedBeacon;
             }
@@ -218,17 +214,11 @@ library L2GatewayUpgradeHelper {
         string memory wrappedBaseTokenName = string.concat("Wrapped ", _baseTokenName);
         string memory wrappedBaseTokenSymbol = string.concat("W", _baseTokenSymbol);
 
-        bytes memory initData = getWethInitData(
-            wrappedBaseTokenName,
-            wrappedBaseTokenSymbol,
-            _baseTokenL1Address,
-            _baseTokenAssetId
-        );
+        bytes memory initData =
+            getWethInitData(wrappedBaseTokenName, wrappedBaseTokenSymbol, _baseTokenL1Address, _baseTokenAssetId);
 
         TransparentUpgradeableProxy proxy = new TransparentUpgradeableProxy{salt: bytes32(0)}(
-            WRAPPED_BASE_TOKEN_IMPL_ADDRESS,
-            _aliasedL1Governance,
-            initData
+            WRAPPED_BASE_TOKEN_IMPL_ADDRESS, _aliasedL1Governance, initData
         );
 
         return address(proxy);

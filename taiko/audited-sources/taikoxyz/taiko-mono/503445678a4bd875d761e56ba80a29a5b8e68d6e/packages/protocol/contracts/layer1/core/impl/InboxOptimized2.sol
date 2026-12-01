@@ -121,12 +121,7 @@ contract InboxOptimized2 is InboxOptimized1 {
     }
 
     /// @inheritdoc Inbox
-    function _hashTransitionRecord(TransitionRecord memory _transitionRecord)
-        internal
-        pure
-        override
-        returns (bytes26)
-    {
+    function _hashTransitionRecord(TransitionRecord memory _transitionRecord) internal pure override returns (bytes26) {
         return LibHashOptimized.hashTransitionRecord(_transitionRecord);
     }
 

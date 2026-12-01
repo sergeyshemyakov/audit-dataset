@@ -1,7 +1,307 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "collection": "bob",
   "sources": [
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/access/Ownable.sol",
+      "path_kind": "file",
+      "commit": "dbb6104ce834628e473d2173bbc9d47f81a9eec3",
+      "files": [
+        {
+          "path": "contracts/access/Ownable.sol",
+          "git_object": "bd96f6661dcbf7b2d4948823ac0e7bfb4ba31fb1",
+          "git_mode": "100644",
+          "sha256": "38578bd71c0a909840e67202db527cc6b4e6b437e0f39f0c909da32c1e30cb81"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/IERC20.sol",
+      "path_kind": "file",
+      "commit": "dbb6104ce834628e473d2173bbc9d47f81a9eec3",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/IERC20.sol",
+          "git_object": "db01cf4c751ccbeebf0b515c5036b793283bc7a0",
+          "git_mode": "100644",
+          "sha256": "6f2faae462e286e24e091d7718575179644dc60e79936ef0c92e2d1ab3ca3cee"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/extensions/IERC20Permit.sol",
+      "path_kind": "file",
+      "commit": "dbb6104ce834628e473d2173bbc9d47f81a9eec3",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/extensions/IERC20Permit.sol",
+          "git_object": "5af48101ab81fda6abcefdf35b2f0f2017e32920",
+          "git_mode": "100644",
+          "sha256": "c558d22af67a79e56753e83dfbeba4aded82b230a3d32ecfb5c2b785be4b0d30"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/utils/SafeERC20.sol",
+      "path_kind": "file",
+      "commit": "dbb6104ce834628e473d2173bbc9d47f81a9eec3",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/utils/SafeERC20.sol",
+          "git_object": "bb65709b46bdd5f00e253b298f24e49fa6660c07",
+          "git_mode": "100644",
+          "sha256": "a3e28bcbe2d0ff72434175c1b1edc0b598baf0cd59433f25772a52aaad9c6a11"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Address.sol",
+      "path_kind": "file",
+      "commit": "dbb6104ce834628e473d2173bbc9d47f81a9eec3",
+      "files": [
+        {
+          "path": "contracts/utils/Address.sol",
+          "git_object": "b7e3059529a8c92d7fcc9f50d4f4d635057cad07",
+          "git_mode": "100644",
+          "sha256": "2e8da894236dc598818e898ba20b31e294bf8592d156e780b845d36b61a35bad"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Context.sol",
+      "path_kind": "file",
+      "commit": "dbb6104ce834628e473d2173bbc9d47f81a9eec3",
+      "files": [
+        {
+          "path": "contracts/utils/Context.sol",
+          "git_object": "4e535fe03c243f864568b8f4430c17c25dbadb47",
+          "git_mode": "100644",
+          "sha256": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Pausable.sol",
+      "path_kind": "file",
+      "commit": "dbb6104ce834628e473d2173bbc9d47f81a9eec3",
+      "files": [
+        {
+          "path": "contracts/utils/Pausable.sol",
+          "git_object": "312f1cb90fe763f222b93c564308f466bf9ef51e",
+          "git_mode": "100644",
+          "sha256": "6543160582b3c0319a180f31660faf6ba0a8444acbdb03357c09790a96256835"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/access/Ownable.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/access/Ownable.sol",
+          "git_object": "6d4e866f4dae518d44e87eb0ba6e10b65b7cb7e1",
+          "git_mode": "100644",
+          "sha256": "9353af89436556f7ba8abb3f37a6677249aa4df6024fbfaa94f79ab2f44f3231"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/proxy/utils/Initializable.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/proxy/utils/Initializable.sol",
+          "git_object": "67a81e0a5f35743d0228aba21f38ef6277670b9f",
+          "git_mode": "100644",
+          "sha256": "36cf1b60e8da3e2bca15b187f775780310bb219c30dccd6258123c43fbf84ad8"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/IERC20.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/IERC20.sol",
+          "git_object": "b816bfed0863ab125252a7dc210dd1c9e8feac65",
+          "git_mode": "100644",
+          "sha256": "9b3ddf6c1c9da600aa996789d63e71075ac93334bc79bb7684096bf6d460a1ae"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/extensions/draft-IERC20Permit.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/extensions/draft-IERC20Permit.sol",
+          "git_object": "6363b14084e2aa541819d7b50fae1defed9ea1fa",
+          "git_mode": "100644",
+          "sha256": "6abe89249b09eaec6fe389624f2f157f0780f7e4e1a0121741db2c95cf90b389"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/utils/SafeERC20.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/utils/SafeERC20.sol",
+          "git_object": "37d25f58ae9613226aa4569275b34dbb3e4dd36a",
+          "git_mode": "100644",
+          "sha256": "a294bb8d8641f2c1685f6e9287fdac9c20cc997e463038c5e4ba49b77fb0181a"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Address.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/utils/Address.sol",
+          "git_object": "b4d19692e4d8b029e48234b4126b0eef69e0309d",
+          "git_mode": "100644",
+          "sha256": "5cc1a5b7ccbc2f85e39e363c0ff185a2817651e6f17dd76dd706ece7068d9893"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Context.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/utils/Context.sol",
+          "git_object": "f304065b46068cf2c19856506d063ef8f8585f1e",
+          "git_mode": "100644",
+          "sha256": "1458c260d010a08e4c20a4a517882259a23a4baa0b5bd9add9fb6d6a1549814a"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/introspection/ERC165Checker.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/utils/introspection/ERC165Checker.sol",
+          "git_object": "301d8a4846052b503a2f2bb6567eb8a637792697",
+          "git_mode": "100644",
+          "sha256": "a831fe27bedc19624b8b452ff0f773b05d0c503b1a878a703255a609f6b58401"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/introspection/IERC165.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/utils/introspection/IERC165.sol",
+          "git_object": "e8cdbdbf6099b22601175ecbc1bdb9467b3b0a26",
+          "git_mode": "100644",
+          "sha256": "701e025d13ec6be09ae892eb029cd83b3064325801d73654847a5fb11c58b1e5"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/math/Math.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/utils/math/Math.sol",
+          "git_object": "a2ecf68793274662a3181451e85855aaa923b0d0",
+          "git_mode": "100644",
+          "sha256": "2039c10e16da290896442997d33a7c9b3b0c8a43c6a7a34d4a1117366a2b7c5f"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/math/SignedMath.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/utils/math/SignedMath.sol",
+          "git_object": "5a9d6068d7b1b13e50af7393caeac87c69f756d8",
+          "git_mode": "100644",
+          "sha256": "27125c61cb6f30d84019da07d2d8847a84d0224abeb4ec20849081240b5c3da4"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "source_path": "contracts/proxy/utils/Initializable.sol",
+      "path_kind": "file",
+      "commit": "0a2cb9a445c365870ed7a8ab461b12acf3e27d63",
+      "files": [
+        {
+          "path": "contracts/proxy/utils/Initializable.sol",
+          "git_object": "3aa7535dacb3cb3e3762c62baeeb7215c00e7d19",
+          "git_mode": "100644",
+          "sha256": "cd823c76cbf5f5b6ef1bda565d58be66c843c37707cd93eb8fb5425deebd6756"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "source_path": "contracts/utils/AddressUpgradeable.sol",
+      "path_kind": "file",
+      "commit": "0a2cb9a445c365870ed7a8ab461b12acf3e27d63",
+      "files": [
+        {
+          "path": "contracts/utils/AddressUpgradeable.sol",
+          "git_object": "124513390b5914afb7b3e91f52c9062a2818113d",
+          "git_mode": "100644",
+          "sha256": "1192253bb1fe64dada52df18c0811b7581650ace309686ea81f1bb296502cb62"
+        }
+      ]
+    },
     {
       "repository": "bob-collective/fusion-lock",
       "repository_url": "https://github.com/bob-collective/fusion-lock",
@@ -13,7 +313,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "c753f20875f0a475dc33a12d78208b7199a721fb",
           "git_mode": "100644",
-          "sha256": "1d568ce51b3a62732e262524e75f9d6966162cda63273a778897e7467f5bd9fb"
+          "sha256": "1e198c1d49e505cfaf0c4af5de749267d146de4573e8fd4fef32ca81f2e9aef9"
         }
       ]
     },
@@ -28,7 +328,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "89e2a4878272c6bad44f173421b0d68a7cffd240",
           "git_mode": "100644",
-          "sha256": "84236eb3f4263e2c237a3723782f266b0346109bd2812086611745003957c0b4"
+          "sha256": "396864e0fc6f23670b06bc012905401a19de90a09767538fdad84137da7e7dc7"
         }
       ]
     },
@@ -43,7 +343,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "f4cf472995b07a09cef7c644fb6aaa5c5bdfee5c",
           "git_mode": "100644",
-          "sha256": "00b06f22816a35acbb4c8693a03132f05b506e5b1dd58fa4499190a7f7f8714e"
+          "sha256": "3cd8204101b490f6ab47fd1f3d84a0d6df93d37942a900294ea77c655cc1af72"
         }
       ]
     },
@@ -58,7 +358,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "6243962e559d60f4e7a0f6f0cea7d185fe4bdeee",
           "git_mode": "100644",
-          "sha256": "4350428295a1f0b0f8f2f816e5d0c70ff059fed8e40f411194ac00f92e6c9c0d"
+          "sha256": "72586626157082cbe81f1d1e8a59fda9147d84d09483d1895023047c31db04d8"
         }
       ]
     },
@@ -73,7 +373,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "1f62599282ca214a91faceba3e3e9b94382e0506",
           "git_mode": "100644",
-          "sha256": "f0739b34b1fa8d7375877f04b6784ea0ce4ad36f59ef76971a37477e31fa838c"
+          "sha256": "4c6c6ab7401b2bf3cc871308bbddb60e982328bafa6832703b8d5ab984b05eea"
         }
       ]
     },
@@ -88,7 +388,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "af32ddf41bd8d94b8702796849f2b3fd92580bfa",
           "git_mode": "100644",
-          "sha256": "559ed5399f35171ae404ba9b88627a9bfa672c551d946083c12e60d689b57ab8"
+          "sha256": "ce469382f59c2f1f6c279fd1c4e6036b0b88b4b0af0265f2b35e5ffcf91e341f"
         }
       ]
     },
@@ -103,7 +403,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "a6007027597695d177e424b76340b8d9ddb5576e",
           "git_mode": "100644",
-          "sha256": "f9974cfa91bf50e1d7ba1066a52d02fac75c3a83080652c9df8ccbe276817cb3"
+          "sha256": "1942e74c1349ea70e348a73650dbffcf719b012159a4d1a3a4990f14262e87c1"
         }
       ]
     },
@@ -118,7 +418,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "652ca55287376af7cefe72854c806f0424ff3a1e",
           "git_mode": "100644",
-          "sha256": "d6d643640840b1f5f4f8b93c3ee85e1518d7f2a7adced9e3a2a309a81beceeef"
+          "sha256": "6112a4827bc918c61988847dc152b1825d5d9c517f380f75357543307eff219f"
         }
       ]
     },
@@ -133,7 +433,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "b89a6e1aea59c71dc6331102b5a1fe107e42dea0",
           "git_mode": "100644",
-          "sha256": "a87fc7066afed6299dbd8014e8e2c584f369cbece06c7567712338e706a2a158"
+          "sha256": "13e938303f95faac0f94b469c9373f7f9cd9b0277692a1ca0969bb41eea23c06"
         }
       ]
     },
@@ -148,7 +448,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "bea479ea242ceafd84322c0d16e03f142dec025e",
           "git_mode": "100644",
-          "sha256": "a63fe3691666ae83bb7acae7d2a8ed0ac520117a38757f6338d35e2ee5d340f3"
+          "sha256": "d39b27ba4df3044c557fd8416867cc05531213576531da2a286a3455f8b74f97"
         }
       ]
     },
@@ -163,7 +463,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "a6007027597695d177e424b76340b8d9ddb5576e",
           "git_mode": "100644",
-          "sha256": "f9974cfa91bf50e1d7ba1066a52d02fac75c3a83080652c9df8ccbe276817cb3"
+          "sha256": "1942e74c1349ea70e348a73650dbffcf719b012159a4d1a3a4990f14262e87c1"
         }
       ]
     },
@@ -178,7 +478,7 @@
           "path": "src/FusionLock.sol",
           "git_object": "89e2a4878272c6bad44f173421b0d68a7cffd240",
           "git_mode": "100644",
-          "sha256": "84236eb3f4263e2c237a3723782f266b0346109bd2812086611745003957c0b4"
+          "sha256": "396864e0fc6f23670b06bc012905401a19de90a09767538fdad84137da7e7dc7"
         }
       ]
     },
@@ -223,7 +523,22 @@
           "path": "packages/contracts-bedrock/src/L1/L1UsdcBridge.sol",
           "git_object": "3a414f5d33751635c74ea11c618fb693e9b72200",
           "git_mode": "100644",
-          "sha256": "1ee5a8142041ee5816018e14cb5a84868da8bf1c7746bcc542919fd63b84ce00"
+          "sha256": "a16782fbfed14d914403638a99aeefc92f614bcec8d078d653d20d2c3869a756"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/L1/ResourceMetering.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/L1/ResourceMetering.sol",
+          "git_object": "e66cb6b16e225c136656be8a09ba9becbddea902",
+          "git_mode": "100644",
+          "sha256": "b7201bf3cce0151bac15782bae16c8cd9bc9c74cfbc0109dc6302f8b87b90689"
         }
       ]
     },
@@ -260,6 +575,81 @@
     {
       "repository": "bob-collective/optimism",
       "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Arithmetic.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Arithmetic.sol",
+          "git_object": "dfd47274f7f96ec5ba52d9468734ec4491272550",
+          "git_mode": "100644",
+          "sha256": "7ccf46598798efd1ac048df7defb015fe574d887abf261247e599f0282dc1dca"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Burn.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Burn.sol",
+          "git_object": "8e92a1b9f8727f12797af460db5a1037bc7835c8",
+          "git_mode": "100644",
+          "sha256": "05c7fa8b91c857bc61f8e5394e2e0b03f8de30cb9c9895517d59a42f130dbea3"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Constants.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Constants.sol",
+          "git_object": "933250d1ecda5c8f0aa1244400ddff2c0c80e050",
+          "git_mode": "100644",
+          "sha256": "7603c9c86cf62e2228522f618f710eef019e900d1f81f6b8688413242ef9947d"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Encoding.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Encoding.sol",
+          "git_object": "f53d7c59d2887bab64e1772f917db95b799896f0",
+          "git_mode": "100644",
+          "sha256": "f377826950f6b7894b88d6ef19a501f0f6b17adbad9de9081759fe3d5f7a9d14"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Hashing.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Hashing.sol",
+          "git_object": "7546daede7c5d409d89306017288e66715d634a7",
+          "git_mode": "100644",
+          "sha256": "aa065082c174eea8e86dea646e32b535a86c1d860015c96dbc31d110f26db09b"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
       "source_path": "packages/contracts-bedrock/src/libraries/Pausable.sol",
       "path_kind": "file",
       "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
@@ -275,6 +665,96 @@
     {
       "repository": "bob-collective/optimism",
       "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Predeploys.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Predeploys.sol",
+          "git_object": "e0656648193354588f4a61cf1ae61d6f88e3c3b4",
+          "git_mode": "100644",
+          "sha256": "791400919cd83f39fe48da1e31134a7da43c2b712a63db9ccbb9aa356e9f5bcb"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/SafeCall.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/SafeCall.sol",
+          "git_object": "cfa3512ace53fd66e2fa447877b07953c194c1ae",
+          "git_mode": "100644",
+          "sha256": "80dd4091149267892cb691b9b2c159b0a590ed749df7907d6742e947bd7bd868"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Types.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Types.sol",
+          "git_object": "36582d5d3354f7a7682f112b846c6933fdae35c4",
+          "git_mode": "100644",
+          "sha256": "a614d809339e5a32aed5d9551fe64d6a96e2a8996aa3a9efd3563a1f14346757"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/rlp/RLPWriter.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/rlp/RLPWriter.sol",
+          "git_object": "23249761298609df381fcb9636c3c2ca17121ce9",
+          "git_mode": "100644",
+          "sha256": "b8cfaea3c14d42152fb63fd73262d1454ce8717bd4901a2fa07b947d7326ae5d"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol",
+          "git_object": "b5048d5c7bccbbc413139ecec1492077f885e12e",
+          "git_mode": "100644",
+          "sha256": "b05836576c12928e84ab7840ff9afe7a01b826dec1d90a9598652bcec6de7c8f"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/universal/ISemver.sol",
+      "path_kind": "file",
+      "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/universal/ISemver.sol",
+          "git_object": "22a5ddebdaf180987d07338e51c8f6b9adfa339b",
+          "git_mode": "100644",
+          "sha256": "f99418bb0e92ae42b2148222cde9332c19656a48b5077e6d226598b7b728f122"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
       "source_path": "packages/contracts-bedrock/src/universal/UsdcBridge.sol",
       "path_kind": "file",
       "commit": "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056",
@@ -283,7 +763,7 @@
           "path": "packages/contracts-bedrock/src/universal/UsdcBridge.sol",
           "git_object": "87457789c045548b1f60ecc2598610cdc677dffe",
           "git_mode": "100644",
-          "sha256": "312af1e5536b73ac0ffc987e479946334f7677ca7afcc56cd794a90d276c8130"
+          "sha256": "9687196e8a6577964800d58661f99e9982f895bc4cd857d8edfb5c60dbec4251"
         }
       ]
     },
@@ -313,7 +793,22 @@
           "path": "packages/contracts-bedrock/src/L1/L1UsdcBridge.sol",
           "git_object": "8fb4394d9b67e47420853290abcadb961d2c1986",
           "git_mode": "100644",
-          "sha256": "d6c8db1fd3736568df56f6303a2f46e1814887e095f2e159907258428988d4e7"
+          "sha256": "abf75db4e200f4c036d888a5286b74f23433c3341cb43d147f4edf44e36ec326"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/L1/ResourceMetering.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/L1/ResourceMetering.sol",
+          "git_object": "e66cb6b16e225c136656be8a09ba9becbddea902",
+          "git_mode": "100644",
+          "sha256": "b7201bf3cce0151bac15782bae16c8cd9bc9c74cfbc0109dc6302f8b87b90689"
         }
       ]
     },
@@ -350,6 +845,81 @@
     {
       "repository": "bob-collective/optimism",
       "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Arithmetic.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Arithmetic.sol",
+          "git_object": "dfd47274f7f96ec5ba52d9468734ec4491272550",
+          "git_mode": "100644",
+          "sha256": "7ccf46598798efd1ac048df7defb015fe574d887abf261247e599f0282dc1dca"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Burn.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Burn.sol",
+          "git_object": "8e92a1b9f8727f12797af460db5a1037bc7835c8",
+          "git_mode": "100644",
+          "sha256": "05c7fa8b91c857bc61f8e5394e2e0b03f8de30cb9c9895517d59a42f130dbea3"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Constants.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Constants.sol",
+          "git_object": "933250d1ecda5c8f0aa1244400ddff2c0c80e050",
+          "git_mode": "100644",
+          "sha256": "7603c9c86cf62e2228522f618f710eef019e900d1f81f6b8688413242ef9947d"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Encoding.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Encoding.sol",
+          "git_object": "f53d7c59d2887bab64e1772f917db95b799896f0",
+          "git_mode": "100644",
+          "sha256": "f377826950f6b7894b88d6ef19a501f0f6b17adbad9de9081759fe3d5f7a9d14"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Hashing.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Hashing.sol",
+          "git_object": "7546daede7c5d409d89306017288e66715d634a7",
+          "git_mode": "100644",
+          "sha256": "aa065082c174eea8e86dea646e32b535a86c1d860015c96dbc31d110f26db09b"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
       "source_path": "packages/contracts-bedrock/src/libraries/Pausable.sol",
       "path_kind": "file",
       "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
@@ -365,6 +935,96 @@
     {
       "repository": "bob-collective/optimism",
       "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Predeploys.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Predeploys.sol",
+          "git_object": "e0656648193354588f4a61cf1ae61d6f88e3c3b4",
+          "git_mode": "100644",
+          "sha256": "791400919cd83f39fe48da1e31134a7da43c2b712a63db9ccbb9aa356e9f5bcb"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/SafeCall.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/SafeCall.sol",
+          "git_object": "cfa3512ace53fd66e2fa447877b07953c194c1ae",
+          "git_mode": "100644",
+          "sha256": "80dd4091149267892cb691b9b2c159b0a590ed749df7907d6742e947bd7bd868"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Types.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Types.sol",
+          "git_object": "36582d5d3354f7a7682f112b846c6933fdae35c4",
+          "git_mode": "100644",
+          "sha256": "a614d809339e5a32aed5d9551fe64d6a96e2a8996aa3a9efd3563a1f14346757"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/rlp/RLPWriter.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/rlp/RLPWriter.sol",
+          "git_object": "23249761298609df381fcb9636c3c2ca17121ce9",
+          "git_mode": "100644",
+          "sha256": "b8cfaea3c14d42152fb63fd73262d1454ce8717bd4901a2fa07b947d7326ae5d"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol",
+          "git_object": "b5048d5c7bccbbc413139ecec1492077f885e12e",
+          "git_mode": "100644",
+          "sha256": "b05836576c12928e84ab7840ff9afe7a01b826dec1d90a9598652bcec6de7c8f"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
+      "source_path": "packages/contracts-bedrock/src/universal/ISemver.sol",
+      "path_kind": "file",
+      "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/universal/ISemver.sol",
+          "git_object": "22a5ddebdaf180987d07338e51c8f6b9adfa339b",
+          "git_mode": "100644",
+          "sha256": "f99418bb0e92ae42b2148222cde9332c19656a48b5077e6d226598b7b728f122"
+        }
+      ]
+    },
+    {
+      "repository": "bob-collective/optimism",
+      "repository_url": "https://github.com/bob-collective/optimism",
       "source_path": "packages/contracts-bedrock/src/universal/UsdcBridge.sol",
       "path_kind": "file",
       "commit": "a80a28610962d361cf1c8b67c3f513d0ffb1f792",
@@ -373,7 +1033,7 @@
           "path": "packages/contracts-bedrock/src/universal/UsdcBridge.sol",
           "git_object": "d83482e6efb1a27d304d3227696c49cddd91018a",
           "git_mode": "100644",
-          "sha256": "0326b0a4a65cae04528c27f042cbbc7add3f84f908b29701e425b677ed68aab7"
+          "sha256": "83a262514d3758f521758b15301271a5902677534b86fe301ea836369d5b9897"
         }
       ]
     },
@@ -388,7 +1048,7 @@
           "path": "packages/contracts-bedrock/src/L1/L1UsdcBridge.sol",
           "git_object": "c752be4ab718ed8e4c7b0c544ab15f2c8f8112c1",
           "git_mode": "100644",
-          "sha256": "c7ce7c49567e98e5cbdd9860e79401f816b22458948f4f08b94b108e67dd1281"
+          "sha256": "39b18aab40e08a7263398fff41e469aabc6169f66f767193c950137d392e97e9"
         }
       ]
     },
@@ -403,7 +1063,7 @@
           "path": "packages/contracts-bedrock/src/L1/L1UsdcBridge.sol",
           "git_object": "3a414f5d33751635c74ea11c618fb693e9b72200",
           "git_mode": "100644",
-          "sha256": "1ee5a8142041ee5816018e14cb5a84868da8bf1c7746bcc542919fd63b84ce00"
+          "sha256": "a16782fbfed14d914403638a99aeefc92f614bcec8d078d653d20d2c3869a756"
         }
       ]
     },
@@ -433,7 +1093,7 @@
           "path": "packages/contracts-bedrock/src/universal/UsdcBridge.sol",
           "git_object": "87457789c045548b1f60ecc2598610cdc677dffe",
           "git_mode": "100644",
-          "sha256": "312af1e5536b73ac0ffc987e479946334f7677ca7afcc56cd794a90d276c8130"
+          "sha256": "9687196e8a6577964800d58661f99e9982f895bc4cd857d8edfb5c60dbec4251"
         }
       ]
     },
@@ -502,13 +1162,13 @@
           "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol",
           "git_object": "6250e755a74d2ca043137402fc4c0c35791dcd8d",
           "git_mode": "100644",
-          "sha256": "1a7cc7a9ae3be2824b8cb344b86879cadce7b9c76a211dc396298fd3289f02eb"
+          "sha256": "50e0cbb1fb9c31ffec7d1920fd86ea67b9c6e1d08df329c1259f566004a8b373"
         },
         {
           "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV1.2.0.sol",
           "git_object": "fb2397d8bcda844c00004d4b7ec6ec0a60406eb9",
           "git_mode": "100644",
-          "sha256": "fac69426618a1a8a9c6ba93aa80c94287cfa5d1afff89581563727731e7c19e7"
+          "sha256": "db44981152e11beec47a3f1bd53120b33f8cb9bb05e130db561771f716c03f3e"
         }
       ]
     },
@@ -547,13 +1207,13 @@
           "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol",
           "git_object": "6250e755a74d2ca043137402fc4c0c35791dcd8d",
           "git_mode": "100644",
-          "sha256": "1a7cc7a9ae3be2824b8cb344b86879cadce7b9c76a211dc396298fd3289f02eb"
+          "sha256": "50e0cbb1fb9c31ffec7d1920fd86ea67b9c6e1d08df329c1259f566004a8b373"
         },
         {
           "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV1.2.0.sol",
           "git_object": "fb2397d8bcda844c00004d4b7ec6ec0a60406eb9",
           "git_mode": "100644",
-          "sha256": "fac69426618a1a8a9c6ba93aa80c94287cfa5d1afff89581563727731e7c19e7"
+          "sha256": "db44981152e11beec47a3f1bd53120b33f8cb9bb05e130db561771f716c03f3e"
         }
       ]
     },
@@ -592,13 +1252,43 @@
           "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol",
           "git_object": "ed3634c54a44ed55af933ad67c283dc744344737",
           "git_mode": "100644",
-          "sha256": "0bc5fe4d0281f2ffd0b3784bc74df0ab333987925d8d9225386e8b9e8f5dd43a"
+          "sha256": "e9151f5c7527a7285a943b7b0a7e1bc0de07343e97fe46db7dc4acb4cf542977"
         },
         {
           "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV1.2.0.sol",
           "git_object": "e7971ff7e46f48963deb44e26bff7bffce3dc50d",
           "git_mode": "100644",
-          "sha256": "e8f8010586bf2c2c12299cf55d851e8257b5f0bcc204fa4ca5f2da8c60a695e7"
+          "sha256": "18bb14783e92dde86aa6cd2d399503783ca43f5ccb837f64b97090c1f19dadb9"
+        }
+      ]
+    },
+    {
+      "repository": "boundless-xyz/kailua",
+      "repository_url": "https://github.com/boundless-xyz/kailua",
+      "source_path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol",
+      "path_kind": "file",
+      "commit": "6e2ce8f35bb51d4f75eddf3dab0de225d5d8a224",
+      "files": [
+        {
+          "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol",
+          "git_object": "ed3634c54a44ed55af933ad67c283dc744344737",
+          "git_mode": "100644",
+          "sha256": "e9151f5c7527a7285a943b7b0a7e1bc0de07343e97fe46db7dc4acb4cf542977"
+        }
+      ]
+    },
+    {
+      "repository": "boundless-xyz/kailua",
+      "repository_url": "https://github.com/boundless-xyz/kailua",
+      "source_path": "crates/contracts/foundry/src/vendor/FlatR0ImportV1.2.0.sol",
+      "path_kind": "file",
+      "commit": "6e2ce8f35bb51d4f75eddf3dab0de225d5d8a224",
+      "files": [
+        {
+          "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV1.2.0.sol",
+          "git_object": "e7971ff7e46f48963deb44e26bff7bffce3dc50d",
+          "git_mode": "100644",
+          "sha256": "18bb14783e92dde86aa6cd2d399503783ca43f5ccb837f64b97090c1f19dadb9"
         }
       ]
     },
@@ -665,6 +1355,36 @@
     {
       "repository": "boundless-xyz/kailua",
       "repository_url": "https://github.com/boundless-xyz/kailua",
+      "source_path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol",
+      "path_kind": "file",
+      "commit": "7eb9869641f9eb957d692cc99bec8755d65fe5cc",
+      "files": [
+        {
+          "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol",
+          "git_object": "eb3ca004da69c87b96d62d9b230c2e86ab50133e",
+          "git_mode": "100644",
+          "sha256": "f0ced3b3f0e306a1fcb6630b4669e4169709b245b8a04893cf8304e1aeec4013"
+        }
+      ]
+    },
+    {
+      "repository": "boundless-xyz/kailua",
+      "repository_url": "https://github.com/boundless-xyz/kailua",
+      "source_path": "crates/contracts/foundry/src/vendor/FlatR0ImportV2.0.2.sol",
+      "path_kind": "file",
+      "commit": "7eb9869641f9eb957d692cc99bec8755d65fe5cc",
+      "files": [
+        {
+          "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV2.0.2.sol",
+          "git_object": "1ab5c1b588341da35ee9fbe2f4bf5c68ee0ce216",
+          "git_mode": "100644",
+          "sha256": "2f692d7538d7fcb2cecfdfc90c3651044609089dd70ad0da67b2226e1282f06e"
+        }
+      ]
+    },
+    {
+      "repository": "boundless-xyz/kailua",
+      "repository_url": "https://github.com/boundless-xyz/kailua",
       "source_path": "crates/contracts/foundry/src/KailuaVerifier.sol",
       "path_kind": "file",
       "commit": "895939cd1acaca3e902a2e6d22d95d3416e2b474",
@@ -673,7 +1393,7 @@
           "path": "crates/contracts/foundry/src/KailuaVerifier.sol",
           "git_object": "24cce6d9acda477a6acd993c4042acf644846800",
           "git_mode": "100644",
-          "sha256": "067824b4c839135da564c2b4413610a573a096daa2f606040c28348dd0301440"
+          "sha256": "e45e067c5a3b1ddcc92c972f72bbf9eaf809fe792a20537a46c99727a94681d4"
         }
       ]
     },
@@ -748,7 +1468,7 @@
           "path": "crates/contracts/foundry/src/KailuaTreasury.sol",
           "git_object": "b48c39fe0dc2a90ac739c7a2f222051d51cee376",
           "git_mode": "100644",
-          "sha256": "d1efeeb60be9856b3c9584ec68e983c81f75fc2b4362c1f813715142829da950"
+          "sha256": "fee688a9ebda0559f359fe6666a569cc0346537f21ed9c2936b1a905907f5af4"
         }
       ]
     },
@@ -839,6 +1559,21 @@
           "git_object": "9825e955268da46fe93e5de5480f87f87bf7fa72",
           "git_mode": "100644",
           "sha256": "2d1121adbf3c3ff76fef481b29f6bf45c9505d3c0c9ab3a68a7c7d1671eecb48"
+        }
+      ]
+    },
+    {
+      "repository": "transmissions11/solmate",
+      "repository_url": "https://github.com/transmissions11/solmate",
+      "source_path": "src/utils/FixedPointMathLib.sol",
+      "path_kind": "file",
+      "commit": "8f9b23f8838670afda0fd8983f2c41e8037ae6bc",
+      "files": [
+        {
+          "path": "src/utils/FixedPointMathLib.sol",
+          "git_object": "b09d81bb2baa1704d55ece6a1ed5747f5856462b",
+          "git_mode": "100644",
+          "sha256": "8b6cf88aa74633b1da9910fd0063138dc2aa5ac64e232361ccb300610865f890"
         }
       ]
     }
@@ -1237,5 +1972,883 @@
       "reason": "path kind zk is not fetched"
     }
   ],
-  "unavailable": []
+  "unavailable": [],
+  "imports": {
+    "bob-collective/fusion-lock": {
+      "afe34d57ff6ad61cd9593755b36c5250e53159f5": {
+        "src/FusionLock.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: lib/openzeppelin-contracts/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/Pausable.sol",
+            "skipped": "not in the repository: lib/openzeppelin-contracts/contracts/utils/Pausable.sol"
+          }
+        ]
+      },
+      "e4f25ee6302839deb30d5a96721a64610d36598c": {
+        "lib/openzeppelin-contracts/contracts/access/Ownable.sol": [
+          {
+            "import": "../utils/Context.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/Context.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": [],
+        "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol": [],
+        "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol": [
+          {
+            "import": "../IERC20.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "../extensions/IERC20Permit.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol"
+          },
+          {
+            "import": "../../../utils/Address.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts/contracts/utils/Address.sol": [],
+        "lib/openzeppelin-contracts/contracts/utils/Context.sol": [],
+        "lib/openzeppelin-contracts/contracts/utils/Pausable.sol": [
+          {
+            "import": "../utils/Context.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/Context.sol"
+          }
+        ],
+        "src/FusionLock.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "path": "lib/openzeppelin-contracts/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/Pausable.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/Pausable.sol"
+          }
+        ]
+      },
+      "f65b5c58d495a80cafceab6bfa046b0d10fd90e1": {
+        "lib/openzeppelin-contracts/contracts/access/Ownable.sol": [
+          {
+            "import": "../utils/Context.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/Context.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": [],
+        "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol": [],
+        "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol": [
+          {
+            "import": "../IERC20.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "../extensions/IERC20Permit.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/extensions/IERC20Permit.sol"
+          },
+          {
+            "import": "../../../utils/Address.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          }
+        ],
+        "lib/openzeppelin-contracts/contracts/utils/Address.sol": [],
+        "lib/openzeppelin-contracts/contracts/utils/Context.sol": [],
+        "lib/openzeppelin-contracts/contracts/utils/Pausable.sol": [
+          {
+            "import": "../utils/Context.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/Context.sol"
+          }
+        ],
+        "src/FusionLock.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "path": "lib/openzeppelin-contracts/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "path": "lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/Pausable.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/Pausable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/Address.sol",
+            "path": "lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          }
+        ]
+      }
+    },
+    "bob-collective/optimism": {
+      "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056": {
+        "packages/contracts-bedrock/lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol": [
+          {
+            "import": "../../utils/AddressUpgradeable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts-upgradeable/contracts/utils/AddressUpgradeable.sol"
+          }
+        ],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts-upgradeable/contracts/utils/AddressUpgradeable.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/access/Ownable.sol": [
+          {
+            "import": "../utils/Context.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Context.sol"
+          }
+        ],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol": [
+          {
+            "import": "../../utils/Address.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          }
+        ],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/draft-IERC20Permit.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol": [
+          {
+            "import": "../IERC20.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "../extensions/draft-IERC20Permit.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/draft-IERC20Permit.sol"
+          },
+          {
+            "import": "../../../utils/Address.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          }
+        ],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Context.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/introspection/ERC165Checker.sol": [
+          {
+            "import": "./IERC165.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol"
+          }
+        ],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/Math.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol": [],
+        "packages/contracts-bedrock/lib/solmate/src/utils/FixedPointMathLib.sol": [],
+        "packages/contracts-bedrock/src/L1/IPartialUsdc.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/L1/L1UsdcBridge.sol": [
+          {
+            "import": "src/libraries/Predeploys.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Predeploys.sol"
+          },
+          {
+            "import": "src/universal/UsdcBridge.sol",
+            "path": "packages/contracts-bedrock/src/universal/UsdcBridge.sol"
+          },
+          {
+            "import": "src/universal/ISemver.sol",
+            "path": "packages/contracts-bedrock/src/universal/ISemver.sol"
+          },
+          {
+            "import": "src/universal/CrossDomainMessenger.sol",
+            "path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol"
+          },
+          {
+            "import": "src/L1/IPartialUsdc.sol",
+            "path": "packages/contracts-bedrock/src/L1/IPartialUsdc.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/L1/ResourceMetering.sol": [
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "src/libraries/Burn.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Burn.sol"
+          },
+          {
+            "import": "src/libraries/Arithmetic.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Arithmetic.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/L2/L2UsdcBridge.sol": [
+          {
+            "import": "src/libraries/Predeploys.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Predeploys.sol"
+          },
+          {
+            "import": "src/universal/UsdcBridge.sol",
+            "path": "packages/contracts-bedrock/src/universal/UsdcBridge.sol"
+          },
+          {
+            "import": "src/universal/ISemver.sol",
+            "path": "packages/contracts-bedrock/src/universal/ISemver.sol"
+          },
+          {
+            "import": "src/universal/CrossDomainMessenger.sol",
+            "path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol"
+          },
+          {
+            "import": "src/libraries/Constants.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Constants.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/L2/UsdcManager.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Arithmetic.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/math/SignedMath.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol"
+          },
+          {
+            "import": "@rari-capital/solmate/src/utils/FixedPointMathLib.sol",
+            "path": "packages/contracts-bedrock/lib/solmate/src/utils/FixedPointMathLib.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Burn.sol": [],
+        "packages/contracts-bedrock/src/libraries/Constants.sol": [
+          {
+            "import": "src/L1/ResourceMetering.sol",
+            "path": "packages/contracts-bedrock/src/L1/ResourceMetering.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Encoding.sol": [
+          {
+            "import": "src/libraries/Types.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Types.sol"
+          },
+          {
+            "import": "src/libraries/Hashing.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Hashing.sol"
+          },
+          {
+            "import": "src/libraries/rlp/RLPWriter.sol",
+            "path": "packages/contracts-bedrock/src/libraries/rlp/RLPWriter.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Hashing.sol": [
+          {
+            "import": "src/libraries/Types.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Types.sol"
+          },
+          {
+            "import": "src/libraries/Encoding.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Encoding.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Pausable.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Context.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Context.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Predeploys.sol": [],
+        "packages/contracts-bedrock/src/libraries/SafeCall.sol": [],
+        "packages/contracts-bedrock/src/libraries/Types.sol": [],
+        "packages/contracts-bedrock/src/libraries/rlp/RLPWriter.sol": [],
+        "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "src/libraries/SafeCall.sol",
+            "path": "packages/contracts-bedrock/src/libraries/SafeCall.sol"
+          },
+          {
+            "import": "src/libraries/Hashing.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Hashing.sol"
+          },
+          {
+            "import": "src/libraries/Encoding.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Encoding.sol"
+          },
+          {
+            "import": "src/libraries/Constants.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Constants.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/universal/ISemver.sol": [],
+        "packages/contracts-bedrock/src/universal/UsdcBridge.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/introspection/ERC165Checker.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/Address.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "src/libraries/SafeCall.sol",
+            "path": "packages/contracts-bedrock/src/libraries/SafeCall.sol"
+          },
+          {
+            "import": "src/universal/CrossDomainMessenger.sol",
+            "path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "src/libraries/Pausable.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Pausable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "src/L1/IPartialUsdc.sol",
+            "path": "packages/contracts-bedrock/src/L1/IPartialUsdc.sol"
+          }
+        ]
+      },
+      "a80a28610962d361cf1c8b67c3f513d0ffb1f792": {
+        "packages/contracts-bedrock/lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol": [
+          {
+            "import": "../../utils/AddressUpgradeable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts-upgradeable/contracts/utils/AddressUpgradeable.sol"
+          }
+        ],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts-upgradeable/contracts/utils/AddressUpgradeable.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/access/Ownable.sol": [
+          {
+            "import": "../utils/Context.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Context.sol"
+          }
+        ],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol": [
+          {
+            "import": "../../utils/Address.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          }
+        ],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/draft-IERC20Permit.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol": [
+          {
+            "import": "../IERC20.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "../extensions/draft-IERC20Permit.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/extensions/draft-IERC20Permit.sol"
+          },
+          {
+            "import": "../../../utils/Address.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          }
+        ],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Context.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/introspection/ERC165Checker.sol": [
+          {
+            "import": "./IERC165.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol"
+          }
+        ],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/introspection/IERC165.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/Math.sol": [],
+        "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol": [],
+        "packages/contracts-bedrock/lib/solmate/src/utils/FixedPointMathLib.sol": [],
+        "packages/contracts-bedrock/src/L1/IPartialUsdc.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/L1/L1UsdcBridge.sol": [
+          {
+            "import": "src/libraries/Predeploys.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Predeploys.sol"
+          },
+          {
+            "import": "src/universal/UsdcBridge.sol",
+            "path": "packages/contracts-bedrock/src/universal/UsdcBridge.sol"
+          },
+          {
+            "import": "src/universal/ISemver.sol",
+            "path": "packages/contracts-bedrock/src/universal/ISemver.sol"
+          },
+          {
+            "import": "src/universal/CrossDomainMessenger.sol",
+            "path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol"
+          },
+          {
+            "import": "src/L1/IPartialUsdc.sol",
+            "path": "packages/contracts-bedrock/src/L1/IPartialUsdc.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/L1/ResourceMetering.sol": [
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "src/libraries/Burn.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Burn.sol"
+          },
+          {
+            "import": "src/libraries/Arithmetic.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Arithmetic.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/L2/L2UsdcBridge.sol": [
+          {
+            "import": "src/libraries/Predeploys.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Predeploys.sol"
+          },
+          {
+            "import": "src/universal/UsdcBridge.sol",
+            "path": "packages/contracts-bedrock/src/universal/UsdcBridge.sol"
+          },
+          {
+            "import": "src/universal/ISemver.sol",
+            "path": "packages/contracts-bedrock/src/universal/ISemver.sol"
+          },
+          {
+            "import": "src/universal/CrossDomainMessenger.sol",
+            "path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol"
+          },
+          {
+            "import": "src/libraries/Constants.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Constants.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/L2/UsdcManager.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/access/Ownable.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Arithmetic.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/math/SignedMath.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol"
+          },
+          {
+            "import": "@rari-capital/solmate/src/utils/FixedPointMathLib.sol",
+            "path": "packages/contracts-bedrock/lib/solmate/src/utils/FixedPointMathLib.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Burn.sol": [],
+        "packages/contracts-bedrock/src/libraries/Constants.sol": [
+          {
+            "import": "src/L1/ResourceMetering.sol",
+            "path": "packages/contracts-bedrock/src/L1/ResourceMetering.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Encoding.sol": [
+          {
+            "import": "src/libraries/Types.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Types.sol"
+          },
+          {
+            "import": "src/libraries/Hashing.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Hashing.sol"
+          },
+          {
+            "import": "src/libraries/rlp/RLPWriter.sol",
+            "path": "packages/contracts-bedrock/src/libraries/rlp/RLPWriter.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Hashing.sol": [
+          {
+            "import": "src/libraries/Types.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Types.sol"
+          },
+          {
+            "import": "src/libraries/Encoding.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Encoding.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Pausable.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Context.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Context.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/libraries/Predeploys.sol": [],
+        "packages/contracts-bedrock/src/libraries/SafeCall.sol": [],
+        "packages/contracts-bedrock/src/libraries/Types.sol": [],
+        "packages/contracts-bedrock/src/libraries/rlp/RLPWriter.sol": [],
+        "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts-upgradeable/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "src/libraries/SafeCall.sol",
+            "path": "packages/contracts-bedrock/src/libraries/SafeCall.sol"
+          },
+          {
+            "import": "src/libraries/Hashing.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Hashing.sol"
+          },
+          {
+            "import": "src/libraries/Encoding.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Encoding.sol"
+          },
+          {
+            "import": "src/libraries/Constants.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Constants.sol"
+          }
+        ],
+        "packages/contracts-bedrock/src/universal/ISemver.sol": [],
+        "packages/contracts-bedrock/src/universal/UsdcBridge.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/introspection/ERC165Checker.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/Address.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "src/libraries/SafeCall.sol",
+            "path": "packages/contracts-bedrock/src/libraries/SafeCall.sol"
+          },
+          {
+            "import": "src/universal/CrossDomainMessenger.sol",
+            "path": "packages/contracts-bedrock/src/universal/CrossDomainMessenger.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "src/libraries/Pausable.sol",
+            "path": "packages/contracts-bedrock/src/libraries/Pausable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "path": "packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "src/L1/IPartialUsdc.sol",
+            "path": "packages/contracts-bedrock/src/L1/IPartialUsdc.sol"
+          }
+        ]
+      }
+    },
+    "boundless-xyz/kailua": {
+      "6e2ce8f35bb51d4f75eddf3dab0de225d5d8a224": {
+        "crates/contracts/foundry/src/KailuaGame.sol": [
+          {
+            "import": "./vendor/FlatOPImportV1.4.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol"
+          },
+          {
+            "import": "./vendor/FlatR0ImportV1.2.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV1.2.0.sol"
+          },
+          {
+            "import": "./KailuaLib.sol",
+            "path": "crates/contracts/foundry/src/KailuaLib.sol"
+          },
+          {
+            "import": "./KailuaTournament.sol",
+            "path": "crates/contracts/foundry/src/KailuaTournament.sol"
+          },
+          {
+            "import": "./KailuaTreasury.sol",
+            "path": "crates/contracts/foundry/src/KailuaTreasury.sol"
+          }
+        ],
+        "crates/contracts/foundry/src/KailuaLib.sol": [
+          {
+            "import": "./vendor/FlatOPImportV1.4.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol"
+          },
+          {
+            "import": "./vendor/FlatR0ImportV1.2.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV1.2.0.sol"
+          }
+        ],
+        "crates/contracts/foundry/src/KailuaTournament.sol": [
+          {
+            "import": "./vendor/FlatOPImportV1.4.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol"
+          },
+          {
+            "import": "./vendor/FlatR0ImportV1.2.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV1.2.0.sol"
+          },
+          {
+            "import": "./KailuaLib.sol",
+            "path": "crates/contracts/foundry/src/KailuaLib.sol"
+          }
+        ],
+        "crates/contracts/foundry/src/KailuaTreasury.sol": [
+          {
+            "import": "./vendor/FlatOPImportV1.4.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol"
+          },
+          {
+            "import": "./vendor/FlatR0ImportV1.2.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV1.2.0.sol"
+          },
+          {
+            "import": "./KailuaLib.sol",
+            "path": "crates/contracts/foundry/src/KailuaLib.sol"
+          },
+          {
+            "import": "./KailuaTournament.sol",
+            "path": "crates/contracts/foundry/src/KailuaTournament.sol"
+          }
+        ],
+        "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol": [],
+        "crates/contracts/foundry/src/vendor/FlatR0ImportV1.2.0.sol": []
+      },
+      "7eb9869641f9eb957d692cc99bec8755d65fe5cc": {
+        "crates/contracts/foundry/src/KailuaGame.sol": [
+          {
+            "import": "./vendor/FlatOPImportV1.4.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol"
+          },
+          {
+            "import": "./vendor/FlatR0ImportV2.0.2.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV2.0.2.sol"
+          },
+          {
+            "import": "./KailuaLib.sol",
+            "path": "crates/contracts/foundry/src/KailuaLib.sol"
+          },
+          {
+            "import": "./KailuaTournament.sol",
+            "path": "crates/contracts/foundry/src/KailuaTournament.sol"
+          },
+          {
+            "import": "./KailuaTreasury.sol",
+            "path": "crates/contracts/foundry/src/KailuaTreasury.sol"
+          }
+        ],
+        "crates/contracts/foundry/src/KailuaLib.sol": [
+          {
+            "import": "./vendor/FlatOPImportV1.4.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol"
+          },
+          {
+            "import": "./vendor/FlatR0ImportV2.0.2.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV2.0.2.sol"
+          }
+        ],
+        "crates/contracts/foundry/src/KailuaTournament.sol": [
+          {
+            "import": "./KailuaLib.sol",
+            "path": "crates/contracts/foundry/src/KailuaLib.sol"
+          },
+          {
+            "import": "./vendor/FlatOPImportV1.4.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol"
+          },
+          {
+            "import": "./vendor/FlatOPImportV1.4.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol"
+          },
+          {
+            "import": "./vendor/FlatR0ImportV2.0.2.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV2.0.2.sol"
+          }
+        ],
+        "crates/contracts/foundry/src/KailuaTreasury.sol": [
+          {
+            "import": "./vendor/FlatOPImportV1.4.0.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol"
+          },
+          {
+            "import": "./vendor/FlatR0ImportV2.0.2.sol",
+            "path": "crates/contracts/foundry/src/vendor/FlatR0ImportV2.0.2.sol"
+          },
+          {
+            "import": "./KailuaLib.sol",
+            "path": "crates/contracts/foundry/src/KailuaLib.sol"
+          },
+          {
+            "import": "./KailuaTournament.sol",
+            "path": "crates/contracts/foundry/src/KailuaTournament.sol"
+          }
+        ],
+        "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol": [],
+        "crates/contracts/foundry/src/vendor/FlatR0ImportV2.0.2.sol": []
+      }
+    }
+  },
+  "trees": {
+    "bob-collective/fusion-lock": {
+      "afe34d57ff6ad61cd9593755b36c5250e53159f5": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {}
+      },
+      "e4f25ee6302839deb30d5a96721a64610d36598c": {
+        "mounts": {
+          "lib/openzeppelin-contracts": {
+            "repository": "OpenZeppelin/openzeppelin-contracts",
+            "commit": "dbb6104ce834628e473d2173bbc9d47f81a9eec3"
+          }
+        },
+        "vendored": [],
+        "packages": {}
+      },
+      "f65b5c58d495a80cafceab6bfa046b0d10fd90e1": {
+        "mounts": {
+          "lib/openzeppelin-contracts": {
+            "repository": "OpenZeppelin/openzeppelin-contracts",
+            "commit": "dbb6104ce834628e473d2173bbc9d47f81a9eec3"
+          }
+        },
+        "vendored": [],
+        "packages": {}
+      }
+    },
+    "bob-collective/optimism": {
+      "4c27e88204aaa8dc531b3ff1fdd5b4e8ec85d056": {
+        "mounts": {
+          "packages/contracts-bedrock/lib/openzeppelin-contracts": {
+            "repository": "OpenZeppelin/openzeppelin-contracts",
+            "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d"
+          },
+          "packages/contracts-bedrock/lib/openzeppelin-contracts-upgradeable": {
+            "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+            "commit": "0a2cb9a445c365870ed7a8ab461b12acf3e27d63"
+          },
+          "packages/contracts-bedrock/lib/solmate": {
+            "repository": "transmissions11/solmate",
+            "commit": "8f9b23f8838670afda0fd8983f2c41e8037ae6bc"
+          }
+        },
+        "vendored": [],
+        "packages": {
+          "": "optimism",
+          "endpoint-monitor": "@eth-optimism/endpoint-monitor",
+          "indexer/api-ts": "@eth-optimism/indexer-api",
+          "packages/chain-mon": "@eth-optimism/chain-mon",
+          "packages/common-ts": "@eth-optimism/common-ts",
+          "packages/contracts-bedrock": "@eth-optimism/contracts-bedrock",
+          "packages/contracts-ts": "@eth-optimism/contracts-ts",
+          "packages/core-utils": "@eth-optimism/core-utils",
+          "packages/fee-estimation": "@eth-optimism/fee-estimation",
+          "packages/sdk": "@eth-optimism/sdk",
+          "packages/web3js-plugin": "@eth-optimism/web3.js-plugin",
+          "ufm-test-services/metamask": "@eth-optimism/ufm-test-service-metamask"
+        }
+      },
+      "a80a28610962d361cf1c8b67c3f513d0ffb1f792": {
+        "mounts": {
+          "packages/contracts-bedrock/lib/openzeppelin-contracts": {
+            "repository": "OpenZeppelin/openzeppelin-contracts",
+            "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d"
+          },
+          "packages/contracts-bedrock/lib/openzeppelin-contracts-upgradeable": {
+            "repository": "OpenZeppelin/openzeppelin-contracts-upgradeable",
+            "commit": "0a2cb9a445c365870ed7a8ab461b12acf3e27d63"
+          },
+          "packages/contracts-bedrock/lib/solmate": {
+            "repository": "transmissions11/solmate",
+            "commit": "8f9b23f8838670afda0fd8983f2c41e8037ae6bc"
+          }
+        },
+        "vendored": [],
+        "packages": {
+          "": "optimism",
+          "endpoint-monitor": "@eth-optimism/endpoint-monitor",
+          "indexer/api-ts": "@eth-optimism/indexer-api",
+          "packages/chain-mon": "@eth-optimism/chain-mon",
+          "packages/common-ts": "@eth-optimism/common-ts",
+          "packages/contracts-bedrock": "@eth-optimism/contracts-bedrock",
+          "packages/contracts-ts": "@eth-optimism/contracts-ts",
+          "packages/core-utils": "@eth-optimism/core-utils",
+          "packages/fee-estimation": "@eth-optimism/fee-estimation",
+          "packages/sdk": "@eth-optimism/sdk",
+          "packages/web3js-plugin": "@eth-optimism/web3.js-plugin",
+          "ufm-test-services/metamask": "@eth-optimism/ufm-test-service-metamask"
+        }
+      }
+    },
+    "boundless-xyz/kailua": {
+      "6e2ce8f35bb51d4f75eddf3dab0de225d5d8a224": {
+        "mounts": {},
+        "vendored": [
+          "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol",
+          "crates/contracts/foundry/src/vendor/FlatR0ImportV1.2.0.sol"
+        ],
+        "packages": {
+          "crates/contracts/foundry/lib/forge-std": "forge-std"
+        }
+      },
+      "7eb9869641f9eb957d692cc99bec8755d65fe5cc": {
+        "mounts": {},
+        "vendored": [
+          "crates/contracts/foundry/src/vendor/FlatOPImportV1.4.0.sol",
+          "crates/contracts/foundry/src/vendor/FlatR0ImportV2.0.2.sol"
+        ],
+        "packages": {
+          "crates/contracts/foundry/lib/forge-std": "forge-std"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "OpenZeppelin/openzeppelin-contracts": {
+      "url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "commits": {
+        "dbb6104ce834628e473d2173bbc9d47f81a9eec3": 1709225062,
+        "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d": 1660157337
+      }
+    },
+    "OpenZeppelin/openzeppelin-contracts-upgradeable": {
+      "url": "https://github.com/OpenZeppelin/openzeppelin-contracts-upgradeable",
+      "commits": {
+        "0a2cb9a445c365870ed7a8ab461b12acf3e27d63": 1660157500
+      }
+    },
+    "transmissions11/solmate": {
+      "url": "https://github.com/transmissions11/solmate",
+      "commits": {
+        "8f9b23f8838670afda0fd8983f2c41e8037ae6bc": 1654149387
+      }
+    }
+  }
 }

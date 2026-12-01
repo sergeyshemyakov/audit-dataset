@@ -89,7 +89,12 @@ contract BridgedERC721 is EssentialContract, ERC721Upgradeable {
         return string(abi.encodePacked(LibBridgedToken.buildURI(srcToken, srcChainId), Strings.toString(_tokenId)));
     }
 
-    function _beforeTokenTransfer(address, /*_from*/ address _to, uint256, /*_firstTokenId*/ uint256 /*_batchSize*/ )
+    function _beforeTokenTransfer(
+        address, /*_from*/
+        address _to,
+        uint256, /*_firstTokenId*/
+        uint256 /*_batchSize*/
+    )
         internal
         virtual
         override

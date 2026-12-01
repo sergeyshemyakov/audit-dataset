@@ -17,7 +17,6 @@ import {L2ContractHelper} from "../common/libraries/L2ContractHelper.sol";
 import {Ownable2StepUpgradeable} from "@openzeppelin/contracts-upgradeable-v4/access/Ownable2StepUpgradeable.sol";
 
 import {IBridgehub} from "../bridgehub/IBridgehub.sol";
-
 import {IAdmin} from "../state-transition/chain-interfaces/IAdmin.sol";
 import {IGetters} from "../state-transition/chain-interfaces/IGetters.sol";
 import {IZKChain} from "../state-transition/chain-interfaces/IZKChain.sol";
@@ -128,7 +127,11 @@ contract PermanentRestriction is Restriction, IPermanentRestriction, Ownable2Ste
     function validateCall(
         Call calldata _call,
         address // _invoker
-    ) external view override {
+    )
+        external
+        view
+        override
+    {
         _validateAsChainAdmin(_call);
         _validateMigrationToL2(_call);
         _validateRemoveRestriction(_call);

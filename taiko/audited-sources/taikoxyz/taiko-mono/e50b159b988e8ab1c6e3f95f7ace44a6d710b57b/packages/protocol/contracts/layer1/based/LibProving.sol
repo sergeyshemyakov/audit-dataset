@@ -346,9 +346,8 @@ library LibProving {
 
             if (_batchProof.tier == 0) {
                 // In the case of per-transition proof, we verify the proof.
-                IVerifier(_resolver.resolve(local.tier.verifierName, false)).verifyProof(
-                    LibData.verifierContextV2toV1(ctx_), ctx_.tran, local.proof
-                );
+                IVerifier(_resolver.resolve(local.tier.verifierName, false))
+                    .verifyProof(LibData.verifierContextV2toV1(ctx_), ctx_.tran, local.proof);
             }
         }
 
@@ -632,7 +631,7 @@ library LibProving {
 
     /// @dev Returns if the liveness bond shall be returned.
     function _returnLivenessBond(Local memory _local, bytes memory _proofData) private pure returns (bool) {
-        return _local.inProvingWindow && _local.tid == 1
-            || _local.isTopTier && _proofData.length == 32 && bytes32(_proofData) == LibStrings.H_RETURN_LIVENESS_BOND;
+        return _local.inProvingWindow && _local.tid == 1 || _local.isTopTier && _proofData.length == 32
+            && bytes32(_proofData) == LibStrings.H_RETURN_LIVENESS_BOND;
     }
 }

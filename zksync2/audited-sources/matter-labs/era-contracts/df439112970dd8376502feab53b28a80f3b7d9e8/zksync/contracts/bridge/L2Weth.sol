@@ -2,8 +2,9 @@
 
 pragma solidity 0.8.20;
 
-import {ERC20PermitUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/draft-ERC20PermitUpgradeable.sol";
 
 import {IL2StandardToken} from "./interfaces/IL2StandardToken.sol";
 import {IL2Weth} from "./interfaces/IL2Weth.sol";
@@ -68,7 +69,11 @@ contract L2Weth is ERC20PermitUpgradeable, IL2Weth, IL2StandardToken {
     function bridgeMint(
         address, // _account
         uint256 // _amount
-    ) external view override {
+    )
+        external
+        view
+        override
+    {
         revert("bridgeMint is not implemented! Use deposit/depositTo methods instead.");
     }
 

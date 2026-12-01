@@ -5,11 +5,11 @@ pragma solidity ^0.8.23;
 /* solhint-disable no-inline-assembly */
 
 import "../core/BasePaymaster.sol";
-
 import "../core/Helpers.sol";
 import "../core/UserOperationLib.sol";
 import "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
+
 /**
  * A sample paymaster that uses external service to decide whether to pay for the UserOp.
  * The paymaster trusts an external signer to sign the transaction.
@@ -19,7 +19,6 @@ import "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol";
  * - the paymaster checks a signature to agree to PAY for GAS.
  * - the account checks a signature to prove identity and account ownership.
  */
-
 contract VerifyingPaymaster is BasePaymaster {
     using UserOperationLib for PackedUserOperation;
 
@@ -74,7 +73,8 @@ contract VerifyingPaymaster is BasePaymaster {
      */
     function _validatePaymasterUserOp(
         PackedUserOperation calldata userOp,
-        bytes32, /*userOpHash*/
+        bytes32,
+        /*userOpHash*/
         uint256 requiredPreFund
     ) internal view override returns (bytes memory context, uint256 validationData) {
         (requiredPreFund);

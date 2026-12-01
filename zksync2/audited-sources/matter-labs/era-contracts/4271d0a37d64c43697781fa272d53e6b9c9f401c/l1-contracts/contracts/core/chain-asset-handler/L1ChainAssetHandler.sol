@@ -4,7 +4,6 @@ pragma solidity 0.8.28;
 
 import {IAssetRouterBase} from "../../bridge/asset-router/IAssetRouterBase.sol";
 import {IL1AssetRouter} from "../../bridge/asset-router/IL1AssetRouter.sol";
-
 import {IAssetTrackerBase} from "../../bridge/asset-tracker/IAssetTrackerBase.sol";
 import {IL1AssetHandler} from "../../bridge/interfaces/IL1AssetHandler.sol";
 import {IL1NativeTokenVault} from "../../bridge/ntv/IL1NativeTokenVault.sol";
@@ -14,15 +13,12 @@ import {
     MIGRATION_NUMBER_L1_TO_SETTLEMENT_LAYER,
     MIGRATION_NUMBER_SETTLEMENT_LAYER_TO_L1
 } from "../../common/Config.sol";
-
 import {CTMNotRegistered} from "../../common/L1ContractErrors.sol";
 import {TxStatus} from "../../common/Messaging.sol";
 import {DataEncoding} from "../../common/libraries/DataEncoding.sol";
-
 import {IChainTypeManager} from "../../state-transition/IChainTypeManager.sol";
 import {IZKChain} from "../../state-transition/chain-interfaces/IZKChain.sol";
 import {BridgehubBurnCTMAssetData, IBridgehubBase} from "../bridgehub/IBridgehubBase.sol";
-
 import {IL1Bridgehub} from "../bridgehub/IL1Bridgehub.sol";
 import {ChainNotReadyForMigration, ZKChainNotRegistered} from "../bridgehub/L1BridgehubErrors.sol";
 import {
@@ -33,11 +29,9 @@ import {
     MigrationNumberMismatch,
     SettlementLayerMustNotBeL1
 } from "../bridgehub/L1BridgehubErrors.sol";
-
 import {IL1MessageRoot} from "../message-root/IL1MessageRoot.sol";
 import {IMessageRootBase} from "../message-root/IMessageRoot.sol";
 import {ChainAssetHandlerBase} from "./ChainAssetHandlerBase.sol";
-
 import {MigrationInterval} from "./IChainAssetHandler.sol";
 import {IL1ChainAssetHandler} from "./IL1ChainAssetHandler.sol";
 
@@ -150,13 +144,14 @@ contract L1ChainAssetHandler is ChainAssetHandlerBase, IL1AssetHandler, IL1Chain
         require(zkChain != address(0), ZKChainNotRegistered());
         require(ctm != address(0), CTMNotRegistered());
 
-        IChainTypeManager(ctm).forwardedBridgeConfirmTransferResult({
-            _chainId: chainId,
-            _txStatus: _txStatus,
-            _assetInfo: _assetId,
-            _depositSender: _depositSender,
-            _ctmData: bridgehubBurnData.ctmData
-        });
+        IChainTypeManager(ctm)
+            .forwardedBridgeConfirmTransferResult({
+                _chainId: chainId,
+                _txStatus: _txStatus,
+                _assetInfo: _assetId,
+                _depositSender: _depositSender,
+                _ctmData: bridgehubBurnData.ctmData
+            });
 
         if (_txStatus == TxStatus.Failure) {
             uint256 failedMigrationNum = migrationNumber[chainId];
@@ -172,13 +167,14 @@ contract L1ChainAssetHandler is ChainAssetHandlerBase, IL1AssetHandler, IL1Chain
 
         isMigrationInProgress[chainId] = false;
 
-        IZKChain(zkChain).forwardedBridgeConfirmTransferResult({
-            _chainId: chainId,
-            _txStatus: _txStatus,
-            _assetInfo: _assetId,
-            _originalCaller: _depositSender,
-            _chainData: bridgehubBurnData.chainData
-        });
+        IZKChain(zkChain)
+            .forwardedBridgeConfirmTransferResult({
+                _chainId: chainId,
+                _txStatus: _txStatus,
+                _assetInfo: _assetId,
+                _originalCaller: _depositSender,
+                _chainData: bridgehubBurnData.chainData
+            });
     }
 
     /// @notice Returns whether a chain can be migrated from L1 to a settlement layer.
@@ -195,14 +191,14 @@ contract L1ChainAssetHandler is ChainAssetHandlerBase, IL1AssetHandler, IL1Chain
 
         return
         // The chain must have version higher than v31.
-        !IL1MessageRoot(address(_messageRoot())).isPreV31(_chainId)
-        // The chain's base token must be registered as otherwise the token balance
-        // migration won't work. This is done just in case to unblock any potential L1->L2 transactions.
-        && l1AssetTracker.isAssetRegistered(baseAssetId)
-        // The chain's base token must support `totalSupply()`, which is the case
-        // for all chains except for pre-v31 ZKsync OS ones. For them, this value
-        // has to be backfilled. Otherwise token balance migration may not work.
-        && IZKChain(zkChain).baseTokenSupportsTotalSupply();
+        !IL1MessageRoot(address(_messageRoot())).isPreV31(_chainId) &&
+            // The chain's base token must be registered as otherwise the token balance
+            // migration won't work. This is done just in case to unblock any potential L1->L2 transactions.
+            l1AssetTracker.isAssetRegistered(baseAssetId) &&
+            // The chain's base token must support `totalSupply()`, which is the case
+            // for all chains except for pre-v31 ZKsync OS ones. For them, this value
+            // has to be backfilled. Otherwise token balance migration may not work.
+            IZKChain(zkChain).baseTokenSupportsTotalSupply();
     }
 
     function _setMigrationInProgressOnL1(uint256 _chainId) internal override {

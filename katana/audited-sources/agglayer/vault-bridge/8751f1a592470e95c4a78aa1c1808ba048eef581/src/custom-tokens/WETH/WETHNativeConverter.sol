@@ -4,7 +4,6 @@ pragma solidity 0.8.29;
 // @todo REVIEW.
 
 // @todo Remove `SafeERC20`, `IERC20`. (Required for the reinitializer).
-
 import {MigrationManager} from "../../MigrationManager.sol";
 import {IERC20, Math, NativeConverter, SafeERC20} from "../../NativeConverter.sol";
 import {ILxLyBridge} from "../../etc/ILxLyBridge.sol";
@@ -152,15 +151,16 @@ contract WETHNativeConverter is NativeConverter {
         );
 
         // Bridge a message to Migration Manager on Layer X to complete the migration.
-        lxlyBridge().bridgeMessage(
-            layerXLxlyId(),
-            address(migrationManager()),
-            true,
-            abi.encode(
-                MigrationManager.CrossNetworkInstruction.WRAP_GAS_TOKEN_AND_COMPLETE_MIGRATION,
-                abi.encode(amountOfCustomToken, amount)
-            )
-        );
+        lxlyBridge()
+            .bridgeMessage(
+                layerXLxlyId(),
+                address(migrationManager()),
+                true,
+                abi.encode(
+                    MigrationManager.CrossNetworkInstruction.WRAP_GAS_TOKEN_AND_COMPLETE_MIGRATION,
+                    abi.encode(amountOfCustomToken, amount)
+                )
+            );
 
         // Emit the event.
         emit MigrationStarted(msg.sender, amountOfCustomToken, amount);

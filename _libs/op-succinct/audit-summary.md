@@ -9,6 +9,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Cantina
 - Date: 2024-12-20
 - Description: Cantina Managed review (Dec 3-8, 2024) of op-succinct at commit b73cc7d0, covering the OPSuccinctL2OutputOracle contract that verifies SP1 proofs of the OP Stack state transition onchain and the aggregation program that verifies the range proofs. No Critical, High or Medium issues; one Low and five Informational findings, with the reinitializer fix verified in PR 265.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/succinctlabs/op-succinct"><code>succinctlabs/op-succinct</code></a>
 
@@ -23,6 +24,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Cantina
 - Date: 2025-03-08
 - Description: Cantina Managed review (Feb 28 - Mar 2, 2025) of op-succinct at commit 99a540bc, covering the OP Succinct Lite fault-proof dispute game contract OPSuccinctFaultDisputeGame. No Critical or High issues; one Medium (prove front-running) and one Low finding were fixed in PRs 421 and 420 and the fixes verified.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/succinctlabs/op-succinct"><code>succinctlabs/op-succinct</code></a>
 
@@ -38,6 +40,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Zellic
 - Date: 2025-07-30
 - Description: Zellic diff review (Jul 16-17, 2025) of the op-succinct validity contracts OPSuccinctDisputeGame, OPSuccinctL2OutputOracle and fp/AccessManager, limited to the changes between commits 46482d3f and 530df863 that introduced multi-configuration support and the permissionless proposer fallback. Two Medium findings were reported, with fixes implemented in PR 575. The diff-reviewed files are pinned to the end commit 530df863 of the reviewed range, which is the state the diff audit covered.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/succinctlabs/op-succinct"><code>succinctlabs/op-succinct</code></a>
 
@@ -52,6 +55,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Zellic
 - Date: 2026-09-28
 - Description: Zellic assessment (Sep 18-23, 2026) of the generic AltDA integration of op-succinct at commit 78129507: the AltDA client and host crates, the AltDA range program and range utilities, and the shared client crate files (boot, witness executor and preimage store, client driver, blob provider) that bind off-chain batch data to Keccak commitments on L1 inside the SP1 zkVM. No Critical or High issues; two Medium findings were fixed in follow-up commits and one Low was acknowledged.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/succinctlabs/op-succinct"><code>succinctlabs/op-succinct</code></a>
 

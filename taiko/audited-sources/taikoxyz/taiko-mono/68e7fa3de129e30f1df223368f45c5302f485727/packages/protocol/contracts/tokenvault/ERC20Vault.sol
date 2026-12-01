@@ -15,7 +15,6 @@
 pragma solidity 0.8.20;
 
 import "../bridge/IBridge.sol";
-
 import "./BaseVault.sol";
 import "./BridgedERC20.sol";
 import "lib/openzeppelin-contracts/contracts/token/ERC20/ERC20.sol";
@@ -234,12 +233,7 @@ contract ERC20Vault is BaseVault {
         _to.sendEther(msg.value);
 
         emit TokenReceived({
-            msgHash: ctx.msgHash,
-            from: from,
-            to: to,
-            srcChainId: ctx.srcChainId,
-            token: token,
-            amount: amount
+            msgHash: ctx.msgHash, from: from, to: to, srcChainId: ctx.srcChainId, token: token, amount: amount
         });
     }
 
@@ -301,11 +295,7 @@ contract ERC20Vault is BaseVault {
             // If it's a canonical token
             ERC20 t = ERC20(token);
             ctoken = CanonicalERC20({
-                chainId: uint64(block.chainid),
-                addr: token,
-                decimals: t.decimals(),
-                symbol: t.symbol(),
-                name: t.name()
+                chainId: uint64(block.chainid), addr: token, decimals: t.decimals(), symbol: t.symbol(), name: t.name()
             });
 
             // Query the balance then query it again to get the actual amount of

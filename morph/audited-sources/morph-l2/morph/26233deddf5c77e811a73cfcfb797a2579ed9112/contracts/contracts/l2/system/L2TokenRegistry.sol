@@ -52,7 +52,7 @@ contract L2TokenRegistry is IL2TokenRegistry, OwnableUpgradeable, ReentrancyGuar
     }
 
     /*//////////////////////////////////////////////////////////////
-                            Initializer
+                             Initializer
     //////////////////////////////////////////////////////////////*/
 
     /// @custom:oz-upgrades-unsafe-allow constructor

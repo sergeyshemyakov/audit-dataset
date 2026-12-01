@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "lighter",
   "reports": [
     {
@@ -97,7 +97,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zksecurity-lighter-block-and-delta-2025-09",
@@ -314,7 +315,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zksecurity-lighter-wrapper-circuits-2025-10",
@@ -415,7 +417,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zksecurity-lighter-exit-hatch-2025-11",
@@ -572,7 +575,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zksecurity-lighter-spot-market-circuits-2025-11",
@@ -1116,7 +1120,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "nethermind-nm-0560-lighter-core-2025-09",
@@ -1657,7 +1662,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "nethermind-nm-0620-zklighter-bridge-2025-09",
@@ -1814,14 +1820,15 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "zellic-lighter-evm-migration-2026-06",
-      "report_file": "Zellic - Lighter EVM Migration Security Assessment.md",
+      "report_file": "irrelevant/Zellic - Lighter EVM Migration Security Assessment.md",
       "title": "Lighter (EVM) Smart Contract Security Assessment (migration patch)",
-      "description": "Zellic differential review of the zkLighter L1 contract refactor between commits 6edc3ff and c768c3e of the private elliottech/lighter-contracts-internal repository, which moved user-facing functions into the new L1CoreMessaging and L1InteropManager contracts and changed ZkLighter to an upgrade-only installation. Three Informational findings were reported and acknowledged; the repository is private but the contracts are the core L1 rollup contracts mirrored in the public lighter-contracts repository.",
-      "isRelevant": true,
+      "description": "Zellic differential review of the Lighter L1 contract migration from 6edc3ff to c768c3e in the private elliottech/lighter-contracts-internal repository, covering the L1CoreMessaging and L1InteropManager refactor. The repository is inaccessible and neither audited revision is served by the public lighter-contracts repository.",
+      "isRelevant": false,
       "auditor": "Zellic",
       "report_date": "2026-06-11",
       "repositories": [
@@ -1830,370 +1837,7 @@
           "url": "https://github.com/elliottech/lighter-contracts-internal"
         }
       ],
-      "scopes": [
-        {
-          "repository": "elliottech/lighter-contracts-internal",
-          "paths": {
-            "contracts/AdditionalZkLighter.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/Config.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/Constants.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/DeployFactory.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/DesertVerifier.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/ExtendableStorage.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/Governance.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/interop/L1InteropManager.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/interop/TokenInteropLib.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/lib/Bytes.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/lib/TxTypes.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/messaging/L1CoreMessaging.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/proxy/Ownable.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/proxy/Proxy.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/proxy/UpgradeGatekeeper.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/Storage.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/UpgradeableMaster.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/ZkLighter.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/ZkLighterStateRootUpgradeVerifier.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/ZkLighterVerifier.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "partially_audited_without_major_findings"
-                }
-              ]
-            },
-            "contracts/tests": {
-              "path_kind": "directory_recursive",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit_range",
-                    "start_commit": "6edc3ff22099fc98501ebc618bbc19468c7fec07",
-                    "start_timestamp": null,
-                    "end_commit": "c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3",
-                    "end_timestamp": null,
-                    "url": "https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"
-                  },
-                  "status": "not_audited"
-                }
-              ]
-            }
-          }
-        }
-      ]
+      "scopes": []
     }
   ]
 }

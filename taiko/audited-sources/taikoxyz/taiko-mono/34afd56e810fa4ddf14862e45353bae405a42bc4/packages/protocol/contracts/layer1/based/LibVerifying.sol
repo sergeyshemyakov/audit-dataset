@@ -127,10 +127,7 @@ library LibVerifying {
                 // bonds.
 
                 emit LibUtils.BlockVerifiedV2({
-                    blockId: local.blockId,
-                    prover: local.prover,
-                    blockHash: local.blockHash,
-                    tier: local.tier
+                    blockId: local.blockId, prover: local.prover, blockHash: local.blockHash, tier: local.tier
                 });
 
                 if (LibUtils.isSyncBlock(_config.stateRootSyncInternal, local.blockId)) {
@@ -164,9 +161,8 @@ library LibVerifying {
                     }
 
                     // Ask signal service to write cross chain signal
-                    ISignalService(_resolver.resolve(LibStrings.B_SIGNAL_SERVICE, false)).syncChainData(
-                        _config.chainId, LibStrings.H_STATE_ROOT, local.syncBlockId, local.syncStateRoot
-                    );
+                    ISignalService(_resolver.resolve(LibStrings.B_SIGNAL_SERVICE, false))
+                        .syncChainData(_config.chainId, LibStrings.H_STATE_ROOT, local.syncBlockId, local.syncStateRoot);
                 }
             }
         }

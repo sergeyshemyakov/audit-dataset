@@ -3,21 +3,21 @@
 pragma solidity ^0.8.20;
 
 import {IAccountCodeStorage} from "./interfaces/IAccountCodeStorage.sol";
-import {INonceHolder} from "./interfaces/INonceHolder.sol";
-import {IContractDeployer} from "./interfaces/IContractDeployer.sol";
-import {IKnownCodesStorage} from "./interfaces/IKnownCodesStorage.sol";
-import {IImmutableSimulator} from "./interfaces/IImmutableSimulator.sol";
 import {IBaseToken} from "./interfaces/IBaseToken.sol";
-import {IBridgehub} from "./interfaces/IBridgehub.sol";
-import {IL1Messenger} from "./interfaces/IL1Messenger.sol";
-import {ISystemContext} from "./interfaces/ISystemContext.sol";
-import {ICompressor} from "./interfaces/ICompressor.sol";
-import {IComplexUpgrader} from "./interfaces/IComplexUpgrader.sol";
 import {IBootloaderUtilities} from "./interfaces/IBootloaderUtilities.sol";
-import {IPubdataChunkPublisher} from "./interfaces/IPubdataChunkPublisher.sol";
-import {IMessageRoot} from "./interfaces/IMessageRoot.sol";
+import {IBridgehub} from "./interfaces/IBridgehub.sol";
+import {IComplexUpgrader} from "./interfaces/IComplexUpgrader.sol";
+import {ICompressor} from "./interfaces/ICompressor.sol";
+import {IContractDeployer} from "./interfaces/IContractDeployer.sol";
 import {ICreate2Factory} from "./interfaces/ICreate2Factory.sol";
 import {IEvmHashesStorage} from "./interfaces/IEvmHashesStorage.sol";
+import {IImmutableSimulator} from "./interfaces/IImmutableSimulator.sol";
+import {IKnownCodesStorage} from "./interfaces/IKnownCodesStorage.sol";
+import {IL1Messenger} from "./interfaces/IL1Messenger.sol";
+import {IMessageRoot} from "./interfaces/IMessageRoot.sol";
+import {INonceHolder} from "./interfaces/INonceHolder.sol";
+import {IPubdataChunkPublisher} from "./interfaces/IPubdataChunkPublisher.sol";
+import {ISystemContext} from "./interfaces/ISystemContext.sol";
 
 /// @dev All the system contracts introduced by ZKsync have their addresses
 /// started from 2^15 in order to avoid collision with Ethereum precompiles.
@@ -54,18 +54,15 @@ uint256 constant COMPUTATIONAL_PRICE_FOR_PUBDATA = 80;
 uint256 constant CURRENT_MAX_PRECOMPILE_ADDRESS = 0xff;
 
 address payable constant BOOTLOADER_FORMAL_ADDRESS = payable(address(SYSTEM_CONTRACTS_OFFSET + 0x01));
-IAccountCodeStorage constant ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT = IAccountCodeStorage(
-    address(SYSTEM_CONTRACTS_OFFSET + 0x02)
-);
+IAccountCodeStorage constant ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT =
+    IAccountCodeStorage(address(SYSTEM_CONTRACTS_OFFSET + 0x02));
 INonceHolder constant NONCE_HOLDER_SYSTEM_CONTRACT = INonceHolder(address(SYSTEM_CONTRACTS_OFFSET + 0x03));
 IKnownCodesStorage constant KNOWN_CODE_STORAGE_CONTRACT = IKnownCodesStorage(address(SYSTEM_CONTRACTS_OFFSET + 0x04));
-IImmutableSimulator constant IMMUTABLE_SIMULATOR_SYSTEM_CONTRACT = IImmutableSimulator(
-    address(SYSTEM_CONTRACTS_OFFSET + 0x05)
-);
+IImmutableSimulator constant IMMUTABLE_SIMULATOR_SYSTEM_CONTRACT =
+    IImmutableSimulator(address(SYSTEM_CONTRACTS_OFFSET + 0x05));
 IContractDeployer constant DEPLOYER_SYSTEM_CONTRACT = IContractDeployer(address(SYSTEM_CONTRACTS_OFFSET + 0x06));
-IContractDeployer constant REAL_DEPLOYER_SYSTEM_CONTRACT = IContractDeployer(
-    address(REAL_SYSTEM_CONTRACTS_OFFSET + 0x06)
-);
+IContractDeployer constant REAL_DEPLOYER_SYSTEM_CONTRACT =
+    IContractDeployer(address(REAL_SYSTEM_CONTRACTS_OFFSET + 0x06));
 
 // A contract that is allowed to deploy any codehash
 // on any address. To be used only during an upgrade.
@@ -77,9 +74,8 @@ IBaseToken constant BASE_TOKEN_SYSTEM_CONTRACT = IBaseToken(address(SYSTEM_CONTR
 IBaseToken constant REAL_BASE_TOKEN_SYSTEM_CONTRACT = IBaseToken(address(REAL_SYSTEM_CONTRACTS_OFFSET + 0x0a));
 
 ISystemContext constant SYSTEM_CONTEXT_CONTRACT = ISystemContext(payable(address(SYSTEM_CONTRACTS_OFFSET + 0x0b)));
-ISystemContext constant REAL_SYSTEM_CONTEXT_CONTRACT = ISystemContext(
-    payable(address(REAL_SYSTEM_CONTRACTS_OFFSET + 0x0b))
-);
+ISystemContext constant REAL_SYSTEM_CONTEXT_CONTRACT =
+    ISystemContext(payable(address(REAL_SYSTEM_CONTRACTS_OFFSET + 0x0b)));
 
 IBootloaderUtilities constant BOOTLOADER_UTILITIES = IBootloaderUtilities(address(SYSTEM_CONTRACTS_OFFSET + 0x0c));
 
@@ -95,9 +91,8 @@ IComplexUpgrader constant COMPLEX_UPGRADER_CONTRACT = IComplexUpgrader(address(S
 // And we don't want to mock this contract.
 address constant KECCAK256_SYSTEM_CONTRACT = address(0x8010);
 
-IPubdataChunkPublisher constant PUBDATA_CHUNK_PUBLISHER = IPubdataChunkPublisher(
-    address(SYSTEM_CONTRACTS_OFFSET + 0x11)
-);
+IPubdataChunkPublisher constant PUBDATA_CHUNK_PUBLISHER =
+    IPubdataChunkPublisher(address(SYSTEM_CONTRACTS_OFFSET + 0x11));
 
 address constant CODE_ORACLE_SYSTEM_CONTRACT = address(SYSTEM_CONTRACTS_OFFSET + 0x12);
 

@@ -37,7 +37,6 @@ import {
     ValueMismatch,
     ZeroAddress
 } from "../../common/L1ContractErrors.sol";
-
 import {ReentrancyGuard} from "../../common/ReentrancyGuard.sol";
 import {EmptyToken, TokenAlreadyInBridgedTokensList} from "../L1BridgeContractErrors.sol";
 import {IAssetTrackerBase} from "../asset-tracker/IAssetTrackerBase.sol";
@@ -70,7 +69,6 @@ abstract contract NativeTokenVaultBase is
     function _wethToken() internal view virtual returns (address);
     /// @dev Contract that stores the implementation address for token.
     /// @dev For more details see https://docs.openzeppelin.com/contracts/3.x/api/proxy#UpgradeableBeacon.
-
     IBeacon public bridgedTokenBeacon;
 
     /// @dev A mapping assetId => originChainId
@@ -385,11 +383,7 @@ abstract contract NativeTokenVaultBase is
         });
 
         emit BridgeBurn({
-            chainId: _chainId,
-            assetId: _assetId,
-            sender: _originalCaller,
-            receiver: _receiver,
-            amount: _amount
+            chainId: _chainId, assetId: _assetId, sender: _originalCaller, receiver: _receiver, amount: _amount
         });
     }
 
@@ -430,11 +424,7 @@ abstract contract NativeTokenVaultBase is
         });
 
         emit BridgeBurn({
-            chainId: _chainId,
-            assetId: _assetId,
-            sender: _originalCaller,
-            receiver: _receiver,
-            amount: _depositAmount
+            chainId: _chainId, assetId: _assetId, sender: _originalCaller, receiver: _receiver, amount: _depositAmount
         });
     }
 
@@ -526,9 +516,8 @@ abstract contract NativeTokenVaultBase is
     function _unsafeRegisterNativeToken(address _nativeToken) internal returns (bytes32 newAssetId) {
         newAssetId = DataEncoding.encodeNTVAssetId(block.chainid, _nativeToken);
         _setNewTokenStorage(newAssetId, _nativeToken, block.chainid);
-        AssetRouterBase(address(_assetRouter())).setAssetHandlerAddressThisChain(
-            bytes32(uint256(uint160(_nativeToken))), address(this)
-        );
+        AssetRouterBase(address(_assetRouter()))
+            .setAssetHandlerAddressThisChain(bytes32(uint256(uint160(_nativeToken))), address(this));
     }
 
     function _handleBridgeToChain(uint256 _chainId, bytes32 _assetId, uint256 _amount) internal virtual;
@@ -644,10 +633,7 @@ abstract contract NativeTokenVaultBase is
     /// for the code of the proxy.
     /// @param _salt The salt used for beacon proxy deployment of the bridged token (we pass the native token address).
     /// @return proxy The beacon proxy, i.e. bridged token.
-    function _deployBeaconProxy(bytes32 _salt, uint256 _tokenOriginChainId)
-        internal
-        virtual
-        returns (BeaconProxy proxy);
+    function _deployBeaconProxy(bytes32 _salt, uint256 _tokenOriginChainId) internal virtual returns (BeaconProxy proxy);
 
     /*//////////////////////////////////////////////////////////////
                             PAUSE

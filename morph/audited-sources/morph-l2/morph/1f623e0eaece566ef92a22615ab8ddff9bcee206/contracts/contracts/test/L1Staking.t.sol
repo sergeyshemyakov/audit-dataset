@@ -4,7 +4,6 @@ pragma solidity =0.8.24;
 import {IL1Staking} from "../L1/staking/IL1Staking.sol";
 import {Types} from "../libraries/common/Types.sol";
 import {Predeploys} from "../libraries/constants/Predeploys.sol";
-
 import {L1MessageBaseTest} from "./base/L1MessageBase.t.sol";
 
 contract StakingRegisterTest is L1MessageBaseTest {

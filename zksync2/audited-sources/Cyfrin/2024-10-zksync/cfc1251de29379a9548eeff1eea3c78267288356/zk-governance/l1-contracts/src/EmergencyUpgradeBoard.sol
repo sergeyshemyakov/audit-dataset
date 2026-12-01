@@ -2,9 +2,9 @@
 
 pragma solidity 0.8.24;
 
+import {IProtocolUpgradeHandler} from "./interfaces/IProtocolUpgradeHandler.sol";
 import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 import {SignatureChecker} from "@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol";
-import {IProtocolUpgradeHandler} from "./interfaces/IProtocolUpgradeHandler.sol";
 
 /// @title Emergency Upgrade Board
 /// @author Matter Labs

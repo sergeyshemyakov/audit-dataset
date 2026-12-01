@@ -4,7 +4,8 @@ pragma solidity 0.8.28;
 import {SetBytecodeOnAddressHookFailed, Unauthorized} from "./errors/ZKOSContractErrors.sol";
 import {IZKOSContractDeployer} from "./interfaces/IZKOSContractDeployer.sol";
 import {
-    L2_COMPLEX_UPGRADER_ADDR, SET_BYTECODE_ON_ADDRESS_HOOK
+    L2_COMPLEX_UPGRADER_ADDR,
+    SET_BYTECODE_ON_ADDRESS_HOOK
 } from "contracts/common/l2-helpers/L2ContractAddresses.sol";
 
 /// @title ZKOSContractDeployer

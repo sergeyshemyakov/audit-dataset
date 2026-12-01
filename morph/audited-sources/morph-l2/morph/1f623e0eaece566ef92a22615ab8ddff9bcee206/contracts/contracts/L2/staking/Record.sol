@@ -6,7 +6,6 @@ import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/Own
 import {Types} from "../../libraries/common/Types.sol";
 import {Predeploys} from "../../libraries/constants/Predeploys.sol";
 import {IMorphToken} from "../system/IMorphToken.sol";
-
 import {IDistribute} from "./IDistribute.sol";
 import {IGov} from "./IGov.sol";
 import {IL2Staking} from "./IL2Staking.sol";
@@ -14,11 +13,9 @@ import {IRecord} from "./IRecord.sol";
 import {ISequencer} from "./ISequencer.sol";
 
 contract Record is IRecord, OwnableUpgradeable {
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice inflation rate precision
     uint256 private constant PRECISION = 1e8;
@@ -38,11 +35,9 @@ contract Record is IRecord, OwnableUpgradeable {
     /// @notice gov contract address
     address public immutable GOV_CONTRACT;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice oracle address
     address public oracle;
@@ -68,11 +63,9 @@ contract Record is IRecord, OwnableUpgradeable {
     /// @notice latest reward epoch block
     uint256 public override latestRewardEpochBlock;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /// @notice Only prover allowed.
     modifier onlyOracle() {
@@ -80,11 +73,9 @@ contract Record is IRecord, OwnableUpgradeable {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice constructor
     constructor() {
@@ -95,11 +86,9 @@ contract Record is IRecord, OwnableUpgradeable {
         GOV_CONTRACT = Predeploys.GOV;
     }
 
-    /**
-     *
+    /***************
      * Initializer *
-     *
-     */
+     ***************/
 
     /// @notice Initializer.
     /// @param _oracle   oracle address
@@ -109,11 +98,9 @@ contract Record is IRecord, OwnableUpgradeable {
         oracle = _oracle;
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice set oracle address
     /// @param _oracle     oracle address
@@ -212,9 +199,8 @@ contract Record is IRecord, OwnableUpgradeable {
             require(ratioSum <= PRECISION, "invalid sequencers ratios");
 
             // update sequencers reward data
-            IDistribute(DISTRIBUTE_CONTRACT).updateEpochReward(
-                index, _rewardEpochs[i].sequencers, delegatorRewards, commissions
-            );
+            IDistribute(DISTRIBUTE_CONTRACT)
+                .updateEpochReward(index, _rewardEpochs[i].sequencers, delegatorRewards, commissions);
         }
 
         emit RewardEpochsUploaded(nextRewardEpochIndex, _rewardEpochs.length);
@@ -222,11 +208,9 @@ contract Record is IRecord, OwnableUpgradeable {
         nextRewardEpochIndex += _rewardEpochs.length;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice getBatchSubmissions
     /// @param start start index

@@ -18,11 +18,7 @@ contract DiamondInit is ZkSyncStateTransitionBase, IDiamondInit {
     /// @notice hyperchain diamond contract initialization
     /// @return Magic 32 bytes, which indicates that the contract logic is expected to be used as a diamond proxy
     /// initializer
-    function initialize(InitializeData calldata _initializeData)
-        external
-        reentrancyGuardInitializer
-        returns (bytes32)
-    {
+    function initialize(InitializeData calldata _initializeData) external reentrancyGuardInitializer returns (bytes32) {
         require(address(_initializeData.verifier) != address(0), "vt");
         require(_initializeData.admin != address(0), "vy");
         require(_initializeData.validatorTimelock != address(0), "hc");

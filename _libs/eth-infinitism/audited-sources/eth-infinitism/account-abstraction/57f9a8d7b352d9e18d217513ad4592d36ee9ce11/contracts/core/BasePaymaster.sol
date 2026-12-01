@@ -8,12 +8,12 @@ import "../interfaces/IPaymaster.sol";
 import "./UserOperationLib.sol";
 import "@openzeppelin/contracts/access/Ownable2Step.sol";
 import "@openzeppelin/contracts/utils/introspection/IERC165.sol";
+
 /**
  * Helper class for creating a paymaster.
  * provides helper methods for staking.
  * Validates that the postOp is called only by the entryPoint.
  */
-
 abstract contract BasePaymaster is IPaymaster, Ownable2Step {
     IEntryPoint public immutable entryPoint;
 

@@ -217,9 +217,7 @@ contract EmergencyMultisig is IEmergencyMultisig, PluginUUPSUpgradeable, Proposa
         proposal_.destinationActionsHash = _destinationActionsHash;
 
         emit EmergencyProposalCreated({
-            proposalId: proposalId,
-            creator: msg.sender,
-            encryptedPayloadURI: _encryptedPayloadURI
+            proposalId: proposalId, creator: msg.sender, encryptedPayloadURI: _encryptedPayloadURI
         });
 
         if (_approveProposal) {
@@ -340,12 +338,13 @@ contract EmergencyMultisig is IEmergencyMultisig, PluginUUPSUpgradeable, Proposa
         proposal_.executed = true;
         emit Executed(_proposalId);
 
-        proposal_.destinationPlugin.createProposal(
-            _metadataUri,
-            _actions,
-            0, // allowFailureMap, no single action may fail
-            0 // no duration, immediate executioon
-        );
+        proposal_.destinationPlugin
+            .createProposal(
+                _metadataUri,
+                _actions,
+                0, // allowFailureMap, no single action may fail
+                0 // no duration, immediate executioon
+            );
     }
 
     /// @notice Internal function to check if an account can approve. It assumes the queried proposal exists.

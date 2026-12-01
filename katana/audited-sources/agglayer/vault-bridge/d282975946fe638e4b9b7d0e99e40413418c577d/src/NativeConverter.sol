@@ -2,7 +2,6 @@
 pragma solidity 0.8.28;
 
 // Other functionality.
-
 import {ERC20PermitUser} from "./etc/ERC20PermitUser.sol";
 import {IVersioned} from "./etc/IVersioned.sol";
 import {OwnableUpgradeable} from "@openzeppelin-contracts-upgradeable/access/OwnableUpgradeable.sol";
@@ -345,9 +344,10 @@ abstract contract NativeConverter is
             _sendUnderlyingToken(receiver, assets);
         } else {
             // Bridge to the receiver.
-            $.lxlyBridge.bridgeAsset(
-                destinationNetworkId, receiver, assets, address($.underlyingToken), forceUpdateGlobalExitRoot, ""
-            );
+            $.lxlyBridge
+                .bridgeAsset(
+                    destinationNetworkId, receiver, assets, address($.underlyingToken), forceUpdateGlobalExitRoot, ""
+                );
         }
     }
 
@@ -462,9 +462,10 @@ abstract contract NativeConverter is
         }
 
         // Bridge a message to yeToken on Layer X to complete the migration.
-        $.lxlyBridge.bridgeMessage(
-            $.layerXLxlyId, $.yeToken, true, abi.encode(CrossNetworkInstruction.COMPLETE_MIGRATION, shares, assets)
-        );
+        $.lxlyBridge
+            .bridgeMessage(
+                $.layerXLxlyId, $.yeToken, true, abi.encode(CrossNetworkInstruction.COMPLETE_MIGRATION, shares, assets)
+            );
 
         // Emit the event.
         emit MigrationStarted(msg.sender, shares, assets);

@@ -18,7 +18,10 @@ contract L2NativeTokenVaultZKOS is L2NativeTokenVault {
     /// @notice Deploys the beacon proxy for the L2 token using CREATE2.
     /// @param _salt The salt used for beacon proxy deployment of L2 bridged token.
     /// @return proxy The beacon proxy, i.e. L2 bridged token.
-    function _deployBeaconProxy(bytes32 _salt, uint256 /* _tokenOriginChainId */ )
+    function _deployBeaconProxy(
+        bytes32 _salt,
+        uint256 /* _tokenOriginChainId */
+    )
         internal
         virtual
         override

@@ -3,18 +3,14 @@
 pragma solidity ^0.8.9;
 
 interface ICrossDomainMessenger {
-    /**
-     *
+    /***********
      * Errors *
-     *
-     */
+     ***********/
     error ErrZeroAddress();
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when a cross domain message is sent.
     /// @param sender The address of the sender who initiates the message.
@@ -40,11 +36,9 @@ interface ICrossDomainMessenger {
     /// @param messageHash The hash of the message.
     event FailedRelayedMessage(bytes32 indexed messageHash);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice Return the sender of a cross domain message.
     function xDomainMessageSender() external view returns (address);
@@ -52,11 +46,9 @@ interface ICrossDomainMessenger {
     /// @notice Return the nonce of a cross domain message.
     function messageNonce() external view returns (uint256);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Send cross chain message from L1 to L2 or L2 to L1.
     /// @dev EOA addresses and contracts that have not implemented `onDropMessage`

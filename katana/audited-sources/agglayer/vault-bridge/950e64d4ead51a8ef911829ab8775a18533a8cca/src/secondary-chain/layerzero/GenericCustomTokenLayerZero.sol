@@ -6,7 +6,6 @@ pragma solidity 0.8.29;
 // @remind Document (the entire file).
 
 // Main functionality.
-
 import {CustomToken} from "../CustomToken.sol";
 import {CustomTokenLayerZero} from "./CustomTokenLayerZero.sol";
 

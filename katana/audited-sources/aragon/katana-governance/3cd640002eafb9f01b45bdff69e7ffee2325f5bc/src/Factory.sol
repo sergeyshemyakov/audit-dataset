@@ -12,8 +12,9 @@ import {ProxyLib} from "@aragon/osx-commons-contracts/src/utils/deployment/Proxy
 
 import {AvKATVault} from "src/AvKATVault.sol";
 import {VKatMetadata} from "src/VKatMetadata.sol";
-import {AragonMerklAutoCompoundStrategy as AutoCompoundStrategy} from
-    "src/strategies/AragonMerklAutoCompoundStrategy.sol";
+import {
+    AragonMerklAutoCompoundStrategy as AutoCompoundStrategy
+} from "src/strategies/AragonMerklAutoCompoundStrategy.sol";
 
 import {DefaultStrategy} from "src/strategies/DefaultStrategy.sol";
 import {deploySwapper} from "src/utils/Deployers.sol";
@@ -65,16 +66,16 @@ contract Factory {
 
         // ======== Deploys Vkat Related contracts ========
 
-        deps.defaultStrategy = bases.defaultStrategy.deployUUPSProxy(
-            abi.encodeCall(DefaultStrategy.initialize, (_params.dao, _params.escrow, address(0)))
-        );
+        deps.defaultStrategy = bases.defaultStrategy
+            .deployUUPSProxy(abi.encodeCall(DefaultStrategy.initialize, (_params.dao, _params.escrow, address(0))));
 
-        deps.vault = bases.vault.deployUUPSProxy(
-            abi.encodeCall(
-                AvKATVault.initialize,
-                (_params.dao, _params.escrow, deps.defaultStrategy, "Autocompounding vKAT", "avKAT")
-            )
-        );
+        deps.vault = bases.vault
+            .deployUUPSProxy(
+                abi.encodeCall(
+                    AvKATVault.initialize,
+                    (_params.dao, _params.escrow, deps.defaultStrategy, "Autocompounding vKAT", "avKAT")
+                )
+            );
 
         DefaultStrategy(deps.defaultStrategy).initializeOwner(deps.vault);
 
@@ -83,16 +84,16 @@ contract Factory {
         // deploy swapper
         deps.swapper = deploySwapper(_params.merklDistributor, _params.escrow, _params.executor);
 
-        deps.vkatMetadata = bases.vkatMetadata.deployUUPSProxy(
-            abi.encodeCall(VKatMetadata.initialize, (_params.dao, nftLock, new address[](0)))
-        );
+        deps.vkatMetadata = bases.vkatMetadata
+            .deployUUPSProxy(abi.encodeCall(VKatMetadata.initialize, (_params.dao, nftLock, new address[](0))));
 
-        deps.autoCompoundStrategy = bases.autoCompoundStrategy.deployUUPSProxy(
-            abi.encodeCall(
-                AutoCompoundStrategy.initialize,
-                (_params.dao, _params.escrow, deps.swapper, deps.vault, _params.merklDistributor)
-            )
-        );
+        deps.autoCompoundStrategy = bases.autoCompoundStrategy
+            .deployUUPSProxy(
+                abi.encodeCall(
+                    AutoCompoundStrategy.initialize,
+                    (_params.dao, _params.escrow, deps.swapper, deps.vault, _params.merklDistributor)
+                )
+            );
 
         Action[] memory actions = getActions(_params.dao, _params.escrow, nftLock, deps);
         DAO(payable(_params.dao)).execute(bytes32(uint256(uint160(address(this)))), actions, 0);

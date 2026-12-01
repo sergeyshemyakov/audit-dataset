@@ -10,7 +10,6 @@ import {
     SYSTEM_CONTEXT_CONTRACT
 } from "./Constants.sol";
 import {ForceDeployment, IContractDeployer} from "./interfaces/IContractDeployer.sol";
-
 import {IL2GenesisUpgrade} from "./interfaces/IL2GenesisUpgrade.sol";
 import {ISystemContext} from "./interfaces/ISystemContext.sol";
 import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";

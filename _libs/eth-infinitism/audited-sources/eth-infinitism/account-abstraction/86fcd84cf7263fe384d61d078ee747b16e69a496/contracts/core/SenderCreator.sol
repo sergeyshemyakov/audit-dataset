@@ -38,7 +38,9 @@ contract SenderCreator is ISenderCreator {
         bool success;
         assembly ("memory-safe") {
             success := call(gas(), factory, 0, add(initCallData, 0x20), mload(initCallData), 0, 32)
-            if success { sender := mload(0) }
+            if success {
+                sender := mload(0)
+            }
         }
     }
 

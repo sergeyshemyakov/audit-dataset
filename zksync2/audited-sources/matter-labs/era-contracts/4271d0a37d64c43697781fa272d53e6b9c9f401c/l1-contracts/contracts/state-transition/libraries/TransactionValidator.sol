@@ -65,13 +65,13 @@ library TransactionValidator {
         if (
             // solhint-disable-next-line func-named-parameters
             getMinimalPriorityTransactionGasLimit(
-                _encoded.length,
-                _transaction.data.length,
-                _transaction.factoryDeps.length,
-                _transaction.gasPerPubdataByteLimit,
-                _transaction.maxFeePerGas,
-                zksyncOS
-            ) > l2GasForTxBody
+                    _encoded.length,
+                    _transaction.data.length,
+                    _transaction.factoryDeps.length,
+                    _transaction.gasPerPubdataByteLimit,
+                    _transaction.maxFeePerGas,
+                    zksyncOS
+                ) > l2GasForTxBody
         ) {
             revert ValidateTxnNotEnoughGas();
         }
@@ -144,8 +144,8 @@ library TransactionValidator {
             gasCost += L1_TX_CALLDATA_PRICE_L2_GAS_ZKSYNC_OS * _calldataLength;
 
             uint256 nativeComputationalCost = L1_TX_STATIC_NATIVE_ZKSYNC_OS; // static computational native part
-            nativeComputationalCost +=
-                Math.max(1, Math.ceilDiv(_encodingLength, 136)) * L1_TX_ENCODING_136_BYTES_COST_NATIVE_ZKSYNC_OS; // dynamic computational native part for hashing
+            nativeComputationalCost += Math.max(1, Math.ceilDiv(_encodingLength, 136))
+            * L1_TX_ENCODING_136_BYTES_COST_NATIVE_ZKSYNC_OS; // dynamic computational native part for hashing
             nativeComputationalCost += _calldataLength * L1_TX_CALLDATA_COST_NATIVE_ZKSYNC_OS; // dynamic computational part for calldata
             uint256 gasNeededToCoverComputationalNative;
             // 0 gas price is possible only for specific set of transactions: upgrade, service or gateway.
@@ -186,8 +186,8 @@ library TransactionValidator {
                 costForPubdata = L1_TX_INTRINSIC_PUBDATA * _l2GasPricePerPubdata;
 
                 // Taking into the account the additional costs of providing new factory dependencies
-                costForPubdata +=
-                    _numberOfFactoryDependencies * L1_TX_DELTA_FACTORY_DEPS_PUBDATA * _l2GasPricePerPubdata;
+                costForPubdata += _numberOfFactoryDependencies * L1_TX_DELTA_FACTORY_DEPS_PUBDATA
+                    * _l2GasPricePerPubdata;
             }
 
             return costForComputation + costForPubdata;

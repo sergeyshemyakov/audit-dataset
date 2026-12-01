@@ -1,11 +1,10 @@
 // SPDX-License-Identifier: MIT
 pragma solidity 0.8.32;
-
 import {IAccessControl} from "@openzeppelin/contracts/access/IAccessControl.sol";
 
 interface IPermissioned {
     /*///////////////////////////////////////////////////////////////
-                              ERRORS
+                                ERRORS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Thrown when the caller is not authorized to perform the action
@@ -15,7 +14,7 @@ interface IPermissioned {
     error Permissioned_InvalidAccessRouter();
 
     /*///////////////////////////////////////////////////////////////
-                        EXTERNAL FUNCTIONS
+                          EXTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice The access control router for permission checks

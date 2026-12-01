@@ -39,7 +39,7 @@ contract PPRouter is IPPRouter, ReentrancyGuardTransient {
     using ProofLibV2 for ProofLibV2.TransactProof;
 
     /*///////////////////////////////////////////////////////////////
-                          IMMUTABLES
+                            IMMUTABLES
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPPRouter
@@ -72,7 +72,7 @@ contract PPRouter is IPPRouter, ReentrancyGuardTransient {
     bool public immutable NATIVE_MODE;
 
     /*///////////////////////////////////////////////////////////////
-                          CONSTRUCTOR
+                            CONSTRUCTOR
     ///////////////////////////////////////////////////////////////*/
 
     /// @param _vault The pp-share wrapper to shield into
@@ -123,7 +123,7 @@ contract PPRouter is IPPRouter, ReentrancyGuardTransient {
     }
 
     /*///////////////////////////////////////////////////////////////
-                          RECEIVE
+                            RECEIVE
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice Accepts native value ONLY in native mode and ONLY from the wrapped-native underlying
@@ -136,7 +136,7 @@ contract PPRouter is IPPRouter, ReentrancyGuardTransient {
     }
 
     /*///////////////////////////////////////////////////////////////
-                        EXTERNAL FUNCTIONS
+                          EXTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPPRouter
@@ -181,11 +181,7 @@ contract PPRouter is IPPRouter, ReentrancyGuardTransient {
 
         // Residual: ≤ SUPPLY_ROUNDING_BUFFER wei of aToken stays in the router, swept later via `skim`.
         emit Deposited({
-            _payer: msg.sender,
-            _asset: _asset,
-            _value: _value,
-            _underlyingIn: _underlyingIn,
-            _total: _total
+            _payer: msg.sender, _asset: _asset, _value: _value, _underlyingIn: _underlyingIn, _total: _total
         });
     }
 
@@ -231,11 +227,7 @@ contract PPRouter is IPPRouter, ReentrancyGuardTransient {
 
         // Residual: ≤ SUPPLY_ROUNDING_BUFFER wei of aToken stays in the router, swept later via `skim`.
         emit Deposited({
-            _payer: msg.sender,
-            _asset: _asset,
-            _value: _value,
-            _underlyingIn: _underlyingIn,
-            _total: _total
+            _payer: msg.sender, _asset: _asset, _value: _value, _underlyingIn: _underlyingIn, _total: _total
         });
     }
 
@@ -349,7 +341,7 @@ contract PPRouter is IPPRouter, ReentrancyGuardTransient {
     }
 
     /*///////////////////////////////////////////////////////////////
-                            VIEWS
+                              VIEWS
     ///////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IPPRouter
@@ -364,7 +356,7 @@ contract PPRouter is IPPRouter, ReentrancyGuardTransient {
     }
 
     /*///////////////////////////////////////////////////////////////
-                        INTERNAL FUNCTIONS
+                          INTERNAL FUNCTIONS
     ///////////////////////////////////////////////////////////////*/
 
     /// @notice The underlying to supply and total pp-shares for a commitment of `_value`

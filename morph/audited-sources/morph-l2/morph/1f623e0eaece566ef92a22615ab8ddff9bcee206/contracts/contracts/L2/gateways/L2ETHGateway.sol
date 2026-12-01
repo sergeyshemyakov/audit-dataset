@@ -14,11 +14,9 @@ import {GatewayBase} from "../../libraries/gateway/GatewayBase.sol";
 /// @dev The ETH are not held in the gateway. The ETH will be sent to the `L2CrossDomainMessenger` contract.
 /// On finalizing deposit, the Ether will be transfered from `L2CrossDomainMessenger`, then transfer to recipient.
 contract L2ETHGateway is GatewayBase, IL2ETHGateway {
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
     constructor() {
         _disableInitializers();
     }
@@ -32,11 +30,9 @@ contract L2ETHGateway is GatewayBase, IL2ETHGateway {
         GatewayBase._initialize(_counterpart, _router, _messenger);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2ETHGateway
     function withdrawETH(uint256 _amount, uint256 _gasLimit) external payable override {
@@ -76,11 +72,10 @@ contract L2ETHGateway is GatewayBase, IL2ETHGateway {
         emit FinalizeDepositETH(_from, _to, _amount, _data);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
+
     function _withdraw(address _to, uint256 _amount, bytes memory _data, uint256 _gasLimit)
         internal
         virtual

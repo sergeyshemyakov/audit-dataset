@@ -8,9 +8,25 @@ import {IL1DAValidator, L1DAValidatorOutput} from "./IL1DAValidator.sol";
 
 import {CalldataDA} from "./CalldataDA.sol";
 
-import {PubdataSource, BLS_MODULUS, PUBDATA_COMMITMENT_SIZE, PUBDATA_COMMITMENT_CLAIMED_VALUE_OFFSET, PUBDATA_COMMITMENT_COMMITMENT_OFFSET, BLOB_DA_INPUT_SIZE, POINT_EVALUATION_PRECOMPILE_ADDR} from "./DAUtils.sol";
+import {
+    BLOB_DA_INPUT_SIZE,
+    BLS_MODULUS,
+    POINT_EVALUATION_PRECOMPILE_ADDR,
+    PUBDATA_COMMITMENT_CLAIMED_VALUE_OFFSET,
+    PUBDATA_COMMITMENT_COMMITMENT_OFFSET,
+    PUBDATA_COMMITMENT_SIZE,
+    PubdataSource
+} from "./DAUtils.sol";
 
-import {PubdataCommitmentsEmpty, InvalidPubdataCommitmentsSize, BlobHashCommitmentError, EmptyBlobVersionHash, NonEmptyBlobVersionHash, PointEvalCallFailed, PointEvalFailed} from "./DAContractsErrors.sol";
+import {
+    BlobHashCommitmentError,
+    EmptyBlobVersionHash,
+    InvalidPubdataCommitmentsSize,
+    NonEmptyBlobVersionHash,
+    PointEvalCallFailed,
+    PointEvalFailed,
+    PubdataCommitmentsEmpty
+} from "./DAContractsErrors.sol";
 
 uint256 constant BLOBS_SUPPORTED = 6;
 
@@ -34,10 +50,8 @@ contract RollupL1DAValidator is IL1DAValidator, CalldataDA {
         uint256 versionedHashIndex = 0;
         // solhint-disable-next-line gas-length-in-loops
         for (uint256 i = 0; i < _pubdataCommitments.length; i += PUBDATA_COMMITMENT_SIZE) {
-            bytes32 blobCommitment = _getPublishedBlobCommitment(
-                versionedHashIndex,
-                _pubdataCommitments[i:i + PUBDATA_COMMITMENT_SIZE]
-            );
+            bytes32 blobCommitment =
+                _getPublishedBlobCommitment(versionedHashIndex, _pubdataCommitments[i:i + PUBDATA_COMMITMENT_SIZE]);
             publishedBlobCommitments[blobCommitment] = true;
             ++versionedHashIndex;
         }
@@ -65,7 +79,7 @@ contract RollupL1DAValidator is IL1DAValidator, CalldataDA {
         if (pubdataSource == uint8(PubdataSource.Blob)) {
             blobCommitments = _processBlobDA(blobsProvided, _maxBlobsSupported, l1DaInput[1:]);
         } else if (pubdataSource == uint8(PubdataSource.Calldata)) {
-            (blobCommitments, ) = _processCalldataDA(blobsProvided, fullPubdataHash, _maxBlobsSupported, l1DaInput[1:]);
+            (blobCommitments,) = _processCalldataDA(blobsProvided, fullPubdataHash, _maxBlobsSupported, l1DaInput[1:]);
         } else {
             revert("l1-da-validator/invalid-pubdata-source");
         }
@@ -75,8 +89,8 @@ contract RollupL1DAValidator is IL1DAValidator, CalldataDA {
         // This is mostly a sanity check and it is not strictly required.
         for (uint256 i = 0; i < _maxBlobsSupported; ++i) {
             if (
-                (blobsLinearHashes[i] == bytes32(0) && blobCommitments[i] != bytes32(0)) ||
-                (blobsLinearHashes[i] != bytes32(0) && blobCommitments[i] == bytes32(0))
+                (blobsLinearHashes[i] == bytes32(0) && blobCommitments[i] != bytes32(0))
+                    || (blobsLinearHashes[i] != bytes32(0) && blobCommitments[i] == bytes32(0))
             ) {
                 revert BlobHashCommitmentError(i, blobsLinearHashes[i] == bytes32(0), blobCommitments[i] == bytes32(0));
             }
@@ -100,9 +114,7 @@ contract RollupL1DAValidator is IL1DAValidator, CalldataDA {
 
         // First 16 bytes is the opening point. While we get the point as 16 bytes, the point evaluation precompile
         // requires it to be 32 bytes. The blob commitment must use the opening point as 16 bytes though.
-        bytes32 openingPoint = bytes32(
-            uint256(uint128(bytes16(_commitment[:PUBDATA_COMMITMENT_CLAIMED_VALUE_OFFSET])))
-        );
+        bytes32 openingPoint = bytes32(uint256(uint128(bytes16(_commitment[:PUBDATA_COMMITMENT_CLAIMED_VALUE_OFFSET]))));
 
         _pointEvaluationPrecompile(
             blobVersionedHash,
@@ -118,11 +130,11 @@ contract RollupL1DAValidator is IL1DAValidator, CalldataDA {
     /// @param _blobsProvided The number of blobs provided.
     /// @param _maxBlobsSupported Maximum number of blobs supported.
     /// @param _operatorDAInput Input used to verify that the blobs contain the data we expect.
-    function _processBlobDA(
-        uint256 _blobsProvided,
-        uint256 _maxBlobsSupported,
-        bytes calldata _operatorDAInput
-    ) internal view returns (bytes32[] memory blobsCommitments) {
+    function _processBlobDA(uint256 _blobsProvided, uint256 _maxBlobsSupported, bytes calldata _operatorDAInput)
+        internal
+        view
+        returns (bytes32[] memory blobsCommitments)
+    {
         blobsCommitments = new bytes32[](_maxBlobsSupported);
 
         // For blobs we expect to receive the commitments in the following format:
@@ -138,9 +150,8 @@ contract RollupL1DAValidator is IL1DAValidator, CalldataDA {
         // we iterate over the `_operatorDAInput`, while advancing the pointer by `BLOB_DA_INPUT_SIZE` each time
         for (uint256 i = 0; i < _blobsProvided; ++i) {
             bytes calldata commitmentData = _operatorDAInput[:PUBDATA_COMMITMENT_SIZE];
-            bytes32 prepublishedCommitment = bytes32(
-                _operatorDAInput[PUBDATA_COMMITMENT_SIZE:PUBDATA_COMMITMENT_SIZE + 32]
-            );
+            bytes32 prepublishedCommitment =
+                bytes32(_operatorDAInput[PUBDATA_COMMITMENT_SIZE:PUBDATA_COMMITMENT_SIZE + 32]);
 
             if (prepublishedCommitment != bytes32(0)) {
                 // We double check that this commitment has indeed been published.

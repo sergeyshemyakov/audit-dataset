@@ -2,18 +2,15 @@
 pragma solidity 0.8.15;
 
 import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.sol";
-
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
 import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol";
 import {L2OutputOracle} from "src/L1/L2OutputOracle.sol";
 import {ResourceMetering} from "src/L1/ResourceMetering.sol";
 import {SuperchainConfig} from "src/L1/SuperchainConfig.sol";
 import {SystemConfig} from "src/L1/SystemConfig.sol";
-
 import {L1Block} from "src/L2/L1Block.sol";
 import {Constants} from "src/libraries/Constants.sol";
 import {Hashing} from "src/libraries/Hashing.sol";
-
 import "src/libraries/PortalErrors.sol";
 import {Predeploys} from "src/libraries/Predeploys.sol";
 import {SafeCall} from "src/libraries/SafeCall.sol";
@@ -298,9 +295,7 @@ contract OptimismPortal is Initializable, ResourceMetering, ISemver {
         // `l2BlockNumber` in the `provenWithdrawals` mapping. A `withdrawalHash` can only be
         // proven once unless it is submitted again with a different outputRoot.
         provenWithdrawals[withdrawalHash] = ProvenWithdrawal({
-            outputRoot: outputRoot,
-            timestamp: uint128(block.timestamp),
-            l2OutputIndex: uint128(_l2OutputIndex)
+            outputRoot: outputRoot, timestamp: uint128(block.timestamp), l2OutputIndex: uint128(_l2OutputIndex)
         });
 
         // Emit a `WithdrawalProven` event.
@@ -474,12 +469,7 @@ contract OptimismPortal is Initializable, ResourceMetering, ISemver {
         }
 
         _depositTransaction({
-            _to: _to,
-            _mint: _mint,
-            _value: _value,
-            _gasLimit: _gasLimit,
-            _isCreation: _isCreation,
-            _data: _data
+            _to: _to, _mint: _mint, _value: _value, _gasLimit: _gasLimit, _isCreation: _isCreation, _data: _data
         });
     }
 
@@ -503,12 +493,7 @@ contract OptimismPortal is Initializable, ResourceMetering, ISemver {
         }
 
         _depositTransaction({
-            _to: _to,
-            _mint: msg.value,
-            _value: _value,
-            _gasLimit: _gasLimit,
-            _isCreation: _isCreation,
-            _data: _data
+            _to: _to, _mint: msg.value, _value: _value, _gasLimit: _gasLimit, _isCreation: _isCreation, _data: _data
         });
     }
 

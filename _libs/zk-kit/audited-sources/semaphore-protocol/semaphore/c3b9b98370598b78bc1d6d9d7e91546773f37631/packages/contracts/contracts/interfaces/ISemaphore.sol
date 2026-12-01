@@ -85,8 +85,7 @@ interface ISemaphore {
     ) external;
 
     /// @dev See {SemaphoreGroups-_removeMember}.
-    function removeMember(uint256 groupId, uint256 identityCommitment, uint256[] calldata merkleProofSiblings)
-        external;
+    function removeMember(uint256 groupId, uint256 identityCommitment, uint256[] calldata merkleProofSiblings) external;
 
     /// @dev Saves the nullifier hash to prevent double signaling and emits an event
     /// if the zero-knowledge proof is valid.

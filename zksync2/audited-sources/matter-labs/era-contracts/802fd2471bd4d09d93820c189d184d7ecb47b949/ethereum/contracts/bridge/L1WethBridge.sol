@@ -15,12 +15,10 @@ import "./interfaces/IWETH9.sol";
 import "./libraries/BridgeInitializationHelper.sol";
 
 import "../common/AllowListed.sol";
-
 import {L2_ETH_TOKEN_SYSTEM_CONTRACT_ADDR} from "../common/L2ContractAddresses.sol";
 import "../common/ReentrancyGuard.sol";
 import "../common/libraries/L2ContractHelper.sol";
 import "../common/libraries/UnsafeBytes.sol";
-
 import "../vendor/AddressAliasHelper.sol";
 
 /// @author Matter Labs
@@ -176,8 +174,9 @@ contract L1WethBridge is IL1Bridge, AllowListed, ReentrancyGuard {
         pure
         returns (bytes memory txCalldata)
     {
-        txCalldata =
-            abi.encodeCall(IL2Bridge.finalizeDeposit, (_l1Sender, _l2Receiver, _l1Token, _amount, new bytes(0)));
+        txCalldata = abi.encodeCall(
+            IL2Bridge.finalizeDeposit, (_l1Sender, _l2Receiver, _l1Token, _amount, new bytes(0))
+        );
     }
 
     /// @notice Withdraw funds from the initiated deposit, that failed when finalizing on L2.
@@ -190,7 +189,10 @@ contract L1WethBridge is IL1Bridge, AllowListed, ReentrancyGuard {
         uint256, // _l2MessageIndex,
         uint16, // _l2TxNumberInBlock,
         bytes32[] calldata // _merkleProof
-    ) external pure {
+    )
+        external
+        pure
+    {
         revert("Method not supported. ETH refund is handled by the zkSync contract.");
     }
 
@@ -214,9 +216,7 @@ contract L1WethBridge is IL1Bridge, AllowListed, ReentrancyGuard {
         if (alreadyFinalised) {
             // Check that the specified message was actually sent while withdrawing eth from L2.
             L2Message memory l2ToL1Message = L2Message({
-                txNumberInBlock: _l2TxNumberInBlock,
-                sender: L2_ETH_TOKEN_SYSTEM_CONTRACT_ADDR,
-                data: _message
+                txNumberInBlock: _l2TxNumberInBlock, sender: L2_ETH_TOKEN_SYSTEM_CONTRACT_ADDR, data: _message
             });
             bool success = zkSync.proveL2MessageInclusion(_l2BlockNumber, _l2MessageIndex, l2ToL1Message, _merkleProof);
             require(success, "vq");

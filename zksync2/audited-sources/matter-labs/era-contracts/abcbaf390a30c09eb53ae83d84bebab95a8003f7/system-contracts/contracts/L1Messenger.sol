@@ -2,12 +2,27 @@
 
 pragma solidity 0.8.20;
 
-import {IL1Messenger, L2ToL1Log, L2_L1_LOGS_TREE_DEFAULT_LEAF_HASH, L2_TO_L1_LOG_SERIALIZE_SIZE, STATE_DIFF_COMPRESSION_VERSION_NUMBER} from "./interfaces/IL1Messenger.sol";
+import {
+    COMPRESSOR_CONTRACT,
+    KNOWN_CODE_STORAGE_CONTRACT,
+    L2_TO_L1_LOGS_MERKLE_TREE_LEAVES,
+    MAX_ALLOWED_PUBDATA_PER_BATCH,
+    PUBDATA_CHUNK_PUBLISHER,
+    STATE_DIFF_ENTRY_SIZE,
+    SYSTEM_CONTEXT_CONTRACT,
+    SystemLogKey
+} from "./Constants.sol";
+import {
+    IL1Messenger,
+    L2ToL1Log,
+    L2_L1_LOGS_TREE_DEFAULT_LEAF_HASH,
+    L2_TO_L1_LOG_SERIALIZE_SIZE,
+    STATE_DIFF_COMPRESSION_VERSION_NUMBER
+} from "./interfaces/IL1Messenger.sol";
 import {ISystemContract} from "./interfaces/ISystemContract.sol";
-import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
 import {EfficientCall} from "./libraries/EfficientCall.sol";
+import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
 import {Utils} from "./libraries/Utils.sol";
-import {SystemLogKey, SYSTEM_CONTEXT_CONTRACT, KNOWN_CODE_STORAGE_CONTRACT, COMPRESSOR_CONTRACT, STATE_DIFF_ENTRY_SIZE, MAX_ALLOWED_PUBDATA_PER_BATCH, L2_TO_L1_LOGS_MERKLE_TREE_LEAVES, PUBDATA_CHUNK_PUBLISHER} from "./Constants.sol";
 
 /**
  * @author Matter Labs
@@ -64,11 +79,11 @@ contract L1Messenger is IL1Messenger, ISystemContract {
 
     /// @notice Sends L2ToL1Log.
     /// @dev Can be called only by a system contract.
-    function sendL2ToL1Log(
-        bool _isService,
-        bytes32 _key,
-        bytes32 _value
-    ) external onlyCallFromSystemContract returns (uint256 logIdInMerkleTree) {
+    function sendL2ToL1Log(bool _isService, bytes32 _key, bytes32 _value)
+        external
+        onlyCallFromSystemContract
+        returns (uint256 logIdInMerkleTree)
+    {
         L2ToL1Log memory l2ToL1Log = L2ToL1Log({
             l2ShardId: 0,
             isService: _isService,
@@ -144,21 +159,19 @@ contract L1Messenger is IL1Messenger, ISystemContract {
         // - keccakGasCost(64) and gasSpentOnMessageHashing when reconstructing Messages
         // - at most 1 time keccakGasCost(64) when building the Merkle tree (as merkle tree can contain
         // ~2*N nodes, where the first N nodes are leaves the hash of which is calculated on the previous step).
-        uint256 gasToPay = pubdataLen *
-            gasPerPubdataBytes +
-            keccakGasCost(L2_TO_L1_LOG_SERIALIZE_SIZE) +
-            3 *
-            keccakGasCost(64) +
-            gasSpentOnMessageHashing;
+        uint256 gasToPay = pubdataLen * gasPerPubdataBytes + keccakGasCost(L2_TO_L1_LOG_SERIALIZE_SIZE) + 3
+            * keccakGasCost(64) + gasSpentOnMessageHashing;
         SystemContractHelper.burnGas(Utils.safeCastToU32(gasToPay));
 
         emit L1MessageSent(msg.sender, hash, _message);
     }
 
     /// @dev Can be called only by KnownCodesStorage system contract.
-    function requestBytecodeL1Publication(
-        bytes32 _bytecodeHash
-    ) external override onlyCallFrom(address(KNOWN_CODE_STORAGE_CONTRACT)) {
+    function requestBytecodeL1Publication(bytes32 _bytecodeHash)
+        external
+        override
+        onlyCallFrom(address(KNOWN_CODE_STORAGE_CONTRACT))
+    {
         chainedL1BytecodesRevealDataHash = keccak256(abi.encode(chainedL1BytecodesRevealDataHash, _bytecodeHash));
 
         uint256 bytecodeLen = Utils.bytecodeLenInBytes(_bytecodeHash);
@@ -190,9 +203,10 @@ contract L1Messenger is IL1Messenger, ISystemContract {
     ///      part of the committed pubdata.
     /// @dev Performs calculation of L2ToL1Logs merkle tree root, "sends" such root and keccak256(totalL2ToL1Pubdata)
     /// to L1 using low-level (VM) L2Log.
-    function publishPubdataAndClearState(
-        bytes calldata _totalL2ToL1PubdataAndStateDiffs
-    ) external onlyCallFromBootloader {
+    function publishPubdataAndClearState(bytes calldata _totalL2ToL1PubdataAndStateDiffs)
+        external
+        onlyCallFromBootloader
+    {
         uint256 calldataPtr = 0;
 
         /// Check logs
@@ -221,9 +235,8 @@ contract L1Messenger is IL1Messenger, ISystemContract {
         while (nodesOnCurrentLevel > 1) {
             nodesOnCurrentLevel /= 2;
             for (uint256 i = 0; i < nodesOnCurrentLevel; ++i) {
-                l2ToL1LogsTreeArray[i] = keccak256(
-                    abi.encode(l2ToL1LogsTreeArray[2 * i], l2ToL1LogsTreeArray[2 * i + 1])
-                );
+                l2ToL1LogsTreeArray[i] =
+                    keccak256(abi.encode(l2ToL1LogsTreeArray[2 * i], l2ToL1LogsTreeArray[2 * i + 1]));
             }
         }
         bytes32 l2ToL1LogsTreeRoot = l2ToL1LogsTreeArray[0];
@@ -235,9 +248,8 @@ contract L1Messenger is IL1Messenger, ISystemContract {
         for (uint256 i = 0; i < numberOfMessages; ++i) {
             uint32 currentMessageLength = uint32(bytes4(_totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + 4]));
             calldataPtr += 4;
-            bytes32 hashedMessage = EfficientCall.keccak(
-                _totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + currentMessageLength]
-            );
+            bytes32 hashedMessage =
+                EfficientCall.keccak(_totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + currentMessageLength]);
             calldataPtr += currentMessageLength;
             reconstructedChainedMessagesHash = keccak256(abi.encode(reconstructedChainedMessagesHash, hashedMessage));
         }
@@ -251,9 +263,7 @@ contract L1Messenger is IL1Messenger, ISystemContract {
         calldataPtr += 4;
         bytes32 reconstructedChainedL1BytecodesRevealDataHash;
         for (uint256 i = 0; i < numberOfBytecodes; ++i) {
-            uint32 currentBytecodeLength = uint32(
-                bytes4(_totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + 4])
-            );
+            uint32 currentBytecodeLength = uint32(bytes4(_totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + 4]));
             calldataPtr += 4;
             reconstructedChainedL1BytecodesRevealDataHash = keccak256(
                 abi.encode(
@@ -276,8 +286,8 @@ contract L1Messenger is IL1Messenger, ISystemContract {
         /// body (`compressedStateDiffSize` bytes, 4 bytes number of state diffs, `numberOfStateDiffs` * `STATE_DIFF_ENTRY_SIZE` bytes for the uncompressed state diffs)
         /// encoded state diffs: [20bytes address][32bytes key][32bytes derived key][8bytes enum index][32bytes initial value][32bytes final value]
         require(
-            uint256(uint8(bytes1(_totalL2ToL1PubdataAndStateDiffs[calldataPtr]))) ==
-                STATE_DIFF_COMPRESSION_VERSION_NUMBER,
+            uint256(uint8(bytes1(_totalL2ToL1PubdataAndStateDiffs[calldataPtr])))
+                == STATE_DIFF_COMPRESSION_VERSION_NUMBER,
             "state diff compression version mismatch"
         );
         calldataPtr++;
@@ -288,8 +298,8 @@ contract L1Messenger is IL1Messenger, ISystemContract {
         uint8 enumerationIndexSize = uint8(bytes1(_totalL2ToL1PubdataAndStateDiffs[calldataPtr]));
         calldataPtr++;
 
-        bytes calldata compressedStateDiffs = _totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr +
-            compressedStateDiffSize];
+        bytes calldata compressedStateDiffs =
+            _totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + compressedStateDiffSize];
         calldataPtr += compressedStateDiffSize;
 
         bytes calldata totalL2ToL1Pubdata = _totalL2ToL1PubdataAndStateDiffs[:calldataPtr];
@@ -299,15 +309,12 @@ contract L1Messenger is IL1Messenger, ISystemContract {
         uint32 numberOfStateDiffs = uint32(bytes4(_totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + 4]));
         calldataPtr += 4;
 
-        bytes calldata stateDiffs = _totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr +
-            (numberOfStateDiffs * STATE_DIFF_ENTRY_SIZE)];
+        bytes calldata stateDiffs =
+            _totalL2ToL1PubdataAndStateDiffs[calldataPtr:calldataPtr + (numberOfStateDiffs * STATE_DIFF_ENTRY_SIZE)];
         calldataPtr += numberOfStateDiffs * STATE_DIFF_ENTRY_SIZE;
 
         bytes32 stateDiffHash = COMPRESSOR_CONTRACT.verifyCompressedStateDiffs(
-            numberOfStateDiffs,
-            enumerationIndexSize,
-            stateDiffs,
-            compressedStateDiffs
+            numberOfStateDiffs, enumerationIndexSize, stateDiffs, compressedStateDiffs
         );
 
         PUBDATA_CHUNK_PUBLISHER.chunkAndPublishPubdata(totalL2ToL1Pubdata);
@@ -318,9 +325,7 @@ contract L1Messenger is IL1Messenger, ISystemContract {
         /// Native (VM) L2 to L1 log
         SystemContractHelper.toL1(true, bytes32(uint256(SystemLogKey.L2_TO_L1_LOGS_TREE_ROOT_KEY)), l2ToL1LogsTreeRoot);
         SystemContractHelper.toL1(
-            true,
-            bytes32(uint256(SystemLogKey.TOTAL_L2_TO_L1_PUBDATA_KEY)),
-            EfficientCall.keccak(totalL2ToL1Pubdata)
+            true, bytes32(uint256(SystemLogKey.TOTAL_L2_TO_L1_PUBDATA_KEY)), EfficientCall.keccak(totalL2ToL1Pubdata)
         );
         SystemContractHelper.toL1(true, bytes32(uint256(SystemLogKey.STATE_DIFF_HASH_KEY)), stateDiffHash);
 

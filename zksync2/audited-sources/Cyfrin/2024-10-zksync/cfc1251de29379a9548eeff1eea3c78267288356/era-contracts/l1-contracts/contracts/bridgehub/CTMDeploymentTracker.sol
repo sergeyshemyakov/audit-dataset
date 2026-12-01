@@ -8,11 +8,18 @@ import {IBridgehub, L2TransactionRequestTwoBridgesInner} from "./IBridgehub.sol"
 import {ICTMDeploymentTracker} from "./ICTMDeploymentTracker.sol";
 
 import {IAssetRouterBase} from "../bridge/asset-router/IAssetRouterBase.sol";
-import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
 import {TWO_BRIDGES_MAGIC_VALUE} from "../common/Config.sol";
-import {L2_BRIDGEHUB_ADDR} from "../common/L2ContractAddresses.sol";
-import {OnlyBridgehub, CTMNotRegistered, NotOwnerViaRouter, NoEthAllowed, NotOwner, WrongCounterPart} from "./L1BridgehubErrors.sol";
 import {UnsupportedEncodingVersion} from "../common/L1ContractErrors.sol";
+import {L2_BRIDGEHUB_ADDR} from "../common/L2ContractAddresses.sol";
+import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
+import {
+    CTMNotRegistered,
+    NoEthAllowed,
+    NotOwner,
+    NotOwnerViaRouter,
+    OnlyBridgehub,
+    WrongCounterPart
+} from "./L1BridgehubErrors.sol";
 
 /// @dev The encoding version of the data.
 bytes1 constant CTM_DEPLOYMENT_TRACKER_ENCODING_VERSION = 0x01;
@@ -81,12 +88,12 @@ contract CTMDeploymentTracker is ICTMDeploymentTracker, ReentrancyGuard, Ownable
     /// @param _originalCaller the previous message sender
     /// @param _data the data of the transaction
     // slither-disable-next-line locked-ether
-    function bridgehubDeposit(
-        uint256 _chainId,
-        address _originalCaller,
-        uint256,
-        bytes calldata _data
-    ) external payable onlyBridgehub returns (L2TransactionRequestTwoBridgesInner memory request) {
+    function bridgehubDeposit(uint256 _chainId, address _originalCaller, uint256, bytes calldata _data)
+        external
+        payable
+        onlyBridgehub
+        returns (L2TransactionRequestTwoBridgesInner memory request)
+    {
         if (msg.value != 0) {
             revert NoEthAllowed();
         }
@@ -132,10 +139,13 @@ contract CTMDeploymentTracker is ICTMDeploymentTracker, ReentrancyGuard, Ownable
         uint256 _chainId,
         address _ctmL1Address,
         address _ctmL2Address
-    ) internal pure returns (L2TransactionRequestTwoBridgesInner memory request) {
+    )
+        internal
+        pure
+        returns (L2TransactionRequestTwoBridgesInner memory request)
+    {
         bytes memory l2TxCalldata = abi.encodeCall(
-            IBridgehub.setCTMAssetAddress,
-            (bytes32(uint256(uint160(_ctmL1Address))), _ctmL2Address)
+            IBridgehub.setCTMAssetAddress, (bytes32(uint256(uint160(_ctmL1Address))), _ctmL2Address)
         );
 
         request = L2TransactionRequestTwoBridgesInner({

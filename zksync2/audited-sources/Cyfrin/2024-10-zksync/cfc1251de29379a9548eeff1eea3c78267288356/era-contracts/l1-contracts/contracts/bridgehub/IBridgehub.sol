@@ -2,11 +2,11 @@
 // We use a floating point pragma here so it can be used within other projects that interact with the ZKsync ecosystem without using our exact pragma version.
 pragma solidity ^0.8.21;
 
-import {L2Message, L2Log, TxStatus} from "../common/Messaging.sol";
+import {IAssetHandler} from "../bridge/interfaces/IAssetHandler.sol";
 import {IL1AssetHandler} from "../bridge/interfaces/IL1AssetHandler.sol";
+import {L2Log, L2Message, TxStatus} from "../common/Messaging.sol";
 import {ICTMDeploymentTracker} from "./ICTMDeploymentTracker.sol";
 import {IMessageRoot} from "./IMessageRoot.sol";
-import {IAssetHandler} from "../bridge/interfaces/IAssetHandler.sol";
 
 struct L2TransactionRequestDirect {
     uint256 chainId;
@@ -65,10 +65,7 @@ interface IBridgehub is IAssetHandler, IL1AssetHandler {
 
     /// @notice CTM asset registered
     event AssetRegistered(
-        bytes32 indexed assetInfo,
-        address indexed _assetAddress,
-        bytes32 indexed additionalData,
-        address sender
+        bytes32 indexed assetInfo, address indexed _assetAddress, bytes32 indexed additionalData, address sender
     );
 
     event SettlementLayerRegistered(uint256 indexed chainId, bool indexed isWhitelisted);
@@ -148,13 +145,15 @@ interface IBridgehub is IAssetHandler, IL1AssetHandler {
         TxStatus _status
     ) external view returns (bool);
 
-    function requestL2TransactionDirect(
-        L2TransactionRequestDirect calldata _request
-    ) external payable returns (bytes32 canonicalTxHash);
+    function requestL2TransactionDirect(L2TransactionRequestDirect calldata _request)
+        external
+        payable
+        returns (bytes32 canonicalTxHash);
 
-    function requestL2TransactionTwoBridges(
-        L2TransactionRequestTwoBridgesOuter calldata _request
-    ) external payable returns (bytes32 canonicalTxHash);
+    function requestL2TransactionTwoBridges(L2TransactionRequestTwoBridgesOuter calldata _request)
+        external
+        payable
+        returns (bytes32 canonicalTxHash);
 
     function l2TransactionBaseCost(
         uint256 _chainId,
@@ -181,11 +180,8 @@ interface IBridgehub is IAssetHandler, IL1AssetHandler {
 
     function addTokenAssetId(bytes32 _baseTokenAssetId) external;
 
-    function setAddresses(
-        address _sharedBridge,
-        ICTMDeploymentTracker _l1CtmDeployer,
-        IMessageRoot _messageRoot
-    ) external;
+    function setAddresses(address _sharedBridge, ICTMDeploymentTracker _l1CtmDeployer, IMessageRoot _messageRoot)
+        external;
 
     event NewChain(uint256 indexed chainId, address chainTypeManager, address indexed chainGovernance);
 
@@ -211,11 +207,8 @@ interface IBridgehub is IAssetHandler, IL1AssetHandler {
     //     bytes calldata _diamondCut
     // ) external;
 
-    function forwardTransactionOnGateway(
-        uint256 _chainId,
-        bytes32 _canonicalTxHash,
-        uint64 _expirationTimestamp
-    ) external;
+    function forwardTransactionOnGateway(uint256 _chainId, bytes32 _canonicalTxHash, uint64 _expirationTimestamp)
+        external;
 
     function ctmAssetIdFromChainId(uint256 _chainId) external view returns (bytes32);
 

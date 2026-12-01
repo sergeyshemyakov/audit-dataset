@@ -2,7 +2,6 @@
 pragma solidity 0.8.24;
 
 import "../interfaces/ISigVerifyLib.sol";
-
 import "./BytesUtils.sol";
 import "./RsaVerify.sol";
 

@@ -50,11 +50,7 @@ contract CodecOptimized is ICodec {
     }
 
     /// @inheritdoc ICodec
-    function decodeProvedEvent(bytes calldata _data)
-        external
-        pure
-        returns (IInbox.ProvedEventPayload memory payload_)
-    {
+    function decodeProvedEvent(bytes calldata _data) external pure returns (IInbox.ProvedEventPayload memory payload_) {
         return LibProvedEventEncoder.decode(_data);
     }
 

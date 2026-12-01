@@ -2,7 +2,7 @@
 // We use a floating point pragma here so it can be used within other projects that interact with the ZKsync ecosystem without using our exact pragma version.
 pragma solidity ^0.8.20;
 
-import {MSG_VALUE_SYSTEM_CONTRACT, MSG_VALUE_SIMULATOR_IS_SYSTEM_BIT} from "../Constants.sol";
+import {MSG_VALUE_SIMULATOR_IS_SYSTEM_BIT, MSG_VALUE_SYSTEM_CONTRACT} from "../Constants.sol";
 import {Utils} from "./Utils.sol";
 
 // Addresses used for the compiler to be replaced with the
@@ -120,12 +120,10 @@ library SystemContractsCaller {
     /// @return success Whether the transaction has been successful.
     /// @return returnData The returndata of the transaction (revert reason in case the transaction has failed).
     /// @dev Note, that the `isSystem` flag can only be set when calling system contracts.
-    function systemCallWithReturndata(
-        uint32 gasLimit,
-        address to,
-        uint128 value,
-        bytes memory data
-    ) internal returns (bool success, bytes memory returnData) {
+    function systemCallWithReturndata(uint32 gasLimit, address to, uint128 value, bytes memory data)
+        internal
+        returns (bool success, bytes memory returnData)
+    {
         success = systemCall(gasLimit, to, value, data);
 
         uint256 size;
@@ -147,12 +145,10 @@ library SystemContractsCaller {
     /// @return returnData The returndata of the transaction. In case the transaction reverts, the error
     /// bubbles up to the parent frame.
     /// @dev Note, that the `isSystem` flag can only be set when calling system contracts.
-    function systemCallWithPropagatedRevert(
-        uint32 gasLimit,
-        address to,
-        uint128 value,
-        bytes memory data
-    ) internal returns (bytes memory returnData) {
+    function systemCallWithPropagatedRevert(uint32 gasLimit, address to, uint128 value, bytes memory data)
+        internal
+        returns (bytes memory returnData)
+    {
         bool success;
         (success, returnData) = systemCallWithReturndata(gasLimit, to, value, data);
 

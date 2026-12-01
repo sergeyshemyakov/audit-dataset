@@ -2,11 +2,11 @@
 
 pragma solidity 0.8.24;
 
-import {ZKChainStorage} from "../ZKChainStorage.sol";
+import {NotSettlementLayer, Unauthorized} from "../../../common/L1ContractErrors.sol";
 import {ReentrancyGuard} from "../../../common/ReentrancyGuard.sol";
 import {PriorityQueue} from "../../libraries/PriorityQueue.sol";
 import {PriorityTree} from "../../libraries/PriorityTree.sol";
-import {Unauthorized, NotSettlementLayer} from "../../../common/L1ContractErrors.sol";
+import {ZKChainStorage} from "../ZKChainStorage.sol";
 
 /// @title Base contract containing functions accessible to the other facets.
 /// @author Matter Labs

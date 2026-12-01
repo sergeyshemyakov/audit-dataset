@@ -65,7 +65,11 @@ contract L2Weth is ERC20PermitUpgradeable, IL2Weth, IL2StandardToken {
     function bridgeMint(
         address, // _to
         uint256 // _amount
-    ) external view override {
+    )
+        external
+        view
+        override
+    {
         revert("bridgeMint is not implemented! Use deposit/depositTo methods instead.");
     }
 

@@ -173,12 +173,13 @@ contract KailuaVerifier is ISemver {
                 break;
             }
         }
-        return (
-            numExpiredPermits,
-            numDelayedPermits,
-            expiredCollateral,
-            totalPermits - numExpiredPermits - numDelayedPermits
-        );
+        return
+            (
+                numExpiredPermits,
+                numDelayedPermits,
+                expiredCollateral,
+                totalPermits - numExpiredPermits - numDelayedPermits
+            );
     }
 
     /// @notice Returns the collateral required to acquire a fault proof permit

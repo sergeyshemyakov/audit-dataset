@@ -31,11 +31,9 @@ contract TestAggregatedAccountFactory {
             return TestAggregatedAccount(payable(addr));
         }
         ret = TestAggregatedAccount(
-            payable(
-                new ERC1967Proxy{salt: bytes32(salt)}(
+            payable(new ERC1967Proxy{salt: bytes32(salt)}(
                     address(accountImplementation), abi.encodeCall(TestAggregatedAccount.initialize, (owner))
-                )
-            )
+                ))
         );
     }
 

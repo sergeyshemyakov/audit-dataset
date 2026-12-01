@@ -195,10 +195,7 @@ contract SignalService is EssentialContract, ISignalService {
         }
     }
 
-    function _verifySignalReceived(uint64 _chainId, address _app, bytes32 _signal, bytes calldata _proof)
-        private
-        view
-    {
+    function _verifySignalReceived(uint64 _chainId, address _app, bytes32 _signal, bytes calldata _proof) private view {
         require(_app != address(0), ZERO_ADDRESS());
         require(_signal != bytes32(0), ZERO_VALUE());
 

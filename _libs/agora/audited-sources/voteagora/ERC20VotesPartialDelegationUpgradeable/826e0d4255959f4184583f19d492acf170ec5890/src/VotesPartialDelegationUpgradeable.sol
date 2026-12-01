@@ -9,7 +9,6 @@ import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import {SignatureChecker} from "@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol";
 import {SafeCast} from "@openzeppelin/contracts/utils/math/SafeCast.sol";
 import {Checkpoints} from "@openzeppelin/contracts/utils/structs/Checkpoints.sol";
-
 import {Time} from "@openzeppelin/contracts/utils/types/Time.sol";
 import {DelegationAdjustment, PartialDelegation} from "src/IVotesPartialDelegation.sol";
 import {IVotesPartialDelegation} from "src/IVotesPartialDelegation.sol";
@@ -393,8 +392,7 @@ abstract contract VotesPartialDelegationUpgradeable is
             DelegationAdjustment[] memory _fromNew = _calculateWeightDistribution($._delegatees[from], _fromVotes);
             for (uint256 i; i < _fromLength; i++) {
                 _delegationAdjustmentsFrom[i] = DelegationAdjustment({
-                    _delegatee: $._delegatees[from][i]._delegatee,
-                    _amount: _from[i]._amount - _fromNew[i]._amount
+                    _delegatee: $._delegatees[from][i]._delegatee, _amount: _from[i]._amount - _fromNew[i]._amount
                 });
             }
         }
@@ -407,12 +405,10 @@ abstract contract VotesPartialDelegationUpgradeable is
             DelegationAdjustment[] memory _toNew = _calculateWeightDistribution($._delegatees[to], _toVotes);
 
             for (uint256 i; i < _toLength; i++) {
-                _delegationAdjustmentsTo[i] = (
-                    DelegationAdjustment({
-                        _delegatee: $._delegatees[to][i]._delegatee,
-                        _amount: _toNew[i]._amount - _to[i]._amount
-                    })
-                );
+                _delegationAdjustmentsTo[i] =
+                (DelegationAdjustment({
+                        _delegatee: $._delegatees[to][i]._delegatee, _amount: _toNew[i]._amount - _to[i]._amount
+                    }));
             }
         }
         _aggregateDelegationAdjustmentsAndCreateCheckpoints(_delegationAdjustmentsFrom, _delegationAdjustmentsTo);
@@ -561,9 +557,10 @@ abstract contract VotesPartialDelegationUpgradeable is
     }
 
     function _hash(PartialDelegation memory partialDelegation) internal pure returns (bytes32) {
-        return keccak256(
-            abi.encode(PARTIAL_DELEGATION_TYPEHASH, partialDelegation._delegatee, partialDelegation._numerator)
-        );
+        return
+            keccak256(
+                abi.encode(PARTIAL_DELEGATION_TYPEHASH, partialDelegation._delegatee, partialDelegation._numerator)
+            );
     }
 
     /**

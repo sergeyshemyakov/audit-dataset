@@ -9,7 +9,6 @@ import "../interfaces/IEntryPoint.sol";
 import "../interfaces/IPaymaster.sol";
 
 import "../utils/Exec.sol";
-
 import "./Eip7702Support.sol";
 import "./Helpers.sol";
 import "./NonceManager.sol";
@@ -18,7 +17,6 @@ import "./StakeManager.sol";
 import "./UserOperationLib.sol";
 
 import "@openzeppelin/contracts/utils/ReentrancyGuardTransient.sol";
-
 import "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 import "@openzeppelin/contracts/utils/introspection/ERC165.sol";
 
@@ -60,7 +58,7 @@ contract EntryPoint is IEntryPoint, StakeManager, NonceManager, ReentrancyGuardT
     function supportsInterface(bytes4 interfaceId) public view virtual override returns (bool) {
         // note: solidity "type(IEntryPoint).interfaceId" is without inherited methods but we want to check everything
         return interfaceId
-            == (type(IEntryPoint).interfaceId ^ type(IStakeManager).interfaceId ^ type(INonceManager).interfaceId)
+                == (type(IEntryPoint).interfaceId ^ type(IStakeManager).interfaceId ^ type(INonceManager).interfaceId)
             || interfaceId == type(IEntryPoint).interfaceId || interfaceId == type(IStakeManager).interfaceId
             || interfaceId == type(INonceManager).interfaceId || super.supportsInterface(interfaceId);
     }
@@ -98,7 +96,9 @@ contract EntryPoint is IEntryPoint, StakeManager, NonceManager, ReentrancyGuardT
             bytes4 methodSig;
             assembly {
                 let len := callData.length
-                if gt(len, 3) { methodSig := calldataload(callData.offset) }
+                if gt(len, 3) {
+                    methodSig := calldataload(callData.offset)
+                }
             }
             if (methodSig == IAccountExecute.executeUserOp.selector) {
                 bytes memory executeUserOp = abi.encodeCall(IAccountExecute.executeUserOp, (userOp, opInfo.userOpHash));
@@ -473,7 +473,9 @@ contract EntryPoint is IEntryPoint, StakeManager, NonceManager, ReentrancyGuardT
             success := call(gasLimit, sender, 0, add(callData, 0x20), mload(callData), 0, 32)
             validationData := mload(0)
             // any return data size other than 32 is considered failure
-            if iszero(eq(returndatasize(), 32)) { success := 0 }
+            if iszero(eq(returndatasize(), 32)) {
+                success := 0
+            }
         }
         restoreFreePtr(saveFreePtr);
         if (!success) {
@@ -515,7 +517,9 @@ contract EntryPoint is IEntryPoint, StakeManager, NonceManager, ReentrancyGuardT
             uint256 pmVerificationGasLimit = mUserOp.paymasterVerificationGasLimit;
             try IPaymaster(paymaster).validatePaymasterUserOp{gas: pmVerificationGasLimit}(
                 op, opInfo.userOpHash, requiredPreFund
-            ) returns (bytes memory _context, uint256 _validationData) {
+            ) returns (
+                bytes memory _context, uint256 _validationData
+            ) {
                 context = _context;
                 validationData = _validationData;
             } catch {
@@ -676,8 +680,9 @@ contract EntryPoint is IEntryPoint, StakeManager, NonceManager, ReentrancyGuardT
                         try IPaymaster(paymaster).postOp{gas: mUserOp.paymasterPostOpGasLimit}(
                             mode, context, actualGasCost, gasPrice
                         ) {
-                            // solhint-disable-next-line no-empty-blocks
-                        } catch {
+                        // solhint-disable-next-line no-empty-blocks
+                        }
+                        catch {
                             bytes memory reason = Exec.getReturnData(REVERT_REASON_MAX_LEN);
                             revert PostOpReverted(reason);
                         }

@@ -14,11 +14,9 @@ contract ZkEvmVerifierV1 is IZkEvmVerifier, SP1Verifier {
         programVkey = _programVkey;
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IZkEvmVerifier
     function verifyBatch(bytes calldata proof, bytes32 publicInputHash) external view override {

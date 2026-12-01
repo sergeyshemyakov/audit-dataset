@@ -26,13 +26,14 @@ library LibAddress {
         }
 
         // Attempt to send Ether to the recipient address
-        (bool success,) = ExcessivelySafeCall.excessivelySafeCall(
-            _to,
-            _gasLimit,
-            _amount,
-            64, // return max 64 bytes
-            ""
-        );
+        (bool success,) =
+            ExcessivelySafeCall.excessivelySafeCall(
+                _to,
+                _gasLimit,
+                _amount,
+                64, // return max 64 bytes
+                ""
+            );
 
         // Ensure the transfer was successful
         if (!success) {

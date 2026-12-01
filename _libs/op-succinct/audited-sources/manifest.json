@@ -1,7 +1,502 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "collection": "_libs/op-succinct",
   "sources": [
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/access/Ownable.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/access/Ownable.sol",
+          "git_object": "6d4e866f4dae518d44e87eb0ba6e10b65b7cb7e1",
+          "git_mode": "100644",
+          "sha256": "9353af89436556f7ba8abb3f37a6677249aa4df6024fbfaa94f79ab2f44f3231"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/proxy/utils/Initializable.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/proxy/utils/Initializable.sol",
+          "git_object": "67a81e0a5f35743d0228aba21f38ef6277670b9f",
+          "git_mode": "100644",
+          "sha256": "36cf1b60e8da3e2bca15b187f775780310bb219c30dccd6258123c43fbf84ad8"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Address.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/utils/Address.sol",
+          "git_object": "b4d19692e4d8b029e48234b4126b0eef69e0309d",
+          "git_mode": "100644",
+          "sha256": "5cc1a5b7ccbc2f85e39e363c0ff185a2817651e6f17dd76dd706ece7068d9893"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/Context.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/utils/Context.sol",
+          "git_object": "f304065b46068cf2c19856506d063ef8f8585f1e",
+          "git_mode": "100644",
+          "sha256": "1458c260d010a08e4c20a4a517882259a23a4baa0b5bd9add9fb6d6a1549814a"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/math/Math.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/utils/math/Math.sol",
+          "git_object": "a2ecf68793274662a3181451e85855aaa923b0d0",
+          "git_mode": "100644",
+          "sha256": "2039c10e16da290896442997d33a7c9b3b0c8a43c6a7a34d4a1117366a2b7c5f"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/utils/math/SignedMath.sol",
+      "path_kind": "file",
+      "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d",
+      "files": [
+        {
+          "path": "contracts/utils/math/SignedMath.sol",
+          "git_object": "5a9d6068d7b1b13e50af7393caeac87c69f756d8",
+          "git_mode": "100644",
+          "sha256": "27125c61cb6f30d84019da07d2d8847a84d0224abeb4ec20849081240b5c3da4"
+        }
+      ]
+    },
+    {
+      "repository": "Vectorized/solady",
+      "repository_url": "https://github.com/Vectorized/solady",
+      "source_path": "src/utils/Clone.sol",
+      "path_kind": "file",
+      "commit": "502cc1ea718e6fa73b380635ee0868b0740595f0",
+      "files": [
+        {
+          "path": "src/utils/Clone.sol",
+          "git_object": "697a1ea88df862b2424e5925f4fec285be3521b0",
+          "git_mode": "100644",
+          "sha256": "aec251a65876561ea664a5376f89c7a7c67453579e56a580f5ff569a3881d581"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/lib-keccak",
+      "repository_url": "https://github.com/ethereum-optimism/lib-keccak",
+      "source_path": "contracts/lib/LibKeccak.sol",
+      "path_kind": "file",
+      "commit": "3b1e7bbb4cc23e9228097cfebe42aedaf3b8f2b9",
+      "files": [
+        {
+          "path": "contracts/lib/LibKeccak.sol",
+          "git_object": "8b201d4e9b6d9258d97c1757b1e01928beaf1414",
+          "git_mode": "100644",
+          "sha256": "78e5431946434b86376244fa4abaccaf93cb477b891a4cf9511f5887674e8cf2"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/L1/IOptimismPortal2.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/L1/IOptimismPortal2.sol",
+          "git_object": "bbf12c3fce4dcf314944c94f17408dd06d78eb19",
+          "git_mode": "100644",
+          "sha256": "1a7a513c306235dbebcee62eb3a3dbe08911d488a6177e160a742de12a588635"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/L1/IResourceMetering.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/L1/IResourceMetering.sol",
+          "git_object": "1c5a5174b33303149664fcea58c740c5ed00209a",
+          "git_mode": "100644",
+          "sha256": "33d1370dfac9bedcbe7920e413553605204498aa0fd6260c9a4e2d1426f4695c"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/L1/ISuperchainConfig.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/L1/ISuperchainConfig.sol",
+          "git_object": "dc83893958b09910f04bb14875a3505fac82d12c",
+          "git_mode": "100644",
+          "sha256": "9e02a4f36d03e89a7a97ba15d1ecb69e17c4237667c8dc94e389f16c33a38f57"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/L1/ISystemConfig.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/L1/ISystemConfig.sol",
+          "git_object": "e687a17e048bbc8793d29840d6f042abe7dc86f1",
+          "git_mode": "100644",
+          "sha256": "842ce708f5bf90905de382d3ba5bbe411b93bbffaf946ab73e7f173a089f685b"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/cannon/IPreimageOracle.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/cannon/IPreimageOracle.sol",
+          "git_object": "956876fd749672a7a5d55a198b838ffbc960dcee",
+          "git_mode": "100644",
+          "sha256": "2764f55807cc2f675ed9775ce1f0e2c10e5cefe734bdd1b72c3e2bd1bc3bd4e3"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/dispute/IAnchorStateRegistry.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/dispute/IAnchorStateRegistry.sol",
+          "git_object": "c52f424a2c2f615bdb333980dc8906ab817ed202",
+          "git_mode": "100644",
+          "sha256": "17365c1d3dcc02008be516abe4654863576808e9c43c28eadc5e7f5103aa484c"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/dispute/IBigStepper.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/dispute/IBigStepper.sol",
+          "git_object": "e5a8bd3ec34275903119987366f9744f5db15ab0",
+          "git_mode": "100644",
+          "sha256": "f7fda76b061668d180baaf0a46be870ea8b81e722326a5b93bf393a472c60cc4"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/dispute/IDelayedWETH.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/dispute/IDelayedWETH.sol",
+          "git_object": "7917b2cf6c510d551f3e1e74f06203eeda5d8288",
+          "git_mode": "100644",
+          "sha256": "a56a45bd7485cbd42ea3562695e854017bd39648a568af4635ac9e8b567a57c9"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/dispute/IDisputeGame.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/dispute/IDisputeGame.sol",
+          "git_object": "37653759875edbabf19d9ba0c30f0acebbe81646",
+          "git_mode": "100644",
+          "sha256": "90252af969a1b4d9a2bb56e44f7defd8a69d1e9d41f0d76bfec489168ce85169"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/dispute/IDisputeGameFactory.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/dispute/IDisputeGameFactory.sol",
+          "git_object": "789d470722915928117b5125ee1a9b045d71ebc7",
+          "git_mode": "100644",
+          "sha256": "70289d0f9d2c4804fa04dafdfc146a947147f4885dbbdca4b96a329d6668baa7"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/dispute/IFaultDisputeGame.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/dispute/IFaultDisputeGame.sol",
+          "git_object": "8cf4996019cd527332e6ba5c35c61b2c2bf908f5",
+          "git_mode": "100644",
+          "sha256": "dfe78f7a6307a0501284715f7a76d5d479a9db8780c8ef348970c72d9615fe8b"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/dispute/IInitializable.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/dispute/IInitializable.sol",
+          "git_object": "a3bb74b82f3a6959d5c8385e05ec61334f1e2b4a",
+          "git_mode": "100644",
+          "sha256": "5766f0ee30f91da3fb02c98eba6c095c72c6fb543f2ffcb5df6a5cf98818a508"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/interfaces/universal/ISemver.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/interfaces/universal/ISemver.sol",
+          "git_object": "22a5ddebdaf180987d07338e51c8f6b9adfa339b",
+          "git_mode": "100644",
+          "sha256": "f99418bb0e92ae42b2148222cde9332c19656a48b5077e6d226598b7b728f122"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/cannon/libraries/CannonTypes.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/cannon/libraries/CannonTypes.sol",
+          "git_object": "26d0a17edae4da60a66061d0f34129b01bf5b1ac",
+          "git_mode": "100644",
+          "sha256": "f253d1b19016099b73522a473e4804d0ef0ad8babc706d61b13ca4d78a2057b9"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/dispute/lib/Errors.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/dispute/lib/Errors.sol",
+          "git_object": "6ef1d282ba670976dca5101a7c9673a48eb23d6e",
+          "git_mode": "100644",
+          "sha256": "713f0eaa0e28861a38e0cbd50207de884f1b5604c2f22d2c09894a8d9d7154f1"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/dispute/lib/LibPosition.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/dispute/lib/LibPosition.sol",
+          "git_object": "9cff271920b4a712563ea93e51bc13997a26df9b",
+          "git_mode": "100644",
+          "sha256": "a996068005ddb3bf69f819ab9bcd0b48945fcb5f9f0dee737fda31201f97b407"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/dispute/lib/LibUDT.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/dispute/lib/LibUDT.sol",
+          "git_object": "780738a79743fb9b42b6bfd5365f173926705d8d",
+          "git_mode": "100644",
+          "sha256": "0417d94c2fe0586609fbe97837f24a83aa2657756afb5e984db88c9d055625d9"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/dispute/lib/Types.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/dispute/lib/Types.sol",
+          "git_object": "9c3648a8b9add124668b0cac2dacadf721987e67",
+          "git_mode": "100644",
+          "sha256": "fcb40b0d220950f9f7a720eb30c06f312a7bfab9b8f0bc10408f5d6d51b456bd"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Types.sol",
+      "path_kind": "file",
+      "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Types.sol",
+          "git_object": "7e9a65654bc19f3a3ebd2851d99905b662ba17a5",
+          "git_mode": "100644",
+          "sha256": "6ae090d13ca953e5f9fd7bb4324594e180457fcafe5d56c67d7594ba9117ec54"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/L1/ResourceMetering.sol",
+      "path_kind": "file",
+      "commit": "ec45f6634ab2855a4ae5d30c4e240d79f081d689",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/L1/ResourceMetering.sol",
+          "git_object": "feeabe14ee1787760a91010a866c7bd66c23d1a7",
+          "git_mode": "100644",
+          "sha256": "7460e7d95763331c7b43026d8158a575958aa205ba71830ae0d3aa284f095420"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Arithmetic.sol",
+      "path_kind": "file",
+      "commit": "ec45f6634ab2855a4ae5d30c4e240d79f081d689",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Arithmetic.sol",
+          "git_object": "dfd47274f7f96ec5ba52d9468734ec4491272550",
+          "git_mode": "100644",
+          "sha256": "7ccf46598798efd1ac048df7defb015fe574d887abf261247e599f0282dc1dca"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Burn.sol",
+      "path_kind": "file",
+      "commit": "ec45f6634ab2855a4ae5d30c4e240d79f081d689",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Burn.sol",
+          "git_object": "8e92a1b9f8727f12797af460db5a1037bc7835c8",
+          "git_mode": "100644",
+          "sha256": "05c7fa8b91c857bc61f8e5394e2e0b03f8de30cb9c9895517d59a42f130dbea3"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Constants.sol",
+      "path_kind": "file",
+      "commit": "ec45f6634ab2855a4ae5d30c4e240d79f081d689",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Constants.sol",
+          "git_object": "e86010421d347a99c37d890ead4ad77ac39c28f3",
+          "git_mode": "100644",
+          "sha256": "b11b679a798d9a5cabdfe3a7e0589c28af9382e654988a18abfb3fec707fc733"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/libraries/Types.sol",
+      "path_kind": "file",
+      "commit": "ec45f6634ab2855a4ae5d30c4e240d79f081d689",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/libraries/Types.sol",
+          "git_object": "36582d5d3354f7a7682f112b846c6933fdae35c4",
+          "git_mode": "100644",
+          "sha256": "a614d809339e5a32aed5d9551fe64d6a96e2a8996aa3a9efd3563a1f14346757"
+        }
+      ]
+    },
+    {
+      "repository": "ethereum-optimism/optimism",
+      "repository_url": "https://github.com/ethereum-optimism/optimism",
+      "source_path": "packages/contracts-bedrock/src/universal/ISemver.sol",
+      "path_kind": "file",
+      "commit": "ec45f6634ab2855a4ae5d30c4e240d79f081d689",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/universal/ISemver.sol",
+          "git_object": "22a5ddebdaf180987d07338e51c8f6b9adfa339b",
+          "git_mode": "100644",
+          "sha256": "f99418bb0e92ae42b2148222cde9332c19656a48b5077e6d226598b7b728f122"
+        }
+      ]
+    },
     {
       "repository": "succinctlabs/op-succinct",
       "repository_url": "https://github.com/succinctlabs/op-succinct",
@@ -13,7 +508,7 @@
           "path": "contracts/src/OPSuccinctL2OutputOracle.sol",
           "git_object": "5dd9ae4b5f2827ad5d55debfe7b2778e8c28fb5d",
           "git_mode": "100644",
-          "sha256": "aa8cdabda51b6e0912ef674fa8ac074bfe64055431cd894fecadbf5ca67b7cae"
+          "sha256": "b78e31ce3ea219ac51f9352823a9633378ba80847ddaabe86f872d81e10596bd"
         }
       ]
     },
@@ -28,7 +523,7 @@
           "path": "contracts/src/validity/OPSuccinctDisputeGame.sol",
           "git_object": "f814afd336213ff644278df78a24823d2bf931d4",
           "git_mode": "100644",
-          "sha256": "b09dea7e1152b0f24569f3b302373b46f77aeeca56802214abb07f679acd3c69"
+          "sha256": "731860a7c0330dfa767f03d351d13383577bdc26204e6f6e7a8bb684e651410a"
         }
       ]
     },
@@ -43,7 +538,7 @@
           "path": "contracts/src/validity/OPSuccinctL2OutputOracle.sol",
           "git_object": "f54d7aa61528cc3b36ce3e0098c5a99920f6047e",
           "git_mode": "100644",
-          "sha256": "d8216ce63ca36904c1c3cc47cba4eb341c24ab077e74fc87983557ab25b83127"
+          "sha256": "d96dee8a662009fb7ac0aa43f843a974a52d8fb602a071a93743bcd14d58d24c"
         }
       ]
     },
@@ -58,7 +553,7 @@
           "path": "contracts/src/fp/OPSuccinctFaultDisputeGame.sol",
           "git_object": "28a1529a637395e8d26806a32b925365d032d1d6",
           "git_mode": "100644",
-          "sha256": "f1b7e3b66613afdaf3bf3c5ca6fd93e308b1b348bd18a06bdab74f16434ef3b2"
+          "sha256": "4dd49edc9d26c57133d852d1a73f9193673b572780f5d4a43db042bb1f7b6964"
         }
       ]
     },
@@ -73,7 +568,7 @@
           "path": "contracts/src/fp/AccessManager.sol",
           "git_object": "2c148196105f810a193045b44797fbd0a09970f3",
           "git_mode": "100644",
-          "sha256": "0a1869c52c7d096be3dbc5fcaf2aabed29386fceefa2f19906f4aaf1cfed28cc"
+          "sha256": "2fb0852e0679c7d9f0ee61f9566ade8301675a9f42a763f1c39a1e57ef9fc0c7"
         }
       ]
     },
@@ -88,7 +583,7 @@
           "path": "contracts/src/validity/OPSuccinctDisputeGame.sol",
           "git_object": "e47c856320e5cf950e7a00efa3b4bb60159b679c",
           "git_mode": "100644",
-          "sha256": "96c48b73fff849614cecc59065c4868037567e79ae6a902b406a5a6c4b2eae37"
+          "sha256": "c00b933bedea032e634565e1fc6846af5df47577d166473cce84e2d0edab6396"
         }
       ]
     },
@@ -103,7 +598,7 @@
           "path": "contracts/src/validity/OPSuccinctL2OutputOracle.sol",
           "git_object": "67f1097e7983e57388b3976a61f98862d9d1550d",
           "git_mode": "100644",
-          "sha256": "43c17e1cccfa4b304ef60251d8037ae699005daa5a50d62dfa76f7639c8d538d"
+          "sha256": "fe4589e7838466c239b4c7787a4e2c0d2a506770ebdd5624ae86a2ff80917bb4"
         }
       ]
     },
@@ -118,7 +613,22 @@
           "path": "contracts/src/fp/OPSuccinctFaultDisputeGame.sol",
           "git_object": "33d63a0a513707081e796ec0a5b4722bd4bac0ed",
           "git_mode": "100644",
-          "sha256": "46baefa5c5584a6dad061d99d00cbf90346cfd615ce93b37c2d2b6115d4bfa27"
+          "sha256": "89f5beb15ec1aad0f31409c535c82c84856e19fc80063ae5d1c1d0f20017572b"
+        }
+      ]
+    },
+    {
+      "repository": "succinctlabs/op-succinct",
+      "repository_url": "https://github.com/succinctlabs/op-succinct",
+      "source_path": "contracts/src/fp/AccessManager.sol",
+      "path_kind": "file",
+      "commit": "99a540bcf7997902b34e2e85bc5d37012307c408",
+      "files": [
+        {
+          "path": "contracts/src/fp/AccessManager.sol",
+          "git_object": "1c8c86bc35bf03c5cb85e07aa97ebd751fd0c153",
+          "git_mode": "100644",
+          "sha256": "d1e4b35cd1f8f2b27e6e035e5f8cfd4a4bb0e302a475ca770dfdd78b81d7561b"
         }
       ]
     },
@@ -133,7 +643,37 @@
           "path": "contracts/src/fp/OPSuccinctFaultDisputeGame.sol",
           "git_object": "6c07a5ef2cbc0dbb9677e8ff0f120bd6cb1191b5",
           "git_mode": "100644",
-          "sha256": "5ec8cc5cae1e927f10ffb1f166b8e083cc13964333d1104b12cb72df56da7a09"
+          "sha256": "61e5bc533d33998686475358126ef4aefd1150fb5296eb7dbedf13f1f178378f"
+        }
+      ]
+    },
+    {
+      "repository": "succinctlabs/op-succinct",
+      "repository_url": "https://github.com/succinctlabs/op-succinct",
+      "source_path": "contracts/src/fp/lib/Errors.sol",
+      "path_kind": "file",
+      "commit": "99a540bcf7997902b34e2e85bc5d37012307c408",
+      "files": [
+        {
+          "path": "contracts/src/fp/lib/Errors.sol",
+          "git_object": "3a1d7835bc5737cdf790b9eda85169aa33a2e6ff",
+          "git_mode": "100644",
+          "sha256": "fde75d62064880eda0f248592d5dc7dd001cee39731b112544c316a1b76e5a06"
+        }
+      ]
+    },
+    {
+      "repository": "succinctlabs/op-succinct",
+      "repository_url": "https://github.com/succinctlabs/op-succinct",
+      "source_path": "contracts/src/lib/Types.sol",
+      "path_kind": "file",
+      "commit": "99a540bcf7997902b34e2e85bc5d37012307c408",
+      "files": [
+        {
+          "path": "contracts/src/lib/Types.sol",
+          "git_object": "62cb9bdb288f7fc66224852cb715a5e46dfb13d6",
+          "git_mode": "100644",
+          "sha256": "0f7d7e14d44dcbb5b9d7cf20db70b4500058e716af2925d9b2b14d0ab106df73"
         }
       ]
     },
@@ -148,7 +688,52 @@
           "path": "contracts/src/OPSuccinctL2OutputOracle.sol",
           "git_object": "86666bd5ebf2daed003f5f9aa9cea56e2599b9f9",
           "git_mode": "100644",
-          "sha256": "2450ec1d2b23ed17a63e1c1b5c9650c0f304777c616897b421254370a8cfbd72"
+          "sha256": "38ab1b47200dc37b66708837fcf003ebf74f809d05b4dc9d25089dbf3f61a710"
+        }
+      ]
+    },
+    {
+      "repository": "succinctlabs/sp1-contracts",
+      "repository_url": "https://github.com/succinctlabs/sp1-contracts",
+      "source_path": "contracts/src/ISP1Verifier.sol",
+      "path_kind": "file",
+      "commit": "90d99052cf7880fe521f5fb0974b9c51056f9619",
+      "files": [
+        {
+          "path": "contracts/src/ISP1Verifier.sol",
+          "git_object": "63af96f762fcdc07e3d4176036e2ba962af0ec8b",
+          "git_mode": "100644",
+          "sha256": "c35067279f0518cf52583629853f9bacfc14b5c6a949b587dd4a4ba8c61575d7"
+        }
+      ]
+    },
+    {
+      "repository": "succinctlabs/sp1-contracts",
+      "repository_url": "https://github.com/succinctlabs/sp1-contracts",
+      "source_path": "contracts/src/ISP1Verifier.sol",
+      "path_kind": "file",
+      "commit": "dd93a9932dd6a627dd5b8f91e668a61fdc6618f5",
+      "files": [
+        {
+          "path": "contracts/src/ISP1Verifier.sol",
+          "git_object": "63af96f762fcdc07e3d4176036e2ba962af0ec8b",
+          "git_mode": "100644",
+          "sha256": "c35067279f0518cf52583629853f9bacfc14b5c6a949b587dd4a4ba8c61575d7"
+        }
+      ]
+    },
+    {
+      "repository": "transmissions11/solmate",
+      "repository_url": "https://github.com/transmissions11/solmate",
+      "source_path": "src/utils/FixedPointMathLib.sol",
+      "path_kind": "file",
+      "commit": "8f9b23f8838670afda0fd8983f2c41e8037ae6bc",
+      "files": [
+        {
+          "path": "src/utils/FixedPointMathLib.sol",
+          "git_object": "b09d81bb2baa1704d55ece6a1ed5747f5856462b",
+          "git_mode": "100644",
+          "sha256": "8b6cf88aa74633b1da9910fd0063138dc2aa5ac64e232361ccb300610865f890"
         }
       ]
     }
@@ -274,5 +859,405 @@
       "reason": "path kind zk is not fetched"
     }
   ],
-  "unavailable": []
+  "unavailable": [],
+  "imports": {
+    "succinctlabs/op-succinct": {
+      "99a540bcf7997902b34e2e85bc5d37012307c408": {
+        "contracts/lib/openzeppelin-contracts/contracts/access/Ownable.sol": [
+          {
+            "import": "../utils/Context.sol",
+            "path": "contracts/lib/openzeppelin-contracts/contracts/utils/Context.sol"
+          }
+        ],
+        "contracts/lib/openzeppelin-contracts/contracts/utils/Context.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/L1/IOptimismPortal2.sol": [
+          {
+            "import": "src/libraries/Types.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/libraries/Types.sol"
+          },
+          {
+            "import": "src/dispute/lib/LibUDT.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/LibUDT.sol"
+          },
+          {
+            "import": "interfaces/dispute/IDisputeGame.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDisputeGame.sol"
+          },
+          {
+            "import": "interfaces/dispute/IDisputeGameFactory.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDisputeGameFactory.sol"
+          },
+          {
+            "import": "interfaces/L1/ISystemConfig.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/L1/ISystemConfig.sol"
+          },
+          {
+            "import": "interfaces/L1/ISuperchainConfig.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/L1/ISuperchainConfig.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/L1/IResourceMetering.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/L1/ISuperchainConfig.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/L1/ISystemConfig.sol": [
+          {
+            "import": "interfaces/L1/IResourceMetering.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/L1/IResourceMetering.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/cannon/IPreimageOracle.sol": [
+          {
+            "import": "@lib-keccak/LibKeccak.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/lib/lib-keccak/contracts/lib/LibKeccak.sol"
+          },
+          {
+            "import": "src/cannon/libraries/CannonTypes.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/cannon/libraries/CannonTypes.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IAnchorStateRegistry.sol": [
+          {
+            "import": "interfaces/dispute/IDisputeGame.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDisputeGame.sol"
+          },
+          {
+            "import": "interfaces/dispute/IFaultDisputeGame.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IFaultDisputeGame.sol"
+          },
+          {
+            "import": "interfaces/dispute/IDisputeGameFactory.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDisputeGameFactory.sol"
+          },
+          {
+            "import": "interfaces/L1/ISuperchainConfig.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/L1/ISuperchainConfig.sol"
+          },
+          {
+            "import": "interfaces/L1/IOptimismPortal2.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/L1/IOptimismPortal2.sol"
+          },
+          {
+            "import": "src/dispute/lib/Types.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/Types.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IBigStepper.sol": [
+          {
+            "import": "interfaces/cannon/IPreimageOracle.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/cannon/IPreimageOracle.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDelayedWETH.sol": [
+          {
+            "import": "interfaces/L1/ISuperchainConfig.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/L1/ISuperchainConfig.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDisputeGame.sol": [
+          {
+            "import": "interfaces/dispute/IInitializable.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IInitializable.sol"
+          },
+          {
+            "import": "src/dispute/lib/Types.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/Types.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDisputeGameFactory.sol": [
+          {
+            "import": "interfaces/dispute/IDisputeGame.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDisputeGame.sol"
+          },
+          {
+            "import": "src/dispute/lib/Types.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/Types.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IFaultDisputeGame.sol": [
+          {
+            "import": "interfaces/dispute/IDisputeGame.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDisputeGame.sol"
+          },
+          {
+            "import": "interfaces/dispute/IDelayedWETH.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDelayedWETH.sol"
+          },
+          {
+            "import": "interfaces/dispute/IAnchorStateRegistry.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IAnchorStateRegistry.sol"
+          },
+          {
+            "import": "interfaces/dispute/IBigStepper.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IBigStepper.sol"
+          },
+          {
+            "import": "src/libraries/Types.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/libraries/Types.sol"
+          },
+          {
+            "import": "src/dispute/lib/Types.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/Types.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IInitializable.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/interfaces/universal/ISemver.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/lib/lib-keccak/contracts/lib/LibKeccak.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/cannon/libraries/CannonTypes.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/Errors.sol": [
+          {
+            "import": "src/dispute/lib/LibUDT.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/LibUDT.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/LibPosition.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/LibUDT.sol": [
+          {
+            "import": "src/dispute/lib/LibPosition.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/LibPosition.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/Types.sol": [
+          {
+            "import": "src/dispute/lib/LibUDT.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/LibUDT.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/libraries/Types.sol": [],
+        "contracts/lib/solady/src/utils/Clone.sol": [],
+        "contracts/lib/sp1-contracts/contracts/src/ISP1Verifier.sol": [],
+        "contracts/src/fp/AccessManager.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "path": "contracts/lib/openzeppelin-contracts/contracts/access/Ownable.sol"
+          }
+        ],
+        "contracts/src/fp/OPSuccinctFaultDisputeGame.sol": [
+          {
+            "import": "@solady/utils/Clone.sol",
+            "path": "contracts/lib/solady/src/utils/Clone.sol"
+          },
+          {
+            "import": "src/dispute/lib/Types.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/Types.sol"
+          },
+          {
+            "import": "src/dispute/lib/Errors.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/dispute/lib/Errors.sol"
+          },
+          {
+            "import": "src/fp/lib/Errors.sol",
+            "path": "contracts/src/fp/lib/Errors.sol"
+          },
+          {
+            "import": "src/lib/Types.sol",
+            "path": "contracts/src/lib/Types.sol"
+          },
+          {
+            "import": "interfaces/universal/ISemver.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/universal/ISemver.sol"
+          },
+          {
+            "import": "interfaces/dispute/IDisputeGameFactory.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDisputeGameFactory.sol"
+          },
+          {
+            "import": "interfaces/dispute/IDisputeGame.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IDisputeGame.sol"
+          },
+          {
+            "import": "@sp1-contracts/src/ISP1Verifier.sol",
+            "path": "contracts/lib/sp1-contracts/contracts/src/ISP1Verifier.sol"
+          },
+          {
+            "import": "interfaces/dispute/IAnchorStateRegistry.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/interfaces/dispute/IAnchorStateRegistry.sol"
+          },
+          {
+            "import": "src/fp/AccessManager.sol",
+            "path": "contracts/src/fp/AccessManager.sol"
+          }
+        ],
+        "contracts/src/fp/lib/Errors.sol": [],
+        "contracts/src/lib/Types.sol": []
+      },
+      "b73cc7d008fc0a39d41b9ce384dff2d85b6eaa3e": {
+        "contracts/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol": [
+          {
+            "import": "../../utils/Address.sol",
+            "path": "contracts/lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          }
+        ],
+        "contracts/lib/openzeppelin-contracts/contracts/utils/Address.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol": [
+          {
+            "import": "../../utils/Address.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/Address.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/Math.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/lib/solmate/src/utils/FixedPointMathLib.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/L1/ResourceMetering.sol": [
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "src/libraries/Burn.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/libraries/Burn.sol"
+          },
+          {
+            "import": "src/libraries/Arithmetic.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/libraries/Arithmetic.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/libraries/Arithmetic.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/math/SignedMath.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/lib/openzeppelin-contracts/contracts/utils/math/SignedMath.sol"
+          },
+          {
+            "import": "@rari-capital/solmate/src/utils/FixedPointMathLib.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/lib/solmate/src/utils/FixedPointMathLib.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/libraries/Burn.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/libraries/Constants.sol": [
+          {
+            "import": "src/L1/ResourceMetering.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/L1/ResourceMetering.sol"
+          }
+        ],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/libraries/Types.sol": [],
+        "contracts/lib/optimism/packages/contracts-bedrock/src/universal/ISemver.sol": [],
+        "contracts/lib/sp1-contracts/contracts/src/ISP1Verifier.sol": [],
+        "contracts/src/OPSuccinctL2OutputOracle.sol": [
+          {
+            "import": "@openzeppelin/contracts/proxy/utils/Initializable.sol",
+            "path": "contracts/lib/openzeppelin-contracts/contracts/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@optimism/src/universal/ISemver.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/universal/ISemver.sol"
+          },
+          {
+            "import": "@optimism/src/libraries/Types.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/libraries/Types.sol"
+          },
+          {
+            "import": "@optimism/src/libraries/Constants.sol",
+            "path": "contracts/lib/optimism/packages/contracts-bedrock/src/libraries/Constants.sol"
+          },
+          {
+            "import": "@sp1-contracts/src/ISP1Verifier.sol",
+            "path": "contracts/lib/sp1-contracts/contracts/src/ISP1Verifier.sol"
+          }
+        ]
+      }
+    }
+  },
+  "trees": {
+    "succinctlabs/op-succinct": {
+      "99a540bcf7997902b34e2e85bc5d37012307c408": {
+        "mounts": {
+          "contracts/lib/lib-keccak": {
+            "repository": "ethereum-optimism/lib-keccak",
+            "commit": "3b1e7bbb4cc23e9228097cfebe42aedaf3b8f2b9"
+          },
+          "contracts/lib/openzeppelin-contracts": {
+            "repository": "OpenZeppelin/openzeppelin-contracts",
+            "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d"
+          },
+          "contracts/lib/optimism": {
+            "repository": "ethereum-optimism/optimism",
+            "commit": "70fa4491f45b3d5d493394da2a154e3f22b61a5a"
+          },
+          "contracts/lib/optimism/packages/contracts-bedrock/lib/lib-keccak": {
+            "repository": "ethereum-optimism/lib-keccak",
+            "commit": "3b1e7bbb4cc23e9228097cfebe42aedaf3b8f2b9"
+          },
+          "contracts/lib/solady": {
+            "repository": "Vectorized/solady",
+            "commit": "502cc1ea718e6fa73b380635ee0868b0740595f0"
+          },
+          "contracts/lib/sp1-contracts": {
+            "repository": "succinctlabs/sp1-contracts",
+            "commit": "90d99052cf7880fe521f5fb0974b9c51056f9619"
+          }
+        },
+        "vendored": [],
+        "packages": {}
+      },
+      "b73cc7d008fc0a39d41b9ce384dff2d85b6eaa3e": {
+        "mounts": {
+          "contracts/lib/openzeppelin-contracts": {
+            "repository": "OpenZeppelin/openzeppelin-contracts",
+            "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d"
+          },
+          "contracts/lib/optimism": {
+            "repository": "ethereum-optimism/optimism",
+            "commit": "ec45f6634ab2855a4ae5d30c4e240d79f081d689"
+          },
+          "contracts/lib/optimism/packages/contracts-bedrock/lib/openzeppelin-contracts": {
+            "repository": "OpenZeppelin/openzeppelin-contracts",
+            "commit": "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d"
+          },
+          "contracts/lib/optimism/packages/contracts-bedrock/lib/solmate": {
+            "repository": "transmissions11/solmate",
+            "commit": "8f9b23f8838670afda0fd8983f2c41e8037ae6bc"
+          },
+          "contracts/lib/sp1-contracts": {
+            "repository": "succinctlabs/sp1-contracts",
+            "commit": "dd93a9932dd6a627dd5b8f91e668a61fdc6618f5"
+          }
+        },
+        "vendored": [],
+        "packages": {}
+      }
+    }
+  },
+  "dependencies": {
+    "OpenZeppelin/openzeppelin-contracts": {
+      "url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "commits": {
+        "ecd2ca2cd7cac116f7a37d0e474bbb3d7d5e1c4d": 1660157337
+      }
+    },
+    "Vectorized/solady": {
+      "url": "https://github.com/Vectorized/solady",
+      "commits": {
+        "502cc1ea718e6fa73b380635ee0868b0740595f0": 1704647326
+      }
+    },
+    "ethereum-optimism/lib-keccak": {
+      "url": "https://github.com/ethereum-optimism/lib-keccak",
+      "commits": {
+        "3b1e7bbb4cc23e9228097cfebe42aedaf3b8f2b9": 1730995113
+      }
+    },
+    "ethereum-optimism/optimism": {
+      "url": "https://github.com/ethereum-optimism/optimism",
+      "commits": {
+        "70fa4491f45b3d5d493394da2a154e3f22b61a5a": 1739226219,
+        "ec45f6634ab2855a4ae5d30c4e240d79f081d689": 1723023640
+      }
+    },
+    "succinctlabs/sp1-contracts": {
+      "url": "https://github.com/succinctlabs/sp1-contracts",
+      "commits": {
+        "90d99052cf7880fe521f5fb0974b9c51056f9619": 1733175670,
+        "dd93a9932dd6a627dd5b8f91e668a61fdc6618f5": 1723689517
+      }
+    },
+    "transmissions11/solmate": {
+      "url": "https://github.com/transmissions11/solmate",
+      "commits": {
+        "8f9b23f8838670afda0fd8983f2c41e8037ae6bc": 1654149387
+      }
+    }
+  }
 }

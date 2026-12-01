@@ -16,7 +16,6 @@ contract EntryPoint is StakeManager {
     enum PaymentMode {
         paymasterStake, // if paymaster is set, use paymaster's stake to pay.
         walletStake // pay with wallet deposit.
-
     }
 
     uint256 public immutable paymasterStake;
@@ -108,9 +107,7 @@ contract EntryPoint is StakeManager {
                 uint256 prefund;
                 PaymentMode paymentMode;
                 (prefund, paymentMode, context) = _validatePrepayment(i, op, requestId);
-                assembly {
-                    contextOffset := context
-                }
+                assembly { contextOffset := context }
                 opInfos[i] = UserOpInfo(
                     requestId, prefund, paymentMode, contextOffset, preGas - gasleft() + op.preVerificationGas
                 );
@@ -124,9 +121,7 @@ contract EntryPoint is StakeManager {
                 UserOpInfo memory opInfo = opInfos[i];
                 uint256 contextOffset = opInfo._context;
                 bytes memory context;
-                assembly {
-                    context := contextOffset
-                }
+                assembly { context := contextOffset }
 
                 try this.internalHandleOp(op, opInfo, context) returns (uint256 _actualGasCost) {
                     collected += _actualGasCost;

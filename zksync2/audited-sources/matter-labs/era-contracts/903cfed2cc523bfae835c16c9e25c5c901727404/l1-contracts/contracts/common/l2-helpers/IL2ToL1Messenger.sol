@@ -60,9 +60,7 @@ interface IL2ToL1Messenger {
     /// @param _key The `key` part of the L2Log.
     /// @param _value The `value` part of the L2Log.
     /// @dev Can be called only by a system contract.
-    function sendL2ToL1Log(bool _isService, bytes32 _key, bytes32 _value)
-        external
-        returns (uint256 logIdInMerkleTree);
+    function sendL2ToL1Log(bool _isService, bytes32 _key, bytes32 _value) external returns (uint256 logIdInMerkleTree);
 
     /// @notice This function is expected to be called only by the KnownCodesStorage system contract
     function requestBytecodeL1Publication(bytes32 _bytecodeHash) external;

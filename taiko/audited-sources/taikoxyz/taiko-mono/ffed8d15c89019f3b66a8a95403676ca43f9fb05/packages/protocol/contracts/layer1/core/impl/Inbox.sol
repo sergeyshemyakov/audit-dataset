@@ -259,6 +259,7 @@ contract Inbox is IInbox, ICodec, IForcedInclusionStore, IBondManager, Essential
     /// @param _proof Validity proof for the batch of proposals
     function prove(bytes calldata _data, bytes calldata _proof) external {
         unchecked {
+
             CoreState memory state = _coreState;
             ProveInput memory input = LibCodec.decodeProveInput(_data);
 
@@ -630,9 +631,8 @@ contract Inbox is IInbox, ICodec, IForcedInclusionStore, IBondManager, Essential
     /// @param _offset The offset to the first unfinalized proposal.
     function _processLivenessBond(Commitment memory _commitment, uint48 _offset) private {
         unchecked {
-            uint256 livenessWindowDeadline = (_commitment.transitions[_offset].timestamp + _provingWindow).max(
-                _coreState.lastFinalizedTimestamp + _maxProofSubmissionDelay
-            );
+            uint256 livenessWindowDeadline = (_commitment.transitions[_offset].timestamp + _provingWindow)
+            .max(_coreState.lastFinalizedTimestamp + _maxProofSubmissionDelay);
 
             // On-time proof - no bond transfer needed.
             if (block.timestamp <= livenessWindowDeadline) {

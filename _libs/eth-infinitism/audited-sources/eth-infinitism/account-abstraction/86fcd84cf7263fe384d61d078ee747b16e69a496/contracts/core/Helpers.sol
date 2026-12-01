@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
-
 import "./UserOperationLib.sol";
 
 /* solhint-disable no-inline-assembly */
@@ -8,9 +7,9 @@ import "./UserOperationLib.sol";
 using UserOperationLib for bytes;
 
 /*
-  * For simulation purposes, validateUserOp (and validatePaymasterUserOp)
-  * must return this value in case of signature failure, instead of revert.
-  */
+ * For simulation purposes, validateUserOp (and validatePaymasterUserOp)
+ * must return this value in case of signature failure, instead of revert.
+ */
 uint256 constant SIG_VALIDATION_FAILED = 1;
 
 /*

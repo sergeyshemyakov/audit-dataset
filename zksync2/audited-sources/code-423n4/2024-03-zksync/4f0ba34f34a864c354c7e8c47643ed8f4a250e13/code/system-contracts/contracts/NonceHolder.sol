@@ -2,10 +2,10 @@
 
 pragma solidity 0.8.20;
 
-import {INonceHolder} from "./interfaces/INonceHolder.sol";
-import {IContractDeployer} from "./interfaces/IContractDeployer.sol";
-import {ISystemContract} from "./interfaces/ISystemContract.sol";
 import {DEPLOYER_SYSTEM_CONTRACT} from "./Constants.sol";
+import {IContractDeployer} from "./interfaces/IContractDeployer.sol";
+import {INonceHolder} from "./interfaces/INonceHolder.sol";
+import {ISystemContract} from "./interfaces/ISystemContract.sol";
 
 /**
  * @author Matter Labs
@@ -124,7 +124,7 @@ contract NonceHolder is INonceHolder, ISystemContract {
     /// @return deploymentNonce The deployment nonce of the account.
     function getDeploymentNonce(address _address) external view returns (uint256 deploymentNonce) {
         uint256 addressAsKey = uint256(uint160(_address));
-        (deploymentNonce, ) = _splitRawNonce(rawNonces[addressAsKey]);
+        (deploymentNonce,) = _splitRawNonce(rawNonces[addressAsKey]);
 
         return deploymentNonce;
     }
@@ -144,7 +144,7 @@ contract NonceHolder is INonceHolder, ISystemContract {
             rawNonces[addressAsKey] = (oldRawNonce + DEPLOY_NONCE_MULTIPLIER);
         }
 
-        (prevDeploymentNonce, ) = _splitRawNonce(oldRawNonce);
+        (prevDeploymentNonce,) = _splitRawNonce(oldRawNonce);
     }
 
     /// @notice A method that checks whether the nonce has been used before.

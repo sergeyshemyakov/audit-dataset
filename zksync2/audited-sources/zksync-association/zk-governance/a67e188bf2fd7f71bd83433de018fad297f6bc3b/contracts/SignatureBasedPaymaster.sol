@@ -9,7 +9,10 @@ import {ECDSA} from "@openzeppelin/contracts/utils/cryptography/ECDSA.sol";
 import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 
 import {
-    ExecutionResult, IPaymaster, PAYMASTER_VALIDATION_SUCCESS_MAGIC, Transaction
+    ExecutionResult,
+    IPaymaster,
+    PAYMASTER_VALIDATION_SUCCESS_MAGIC,
+    Transaction
 } from "./interfaces/IPaymaster.sol";
 import {IPaymasterFlow} from "./interfaces/IPaymasterFlow.sol";
 import {ISignatureBasedPaymaster} from "./interfaces/ISignatureBasedPaymaster.sol";

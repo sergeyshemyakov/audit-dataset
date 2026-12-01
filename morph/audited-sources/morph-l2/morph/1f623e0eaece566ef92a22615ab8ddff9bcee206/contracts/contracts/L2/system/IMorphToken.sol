@@ -2,18 +2,17 @@
 
 pragma solidity ^0.8.0;
 
-import {IERC20MetadataUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
+import {
+    IERC20MetadataUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC20/extensions/IERC20MetadataUpgradeable.sol";
 
 /**
- * /// @dev Interface of the MorphToken standard as defined in the EIP.
+ *  /// @dev Interface of the MorphToken standard as defined in the EIP.
  */
 interface IMorphToken is IERC20MetadataUpgradeable {
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @notice DailyInflationRate representing a daily inflation rate.
     ///
@@ -24,11 +23,9 @@ interface IMorphToken is IERC20MetadataUpgradeable {
         uint256 effectiveDayIndex;
     }
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted the owner sets the next valid exchange rate.
     /// @param rate                 new rate
@@ -40,11 +37,9 @@ interface IMorphToken is IERC20MetadataUpgradeable {
     /// @param amount       inflation amount
     event InflationMinted(uint256 indexed dayIndex, uint256 amount);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @dev inflationRatesCount returns the total rate for all Settings.
     function inflationRatesCount() external view returns (uint256);
@@ -63,11 +58,9 @@ interface IMorphToken is IERC20MetadataUpgradeable {
     /// returns the maximum number of days that have been mint recently.
     function inflationMintedDays() external view returns (uint256);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @dev update rate
     /// 1.0001596535874529 is the 365 square root of 1.06.

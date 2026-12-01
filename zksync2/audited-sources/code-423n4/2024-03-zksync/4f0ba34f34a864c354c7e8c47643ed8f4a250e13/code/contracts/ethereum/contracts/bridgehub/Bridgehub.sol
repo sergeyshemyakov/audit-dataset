@@ -5,7 +5,6 @@ pragma solidity 0.8.20;
 import {Ownable2Step} from "@openzeppelin/contracts/access/Ownable2Step.sol";
 
 import "../bridge/interfaces/IL1SharedBridge.sol";
-
 import {BRIDGEHUB_MIN_SECOND_BRIDGE_ADDRESS, ETH_TOKEN_ADDRESS, TWO_BRIDGES_MAGIC_VALUE} from "../common/Config.sol";
 import {BridgehubL2TransactionRequest} from "../common/Messaging.sol";
 import "../common/ReentrancyGuard.sol";
@@ -134,9 +133,8 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2Step {
         stateTransitionManager[_chainId] = _stateTransitionManager;
         baseToken[_chainId] = _baseToken;
 
-        IStateTransitionManager(_stateTransitionManager).createNewChain(
-            _chainId, _baseToken, address(sharedBridge), _admin, _initData
-        );
+        IStateTransitionManager(_stateTransitionManager)
+            .createNewChain(_chainId, _baseToken, address(sharedBridge), _admin, _initData);
 
         emit NewChain(_chainId, _stateTransitionManager, _admin);
         return _chainId;
@@ -179,9 +177,10 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2Step {
         TxStatus _status
     ) external view override returns (bool) {
         address stateTransition = getStateTransition(_chainId);
-        return IZkSyncStateTransition(stateTransition).proveL1ToL2TransactionStatus(
-            _l2TxHash, _l2BatchNumber, _l2MessageIndex, _l2TxNumberInBatch, _merkleProof, _status
-        );
+        return IZkSyncStateTransition(stateTransition)
+            .proveL1ToL2TransactionStatus(
+                _l2TxHash, _l2BatchNumber, _l2MessageIndex, _l2TxNumberInBatch, _merkleProof, _status
+            );
     }
 
     /// @notice forwards function call to Mailbox based on ChainId
@@ -192,9 +191,8 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2Step {
         uint256 _l2GasPerPubdataByteLimit
     ) external view returns (uint256) {
         address stateTransition = getStateTransition(_chainId);
-        return IZkSyncStateTransition(stateTransition).l2TransactionBaseCost(
-            _gasPrice, _l2GasLimit, _l2GasPerPubdataByteLimit
-        );
+        return IZkSyncStateTransition(stateTransition)
+            .l2TransactionBaseCost(_gasPrice, _l2GasLimit, _l2GasPerPubdataByteLimit);
     }
 
     /// @notice the mailbox is called directly after the sharedBridge received the deposit
@@ -223,19 +221,20 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2Step {
 
         address stateTransition = getStateTransition(_request.chainId);
         address refundRecipient = _actualRefundRecipient(_request.refundRecipient);
-        canonicalTxHash = IZkSyncStateTransition(stateTransition).bridgehubRequestL2Transaction(
-            BridgehubL2TransactionRequest({
-                sender: msg.sender,
-                contractL2: _request.l2Contract,
-                mintValue: _request.mintValue,
-                l2Value: _request.l2Value,
-                l2Calldata: _request.l2Calldata,
-                l2GasLimit: _request.l2GasLimit,
-                l2GasPerPubdataByteLimit: _request.l2GasPerPubdataByteLimit,
-                factoryDeps: _request.factoryDeps,
-                refundRecipient: refundRecipient
-            })
-        );
+        canonicalTxHash = IZkSyncStateTransition(stateTransition)
+            .bridgehubRequestL2Transaction(
+                BridgehubL2TransactionRequest({
+                    sender: msg.sender,
+                    contractL2: _request.l2Contract,
+                    mintValue: _request.mintValue,
+                    l2Value: _request.l2Value,
+                    l2Calldata: _request.l2Calldata,
+                    l2GasLimit: _request.l2GasLimit,
+                    l2GasPerPubdataByteLimit: _request.l2GasPerPubdataByteLimit,
+                    factoryDeps: _request.factoryDeps,
+                    refundRecipient: refundRecipient
+                })
+            );
     }
 
     /// @notice After depositing funds to the sharedBridge, the secondBridge is called
@@ -272,7 +271,7 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2Step {
         address stateTransition = getStateTransition(_request.chainId);
 
         L2TransactionRequestTwoBridgesInner memory outputRequest = IL1SharedBridge(_request.secondBridgeAddress)
-            .bridgehubDeposit{value: _request.secondBridgeValue}(
+        .bridgehubDeposit{value: _request.secondBridgeValue}(
             _request.chainId, msg.sender, _request.l2Value, _request.secondBridgeCalldata
         );
 
@@ -284,23 +283,23 @@ contract Bridgehub is IBridgehub, ReentrancyGuard, Ownable2Step {
             _request.secondBridgeAddress > BRIDGEHUB_MIN_SECOND_BRIDGE_ADDRESS,
             "Bridgehub: second bridge address too low"
         ); // to avoid calls to precompiles
-        canonicalTxHash = IZkSyncStateTransition(stateTransition).bridgehubRequestL2Transaction(
-            BridgehubL2TransactionRequest({
-                sender: _request.secondBridgeAddress,
-                contractL2: outputRequest.l2Contract,
-                mintValue: _request.mintValue,
-                l2Value: _request.l2Value,
-                l2Calldata: outputRequest.l2Calldata,
-                l2GasLimit: _request.l2GasLimit,
-                l2GasPerPubdataByteLimit: _request.l2GasPerPubdataByteLimit,
-                factoryDeps: outputRequest.factoryDeps,
-                refundRecipient: refundRecipient
-            })
-        );
+        canonicalTxHash = IZkSyncStateTransition(stateTransition)
+            .bridgehubRequestL2Transaction(
+                BridgehubL2TransactionRequest({
+                    sender: _request.secondBridgeAddress,
+                    contractL2: outputRequest.l2Contract,
+                    mintValue: _request.mintValue,
+                    l2Value: _request.l2Value,
+                    l2Calldata: outputRequest.l2Calldata,
+                    l2GasLimit: _request.l2GasLimit,
+                    l2GasPerPubdataByteLimit: _request.l2GasPerPubdataByteLimit,
+                    factoryDeps: outputRequest.factoryDeps,
+                    refundRecipient: refundRecipient
+                })
+            );
 
-        IL1SharedBridge(_request.secondBridgeAddress).bridgehubConfirmL2Transaction(
-            _request.chainId, outputRequest.txDataHash, canonicalTxHash
-        );
+        IL1SharedBridge(_request.secondBridgeAddress)
+            .bridgehubConfirmL2Transaction(_request.chainId, outputRequest.txDataHash, canonicalTxHash);
     }
 
     function _actualRefundRecipient(address _refundRecipient) internal view returns (address _recipient) {

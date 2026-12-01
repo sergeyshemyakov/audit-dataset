@@ -27,8 +27,9 @@ abstract contract CalldataDAGateway is CalldataDA {
         require(_pubdata.length <= _blobsProvided * BLOB_SIZE_BYTES, "cz");
         require(_fullPubdataHash == keccak256(_pubdata), "wp");
 
-        bytes calldata providedCommitments =
-            _pubdataInput[_pubdataInput.length - _blobsProvided * BLOB_COMMITMENT_SIZE:];
+        bytes calldata providedCommitments = _pubdataInput[
+            _pubdataInput.length - _blobsProvided * BLOB_COMMITMENT_SIZE:
+        ];
 
         _cloneCalldata(blobCommitments, providedCommitments, _blobsProvided);
     }

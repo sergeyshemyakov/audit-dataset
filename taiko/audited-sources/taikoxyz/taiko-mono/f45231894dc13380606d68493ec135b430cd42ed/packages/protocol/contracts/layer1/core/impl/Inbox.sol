@@ -241,6 +241,7 @@ contract Inbox is IInbox, IForcedInclusionStore, EssentialContract {
     /// @param _proof Validity proof for the batch of proposals
     function prove(bytes calldata _data, bytes calldata _proof) external {
         unchecked {
+
             bool isWhitelistEnabled = _checkProver(msg.sender);
             CoreState memory state = _coreState;
             ProveInput memory input = LibProveInputCodec.decode(_data);
@@ -539,9 +540,8 @@ contract Inbox is IInbox, IForcedInclusionStore, EssentialContract {
     /// @param _offset The offset to the first unfinalized proposal.
     function _processBondInstruction(Commitment memory _commitment, uint48 _offset) private {
         unchecked {
-            uint256 livenessWindowDeadline = (_commitment.transitions[_offset].timestamp + _provingWindow).max(
-                _coreState.lastFinalizedTimestamp + _maxProofSubmissionDelay
-            );
+            uint256 livenessWindowDeadline = (_commitment.transitions[_offset].timestamp + _provingWindow)
+            .max(_coreState.lastFinalizedTimestamp + _maxProofSubmissionDelay);
 
             // On-time proof - no bond transfer needed.
             if (block.timestamp <= livenessWindowDeadline) {

@@ -6,11 +6,11 @@ import {ValidatorTimelock} from "../../validators/ValidatorTimelock.sol";
 
 import {L2_BRIDGEHUB_ADDR} from "../../../common/l2-helpers/L2ContractAddresses.sol";
 
-import {TransparentUpgradeableProxy} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
-
 import {
-    GatewayValidatorTimelockDeployerConfig, GatewayValidatorTimelockDeployerResult
-} from "./GatewayCTMDeployer.sol";
+    TransparentUpgradeableProxy
+} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
+
+import {GatewayValidatorTimelockDeployerConfig, GatewayValidatorTimelockDeployerResult} from "./GatewayCTMDeployer.sol";
 
 /// @title GatewayCTMDeployerValidatorTimelock
 /// @author Matter Labs

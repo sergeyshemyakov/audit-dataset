@@ -3,8 +3,8 @@ pragma solidity ^0.8.28;
 /* solhint-disable avoid-low-level-calls */
 /* solhint-disable no-inline-assembly */
 
-import "../interfaces/ISenderCreator.sol";
 import "../interfaces/IEntryPoint.sol";
+import "../interfaces/ISenderCreator.sol";
 import "../utils/Exec.sol";
 
 /**
@@ -14,7 +14,7 @@ import "../utils/Exec.sol";
 contract SenderCreator is ISenderCreator {
     address public immutable entryPoint;
 
-    constructor(){
+    constructor() {
         entryPoint = msg.sender;
     }
 
@@ -26,24 +26,14 @@ contract SenderCreator is ISenderCreator {
      *                   followed by calldata.
      * @return sender  - The returned address of the created account, or zero address on failure.
      */
-    function createSender(
-        bytes calldata initCode
-    ) external returns (address sender) {
+    function createSender(bytes calldata initCode) external returns (address sender) {
         require(msg.sender == entryPoint, "AA97 should call from EntryPoint");
-        address factory = address(bytes20(initCode[0 : 20]));
+        address factory = address(bytes20(initCode[0:20]));
 
-        bytes memory initCallData = initCode[20 :];
+        bytes memory initCallData = initCode[20:];
         bool success;
         assembly ("memory-safe") {
-            success := call(
-                gas(),
-                factory,
-                0,
-                add(initCallData, 0x20),
-                mload(initCallData),
-                0,
-                32
-            )
+            success := call(gas(), factory, 0, add(initCallData, 0x20), mload(initCallData), 0, 32)
             if success {
                 sender := mload(0)
             }
@@ -51,22 +41,11 @@ contract SenderCreator is ISenderCreator {
     }
 
     /// @inheritdoc ISenderCreator
-    function initEip7702Sender(
-        address sender,
-        bytes memory initCallData
-    ) external {
+    function initEip7702Sender(address sender, bytes memory initCallData) external {
         require(msg.sender == entryPoint, "AA97 should call from EntryPoint");
         bool success;
         assembly ("memory-safe") {
-            success := call(
-                gas(),
-                sender,
-                0,
-                add(initCallData, 0x20),
-                mload(initCallData),
-                0,
-                0
-            )
+            success := call(gas(), sender, 0, add(initCallData, 0x20), mload(initCallData), 0, 0)
         }
         if (!success) {
             bytes memory result = Exec.getReturnData(REVERT_REASON_MAX_LEN);

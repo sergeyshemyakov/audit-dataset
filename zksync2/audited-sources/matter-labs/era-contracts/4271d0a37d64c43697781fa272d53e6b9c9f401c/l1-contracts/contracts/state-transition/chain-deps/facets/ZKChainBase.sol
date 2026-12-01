@@ -25,7 +25,6 @@ import {GW_ASSET_TRACKER_ADDR, L2_INTEROP_CENTER_ADDR} from "../../../common/l2-
 import {IBridgehubBase} from "../../../core/bridgehub/IBridgehubBase.sol";
 import {IL1Bridgehub} from "../../../core/bridgehub/IL1Bridgehub.sol";
 import {NotSettlementLayer} from "../../L1StateTransitionErrors.sol";
-
 import {IAdmin} from "../../chain-interfaces/IAdmin.sol";
 import {IExecutor} from "../../chain-interfaces/IExecutor.sol";
 import {PriorityQueue} from "../../libraries/PriorityQueue.sol";
@@ -158,13 +157,15 @@ contract ZKChainBase is ReentrancyGuard {
         if (
             /// Purposes.
             /// 1. Allow EVM emulation.
-            /// For registering chains in the L2Bridgehub. This is used for interop initiation.
-            /// For sending the token balance migration confirmation txs to L2s and the Gateway.
-            /// confirmMigrationOnL2, confirmMigrationOnGateway.
-            /// 1. For setting the legacy shared bridge in the L2Asset Tracker.
-            /// 2. Also for sending the demarcation txs for token balance migration. It might be deleted.
-            msg.sender != address(this) && msg.sender != bridgehub.chainRegistrationSender()
-                && msg.sender != address(s.assetTracker) && msg.sender != address(bridgehub.chainAssetHandler())
+            msg.sender != address(this) &&
+                /// For registering chains in the L2Bridgehub. This is used for interop initiation.
+                msg.sender != bridgehub.chainRegistrationSender() &&
+                /// For sending the token balance migration confirmation txs to L2s and the Gateway.
+                /// confirmMigrationOnL2, confirmMigrationOnGateway.
+                msg.sender != address(s.assetTracker) &&
+                /// 1. For setting the legacy shared bridge in the L2Asset Tracker.
+                /// 2. Also for sending the demarcation txs for token balance migration. It might be deleted.
+                msg.sender != address(bridgehub.chainAssetHandler())
         ) {
             revert Unauthorized(msg.sender);
         }
@@ -220,10 +221,8 @@ contract ZKChainBase is ReentrancyGuard {
         bytes32 cachedStoredBatchHashes = s.storedBatchHashes[_batchNumber];
         if (
             cachedStoredBatchHashes != StoredBatchHashing.hashStoredBatchInfo(_lastCommittedBatchData)
-                && (
-                    !_checkLegacy
-                        || cachedStoredBatchHashes != StoredBatchHashing.hashLegacyStoredBatchInfo(_lastCommittedBatchData)
-                )
+                && (!_checkLegacy
+                    || cachedStoredBatchHashes != StoredBatchHashing.hashLegacyStoredBatchInfo(_lastCommittedBatchData))
         ) {
             // incorrect previous batch data
             revert BatchHashMismatch(
@@ -257,7 +256,8 @@ contract ZKChainBase is ReentrancyGuard {
         uint256 _l1GasPrice,
         uint256 _gasPerPubdata
     ) internal pure returns (uint256) {
-        uint256 l1GasPriceConverted = (_l1GasPrice * _multiplierNominator) / _multiplierDenominator;
+        uint256 l1GasPriceConverted =
+            (_l1GasPrice * _multiplierNominator) / _multiplierDenominator;
         uint256 pubdataPriceBaseToken;
         if (_feeParams.pubdataPricingMode == PubdataPricingMode.Rollup) {
             // slither-disable-next-line divide-before-multiply
@@ -269,8 +269,8 @@ contract ZKChainBase is ReentrancyGuard {
         uint256 fullPubdataPriceBaseToken =
             pubdataPriceBaseToken + batchOverheadBaseToken / uint256(_feeParams.maxPubdataPerBatch);
 
-        uint256 l2GasPrice =
-            _feeParams.minimalL2GasPrice + batchOverheadBaseToken / uint256(_feeParams.maxL2GasPerBatch);
+        uint256 l2GasPrice = _feeParams.minimalL2GasPrice + batchOverheadBaseToken
+            / uint256(_feeParams.maxL2GasPerBatch);
         uint256 minL2GasPriceBaseToken = (fullPubdataPriceBaseToken + _gasPerPubdata - 1) / _gasPerPubdata;
 
         return Math.max(l2GasPrice, minL2GasPriceBaseToken);

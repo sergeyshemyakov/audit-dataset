@@ -9,6 +9,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: zkSecurity
 - Date: 2025-08-04
 - Description: zkSecurity review of Lighter&#x27;s Plonky2 prover circuits: all top-level circuits in circuit/src, the types and transactions modules and the unsafe_big bigint gadget, covering block pre-execution, transaction processing, matching and liquidation logic. The report states no commit; the audited revision is taken from the diff base named in the follow-up Block and Delta report.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/elliottech/lighter-prover"><code>elliottech/lighter-prover</code></a>
 
@@ -24,6 +25,7 @@ _Commit dates unavailable: 1 revision(s) have no timestamp._
 - Auditor: zkSecurity
 - Date: 2025-09-08
 - Description: zkSecurity follow-up review of the Plonky2 prover covering the changes between commits 4876a50 and b119f03 (account delta tree feature) and the delta, recursion, bigint, hints and comparison modules of circuit/src. Fixes for the High findings were verified in commits b99c425, 6c75178 and 7f9fdc9 of the lighter-prover repository; the wrapper layer was explicitly deferred.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/elliottech/lighter-prover"><code>elliottech/lighter-prover</code></a>
 
@@ -43,6 +45,7 @@ _Commit dates unavailable: 5 revision(s) have no timestamp._
 - Auditor: zkSecurity
 - Date: 2025-10-10
 - Description: zkSecurity review of the Plonky2 wrapper layer at commit 0028b73 of lighter-prover: WrapperInnerCircuit, WrapperOuterCircuit and WrapperCircuit in recursion/wrapper_circuit.rs and the blob evaluation circuit, bitstream gate and blob polynomial in src/blob. The BLS12-381 code and the Gnark outer circuit were explicitly not covered.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/elliottech/lighter-prover"><code>elliottech/lighter-prover</code></a>
 
@@ -58,6 +61,7 @@ _Commit dates unavailable: 1 revision(s) have no timestamp._
 - Auditor: zkSecurity
 - Date: 2025-11-05
 - Description: zkSecurity review of the desert exit (escape hatch) Plonky2 circuits in desertexit/circuits at commit b99c425 of lighter-prover, together with its witness generator and minor changes to the main transaction circuits. Fixes for the High and Medium findings are stated as commit f6818da on the spot branch.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/elliottech/lighter-prover"><code>elliottech/lighter-prover</code></a>
 
@@ -74,6 +78,7 @@ _Commit dates unavailable: 2 revision(s) have no timestamp._
 - Auditor: zkSecurity
 - Date: 2025-11-24
 - Description: zkSecurity two-phase review of the Plonky2 prover changes introducing spot markets and multi-asset support: Phase 1 at commit 11c3735 covered the delta circuit, asset management, deposit, withdraw and transfer transactions and supporting types, and Phase 2 at commit b31b173 covered the matching engine, order, market and liquidation transactions plus fixes for Phase 1 findings. Remaining fixes are stated as commit f6818da on the spot branch.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/elliottech/lighter-prover"><code>elliottech/lighter-prover</code></a>
 
@@ -91,6 +96,7 @@ _Commit dates unavailable: 3 revision(s) have no timestamp._
 - Auditor: Nethermind Security
 - Date: 2025-09-21
 - Description: Nethermind Security review of the zkLighter L1 rollup contracts (ZkLighter, AdditionalZkLighter, governance, proxy and upgrade gatekeeper, libraries and interfaces) in elliottech/lighter-contracts from initial commit 8144649 to final commit 0ddf2bf. One Critical finding in the desert-mode deposit cancellation and one Medium finding were reported and fixed or mitigated.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/elliottech/lighter-contracts"><code>elliottech/lighter-contracts</code></a>
 
@@ -111,6 +117,7 @@ _Commit dates unavailable: 6 revision(s) have no timestamp._
 - Auditor: Zellic
 - Date: 2026-01-21
 - Description: Zellic differential review of the zkLighter L1 contracts in elliottech/lighter-contracts for the changes between commits 5cbd2d23 and e6890b14 introducing spot markets and multi-asset support, covering ZkLighter, AdditionalZkLighter, storage, config and library files. Two Medium, one Low and one Informational finding were reported and acknowledged; project-wide finding 3.2 (Medium, insufficient test coverage) is not tied to a file.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/elliottech/lighter-contracts"><code>elliottech/lighter-contracts</code></a>
 
@@ -119,21 +126,6 @@ _Commit dates unavailable: 1 revision(s) have no timestamp._
 | Revision | Commit date | Audited files or directories |
 | --- | --- | --- |
 | <a href="https://github.com/elliottech/lighter-contracts/compare/5cbd2d23...e6890b14a340321be161fb99d980c71c348541dc"><code>5cbd2d23…e6890b14a340321be161fb99d980c71c348541dc</code></a> (commit range) | — | <code>contracts/ZkLighter.sol</code><br><code>contracts/AdditionalZkLighter.sol</code><br><code>contracts/lib/Bytes.sol</code><br><code>contracts/lib/TxTypes.sol</code><br><code>contracts/ExtendableStorage.sol</code><br><code>contracts/Config.sol</code><br><code>contracts/Storage.sol</code> |
-
-## Lighter (EVM) Smart Contract Security Assessment (migration patch)
-
-- Report: [Zellic - Lighter EVM Migration Security Assessment.md](<reports/Zellic - Lighter EVM Migration Security Assessment.md>)
-- Auditor: Zellic
-- Date: 2026-06-11
-- Description: Zellic differential review of the zkLighter L1 contract refactor between commits 6edc3ff and c768c3e of the private elliottech/lighter-contracts-internal repository, which moved user-facing functions into the new L1CoreMessaging and L1InteropManager contracts and changed ZkLighter to an upgrade-only installation. Three Informational findings were reported and acknowledged; the repository is private but the contracts are the core L1 rollup contracts mirrored in the public lighter-contracts repository.
-
-### Repository: <a href="https://github.com/elliottech/lighter-contracts-internal"><code>elliottech/lighter-contracts-internal</code></a>
-
-_Commit dates unavailable: 1 revision(s) have no timestamp._
-
-| Revision | Commit date | Audited files or directories |
-| --- | --- | --- |
-| <a href="https://github.com/elliottech/lighter-contracts-internal/compare/6edc3ff22099fc98501ebc618bbc19468c7fec07...c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3"><code>6edc3ff22099fc98501ebc618bbc19468c7fec07…c768c3eb49f4fc031a7d4b03b50bf37a9e4a69f3</code></a> (commit range) | — | <code>contracts/AdditionalZkLighter.sol</code><br><code>contracts/Config.sol</code><br><code>contracts/Constants.sol</code><br><code>contracts/DeployFactory.sol</code><br><code>contracts/DesertVerifier.sol</code><br><code>contracts/ExtendableStorage.sol</code><br><code>contracts/Governance.sol</code><br><code>contracts/interop/L1InteropManager.sol</code><br><code>contracts/interop/TokenInteropLib.sol</code><br><code>contracts/lib/Bytes.sol</code><br><code>contracts/lib/TxTypes.sol</code><br><code>contracts/messaging/L1CoreMessaging.sol</code><br><code>contracts/proxy/Ownable.sol</code><br><code>contracts/proxy/Proxy.sol</code><br><code>contracts/proxy/UpgradeGatekeeper.sol</code><br><code>contracts/Storage.sol</code><br><code>contracts/UpgradeableMaster.sol</code><br><code>contracts/ZkLighter.sol</code><br><code>contracts/ZkLighterStateRootUpgradeVerifier.sol</code><br><code>contracts/ZkLighterVerifier.sol</code><br><code>contracts/tests</code> (recursive directory) (explicitly not audited) |
 
 ## Irrelevant reports
 
@@ -150,3 +142,10 @@ _Commit dates unavailable: 1 revision(s) have no timestamp._
 - Auditor: Nethermind Security
 - Date: 2025-09-22
 - Description: Nethermind Security review of the zkLighter CCTP-based cross-chain USDC deposit bridge contracts (TokenBurnerSystemV2, EphemeralTokenBurnerV2, FastCCTPV2) at commits 522de47 to 7d6b776 of the private elliottech/lighter-bridge-contracts repository, reporting five Informational findings. The repository is inaccessible and the deposit relayer contracts are not part of the L1 rollup contracts tracked for Lighter.
+
+### Lighter (EVM) Smart Contract Security Assessment (migration patch)
+
+- Report: [irrelevant/Zellic - Lighter EVM Migration Security Assessment.md](<reports/irrelevant/Zellic - Lighter EVM Migration Security Assessment.md>)
+- Auditor: Zellic
+- Date: 2026-06-11
+- Description: Zellic differential review of the Lighter L1 contract migration from 6edc3ff to c768c3e in the private elliottech/lighter-contracts-internal repository, covering the L1CoreMessaging and L1InteropManager refactor. The repository is inaccessible and neither audited revision is served by the public lighter-contracts repository.

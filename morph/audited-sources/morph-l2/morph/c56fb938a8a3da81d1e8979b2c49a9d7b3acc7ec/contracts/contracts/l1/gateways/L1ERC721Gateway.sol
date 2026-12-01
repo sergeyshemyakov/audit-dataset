@@ -3,8 +3,9 @@
 pragma solidity =0.8.24;
 
 import {IERC721Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC721/IERC721Upgradeable.sol";
-import {ERC721HolderUpgradeable} from
-    "@openzeppelin/contracts-upgradeable/token/ERC721/utils/ERC721HolderUpgradeable.sol";
+import {
+    ERC721HolderUpgradeable
+} from "@openzeppelin/contracts-upgradeable/token/ERC721/utils/ERC721HolderUpgradeable.sol";
 
 import {IL2ERC721Gateway} from "../../l2/gateways/IL2ERC721Gateway.sol";
 import {IL1CrossDomainMessenger} from "../IL1CrossDomainMessenger.sol";
@@ -21,11 +22,9 @@ import {GatewayBase} from "../../libraries/gateway/GatewayBase.sol";
 ///
 /// This will be changed if we have more specific scenarios.
 contract L1ERC721Gateway is ERC721HolderUpgradeable, GatewayBase, IL1ERC721Gateway, IMessageDropCallback {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when token mapping for ERC721 token is updated.
     /// @param l1Token The address of ERC721 token in layer 1.
@@ -33,20 +32,17 @@ contract L1ERC721Gateway is ERC721HolderUpgradeable, GatewayBase, IL1ERC721Gatew
     /// @param newL2Token The address of the new corresponding ERC721 token in layer 2.
     event UpdateTokenMapping(address indexed l1Token, address indexed oldL2Token, address indexed newL2Token);
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice Mapping from l1 token address to l2 token address for ERC721 NFT.
     mapping(address => address) public tokenMapping;
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -60,11 +56,9 @@ contract L1ERC721Gateway is ERC721HolderUpgradeable, GatewayBase, IL1ERC721Gatew
         GatewayBase._initialize(_counterpart, address(0), _messenger);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL1ERC721Gateway
     function depositERC721(address _token, uint256 _tokenId, uint256 _gasLimit) external payable override {
@@ -72,11 +66,7 @@ contract L1ERC721Gateway is ERC721HolderUpgradeable, GatewayBase, IL1ERC721Gatew
     }
 
     /// @inheritdoc IL1ERC721Gateway
-    function depositERC721(address _token, address _to, uint256 _tokenId, uint256 _gasLimit)
-        external
-        payable
-        override
-    {
+    function depositERC721(address _token, address _to, uint256 _tokenId, uint256 _gasLimit) external payable override {
         _depositERC721(_token, _to, _tokenId, _gasLimit);
     }
 
@@ -153,11 +143,9 @@ contract L1ERC721Gateway is ERC721HolderUpgradeable, GatewayBase, IL1ERC721Gatew
         }
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update layer 2 to layer 2 token mapping.
     /// @param _l1Token The address of ERC721 token on layer 1.
@@ -171,11 +159,9 @@ contract L1ERC721Gateway is ERC721HolderUpgradeable, GatewayBase, IL1ERC721Gatew
         emit UpdateTokenMapping(_l1Token, _oldL2Token, _l2Token);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @dev Internal function to deposit ERC721 NFT to layer 2.
     /// @param _token The address of ERC721 NFT on layer 1.

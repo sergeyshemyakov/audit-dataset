@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.7.0",
+  "schema_version": "1.8.0",
   "project": "zksync2",
   "reports": [
     {
@@ -8,7 +8,6 @@
       "title": "OpenZeppelin zkSync Layer 1 Audit",
       "description": "OpenZeppelin audit of the zkSync 2.0 layer 1 Diamond-proxy rollup contracts (DiamondProxy, Executor, Mailbox, DiamondCut, Getters, Governance facets and supporting libraries) at a zksync-2-dev commit, with the Verifier and priority mode out of scope. Fixes for the four Medium and other findings were made in private zksync-2-dev commits.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2022-09-30",
       "repositories": [
@@ -372,7 +371,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "code4rena-zksync-v2-2022-10",
@@ -380,7 +380,6 @@
       "title": "Code4rena zkSync v2 Contest",
       "description": "Code4rena contest (Oct 28 - Nov 9, 2022) on the zkSync v2 L1 Diamond-proxy contracts, L1/L2 bridges and common helpers in the code-423n4/2022-10-zksync repository, with the PLONK verifier contracts out of scope. It yielded two Medium findings and no High findings.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Code4rena",
       "report_date": "2023-01-04",
       "repositories": [
@@ -1055,7 +1054,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-layer-1-diff-2022-11",
@@ -1079,7 +1079,6 @@
       "title": "zkSync Bootloader Audit Report",
       "description": "OpenZeppelin audit of the zkSync Era bootloader (bootloader.yul) and the BootloaderUtilities, L2EthToken and MsgValueSimulator system contracts with their interfaces and the RLPEncoder library, at a single system-contracts commit. Per-finding fixes were reviewed in follow-up pull requests.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2023-01-27",
       "repositories": [
@@ -1748,7 +1747,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "secure3-zksync-competitive-assessment-2022-12",
@@ -1767,7 +1767,6 @@
       "title": "zkSync | Layer 1 Diff Audit February",
       "description": "OpenZeppelin differential audit of changes to the zkSync Era L1 contracts (Mailbox, Governance and Getters facets, AllowList, Config, Storage, DiamondInit and interfaces), focused on ETH bridging and gas-related modifications, plus full audits of AddressAliasHelper.sol and L2ContractHelper.sol. Per-finding fixes were reviewed in follow-up pull requests.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2023-03-08",
       "repositories": [
@@ -2189,15 +2188,15 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "code4rena-zksync-era-system-contracts-2023-03",
       "report_file": "2023_03-code4rena-zksync-era-system-contracts.md",
-      "title": "zkSync Era System Contracts contest Findings & Analysis Report (Code4rena)",
+      "title": "zkSync Era System Contracts contest Findings & Analysis Report",
       "description": "Code4rena contest (10 to 19 March 2023) on the 40 zkSync Era L2 system contracts, libraries and interfaces (2,418 SLOC) in the contest repository, with the bootloader explicitly out of scope. One High (MsgValueSimulator self-call) and five Medium findings were reported, with no fix commits named.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Code4rena",
       "report_date": "2023-06-14",
       "repositories": [
@@ -2830,7 +2829,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-fee-model-token-bridge-2023-03",
@@ -2838,7 +2838,6 @@
       "title": "zkSync Fee Model and Token Bridge Audit",
       "description": "OpenZeppelin audit (23 January to 17 February 2023) of the zkSync Era L1/L2 ERC-20 token bridge contracts and of system-contracts pull request #170, covering the new bootloader fee model (diff) and several system contracts. One High finding (operator refund overflow in the bootloader) and five Medium findings were reported, with fix commits listed for most issues.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2023-03-09",
       "repositories": [
@@ -3801,15 +3800,15 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-weth-bridge-2023-03",
       "report_file": "2023_03-openzeppelin-zksync-weth-bridge-audit.md",
-      "title": "zkSync WETH Bridge Audit (OpenZeppelin)",
+      "title": "zkSync WETH Bridge Audit",
       "description": "OpenZeppelin audit (27 to 31 March 2023) of the L1/L2 WETH bridge contracts and their bridge interfaces in the zksync-2-contracts repository (now public as era-contracts). No Critical or High issues were found; one Medium, four Low and five Note findings were reported, with fixes reviewed in individual pull requests.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2023-03-31",
       "repositories": [
@@ -3989,7 +3988,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "halborn-zksync-era-circuits-2023-04",
@@ -3997,7 +3997,6 @@
       "title": "MatterLabs zkSync Era Zero Knowledge Security Audit",
       "description": "Halborn audit (January to March 2023) of the zkSync Era zero-knowledge circuits in sync_vm (VM, glue circuits such as log sorting, storage validity and demultiplexing, precompiles, scheduler and recursion) and of the L1 PLONK verifier contracts. It found one Critical completeness bug in the storage validity circuit, which was fixed, plus minor issues.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Halborn",
       "report_date": "2023-04-04",
       "repositories": [
@@ -4426,7 +4425,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-bridge-transfer-send-diff-2023-05",
@@ -4434,7 +4434,6 @@
       "title": "zkSync Bridge and .transfer & .send Diff Audit",
       "description": "OpenZeppelin diff audit (24 April to 1 May 2023) of system-contracts pull request #258 (gas handling for .transfer/.send via MsgValueSimulator) and of zksync-2-contracts bridge changes (new L2Weth, L2 refund recipient, per-user deposit limits). No Critical or High findings were reported; one Medium and several low-severity issues, most resolved in listed fix commits.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2023-05-01",
       "repositories": [
@@ -4767,7 +4766,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-gnosissafezk-2023-05",
@@ -4791,7 +4791,6 @@
       "title": "zkSync Upgrade System Audit",
       "description": "OpenZeppelin diff audit of system-contracts PR #272 and zksync-2-contracts PR #143, which introduce a forced L2 upgrade transaction type and move bootloader/default-account/verifier updates from the Governance facet into a time-delayed DefaultUpgrade contract. One High finding (unset L2 upgrade block number blocking future upgrades) was reported in the L1 upgrade and Executor code, and no issue was marked resolved in the report.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2023-06-30",
       "repositories": [
@@ -5091,7 +5090,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-l2-block-refactor-2023-07",
@@ -5099,7 +5099,6 @@
       "title": "zkSync L2 Block Refactor Audit",
       "description": "OpenZeppelin diff audit of system-contracts PR #285 and zksync-2-contracts PR #169, which separate batches from L2 blocks in the bootloader, SystemContext and Executor, including L2 block hashing and timestamp invariants. No High or Critical findings were reported; the single Medium (constant block difficulty) was acknowledged and all Low/Note findings were fixed in follow-up PRs.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2023-07-31",
       "repositories": [
@@ -5321,13 +5320,14 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "halborn-zksync-verifier-2023-09",
       "report_file": "irrelevant/2023_09-halborn-matterlabs-verifier-audit.md",
       "title": "MatterLabs Verifier Smart Contract Security Assessment",
-      "description": "Halborn assessment (July 2023) of the new zkSync Era L1 verifier contract, a modified PLONK verifier for the Era proof system, using manual tests of valid and malformed proofs plus Slither and MythX. No issues were found.",
+      "description": "Halborn assessment (July 2023) of the zkSync Era L1 PLONK verifier using manual tests of valid and malformed proofs plus Slither and MythX. The pinned revision f783f571e16a1b1adddb13db45db741f83b94812 is inaccessible in both the original private repository and the public era-contracts repository.",
       "isRelevant": false,
       "auditor": "Halborn",
       "report_date": "2023-09-15",
@@ -5345,7 +5345,6 @@
       "title": "zkSync L1Messenger Upgrade Audit",
       "description": "OpenZeppelin diff audit of system-contracts PR #283 and zksync-2-contracts PR #165, which split system and user logs, add L1Messenger rolling hashes and Compressor-verified compressed state diffs and bytecode pubdata, and move related checks into the L1 Executor. One High finding (bytecode of L2-originated deployments not published to L1) was reported in the Compressor and, like all other findings, was resolved in follow-up PRs.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2023-09-14",
       "repositories": [
@@ -6089,7 +6088,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "code4rena-zksync-era-2023-10",
@@ -6097,7 +6097,6 @@
       "title": "zkSync Era Findings & Analysis Report",
       "description": "Code4rena competitive audit (October 2-23, 2023) of zkSync Era's L1 contracts, L2 system contracts, bootloader, Yul precompiles, L2 bridges and the boojum-based zkEVM circuits. It reports 6 High findings, all in the circuits (main VM and log sorter), plus Medium and QA issues.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Code4rena",
       "report_date": "2024-02-29",
       "repositories": [
@@ -8552,7 +8551,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-keccak256-upgrade-2023-10",
@@ -8560,7 +8560,6 @@
       "title": "zkSync Keccak256 Upgrade Audit",
       "description": "OpenZeppelin audit of era-system-contracts PR #41, which introduces a more efficient keccak256 precompile (padding moved into the circuit) and the bootloader/ContractDeployer logic to upgrade to it. Only Low and Note issues were found, all resolved in follow-up PRs.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2023-10-27",
       "repositories": [
@@ -8674,7 +8673,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "spearbit-zksync-snark-wrapper-2023-11",
@@ -8924,7 +8924,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-december-diff-governance-2023-12",
@@ -8932,7 +8933,6 @@
       "title": "December Diff and Governance Audit",
       "description": "Diff audit of zkSync Era L1/L2 contracts (era-contracts c44852f to 2e0734b) and system contracts (era-system-contracts 4dca36d to 0b238cd), covering the AllowList removal, ValidatorTimelock timestamp packing and L2StandardERC20 reinitialization. New contracts (Governance timelock, BaseZkSyncUpgrade/DefaultUpgrade, LibMap) and ValidatorTimelock were audited in full.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2023-12-22",
       "repositories": [
@@ -10243,7 +10243,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-november-diff-2023-12",
@@ -10251,7 +10252,6 @@
       "title": "November Diff Audit",
       "description": "Diff audit of the zkSync Era v1.4.1-integration changes to the L1 diamond facets, interfaces and TransactionValidator (era-contracts 518bfff) and to the bootloader, Compressor and L1Messenger system contracts (era-system-contracts ef0eb0c) relative to previously audited commits. Base, Admin and TransactionValidator were audited as a whole.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2023-12-05",
       "repositories": [
@@ -10872,7 +10872,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-short-term-fee-model-2023-12",
@@ -10880,7 +10881,6 @@
       "title": "Short-Term Fee Model Changes Audit",
       "description": "Audit of the zkSync Era short-term fee model changes in the L1 diamond facets, interfaces and TransactionValidator (era-contracts 2e0734b) and in the bootloader, Compressor, L1Messenger and IMailbox system contracts (era-system-contracts 0b238cd). The changes make the operator supply L2 gas and pubdata prices and add governor-configurable fee parameters for L1-to-L2 transactions.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2023-12-13",
       "repositories": [
@@ -11330,7 +11330,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-eip-4844-support-2024-01",
@@ -11338,7 +11339,6 @@
       "title": "Matterlabs EIP-4844 Support Audit",
       "description": "Audit of the zkSync Era EIP-4844 (blob pubdata) upgrade in era-contracts at abcbaf3 (zk-4844 branch), covering L1 Executor, Config, IExecutor, L2ContractAddresses and the new BlobVersionedHash.yul, plus the bootloader, L1Messenger, Constants and the new PubdataChunkPublisher system contracts. New contracts were audited in full and the rest only for the diff.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2024-01-19",
       "repositories": [
@@ -11674,7 +11674,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "code4rena-zksync-era-2024-03",
@@ -11682,7 +11683,6 @@
       "title": "zkSync Era Findings & Analysis Report",
       "description": "Code4rena competitive audit (March 7-28, 2024) of the zkSync Era shared-bridge / state-transition upgrade: L1 bridges, Bridgehub, StateTransitionManager and chain facets, governance, upgrades, the bootloader, L2 system contracts and precompiles, and L2 bridges, with the Verifier and some upgrade/test contracts out of scope. It reports one High finding (paymaster refund in the bootloader) and four Medium findings, with no fix commits named.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Code4rena",
       "report_date": "2024-05-29",
       "repositories": [
@@ -13545,7 +13545,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-zk-token-minter-distributor-2024-03",
@@ -13553,7 +13554,6 @@
       "title": "ZK Token, Capped Minter, and Merkle Distributor Audit",
       "description": "Audit of the ZK governance token (ZkTokenV1, an upgradeable ERC-20 with permit and vote delegation), the ZkCappedMinter and the airdrop ZkMerkleDistributor in the zk-governance repository at commit 08ec4e7. The contracts handle minting and initial distribution of the ZKsync token.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2024-03-22",
       "repositories": [
@@ -13712,7 +13712,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-state-transition-diff-2024-03",
@@ -13720,7 +13721,6 @@
       "title": "ZKsync State Transition Diff Audit",
       "description": "Diff audit of the ZK Stack state-transition L1 contracts in era-contracts between base f29f2b7 and head d5c5d7a, covering the new StateTransitionManager, the generalized ValidatorTimelock, DiamondInit/DiamondProxy/storage and the Admin, Executor, Getters, Mailbox and base facets. The changes enable deploying and managing multiple ZK Chains with Validium mode and custom base tokens.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2024-03-27",
       "repositories": [
@@ -14392,7 +14392,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-decentralized-governance-2024-04",
@@ -14400,7 +14401,6 @@
       "title": "Decentralized Governance Audit",
       "description": "Audit of the L1 governance contracts of zk-governance (ProtocolUpgradeHandler, SecurityCouncil, Guardians, Multisig, EmergencyUpgradeBoard) at a3e361d and c66fc0b, plus diff audits of the related era-contracts changes (StateTransitionManager, ValidatorTimelock, Admin/Mailbox facets, bridges and Bridgehub) from a86cf76 to 189a7fe. The upgrade decentralizes ZKsync Era protocol upgrades and adds freeze/emergency-upgrade incident response.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2024-04-26",
       "repositories": [
@@ -15210,7 +15210,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-vm1-5-diff-2024-04",
@@ -15218,7 +15219,6 @@
       "title": "ZK Stack VM1.5 Diff Audit",
       "description": "Diff audit of the ZKsync VM1.5 changes in era-contracts between base f29f2b7 and head 705a4c8, covering the redesigned pubdata gas accounting in the bootloader and system contracts, the new GasBoundCaller, CodeOracle and P256Verify contracts, MsgValueSimulator stipends, and support for 6 blobs in the L1 Executor. New contracts were reviewed in full and the rest for the diff.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2024-04-08",
       "repositories": [
@@ -15592,7 +15592,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-paymaster-2024-04",
@@ -15600,7 +15601,6 @@
       "title": "ZKsync Paymaster Audit",
       "description": "OpenZeppelin audit of the ZKsync Association paymaster contracts (SignatureBasedPaymaster and AADistributorPaymaster with their interfaces) used to sponsor gas for ZK token airdrop claiming and delegation. Per-finding fixes were reviewed in follow-up commits.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2024-04-19",
       "repositories": [
@@ -15834,7 +15834,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-distributor-diff-2024-05",
@@ -15842,7 +15843,6 @@
       "title": "Distributor Diff Audit",
       "description": "Diff audit of the zk-governance ZkTokenV1, ZkMerkleDistributor, minting interfaces and Nonces library from 08ec4e7 to 27763f1 (EIP-1271 delegation and new claim options), plus a full audit of ZkTokenV2 at 410452d. ZkTokenV2 only renames the already deployed token.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2024-05-28",
       "repositories": [
@@ -15974,7 +15974,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-l2-governance-2024-05",
@@ -15982,7 +15983,6 @@
       "title": "ZKsync L2 Governance Audit",
       "description": "Audit of the ZKsync Era L2 governor contracts (ZkProtocolGovernor, ZkTokenGovernor, ZkGovOpsGovernor) and their GovernorGuardianVeto, GovernorSettableFixedQuorum and GovernorCountingFractional extensions in zk-governance at commit 2479575. The governors run token-voting proposals for protocol upgrades, token matters and other governance operations.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2024-05-21",
       "repositories": [
@@ -16258,7 +16258,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-custom-asset-bridge-2024-08",
@@ -16266,7 +16267,6 @@
       "title": "ZKsync Custom Asset Bridge Audit",
       "description": "OpenZeppelin diff audit of era-contracts pull request #484 introducing custom asset bridging (asset handlers, L1/L2 native token vaults) and the related shared bridge, Bridgehub and Mailbox changes, with new contracts and selected files fully audited. Per-finding fixes were reviewed in separate follow-up pull requests.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2024-08-09",
       "repositories": [
@@ -17439,7 +17439,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-l1-governance-diff-2024-08",
@@ -17447,7 +17448,6 @@
       "title": "ZKsync L1 Governance Diff Audit",
       "description": "Diff audit of the ZKsync L1 governance contracts (ProtocolUpgradeHandler, Guardians, SecurityCouncil, EmergencyUpgradeBoard, Multisig and interfaces) in zksync-association/zk-governance from base 8456ffb to head b2e0143, covering the legal veto period, Guardians L2 proposal powers and freeze changes. Follow-up diff audits reviewed commit 25fcd9c and pull requests #3 and #4 (August 2024).",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2024-08-08",
       "repositories": [
@@ -17951,7 +17951,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "chainlight-zksync-era-bug-fixes-2024-09",
@@ -18166,7 +18167,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-fflonk-verifier-2024-09",
@@ -18174,7 +18176,6 @@
       "title": "FFLONK Verifier Audit",
       "description": "OpenZeppelin three-phase audit (July to September 2024) of the Yul FFLONK proof verifier (FflonkYul.sol) intended to replace the ZKsync L1 PLONK verifier, plus a review of the Executor proving flow and verifier interfaces in era-contracts for compatibility. One Critical proof-forgery issue caused by unvalidated calldata array lengths was found in phase 1 and resolved.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "OpenZeppelin",
       "report_date": "2024-09-26",
       "repositories": [
@@ -18312,7 +18313,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-protocol-defense-2024-09",
@@ -18320,7 +18322,6 @@
       "title": "Protocol Defense Audit",
       "description": "Diff audit of era-contracts pull request #524 at commit 1957571 (custom errors, stricter solhint rules, OpenZeppelin v5 support, floating pragmas and gas optimizations) across L1, L2, gas-bound-caller and system contracts including the bootloader. A follow-up diff audit covered the 7ccade5 to 874bc6b changes (ZKsync renaming, clean-up, bootloader upgradeSystemContextIfNeeded removal).",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2024-09-09",
       "repositories": [
@@ -22037,7 +22038,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "codehawks-zksync-era-2024-10",
@@ -22045,7 +22047,6 @@
       "title": "ZKsync Era CodeHawks Competitive Audit Report",
       "description": "CodeHawks competitive audit (October 28 - December 2, 2024) of the ZKsync Gateway release era-contracts (L1 bridges, asset router and native token vaults, Bridgehub, chain facets, DA contracts, upgrades, L2 contracts, system contracts, bootloader and precompiles) and the zk-governance L1/L2 contracts in the Cyfrin/2024-10-zksync repository. It reports 1 High (priority operation re-execution when migrating the Era chain from Gateway back to L1), 10 Medium and 18 Low findings.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "CodeHawks",
       "report_date": "2024-12-02",
       "repositories": [
@@ -25606,18 +25607,20 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "nethermind-zksync-verifier-formal-verification-2024-10",
-      "report_file": "irrelevant/2024_10-nethermind-zksync-verifier-formal-verification.md",
+      "report_file": "2024_10-nethermind-zksync-verifier-formal-verification.md",
       "title": "Functional formal verification of ZKsync's on-chain verifier",
       "description": "Presentation slides on Nethermind's EasyCrypt mechanized proof of functional correctness of the ZKsync on-chain PLONK SNARK verifier (Yul extraction related to the algebraic specification via pRHL). The slides name no repository, file or commit of the verified source, so no audited source revision can be identified.",
-      "isRelevant": false,
+      "isRelevant": true,
       "auditor": "Nethermind",
       "report_date": null,
       "repositories": [],
-      "scopes": []
+      "scopes": [],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-zkchain-upgrades-libraries-diff-2024-10",
@@ -25625,7 +25628,6 @@
       "title": "ZKChain: Upgrades and Libraries Diff Audit",
       "description": "Diff audit of era-contracts PR #793 at commit 8208402 against 9615d90, covering the L1 genesis and Era Gateway upgrade contracts, the GatewayTransactionFilterer, shared L1/L2 libraries and the bootloader, L1Messenger and L2GenesisUpgrade system contracts. Newly added files were audited in full and the rest only as a diff.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2024-10-28",
       "repositories": [
@@ -26321,7 +26323,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-zkchain-gateway-upgrade-2024-10",
@@ -26329,7 +26332,6 @@
       "title": "ZKsync: ZKChain and Gateway Upgrade Audit",
       "description": "Diff audit of era-contracts at commit ef318e21 against 9615d90 (PR #793) covering asset bridging (asset routers, native token vaults, L1Nullifier, legacy bridges), Bridgehub/CTM chain migration to and from the Gateway, state-transition facets and data availability contracts, with several files audited in full. PRs #939 and #948 migrating to custom errors were also audited.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2024-10-24",
       "repositories": [
@@ -28560,7 +28562,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "trust-security-zksync-era-contracts-2024-10",
@@ -28568,7 +28571,6 @@
       "title": "Trust Security ZKsync Era Contracts Audit",
       "description": "Trust Security audit of the ZKsync Era contracts at era-contracts commit 29f9ff4b, covering the L1 bridges, Bridgehub, StateTransitionManager, hyperchain diamond facets and upgrades, L2 bridge contracts, and the system contracts including the bootloader and precompiles. Governance contracts were out of scope; the report lists 3 Medium, 23 Low and 47 recommendations, with team responses still pending.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "Trust Security",
       "report_date": "2024-10-13",
       "repositories": [
@@ -30323,7 +30325,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "audittens-zksync-gateway-2024-12",
@@ -30331,7 +30334,6 @@
       "title": "Audittens ZKsync Gateway Audit",
       "description": "Audittens audit of the ZKsync Gateway bridging and chain migration protocol in era-contracts at 7198b54f (asset router, native token vaults, L1Nullifier, Bridgehub, MessageRoot, governance restrictions, ChainTypeManager, ZK chain facets, priority tree and DA validators). All Critical/High findings were fixed in reviewed commits, and the in-scope diff up to a5754174 was briefly reviewed.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Audittens",
       "report_date": "2024-12-19",
       "repositories": [
@@ -32173,7 +32175,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "audittens-zksync-usdc-bridge-2024-12",
@@ -32181,7 +32184,6 @@
       "title": "Audittens ZKsync Shared Bridge (USDC) Audit",
       "description": "Audittens audit of the ZKsync USDC bridge contracts L1USDCBridge and L2USDCBridge in matter-labs/usdc-bridge at ce4c523b. No Critical/High findings; one Medium, one Low and two Informational findings were acknowledged without fixes.",
       "isRelevant": true,
-      "imports": "audited_unless_excluded",
       "auditor": "Audittens",
       "report_date": "2024-12-17",
       "repositories": [
@@ -32226,7 +32228,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "chainlight-zksync-era-bug-fixes-part-2-2025-01",
@@ -32608,7 +32611,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-evm-equivalence-2025-01",
@@ -32616,7 +32620,6 @@
       "title": "EVM Equivalence Audit",
       "description": "Audit of the ZKsync Era EVM emulator (EvmEmulator and EvmGasManager Yul contracts and the emulator templates) in era-contracts at commit 397092d, which interprets EVM bytecode on top of EraVM. It also includes a diff audit of the related system and L1 contract changes between base 658713f and head ed6f4d1.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2025-01-15",
       "repositories": [
@@ -34659,18 +34662,20 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "nethermind-zksync-verifier-formal-verification-writeup-2025-02",
-      "report_file": "irrelevant/2025_02-nethermind-zksync-verifier-formal-verification-writeup.md",
+      "report_file": "2025_02-nethermind-zksync-verifier-formal-verification-writeup.md",
       "title": "Formal Verification of the ZKSync Verifier: A First for Production zk Systems",
       "description": "Nethermind blog write-up of the EasyCrypt mechanized proof that the Yul extraction of the ZKsync on-chain PLONK verifier conforms to its PLONK/plookup specification. It pins no commit, tag or PR of the verified source (only an illustrative branch link to a contest repository), so no audited source revision can be identified.",
-      "isRelevant": false,
+      "isRelevant": true,
       "auditor": "Nethermind",
       "report_date": "2025-02-07",
       "repositories": [],
-      "scopes": []
+      "scopes": [],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-zkchain-release-candidate-e3dd33c-2025-02",
@@ -34678,7 +34683,6 @@
       "title": "ZKChain Release Candidate Audit",
       "description": "Revised edition of the OpenZeppelin ZKChain release candidate diff audit of era-contracts, comparing head e3dd33c against base 79215dc across the bridging, Bridgehub, governance, upgrade, state-transition, DA and system contracts. It additionally covers the 91631aa to e3dd33c changes (Executor and L1GatewayBase updates, IVerifier removal, state-transition file renames); only Low and Note issues were found.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2025-02-10",
       "repositories": [
@@ -35788,7 +35792,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-zkchain-release-candidate-2025-02",
@@ -35796,7 +35801,6 @@
       "title": "ZKChain Release Candidate Audit",
       "description": "OpenZeppelin diff audit of the ZKChain/Gateway release candidate in era-contracts from base 79215dc to head 91631aa, covering asset routers, native token vaults, L1Nullifier, Bridgehub, MessageRoot, governance restrictions, upgrade contracts, ChainTypeManager, ZK chain facets, priority tree, DA contracts and several system contracts including the bootloader. The changes mostly address fixes and improvements from previous audits; only Low and Note issues were found.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2025-02-10",
       "repositories": [
@@ -36906,7 +36910,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-sso-account-abstraction-2025-02",
@@ -36946,7 +36951,6 @@
       "title": "FFLONK and EVM Equivalence Diff Audit",
       "description": "Diff audit of era-contracts at head commit 5731979 against per-file base commits, covering the FFLONK/PLONK dual verifier changes (L1 and L2 verifiers) and the EVM emulator/EVM equivalence changes across L1, L2 and system contracts, with EvmPredeploysManager and the Identity precompile audited in full. No Critical/High findings; fixes were reviewed in PRs #1255, #1257, #1273-#1276 and the final state is at commit f1cae64.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2025-03-04",
       "repositories": [
@@ -38341,10 +38345,26 @@
                   "status": "partially_audited_without_major_findings"
                 }
               ]
+            },
+            "l1-contracts/contracts/chain-registrar/ChainRegistrar.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f1cae6423440204e19a174f599c81d5c858194c2",
+                    "timestamp": "2025-02-21T16:28:06Z",
+                    "url": "https://github.com/matter-labs/era-contracts/commit/f1cae6423440204e19a174f599c81d5c858194c2"
+                  },
+                  "status": "not_audited"
+                }
+              ]
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-sso-oidc-recovery-solidity-2025-04",
@@ -38804,7 +38824,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "excluded"
     },
     {
       "id": "openzeppelin-zksync-era-contracts-precompile-2025-04",
@@ -38812,13 +38833,16 @@
       "title": "ZKsync Era-contracts Precompile Audit",
       "description": "Audit of era-contracts pull request #1259 at commit 886018a, covering the EcAdd, EcMul, EcPairing and Modexp precompile system contracts (Yul) and the related Constants.sol changes. No Critical/High findings; all issues were fixed in pull requests #1369-#1373.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2025-04-01",
       "repositories": [
         {
           "id": "matter-labs/era-contracts",
           "url": "https://github.com/matter-labs/era-contracts"
+        },
+        {
+          "id": "matter-labs/zksync-protocol",
+          "url": "https://github.com/matter-labs/zksync-protocol"
         }
       ],
       "scopes": [
@@ -39000,8 +39024,29 @@
               ]
             }
           }
+        },
+        {
+          "repository": "matter-labs/zksync-protocol",
+          "paths": {
+            "crates/zk_evm_abstractions/src/precompiles/mod.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "97162ccf21bb80be6f543307d93588f290720fc0",
+                    "timestamp": "2025-02-21T10:18:54Z",
+                    "url": "https://github.com/matter-labs/zksync-protocol/commit/97162ccf21bb80be6f543307d93588f290720fc0"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            }
+          }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-evm-emulator-nonces-update-2025-04",
@@ -39009,7 +39054,6 @@
       "title": "EVM Emulator and Semi-abstracted Nonces Update Audit",
       "description": "Diff audit of era-contracts PR #1359 at commit cc1619c covering EVM emulator changes (pointer-based bytecode handling, modexp precompile support) and EIP-4337-style keyed semi-abstracted nonces in NonceHolder and ContractDeployer. One Critical and one High finding in the modexp gas helpers were fixed in PRs #1383 and #1384, and the lower-severity fix PRs were also reviewed.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2025-04-15",
       "repositories": [
@@ -39471,7 +39515,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-protocol-precompiles-2025-04",
@@ -39685,7 +39730,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "spearbit-zksync-protocol-2025-04",
@@ -39731,7 +39777,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-v28-default-upgrade-fix-2025-05",
@@ -39739,7 +39786,6 @@
       "title": "Pull Request #1436 Review",
       "description": "Review of era-contracts PR #1436 (v28), which fixes a Matter Labs-reported Medium-severity issue where pending upgrade data left on an inactive settlement layer could block upgrades there and prevent a chain from migrating back from Gateway to L1. The reviewed scope is the PR's changes to BaseZkSyncUpgrade, BaseZkSyncUpgradeGenesis and ZkSyncUpgradeErrors, which were confirmed to fix the issue.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2025-05-02",
       "repositories": [
@@ -39799,7 +39845,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-v29-release-2025-06",
@@ -39807,7 +39854,6 @@
       "title": "ZKsync V29 Release Audit",
       "description": "Two-phase diff audit of era-contracts against base 7278847: Phase 1 covered the Reduced Interoperability feature (MessageRoot, message verification, Executor/Mailbox facets, bootloader interop-root handling, L2InteropRootStorage) at 3092fc0, and Phase 2 covered Fast Finality pre-commitments, ValidatorTimelock roles, the V29 upgrade contracts and other L1/system-contract changes at 903cfed2. Fixes were reviewed across individual PRs up to the final snapshot babbed5.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2025-06-26",
       "repositories": [
@@ -41867,7 +41913,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-os-2025-09",
@@ -42575,7 +42622,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "hexens-zksync-airbender-2025-10",
@@ -42957,7 +43005,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "taran-zksync-os-stf-2025-10",
@@ -43114,7 +43163,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "excluded"
     },
     {
       "id": "audittens-zksync-os-2025-11",
@@ -43349,7 +43399,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "trust-security-zksync-sso-2025-11",
@@ -46895,7 +46946,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "taran-zksync-os-crypto-2025-12",
@@ -46952,7 +47004,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "excluded"
     },
     {
       "id": "veridise-zksync-airbender-v2-2026-04",
@@ -47521,7 +47574,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "audittens-zksync-os-v0.3.0-diff-2026-05",
@@ -52082,7 +52136,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-zksync-v31-release-2026-05",
@@ -52090,7 +52145,6 @@
       "title": "v.31 Interop Audit",
       "description": "Diff audit of era-contracts from base babbed5 to head 4271d0a covering the v31 interoperability (InteropCenter/InteropHandler, ERC-7786), settlement-layer migration, base token and asset tracker changes across L1, DA and system contracts, plus a second diff to head dab8e51 covering the v31 upgrade contracts and PR #2182. It also reviewed zk-governance PRs #36 and #38, with fixes reviewed in individual era-contracts PRs and zk-governance PR #42.",
       "isRelevant": true,
-      "imports": "not_audited",
       "auditor": "OpenZeppelin",
       "report_date": "2026-05-15",
       "repositories": [
@@ -56036,7 +56090,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     }
   ]
 }

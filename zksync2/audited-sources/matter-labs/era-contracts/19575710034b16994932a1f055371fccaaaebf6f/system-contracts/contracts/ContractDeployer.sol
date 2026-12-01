@@ -2,15 +2,36 @@
 
 pragma solidity 0.8.20;
 
-import {ImmutableData} from "./interfaces/IImmutableSimulator.sol";
+import {
+    ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT,
+    BASE_TOKEN_SYSTEM_CONTRACT,
+    COMPLEX_UPGRADER_CONTRACT,
+    CREATE2_PREFIX,
+    CREATE_PREFIX,
+    FORCE_DEPLOYER,
+    IMMUTABLE_SIMULATOR_SYSTEM_CONTRACT,
+    KNOWN_CODE_STORAGE_CONTRACT,
+    MAX_SYSTEM_CONTRACT_ADDRESS,
+    NONCE_HOLDER_SYSTEM_CONTRACT
+} from "./Constants.sol";
 import {IContractDeployer} from "./interfaces/IContractDeployer.sol";
-import {CREATE2_PREFIX, CREATE_PREFIX, NONCE_HOLDER_SYSTEM_CONTRACT, ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT, FORCE_DEPLOYER, MAX_SYSTEM_CONTRACT_ADDRESS, KNOWN_CODE_STORAGE_CONTRACT, BASE_TOKEN_SYSTEM_CONTRACT, IMMUTABLE_SIMULATOR_SYSTEM_CONTRACT, COMPLEX_UPGRADER_CONTRACT} from "./Constants.sol";
+import {ImmutableData} from "./interfaces/IImmutableSimulator.sol";
 
-import {Utils} from "./libraries/Utils.sol";
+import {
+    EmptyBytes32,
+    HashIsNonZero,
+    InvalidNonceOrderingChange,
+    NonEmptyAccount,
+    NonEmptyMsgValue,
+    NotAllowedToDeployInKernelSpace,
+    Unauthorized,
+    UnknownCodeHash,
+    ValuesNotEqual
+} from "./SystemContractErrors.sol";
+import {ISystemContract} from "./interfaces/ISystemContract.sol";
 import {EfficientCall} from "./libraries/EfficientCall.sol";
 import {SystemContractHelper} from "./libraries/SystemContractHelper.sol";
-import {ISystemContract} from "./interfaces/ISystemContract.sol";
-import {Unauthorized, InvalidNonceOrderingChange, ValuesNotEqual, EmptyBytes32, NotAllowedToDeployInKernelSpace, HashIsNonZero, NonEmptyAccount, UnknownCodeHash, NonEmptyMsgValue} from "./SystemContractErrors.sol";
+import {Utils} from "./libraries/Utils.sol";
 
 /**
  * @author Matter Labs
@@ -48,8 +69,8 @@ contract ContractDeployer is IContractDeployer, ISystemContract {
 
         // It is an EOA, it is still an account.
         if (
-            _address > address(MAX_SYSTEM_CONTRACT_ADDRESS) &&
-            ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT.getRawCodeHash(_address) == 0
+            _address > address(MAX_SYSTEM_CONTRACT_ADDRESS)
+                && ACCOUNT_CODE_STORAGE_SYSTEM_CONTRACT.getRawCodeHash(_address) == 0
         ) {
             return AccountAbstractionVersion.Version1;
         }
@@ -78,8 +99,8 @@ contract ContractDeployer is IContractDeployer, ISystemContract {
         AccountInfo memory currentInfo = accountInfo[msg.sender];
 
         if (
-            _nonceOrdering != AccountNonceOrdering.Arbitrary ||
-            currentInfo.nonceOrdering != AccountNonceOrdering.Sequential
+            _nonceOrdering != AccountNonceOrdering.Arbitrary
+                || currentInfo.nonceOrdering != AccountNonceOrdering.Sequential
         ) {
             revert InvalidNonceOrderingChange();
         }
@@ -96,12 +117,12 @@ contract ContractDeployer is IContractDeployer, ISystemContract {
     /// @param _salt The create2 salt.
     /// @param _input The constructor data.
     /// @return newAddress The derived address of the account.
-    function getNewAddressCreate2(
-        address _sender,
-        bytes32 _bytecodeHash,
-        bytes32 _salt,
-        bytes calldata _input
-    ) public view override returns (address newAddress) {
+    function getNewAddressCreate2(address _sender, bytes32 _bytecodeHash, bytes32 _salt, bytes calldata _input)
+        public
+        view
+        override
+        returns (address newAddress)
+    {
         // No collision is possible with the Ethereum's CREATE2, since
         // the prefix begins with 0x20....
         bytes32 constructorInputHash = EfficientCall.keccak(_input);
@@ -117,15 +138,15 @@ contract ContractDeployer is IContractDeployer, ISystemContract {
     /// @notice Calculates the address of a deployed contract via create
     /// @param _sender The account that deploys the contract.
     /// @param _senderNonce The deploy nonce of the sender's account.
-    function getNewAddressCreate(
-        address _sender,
-        uint256 _senderNonce
-    ) public pure override returns (address newAddress) {
+    function getNewAddressCreate(address _sender, uint256 _senderNonce)
+        public
+        pure
+        override
+        returns (address newAddress)
+    {
         // No collision is possible with the Ethereum's CREATE, since
         // the prefix begins with 0x63....
-        bytes32 hash = keccak256(
-            bytes.concat(CREATE_PREFIX, bytes32(uint256(uint160(_sender))), bytes32(_senderNonce))
-        );
+        bytes32 hash = keccak256(bytes.concat(CREATE_PREFIX, bytes32(uint256(uint160(_sender))), bytes32(_senderNonce)));
 
         newAddress = address(uint160(uint256(hash)));
     }
@@ -134,11 +155,12 @@ contract ContractDeployer is IContractDeployer, ISystemContract {
     /// @param _salt The CREATE2 salt
     /// @param _bytecodeHash The correctly formatted hash of the bytecode.
     /// @param _input The constructor calldata
-    function create2(
-        bytes32 _salt,
-        bytes32 _bytecodeHash,
-        bytes calldata _input
-    ) external payable override returns (address) {
+    function create2(bytes32 _salt, bytes32 _bytecodeHash, bytes calldata _input)
+        external
+        payable
+        override
+        returns (address)
+    {
         return create2Account(_salt, _bytecodeHash, _input, AccountAbstractionVersion.None);
     }
 
@@ -149,11 +171,12 @@ contract ContractDeployer is IContractDeployer, ISystemContract {
     /// It is not used anywhere and it needed simply for the consistency for the compiler
     /// Note: this method may be callable only in system mode,
     /// that is checked in the `createAccount` by `onlySystemCall` modifier.
-    function create(
-        bytes32 _salt,
-        bytes32 _bytecodeHash,
-        bytes calldata _input
-    ) external payable override returns (address) {
+    function create(bytes32 _salt, bytes32 _bytecodeHash, bytes calldata _input)
+        external
+        payable
+        override
+        returns (address)
+    {
         return createAccount(_salt, _bytecodeHash, _input, AccountAbstractionVersion.None);
     }
 

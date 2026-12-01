@@ -254,11 +254,7 @@ library LibProving {
                 ts.stateRoot = _tran.stateRoot;
 
                 emit TransitionProved({
-                    blockId: local.blockId,
-                    tran: _tran,
-                    prover: msg.sender,
-                    validityBond: 0,
-                    tier: _proof.tier
+                    blockId: local.blockId, tran: _tran, prover: msg.sender, validityBond: 0, tier: _proof.tier
                 });
             } else {
                 // Contesting but not on the highest tier

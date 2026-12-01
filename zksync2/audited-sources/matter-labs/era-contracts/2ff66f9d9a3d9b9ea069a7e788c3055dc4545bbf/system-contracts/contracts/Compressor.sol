@@ -20,7 +20,6 @@ import {
     MAX_ENUMERATION_INDEX_SIZE,
     OPERATION_BITMASK
 } from "./interfaces/ICompressor.sol";
-
 import {EfficientCall} from "./libraries/EfficientCall.sol";
 import {UnsafeBytesCalldata} from "./libraries/UnsafeBytesCalldata.sol";
 import {Utils} from "./libraries/Utils.sol";

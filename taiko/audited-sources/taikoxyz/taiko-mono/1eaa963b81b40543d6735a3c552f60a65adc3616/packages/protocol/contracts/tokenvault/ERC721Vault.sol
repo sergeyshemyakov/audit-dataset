@@ -148,11 +148,8 @@ contract ERC721Vault is BaseNFTVault, IERC721ReceiverUpgradeable {
                 }
             } else {
                 for (uint256 i; i < tokenIds.length; ++i) {
-                    ERC721Upgradeable(nft.addr).safeTransferFrom({
-                        from: address(this),
-                        to: message.owner,
-                        tokenId: tokenIds[i]
-                    });
+                    ERC721Upgradeable(nft.addr)
+                        .safeTransferFrom({from: address(this), to: message.owner, tokenId: tokenIds[i]});
                 }
             }
         }
@@ -161,11 +158,7 @@ contract ERC721Vault is BaseNFTVault, IERC721ReceiverUpgradeable {
         message.owner.sendEther(message.value);
 
         emit TokenReleased({
-            msgHash: msgHash,
-            from: message.owner,
-            token: nft.addr,
-            tokenIds: tokenIds,
-            amounts: new uint256[](0)
+            msgHash: msgHash, from: message.owner, token: nft.addr, tokenIds: tokenIds, amounts: new uint256[](0)
         });
     }
 

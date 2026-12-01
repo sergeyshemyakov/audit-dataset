@@ -143,9 +143,8 @@ contract TaikoL2 is EssentialContract {
         if (_l1BlockId > lastSyncedBlock) {
             // Store the L1's state root as a signal to the local signal service to
             // allow for multi-hop bridging.
-            ISignalService(resolve("signal_service", false)).syncChainData(
-                l1ChainId, LibSignals.STATE_ROOT, _l1BlockId, _l1StateRoot
-            );
+            ISignalService(resolve("signal_service", false))
+                .syncChainData(l1ChainId, LibSignals.STATE_ROOT, _l1BlockId, _l1StateRoot);
 
             lastSyncedBlock = _l1BlockId;
         }
@@ -248,12 +247,18 @@ contract TaikoL2 is EssentialContract {
         inputs[255] = bytes32(block.chainid);
 
         assembly {
-            publicInputHashOld := keccak256(inputs, 8192 /*mul(256, 32)*/ )
+            publicInputHashOld := keccak256(
+                inputs,
+                8192 /*mul(256, 32)*/
+            )
         }
 
         inputs[_blockId % 255] = blockhash(_blockId);
         assembly {
-            publicInputHashNew := keccak256(inputs, 8192 /*mul(256, 32)*/ )
+            publicInputHashNew := keccak256(
+                inputs,
+                8192 /*mul(256, 32)*/
+            )
         }
     }
 }

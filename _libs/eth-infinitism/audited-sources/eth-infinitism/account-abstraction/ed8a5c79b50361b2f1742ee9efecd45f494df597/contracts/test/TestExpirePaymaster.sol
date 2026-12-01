@@ -2,7 +2,6 @@
 pragma solidity ^0.8.23;
 
 import "../core/BasePaymaster.sol";
-
 import "../core/Helpers.sol";
 import "../core/UserOperationLib.sol";
 

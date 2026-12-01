@@ -8,11 +8,9 @@ import {EnumerableSetUpgradeable} from "@openzeppelin/contracts-upgradeable/util
  * @dev Interface of the Distribute.
  */
 interface IDistribute {
-    /**
-     *
+    /***********
      * Structs *
-     *
-     */
+     ***********/
 
     /// @notice Distribution representing a distribution
     ///
@@ -44,11 +42,9 @@ interface IDistribute {
         mapping(address => uint256) unclaimedEnd;
     }
 
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice reward claimed
     /// @param delegator    delegator
@@ -63,11 +59,9 @@ interface IDistribute {
     /// @param amount       amount
     event CommissionClaimed(address indexed delegatee, uint256 upToEpoch, uint256 amount);
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @dev return delegatee unclaimed epoch index
     /// @param delegatee    delegatee
@@ -78,11 +72,9 @@ interface IDistribute {
     /// @param delegator     delegatee address
     function queryUnclaimed(address delegatee, address delegator) external view returns (uint256);
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @dev notify delegation
     /// @param delegatee         delegatee address

@@ -7,9 +7,7 @@ import {Initializable} from "@openzeppelin/contracts/proxy/utils/Initializable.s
 
 import {IL1ERC20Bridge} from "./interfaces/IL1ERC20Bridge.sol";
 import {IL1SharedBridge} from "./interfaces/IL1SharedBridge.sol";
-
 import {IL2AssetHandler} from "./interfaces/IL2AssetHandler.sol";
-
 import {IL2NativeTokenVault} from "./interfaces/IL2NativeTokenVault.sol";
 import {IL2SharedBridge} from "./interfaces/IL2SharedBridge.sol";
 import {IL2StandardToken} from "./interfaces/IL2StandardToken.sol";
@@ -130,13 +128,10 @@ contract L2SharedBridge is IL2SharedBridge, ILegacyL2SharedBridge, Initializable
     /// @param _assetData The data that is passed to the asset handler contract
     function withdraw(bytes32 _assetId, bytes memory _assetData) public override {
         address assetHandler = assetHandlerAddress[_assetId];
-        bytes memory _bridgeMintData = IL2AssetHandler(assetHandler).bridgeBurn({
-            _chainId: L1_CHAIN_ID,
-            _mintValue: 0,
-            _assetId: _assetId,
-            _prevMsgSender: msg.sender,
-            _data: _assetData
-        });
+        bytes memory _bridgeMintData = IL2AssetHandler(assetHandler)
+            .bridgeBurn({
+                _chainId: L1_CHAIN_ID, _mintValue: 0, _assetId: _assetId, _prevMsgSender: msg.sender, _data: _assetData
+            });
 
         bytes memory message = _getL1WithdrawMessage(_assetId, _bridgeMintData);
         L2ContractHelper.sendMessageToL1(message);
@@ -167,8 +162,9 @@ contract L2SharedBridge is IL2SharedBridge, ILegacyL2SharedBridge, Initializable
         uint256 _amount,
         bytes calldata _data
     ) external override {
-        bytes32 assetId =
-            keccak256(abi.encode(L1_CHAIN_ID, NATIVE_TOKEN_VAULT_VIRTUAL_ADDRESS, bytes32(uint256(uint160(_l1Token)))));
+        bytes32 assetId = keccak256(
+            abi.encode(L1_CHAIN_ID, NATIVE_TOKEN_VAULT_VIRTUAL_ADDRESS, bytes32(uint256(uint160(_l1Token))))
+        );
         // solhint-disable-next-line func-named-parameters
         bytes memory data = abi.encode(_l1Sender, _amount, _l2Receiver, _data, _l1Token);
         finalizeDeposit(assetId, data);

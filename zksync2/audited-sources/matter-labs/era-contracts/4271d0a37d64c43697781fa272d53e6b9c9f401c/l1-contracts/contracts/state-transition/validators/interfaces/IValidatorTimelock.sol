@@ -2,7 +2,6 @@
 pragma solidity 0.8.28;
 
 import {IL1Bridgehub} from "../../../core/bridgehub/IL1Bridgehub.sol";
-
 import {ICommitter} from "../../chain-interfaces/ICommitter.sol";
 import {IExecutor} from "../../chain-interfaces/IExecutor.sol";
 
@@ -70,10 +69,7 @@ interface IValidatorTimelock is IExecutor, ICommitter {
     /// @dev Set the delay between committing and executing batches.
     function setExecutionDelay(uint32 _executionDelay) external;
     /// @dev Returns the timestamp when `_l2BatchNumber` was committed.
-    function getCommittedBatchTimestamp(address _chainAddress, uint256 _l2BatchNumber)
-        external
-        view
-        returns (uint256);
+    function getCommittedBatchTimestamp(address _chainAddress, uint256 _l2BatchNumber) external view returns (uint256);
 
     /// @notice Revokes the specified validator roles for a given validator on the target chain.
     /// @param _chainAddress The address identifier of the ZK chain.

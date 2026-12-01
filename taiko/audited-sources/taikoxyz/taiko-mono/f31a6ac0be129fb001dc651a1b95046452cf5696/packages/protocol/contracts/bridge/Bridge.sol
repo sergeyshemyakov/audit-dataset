@@ -259,8 +259,7 @@ contract Bridge is EssentialContract, IBridge {
 
             if (invocationDelay != 0) {
                 proofReceipt[msgHash] = ProofReceipt({
-                    receivedAt: receivedAt,
-                    preferredExecutor: _message.gasLimit == 0 ? _message.destOwner : msg.sender
+                    receivedAt: receivedAt, preferredExecutor: _message.gasLimit == 0 ? _message.destOwner : msg.sender
                 });
             }
         }
@@ -399,10 +398,8 @@ contract Bridge is EssentialContract, IBridge {
         if (_message.srcChainId != block.chainid) {
             return false;
         }
-        return ISignalService(resolve("signal_service", false)).isSignalSent({
-            _app: address(this),
-            _signal: hashMessage(_message)
-        });
+        return ISignalService(resolve("signal_service", false))
+            .isSignalSent({_app: address(this), _signal: hashMessage(_message)});
     }
 
     /// @notice Checks if a msgHash has failed on its destination chain and caches cross-chain data
@@ -635,9 +632,8 @@ contract Bridge is EssentialContract, IBridge {
         private
         returns (bool)
     {
-        try ISignalService(_signalService).proveSignalReceived(
-            _chainId, resolve(_chainId, "bridge", false), _signal, _proof
-        ) {
+        try ISignalService(_signalService)
+            .proveSignalReceived(_chainId, resolve(_chainId, "bridge", false), _signal, _proof) {
             return true;
         } catch {
             return false;
@@ -656,9 +652,8 @@ contract Bridge is EssentialContract, IBridge {
         view
         returns (bool)
     {
-        try ISignalService(_signalService).verifySignalReceived(
-            _chainId, resolve(_chainId, "bridge", false), _signal, _proof
-        ) {
+        try ISignalService(_signalService)
+            .verifySignalReceived(_chainId, resolve(_chainId, "bridge", false), _signal, _proof) {
             return true;
         } catch {
             return false;

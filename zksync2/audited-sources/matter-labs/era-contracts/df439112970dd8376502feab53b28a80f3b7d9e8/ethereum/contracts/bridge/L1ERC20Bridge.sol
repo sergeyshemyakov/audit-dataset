@@ -16,7 +16,6 @@ import {BridgeInitializationHelper} from "./libraries/BridgeInitializationHelper
 import {ReentrancyGuard} from "../common/ReentrancyGuard.sol";
 import {L2ContractHelper} from "../common/libraries/L2ContractHelper.sol";
 import {UnsafeBytes} from "../common/libraries/UnsafeBytes.sol";
-
 import {AddressAliasHelper} from "../vendor/AddressAliasHelper.sol";
 import {L2Message} from "../zksync/Storage.sol";
 import {TxStatus} from "../zksync/interfaces/IMailbox.sol";

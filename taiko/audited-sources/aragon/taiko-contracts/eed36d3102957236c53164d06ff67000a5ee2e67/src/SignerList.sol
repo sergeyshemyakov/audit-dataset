@@ -3,7 +3,6 @@
 pragma solidity ^0.8.17;
 
 import {EncryptionRegistry} from "./EncryptionRegistry.sol";
-
 import {IEncryptionRegistry} from "./interfaces/IEncryptionRegistry.sol";
 import {ISignerList} from "./interfaces/ISignerList.sol";
 import {IDAO} from "@aragon/osx/core/dao/IDAO.sol";
@@ -98,8 +97,7 @@ contract SignerList is ISignerList, Addresslist, ERC165Upgradeable, DaoAuthoriza
         _updateSettings(_newSettings);
 
         emit SignerListSettingsUpdated({
-            encryptionRegistry: _newSettings.encryptionRegistry,
-            minSignerListLength: _newSettings.minSignerListLength
+            encryptionRegistry: _newSettings.encryptionRegistry, minSignerListLength: _newSettings.minSignerListLength
         });
     }
 

@@ -4,11 +4,9 @@ pragma solidity =0.8.24;
 
 /// @title The interface for the ERC1155 cross chain gateway on layer 2.
 interface IL2ERC1155Gateway {
-    /**
-     *
+    /**********
      * Events *
-     *
-     */
+     **********/
 
     /// @notice Emitted when the ERC1155 NFT is transfered to recipient on layer 2.
     /// @param l1Token The address of ERC1155 NFT on layer 1.
@@ -74,11 +72,9 @@ interface IL2ERC1155Gateway {
         uint256[] amounts
     );
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice Withdraw some ERC1155 NFT to caller's account on layer 1.
     /// @param token The address of ERC1155 NFT on layer 2.

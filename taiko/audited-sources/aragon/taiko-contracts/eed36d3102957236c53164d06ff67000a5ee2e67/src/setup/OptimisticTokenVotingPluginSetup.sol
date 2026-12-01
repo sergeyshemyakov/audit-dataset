@@ -9,7 +9,6 @@ import {Address} from "@openzeppelin/contracts/utils/Address.sol";
 import {ERC165Checker} from "@openzeppelin/contracts/utils/introspection/ERC165Checker.sol";
 
 import {OptimisticTokenVotingPlugin} from "../OptimisticTokenVotingPlugin.sol";
-
 import {ITaikoL1} from "../adapted-dependencies/ITaikoL1.sol";
 import {StandardProposalCondition} from "../conditions/StandardProposalCondition.sol";
 import {DAO} from "@aragon/osx/core/dao/DAO.sol";
@@ -110,21 +109,23 @@ contract OptimisticTokenVotingPluginSetup is PluginSetup {
                 // User already has a token. We need to wrap it in
                 // GovernanceWrappedERC20 in order to make the token
                 // include governance functionality.
-                GovernanceWrappedERC20(token).initialize(
-                    IERC20Upgradeable(installationParams.tokenSettings.addr),
-                    installationParams.tokenSettings.name,
-                    installationParams.tokenSettings.symbol
-                );
+                GovernanceWrappedERC20(token)
+                    .initialize(
+                        IERC20Upgradeable(installationParams.tokenSettings.addr),
+                        installationParams.tokenSettings.name,
+                        installationParams.tokenSettings.symbol
+                    );
             }
         } else {
             // Create a brand new token
             token = governanceERC20Base.clone();
-            GovernanceERC20(token).initialize(
-                IDAO(_dao),
-                installationParams.tokenSettings.name,
-                installationParams.tokenSettings.symbol,
-                installationParams.mintSettings
-            );
+            GovernanceERC20(token)
+                .initialize(
+                    IDAO(_dao),
+                    installationParams.tokenSettings.name,
+                    installationParams.tokenSettings.symbol,
+                    installationParams.mintSettings
+                );
         }
 
         helpers[0] = token;

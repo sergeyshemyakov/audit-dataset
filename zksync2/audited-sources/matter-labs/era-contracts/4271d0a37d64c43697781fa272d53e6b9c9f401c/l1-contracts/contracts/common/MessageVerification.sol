@@ -124,11 +124,7 @@ abstract contract MessageVerification is IMessageVerification {
         bytes32[] calldata _proof
     ) public view virtual returns (bool) {
         return _proveL2LogInclusion({
-            _chainId: _chainId,
-            _blockOrBatchNumber: _blockOrBatchNumber,
-            _index: _index,
-            _log: _log,
-            _proof: _proof
+            _chainId: _chainId, _blockOrBatchNumber: _blockOrBatchNumber, _index: _index, _log: _log, _proof: _proof
         });
     }
 

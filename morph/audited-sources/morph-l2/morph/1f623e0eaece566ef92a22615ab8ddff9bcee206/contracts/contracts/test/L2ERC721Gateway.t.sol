@@ -6,7 +6,6 @@ import {MockERC721} from "@rari-capital/solmate/src/test/utils/mocks/MockERC721.
 
 import {L1ERC721Gateway} from "../L1/gateways/L1ERC721Gateway.sol";
 import {L2ERC721Gateway} from "../L2/gateways/L2ERC721Gateway.sol";
-
 import {AddressAliasHelper} from "../libraries/common/AddressAliasHelper.sol";
 import {Predeploys} from "../libraries/constants/Predeploys.sol";
 import {MockCrossDomainMessenger} from "../mock/MockCrossDomainMessenger.sol";

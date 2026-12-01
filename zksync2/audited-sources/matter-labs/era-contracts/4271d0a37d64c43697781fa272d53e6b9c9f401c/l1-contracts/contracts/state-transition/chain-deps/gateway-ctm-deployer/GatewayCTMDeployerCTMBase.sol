@@ -7,11 +7,11 @@ import {Diamond} from "../../libraries/Diamond.sol";
 import {ServerNotifier} from "../../../governance/ServerNotifier.sol";
 import {ChainCreationParams, ChainTypeManagerInitializeData, IChainTypeManager} from "../../IChainTypeManager.sol";
 import {InitializeDataNewChain as DiamondInitializeDataNewChain} from "../../chain-interfaces/IDiamondInit.sol";
-import {TransparentUpgradeableProxy} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
-
 import {
-    Facets, GatewayCTMDeployerConfig, GatewayCTMFinalConfig, GatewayCTMFinalResult
-} from "./GatewayCTMDeployer.sol";
+    TransparentUpgradeableProxy
+} from "@openzeppelin/contracts-v4/proxy/transparent/TransparentUpgradeableProxy.sol";
+
+import {Facets, GatewayCTMDeployerConfig, GatewayCTMFinalConfig, GatewayCTMFinalResult} from "./GatewayCTMDeployer.sol";
 
 /// @title GatewayCTMDeployerCTMBase
 /// @author Matter Labs
@@ -131,9 +131,7 @@ abstract contract GatewayCTMDeployerCTMBase {
         });
 
         Diamond.DiamondCutData memory diamondCut = Diamond.DiamondCutData({
-            facetCuts: facetCuts,
-            initAddress: facets.diamondInit,
-            initCalldata: abi.encode(initializeData)
+            facetCuts: facetCuts, initAddress: facets.diamondInit, initCalldata: abi.encode(initializeData)
         });
 
         _result.diamondCutData = abi.encode(diamondCut);

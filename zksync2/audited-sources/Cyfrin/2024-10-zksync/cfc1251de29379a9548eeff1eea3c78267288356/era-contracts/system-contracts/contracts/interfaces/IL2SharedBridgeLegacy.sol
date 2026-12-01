@@ -8,10 +8,7 @@ import {UpgradeableBeacon} from "@openzeppelin/contracts-v4/proxy/beacon/Upgrade
 /// @custom:security-contact security@matterlabs.dev
 interface IL2SharedBridgeLegacy {
     event FinalizeDeposit(
-        address indexed l1Sender,
-        address indexed l2Receiver,
-        address indexed l2Token,
-        uint256 amount
+        address indexed l1Sender, address indexed l2Receiver, address indexed l2Token, uint256 amount
     );
 
     function l2TokenBeacon() external view returns (UpgradeableBeacon);

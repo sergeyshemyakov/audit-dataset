@@ -2,9 +2,9 @@
 
 pragma solidity 0.8.24;
 
-import {IImmutableSimulator, ImmutableData} from "./interfaces/IImmutableSimulator.sol";
 import {DEPLOYER_SYSTEM_CONTRACT} from "./Constants.sol";
 import {Unauthorized} from "./SystemContractErrors.sol";
+import {IImmutableSimulator, ImmutableData} from "./interfaces/IImmutableSimulator.sol";
 
 /**
  * @author Matter Labs

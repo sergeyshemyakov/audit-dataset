@@ -4,7 +4,6 @@ pragma solidity 0.8.28;
 
 import {L2_L1_LOGS_TREE_DEFAULT_LEAF_HASH, SUPPORTED_PROOF_METADATA_VERSION} from "../Config.sol";
 import {MerklePathEmpty} from "../L1ContractErrors.sol";
-
 import {L2Log, L2Message, ProofData, TxStatus} from "../Messaging.sol";
 import {L2_BOOTLOADER_ADDRESS, L2_TO_L1_MESSENGER_SYSTEM_CONTRACT_ADDR} from "../l2-helpers/L2ContractAddresses.sol";
 import {Merkle} from "./Merkle.sol";

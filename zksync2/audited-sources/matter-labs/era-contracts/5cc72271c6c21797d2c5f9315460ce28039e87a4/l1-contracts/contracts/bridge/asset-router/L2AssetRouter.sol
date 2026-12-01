@@ -37,7 +37,6 @@ import {
 } from "../../common/l2-helpers/L2ContractAddresses.sol";
 import {L2ContractHelper} from "../../common/l2-helpers/L2ContractHelper.sol";
 import {DataEncoding} from "../../common/libraries/DataEncoding.sol";
-
 import {IERC7786Attributes} from "../../interop/IERC7786Attributes.sol";
 import {IERC7786Recipient} from "../../interop/IERC7786Recipient.sol";
 import {InteroperableAddress} from "../../vendor/draft-InteroperableAddress.sol";
@@ -227,10 +226,16 @@ contract L2AssetRouter is AssetRouterBase, IL2AssetRouter, ReentrancyGuard, IERC
     /// @param payload Encoded function call data (must be finalizeDeposit)
     /// @return Function selector confirming successful execution per ERC-7786
     function receiveMessage(
-        bytes32, /* receiveId */ // Unique identifier
+        bytes32,
+        /* receiveId */ // Unique identifier
         bytes calldata sender, // ERC-7930 address
         bytes calldata payload
-    ) external payable onlyL2InteropHandler returns (bytes4) {
+    )
+        external
+        payable
+        onlyL2InteropHandler
+        returns (bytes4)
+    {
         // This function serves as the L2AssetRouter's entry point for processing cross-chain bridge operations
         // initiated through the InteropCenter system. It implements critical security validations:
         // - L1->L2 calls: Currently Interop can only be initiated on L2, so this case shouldn't be covered.
@@ -287,7 +292,13 @@ contract L2AssetRouter is AssetRouterBase, IL2AssetRouter, ReentrancyGuard, IERC
         uint256 _originChainId,
         bytes32 _assetId,
         bytes calldata _transferData
-    ) public payable override onlyAssetRouterCounterpartOrSelf(_originChainId) nonReentrant {
+    )
+        public
+        payable
+        override
+        onlyAssetRouterCounterpartOrSelf(_originChainId)
+        nonReentrant
+    {
         require(_assetId != BASE_TOKEN_ASSET_ID, AssetIdNotSupported(BASE_TOKEN_ASSET_ID));
         _finalizeDeposit(_originChainId, _assetId, _transferData, L2_NATIVE_TOKEN_VAULT_ADDR);
 
@@ -378,8 +389,8 @@ contract L2AssetRouter is AssetRouterBase, IL2AssetRouter, ReentrancyGuard, IERC
             txHash = L2ContractHelper.sendMessageToL1(message);
         } else {
             address l1Token = IBridgedStandardToken(
-                IL2NativeTokenVault(L2_NATIVE_TOKEN_VAULT_ADDR).tokenAddress(_assetId)
-            ).originToken();
+                    IL2NativeTokenVault(L2_NATIVE_TOKEN_VAULT_ADDR).tokenAddress(_assetId)
+                ).originToken();
             require(l1Token != address(0), AssetIdNotSupported(_assetId));
             // slither-disable-next-line unused-return
             (uint256 amount, address l1Receiver,) = DataEncoding.decodeBridgeBurnData(_assetData);
@@ -429,11 +440,7 @@ contract L2AssetRouter is AssetRouterBase, IL2AssetRouter, ReentrancyGuard, IERC
         bytes calldata _data
     ) external payable onlyAssetRouterCounterpart(L1_CHAIN_ID) {
         _translateLegacyFinalizeDeposit({
-            _l1Sender: _l1Sender,
-            _l2Receiver: _l2Receiver,
-            _l1Token: _l1Token,
-            _amount: _amount,
-            _data: _data
+            _l1Sender: _l1Sender, _l2Receiver: _l2Receiver, _l1Token: _l1Token, _amount: _amount, _data: _data
         });
     }
 
@@ -445,11 +452,7 @@ contract L2AssetRouter is AssetRouterBase, IL2AssetRouter, ReentrancyGuard, IERC
         bytes calldata _data
     ) external onlyLegacyBridge {
         _translateLegacyFinalizeDeposit({
-            _l1Sender: _l1Sender,
-            _l2Receiver: _l2Receiver,
-            _l1Token: _l1Token,
-            _amount: _amount,
-            _data: _data
+            _l1Sender: _l1Sender, _l2Receiver: _l2Receiver, _l1Token: _l1Token, _amount: _amount, _data: _data
         });
     }
 

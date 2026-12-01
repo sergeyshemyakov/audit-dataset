@@ -5,7 +5,6 @@ pragma solidity ^0.8.0;
 import "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 
 import "./interfaces/IL2Bridge.sol";
-
 import "./interfaces/IL2StandardToken.sol";
 import "./interfaces/IL2Weth.sol";
 
@@ -78,7 +77,11 @@ contract L2WethBridge is IL2Bridge, Initializable {
         address _l1Token,
         uint256 _amount,
         bytes calldata // _data
-    ) external payable override {
+    )
+        external
+        payable
+        override
+    {
         require(
             AddressAliasHelper.undoL1ToL2Alias(msg.sender) == l1Bridge, "Only L1 WETH bridge can call this function"
         );

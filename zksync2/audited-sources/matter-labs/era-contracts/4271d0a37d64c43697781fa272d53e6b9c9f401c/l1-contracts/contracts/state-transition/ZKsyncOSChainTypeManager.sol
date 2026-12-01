@@ -3,7 +3,9 @@
 pragma solidity 0.8.28;
 
 import {
-    GenesisBatchCommitmentIncorrect, GenesisBatchHashZero, GenesisUpgradeZero
+    GenesisBatchCommitmentIncorrect,
+    GenesisBatchHashZero,
+    GenesisUpgradeZero
 } from "../common/L1ContractErrors.sol";
 import {ChainTypeManagerBase} from "./ChainTypeManagerBase.sol";
 import {ChainCreationParams} from "./IChainTypeManager.sol";

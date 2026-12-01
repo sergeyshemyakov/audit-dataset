@@ -83,7 +83,9 @@ contract L2ComplexUpgrader is IComplexUpgrader {
         // slither-disable-next-line controlled-delegatecall
         (bool success, bytes memory returnData) = _delegateTo.delegatecall(_calldata);
         assembly {
-            if iszero(success) { revert(add(returnData, 0x20), mload(returnData)) }
+            if iszero(success) {
+                revert(add(returnData, 0x20), mload(returnData))
+            }
         }
     }
 }

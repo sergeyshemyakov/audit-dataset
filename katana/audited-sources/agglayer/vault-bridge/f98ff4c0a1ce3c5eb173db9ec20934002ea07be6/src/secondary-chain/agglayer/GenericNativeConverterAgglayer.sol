@@ -4,7 +4,6 @@
 pragma solidity 0.8.29;
 
 // Main functionality.
-
 import {NativeConverter} from "../NativeConverter.sol";
 import {NativeConverterAgglayer} from "./NativeConverterAgglayer.sol";
 

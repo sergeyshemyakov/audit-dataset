@@ -3,9 +3,7 @@ pragma solidity ^0.8.0;
 pragma abicoder v2;
 
 // OpenZeppelin v4
-
 import {Staking} from "../governance/Staking.sol";
-
 import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol";
 import {Initializable} from "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol";
 import {IERC20} from "@openzeppelin/contracts/token/ERC20/IERC20.sol";
@@ -17,6 +15,7 @@ import {SafeERC20} from "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol
  * @notice Escrows vested tokens
  * @dev Designed to be used behing lightweight clones proxies
  */
+
 contract VestLock is Initializable, OwnableUpgradeable {
     using SafeERC20 for IERC20;
 
@@ -35,6 +34,7 @@ contract VestLock is Initializable, OwnableUpgradeable {
      * @param _beneficiary - address to send tokens to at release time
      * @param _releaseTime - time to release tokens
      */
+
     function initialize(address _beneficiary, uint256 _releaseTime) external initializer {
         // Init OwnableUpgradeable
         OwnableUpgradeable.__Ownable_init();

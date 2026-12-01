@@ -454,12 +454,10 @@ contract L2NativeTokenVault is IL2NativeTokenVault, NativeTokenVaultBase {
             bytes memory name = abi.encode(BASE_TOKEN_NAME);
             bytes memory symbol = abi.encode(BASE_TOKEN_SYMBOL);
             bytes memory decimals = abi.encode(uint8(BASE_TOKEN_DECIMALS));
-            return DataEncoding.encodeTokenData({
-                _chainId: _originChainId,
-                _name: name,
-                _symbol: symbol,
-                _decimals: decimals
-            });
+            return
+                DataEncoding.encodeTokenData({
+                    _chainId: _originChainId, _name: name, _symbol: symbol, _decimals: decimals
+                });
         }
         return super._getERC20GettersInner(_token, _originChainId);
     }

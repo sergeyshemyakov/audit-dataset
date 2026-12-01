@@ -5,14 +5,12 @@ import "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.so
 
 import {IL1CrossDomainMessenger} from "../../L1/L1CrossDomainMessenger.sol";
 import {L1CrossDomainMessenger} from "../../L1/L1CrossDomainMessenger.sol";
-
 import {IRollup} from "../../L1/rollup/IRollup.sol";
 import {L1MessageQueueWithGasPriceOracle} from "../../L1/rollup/L1MessageQueueWithGasPriceOracle.sol";
 import {Rollup} from "../../L1/rollup/Rollup.sol";
 import {L1Staking} from "../../L1/staking/L1Staking.sol";
 import {Whitelist} from "../../libraries/common/Whitelist.sol";
 import {Predeploys} from "../../libraries/constants/Predeploys.sol";
-
 import {MockZkEvmVerifier} from "../../mock/MockZkEvmVerifier.sol";
 import {CommonTest} from "./CommonTest.t.sol";
 
@@ -75,55 +73,59 @@ contract L1MessageBaseTest is CommonTest {
         l1StakingImpl = new L1Staking(payable(l1CrossDomainMessengerProxy));
 
         // upgrade and initialize
-        ITransparentUpgradeableProxy(address(rollupProxy)).upgradeToAndCall(
-            address(rollupImpl),
-            abi.encodeCall(
-                Rollup.initialize,
-                (
-                    address(l1StakingProxy),
-                    address(l1MessageQueueWithGasPriceOracleProxy), // _messageQueue
-                    address(verifier), // _verifier
-                    maxNumTxInChunk, // _maxNumTxInChunk
-                    finalizationPeriodSeconds, // _finalizationPeriodSeconds
-                    proofWindow // _proofWindow
+        ITransparentUpgradeableProxy(address(rollupProxy))
+            .upgradeToAndCall(
+                address(rollupImpl),
+                abi.encodeCall(
+                    Rollup.initialize,
+                    (
+                        address(l1StakingProxy),
+                        address(l1MessageQueueWithGasPriceOracleProxy), // _messageQueue
+                        address(verifier), // _verifier
+                        maxNumTxInChunk, // _maxNumTxInChunk
+                        finalizationPeriodSeconds, // _finalizationPeriodSeconds
+                        proofWindow // _proofWindow
+                    )
                 )
-            )
-        );
-        ITransparentUpgradeableProxy(address(l1MessageQueueWithGasPriceOracleProxy)).upgradeToAndCall(
-            address(l1MessageQueueWithGasPriceOracleImpl),
-            abi.encodeCall(
-                L1MessageQueueWithGasPriceOracle.initialize,
-                (
-                    l1MessageQueueMaxGasLimit, // gasLimit
-                    address(whitelistChecker) // whitelistChecker
+            );
+        ITransparentUpgradeableProxy(address(l1MessageQueueWithGasPriceOracleProxy))
+            .upgradeToAndCall(
+                address(l1MessageQueueWithGasPriceOracleImpl),
+                abi.encodeCall(
+                    L1MessageQueueWithGasPriceOracle.initialize,
+                    (
+                        l1MessageQueueMaxGasLimit, // gasLimit
+                        address(whitelistChecker) // whitelistChecker
+                    )
                 )
-            )
-        );
-        ITransparentUpgradeableProxy(address(l1CrossDomainMessengerProxy)).upgradeToAndCall(
-            address(l1CrossDomainMessengerImpl),
-            abi.encodeCall(
-                L1CrossDomainMessenger.initialize,
-                (
-                    l1FeeVault, // feeVault
-                    address(rollupProxy), // rollup
-                    address(l1MessageQueueWithGasPriceOracleProxy) // messageQueue
+            );
+        ITransparentUpgradeableProxy(address(l1CrossDomainMessengerProxy))
+            .upgradeToAndCall(
+                address(l1CrossDomainMessengerImpl),
+                abi.encodeCall(
+                    L1CrossDomainMessenger.initialize,
+                    (
+                        l1FeeVault, // feeVault
+                        address(rollupProxy), // rollup
+                        address(l1MessageQueueWithGasPriceOracleProxy) // messageQueue
+                    )
                 )
-            )
-        );
-        ITransparentUpgradeableProxy(address(l1StakingProxy)).upgradeToAndCall(
-            address(l1StakingImpl),
-            abi.encodeCall(
-                L1Staking.initialize,
-                (
-                    address(rollupProxy),
-                    STAKING_VALUE,
-                    LOCK_BLOCKS,
-                    rewardPercentage,
-                    defaultGasLimitAdd,
-                    defaultGasLimitRemove
+            );
+        ITransparentUpgradeableProxy(address(l1StakingProxy))
+            .upgradeToAndCall(
+                address(l1StakingImpl),
+                abi.encodeCall(
+                    L1Staking.initialize,
+                    (
+                        address(rollupProxy),
+                        STAKING_VALUE,
+                        LOCK_BLOCKS,
+                        rewardPercentage,
+                        defaultGasLimitAdd,
+                        defaultGasLimitRemove
+                    )
                 )
-            )
-        );
+            );
 
         l1CrossDomainMessenger = L1CrossDomainMessenger(payable(address(l1CrossDomainMessengerProxy)));
         rollup = Rollup(payable(address(rollupProxy)));

@@ -9,7 +9,10 @@ import {MerkleProof} from "@openzeppelin/contracts/utils/cryptography/MerkleProo
 
 import {IAADistributorPaymaster} from "./interfaces/IAADistributorPaymaster.sol";
 import {
-    ExecutionResult, IPaymaster, PAYMASTER_VALIDATION_SUCCESS_MAGIC, Transaction
+    ExecutionResult,
+    IPaymaster,
+    PAYMASTER_VALIDATION_SUCCESS_MAGIC,
+    Transaction
 } from "./interfaces/IPaymaster.sol";
 import {IPaymasterFlow} from "./interfaces/IPaymasterFlow.sol";
 import {IZkMerkleDistributor} from "./interfaces/IZkMerkleDistributor.sol";

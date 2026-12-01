@@ -139,7 +139,12 @@ contract VerifierFflonk is IVerifierV2 {
     function verify(
         uint256[] calldata, // _publicInputs
         uint256[] calldata // _proof
-    ) external view virtual returns (bool) {
+    )
+        external
+        view
+        virtual
+        returns (bool)
+    {
         // Beginning of the big inline assembly block that makes all the verification work.
         // Note: We use the custom memory layout, so the return value should be returned from the assembly, not
         // Solidity code.
@@ -171,7 +176,9 @@ contract VerifierFflonk is IVerifierV2 {
                 let proofLengthOffset := calldataload(0x24)
                 let proofLengthInWords := calldataload(add(proofLengthOffset, 0x04))
 
-                if iszero(eq(proofLengthInWords, PROOF_LENGTH)) { revertWithMessage(25, "proof length is incorrect") }
+                if iszero(eq(proofLengthInWords, PROOF_LENGTH)) {
+                    revertWithMessage(25, "proof length is incorrect")
+                }
                 let proofOffset := add(proofLengthOffset, 0x24)
                 // Note: We don't accept the point-at-infinity as a valid input for the commitments considering the security risks involved,
                 // as it may aid in proof manipulation and final pairing computation.
@@ -217,7 +224,11 @@ contract VerifierFflonk is IVerifierV2 {
                 }
                 proofOffset := add(proofOffset, 0x100)
 
-                for { let i := 0 } lt(i, PROOF_EVALUATIONS_LENGTH) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, PROOF_EVALUATIONS_LENGTH) {
+                    i := add(i, 1)
+                } {
                     let eval := mod(calldataload(add(proofOffset, mul(i, 0x20))), R_MOD)
                     let slot := add(MEM_PROOF_EVALUATIONS, mul(i, 0x20))
                     mstore(slot, eval)
@@ -237,9 +248,17 @@ contract VerifierFflonk is IVerifierV2 {
              * w = 0x1283ba6f4b7b1a76ba2008fe823128bea4adb9269cbfd7c41c223be65bc60863
              */
             function initialize_transcript() {
-                if iszero(lt(DOMAIN_SIZE, R_MOD)) { revertWithMessage(26, "Domain size >= R_MOD [ITS]") }
-                if iszero(lt(OMEGA, R_MOD)) { revertWithMessage(20, "Omega >= R_MOD [ITS]") }
-                for { let i := 0 } lt(i, VK_NUM_INPUTS) { i := add(i, 1) } {
+                if iszero(lt(DOMAIN_SIZE, R_MOD)) {
+                    revertWithMessage(26, "Domain size >= R_MOD [ITS]")
+                }
+                if iszero(lt(OMEGA, R_MOD)) {
+                    revertWithMessage(20, "Omega >= R_MOD [ITS]")
+                }
+                for {
+                    let i := 0
+                } lt(i, VK_NUM_INPUTS) {
+                    i := add(i, 1)
+                } {
                     update_transcript(mload(add(MEM_PROOF_PUBLIC_INPUT_SLOT, mul(i, 0x20))))
                 }
                 // commit first round commitment: preprocessed polynomials
@@ -262,7 +281,11 @@ contract VerifierFflonk is IVerifierV2 {
                 // then it becomes e.g C_i(X) = f_0(x^2) + x*f(x^2) in case of two polynomials
                 mstore(PVS_R, get_challenge(2))
                 // commit all evaluations
-                for { let i := 0 } lt(i, PROOF_EVALUATIONS_LENGTH) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, PROOF_EVALUATIONS_LENGTH) {
+                    i := add(i, 1)
+                } {
                     update_transcript(mload(add(MEM_PROOF_EVALUATIONS, mul(i, 0x20))))
                 }
                 // get aggregation challenge
@@ -295,37 +318,39 @@ contract VerifierFflonk is IVerifierV2 {
                 // q_const
                 let rhs := mload(add(MEM_PROOF_EVALUATIONS, mul(4, 0x20)))
                 rhs := addmod(rhs, mulmod(mload(PVS_L_0_AT_Z), mload(MEM_PROOF_PUBLIC_INPUT_SLOT), R_MOD), R_MOD)
-                for { let i := 0 } lt(i, 3) { i := add(i, 1) } {
-                    rhs :=
-                        addmod(
-                            rhs,
-                            mulmod(
-                                mload(add(MEM_PROOF_EVALUATIONS, mul(i, 0x20))),
-                                mload(add(MEM_PROOF_EVALUATIONS, mul(add(8, i), 0x20))),
-                                R_MOD
-                            ),
-                            R_MOD
-                        )
-                }
-                // q_m*A*B
-                rhs :=
-                    mulmod(
-                        addmod(
-                            rhs,
-                            mulmod(
-                                mulmod(
-                                    mload(add(MEM_PROOF_EVALUATIONS, mul(3, 0x20))),
-                                    mload(add(MEM_PROOF_EVALUATIONS, mul(8, 0x20))),
-                                    R_MOD
-                                ),
-                                mload(add(MEM_PROOF_EVALUATIONS, mul(9, 0x20))),
-                                R_MOD
-                            ),
+                for {
+                    let i := 0
+                } lt(i, 3) {
+                    i := add(i, 1)
+                } {
+                    rhs := addmod(
+                        rhs,
+                        mulmod(
+                            mload(add(MEM_PROOF_EVALUATIONS, mul(i, 0x20))),
+                            mload(add(MEM_PROOF_EVALUATIONS, mul(add(8, i), 0x20))),
                             R_MOD
                         ),
-                        mload(PVS_VANISHING_AT_Z_INV),
                         R_MOD
                     )
+                }
+                // q_m*A*B
+                rhs := mulmod(
+                    addmod(
+                        rhs,
+                        mulmod(
+                            mulmod(
+                                mload(add(MEM_PROOF_EVALUATIONS, mul(3, 0x20))),
+                                mload(add(MEM_PROOF_EVALUATIONS, mul(8, 0x20))),
+                                R_MOD
+                            ),
+                            mload(add(MEM_PROOF_EVALUATIONS, mul(9, 0x20))),
+                            R_MOD
+                        ),
+                        R_MOD
+                    ),
+                    mload(PVS_VANISHING_AT_Z_INV),
+                    R_MOD
+                )
                 mstore(MAIN_GATE_QUOTIENT_AT_Z, rhs)
             }
 
@@ -350,72 +375,68 @@ contract VerifierFflonk is IVerifierV2 {
                         R_MOD
                     )
                 // (b(ζ)+k1*β*ζ+γ)
-                tmp :=
+                tmp := addmod(
+                    addmod(
+                        mulmod(mulmod(mload(PVS_BETA), mload(PVS_Z), R_MOD), VK_NON_RESIDUES_0, R_MOD),
+                        mload(PVS_GAMMA),
+                        R_MOD
+                    ),
+                    mload(add(MEM_PROOF_EVALUATIONS, mul(add(8, 1), 0x20))),
+                    R_MOD
+                )
+                // (b(ζ)+k1*β*ζ+γ) * (c(ζ)+k2*β*ζ+γ)
+                rhs := mulmod(rhs, tmp, R_MOD)
+                // (z(ζ) * (a(ζ)+β*ζ+γ) * (b(ζ)+k1*β*ζ+γ) * (c(ζ)+k2*β*ζ+γ)
+                rhs := mulmod(
+                    mulmod(
+                        rhs,
+                        addmod(
+                            addmod(mulmod(mload(PVS_BETA), mload(PVS_Z), R_MOD), mload(PVS_GAMMA), R_MOD),
+                            mload(add(MEM_PROOF_EVALUATIONS, mul(8, 0x20))),
+                            R_MOD
+                        ),
+                        R_MOD
+                    ),
+                    mload(add(MEM_PROOF_EVALUATIONS, mul(11, 0x20))),
+                    R_MOD
+                )
+
+                // (z(ζω) * (b(ζ)+β*sσ2(ζ)+γ) * (c(ζ)+β*sσ3(ζ)+γ))
+                tmp2 := mulmod(
+                    mulmod(
+                        addmod(
+                            addmod(
+                                mulmod(mload(PVS_BETA), mload(add(MEM_PROOF_EVALUATIONS, mul(add(5, 2), 0x20))), R_MOD),
+                                mload(PVS_GAMMA),
+                                R_MOD
+                            ),
+                            mload(add(MEM_PROOF_EVALUATIONS, mul(add(8, 2), 0x20))),
+                            R_MOD
+                        ),
+                        mload(add(MEM_PROOF_EVALUATIONS, mul(12, 0x20))),
+                        R_MOD
+                    ),
                     addmod(
                         addmod(
-                            mulmod(mulmod(mload(PVS_BETA), mload(PVS_Z), R_MOD), VK_NON_RESIDUES_0, R_MOD),
+                            mulmod(mload(PVS_BETA), mload(add(MEM_PROOF_EVALUATIONS, mul(add(5, 1), 0x20))), R_MOD),
                             mload(PVS_GAMMA),
                             R_MOD
                         ),
                         mload(add(MEM_PROOF_EVALUATIONS, mul(add(8, 1), 0x20))),
                         R_MOD
-                    )
-                // (b(ζ)+k1*β*ζ+γ) * (c(ζ)+k2*β*ζ+γ)
-                rhs := mulmod(rhs, tmp, R_MOD)
-                // (z(ζ) * (a(ζ)+β*ζ+γ) * (b(ζ)+k1*β*ζ+γ) * (c(ζ)+k2*β*ζ+γ)
-                rhs :=
-                    mulmod(
-                        mulmod(
-                            rhs,
-                            addmod(
-                                addmod(mulmod(mload(PVS_BETA), mload(PVS_Z), R_MOD), mload(PVS_GAMMA), R_MOD),
-                                mload(add(MEM_PROOF_EVALUATIONS, mul(8, 0x20))),
-                                R_MOD
-                            ),
-                            R_MOD
-                        ),
-                        mload(add(MEM_PROOF_EVALUATIONS, mul(11, 0x20))),
-                        R_MOD
-                    )
-
-                // (z(ζω) * (b(ζ)+β*sσ2(ζ)+γ) * (c(ζ)+β*sσ3(ζ)+γ))
-                tmp2 :=
-                    mulmod(
-                        mulmod(
-                            addmod(
-                                addmod(
-                                    mulmod(mload(PVS_BETA), mload(add(MEM_PROOF_EVALUATIONS, mul(add(5, 2), 0x20))), R_MOD),
-                                    mload(PVS_GAMMA),
-                                    R_MOD
-                                ),
-                                mload(add(MEM_PROOF_EVALUATIONS, mul(add(8, 2), 0x20))),
-                                R_MOD
-                            ),
-                            mload(add(MEM_PROOF_EVALUATIONS, mul(12, 0x20))),
-                            R_MOD
-                        ),
-                        addmod(
-                            addmod(
-                                mulmod(mload(PVS_BETA), mload(add(MEM_PROOF_EVALUATIONS, mul(add(5, 1), 0x20))), R_MOD),
-                                mload(PVS_GAMMA),
-                                R_MOD
-                            ),
-                            mload(add(MEM_PROOF_EVALUATIONS, mul(add(8, 1), 0x20))),
-                            R_MOD
-                        ),
-                        R_MOD
-                    )
+                    ),
+                    R_MOD
+                )
                 // (a(ζ)+β*sσ1(ζ)+γ)
-                tmp :=
+                tmp := addmod(
                     addmod(
-                        addmod(
-                            mulmod(mload(PVS_BETA), mload(add(MEM_PROOF_EVALUATIONS, mul(5, 0x20))), R_MOD),
-                            mload(PVS_GAMMA),
-                            R_MOD
-                        ),
-                        mload(add(MEM_PROOF_EVALUATIONS, mul(8, 0x20))),
+                        mulmod(mload(PVS_BETA), mload(add(MEM_PROOF_EVALUATIONS, mul(5, 0x20))), R_MOD),
+                        mload(PVS_GAMMA),
                         R_MOD
-                    )
+                    ),
+                    mload(add(MEM_PROOF_EVALUATIONS, mul(8, 0x20))),
+                    R_MOD
+                )
                 // z(ζω) * (a(ζ)+β*sσ1(ζ)+γ) * (b(ζ)+β*sσ2(ζ)+γ) * (c(ζ)+β*sσ3(ζ)+γ)
                 tmp2 := mulmod(tmp2, tmp, R_MOD)
                 // −(z(ζω) * (a(ζ)+β*sσ1(ζ)+γ) * (b(ζ)+β*sσ2(ζ)+γ) * (c(ζ)+β*sσ3(ζ)+γ))
@@ -425,16 +446,15 @@ contract VerifierFflonk is IVerifierV2 {
                 mstore(COPY_PERM_FIRST_QUOTIENT_AT_Z, rhs)
 
                 // (z(ζ)−1)*L0(ζ)*ZH(ζ)^-1
-                rhs :=
+                rhs := mulmod(
                     mulmod(
-                        mulmod(
-                            addmod(mload(add(MEM_PROOF_EVALUATIONS, mul(11, 0x20))), sub(R_MOD, 1), R_MOD),
-                            mload(PVS_L_0_AT_Z),
-                            R_MOD
-                        ),
-                        mload(PVS_VANISHING_AT_Z_INV),
+                        addmod(mload(add(MEM_PROOF_EVALUATIONS, mul(11, 0x20))), sub(R_MOD, 1), R_MOD),
+                        mload(PVS_L_0_AT_Z),
                         R_MOD
-                    )
+                    ),
+                    mload(PVS_VANISHING_AT_Z_INV),
+                    R_MOD
+                )
                 mstore(COPY_PERM_SECOND_QUOTIENT_AT_Z, rhs)
             }
 
@@ -448,15 +468,20 @@ contract VerifierFflonk is IVerifierV2 {
              * Li(y)_denominators_product = Li(y)_previous_denominators_product * (∏(Li(y)_denominator {i = [start..(start+num_polys))}))
              */
             function precompute_partial_lagrange_basis_evaluations(start, num_polys, y, omega, h, product) ->
-                interim_product
-            {
+                interim_product {
                 if gt(add(start, num_polys), TOTAL_LAGRANGE_BASIS_INVERSES_LENGTH) {
                     revertWithMessage(31, "Precompute Eval. Error [PLBEI1]")
                 }
                 let tmp := h
                 let loop_length := sub(num_polys, 2)
                 // h^{num_polys-1}
-                for { let i := 0 } lt(i, loop_length) { i := add(i, 1) } { tmp := mulmod(tmp, h, R_MOD) }
+                for {
+                    let i := 0
+                } lt(i, loop_length) {
+                    i := add(i, 1)
+                } {
+                    tmp := mulmod(tmp, h, R_MOD)
+                }
                 // num_polys * h^{num_polys-1}
                 let constant_part := mulmod(num_polys, tmp, R_MOD)
 
@@ -470,7 +495,11 @@ contract VerifierFflonk is IVerifierV2 {
                 num_at_y := addmod(num_at_y, y_pow, R_MOD)
 
                 let current_omega := 1
-                for { let i := 0 } lt(i, num_polys) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, num_polys) {
+                    i := add(i, 1)
+                } {
                     // h*w_i
                     tmp := mulmod(current_omega, h, R_MOD)
                     // -h*w_i
@@ -513,8 +542,15 @@ contract VerifierFflonk is IVerifierV2 {
              * Also calculates the products of the denominators of the lagrange basis evaluations:
              * Li(y)_denominators_product = Li(y)_previous_denominators_product * (∏(Li(y)_denominator {i = [start..(start+num_polys))})) * (∏(Li(y)_denominator {i = [(start+num_polys)..(start+(2*num_polys)))}))
              */
+
             function precompute_partial_lagrange_basis_evaluations_for_union_set(
-                start, num_polys, y, omega, h, h_shifted, product
+                start,
+                num_polys,
+                y,
+                omega,
+                h,
+                h_shifted,
+                product
             ) -> final_product {
                 if gt(add(start, mul(2, num_polys)), TOTAL_LAGRANGE_BASIS_INVERSES_LENGTH) {
                     revertWithMessage(32, "Precompute Eval. Error [PLBEIU1]")
@@ -523,7 +559,11 @@ contract VerifierFflonk is IVerifierV2 {
                 let h_pows_1 := h_shifted
                 let loop_length := sub(num_polys, 2)
                 // h^{num_polys-1} & h_s^{num_polys-1}
-                for { let i := 0 } lt(i, loop_length) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, loop_length) {
+                    i := add(i, 1)
+                } {
                     h_pows_0 := mulmod(h_pows_0, h, R_MOD)
                     h_pows_1 := mulmod(h_pows_1, h_shifted, R_MOD)
                 }
@@ -561,7 +601,11 @@ contract VerifierFflonk is IVerifierV2 {
                 t_1 := addmod(t_1, t_2, R_MOD)
                 loop_length := sub(num_polys, 1)
                 // h^{(2*num_polys)-1} & h_s^{(2*num_polys)-1}
-                for { let i := 0 } lt(i, loop_length) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, loop_length) {
+                    i := add(i, 1)
+                } {
                     h_pows_0 := mulmod(h_pows_0, h, R_MOD)
                     h_pows_1 := mulmod(h_pows_1, h_shifted, R_MOD)
                 }
@@ -576,7 +620,11 @@ contract VerifierFflonk is IVerifierV2 {
 
                 let current_omega := 1
                 let interim_product := product
-                for { let i := 0 } lt(i, num_polys) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, num_polys) {
+                    i := add(i, 1)
+                } {
                     t_0 := mulmod(current_omega, h, R_MOD)
                     t_0 := sub(R_MOD, t_0)
                     t_0 := addmod(t_0, y, R_MOD)
@@ -590,14 +638,19 @@ contract VerifierFflonk is IVerifierV2 {
                     mstore(add(MEM_LAGRANGE_BASIS_DENOM_PRODUCTS, mul(add(start, i), 0x20)), interim_product)
                     // w_i * (y^{2*num_polys} + (h^{num_polys} * h_s^{num_polys}) - (y^{num_polys} * (h^{num_polys} + h_s^{num_polys})))
                     mstore(
-                        add(MEM_PROOF_LAGRANGE_BASIS_EVALS, mul(add(start, i), 0x20)), mulmod(t_1, current_omega, R_MOD)
+                        add(MEM_PROOF_LAGRANGE_BASIS_EVALS, mul(add(start, i), 0x20)),
+                        mulmod(t_1, current_omega, R_MOD)
                     )
                     // w_i {i = i+1}
                     current_omega := mulmod(current_omega, omega, R_MOD)
                 }
 
                 current_omega := 1
-                for { let i := 0 } lt(i, num_polys) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, num_polys) {
+                    i := add(i, 1)
+                } {
                     t_0 := mulmod(current_omega, h_shifted, R_MOD)
                     t_0 := sub(R_MOD, t_0)
                     t_0 := addmod(t_0, y, R_MOD)
@@ -669,7 +722,11 @@ contract VerifierFflonk is IVerifierV2 {
                 }
                 let temp := montgomery_inverse
                 let loop_length := sub(TOTAL_LAGRANGE_BASIS_INVERSES_LENGTH, 1)
-                for { let i := loop_length } gt(i, 0) { i := sub(i, 1) } {
+                for {
+                    let i := loop_length
+                } gt(i, 0) {
+                    i := sub(i, 1)
+                } {
                     mstore(
                         add(MEM_PROOF_LAGRANGE_BASIS_EVALS, mul(i, 0x20)),
                         mulmod(
@@ -717,7 +774,11 @@ contract VerifierFflonk is IVerifierV2 {
             function initialize_opening_state() {
                 compute_opening_points()
                 let acc := 1
-                for { let i := 0 } lt(i, 9) { i := add(i, 1) } {
+                for {
+                    let i := 0
+                } lt(i, 9) {
+                    i := add(i, 1)
+                } {
                     mstore(add(OPS_Y_POWS, mul(i, 0x20)), acc)
                     acc := mulmod(acc, mload(PVS_Y), R_MOD)
                 }
@@ -730,7 +791,9 @@ contract VerifierFflonk is IVerifierV2 {
              * horner: c0 + c1*(rw) + c2*(rw)^2 + c3*(rw)^3  -> (c0 + (rw)*(c1 + (rw)*(c2 + c3*(rw))))
              */
             function evaluate_r_polys_at_point_unrolled(
-                main_gate_quotient_at_z, copy_perm_first_quotient_at_z, copy_perm_second_quotient_at_z
+                main_gate_quotient_at_z,
+                copy_perm_first_quotient_at_z,
+                copy_perm_second_quotient_at_z
             ) {
                 let omega_h
                 let c
@@ -747,9 +810,16 @@ contract VerifierFflonk is IVerifierV2 {
                 // w8^7 = 0x130b17119778465cfb3acaee30f81dee20710ead41671f568b11d9ab07b95a9b
                 omega_h := mload(add(OPS_OPENING_POINTS, mul(0, 0x20)))
                 c := mulmod(mload(add(MEM_PROOF_EVALUATIONS, mul(7, 0x20))), omega_h, R_MOD)
-                for { let i := 1 } lt(i, 7) { i := add(i, 1) } {
-                    c :=
-                        mulmod(addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD), omega_h, R_MOD)
+                for {
+                    let i := 1
+                } lt(i, 7) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(MEM_PROOF_EVALUATIONS), R_MOD)
                 mstore(
@@ -760,17 +830,23 @@ contract VerifierFflonk is IVerifierV2 {
                         R_MOD
                     )
                 )
-                omega_h :=
-                    mulmod(
-                        0x2b337de1c8c14f22ec9b9e2f96afef3652627366f8170a0a948dad4ac1bd5e80,
-                        mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x2b337de1c8c14f22ec9b9e2f96afef3652627366f8170a0a948dad4ac1bd5e80,
+                    mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(mload(add(MEM_PROOF_EVALUATIONS, mul(7, 0x20))), omega_h, R_MOD)
-                for { let i := 1 } lt(i, 7) { i := add(i, 1) } {
-                    c :=
-                        mulmod(addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD), omega_h, R_MOD)
+                for {
+                    let i := 1
+                } lt(i, 7) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(MEM_PROOF_EVALUATIONS), R_MOD)
                 mstore(
@@ -781,17 +857,23 @@ contract VerifierFflonk is IVerifierV2 {
                         R_MOD
                     )
                 )
-                omega_h :=
-                    mulmod(
-                        0x30644e72e131a029048b6e193fd841045cea24f6fd736bec231204708f703636,
-                        mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x30644e72e131a029048b6e193fd841045cea24f6fd736bec231204708f703636,
+                    mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(mload(add(MEM_PROOF_EVALUATIONS, mul(7, 0x20))), omega_h, R_MOD)
-                for { let i := 1 } lt(i, 7) { i := add(i, 1) } {
-                    c :=
-                        mulmod(addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD), omega_h, R_MOD)
+                for {
+                    let i := 1
+                } lt(i, 7) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(MEM_PROOF_EVALUATIONS), R_MOD)
                 mstore(
@@ -802,17 +884,23 @@ contract VerifierFflonk is IVerifierV2 {
                         R_MOD
                     )
                 )
-                omega_h :=
-                    mulmod(
-                        0x1d59376149b959ccbd157ac850893a6f07c2d99b3852513ab8d01be8e846a566,
-                        mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x1d59376149b959ccbd157ac850893a6f07c2d99b3852513ab8d01be8e846a566,
+                    mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(mload(add(MEM_PROOF_EVALUATIONS, mul(7, 0x20))), omega_h, R_MOD)
-                for { let i := 1 } lt(i, 7) { i := add(i, 1) } {
-                    c :=
-                        mulmod(addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD), omega_h, R_MOD)
+                for {
+                    let i := 1
+                } lt(i, 7) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(MEM_PROOF_EVALUATIONS), R_MOD)
                 mstore(
@@ -823,17 +911,23 @@ contract VerifierFflonk is IVerifierV2 {
                         R_MOD
                     )
                 )
-                omega_h :=
-                    mulmod(
-                        0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000000,
-                        mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000000,
+                    mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(mload(add(MEM_PROOF_EVALUATIONS, mul(7, 0x20))), omega_h, R_MOD)
-                for { let i := 1 } lt(i, 7) { i := add(i, 1) } {
-                    c :=
-                        mulmod(addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD), omega_h, R_MOD)
+                for {
+                    let i := 1
+                } lt(i, 7) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(MEM_PROOF_EVALUATIONS), R_MOD)
                 mstore(
@@ -844,17 +938,23 @@ contract VerifierFflonk is IVerifierV2 {
                         R_MOD
                     )
                 )
-                omega_h :=
-                    mulmod(
-                        0x0530d09118705106cbb4a786ead16926d5d174e181a26686af5448492e42a181,
-                        mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x0530d09118705106cbb4a786ead16926d5d174e181a26686af5448492e42a181,
+                    mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(mload(add(MEM_PROOF_EVALUATIONS, mul(7, 0x20))), omega_h, R_MOD)
-                for { let i := 1 } lt(i, 7) { i := add(i, 1) } {
-                    c :=
-                        mulmod(addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD), omega_h, R_MOD)
+                for {
+                    let i := 1
+                } lt(i, 7) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(MEM_PROOF_EVALUATIONS), R_MOD)
                 mstore(
@@ -865,17 +965,23 @@ contract VerifierFflonk is IVerifierV2 {
                         R_MOD
                     )
                 )
-                omega_h :=
-                    mulmod(
-                        0x0000000000000000b3c4d79d41a91758cb49c3517c4604a520cff123608fc9cb,
-                        mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x0000000000000000b3c4d79d41a91758cb49c3517c4604a520cff123608fc9cb,
+                    mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(mload(add(MEM_PROOF_EVALUATIONS, mul(7, 0x20))), omega_h, R_MOD)
-                for { let i := 1 } lt(i, 7) { i := add(i, 1) } {
-                    c :=
-                        mulmod(addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD), omega_h, R_MOD)
+                for {
+                    let i := 1
+                } lt(i, 7) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(MEM_PROOF_EVALUATIONS), R_MOD)
                 mstore(
@@ -886,17 +992,23 @@ contract VerifierFflonk is IVerifierV2 {
                         R_MOD
                     )
                 )
-                omega_h :=
-                    mulmod(
-                        0x130b17119778465cfb3acaee30f81dee20710ead41671f568b11d9ab07b95a9b,
-                        mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x130b17119778465cfb3acaee30f81dee20710ead41671f568b11d9ab07b95a9b,
+                    mload(add(OPS_OPENING_POINTS, mul(0, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(mload(add(MEM_PROOF_EVALUATIONS, mul(7, 0x20))), omega_h, R_MOD)
-                for { let i := 1 } lt(i, 7) { i := add(i, 1) } {
-                    c :=
-                        mulmod(addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD), omega_h, R_MOD)
+                for {
+                    let i := 1
+                } lt(i, 7) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(7, i), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(MEM_PROOF_EVALUATIONS), R_MOD)
                 mstore(
@@ -917,13 +1029,16 @@ contract VerifierFflonk is IVerifierV2 {
                 omega_h := mload(add(OPS_OPENING_POINTS, mul(1, 0x20)))
 
                 c := mulmod(main_gate_quotient_at_z, omega_h, R_MOD)
-                for { let i := 1 } lt(i, 3) { i := add(i, 1) } {
-                    c :=
-                        mulmod(
-                            addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), i), 1), 0x20))), R_MOD),
-                            omega_h,
-                            R_MOD
-                        )
+                for {
+                    let i := 1
+                } lt(i, 3) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), i), 1), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), 3), 1), 0x20))), R_MOD)
 
@@ -935,21 +1050,23 @@ contract VerifierFflonk is IVerifierV2 {
                         R_MOD
                     )
                 )
-                omega_h :=
-                    mulmod(
-                        0x30644e72e131a029048b6e193fd841045cea24f6fd736bec231204708f703636,
-                        mload(add(OPS_OPENING_POINTS, mul(1, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x30644e72e131a029048b6e193fd841045cea24f6fd736bec231204708f703636,
+                    mload(add(OPS_OPENING_POINTS, mul(1, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(main_gate_quotient_at_z, omega_h, R_MOD)
-                for { let i := 1 } lt(i, 3) { i := add(i, 1) } {
-                    c :=
-                        mulmod(
-                            addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), i), 1), 0x20))), R_MOD),
-                            omega_h,
-                            R_MOD
-                        )
+                for {
+                    let i := 1
+                } lt(i, 3) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), i), 1), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), 3), 1), 0x20))), R_MOD)
                 mstore(
@@ -960,21 +1077,23 @@ contract VerifierFflonk is IVerifierV2 {
                         R_MOD
                     )
                 )
-                omega_h :=
-                    mulmod(
-                        0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000000,
-                        mload(add(OPS_OPENING_POINTS, mul(1, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x30644e72e131a029b85045b68181585d2833e84879b9709143e1f593f0000000,
+                    mload(add(OPS_OPENING_POINTS, mul(1, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(main_gate_quotient_at_z, omega_h, R_MOD)
-                for { let i := 1 } lt(i, 3) { i := add(i, 1) } {
-                    c :=
-                        mulmod(
-                            addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), i), 1), 0x20))), R_MOD),
-                            omega_h,
-                            R_MOD
-                        )
+                for {
+                    let i := 1
+                } lt(i, 3) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), i), 1), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), 3), 1), 0x20))), R_MOD)
                 mstore(
@@ -985,21 +1104,23 @@ contract VerifierFflonk is IVerifierV2 {
                         R_MOD
                     )
                 )
-                omega_h :=
-                    mulmod(
-                        0x0000000000000000b3c4d79d41a91758cb49c3517c4604a520cff123608fc9cb,
-                        mload(add(OPS_OPENING_POINTS, mul(1, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x0000000000000000b3c4d79d41a91758cb49c3517c4604a520cff123608fc9cb,
+                    mload(add(OPS_OPENING_POINTS, mul(1, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(main_gate_quotient_at_z, omega_h, R_MOD)
-                for { let i := 1 } lt(i, 3) { i := add(i, 1) } {
-                    c :=
-                        mulmod(
-                            addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), i), 1), 0x20))), R_MOD),
-                            omega_h,
-                            R_MOD
-                        )
+                for {
+                    let i := 1
+                } lt(i, 3) {
+                    i := add(i, 1)
+                } {
+                    c := mulmod(
+                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), i), 1), 0x20))), R_MOD),
+                        omega_h,
+                        R_MOD
+                    )
                 }
                 c := addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(sub(sub(add(8, 4), 3), 1), 0x20))), R_MOD)
                 mstore(
@@ -1029,34 +1150,35 @@ contract VerifierFflonk is IVerifierV2 {
                 )
                 // c2 shifted
                 c := mulmod(mload(add(MEM_PROOF_EVALUATIONS, mul(add(12, 2), 0x20))), omega_h_shifted, R_MOD)
-                c :=
-                    mulmod(
-                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(add(12, 1), 0x20))), R_MOD), omega_h_shifted, R_MOD
-                    )
+                c := mulmod(
+                    addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(add(12, 1), 0x20))), R_MOD),
+                    omega_h_shifted,
+                    R_MOD
+                )
                 c := addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(12, 0x20))), R_MOD)
                 mstore(
                     add(PS_R_EVALS, mul(2, 0x20)),
                     addmod(
                         mload(add(PS_R_EVALS, mul(2, 0x20))),
                         mulmod(
-                            c, mload(add(MEM_PROOF_LAGRANGE_BASIS_EVALS, mul(add(add(add(8, 4), 3), 0), 0x20))), R_MOD
+                            c,
+                            mload(add(MEM_PROOF_LAGRANGE_BASIS_EVALS, mul(add(add(add(8, 4), 3), 0), 0x20))),
+                            R_MOD
                         ),
                         R_MOD
                     )
                 )
                 // c2
-                omega_h :=
-                    mulmod(
-                        0x0000000000000000b3c4d79d41a917585bfc41088d8daaa78b17ea66b99c90dd,
-                        mload(add(OPS_OPENING_POINTS, mul(2, 0x20))),
-                        R_MOD
-                    )
-                omega_h_shifted :=
-                    mulmod(
-                        0x0000000000000000b3c4d79d41a917585bfc41088d8daaa78b17ea66b99c90dd,
-                        mload(add(OPS_OPENING_POINTS, mul(3, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x0000000000000000b3c4d79d41a917585bfc41088d8daaa78b17ea66b99c90dd,
+                    mload(add(OPS_OPENING_POINTS, mul(2, 0x20))),
+                    R_MOD
+                )
+                omega_h_shifted := mulmod(
+                    0x0000000000000000b3c4d79d41a917585bfc41088d8daaa78b17ea66b99c90dd,
+                    mload(add(OPS_OPENING_POINTS, mul(3, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(copy_perm_second_quotient_at_z, omega_h, R_MOD)
                 c := mulmod(addmod(c, copy_perm_first_quotient_at_z, R_MOD), omega_h, R_MOD)
@@ -1071,34 +1193,35 @@ contract VerifierFflonk is IVerifierV2 {
                 )
                 // c2 shifted
                 c := mulmod(mload(add(MEM_PROOF_EVALUATIONS, mul(add(12, 2), 0x20))), omega_h_shifted, R_MOD)
-                c :=
-                    mulmod(
-                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(add(12, 1), 0x20))), R_MOD), omega_h_shifted, R_MOD
-                    )
+                c := mulmod(
+                    addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(add(12, 1), 0x20))), R_MOD),
+                    omega_h_shifted,
+                    R_MOD
+                )
                 c := addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(12, 0x20))), R_MOD)
                 mstore(
                     add(PS_R_EVALS, mul(2, 0x20)),
                     addmod(
                         mload(add(PS_R_EVALS, mul(2, 0x20))),
                         mulmod(
-                            c, mload(add(MEM_PROOF_LAGRANGE_BASIS_EVALS, mul(add(add(add(8, 4), 3), 1), 0x20))), R_MOD
+                            c,
+                            mload(add(MEM_PROOF_LAGRANGE_BASIS_EVALS, mul(add(add(add(8, 4), 3), 1), 0x20))),
+                            R_MOD
                         ),
                         R_MOD
                     )
                 )
                 // c2
-                omega_h :=
-                    mulmod(
-                        0x30644e72e131a029048b6e193fd84104cc37a73fec2bc5e9b8ca0b2d36636f23,
-                        mload(add(OPS_OPENING_POINTS, mul(2, 0x20))),
-                        R_MOD
-                    )
-                omega_h_shifted :=
-                    mulmod(
-                        0x30644e72e131a029048b6e193fd84104cc37a73fec2bc5e9b8ca0b2d36636f23,
-                        mload(add(OPS_OPENING_POINTS, mul(3, 0x20))),
-                        R_MOD
-                    )
+                omega_h := mulmod(
+                    0x30644e72e131a029048b6e193fd84104cc37a73fec2bc5e9b8ca0b2d36636f23,
+                    mload(add(OPS_OPENING_POINTS, mul(2, 0x20))),
+                    R_MOD
+                )
+                omega_h_shifted := mulmod(
+                    0x30644e72e131a029048b6e193fd84104cc37a73fec2bc5e9b8ca0b2d36636f23,
+                    mload(add(OPS_OPENING_POINTS, mul(3, 0x20))),
+                    R_MOD
+                )
 
                 c := mulmod(copy_perm_second_quotient_at_z, omega_h, R_MOD)
                 c := mulmod(addmod(c, copy_perm_first_quotient_at_z, R_MOD), omega_h, R_MOD)
@@ -1113,10 +1236,11 @@ contract VerifierFflonk is IVerifierV2 {
                 )
                 // c2 shifted
                 c := mulmod(mload(add(MEM_PROOF_EVALUATIONS, mul(add(12, 2), 0x20))), omega_h_shifted, R_MOD)
-                c :=
-                    mulmod(
-                        addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(add(12, 1), 0x20))), R_MOD), omega_h_shifted, R_MOD
-                    )
+                c := mulmod(
+                    addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(add(12, 1), 0x20))), R_MOD),
+                    omega_h_shifted,
+                    R_MOD
+                )
                 c := addmod(c, mload(add(MEM_PROOF_EVALUATIONS, mul(12, 0x20))), R_MOD)
 
                 mstore(
@@ -1124,7 +1248,9 @@ contract VerifierFflonk is IVerifierV2 {
                     addmod(
                         mload(add(PS_R_EVALS, mul(2, 0x20))),
                         mulmod(
-                            c, mload(add(MEM_PROOF_LAGRANGE_BASIS_EVALS, mul(add(add(add(8, 4), 3), 2), 0x20))), R_MOD
+                            c,
+                            mload(add(MEM_PROOF_LAGRANGE_BASIS_EVALS, mul(add(add(add(8, 4), 3), 2), 0x20))),
+                            R_MOD
                         ),
                         R_MOD
                     )
@@ -1267,8 +1393,10 @@ contract VerifierFflonk is IVerifierV2 {
                 mstore(PS_VANISHING_AT_Y, mulmod(mload(PS_VANISHING_AT_Y), mload(PS_INV_ZTS0_AT_Y), R_MOD))
                 tp_g1_x, tp_g1_y :=
                     point_mul(
-                        mload(MEM_PROOF_COMMITMENT_2_G1_X), mload(MEM_PROOF_COMMITMENT_2_G1_Y), mload(PS_VANISHING_AT_Y)
-                    )
+                    mload(MEM_PROOF_COMMITMENT_2_G1_X),
+                    mload(MEM_PROOF_COMMITMENT_2_G1_Y),
+                    mload(PS_VANISHING_AT_Y)
+                )
                 ps_aggregated_commitment_g1_x, ps_aggregated_commitment_g1_y :=
                     point_sub(ps_aggregated_commitment_g1_x, ps_aggregated_commitment_g1_y, tp_g1_x, tp_g1_y)
                 // L(X)/Z_{T\S0}(y) is aggregated
@@ -1281,7 +1409,9 @@ contract VerifierFflonk is IVerifierV2 {
                     point_add(ps_aggregated_commitment_g1_x, ps_aggregated_commitment_g1_y, tp_g1_x, tp_g1_y)
                 let is_zero_commitment
                 if iszero(mload(MEM_PROOF_COMMITMENT_3_G1_Y)) {
-                    if gt(mload(MEM_PROOF_COMMITMENT_3_G1_X), 0) { revertWithMessage(21, "non zero x value [CO]") }
+                    if gt(mload(MEM_PROOF_COMMITMENT_3_G1_X), 0) {
+                        revertWithMessage(21, "non zero x value [CO]")
+                    }
                     is_zero_commitment := 1
                 }
 
@@ -1327,7 +1457,9 @@ contract VerifierFflonk is IVerifierV2 {
                 mstore(0xc0, s)
 
                 let success := staticcall(gas(), 7, 0x80, 0x60, 0x80, 0x40)
-                if iszero(success) { revertWithMessage(27, "point multiplication failed") }
+                if iszero(success) {
+                    revertWithMessage(27, "point multiplication failed")
+                }
                 t_x := mload(0x80)
                 t_y := mload(add(0x80, 0x20))
             }
@@ -1344,7 +1476,9 @@ contract VerifierFflonk is IVerifierV2 {
                 mstore(0xe0, p2_y)
 
                 let success := staticcall(gas(), 6, 0x80, 0x80, 0x80, 0x40)
-                if iszero(success) { revertWithMessage(21, "point addition failed") }
+                if iszero(success) {
+                    revertWithMessage(21, "point addition failed")
+                }
 
                 t_x := mload(0x80)
                 t_y := mload(add(0x80, 0x20))
@@ -1363,7 +1497,9 @@ contract VerifierFflonk is IVerifierV2 {
                 mstore(0xe0, sub(Q_MOD, p2_y))
 
                 let success := staticcall(gas(), 6, 0x80, 0x80, 0x80, 0x40)
-                if iszero(success) { revertWithMessage(24, "point subtraction failed") }
+                if iszero(success) {
+                    revertWithMessage(24, "point subtraction failed")
+                }
 
                 t_x := mload(0x80)
                 t_y := mload(add(0x80, 0x20))
@@ -1387,7 +1523,9 @@ contract VerifierFflonk is IVerifierV2 {
                 mstore(0x120, VK_G2_ELEMENT_0_Y2)
                 mstore(0x140, mload(MEM_PROOF_COMMITMENT_3_G1_X))
                 mstore(0x160, mload(MEM_PROOF_COMMITMENT_3_G1_Y))
-                if iszero(is_zero_commitment) { mstore(0x160, sub(Q_MOD, mload(MEM_PROOF_COMMITMENT_3_G1_Y))) }
+                if iszero(is_zero_commitment) {
+                    mstore(0x160, sub(Q_MOD, mload(MEM_PROOF_COMMITMENT_3_G1_Y)))
+                }
                 mstore(0x180, VK_G2_ELEMENT_1_X1)
                 mstore(0x1a0, VK_G2_ELEMENT_1_X2)
                 mstore(0x1c0, VK_G2_ELEMENT_1_Y1)
@@ -1395,7 +1533,9 @@ contract VerifierFflonk is IVerifierV2 {
 
                 let success := staticcall(gas(), 8, 0x80, mul(12, 0x20), 0x80, 0x20)
 
-                if iszero(success) { revertWithMessage(20, "pairing check failed") }
+                if iszero(success) {
+                    revertWithMessage(20, "pairing check failed")
+                }
                 res := mload(0x80)
             }
 

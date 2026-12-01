@@ -5,7 +5,6 @@ import "../../common/IAddressResolver.sol";
 import "../../libs/LibMath.sol";
 import "../../signal/ISignalService.sol";
 import "../../signal/LibSignals.sol";
-
 import "../TaikoData.sol";
 import "../tiers/ITierProvider.sol";
 import "./LibUtils.sol";
@@ -45,9 +44,7 @@ library LibVerifying {
     /// @param _state The state to initialize.
     /// @param _config The configuration for the Taiko protocol.
     /// @param _genesisBlockHash The block hash of the genesis block.
-    function init(TaikoData.State storage _state, TaikoData.Config memory _config, bytes32 _genesisBlockHash)
-        external
-    {
+    function init(TaikoData.State storage _state, TaikoData.Config memory _config, bytes32 _genesisBlockHash) external {
         if (!_isConfigValid(_config)) {
             revert L1_INVALID_CONFIG();
         }
@@ -155,7 +152,7 @@ library LibVerifying {
                     }
                     if (
                         uint256(ITierProvider(tierProvider).getTier(ts.tier).cooldownWindow) * 60
-                            + uint256(ts.timestamp).max(_state.slotB.lastUnpausedAt) > block.timestamp
+                                + uint256(ts.timestamp).max(_state.slotB.lastUnpausedAt) > block.timestamp
                     ) {
                         // If cooldownWindow is 0, the block can theoretically
                         // be proved and verified within the same L1 block.
@@ -235,7 +232,11 @@ library LibVerifying {
         ISignalService signalService = ISignalService(_resolver.resolve("signal_service", false));
 
         (uint64 lastSyncedBlock,) =
-            signalService.getSyncedChainData(_config.chainId, LibSignals.STATE_ROOT, 0 /* latest block Id*/ );
+            signalService.getSyncedChainData(
+                _config.chainId,
+                LibSignals.STATE_ROOT,
+                0 /* latest block Id*/
+            );
 
         if (_lastVerifiedBlockId > lastSyncedBlock + _config.blockSyncThreshold) {
             signalService.syncChainData(_config.chainId, LibSignals.STATE_ROOT, _lastVerifiedBlockId, _stateRoot);
@@ -244,14 +245,15 @@ library LibVerifying {
 
     function _isConfigValid(TaikoData.Config memory _config) private view returns (bool) {
         if (
-            // Audit recommendation, and gas tested. Processing 32 deposits (as initially set in
-            // TaikoL1.sol) costs 72_502 gas.
             _config.chainId <= 1 || _config.chainId == block.chainid //
                 || _config.blockMaxProposals == 1 || _config.blockRingBufferSize <= _config.blockMaxProposals + 1
                 || _config.blockMaxGasLimit == 0 || _config.blockMaxTxListBytes == 0
                 || _config.blockMaxTxListBytes > 128 * 1024 // calldata up to 128K
                 || _config.livenessBond == 0 || _config.ethDepositRingBufferSize <= 1
-                || _config.ethDepositMinCountPerBlock == 0 || _config.ethDepositMaxCountPerBlock > 32
+                || _config.ethDepositMinCountPerBlock == 0
+                // Audit recommendation, and gas tested. Processing 32 deposits (as initially set in
+                // TaikoL1.sol) costs 72_502 gas.
+                || _config.ethDepositMaxCountPerBlock > 32
                 || _config.ethDepositMaxCountPerBlock < _config.ethDepositMinCountPerBlock
                 || _config.ethDepositMinAmount == 0 || _config.ethDepositMaxAmount <= _config.ethDepositMinAmount
                 || _config.ethDepositMaxAmount > type(uint96).max || _config.ethDepositGas == 0

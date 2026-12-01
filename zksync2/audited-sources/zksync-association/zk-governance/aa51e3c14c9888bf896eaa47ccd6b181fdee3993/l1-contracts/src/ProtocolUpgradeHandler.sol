@@ -187,9 +187,10 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler {
         // Security council approval case
         if (upg.securityCouncilApprovalTimestamp != 0) {
             uint256 readyWithSecurityCouncilTimestamp = upg.securityCouncilApprovalTimestamp + UPGRADE_DELAY_PERIOD;
-            return block.timestamp >= readyWithSecurityCouncilTimestamp
-                ? UpgradeState.Ready
-                : UpgradeState.ExecutionPending;
+            return
+                block.timestamp >= readyWithSecurityCouncilTimestamp
+                    ? UpgradeState.Ready
+                    : UpgradeState.ExecutionPending;
         }
 
         uint256 waitOrExpiryTimestamp = upg.creationTimestamp + legalVetoTime + UPGRADE_WAIT_OR_EXPIRE_PERIOD;
@@ -225,9 +226,7 @@ contract ProtocolUpgradeHandler is IProtocolUpgradeHandler {
     ) external {
         bytes memory upgradeMessage = abi.encode(_proposal);
         IZKsyncEra.L2Message memory l2ToL1Message = IZKsyncEra.L2Message({
-            txNumberInBatch: _l2TxNumberInBatch,
-            sender: L2_PROTOCOL_GOVERNOR,
-            data: upgradeMessage
+            txNumberInBatch: _l2TxNumberInBatch, sender: L2_PROTOCOL_GOVERNOR, data: upgradeMessage
         });
         bool success = ZKSYNC_ERA.proveL2MessageInclusion(_l2BatchNumber, _l2MessageIndex, l2ToL1Message, _proof);
         require(success, "Failed to check upgrade proposal initiation");

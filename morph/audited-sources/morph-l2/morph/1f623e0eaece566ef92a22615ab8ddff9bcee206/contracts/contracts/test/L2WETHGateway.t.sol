@@ -5,7 +5,6 @@ import {MockERC20} from "@rari-capital/solmate/src/test/utils/mocks/MockERC20.so
 import {WETH} from "@rari-capital/solmate/src/tokens/WETH.sol";
 
 import {IL1ERC20Gateway} from "../L1/gateways/IL1ERC20Gateway.sol";
-
 import {L2CrossDomainMessenger} from "../L2/L2CrossDomainMessenger.sol";
 import {IL2ERC20Gateway} from "../L2/gateways/IL2ERC20Gateway.sol";
 import {L2GatewayRouter} from "../L2/gateways/L2GatewayRouter.sol";
@@ -14,7 +13,6 @@ import {L2ToL1MessagePasser} from "../L2/system/L2ToL1MessagePasser.sol";
 import {ICrossDomainMessenger} from "../libraries/ICrossDomainMessenger.sol";
 import {AddressAliasHelper} from "../libraries/common/AddressAliasHelper.sol";
 import {Predeploys} from "../libraries/constants/Predeploys.sol";
-
 import {MockCrossDomainMessenger} from "../mock/MockCrossDomainMessenger.sol";
 import {L2GatewayBaseTest} from "./base/L2GatewayBase.t.sol";
 

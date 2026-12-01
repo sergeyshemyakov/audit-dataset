@@ -103,9 +103,7 @@ interface ISignalService {
     /// @param _signal The signal (message) to send.
     /// @param _proof Merkle proof that the signal was persisted on the
     /// source chain.
-    function verifySignalReceived(uint64 _chainId, address _app, bytes32 _signal, bytes calldata _proof)
-        external
-        view;
+    function verifySignalReceived(uint64 _chainId, address _app, bytes32 _signal, bytes calldata _proof) external view;
 
     /// @notice Verifies if a particular signal has already been sent.
     /// @param _app The address that initiated the signal.
@@ -142,8 +140,5 @@ interface ISignalService {
     /// @param _blockId The chain data's corresponding block id. If this value is 0, use the top
     /// block id.
     /// @return signal_ The signal used for caching slot creation.
-    function signalForChainData(uint64 _chainId, bytes32 _kind, uint64 _blockId)
-        external
-        pure
-        returns (bytes32 signal_);
+    function signalForChainData(uint64 _chainId, bytes32 _kind, uint64 _blockId) external pure returns (bytes32 signal_);
 }

@@ -2,7 +2,6 @@
 pragma solidity 0.8.20;
 
 import {BLOB_SIZE_BYTES, L1_MESSENGER_CONTRACT, MAX_NUMBER_OF_BLOBS} from "./Constants.sol";
-
 import {SystemLogKey} from "./Constants.sol";
 import {IPubdataChunkPublisher} from "./interfaces/IPubdataChunkPublisher.sol";
 import {ISystemContract} from "./interfaces/ISystemContract.sol";

@@ -4,7 +4,6 @@
 pragma solidity 0.8.29;
 
 // Main functionality.
-
 import {CustomToken} from "../CustomToken.sol";
 import {CustomTokenPolygon} from "./CustomTokenPolygon.sol";
 

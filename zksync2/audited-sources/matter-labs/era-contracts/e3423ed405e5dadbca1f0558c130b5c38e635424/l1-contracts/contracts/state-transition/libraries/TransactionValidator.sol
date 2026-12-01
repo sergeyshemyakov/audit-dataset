@@ -54,8 +54,8 @@ library TransactionValidator {
         // hashing its content, publishing the factory dependencies, etc.
         if (
             getMinimalPriorityTransactionGasLimit(
-                _encoded.length, _transaction.factoryDeps.length, _transaction.gasPerPubdataByteLimit
-            ) > l2GasForTxBody
+                    _encoded.length, _transaction.factoryDeps.length, _transaction.gasPerPubdataByteLimit
+                ) > l2GasForTxBody
         ) {
             revert ValidateTxnNotEnoughGas();
         }

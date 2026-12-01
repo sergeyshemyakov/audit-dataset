@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0
 pragma solidity ^0.8.12;
-
 import "./EntryPoint.sol";
 import "./IPaymaster.sol";
 import "@openzeppelin/contracts/access/Ownable.sol";
@@ -66,12 +65,12 @@ abstract contract BasePaymaster is IPaymaster, Ownable {
     function withdrawTo(address payable withdrawAddress, uint256 amount) public onlyOwner {
         entryPoint.withdrawTo(withdrawAddress, amount);
     }
+
     /**
      * add stake for this paymaster.
      * This method can also carry eth value to add to the current stake.
      * @param extraUnstakeDelaySec - set the stake to the entrypoint's default unstakeDelay plus this value.
      */
-
     function addStake(uint32 extraUnstakeDelaySec) external payable onlyOwner {
         entryPoint.addStake{value: msg.value}(entryPoint.unstakeDelaySec() + extraUnstakeDelaySec);
     }

@@ -45,12 +45,7 @@ contract KailuaTreasury is KailuaTournament, IKailuaTreasury {
         uint64 _l2BlockNumber
     )
         KailuaTournament(
-            KailuaTreasury(this),
-            _kailuaVerifier,
-            _proposalOutputCount,
-            _outputBlockSpan,
-            _gameType,
-            _optimismPortal
+            KailuaTreasury(this), _kailuaVerifier, _proposalOutputCount, _outputBlockSpan, _gameType, _optimismPortal
         )
     {
         ROOT_CLAIM = _rootClaim;

@@ -3,7 +3,9 @@
 pragma solidity 0.8.20;
 
 import {
-    MAX_ALLOWED_PROTOCOL_VERSION_DELTA, MAX_NEW_FACTORY_DEPS, SYSTEM_UPGRADE_L2_TX_TYPE
+    MAX_ALLOWED_PROTOCOL_VERSION_DELTA,
+    MAX_NEW_FACTORY_DEPS,
+    SYSTEM_UPGRADE_L2_TX_TYPE
 } from "../common/Config.sol";
 import {L2CanonicalTransaction} from "../common/Messaging.sol";
 import {L2ContractHelper} from "../common/libraries/L2ContractHelper.sol";

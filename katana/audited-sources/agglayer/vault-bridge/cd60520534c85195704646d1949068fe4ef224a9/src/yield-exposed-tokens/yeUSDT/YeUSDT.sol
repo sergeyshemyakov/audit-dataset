@@ -103,7 +103,7 @@ contract YeUSDT is YieldExposedToken {
 
         // Emit the event.
         emit USDTTransferFeeParametersRecached($.cachedBasisPointsRate, $.cachedMaximumFee);
-        
+
     }
     */
 
@@ -118,13 +118,7 @@ contract YeUSDT is YieldExposedToken {
 
     // @note Review and document.
     /// @dev USDT has a transfer fee.
-    function _assetsAfterTransferFee(uint256 assetsBeforeTransferFee)
-        internal
-        view
-        virtual
-        override
-        returns (uint256)
-    {
+    function _assetsAfterTransferFee(uint256 assetsBeforeTransferFee) internal view virtual override returns (uint256) {
         // @todo Remove.
         return assetsBeforeTransferFee;
 

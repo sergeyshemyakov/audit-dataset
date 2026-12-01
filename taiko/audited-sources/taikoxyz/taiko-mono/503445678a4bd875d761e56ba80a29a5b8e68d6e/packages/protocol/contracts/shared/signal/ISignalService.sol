@@ -83,9 +83,7 @@ interface ISignalService is ICheckpointStore {
     /// @param _proof Merkle proof that the signal was persisted on the
     /// source chain. If this proof is empty, then we check if this signal has been marked as
     /// received by TaikoL2.
-    function verifySignalReceived(uint64 _chainId, address _app, bytes32 _signal, bytes calldata _proof)
-        external
-        view;
+    function verifySignalReceived(uint64 _chainId, address _app, bytes32 _signal, bytes calldata _proof) external view;
 
     /// @notice Verifies if a particular signal has already been sent.
     /// @param _app The address that initiated the signal.

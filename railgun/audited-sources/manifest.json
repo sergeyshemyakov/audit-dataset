@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.0.0",
+  "schema_version": "2.1.0",
   "collection": "railgun",
   "sources": [
     {
@@ -13,7 +13,7 @@
           "path": "contracts/logic/Commitments.sol",
           "git_object": "0ccf48ed1b5ccf27d8773b768208b28415a7f2b4",
           "git_mode": "100644",
-          "sha256": "f37ac33e388ae76b695cc0e2d63a11b18867b6ff182b5f23d47d061f715bb2c9"
+          "sha256": "578f69210ae7e183d4ccad2e846de32153caf1e0576112323f7b1ce8bf5a7acc"
         }
       ]
     },
@@ -35,6 +35,21 @@
     {
       "repository": "Railgun-Privacy/contract",
       "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/Poseidon.sol",
+      "path_kind": "file",
+      "commit": "0418a0f1bf0e58e5b3bab8870112b7648ff20aca",
+      "files": [
+        {
+          "path": "contracts/logic/Poseidon.sol",
+          "git_object": "e2931fd23e68b6f79d442b6a2e278863ea7e8b6b",
+          "git_mode": "100644",
+          "sha256": "8bac3c2d3ad80961ea93e0e3bfdda247b368ef292f429eea2da642de27b5b222"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
       "source_path": "contracts/logic/RailgunLogic.sol",
       "path_kind": "file",
       "commit": "0418a0f1bf0e58e5b3bab8870112b7648ff20aca",
@@ -43,7 +58,52 @@
           "path": "contracts/logic/RailgunLogic.sol",
           "git_object": "64b855d51446e61d80993717ee4c472fc073dbec",
           "git_mode": "100644",
-          "sha256": "58ded59520eb3dd070daf09880db2a51ffb26f9e9ab41f4abb641299172060c1"
+          "sha256": "e1bdadbef9273277688434e5f002eae591c61912f03ba89dd93874aab1809e25"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/Snark.sol",
+      "path_kind": "file",
+      "commit": "0418a0f1bf0e58e5b3bab8870112b7648ff20aca",
+      "files": [
+        {
+          "path": "contracts/logic/Snark.sol",
+          "git_object": "ea214121dd78bc5a9cfd7fb914c0bf425eb35a68",
+          "git_mode": "100644",
+          "sha256": "1a05df9e7f3e97e30ffff6ff584ac7daa0ed4298520ed9c584ed12e3bc63abe6"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/TokenWhitelist.sol",
+      "path_kind": "file",
+      "commit": "0418a0f1bf0e58e5b3bab8870112b7648ff20aca",
+      "files": [
+        {
+          "path": "contracts/logic/TokenWhitelist.sol",
+          "git_object": "773e468958ca1782559733a7999e09a9a6fed814",
+          "git_mode": "100644",
+          "sha256": "111a126bceac6604a5ba38eb806354b0598d18829fcc36e08cd8084143f9e6c3"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/Verifier.sol",
+      "path_kind": "file",
+      "commit": "0418a0f1bf0e58e5b3bab8870112b7648ff20aca",
+      "files": [
+        {
+          "path": "contracts/logic/Verifier.sol",
+          "git_object": "3041964cc80b222df9a55d21d480bb12a231cb85",
+          "git_mode": "100644",
+          "sha256": "901eac7653c7ec3afcbf4345533920324afe04a6765160192da44979537fd437"
         }
       ]
     },
@@ -58,7 +118,37 @@
           "path": "contracts/logic/Commitments.sol",
           "git_object": "388b5c59461423bf1e4d69c3d4668acb272a00e3",
           "git_mode": "100644",
-          "sha256": "d12814321e90316049c0ceb22f67333d496de45f29e385ffe617a6ea896be6d3"
+          "sha256": "07cbb8b44c20450b3cfc073be5599508a04cc4baae544f831da81104317b9590"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/Globals.sol",
+      "path_kind": "file",
+      "commit": "4385ec73bf7d0da283123e8a3ac3900216cfc3f0",
+      "files": [
+        {
+          "path": "contracts/logic/Globals.sol",
+          "git_object": "55cc961e1b2cb7cffbf8a43d3549c1fad7b9098a",
+          "git_mode": "100644",
+          "sha256": "5045af5e6a2eee1fe8289eeb9614620897ac77c4b6f621525324ca8a029a870e"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/Poseidon.sol",
+      "path_kind": "file",
+      "commit": "4385ec73bf7d0da283123e8a3ac3900216cfc3f0",
+      "files": [
+        {
+          "path": "contracts/logic/Poseidon.sol",
+          "git_object": "f7f6956942834b20ee4c11e70b8cf3c719c35e98",
+          "git_mode": "100644",
+          "sha256": "7ca02a8a5ab2d69e4ce6a5a123edc16927b9bae7f85c7e022050d6bb15baf092"
         }
       ]
     },
@@ -73,7 +163,7 @@
           "path": "contracts/logic/RailgunLogic.sol",
           "git_object": "fb8319b96d6be333b62bc20e047402d2000ecc12",
           "git_mode": "100644",
-          "sha256": "80d26de16980290d09b25c5f62e228a5b3dd126cfa4e21ea91e6f5d3735f3d70"
+          "sha256": "f00459bb43fac9f98115afa00bcfac237b551bfce26b71039e3ed8543670e045"
         }
       ]
     },
@@ -88,7 +178,52 @@
           "path": "contracts/logic/RailgunSmartWallet.sol",
           "git_object": "127f191c0d75d98126e25aea6b62a50b9636d573",
           "git_mode": "100644",
-          "sha256": "d2f915b4f7051030e079c23bac855f489d8b3c03843311501f9a70fec6e891bc"
+          "sha256": "f6b7c8d6741ae3f2e4ad9353f169e85266efec6770cfc248ff5010f3c61cac41"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/Snark.sol",
+      "path_kind": "file",
+      "commit": "4385ec73bf7d0da283123e8a3ac3900216cfc3f0",
+      "files": [
+        {
+          "path": "contracts/logic/Snark.sol",
+          "git_object": "14154cc23ee9f0c03d3b6e813a94bdee4db533b5",
+          "git_mode": "100644",
+          "sha256": "6dd86bd741e3f3c0c221c786d7a148e6b9973d8885951b378765a7ac0a42b49f"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/TokenBlocklist.sol",
+      "path_kind": "file",
+      "commit": "4385ec73bf7d0da283123e8a3ac3900216cfc3f0",
+      "files": [
+        {
+          "path": "contracts/logic/TokenBlocklist.sol",
+          "git_object": "6a1e1480f66c4b8d9182107f76a84a09b9ec5582",
+          "git_mode": "100644",
+          "sha256": "768e6a729996471b9d9b197cca936aeb302d9df1c7a7256dcc91a8f3eadf6673"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/Verifier.sol",
+      "path_kind": "file",
+      "commit": "4385ec73bf7d0da283123e8a3ac3900216cfc3f0",
+      "files": [
+        {
+          "path": "contracts/logic/Verifier.sol",
+          "git_object": "2b327b2d49fa29829278ee34e5f00b0206163ff3",
+          "git_mode": "100644",
+          "sha256": "c68f3c9c1910841110b1a63326c9eb10457cdc563b1ece75844225830a07548e"
         }
       ]
     },
@@ -103,7 +238,7 @@
           "path": "contracts/logic/Commitments.sol",
           "git_object": "7883e870c21ec9ae5f266b3c058dc32fa16745c2",
           "git_mode": "100644",
-          "sha256": "3b70777dd5920573dd9484c89667d347e7741474e24e59e0034f0856a6ee2790"
+          "sha256": "37e5968b6cc34ebe046d263fa86ec6c6d845c4c11239a13dbf193eacca7f97f7"
         }
       ]
     },
@@ -148,7 +283,7 @@
           "path": "contracts/logic/RailgunLogic.sol",
           "git_object": "b29c2964dd3a55b52f8ec7ebc6416556f3449e0f",
           "git_mode": "100644",
-          "sha256": "27479256519808b07166f2c7d9c99ba1d5c2b8c77982e40e603d47a822904601"
+          "sha256": "955cc0364be1c047c3559d7e032c5805c23f18cd236f8180d05d1318e6f556bd"
         }
       ]
     },
@@ -208,7 +343,22 @@
           "path": "contracts/logic/Commitments.sol",
           "git_object": "30e78286001b1fd1d52377841ca4d7ba7256dee3",
           "git_mode": "100644",
-          "sha256": "3806f929857626a19d174f7990b821113f41eb8a1c2a036883a9765531ea401b"
+          "sha256": "f5a12de7c64e75e4062d20205e19483dfbf2c63acbb23b5e466e5d70c8d760d7"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/Poseidon.sol",
+      "path_kind": "file",
+      "commit": "6281cb0dac6a6e0da743e3ba56c437803657872d",
+      "files": [
+        {
+          "path": "contracts/logic/Poseidon.sol",
+          "git_object": "750a375498f40445a3962a860f89e403daa0ba11",
+          "git_mode": "100644",
+          "sha256": "1fd7940296a9d666a4f920ad5ce7e0e22a5b7c967aabec73384cab63578aa4e7"
         }
       ]
     },
@@ -223,7 +373,7 @@
           "path": "contracts/logic/RailgunLogic.sol",
           "git_object": "b3564ca16e2cd6d3a29661fd4b684c8f59635da5",
           "git_mode": "100644",
-          "sha256": "367464223d38defd290658ad05c03d9bd1a49689e34f3a80f6ba6873e9088f4a"
+          "sha256": "3cf4e477254eecb6782070c6abc49d1ffe7be8a75f410e414852e803acf96887"
         }
       ]
     },
@@ -253,7 +403,7 @@
           "path": "contracts/logic/TokenWhitelist.sol",
           "git_object": "db3d7ebd011bb6c06d871ebe7d9ffac504be877e",
           "git_mode": "100644",
-          "sha256": "8943aed3b3c7281d9d44e3445ad2dcbd4ee06dc67c2acefa9c8f0285f8763453"
+          "sha256": "66c0cc18cf39542a68eadb637100eece055f892ddc745e1097f5e9c9e373d95b"
         }
       ]
     },
@@ -283,7 +433,7 @@
           "path": "contracts/logic/Verifier.sol",
           "git_object": "2cb83e4f6d1d50d8cab9c365c7585a3de1260daa",
           "git_mode": "100644",
-          "sha256": "bdbd08f235f26c755459c4718942e40d38ec9673fe05e5b2a94c4c059392fa1b"
+          "sha256": "2c12cfd3c350cfc8699b9e22e6e0e86df3927c407cb3cfee7acaec4dba466f19"
         }
       ]
     },
@@ -298,7 +448,7 @@
           "path": "contracts/logic/Commitments.sol",
           "git_object": "5e01ae7c3bd655175b11791d4f95392f90ba2d4d",
           "git_mode": "100644",
-          "sha256": "564732fce9168fc60f18c8e235def2319e8e660f4f6d969d0f59b50b96449dec"
+          "sha256": "baa630229d7275734fd5da24a6ebd86f2ad8afe702829bc9bb9e7740837fa9a7"
         }
       ]
     },
@@ -320,6 +470,21 @@
     {
       "repository": "Railgun-Privacy/contract",
       "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/Poseidon.sol",
+      "path_kind": "file",
+      "commit": "97af307fa1d737d4526323acc3d0ef372c703417",
+      "files": [
+        {
+          "path": "contracts/logic/Poseidon.sol",
+          "git_object": "e2931fd23e68b6f79d442b6a2e278863ea7e8b6b",
+          "git_mode": "100644",
+          "sha256": "8bac3c2d3ad80961ea93e0e3bfdda247b368ef292f429eea2da642de27b5b222"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
       "source_path": "contracts/logic/RailgunLogic.sol",
       "path_kind": "file",
       "commit": "97af307fa1d737d4526323acc3d0ef372c703417",
@@ -328,7 +493,67 @@
           "path": "contracts/logic/RailgunLogic.sol",
           "git_object": "966f6b2b867832adad7e536ee904602f41e733ef",
           "git_mode": "100644",
-          "sha256": "61f446c5074f3eccafd2fac04c6a04d25b3bbbb72184a2fd167a79a79def1a96"
+          "sha256": "b57a70fdef75b4989bf18a8437ef91c5157f970449e15716586d883efbcd1684"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/Snark.sol",
+      "path_kind": "file",
+      "commit": "97af307fa1d737d4526323acc3d0ef372c703417",
+      "files": [
+        {
+          "path": "contracts/logic/Snark.sol",
+          "git_object": "ea214121dd78bc5a9cfd7fb914c0bf425eb35a68",
+          "git_mode": "100644",
+          "sha256": "1a05df9e7f3e97e30ffff6ff584ac7daa0ed4298520ed9c584ed12e3bc63abe6"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/TokenWhitelist.sol",
+      "path_kind": "file",
+      "commit": "97af307fa1d737d4526323acc3d0ef372c703417",
+      "files": [
+        {
+          "path": "contracts/logic/TokenWhitelist.sol",
+          "git_object": "ec7c2875773a507f495ef24b984c26f78b91e912",
+          "git_mode": "100644",
+          "sha256": "293d5ea92a0b7a8726e463bfa4600b257a7ccb71617ecac5ed3242b10a8bf146"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/logic/Verifier.sol",
+      "path_kind": "file",
+      "commit": "97af307fa1d737d4526323acc3d0ef372c703417",
+      "files": [
+        {
+          "path": "contracts/logic/Verifier.sol",
+          "git_object": "3041964cc80b222df9a55d21d480bb12a231cb85",
+          "git_mode": "100644",
+          "sha256": "901eac7653c7ec3afcbf4345533920324afe04a6765160192da44979537fd437"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/governance/Delegator.sol",
+      "path_kind": "file",
+      "commit": "a49a82d1589426ece9f6b463c51635002f542e65",
+      "files": [
+        {
+          "path": "contracts/governance/Delegator.sol",
+          "git_object": "ced47b0fae382af5cfcc454faaaed56d9e209222",
+          "git_mode": "100644",
+          "sha256": "3405873938bf818b305a7f6ea44bf916b23c6730c6c2cbdabea918205dbdd86e"
         }
       ]
     },
@@ -365,6 +590,36 @@
     {
       "repository": "Railgun-Privacy/contract",
       "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/governance/Delegator.sol",
+      "path_kind": "file",
+      "commit": "b74eeb69ca2614212c8060a3460fd05c28bb17e3",
+      "files": [
+        {
+          "path": "contracts/governance/Delegator.sol",
+          "git_object": "237185cfae9be394e5f14e22e37d935062cd1284",
+          "git_mode": "100644",
+          "sha256": "45b7123080bceec07f76ebb2e90f02377123fb745bbcb152de8d25c088b9f195"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/governance/Staking.sol",
+      "path_kind": "file",
+      "commit": "b74eeb69ca2614212c8060a3460fd05c28bb17e3",
+      "files": [
+        {
+          "path": "contracts/governance/Staking.sol",
+          "git_object": "7ad4e3e58f33261306d7c9116b0bf9aa23672e5f",
+          "git_mode": "100644",
+          "sha256": "fc6df8a0ae7a447bb85ecbf0a73e823548004d481edd272236b29daecb7f1021"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
       "source_path": "contracts/governance/Voting.sol",
       "path_kind": "file",
       "commit": "b74eeb69ca2614212c8060a3460fd05c28bb17e3",
@@ -373,7 +628,7 @@
           "path": "contracts/governance/Voting.sol",
           "git_object": "857d017a49c48e67dfe6e45ecec50555e79946c7",
           "git_mode": "100644",
-          "sha256": "c60a3649993e359cd6104bc19cf6c77b4ceb1fb948ffbeac8586fcaaf4cf1586"
+          "sha256": "22c63d777dac4d415ee1c2caafc9e500b7ac18d7aeeb0faee605ac6a7a5fc113"
         }
       ]
     },
@@ -388,7 +643,22 @@
           "path": "contracts/treasury/GovernorRewards.sol",
           "git_object": "54f02fbedeba9e8a25f93626aadfcacc5aa44eb2",
           "git_mode": "100644",
-          "sha256": "f5088e3858ff911593a5e3e0c31521187ae3af27de1fd9ba0f84c1a2d0fa2fc2"
+          "sha256": "700334eb8147603dac8521c5deec0edb3a2acf4c2cb3f97351305acb0259d077"
+        }
+      ]
+    },
+    {
+      "repository": "Railgun-Privacy/contract",
+      "repository_url": "https://github.com/Railgun-Privacy/contract",
+      "source_path": "contracts/treasury/Treasury.sol",
+      "path_kind": "file",
+      "commit": "b74eeb69ca2614212c8060a3460fd05c28bb17e3",
+      "files": [
+        {
+          "path": "contracts/treasury/Treasury.sol",
+          "git_object": "508ad345b3a42b27614f11d840816f9cd2477464",
+          "git_mode": "100644",
+          "sha256": "53f8d8ba4742de5836f9fe268abb9a9b76697bab656a2ba78345285f008c79a2"
         }
       ]
     },
@@ -403,7 +673,7 @@
           "path": "contracts/governance/Delegator.sol",
           "git_object": "237185cfae9be394e5f14e22e37d935062cd1284",
           "git_mode": "100644",
-          "sha256": "f4c94303230b21c3b31b4f0c463c2b724b6c00eb7a5c78c667176836c06c22e9"
+          "sha256": "45b7123080bceec07f76ebb2e90f02377123fb745bbcb152de8d25c088b9f195"
         }
       ]
     },
@@ -433,7 +703,7 @@
           "path": "contracts/governance/Staking.sol",
           "git_object": "7ad4e3e58f33261306d7c9116b0bf9aa23672e5f",
           "git_mode": "100644",
-          "sha256": "02c3bda1ec47a6001da9fe18c1a50d1500a9b687be9c99c4b0ae843a71de3f56"
+          "sha256": "fc6df8a0ae7a447bb85ecbf0a73e823548004d481edd272236b29daecb7f1021"
         }
       ]
     },
@@ -448,7 +718,7 @@
           "path": "contracts/governance/Voting.sol",
           "git_object": "cbfb4ee07444458d7ffed92ee5bde2b3ce308dfd",
           "git_mode": "100644",
-          "sha256": "1d717820b1cb3ce7cd822946757d5c5d530f9be7ae01c1b878a4b67ef495813a"
+          "sha256": "01e6ddc483cfcefb3d2b50f1df65466757cc67b0d282f4f74abef1ee807e3d55"
         }
       ]
     },
@@ -463,7 +733,7 @@
           "path": "contracts/logic/Commitments.sol",
           "git_object": "15354b785ad02dd9fa75794e46a8ac3b5ad10b45",
           "git_mode": "100644",
-          "sha256": "bd1a7b977e608fbf18fbd0e2b77254206010c24a9827cbb4f50423dfe3d84e74"
+          "sha256": "2a3073badf10e5129a0b4e2d68f2a61dab06e332c8ea99f5c34c20bc7fcc513b"
         }
       ]
     },
@@ -508,7 +778,7 @@
           "path": "contracts/logic/RailgunLogic.sol",
           "git_object": "548bb0ca0629bd6667d5a956030452907d11cdca",
           "git_mode": "100644",
-          "sha256": "93a53177a5ecb4456c8b5055c17e511b60f03fdcacddb1384acd806064e41970"
+          "sha256": "051c247e0dd9caf9bdb30bc41e0b8713b68196614d36deeefd1c703e256d95bf"
         }
       ]
     },
@@ -538,7 +808,7 @@
           "path": "contracts/logic/TokenWhitelist.sol",
           "git_object": "2a058832c15ec56d0f193edafcd2a028824906a7",
           "git_mode": "100644",
-          "sha256": "e80520367b26c30fe695827157b24c15f8a6711e51e27284f80c5e01403a35ce"
+          "sha256": "111a126bceac6604a5ba38eb806354b0598d18829fcc36e08cd8084143f9e6c3"
         }
       ]
     },
@@ -553,7 +823,7 @@
           "path": "contracts/logic/Verifier.sol",
           "git_object": "3041964cc80b222df9a55d21d480bb12a231cb85",
           "git_mode": "100644",
-          "sha256": "77aa97c69b0a18fcb08f8a3425e4f2545850b458d493bfa06bf4af69b9651d16"
+          "sha256": "901eac7653c7ec3afcbf4345533920324afe04a6765160192da44979537fd437"
         }
       ]
     },
@@ -568,7 +838,7 @@
           "path": "contracts/proxy/Proxy.sol",
           "git_object": "e5325b0425b6fa7d7295a40642475ce2d50c47c9",
           "git_mode": "100644",
-          "sha256": "0ed7014d381faf9643cb933aa9da971b3962c396d1be648a23303fb76de0d05d"
+          "sha256": "bbbd00f9dbe80efac2571845ff402242ad825fa0cca99dad8954db88d45cfa4f"
         }
       ]
     },
@@ -583,7 +853,7 @@
           "path": "contracts/proxy/ProxyAdmin.sol",
           "git_object": "eecb579724e07a8032924dd9704baf1fb96a7f70",
           "git_mode": "100644",
-          "sha256": "69f9ea83e9cdf524a10d2064eaf707dac4e3e3a107a2714264f27324f32fa30c"
+          "sha256": "e1252eead24484db597e0307f79d24271dfd6d809e8e8cd0c5d6043c8b7bede4"
         }
       ]
     },
@@ -703,7 +973,7 @@
           "path": "contracts/token/Distributor.sol",
           "git_object": "846c87221c164c8e1fa5d7eff652111a1c9a9615",
           "git_mode": "100644",
-          "sha256": "d9ddecebf463f6ca37dab43396e3a245754b1634c00985861175dbfa09a25e30"
+          "sha256": "23815945d28e67eee0bb5ea5c17f6fe77680d939c97cac628846d894836ce628"
         }
       ]
     },
@@ -718,7 +988,7 @@
           "path": "contracts/token/Multisend.sol",
           "git_object": "e57b84a7c0096d6ded0920e00a21275e84ffde96",
           "git_mode": "100644",
-          "sha256": "2723df97ee3d7a97fbe2349478ea1a5ce0c4158012c4e5638357be9543d00e14"
+          "sha256": "b5eec5938d9a495a1c5254b327736d5b82ccaef66d5c969dd8d268337fb078c4"
         }
       ]
     },
@@ -733,7 +1003,7 @@
           "path": "contracts/token/VestLock.sol",
           "git_object": "f1c88cc478b806d93e11283378b645aca8ba67cf",
           "git_mode": "100644",
-          "sha256": "a8bd00132590c6548b3aeeee89a361b6ffebe6d0993ae653c8f6d9ef0bc22180"
+          "sha256": "d2d8fa260c3d7365267bcc761eef69ee6945b32f9d1e0f7b84cd34fee80f6ad6"
         }
       ]
     },
@@ -748,7 +1018,7 @@
           "path": "contracts/treasury/Treasury.sol",
           "git_object": "b0521ab3418c310e453a138f0275487ea9bef592",
           "git_mode": "100644",
-          "sha256": "102fdaefa360c9646e068a30a296e83e8d12b46a4b5026019b2e012791b963c5"
+          "sha256": "c60d73b5dfa7693e7b8ee7014957c51acf5a97e995dde8326abe7a6379cb619d"
         }
       ]
     }
@@ -875,5 +1145,891 @@
       "commit": "d73c1da62c624fe083417342ce3e64748572bde9",
       "reason": "commit could not be fetched"
     }
-  ]
+  ],
+  "imports": {
+    "Railgun-Privacy/contract": {
+      "0418a0f1bf0e58e5b3bab8870112b7648ff20aca": {
+        "contracts/logic/Commitments.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Poseidon.sol",
+            "path": "contracts/logic/Poseidon.sol"
+          }
+        ],
+        "contracts/logic/Globals.sol": [],
+        "contracts/logic/Poseidon.sol": [],
+        "contracts/logic/RailgunLogic.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Verifier.sol",
+            "path": "contracts/logic/Verifier.sol"
+          },
+          {
+            "import": "./Commitments.sol",
+            "path": "contracts/logic/Commitments.sol"
+          },
+          {
+            "import": "./TokenWhitelist.sol",
+            "path": "contracts/logic/TokenWhitelist.sol"
+          },
+          {
+            "import": "./Poseidon.sol",
+            "path": "contracts/logic/Poseidon.sol"
+          }
+        ],
+        "contracts/logic/Snark.sol": [
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          }
+        ],
+        "contracts/logic/TokenWhitelist.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          }
+        ],
+        "contracts/logic/Verifier.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Snark.sol",
+            "path": "contracts/logic/Snark.sol"
+          }
+        ]
+      },
+      "4385ec73bf7d0da283123e8a3ac3900216cfc3f0": {
+        "contracts/logic/Commitments.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Poseidon.sol",
+            "path": "contracts/logic/Poseidon.sol"
+          }
+        ],
+        "contracts/logic/Globals.sol": [],
+        "contracts/logic/Poseidon.sol": [],
+        "contracts/logic/RailgunLogic.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC721/IERC721.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC721/IERC721.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/StorageSlot.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/StorageSlot.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Verifier.sol",
+            "path": "contracts/logic/Verifier.sol"
+          },
+          {
+            "import": "./Commitments.sol",
+            "path": "contracts/logic/Commitments.sol"
+          },
+          {
+            "import": "./TokenBlocklist.sol",
+            "path": "contracts/logic/TokenBlocklist.sol"
+          },
+          {
+            "import": "./Poseidon.sol",
+            "path": "contracts/logic/Poseidon.sol"
+          }
+        ],
+        "contracts/logic/RailgunSmartWallet.sol": [
+          {
+            "import": "./TokenBlocklist.sol",
+            "path": "contracts/logic/TokenBlocklist.sol"
+          },
+          {
+            "import": "./Commitments.sol",
+            "path": "contracts/logic/Commitments.sol"
+          },
+          {
+            "import": "./RailgunLogic.sol",
+            "path": "contracts/logic/RailgunLogic.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          }
+        ],
+        "contracts/logic/Snark.sol": [
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          }
+        ],
+        "contracts/logic/TokenBlocklist.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          }
+        ],
+        "contracts/logic/Verifier.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Snark.sol",
+            "path": "contracts/logic/Snark.sol"
+          }
+        ]
+      },
+      "62401e1a64b9af968d85b8f5347f1a72cc56862c": {
+        "contracts/logic/Commitments.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Poseidon.sol",
+            "path": "contracts/logic/Poseidon.sol"
+          }
+        ],
+        "contracts/logic/Globals.sol": [],
+        "contracts/logic/Poseidon.sol": [],
+        "contracts/logic/RailgunLogic.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Verifier.sol",
+            "path": "contracts/logic/Verifier.sol"
+          },
+          {
+            "import": "./Commitments.sol",
+            "path": "contracts/logic/Commitments.sol"
+          },
+          {
+            "import": "./TokenBlacklist.sol",
+            "path": "contracts/logic/TokenBlacklist.sol"
+          },
+          {
+            "import": "./Poseidon.sol",
+            "path": "contracts/logic/Poseidon.sol"
+          }
+        ],
+        "contracts/logic/Snark.sol": [
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          }
+        ],
+        "contracts/logic/TokenBlacklist.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          }
+        ],
+        "contracts/logic/Verifier.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Snark.sol",
+            "path": "contracts/logic/Snark.sol"
+          }
+        ]
+      },
+      "6281cb0dac6a6e0da743e3ba56c437803657872d": {
+        "contracts/logic/Commitments.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "./Types.sol",
+            "path": "contracts/logic/Types.sol"
+          },
+          {
+            "import": "./Poseidon.sol",
+            "path": "contracts/logic/Poseidon.sol"
+          }
+        ],
+        "contracts/logic/Poseidon.sol": [],
+        "contracts/logic/RailgunLogic.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Types.sol",
+            "path": "contracts/logic/Types.sol"
+          },
+          {
+            "import": "./Verifier.sol",
+            "path": "contracts/logic/Verifier.sol"
+          },
+          {
+            "import": "./Commitments.sol",
+            "path": "contracts/logic/Commitments.sol"
+          },
+          {
+            "import": "./TokenWhitelist.sol",
+            "path": "contracts/logic/TokenWhitelist.sol"
+          }
+        ],
+        "contracts/logic/Snark.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "contracts/logic/Types.sol"
+          }
+        ],
+        "contracts/logic/TokenWhitelist.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          }
+        ],
+        "contracts/logic/Types.sol": [],
+        "contracts/logic/Verifier.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Types.sol",
+            "path": "contracts/logic/Types.sol"
+          },
+          {
+            "import": "./Snark.sol",
+            "path": "contracts/logic/Snark.sol"
+          }
+        ]
+      },
+      "97af307fa1d737d4526323acc3d0ef372c703417": {
+        "contracts/logic/Commitments.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Poseidon.sol",
+            "path": "contracts/logic/Poseidon.sol"
+          }
+        ],
+        "contracts/logic/Globals.sol": [],
+        "contracts/logic/Poseidon.sol": [],
+        "contracts/logic/RailgunLogic.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Verifier.sol",
+            "path": "contracts/logic/Verifier.sol"
+          },
+          {
+            "import": "./Commitments.sol",
+            "path": "contracts/logic/Commitments.sol"
+          },
+          {
+            "import": "./TokenWhitelist.sol",
+            "path": "contracts/logic/TokenWhitelist.sol"
+          },
+          {
+            "import": "./Poseidon.sol",
+            "path": "contracts/logic/Poseidon.sol"
+          }
+        ],
+        "contracts/logic/Snark.sol": [
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          }
+        ],
+        "contracts/logic/TokenWhitelist.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          }
+        ],
+        "contracts/logic/Verifier.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Snark.sol",
+            "path": "contracts/logic/Snark.sol"
+          }
+        ]
+      },
+      "a49a82d1589426ece9f6b463c51635002f542e65": {
+        "contracts/governance/Delegator.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          }
+        ],
+        "contracts/governance/arbitrum/Executor.sol": [
+          {
+            "import": "@arbitrum/nitro-contracts/src/libraries/AddressAliasHelper.sol",
+            "skipped": "not in the repository: @arbitrum/nitro-contracts/src/libraries/AddressAliasHelper.sol"
+          },
+          {
+            "import": "@arbitrum/nitro-contracts/src/precompiles/ArbRetryableTx.sol",
+            "skipped": "not in the repository: @arbitrum/nitro-contracts/src/precompiles/ArbRetryableTx.sol"
+          },
+          {
+            "import": "../Delegator.sol",
+            "path": "contracts/governance/Delegator.sol"
+          }
+        ],
+        "contracts/governance/arbitrum/Sender.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "@arbitrum/nitro-contracts/src/bridge/IInbox.sol",
+            "skipped": "not in the repository: @arbitrum/nitro-contracts/src/bridge/IInbox.sol"
+          },
+          {
+            "import": "./Executor.sol",
+            "path": "contracts/governance/arbitrum/Executor.sol"
+          }
+        ]
+      },
+      "b74eeb69ca2614212c8060a3460fd05c28bb17e3": {
+        "contracts/governance/Delegator.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          }
+        ],
+        "contracts/governance/Staking.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          }
+        ],
+        "contracts/governance/Voting.sol": [
+          {
+            "import": "./Staking.sol",
+            "path": "contracts/governance/Staking.sol"
+          },
+          {
+            "import": "./Delegator.sol",
+            "path": "contracts/governance/Delegator.sol"
+          }
+        ],
+        "contracts/treasury/GovernorRewards.sol": [
+          {
+            "import": "hardhat/console.sol",
+            "skipped": "not in the repository: hardhat/console.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "../treasury/Treasury.sol",
+            "path": "contracts/treasury/Treasury.sol"
+          },
+          {
+            "import": "../governance/Staking.sol",
+            "path": "contracts/governance/Staking.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/structs/BitMaps.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/structs/BitMaps.sol"
+          }
+        ],
+        "contracts/treasury/Treasury.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/AccessControlUpgradeable.sol"
+          }
+        ]
+      },
+      "d2c63577ddd8310c87dced0d549cf9505b372111": {
+        "contracts/governance/Delegator.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          }
+        ],
+        "contracts/governance/Deployer.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/Create2.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Create2.sol"
+          }
+        ],
+        "contracts/governance/Staking.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/math/Math.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/math/Math.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          }
+        ],
+        "contracts/governance/Voting.sol": [
+          {
+            "import": "./Staking.sol",
+            "path": "contracts/governance/Staking.sol"
+          },
+          {
+            "import": "./Delegator.sol",
+            "path": "contracts/governance/Delegator.sol"
+          }
+        ],
+        "contracts/logic/Commitments.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Poseidon.sol",
+            "path": "contracts/logic/Poseidon.sol"
+          }
+        ],
+        "contracts/logic/Globals.sol": [],
+        "contracts/logic/Poseidon.sol": [],
+        "contracts/logic/RailgunLogic.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Verifier.sol",
+            "path": "contracts/logic/Verifier.sol"
+          },
+          {
+            "import": "./Commitments.sol",
+            "path": "contracts/logic/Commitments.sol"
+          },
+          {
+            "import": "./TokenWhitelist.sol",
+            "path": "contracts/logic/TokenWhitelist.sol"
+          }
+        ],
+        "contracts/logic/Snark.sol": [
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          }
+        ],
+        "contracts/logic/TokenWhitelist.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          }
+        ],
+        "contracts/logic/Verifier.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "./Snark.sol",
+            "path": "contracts/logic/Snark.sol"
+          }
+        ],
+        "contracts/proxy/Proxy.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/StorageSlot.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/StorageSlot.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/Address.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Address.sol"
+          }
+        ],
+        "contracts/proxy/ProxyAdmin.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "./Proxy.sol",
+            "path": "contracts/proxy/Proxy.sol"
+          }
+        ],
+        "contracts/teststubs/TokenStubs.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/ERC20.sol"
+          }
+        ],
+        "contracts/teststubs/governance/Getter.sol": [],
+        "contracts/teststubs/governance/GovernanceTarget.sol": [],
+        "contracts/teststubs/governance/StakingStub.sol": [
+          {
+            "import": "../../governance/Staking.sol",
+            "path": "contracts/governance/Staking.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          }
+        ],
+        "contracts/teststubs/logic/CommitmentsStub.sol": [
+          {
+            "import": "../../logic/Globals.sol",
+            "path": "contracts/logic/Globals.sol"
+          },
+          {
+            "import": "../../logic/Commitments.sol",
+            "path": "contracts/logic/Commitments.sol"
+          }
+        ],
+        "contracts/teststubs/logic/TokenWhitelistStub.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "../../logic/TokenWhitelist.sol",
+            "path": "contracts/logic/TokenWhitelist.sol"
+          }
+        ],
+        "contracts/teststubs/proxy/ProxyTarget.sol": [],
+        "contracts/token/Distributor.sol": [
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/proxy/Clones.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/Clones.sol"
+          },
+          {
+            "import": "./VestLock.sol",
+            "path": "contracts/token/VestLock.sol"
+          }
+        ],
+        "contracts/token/Multisend.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          }
+        ],
+        "contracts/token/VestLock.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "../governance/Staking.sol",
+            "path": "contracts/governance/Staking.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          }
+        ],
+        "contracts/treasury/Treasury.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/IERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/IERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/access/Ownable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/Ownable.sol"
+          }
+        ]
+      }
+    }
+  },
+  "trees": {
+    "Railgun-Privacy/contract": {
+      "0418a0f1bf0e58e5b3bab8870112b7648ff20aca": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "contract-snarks"
+        }
+      },
+      "4385ec73bf7d0da283123e8a3ac3900216cfc3f0": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "railgun-contracts"
+        }
+      },
+      "62401e1a64b9af968d85b8f5347f1a72cc56862c": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "contract-snarks"
+        }
+      },
+      "6281cb0dac6a6e0da743e3ba56c437803657872d": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "contract-snarks"
+        }
+      },
+      "97af307fa1d737d4526323acc3d0ef372c703417": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "contract-snarks"
+        }
+      },
+      "a49a82d1589426ece9f6b463c51635002f542e65": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "railgun-contracts"
+        }
+      },
+      "b74eeb69ca2614212c8060a3460fd05c28bb17e3": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "contract-snarks"
+        }
+      },
+      "d2c63577ddd8310c87dced0d549cf9505b372111": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "contract-snarks"
+        }
+      }
+    }
+  },
+  "dependencies": {}
 }

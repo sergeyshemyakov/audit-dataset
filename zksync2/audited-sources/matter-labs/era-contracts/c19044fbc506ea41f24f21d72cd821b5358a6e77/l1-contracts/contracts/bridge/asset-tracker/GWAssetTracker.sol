@@ -51,7 +51,6 @@ import {
 } from "../../common/l2-helpers/L2ContractInterfaces.sol";
 import {DataEncoding} from "../../common/libraries/DataEncoding.sol";
 import {DynamicIncrementalMerkleMemory} from "../../common/libraries/DynamicIncrementalMerkleMemory.sol";
-
 import {IBridgehubBase} from "../../core/bridgehub/IBridgehubBase.sol";
 import {IMessageRootBase} from "../../core/message-root/IMessageRoot.sol";
 import {L2MessageRoot} from "../../core/message-root/L2MessageRoot.sol";
@@ -60,7 +59,6 @@ import {AssetRouterBase} from "../asset-router/AssetRouterBase.sol";
 import {INativeTokenVaultBase} from "../ntv/INativeTokenVaultBase.sol";
 
 import {MessageHashing} from "../../common/libraries/MessageHashing.sol";
-
 import {IMailboxLegacy} from "../../state-transition/chain-interfaces/IMailboxLegacy.sol";
 import {IL1ERC20Bridge} from "../interfaces/IL1ERC20Bridge.sol";
 import {AssetTrackerBase} from "./AssetTrackerBase.sol";
@@ -81,7 +79,6 @@ import {
     RegisterNewTokenNotAllowed,
     SettlementFeePayerNotAgreed
 } from "./AssetTrackerErrors.sol";
-
 import {IAssetTrackerDataEncoding} from "./IAssetTrackerDataEncoding.sol";
 import {IGWAssetTracker} from "./IGWAssetTracker.sol";
 import {LegacySharedBridgeAddresses, SharedBridgeOnChainId} from "./LegacySharedBridgeAddresses.sol";
@@ -217,7 +214,7 @@ contract GWAssetTracker is AssetTrackerBase, IGWAssetTracker {
         uint256 length = sharedBridgeOnChainIds.length;
         for (uint256 i = 0; i < length; ++i) {
             legacySharedBridgeAddress[sharedBridgeOnChainIds[i].chainId] =
-                sharedBridgeOnChainIds[i].legacySharedBridgeAddress;
+            sharedBridgeOnChainIds[i].legacySharedBridgeAddress;
         }
     }
 
@@ -654,7 +651,7 @@ contract GWAssetTracker is AssetTrackerBase, IGWAssetTracker {
     }
 
     /*//////////////////////////////////////////////////////////////
-                    Gateway related token balance migration 
+                    Gateway related token balance migration
     //////////////////////////////////////////////////////////////*/
 
     /// @inheritdoc IGWAssetTracker
@@ -703,10 +700,7 @@ contract GWAssetTracker is AssetTrackerBase, IGWAssetTracker {
     }
 
     /// @inheritdoc IGWAssetTracker
-    function confirmMigrationOnGateway(MigrationConfirmationData calldata _data)
-        external
-        onlyServiceTransactionSender
-    {
+    function confirmMigrationOnGateway(MigrationConfirmationData calldata _data) external onlyServiceTransactionSender {
         if (_data.isL1ToGateway) {
             assetMigrationNumber[_data.chainId][_data.assetId] = _data.assetMigrationNumber;
             // Register the token if it wasn't already

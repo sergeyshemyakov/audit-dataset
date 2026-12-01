@@ -210,11 +210,7 @@ abstract contract NativeTokenVault is INativeTokenVault, IAssetHandler, Ownable2
         IBridgedStandardToken(bridgedToken).bridgeBurn(_originalCaller, _amount);
 
         emit BridgeBurn({
-            chainId: _chainId,
-            assetId: _assetId,
-            sender: _originalCaller,
-            receiver: _receiver,
-            amount: _amount
+            chainId: _chainId, assetId: _assetId, sender: _originalCaller, receiver: _receiver, amount: _amount
         });
         bytes memory erc20Metadata;
         {
@@ -299,11 +295,7 @@ abstract contract NativeTokenVault is INativeTokenVault, IAssetHandler, Ownable2
         });
 
         emit BridgeBurn({
-            chainId: _chainId,
-            assetId: _assetId,
-            sender: _originalCaller,
-            receiver: _receiver,
-            amount: amount
+            chainId: _chainId, assetId: _assetId, sender: _originalCaller, receiver: _receiver, amount: amount
         });
     }
 
@@ -467,10 +459,7 @@ abstract contract NativeTokenVault is INativeTokenVault, IAssetHandler, Ownable2
     /// for the code of the proxy.
     /// @param _salt The salt used for beacon proxy deployment of the bridged token (we pass the native token address).
     /// @return proxy The beacon proxy, i.e. bridged token.
-    function _deployBeaconProxy(bytes32 _salt, uint256 _tokenOriginChainId)
-        internal
-        virtual
-        returns (BeaconProxy proxy);
+    function _deployBeaconProxy(bytes32 _salt, uint256 _tokenOriginChainId) internal virtual returns (BeaconProxy proxy);
 
     /*//////////////////////////////////////////////////////////////
                             PAUSE

@@ -18,11 +18,9 @@ import {IL2GatewayRouter} from "./IL2GatewayRouter.sol";
 contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
     using SafeERC20Upgradeable for IERC20Upgradeable;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice The address of L2ETHGateway.
     address public ethGateway;
@@ -37,11 +35,10 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
     /// @notice The address of gateway in current execution context.
     address public gatewayInContext;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
+
     modifier onlyNotInContext() {
         require(gatewayInContext == address(0), "Only not in context");
         _;
@@ -52,11 +49,10 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
+
     constructor() {
         _disableInitializers();
     }
@@ -77,11 +73,9 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
         }
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @inheritdoc IL2ERC20Gateway
     function getL2ERC20Address(address) external pure override returns (address) {
@@ -108,11 +102,9 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
         return _gateway;
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @inheritdoc IL2GatewayRouter
     /// @dev All the gateways should have reentrancy guard to prevent potential attack though this function.
@@ -199,11 +191,9 @@ contract L2GatewayRouter is OwnableUpgradeable, IL2GatewayRouter {
         revert("should never be called");
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice Update the address of ETH gateway contract.
     /// @dev This function should only be called by contract owner.

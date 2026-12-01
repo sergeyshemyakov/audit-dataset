@@ -17,6 +17,8 @@ pragma solidity ^0.8.12;
  * @param signature sender-verified signature over the entire request, the EntryPoint address and the chain ID.
  */
 struct UserOperation {
+
+
     address sender;
     uint256 nonce;
     bytes initCode;
@@ -34,9 +36,7 @@ library UserOperationLib {
     function getSender(UserOperation calldata userOp) internal pure returns (address) {
         address data;
         //read sender from userOp, which is first userOp member (saves 800 gas...)
-        assembly {
-            data := calldataload(userOp)
-        }
+        assembly { data := calldataload(userOp) }
         return address(uint160(data));
     }
 

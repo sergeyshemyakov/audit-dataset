@@ -7,7 +7,6 @@
 pragma solidity ^0.8.20;
 
 import "../common/EssentialContract.sol";
-
 import "./TaikoErrors.sol";
 import "./TaikoEvents.sol";
 import "./libs/LibDepositing.sol";

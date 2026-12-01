@@ -113,7 +113,7 @@ library LibBytesUtils {
         }
 
         return abi.decode(_bytes, (bytes32)); // will truncate if input length >
-            // 32 bytes
+        // 32 bytes
     }
 
     function toNibbles(bytes memory _bytes) internal pure returns (bytes memory) {

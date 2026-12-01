@@ -5,17 +5,11 @@ pragma solidity 0.8.20;
 /// @author Matter Labs
 interface IL2SharedBridge {
     event FinalizeDeposit(
-        address indexed l1Sender,
-        address indexed l2Receiver,
-        address indexed l2Token,
-        uint256 amount
+        address indexed l1Sender, address indexed l2Receiver, address indexed l2Token, uint256 amount
     );
 
     event WithdrawalInitiated(
-        address indexed l2Sender,
-        address indexed l1Receiver,
-        address indexed l2Token,
-        uint256 amount
+        address indexed l2Sender, address indexed l1Receiver, address indexed l2Token, uint256 amount
     );
 
     /// @dev Event emitted when baseToken is received by the contract.

@@ -226,14 +226,15 @@ contract MailboxFacet is ZkSyncHyperchainBase, IMailbox {
         if (s.chainId != ERA_CHAIN_ID) {
             revert OnlyEraSupported();
         }
-        IL1SharedBridge(s.baseTokenBridge).finalizeWithdrawal({
-            _chainId: ERA_CHAIN_ID,
-            _l2BatchNumber: _l2BatchNumber,
-            _l2MessageIndex: _l2MessageIndex,
-            _l2TxNumberInBatch: _l2TxNumberInBatch,
-            _message: _message,
-            _merkleProof: _merkleProof
-        });
+        IL1SharedBridge(s.baseTokenBridge)
+            .finalizeWithdrawal({
+                _chainId: ERA_CHAIN_ID,
+                _l2BatchNumber: _l2BatchNumber,
+                _l2MessageIndex: _l2MessageIndex,
+                _l2TxNumberInBatch: _l2TxNumberInBatch,
+                _message: _message,
+                _merkleProof: _merkleProof
+            });
     }
 
     ///  @inheritdoc IMailbox
@@ -274,16 +275,15 @@ contract MailboxFacet is ZkSyncHyperchainBase, IMailbox {
     {
         // Check that the transaction is allowed by the filterer (if the filterer is set).
         if (s.transactionFilterer != address(0)) {
-            if (
-                !ITransactionFilterer(s.transactionFilterer).isTransactionAllowed({
-                    sender: _request.sender,
-                    contractL2: _request.contractL2,
-                    mintValue: _request.mintValue,
-                    l2Value: _request.l2Value,
-                    l2Calldata: _request.l2Calldata,
-                    refundRecipient: _request.refundRecipient
-                })
-            ) {
+            if (!ITransactionFilterer(s.transactionFilterer)
+                    .isTransactionAllowed({
+                        sender: _request.sender,
+                        contractL2: _request.contractL2,
+                        mintValue: _request.mintValue,
+                        l2Value: _request.l2Value,
+                        l2Calldata: _request.l2Calldata,
+                        refundRecipient: _request.refundRecipient
+                    })) {
                 revert TransactionNotAllowed();
             }
         }
@@ -376,13 +376,14 @@ contract MailboxFacet is ZkSyncHyperchainBase, IMailbox {
 
         canonicalTxHash = keccak256(transactionEncoding);
 
-        s.priorityQueue.pushBack(
-            PriorityOperation({
-                canonicalTxHash: canonicalTxHash,
-                expirationTimestamp: _priorityOpParams.expirationTimestamp,
-                layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
-            })
-        );
+        s.priorityQueue
+            .pushBack(
+                PriorityOperation({
+                    canonicalTxHash: canonicalTxHash,
+                    expirationTimestamp: _priorityOpParams.expirationTimestamp,
+                    layer2Tip: uint192(0) // TODO: Restore after fee modeling will be stable. (SMA-1230)
+                })
+            );
 
         // Data that is needed for the operator to simulate priority queue offchain
         // solhint-disable-next-line func-named-parameters

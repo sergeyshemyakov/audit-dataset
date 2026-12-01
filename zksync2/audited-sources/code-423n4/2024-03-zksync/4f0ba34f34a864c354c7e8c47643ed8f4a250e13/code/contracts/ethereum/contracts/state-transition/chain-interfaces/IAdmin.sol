@@ -4,8 +4,8 @@ pragma solidity 0.8.20;
 
 import {IZkSyncStateTransitionBase} from "../chain-interfaces/IZkSyncStateTransitionBase.sol";
 
-import {Diamond} from "../libraries/Diamond.sol";
 import {FeeParams, PubdataPricingMode} from "../chain-deps/ZkSyncStateTransitionStorage.sol";
+import {Diamond} from "../libraries/Diamond.sol";
 
 /// @title The interface of the Admin Contract that controls access rights for contract management.
 /// @author Matter Labs
@@ -81,10 +81,7 @@ interface IAdmin is IZkSyncStateTransitionBase {
 
     /// @notice BaseToken multiplier for L1->L2 transactions changed
     event NewBaseTokenMultiplier(
-        uint128 oldNominator,
-        uint128 oldDenominator,
-        uint128 newNominator,
-        uint128 newDenominator
+        uint128 oldNominator, uint128 oldDenominator, uint128 newNominator, uint128 newDenominator
     );
 
     /// @notice Emitted when an upgrade is executed.

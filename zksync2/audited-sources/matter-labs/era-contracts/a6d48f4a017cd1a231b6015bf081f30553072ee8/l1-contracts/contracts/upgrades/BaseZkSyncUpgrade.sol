@@ -5,7 +5,6 @@ pragma solidity 0.8.24;
 import {SafeCast} from "@openzeppelin/contracts-v4/utils/math/SafeCast.sol";
 
 import {MAX_ALLOWED_MINOR_VERSION_DELTA, MAX_NEW_FACTORY_DEPS, SYSTEM_UPGRADE_L2_TX_TYPE} from "../common/Config.sol";
-
 import {
     InvalidTxType,
     L2BytecodeHashMismatch,
@@ -25,7 +24,6 @@ import {
 } from "../common/L1ContractErrors.sol";
 import {L2CanonicalTransaction} from "../common/Messaging.sol";
 import {L2ContractHelper} from "../common/libraries/L2ContractHelper.sol";
-
 import {SemVer} from "../common/libraries/SemVer.sol";
 import {ZkSyncHyperchainBase} from "../state-transition/chain-deps/facets/ZkSyncHyperchainBase.sol";
 import {VerifierParams} from "../state-transition/chain-interfaces/IVerifier.sol";

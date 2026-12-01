@@ -111,7 +111,8 @@ contract BootloaderUtilities {
         bytes memory encodedListLength;
         unchecked {
             uint256 listLength = encodedNonce.length + encodedGasParam.length + encodedTo.length + encodedValue.length
-                + encodedDataLength.length + _transaction.data.length + rEncoded.length + sEncoded.length + vEncoded.length;
+                + encodedDataLength.length + _transaction.data.length + rEncoded.length + sEncoded.length
+                + vEncoded.length;
 
             encodedListLength = RLPEncoder.encodeListLen(listLength);
         }

@@ -2,14 +2,13 @@
 pragma solidity 0.8.29;
 
 // Main functionality.
-
 import {IVaultBridgeTokenInitializer} from "./etc/IVaultBridgeTokenInitializer.sol";
-import {ERC20PermitUpgradeable} from
-    "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
+import {
+    ERC20PermitUpgradeable
+} from "@openzeppelin-contracts-upgradeable/token/ERC20/extensions/ERC20PermitUpgradeable.sol";
 import {IERC4626} from "@openzeppelin/contracts/interfaces/IERC4626.sol";
 
 // Other functionality.
-
 import {ITransferFeeCalculator} from "./ITransferFeeCalculator.sol";
 import {ERC20PermitUser} from "./etc/ERC20PermitUser.sol";
 import {IVersioned} from "./etc/IVersioned.sol";
@@ -420,9 +419,8 @@ abstract contract VaultBridgeToken is
             _mint(address(this), shares);
 
             //  Bridge to the receiver.
-            $.lxlyBridge.bridgeAsset(
-                destinationNetworkId, receiver, shares, address(this), forceUpdateGlobalExitRoot, ""
-            );
+            $.lxlyBridge
+                .bridgeAsset(destinationNetworkId, receiver, shares, address(this), forceUpdateGlobalExitRoot, "");
 
             // Update the receiver.
             receiver = address(this);
@@ -729,19 +727,20 @@ abstract contract VaultBridgeToken is
 
         // Claim vbToken from LxLy Bridge.
         // @todo Review the hardcoded values. (This may change after the upgradeable tokens LxLy upgrade).
-        $.lxlyBridge.claimAsset(
-            smtProofLocalExitRoot,
-            smtProofRollupExitRoot,
-            globalIndex,
-            mainnetExitRoot,
-            rollupExitRoot,
-            $.lxlyId,
-            address(this),
-            $.lxlyId,
-            destinationAddress,
-            amount,
-            metadata
-        );
+        $.lxlyBridge
+            .claimAsset(
+                smtProofLocalExitRoot,
+                smtProofRollupExitRoot,
+                globalIndex,
+                mainnetExitRoot,
+                rollupExitRoot,
+                $.lxlyId,
+                address(this),
+                $.lxlyId,
+                destinationAddress,
+                amount,
+                metadata
+            );
 
         // Set the return value.
         assets = convertToAssets(amount);

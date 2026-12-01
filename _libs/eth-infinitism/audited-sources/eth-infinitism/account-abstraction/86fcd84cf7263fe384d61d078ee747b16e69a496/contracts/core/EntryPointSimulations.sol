@@ -90,8 +90,9 @@ contract EntryPointSimulations is EntryPoint, IEntryPointSimulations {
         initSenderCreator();
 
         try this.validateSenderAndPaymaster(userOp.initCode, userOp.sender, userOp.paymasterAndData) {
-            // solhint-disable-next-line no-empty-blocks
-        } catch Error(string memory revertReason) {
+        // solhint-disable-next-line no-empty-blocks
+        }
+        catch Error(string memory revertReason) {
             if (bytes(revertReason).length != 0) {
                 revert FailedOp(0, revertReason);
             }
@@ -143,7 +144,7 @@ contract EntryPointSimulations is EntryPoint, IEntryPointSimulations {
     // Copied from EIP712.sol
     bytes32 private constant TYPE_HASH =
     // solhint-disable-next-line gas-small-strings
-     keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)");
+    keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)");
 
     function __buildDomainSeparator() private view returns (bytes32) {
         bytes32 _hashedName = keccak256(bytes(DOMAIN_NAME));

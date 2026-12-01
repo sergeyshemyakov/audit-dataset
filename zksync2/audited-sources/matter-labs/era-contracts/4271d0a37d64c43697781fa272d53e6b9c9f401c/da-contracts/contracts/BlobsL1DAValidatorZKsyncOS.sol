@@ -5,11 +5,11 @@ pragma solidity 0.8.28;
 import {IL1DAValidator, L1DAValidatorOutput} from "./IL1DAValidator.sol";
 
 import {
-    NonEmptyBlobVersionHash,
-    InvalidBlobsDAInputLength,
     BlobNotPublished,
+    EmptyBlobVersionHash,
+    InvalidBlobsDAInputLength,
     InvalidBlobsPublished,
-    EmptyBlobVersionHash
+    NonEmptyBlobVersionHash
 } from "./DAContractsErrors.sol";
 
 /// @dev The number of blocks within each we allow blob to be used for DA.
@@ -53,7 +53,11 @@ contract BlobsL1DAValidatorZKsyncOS is IL1DAValidator {
         bytes32 _l2DAValidatorOutputHash,
         bytes calldata _operatorDAInput,
         uint256 // _maxBlobsSupported
-    ) external view returns (L1DAValidatorOutput memory output) {
+    )
+        external
+        view
+        returns (L1DAValidatorOutput memory output)
+    {
         // As DA input operator should provide concatenated blob versioned hashes of published blobs.
         // If provided hash equals to 0, blob versioned hash will be taken from blob published with the current transaction.
         if (_operatorDAInput.length % BLOB_VERSIONED_HASH_SIZE != 0) {
@@ -66,9 +70,8 @@ contract BlobsL1DAValidatorZKsyncOS is IL1DAValidator {
         uint256 versionedHashIndex = 0;
 
         for (uint256 index = 0; index < blobsProvided; ++index) {
-            bytes32 versionedHash = bytes32(
-                _operatorDAInput[BLOB_VERSIONED_HASH_SIZE * index:BLOB_VERSIONED_HASH_SIZE * (index + 1)]
-            );
+            bytes32 versionedHash =
+                bytes32(_operatorDAInput[BLOB_VERSIONED_HASH_SIZE * index:BLOB_VERSIONED_HASH_SIZE * (index + 1)]);
             if (versionedHash != bytes32(0)) {
                 if (!isBlobAvailable(versionedHash)) {
                     revert BlobNotPublished();

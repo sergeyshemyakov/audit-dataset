@@ -5,7 +5,6 @@ import {OwnableUpgradeable} from "@openzeppelin/contracts-upgradeable/access/Own
 import {EnumerableSetUpgradeable} from "@openzeppelin/contracts-upgradeable/utils/structs/EnumerableSetUpgradeable.sol";
 
 import {Predeploys} from "../../libraries/constants/Predeploys.sol";
-
 import {IGov} from "./IGov.sol";
 import {IL2Staking} from "./IL2Staking.sol";
 import {ISequencer} from "./ISequencer.sol";
@@ -13,11 +12,9 @@ import {ISequencer} from "./ISequencer.sol";
 contract Gov is IGov, OwnableUpgradeable {
     using EnumerableSetUpgradeable for EnumerableSetUpgradeable.AddressSet;
 
-    /**
-     *
+    /*************
      * Constants *
-     *
-     */
+     *************/
 
     /// @notice staking contract address
     address public immutable L2_STAKING_CONTRACT;
@@ -25,11 +22,9 @@ contract Gov is IGov, OwnableUpgradeable {
     /// @notice sequencer contract address
     address public immutable SEQUENCER_CONTRACT;
 
-    /**
-     *
+    /*************
      * Variables *
-     *
-     */
+     *************/
 
     /// @notice batch block interval
     uint256 public override batchBlockInterval;
@@ -61,11 +56,9 @@ contract Gov is IGov, OwnableUpgradeable {
     /// @notice proposal voter info
     mapping(uint256 proposalID => EnumerableSetUpgradeable.AddressSet) internal votes;
 
-    /**
-     *
+    /**********************
      * Function Modifiers *
-     *
-     */
+     **********************/
 
     /// @notice Ensures that the caller is a sequencer in the sequencer contract.
     modifier onlySequencer() {
@@ -80,11 +73,9 @@ contract Gov is IGov, OwnableUpgradeable {
         _;
     }
 
-    /**
-     *
+    /***************
      * Constructor *
-     *
-     */
+     ***************/
 
     /// @notice constructor
     constructor() {
@@ -92,11 +83,9 @@ contract Gov is IGov, OwnableUpgradeable {
         SEQUENCER_CONTRACT = Predeploys.SEQUENCER;
     }
 
-    /**
-     *
+    /***************
      * Initializer *
-     *
-     */
+     ***************/
 
     /// @notice Initializer
     /// @param _proposalInterval proposal interval
@@ -135,11 +124,9 @@ contract Gov is IGov, OwnableUpgradeable {
         emit RollupEpochUpdated(0, _rollupEpoch);
     }
 
-    /**
-     *
+    /************************
      * Restricted Functions *
-     *
-     */
+     ************************/
 
     /// @notice create a proposal
     function createProposal(ProposalData calldata proposal) external onlySequencer {
@@ -186,11 +173,9 @@ contract Gov is IGov, OwnableUpgradeable {
         emit ProposalIntervalUpdated(_oldProposalInterval, _proposalInterval);
     }
 
-    /**
-     *
+    /*****************************
      * Public Mutating Functions *
-     *
-     */
+     *****************************/
 
     /// @notice execute an approved proposal
     function executeProposal(uint256 proposalID) external proposalCheck(proposalID) {
@@ -200,11 +185,9 @@ contract Gov is IGov, OwnableUpgradeable {
         }
     }
 
-    /**
-     *
+    /*************************
      * Public View Functions *
-     *
-     */
+     *************************/
 
     /// @notice whether the proposal can be approved
     function isProposalCanBeApproved(uint256 proposalID) external view returns (bool) {
@@ -226,11 +209,9 @@ contract Gov is IGov, OwnableUpgradeable {
         return votes[proposalID].contains(voter);
     }
 
-    /**
-     *
+    /**********************
      * Internal Functions *
-     *
-     */
+     **********************/
 
     /// @notice execute an approved proposal
     function _executeProposal(uint256 proposalID) internal {
