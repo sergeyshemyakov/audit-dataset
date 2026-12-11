@@ -1,0 +1,160 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+import {IMorpho, Id, Market} from "../../../../lib/lido-lend/src/interfaces/IMorpho.sol";
+import {IAdaptiveCurveConfig} from "../../interfaces/IAdaptiveCurveConfig.sol";
+import {IAdaptiveCurveIrm} from "../../interfaces/IAdaptiveCurveIrm.sol";
+import {AdaptiveCurveParams} from "../../interfaces/IAdaptiveCurveTypes.sol";
+
+import {MathLib as MorphoMathLib} from "../../../../lib/lido-lend/src/libraries/MathLib.sol";
+import {SharesMathLib} from "../../../../lib/lido-lend/src/libraries/SharesMathLib.sol";
+import {UtilsLib as MorphoUtilsLib} from "../../../../lib/lido-lend/src/libraries/UtilsLib.sol";
+import {ErrorsLib} from "../ErrorsLib.sol";
+import {ExpLib} from "../ExpLib.sol";
+import {MathLib, WAD_INT as WAD} from "../MathLib.sol";
+import {UtilsLib} from "../UtilsLib.sol";
+
+/// @title AdaptiveCurveIrmLib
+/// @author Morpho Labs. Modified by Lido.
+/// @dev Library to compute borrowRateView and expectedMarketBalances with only the market id.
+/// @dev Must be used only for markets routed to an AdaptiveCurveIrm (passed as `adaptiveCurveIrm`).
+/// @dev Reverts with `CONFIG_NOT_SET` when the market has no config registered on the IRM.
+library AdaptiveCurveIrmLib {
+    using MathLib for int256;
+    using UtilsLib for int256;
+    using MorphoMathLib for uint256;
+    using MorphoMathLib for uint128;
+    using SharesMathLib for uint256;
+    using MorphoUtilsLib for uint256;
+
+    /// @dev Same as the MorphoBalancesLib.expectedMarketBalances function, but takes the market id as input.
+    /// @dev Works only for markets routed to an AdaptiveCurveIrm.
+    /// @dev Returns the expected totalSupplyAssets, totalSupplyShares, totalBorrowAssets, totalBorrowShares.
+    function expectedMarketBalances(address morpho, bytes32 id, address adaptiveCurveIrm)
+        internal
+        view
+        returns (uint256, uint256, uint256, uint256)
+    {
+        Market memory market = IMorpho(morpho).market(Id.wrap(id));
+
+        uint256 elapsed = block.timestamp - market.lastUpdate;
+
+        // Skipped if elapsed == 0 or totalBorrowAssets == 0 because interest would be null.
+        if (elapsed != 0 && market.totalBorrowAssets != 0) {
+            uint256 borrowRate = borrowRateView(id, market, adaptiveCurveIrm);
+            uint256 interest = market.totalBorrowAssets.wMulDown(borrowRate.wTaylorCompounded(elapsed));
+            market.totalBorrowAssets += interest.toUint128();
+            market.totalSupplyAssets += interest.toUint128();
+
+            if (market.fee != 0) {
+                uint256 feeAmount = interest.wMulDown(market.fee);
+                // The fee amount is subtracted from the total supply in this calculation to compensate for the fact
+                // that total supply is already updated.
+                uint256 feeShares =
+                    feeAmount.toSharesDown(market.totalSupplyAssets - feeAmount, market.totalSupplyShares);
+                market.totalSupplyShares += feeShares.toUint128();
+            }
+        }
+
+        return (market.totalSupplyAssets, market.totalSupplyShares, market.totalBorrowAssets, market.totalBorrowShares);
+    }
+
+    /// @dev Same as the AdaptiveCurveIrm.borrowRateView function, but takes the market id as input.
+    /// @dev Works only for markets routed to an AdaptiveCurveIrm.
+    /// @dev Returns avgRate.
+    function borrowRateView(bytes32 id, Market memory market, address adaptiveCurveIrm)
+        internal
+        view
+        returns (uint256)
+    {
+        (uint256 avgRate,) = _borrowRate(Id.wrap(id), market, adaptiveCurveIrm);
+        return avgRate;
+    }
+
+    /// @dev Same as the AdaptiveCurveIrm.borrowRate function, but takes the market id as input.
+    /// @dev Returns avgRate and endRateAtTarget.
+    function _borrowRate(Id id, Market memory market, address adaptiveCurveIrm)
+        internal
+        view
+        returns (uint256, int256)
+    {
+        // Mirrors the IRM: params come live from the market's current config, so the recompute tracks
+        // re-pointing.
+        IAdaptiveCurveConfig config = IAdaptiveCurveIrm(adaptiveCurveIrm).marketCurveConfig(id);
+        require(address(config) != address(0), ErrorsLib.CONFIG_NOT_SET);
+        AdaptiveCurveParams memory p = config.getCurveParams();
+
+        int256 err = _err(market, p.targetUtilization);
+
+        int256 startRateAtTarget = IAdaptiveCurveIrm(adaptiveCurveIrm).rateAtTarget(id);
+
+        int256 avgRateAtTarget;
+        int256 endRateAtTarget;
+
+        if (startRateAtTarget == 0) {
+            // First interaction.
+            avgRateAtTarget = p.initialRateAtTarget;
+            endRateAtTarget = avgRateAtTarget;
+        } else {
+            // The speed is assumed constant between two updates, but it is in fact not constant because of interest.
+            // So the rate is always underestimated.
+            int256 speed = p.adjustmentSpeed.wMulToZero(err);
+            // market.lastUpdate != 0 because it is not the first interaction with this market.
+            // Safe "unchecked" cast because block.timestamp - market.lastUpdate <= block.timestamp <= type(int256).max.
+            int256 elapsed = int256(block.timestamp - market.lastUpdate);
+            int256 linearAdaptation = speed * elapsed;
+
+            if (linearAdaptation == 0) {
+                // If linearAdaptation == 0, avgRateAtTarget = endRateAtTarget = startRateAtTarget;
+                avgRateAtTarget = startRateAtTarget;
+                endRateAtTarget = startRateAtTarget;
+            } else {
+                // Trapezoidal approximation of the average rate (N = 2), identical to the IRM.
+                endRateAtTarget = _newRateAtTarget(startRateAtTarget, linearAdaptation, p);
+                int256 midRateAtTarget = _newRateAtTarget(startRateAtTarget, linearAdaptation / 2, p);
+                avgRateAtTarget = (startRateAtTarget + endRateAtTarget + 2 * midRateAtTarget) / 4;
+            }
+        }
+
+        // Safe "unchecked" cast because avgRateAtTarget >= 0.
+        uint256 rate = uint256(_curve(avgRateAtTarget, err, p.curveSteepness));
+
+        // Mirrors the IRM's cap: bounds only the reported rate, `endRateAtTarget` untouched.
+        if (p.maxBorrowRate != 0 && rate > p.maxBorrowRate) {
+            rate = p.maxBorrowRate;
+        }
+
+        return (rate, endRateAtTarget);
+    }
+
+    /// @dev Returns the `err` (distance from target utilization, normalized) for a given market.
+    function _err(Market memory market, int256 targetUtilization) internal pure returns (int256) {
+        // Safe "unchecked" cast because the utilization is smaller than 1 (scaled by WAD).
+        int256 utilization =
+            int256(market.totalSupplyAssets > 0 ? market.totalBorrowAssets.wDivDown(market.totalSupplyAssets) : 0);
+        int256 errNormFactor = utilization > targetUtilization ? WAD - targetUtilization : targetUtilization;
+        return (utilization - targetUtilization).wDivToZero(errNormFactor);
+    }
+
+    /// @dev Returns the rate for a given `_rateAtTarget` and an `err`.
+    /// The formula of the curve is the following:
+    /// r = ((1-1/C)*err + 1) * rateAtTarget if err < 0
+    ///     ((C-1)*err + 1) * rateAtTarget else.
+    function _curve(int256 _rateAtTarget, int256 err, int256 curveSteepness) internal pure returns (int256) {
+        // Non negative because 1 - 1/C >= 0, C - 1 >= 0.
+        int256 coeff = err < 0 ? WAD - WAD.wDivToZero(curveSteepness) : curveSteepness - WAD;
+        // Non negative if _rateAtTarget >= 0 because if err < 0, coeff <= 1.
+        return (coeff.wMulToZero(err) + WAD).wMulToZero(_rateAtTarget);
+    }
+
+    /// @dev Returns the new rate at target, for a given `startRateAtTarget` and a given `linearAdaptation`.
+    /// The formula is: max(min(startRateAtTarget * exp(linearAdaptation), maxRateAtTarget), minRateAtTarget).
+    function _newRateAtTarget(int256 startRateAtTarget, int256 linearAdaptation, AdaptiveCurveParams memory p)
+        internal
+        pure
+        returns (int256)
+    {
+        // Non negative because minRateAtTarget > 0.
+        return startRateAtTarget.wMulToZero(ExpLib.wExp(linearAdaptation)).bound(p.minRateAtTarget, p.maxRateAtTarget);
+    }
+}

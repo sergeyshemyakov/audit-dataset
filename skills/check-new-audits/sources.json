@@ -381,8 +381,49 @@
     ]
   },
   "ink": {
-    "last_discovery": "2026-12-01",
+    "last_discovery": "2026-12-11",
     "sources": []
+  },
+  "lido": {
+    "last_discovery": "2026-12-02",
+    "sources": [
+      {
+        "url": "https://github.com/lidofinance/audits/tree/main",
+        "note": "Lido's official audits repo; root PDFs plus L2, bsc, earn, lend, polygon, zk subfolders",
+        "added": "2026-12-02",
+        "failing_since": null
+      },
+      {
+        "url": "https://docs.lido.fi/security/audits",
+        "note": "Lido docs audits page; dated list of Ethereum, Polygon and multichain reports",
+        "added": "2026-12-02",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/mixbytes/audits_public/tree/master/Lido",
+        "note": "MixBytes publications repo, Lido directory (one subfolder per audit)",
+        "added": "2026-12-02",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/statemindio/public-audits/tree/main/Lido%20Finance",
+        "note": "Statemind publications repo, Lido Finance directory",
+        "added": "2026-12-02",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/oxor-io/public_audits/tree/master/Lido",
+        "note": "Oxorio publications repo, Lido directory (V2, L2, Polygon, Earn, BNB)",
+        "added": "2026-12-02",
+        "failing_since": null
+      },
+      {
+        "url": "https://github.com/sigp/public-audits/tree/master/reports/lido",
+        "note": "Sigma Prime publications repo, Lido directory (BLS, dc4bc, Easy Track, Lido)",
+        "added": "2026-12-02",
+        "failing_since": null
+      }
+    ]
   },
   "lighter": {
     "last_discovery": "2026-11-25",

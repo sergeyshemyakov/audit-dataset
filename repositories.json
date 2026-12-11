@@ -1,6 +1,9 @@
 {
   "schema_version": "1.0.0",
   "repositories": {
+    "0xPolygon/fx-portal": {
+      "url": "https://github.com/0xPolygon/fx-portal"
+    },
     "0xPolygon/pol-token": {
       "url": "https://github.com/0xPolygon/pol-token"
     },
@@ -28,6 +31,9 @@
     "5afe/CandideWalletContracts": {
       "url": "https://github.com/5afe/CandideWalletContracts",
       "fork_of": "candidelabs/candide-contracts"
+    },
+    "Aphyla/chainlink-csr": {
+      "url": "https://github.com/Aphyla/chainlink-csr"
     },
     "ArbitrumFoundation/governance": {
       "url": "https://github.com/ArbitrumFoundation/governance"
@@ -122,6 +128,9 @@
     "Cyfrin/2024-10-zksync": {
       "url": "https://github.com/Cyfrin/2024-10-zksync"
     },
+    "GNSPS/solidity-bytes-utils": {
+      "url": "https://github.com/GNSPS/solidity-bytes-utils"
+    },
     "HerodotusDev/integrity": {
       "url": "https://github.com/HerodotusDev/integrity"
     },
@@ -143,6 +152,9 @@
     "OffchainLabs/bold": {
       "url": "https://github.com/OffchainLabs/bold"
     },
+    "OffchainLabs/bold-private": {
+      "url": "https://github.com/OffchainLabs/bold-private"
+    },
     "OffchainLabs/cargo-stylus": {
       "url": "https://github.com/OffchainLabs/cargo-stylus"
     },
@@ -160,6 +172,10 @@
     },
     "OffchainLabs/go-ethereum": {
       "url": "https://github.com/OffchainLabs/go-ethereum"
+    },
+    "OffchainLabs/governance": {
+      "url": "https://github.com/OffchainLabs/governance",
+      "fork_of": "ArbitrumFoundation/governance"
     },
     "OffchainLabs/governance-private": {
       "url": "https://github.com/OffchainLabs/governance-private"
@@ -179,8 +195,20 @@
     "OffchainLabs/nitro-contracts-private": {
       "url": "https://github.com/OffchainLabs/nitro-contracts-private"
     },
+    "OffchainLabs/nitro-precompile-interfaces": {
+      "url": "https://github.com/OffchainLabs/nitro-precompile-interfaces"
+    },
     "OffchainLabs/nitro-private": {
       "url": "https://github.com/OffchainLabs/nitro-private"
+    },
+    "OffchainLabs/stylus": {
+      "url": "https://github.com/OffchainLabs/stylus"
+    },
+    "OffchainLabs/stylus-contracts": {
+      "url": "https://github.com/OffchainLabs/stylus-contracts"
+    },
+    "OffchainLabs/stylus-geth": {
+      "url": "https://github.com/OffchainLabs/stylus-geth"
     },
     "OffchainLabs/stylus-sdk-rs": {
       "url": "https://github.com/OffchainLabs/stylus-sdk-rs"
@@ -259,6 +287,9 @@
       "url": "https://github.com/ScopeLift/zk-governance",
       "fork_of": "zksync-association/zk-governance"
     },
+    "Shard-Labs/PoLido": {
+      "url": "https://github.com/Shard-Labs/PoLido"
+    },
     "ThomasPiellard/gnark-oz": {
       "url": "https://github.com/ThomasPiellard/gnark-oz"
     },
@@ -307,8 +338,14 @@
     "Vectorized/solady": {
       "url": "https://github.com/Vectorized/solady"
     },
+    "aave-dao/aave-delivery-infrastructure": {
+      "url": "https://github.com/aave-dao/aave-delivery-infrastructure"
+    },
     "aave/governance-crosschain-bridges": {
       "url": "https://github.com/aave/governance-crosschain-bridges"
+    },
+    "aave/protocol-v2": {
+      "url": "https://github.com/aave/protocol-v2"
     },
     "agglayer/agg-contracts-internal": {
       "url": "https://github.com/agglayer/agg-contracts-internal"
@@ -330,6 +367,9 @@
     },
     "agglayer/provers": {
       "url": "https://github.com/agglayer/provers"
+    },
+    "aragon/aragon-apps": {
+      "url": "https://github.com/aragon/aragon-apps"
     },
     "aragon/osx": {
       "url": "https://github.com/aragon/osx"
@@ -377,6 +417,9 @@
     "ben-chain/contracts-v2": {
       "url": "https://github.com/ben-chain/contracts-v2",
       "fork_of": "ethereum-optimism/contracts"
+    },
+    "bgd-labs/solidity-utils": {
+      "url": "https://github.com/bgd-labs/solidity-utils"
     },
     "bluealloy/revm": {
       "url": "https://github.com/bluealloy/revm"
@@ -441,8 +484,14 @@
     "code-423n4/2024-07-optimism": {
       "url": "https://github.com/code-423n4/2024-07-optimism"
     },
+    "code-423n4/2025-07-lido-finance": {
+      "url": "https://github.com/code-423n4/2025-07-lido-finance"
+    },
     "code-423n4/2025-09-succinct": {
       "url": "https://github.com/code-423n4/2025-09-succinct"
+    },
+    "color-typea/sp1-lido-accounting-zk": {
+      "url": "https://github.com/color-typea/sp1-lido-accounting-zk"
     },
     "compound-finance/compound-governance": {
       "url": "https://github.com/compound-finance/compound-governance"
@@ -458,6 +507,12 @@
     },
     "compound-finance/quark": {
       "url": "https://github.com/compound-finance/quark"
+    },
+    "corestario/kyber": {
+      "url": "https://github.com/corestario/kyber"
+    },
+    "cowprotocol/contracts": {
+      "url": "https://github.com/cowprotocol/contracts"
     },
     "crate-crypto/go-kzg-4844": {
       "url": "https://github.com/crate-crypto/go-kzg-4844"
@@ -565,6 +620,9 @@
     "gnosisguild/zodiac-modifier-roles": {
       "url": "https://github.com/gnosisguild/zodiac-modifier-roles"
     },
+    "hamdiallam/Solidity-RLP": {
+      "url": "https://github.com/hamdiallam/Solidity-RLP"
+    },
     "hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac": {
       "url": "https://github.com/hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac",
       "fork_of": "safe-fndn/safe-modules"
@@ -572,9 +630,125 @@
     "iden3/circomlib": {
       "url": "https://github.com/iden3/circomlib"
     },
+    "lidofinance/1inch-rewards-manager": {
+      "url": "https://github.com/lidofinance/1inch-rewards-manager"
+    },
+    "lidofinance/aave-asteth-incentives-controller": {
+      "url": "https://github.com/lidofinance/aave-asteth-incentives-controller"
+    },
+    "lidofinance/aave-delivery-infrastructure": {
+      "url": "https://github.com/lidofinance/aave-delivery-infrastructure",
+      "fork_of": "aave-dao/aave-delivery-infrastructure"
+    },
+    "lidofinance/aave-protocol-v2": {
+      "url": "https://github.com/lidofinance/aave-protocol-v2",
+      "fork_of": "aave/protocol-v2"
+    },
+    "lidofinance/anchor-collateral-steth": {
+      "url": "https://github.com/lidofinance/anchor-collateral-steth"
+    },
+    "lidofinance/aragon-apps": {
+      "url": "https://github.com/lidofinance/aragon-apps",
+      "fork_of": "aragon/aragon-apps"
+    },
+    "lidofinance/atoken-wsteth-swap": {
+      "url": "https://github.com/lidofinance/atoken-wsteth-swap"
+    },
+    "lidofinance/circuit-breaker": {
+      "url": "https://github.com/lidofinance/circuit-breaker"
+    },
+    "lidofinance/core": {
+      "url": "https://github.com/lidofinance/core"
+    },
+    "lidofinance/curve-merkle-oracle": {
+      "url": "https://github.com/lidofinance/curve-merkle-oracle"
+    },
+    "lidofinance/data-bus": {
+      "url": "https://github.com/lidofinance/data-bus"
+    },
+    "lidofinance/dc4bc": {
+      "url": "https://github.com/lidofinance/dc4bc"
+    },
+    "lidofinance/defi-interface": {
+      "url": "https://github.com/lidofinance/defi-interface"
+    },
+    "lidofinance/dual-governance": {
+      "url": "https://github.com/lidofinance/dual-governance"
+    },
+    "lidofinance/easy-track": {
+      "url": "https://github.com/lidofinance/easy-track"
+    },
+    "lidofinance/execution-delegation-framework": {
+      "url": "https://github.com/lidofinance/execution-delegation-framework"
+    },
+    "lidofinance/gate-seals": {
+      "url": "https://github.com/lidofinance/gate-seals"
+    },
     "lidofinance/governance-crosschain-bridges": {
       "url": "https://github.com/lidofinance/governance-crosschain-bridges",
       "fork_of": "aave/governance-crosschain-bridges"
+    },
+    "lidofinance/insurance-fund": {
+      "url": "https://github.com/lidofinance/insurance-fund"
+    },
+    "lidofinance/jumpgates": {
+      "url": "https://github.com/lidofinance/jumpgates"
+    },
+    "lidofinance/l2-direct-staking": {
+      "url": "https://github.com/lidofinance/l2-direct-staking"
+    },
+    "lidofinance/ldo-revesting": {
+      "url": "https://github.com/lidofinance/ldo-revesting"
+    },
+    "lidofinance/lend": {
+      "url": "https://github.com/lidofinance/lend"
+    },
+    "lidofinance/lend-irm": {
+      "url": "https://github.com/lidofinance/lend-irm"
+    },
+    "lidofinance/lend-markets": {
+      "url": "https://github.com/lidofinance/lend-markets"
+    },
+    "lidofinance/lido-l2": {
+      "url": "https://github.com/lidofinance/lido-l2"
+    },
+    "lidofinance/lido-l2-with-steth": {
+      "url": "https://github.com/lidofinance/lido-l2-with-steth",
+      "fork_of": "lidofinance/lido-l2"
+    },
+    "lidofinance/lido-oracle": {
+      "url": "https://github.com/lidofinance/lido-oracle"
+    },
+    "lidofinance/lido-vesting-escrow": {
+      "url": "https://github.com/lidofinance/lido-vesting-escrow"
+    },
+    "lidofinance/mev-boost-relay-allowed-list": {
+      "url": "https://github.com/lidofinance/mev-boost-relay-allowed-list"
+    },
+    "lidofinance/polygon-contracts": {
+      "url": "https://github.com/lidofinance/polygon-contracts"
+    },
+    "lidofinance/si-lidity": {
+      "url": "https://github.com/lidofinance/si-lidity"
+    },
+    "lidofinance/sp1-lido-accounting-zk": {
+      "url": "https://github.com/lidofinance/sp1-lido-accounting-zk",
+      "fork_of": "color-typea/sp1-lido-accounting-zk"
+    },
+    "lidofinance/staking-modules": {
+      "url": "https://github.com/lidofinance/staking-modules"
+    },
+    "lidofinance/steth-price-feed": {
+      "url": "https://github.com/lidofinance/steth-price-feed"
+    },
+    "lidofinance/stonks": {
+      "url": "https://github.com/lidofinance/stonks"
+    },
+    "lidofinance/vaults-wrapper": {
+      "url": "https://github.com/lidofinance/vaults-wrapper"
+    },
+    "lidofinance/withdrawals-manager-stub": {
+      "url": "https://github.com/lidofinance/withdrawals-manager-stub"
     },
     "luisgj/celo-monorepo": {
       "url": "https://github.com/luisgj/celo-monorepo",
@@ -608,6 +782,10 @@
     },
     "mantlenetworkio/datalayr-mantle": {
       "url": "https://github.com/mantlenetworkio/datalayr-mantle"
+    },
+    "mantlenetworkio/lido-l2": {
+      "url": "https://github.com/mantlenetworkio/lido-l2",
+      "fork_of": "lidofinance/lido-l2"
     },
     "mantlenetworkio/mantle": {
       "url": "https://github.com/mantlenetworkio/mantle"
@@ -671,6 +849,18 @@
     },
     "matter-labs/zksync-sso-contracts": {
       "url": "https://github.com/matter-labs/zksync-sso-contracts"
+    },
+    "mellow-finance/flexible-vaults": {
+      "url": "https://github.com/mellow-finance/flexible-vaults"
+    },
+    "mixbytes/lido-dot-ksm": {
+      "url": "https://github.com/mixbytes/lido-dot-ksm"
+    },
+    "morpho-org/bundler3": {
+      "url": "https://github.com/morpho-org/bundler3"
+    },
+    "morpho-org/morpho-blue": {
+      "url": "https://github.com/morpho-org/morpho-blue"
     },
     "nomad-xyz/ExcessivelySafeCall": {
       "url": "https://github.com/nomad-xyz/ExcessivelySafeCall"
@@ -866,6 +1056,10 @@
     },
     "transmissions11/solmate": {
       "url": "https://github.com/transmissions11/solmate"
+    },
+    "txfusion/lido-l2": {
+      "url": "https://github.com/txfusion/lido-l2",
+      "fork_of": "lidofinance/lido-l2"
     },
     "voteagora/ERC20VotesPartialDelegationUpgradeable": {
       "url": "https://github.com/voteagora/ERC20VotesPartialDelegationUpgradeable"

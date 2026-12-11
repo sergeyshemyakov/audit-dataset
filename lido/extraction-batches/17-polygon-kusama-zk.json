@@ -1,0 +1,2157 @@
+{
+  "schema_version": "1.8.0",
+  "project": "lido",
+  "reports": [
+    {
+      "id": "oxorio-lido-polygon-2022-03",
+      "report_file": "oxorio-lido-polygon-2022-03.md",
+      "title": "Lido for Polygon Smart Contracts Security Audit Report",
+      "description": "Oxorio audit of the Lido on Polygon v1 Solidity contracts (stMATIC, NodeOperatorRegistry, PoLidoNFT, validator proxies, state tunnels) across six revisions plus six follow-up fix commits. All Critical and Major findings are reported fixed by the final commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Oxorio",
+      "report_date": "2022-03-10",
+      "repositories": [
+        {
+          "id": "Shard-Labs/PoLido",
+          "url": "https://github.com/Shard-Labs/PoLido"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Shard-Labs/PoLido",
+          "paths": {
+            "contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "05bff82670a76eb2ccf1c66d5cb242bbb375d40d",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/05bff82670a76eb2ccf1c66d5cb242bbb375d40d/contracts"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "5.1.1",
+                    "5.1.2",
+                    "5.1.3",
+                    "5.1.4"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "431300f0ebcad04376c2a90609519eb2ba410b70",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/431300f0ebcad04376c2a90609519eb2ba410b70/contracts"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "6.1.1",
+                    "6.2.1",
+                    "6.2.2",
+                    "6.2.3",
+                    "6.2.4",
+                    "6.2.5",
+                    "6.2.6",
+                    "6.2.7",
+                    "6.2.8",
+                    "6.2.9"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0f50eebbc3d36a77d0b166963427c576fd5a3765",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/0f50eebbc3d36a77d0b166963427c576fd5a3765/contracts"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bda8645bff4916a12d21fff38df8379e036724fd",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/bda8645bff4916a12d21fff38df8379e036724fd/contracts"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "8.1.1",
+                    "8.1.2",
+                    "8.1.3",
+                    "8.1.4",
+                    "8.2.1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "511da0d53549e29145689f09a6666d3bd3c6c224",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/511da0d53549e29145689f09a6666d3bd3c6c224/contracts"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "9.1.1",
+                    "9.1.2",
+                    "9.1.3",
+                    "9.2.1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6e2ac6a5b93cecfcbd77f2a0c4e5021e30533741",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/6e2ac6a5b93cecfcbd77f2a0c4e5021e30533741/contracts"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "10.2.1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0b1ce58cce24cbc6d5b5ad48cde2c765ba2e544a",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/0b1ce58cce24cbc6d5b5ad48cde2c765ba2e544a/contracts"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f4e7f53ac6b3a38197f6153b3b3e1b23f4f074cd",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/f4e7f53ac6b3a38197f6153b3b3e1b23f4f074cd/contracts"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ea33825882c188943d3f85b552e33322842406e2",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/ea33825882c188943d3f85b552e33322842406e2/contracts"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c383ab54802816d7a0ba516728d269c9028a35e4",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/c383ab54802816d7a0ba516728d269c9028a35e4/contracts"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f4d94b116ba4a160c1c007a8e3870c3ad8aba1e",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/2f4d94b116ba4a160c1c007a8e3870c3ad8aba1e/contracts"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "5be86d9700201397b2fcff13daaaf9549cfe0272",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/tree/5be86d9700201397b2fcff13daaaf9549cfe0272/contracts"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "oxorio-lido-polygon-pr67-2022-04",
+      "report_file": "oxorio-lido-polygon-pr67-2022-04.md",
+      "title": "Lido On Polygon Smart Contracts Security Audit Report for PR#67",
+      "description": "Oxorio review of the fixes introduced in PoLido PR#67 (stMATIC NFT amount in total pooled MATIC, pending buffered tokens calculation, getMaticFromTokenId). One Major out-of-gas issue in StMATIC was found and reported fixed in PR#69.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Oxorio",
+      "report_date": "2022-04-25",
+      "repositories": [
+        {
+          "id": "Shard-Labs/PoLido",
+          "url": "https://github.com/Shard-Labs/PoLido"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Shard-Labs/PoLido",
+          "paths": {
+            "contracts/StMATIC.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b992dc60ccb638227022e912fab3face9097fc41",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/blob/b992dc60ccb638227022e912fab3face9097fc41/contracts/StMATIC.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "4.2.1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1d8e4696d9a225f9079bcaff1cb8a60c8eff8131",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/blob/1d8e4696d9a225f9079bcaff1cb8a60c8eff8131/contracts/StMATIC.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/ValidatorProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b992dc60ccb638227022e912fab3face9097fc41",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/blob/b992dc60ccb638227022e912fab3face9097fc41/contracts/ValidatorProxy.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "oxorio-lido-polygon-pr69-2022-04",
+      "report_file": "oxorio-lido-polygon-pr69-2022-04.md",
+      "title": "Lido On Polygon Smart Contracts Security Audit Report for PR#69",
+      "description": "Oxorio review of the changes made in PoLido PR#69 to PoLidoNFT.sol and StMATIC.sol (owner token bookkeeping on burn). Only informational findings were reported.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Oxorio",
+      "report_date": "2022-04-25",
+      "repositories": [
+        {
+          "id": "Shard-Labs/PoLido",
+          "url": "https://github.com/Shard-Labs/PoLido"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Shard-Labs/PoLido",
+          "paths": {
+            "contracts/PoLidoNFT.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1d8e4696d9a225f9079bcaff1cb8a60c8eff8131",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/blob/1d8e4696d9a225f9079bcaff1cb8a60c8eff8131/contracts/PoLidoNFT.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/StMATIC.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1d8e4696d9a225f9079bcaff1cb8a60c8eff8131",
+                    "timestamp": null,
+                    "url": "https://github.com/Shard-Labs/PoLido/blob/1d8e4696d9a225f9079bcaff1cb8a60c8eff8131/contracts/StMATIC.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "oxorio-lido-polygon-v2-2022-08",
+      "report_file": "oxorio-lido-polygon-v2-2022-08.md",
+      "title": "Lido On Polygon Smart Contracts Security Audit Report",
+      "description": "Oxorio audit of the Lido on Polygon V2 contracts (StMATIC, NodeOperatorRegistry, PoLidoNFT and the state-transfer tunnel and rate provider contracts) ahead of the V1 to V2 upgrade. No Critical or Major issues were found; warnings and informational findings were fixed or acknowledged in follow-up commits.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Oxorio",
+      "report_date": "2022-08-03",
+      "repositories": [
+        {
+          "id": "lidofinance/polygon-contracts",
+          "url": "https://github.com/lidofinance/polygon-contracts"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/polygon-contracts",
+          "paths": {
+            "contracts/StMATIC.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6b18e23ae258ff0aa84aecb82d8498f3c52f29e4",
+                    "timestamp": "2022-03-24T17:31:11Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/6b18e23ae258ff0aa84aecb82d8498f3c52f29e4/contracts/StMATIC.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7b65c37418cc69fd87992cfcd6c1069c4a8ca795",
+                    "timestamp": "2022-05-12T12:18:16Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/7b65c37418cc69fd87992cfcd6c1069c4a8ca795/contracts/StMATIC.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "11fb38e1ea85df1d7f36e0936d2f1808b7a3c523",
+                    "timestamp": "2022-06-14T12:04:57Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/11fb38e1ea85df1d7f36e0936d2f1808b7a3c523/contracts/StMATIC.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "aff866a2c72d4c7daa8cf3eaa48d30a86867f202",
+                    "timestamp": "2022-07-10T08:33:29Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/aff866a2c72d4c7daa8cf3eaa48d30a86867f202/contracts/StMATIC.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/NodeOperatorRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6b18e23ae258ff0aa84aecb82d8498f3c52f29e4",
+                    "timestamp": "2022-03-24T17:31:11Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/6b18e23ae258ff0aa84aecb82d8498f3c52f29e4/contracts/NodeOperatorRegistry.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "11fb38e1ea85df1d7f36e0936d2f1808b7a3c523",
+                    "timestamp": "2022-06-14T12:04:57Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/11fb38e1ea85df1d7f36e0936d2f1808b7a3c523/contracts/NodeOperatorRegistry.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "aff866a2c72d4c7daa8cf3eaa48d30a86867f202",
+                    "timestamp": "2022-07-10T08:33:29Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/aff866a2c72d4c7daa8cf3eaa48d30a86867f202/contracts/NodeOperatorRegistry.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/PoLidoNFT.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6b18e23ae258ff0aa84aecb82d8498f3c52f29e4",
+                    "timestamp": "2022-03-24T17:31:11Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/6b18e23ae258ff0aa84aecb82d8498f3c52f29e4/contracts/PoLidoNFT.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7b65c37418cc69fd87992cfcd6c1069c4a8ca795",
+                    "timestamp": "2022-05-12T12:18:16Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/7b65c37418cc69fd87992cfcd6c1069c4a8ca795/contracts/PoLidoNFT.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "11fb38e1ea85df1d7f36e0936d2f1808b7a3c523",
+                    "timestamp": "2022-06-14T12:04:57Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/11fb38e1ea85df1d7f36e0936d2f1808b7a3c523/contracts/PoLidoNFT.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/state-transfer/FxStateChildTunnel.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6b18e23ae258ff0aa84aecb82d8498f3c52f29e4",
+                    "timestamp": "2022-03-24T17:31:11Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/6b18e23ae258ff0aa84aecb82d8498f3c52f29e4/contracts/state-transfer/FxStateChildTunnel.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/state-transfer/FxStateRootTunnel.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6b18e23ae258ff0aa84aecb82d8498f3c52f29e4",
+                    "timestamp": "2022-03-24T17:31:11Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/6b18e23ae258ff0aa84aecb82d8498f3c52f29e4/contracts/state-transfer/FxStateRootTunnel.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/state-transfer/RateProvider.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6b18e23ae258ff0aa84aecb82d8498f3c52f29e4",
+                    "timestamp": "2022-03-24T17:31:11Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/6b18e23ae258ff0aa84aecb82d8498f3c52f29e4/contracts/state-transfer/RateProvider.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "oxorio-lido-polygon-requestwithdraw-fix-2023-03",
+      "report_file": "oxorio-lido-polygon-requestwithdraw-fix-2023-03.md",
+      "title": "Lido on Polygon Smart Contracts Audit Report (requestWithdraw fix)",
+      "description": "Oxorio review of the changes to StMATIC.sol made in two pull requests fixing the requestWithdraw bug and adding a recovery function. One Critical finding was raised and closed as no issue after the recovery plan was clarified.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Oxorio",
+      "report_date": "2023-03-24",
+      "repositories": [
+        {
+          "id": "lidofinance/polygon-contracts",
+          "url": "https://github.com/lidofinance/polygon-contracts"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/polygon-contracts",
+          "paths": {
+            "contracts/StMATIC.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bebae1646de149b89d85888f6f15eb340fbf007a",
+                    "timestamp": "2023-03-09T08:59:51Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/bebae1646de149b89d85888f6f15eb340fbf007a/contracts/StMATIC.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da2e7ee19ab8552ed278f9e3a3a25be57b8068cc",
+                    "timestamp": "2023-03-10T07:21:25Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/da2e7ee19ab8552ed278f9e3a3a25be57b8068cc/contracts/StMATIC.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "statemind-lido-polygon-v2-2023-05",
+      "report_file": "statemind-lido-polygon-v2-2023-05.md",
+      "title": "Lido on Polygon v2",
+      "description": "Statemind audit of the Lido on Polygon v2 contracts: StMATIC, NodeOperatorRegistry, PoLidoNFT, the state-transfer tunnels and rate provider, and the Fx tunnel base contracts and proof libraries. One High finding in NodeOperatorRegistry was fixed before the final commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Statemind",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "lidofinance/polygon-contracts",
+          "url": "https://github.com/lidofinance/polygon-contracts"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/polygon-contracts",
+          "paths": {
+            "contracts/StMATIC.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da2e7ee19ab8552ed278f9e3a3a25be57b8068cc",
+                    "timestamp": "2023-03-10T07:21:25Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/da2e7ee19ab8552ed278f9e3a3a25be57b8068cc/contracts/StMATIC.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7a42b9b160ebb422621fb3d932a81122ccb9110b",
+                    "timestamp": "2023-04-06T15:43:45Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/7a42b9b160ebb422621fb3d932a81122ccb9110b/contracts/StMATIC.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/StMATIC.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/NodeOperatorRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da2e7ee19ab8552ed278f9e3a3a25be57b8068cc",
+                    "timestamp": "2023-03-10T07:21:25Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/da2e7ee19ab8552ed278f9e3a3a25be57b8068cc/contracts/NodeOperatorRegistry.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "HIGH-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7a42b9b160ebb422621fb3d932a81122ccb9110b",
+                    "timestamp": "2023-04-06T15:43:45Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/7a42b9b160ebb422621fb3d932a81122ccb9110b/contracts/NodeOperatorRegistry.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/NodeOperatorRegistry.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/PoLidoNFT.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da2e7ee19ab8552ed278f9e3a3a25be57b8068cc",
+                    "timestamp": "2023-03-10T07:21:25Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/da2e7ee19ab8552ed278f9e3a3a25be57b8068cc/contracts/PoLidoNFT.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7a42b9b160ebb422621fb3d932a81122ccb9110b",
+                    "timestamp": "2023-04-06T15:43:45Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/7a42b9b160ebb422621fb3d932a81122ccb9110b/contracts/PoLidoNFT.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/PoLidoNFT.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/state-transfer/RateProvider.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da2e7ee19ab8552ed278f9e3a3a25be57b8068cc",
+                    "timestamp": "2023-03-10T07:21:25Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/da2e7ee19ab8552ed278f9e3a3a25be57b8068cc/contracts/state-transfer/RateProvider.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7a42b9b160ebb422621fb3d932a81122ccb9110b",
+                    "timestamp": "2023-04-06T15:43:45Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/7a42b9b160ebb422621fb3d932a81122ccb9110b/contracts/state-transfer/RateProvider.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/state-transfer/RateProvider.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/state-transfer/FxStateRootTunnel.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da2e7ee19ab8552ed278f9e3a3a25be57b8068cc",
+                    "timestamp": "2023-03-10T07:21:25Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/da2e7ee19ab8552ed278f9e3a3a25be57b8068cc/contracts/state-transfer/FxStateRootTunnel.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/state-transfer/FxStateRootTunnel.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/state-transfer/FxStateChildTunnel.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da2e7ee19ab8552ed278f9e3a3a25be57b8068cc",
+                    "timestamp": "2023-03-10T07:21:25Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/da2e7ee19ab8552ed278f9e3a3a25be57b8068cc/contracts/state-transfer/FxStateChildTunnel.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/state-transfer/FxStateChildTunnel.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/tunnel/FxBaseRootTunnel.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/tunnel/FxBaseRootTunnel.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/tunnel/FxBaseChildTunnel.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/tunnel/FxBaseChildTunnel.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/ExitPayloadReader.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/lib/ExitPayloadReader.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/Merkle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/lib/Merkle.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/MerklePatriciaProof.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/lib/MerklePatriciaProof.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/RLPReader.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb197c6c189a07c1f30b72206ccb41ae02b639fc",
+                    "timestamp": "2023-04-27T14:09:18Z",
+                    "url": "https://github.com/lidofinance/polygon-contracts/blob/eb197c6c189a07c1f30b72206ccb41ae02b639fc/contracts/lib/RLPReader.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-kusama-2022-02",
+      "report_file": "mixbytes-lido-kusama-2022-02.md",
+      "title": "Lido KSM Smart Contract Audit",
+      "description": "MixBytes audit of the Lido KSM liquid staking contracts for Kusama on Moonriver (Lido, Ledger, Controller, Oracle, OracleMaster, stKSM, wstKSM, Withdrawal and supporting interfaces and utilities). Two Critical and eight Major findings in Lido, Controller and Ledger are reported fixed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2022-02-08",
+      "repositories": [
+        {
+          "id": "mixbytes/lido-dot-ksm",
+          "url": "https://github.com/mixbytes/lido-dot-ksm"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mixbytes/lido-dot-ksm",
+          "paths": {
+            "contracts/AuthManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/contracts/AuthManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/contracts/AuthManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/Controller.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/contracts/Controller.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "MJR-1",
+                    "MJR-2"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/contracts/Controller.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/contracts/Controller.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Ledger.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/contracts/Ledger.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "MJR-8"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "130bdc416933cb57ff5bf279e74d3f48decf224e",
+                    "timestamp": "2021-11-24T16:33:49Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/130bdc416933cb57ff5bf279e74d3f48decf224e/contracts/Ledger.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/contracts/Ledger.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/contracts/Ledger.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Lido.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/contracts/Lido.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "CRT-1",
+                    "CRT-2",
+                    "MJR-3",
+                    "MJR-4",
+                    "MJR-5",
+                    "MJR-6",
+                    "MJR-7"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "130bdc416933cb57ff5bf279e74d3f48decf224e",
+                    "timestamp": "2021-11-24T16:33:49Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/130bdc416933cb57ff5bf279e74d3f48decf224e/contracts/Lido.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/contracts/Lido.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da1accb85e028b0d5e1e5ed1c10622e852d9b43b",
+                    "timestamp": "2022-01-23T17:08:17Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/da1accb85e028b0d5e1e5ed1c10622e852d9b43b/contracts/Lido.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/contracts/Lido.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/OracleMaster.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/contracts/OracleMaster.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "130bdc416933cb57ff5bf279e74d3f48decf224e",
+                    "timestamp": "2021-11-24T16:33:49Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/130bdc416933cb57ff5bf279e74d3f48decf224e/contracts/OracleMaster.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/contracts/OracleMaster.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/contracts/OracleMaster.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Oracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/contracts/Oracle.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/contracts/Oracle.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/contracts/Oracle.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/stKSM.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/contracts/stKSM.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/contracts/stKSM.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/contracts/stKSM.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/utils/LedgerUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/contracts/utils/LedgerUtils.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/contracts/utils/LedgerUtils.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/utils/ReportUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/contracts/utils/ReportUtils.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/contracts/utils/ReportUtils.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "interfaces/IAuthManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/interfaces/IAuthManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "interfaces/IController.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/interfaces/IController.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/interfaces/IController.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/interfaces/IController.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "interfaces/ILedger.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/interfaces/ILedger.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/interfaces/ILedger.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/interfaces/ILedger.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "interfaces/ILido.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/interfaces/ILido.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "130bdc416933cb57ff5bf279e74d3f48decf224e",
+                    "timestamp": "2021-11-24T16:33:49Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/130bdc416933cb57ff5bf279e74d3f48decf224e/interfaces/ILido.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/interfaces/ILido.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/interfaces/ILido.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "interfaces/IOracleMaster.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/interfaces/IOracleMaster.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/interfaces/IOracleMaster.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/interfaces/IOracleMaster.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "interfaces/IOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/interfaces/IOracle.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/interfaces/IOracle.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "interfaces/IRelayEncoder.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/interfaces/IRelayEncoder.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/interfaces/IRelayEncoder.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "interfaces/IXcmTransactor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/interfaces/IXcmTransactor.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/interfaces/IXcmTransactor.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "interfaces/IxTokens.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/interfaces/IxTokens.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/interfaces/IxTokens.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/interfaces/IxTokens.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "interfaces/Types.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "76a10efa5f223c4c613f26794802b8fb9bb188e1",
+                    "timestamp": "2021-11-17T14:01:53Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/76a10efa5f223c4c613f26794802b8fb9bb188e1/interfaces/Types.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b1f028f7e73075845c07f69c70c1cd0926055b",
+                    "timestamp": "2022-01-19T14:46:29Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/30b1f028f7e73075845c07f69c70c1cd0926055b/interfaces/Types.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/interfaces/Types.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/LedgerFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da1accb85e028b0d5e1e5ed1c10622e852d9b43b",
+                    "timestamp": "2022-01-23T17:08:17Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/da1accb85e028b0d5e1e5ed1c10622e852d9b43b/contracts/LedgerFactory.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/contracts/LedgerFactory.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Withdrawal.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da1accb85e028b0d5e1e5ed1c10622e852d9b43b",
+                    "timestamp": "2022-01-23T17:08:17Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/da1accb85e028b0d5e1e5ed1c10622e852d9b43b/contracts/Withdrawal.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/contracts/Withdrawal.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/wstKSM.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da1accb85e028b0d5e1e5ed1c10622e852d9b43b",
+                    "timestamp": "2022-01-23T17:08:17Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/da1accb85e028b0d5e1e5ed1c10622e852d9b43b/contracts/wstKSM.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/proxy/LedgerBeacon.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da1accb85e028b0d5e1e5ed1c10622e852d9b43b",
+                    "timestamp": "2022-01-23T17:08:17Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/da1accb85e028b0d5e1e5ed1c10622e852d9b43b/contracts/proxy/LedgerBeacon.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/proxy/LedgerProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da1accb85e028b0d5e1e5ed1c10622e852d9b43b",
+                    "timestamp": "2022-01-23T17:08:17Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/da1accb85e028b0d5e1e5ed1c10622e852d9b43b/contracts/proxy/LedgerProxy.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/utils/WithdrawalQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da1accb85e028b0d5e1e5ed1c10622e852d9b43b",
+                    "timestamp": "2022-01-23T17:08:17Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/da1accb85e028b0d5e1e5ed1c10622e852d9b43b/contracts/utils/WithdrawalQueue.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/contracts/utils/WithdrawalQueue.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "interfaces/IWithdrawal.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da1accb85e028b0d5e1e5ed1c10622e852d9b43b",
+                    "timestamp": "2022-01-23T17:08:17Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/da1accb85e028b0d5e1e5ed1c10622e852d9b43b/interfaces/IWithdrawal.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "interfaces/ILedgerFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da1accb85e028b0d5e1e5ed1c10622e852d9b43b",
+                    "timestamp": "2022-01-23T17:08:17Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/da1accb85e028b0d5e1e5ed1c10622e852d9b43b/interfaces/ILedgerFactory.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8",
+                    "timestamp": "2022-02-09T14:10:38Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/2f2725faa0bc371e4d1ddfceacd8c45d8f0905f8/interfaces/ILedgerFactory.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "interfaces/IvKSM.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da1accb85e028b0d5e1e5ed1c10622e852d9b43b",
+                    "timestamp": "2022-01-23T17:08:17Z",
+                    "url": "https://github.com/mixbytes/lido-dot-ksm/blob/da1accb85e028b0d5e1e5ed1c10622e852d9b43b/interfaces/IvKSM.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nethermind-lido-accounting-zk-oracle-nm-0530-2025-07",
+      "report_file": "nethermind-lido-accounting-zk-oracle-nm-0530-2025-07.md",
+      "title": "Security Review Report NM-0530 - Lido Accounting Zk Oracle built on Succint SP1",
+      "description": "Nethermind Security review of the Lido Accounting SP1 zk oracle: the Sp1LidoAccountingReportContract Solidity contracts, the SP1 zkVM program and shared circuit logic in Rust, and the deployment scripts. One High under-constraint finding in the circuit logic was fixed before the final commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Nethermind Security",
+      "report_date": "2025-07-17",
+      "repositories": [
+        {
+          "id": "lidofinance/sp1-lido-accounting-zk",
+          "url": "https://github.com/lidofinance/sp1-lido-accounting-zk"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/sp1-lido-accounting-zk",
+          "paths": {
+            "contracts/src/ISecondOpinionOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/contracts/src/ISecondOpinionOracle.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/src/PausableUntil.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/contracts/src/PausableUntil.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/src/Sp1LidoAccountingReportContract.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/contracts/src/Sp1LidoAccountingReportContract.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/contracts/src/Sp1LidoAccountingReportContract.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/program/src/bin/main.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/program/src/bin/main.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/program/src/bin/main.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/circuit_logic/input_verification.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/circuit_logic/input_verification.rs"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "6.1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/shared/src/lib/circuit_logic/input_verification.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/circuit_logic/io.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/circuit_logic/io.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/circuit_logic/report.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/circuit_logic/report.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/shared/src/lib/circuit_logic/report.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/circuit_logic.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/circuit_logic.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/io/eth_io.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/io/eth_io.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/shared/src/lib/io/eth_io.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/io/program_io.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/io/program_io.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/shared/src/lib/io/program_io.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/io/serde_utils.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/io/serde_utils.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/eth_consensus_layer.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/eth_consensus_layer.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/shared/src/lib/eth_consensus_layer.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/eth_execution_layer.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/eth_execution_layer.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/eth_spec.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/eth_spec.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/shared/src/lib/eth_spec.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/io.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/io.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/lib.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/lib.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/lido.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/lido.rs"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "6.1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/shared/src/lib/lido.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/merkle_proof.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/merkle_proof.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/shared/src/lib/merkle_proof.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/shared/src/lib/util.rs": {
+              "path_kind": "file",
+              "kind": "zk",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/shared/src/lib/util.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/shared/src/lib/util.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "justfile": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/justfile"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/justfile"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/script/Deploy.s.sol": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/contracts/script/Deploy.s.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/contracts/script/Deploy.s.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/dev_script/src/bin/deploy.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/dev_script/src/bin/deploy.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/dev_script/src/bin/deploy.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/dev_script/src/lib/scripts/deploy.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/dev_script/src/lib/scripts/deploy.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/dev_script/src/lib/scripts/deploy.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "crates/script/src/lib/deploy.rs": {
+              "path_kind": "file",
+              "kind": "other",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "303a0ef0484def3ab7c134f9a47e1ea353307008",
+                    "timestamp": "2025-06-16T10:32:15Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/303a0ef0484def3ab7c134f9a47e1ea353307008/crates/script/src/lib/deploy.rs"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06bb68acdc86b3722ccb4be726f271a7f26a3b59",
+                    "timestamp": "2025-07-17T16:54:11Z",
+                    "url": "https://github.com/lidofinance/sp1-lido-accounting-zk/blob/06bb68acdc86b3722ccb4be726f271a7f26a3b59/crates/script/src/lib/deploy.rs"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

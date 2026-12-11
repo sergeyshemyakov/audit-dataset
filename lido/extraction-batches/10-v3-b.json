@@ -1,0 +1,1316 @@
+{
+  "schema_version": "1.8.0",
+  "project": "lido",
+  "reports": [
+    {
+      "id": "sigma-prime-lido-bls-library-2026-01",
+      "report_file": "sigma-prime-lido-bls-library-2026-01.md",
+      "title": "Lido BLS Library Security Assessment Report",
+      "description": "Time-boxed security review of the BLS12-381 Solidity library (contracts/common/lib/BLS.sol and the functions it imports) in lidofinance/core, used for deposit message signature verification. One low and five informational issues were reported, all resolved and retested at a later commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded",
+      "auditor": "Sigma Prime",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "lidofinance/core",
+          "url": "https://github.com/lidofinance/core"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/core",
+          "paths": {
+            "contracts/common/lib/BLS.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a70087d99ead7acc43bce1aaf9fb7ef108d01e3c",
+                    "timestamp": "2025-12-29T13:26:54Z",
+                    "url": "https://github.com/lidofinance/core/commit/a70087d99ead7acc43bce1aaf9fb7ef108d01e3c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "33f2f59156697aae93cdea2d0984de7be347e3af",
+                    "timestamp": "2026-01-09T12:14:40Z",
+                    "url": "https://github.com/lidofinance/core/commit/33f2f59156697aae93cdea2d0984de7be347e3af"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ackee-lido-vault-wrapper-2026-02",
+      "report_file": "ackee-lido-vault-wrapper-2026-02.md",
+      "title": "Lido Vault Wrapper Audit Report",
+      "description": "Security review of the Lido Vault Wrapper (stVaults DeFi wrapper) contracts in lidofinance/vaults-wrapper: pools, withdrawal queue, distributor, factories, proxy and GGV strategy. Only Low, Warning and Info findings were reported; a fix review and a mainnet deployment verification followed on a later commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Ackee Blockchain Security",
+      "report_date": "2026-02-02",
+      "repositories": [
+        {
+          "id": "lidofinance/vaults-wrapper",
+          "url": "https://github.com/lidofinance/vaults-wrapper"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/vaults-wrapper",
+          "paths": {
+            "src/factories": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/proxy": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/strategy": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/utils/FeaturePausable.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/AllowList.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/Distributor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/Factory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/StvPool.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/StvStETHPool.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/WithdrawalQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-defi-wrapper-2026-02",
+      "report_file": "mixbytes-lido-defi-wrapper-2026-02.md",
+      "title": "Lido DeFi Wrapper Security Audit Report",
+      "description": "Audit of the Lido DeFi Wrapper contracts for stVaults in lidofinance/vaults-wrapper: StvPool, StvStETHPool, WithdrawalQueue, Distributor, factories, proxy and the GGV strategy. No critical or high issues were found; fixes and later updates were re-checked up to the deployed commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2026-02-02",
+      "repositories": [
+        {
+          "id": "lidofinance/vaults-wrapper",
+          "url": "https://github.com/lidofinance/vaults-wrapper"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/vaults-wrapper",
+          "paths": {
+            "src/AllowList.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/Distributor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/Factory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/StvPool.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/StvStETHPool.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/WithdrawalQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/factories/DistributorFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/factories/GGVStrategyFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/factories/StvPoolFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/factories/StvStETHPoolFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/factories/TimelockFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/factories/WithdrawalQueueFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/proxy/OssifiableProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/strategy/GGVStrategy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/strategy/StrategyCallForwarder.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/strategy/StrategyCallForwarderRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/utils/FeaturePausable.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac004a859f1fb2c33b0e5767ffbffc78651130fe",
+                    "timestamp": "2025-11-14T20:46:48Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/ac004a859f1fb2c33b0e5767ffbffc78651130fe"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f519289df0fcb553a0e97c20148f35149d7f516",
+                    "timestamp": "2026-01-15T13:13:25Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/4f519289df0fcb553a0e97c20148f35149d7f516"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "16b3b106a01f65caf4c24f76baf3db4f730e0e89",
+                    "timestamp": "2026-01-23T09:37:41Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/16b3b106a01f65caf4c24f76baf3db4f730e0e89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3c903b7f1b75ac12a81557a52973d6b367c1c62c",
+                    "timestamp": "2026-01-26T10:12:45Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/3c903b7f1b75ac12a81557a52973d6b367c1c62c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f35fe13ddca2084d7b848172b2698feb4fa88025",
+                    "timestamp": "2026-01-29T11:50:05Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/f35fe13ddca2084d7b848172b2698feb4fa88025"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-defi-wrapper-mellow-strategy-2026-03",
+      "report_file": "mixbytes-lido-defi-wrapper-mellow-strategy-2026-03.md",
+      "title": "DeFi Wrapper Mellow Strategy Security Audit Report",
+      "description": "Audit of the MellowStrategy adapter and its factory in lidofinance/vaults-wrapper, which route DeFi Wrapper pool funds into a Mellow vault. No critical or high issues were found, and the medium and low fixes were re-audited at a later commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2026-03-19",
+      "repositories": [
+        {
+          "id": "lidofinance/vaults-wrapper",
+          "url": "https://github.com/lidofinance/vaults-wrapper"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/vaults-wrapper",
+          "paths": {
+            "src/factories/MellowStrategyFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f474d2c61f0b904bba7782d68d9df8e8cdd8ec4",
+                    "timestamp": "2026-02-17T13:50:23Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/2f474d2c61f0b904bba7782d68d9df8e8cdd8ec4"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "37b09995b8695becbaa6bcdbcfcdbc3838b8c926",
+                    "timestamp": "2026-03-05T19:45:00Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/37b09995b8695becbaa6bcdbcfcdbc3838b8c926"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/strategy/MellowStrategy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2f474d2c61f0b904bba7782d68d9df8e8cdd8ec4",
+                    "timestamp": "2026-02-17T13:50:23Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/2f474d2c61f0b904bba7782d68d9df8e8cdd8ec4"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "37b09995b8695becbaa6bcdbcfcdbc3838b8c926",
+                    "timestamp": "2026-03-05T19:45:00Z",
+                    "url": "https://github.com/lidofinance/vaults-wrapper/commit/37b09995b8695becbaa6bcdbcfcdbc3838b8c926"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-wsteth-staker-2025-09",
+      "report_file": "mixbytes-lido-wsteth-staker-2025-09.md",
+      "title": "Lido WstETH Staker Security Audit Report",
+      "description": "Audit of WstethStaker, a stateless immutable helper in lidofinance/si-lidity that stakes ETH into Lido with a referral and returns wstETH in one transaction. No findings were reported.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2025-09-10",
+      "repositories": [
+        {
+          "id": "lidofinance/si-lidity",
+          "url": "https://github.com/lidofinance/si-lidity"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/si-lidity",
+          "paths": {
+            "si-contracts/0.8.25/WstethStaker.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "97e0f166baf638e082a2dcf72fe2ec3ba73e5ddb",
+                    "timestamp": "2025-09-09T07:39:20Z",
+                    "url": "https://github.com/lidofinance/si-lidity/commit/97e0f166baf638e082a2dcf72fe2ec3ba73e5ddb"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

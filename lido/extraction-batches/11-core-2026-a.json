@@ -1,0 +1,2235 @@
+{
+  "schema_version": "1.8.0",
+  "project": "lido",
+  "reports": [
+    {
+      "id": "certora-lido-staking-router-v3-2026-06",
+      "report_file": "certora-lido-staking-router-v3-2026-06.md",
+      "title": "Lido Staking Router Security Assessment",
+      "description": "Manual security review of the Lido Staking Router upgrade in lidofinance/core: balance-based accounting, 0x02 withdrawal-credential modules, validator top-ups, consolidations, triggerable withdrawals and the related oracle sanity checks. Includes a fix review of the reported issues.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Certora",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "lidofinance/core",
+          "url": "https://github.com/lidofinance/core"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/core",
+          "paths": {
+            "contracts/0.8.9/sanity_checks/OracleReportSanityChecker.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "C-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0a46caa79c58bb63ba75a55b27ea2d8c1f69b367",
+                    "timestamp": "2026-05-08T13:00:32Z",
+                    "url": "https://github.com/lidofinance/core/commit/0a46caa79c58bb63ba75a55b27ea2d8c1f69b367"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c3af67d28911704d04c38d0245127d1cbe80a146",
+                    "timestamp": "2026-06-29T15:53:14Z",
+                    "url": "https://github.com/lidofinance/core/commit/c3af67d28911704d04c38d0245127d1cbe80a146"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.4.24/Lido.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c68d9aa37a8bad61659ba02eec8a7b7339470601",
+                    "timestamp": "2026-05-27T03:55:37Z",
+                    "url": "https://github.com/lidofinance/core/commit/c68d9aa37a8bad61659ba02eec8a7b7339470601"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c3af67d28911704d04c38d0245127d1cbe80a146",
+                    "timestamp": "2026-06-29T15:53:14Z",
+                    "url": "https://github.com/lidofinance/core/commit/c3af67d28911704d04c38d0245127d1cbe80a146"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/TriggerableWithdrawalsGateway.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/TopUpGateway.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "85be813abe8e55a2f151bf57830fec27d578acd3",
+                    "timestamp": "2026-04-15T16:43:23Z",
+                    "url": "https://github.com/lidofinance/core/commit/85be813abe8e55a2f151bf57830fec27d578acd3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/Accounting.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/DepositSecurityModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1a6d00ccbe7a694ca53478668b1409a8a12dbf6b",
+                    "timestamp": "2026-06-04T10:45:54Z",
+                    "url": "https://github.com/lidofinance/core/commit/1a6d00ccbe7a694ca53478668b1409a8a12dbf6b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/consolidation/ConsolidationGateway.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "statemind-lido-staking-router-v3-2026-07",
+      "report_file": "statemind-lido-staking-router-v3-2026-07.md",
+      "title": "Lido Staking Router V3",
+      "description": "Audit of the Staking Router V3 upgrade of Lido core: balance-based accounting in Lido, Accounting and StakingRouter, the TopUpGateway, consolidation contracts, oracle and validator-exit updates. Several re-audit commits were reviewed up to the final deployed commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Statemind",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "lidofinance/core",
+          "url": "https://github.com/lidofinance/core"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/core",
+          "paths": {
+            "contracts/0.4.24/Lido.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "557a7b6bd2c72a5269fd581f9d23b1e92d84a894",
+                    "timestamp": "2026-05-18T07:55:30Z",
+                    "url": "https://github.com/lidofinance/core/commit/557a7b6bd2c72a5269fd581f9d23b1e92d84a894"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "46102df8b4b2517cb0d9f668bb69227205428e61",
+                    "timestamp": "2026-05-19T12:59:18Z",
+                    "url": "https://github.com/lidofinance/core/commit/46102df8b4b2517cb0d9f668bb69227205428e61"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23a77a61d78eb5a9df4fda8406ca02200619bca4",
+                    "timestamp": "2026-05-21T14:45:45Z",
+                    "url": "https://github.com/lidofinance/core/commit/23a77a61d78eb5a9df4fda8406ca02200619bca4"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/Accounting.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e4dcd4d3374e48c98aee18983daa0462e84e8ee6",
+                    "timestamp": "2026-05-18T07:45:51Z",
+                    "url": "https://github.com/lidofinance/core/commit/e4dcd4d3374e48c98aee18983daa0462e84e8ee6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "64e650aec7c87b00a8eec344213c1dbab8732b4f",
+                    "timestamp": "2026-05-19T14:19:31Z",
+                    "url": "https://github.com/lidofinance/core/commit/64e650aec7c87b00a8eec344213c1dbab8732b4f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7f2cbd9ac1df0c0531ac5c14d359f48d97f7b3de",
+                    "timestamp": "2026-05-21T22:03:54Z",
+                    "url": "https://github.com/lidofinance/core/commit/7f2cbd9ac1df0c0531ac5c14d359f48d97f7b3de"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/DepositSecurityModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f315b456ff3438de429d15d72d4e3da20a66b63c",
+                    "timestamp": "2026-05-19T15:43:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/f315b456ff3438de429d15d72d4e3da20a66b63c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dbba1305cd435988dcc0927a0f59a407619559f3",
+                    "timestamp": "2026-05-20T01:55:00Z",
+                    "url": "https://github.com/lidofinance/core/commit/dbba1305cd435988dcc0927a0f59a407619559f3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7b199d1c57b0fc9c5d87d1ae3af82b6cc37daa54",
+                    "timestamp": "2026-06-11T10:49:19Z",
+                    "url": "https://github.com/lidofinance/core/commit/7b199d1c57b0fc9c5d87d1ae3af82b6cc37daa54"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/LidoLocator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/WithdrawalVault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/WithdrawalVaultEIP7685.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/oracle/AccountingOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "64e650aec7c87b00a8eec344213c1dbab8732b4f",
+                    "timestamp": "2026-05-19T14:19:31Z",
+                    "url": "https://github.com/lidofinance/core/commit/64e650aec7c87b00a8eec344213c1dbab8732b4f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/oracle/ValidatorsExitBus.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "61888797c588a2311cde87e6f1492bb8870fecdd",
+                    "timestamp": "2026-05-18T07:59:13Z",
+                    "url": "https://github.com/lidofinance/core/commit/61888797c588a2311cde87e6f1492bb8870fecdd"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/oracle/ValidatorsExitBusOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1a25ee4b0af2513e133aaf3b851c473ddbb867df",
+                    "timestamp": "2026-05-18T07:57:53Z",
+                    "url": "https://github.com/lidofinance/core/commit/1a25ee4b0af2513e133aaf3b851c473ddbb867df"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/sanity_checks/OracleReportSanityChecker.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b368435d714fdc347871a5fe2beb1fcfb5db627f",
+                    "timestamp": "2026-05-21T14:45:45Z",
+                    "url": "https://github.com/lidofinance/core/commit/b368435d714fdc347871a5fe2beb1fcfb5db627f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/CLValidatorVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/TopUpGateway.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "85be813abe8e55a2f151bf57830fec27d578acd3",
+                    "timestamp": "2026-04-15T16:43:23Z",
+                    "url": "https://github.com/lidofinance/core/commit/85be813abe8e55a2f151bf57830fec27d578acd3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b530934a7444a2430db07316210c9f15c4c79208",
+                    "timestamp": "2026-05-20T01:24:09Z",
+                    "url": "https://github.com/lidofinance/core/commit/b530934a7444a2430db07316210c9f15c4c79208"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2ace438304c47a10e058f7a93c5eb0773d346f3c",
+                    "timestamp": "2026-05-20T08:34:27Z",
+                    "url": "https://github.com/lidofinance/core/commit/2ace438304c47a10e058f7a93c5eb0773d346f3c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/consolidation/ConsolidationBus.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "91dd2da38648f02b9366856bd4a8cd4cd9845ac0",
+                    "timestamp": "2026-05-18T08:01:38Z",
+                    "url": "https://github.com/lidofinance/core/commit/91dd2da38648f02b9366856bd4a8cd4cd9845ac0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eb00083bb5d315b946395453184fb68d3b33788f",
+                    "timestamp": "2026-05-19T13:53:24Z",
+                    "url": "https://github.com/lidofinance/core/commit/eb00083bb5d315b946395453184fb68d3b33788f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/consolidation/ConsolidationGateway.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "92adbf304ba242b477e8859b7ebf580f0387fa19",
+                    "timestamp": "2026-05-18T07:46:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/92adbf304ba242b477e8859b7ebf580f0387fa19"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/consolidation/ConsolidationMigrator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e4a0b44f8563a2de5f54eaf22775a515af9049d3",
+                    "timestamp": "2026-05-18T08:00:39Z",
+                    "url": "https://github.com/lidofinance/core/commit/e4a0b44f8563a2de5f54eaf22775a515af9049d3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/lib/BeaconChainDepositor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e260f05a2c1ebb231d2129ac6d8326af1c2ab6ae",
+                    "timestamp": "2026-05-18T08:03:21Z",
+                    "url": "https://github.com/lidofinance/core/commit/e260f05a2c1ebb231d2129ac6d8326af1c2ab6ae"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/sr/SRLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a388fdb64deb6e446955554186fd1b9129ceaff7",
+                    "timestamp": "2026-05-18T08:07:15Z",
+                    "url": "https://github.com/lidofinance/core/commit/a388fdb64deb6e446955554186fd1b9129ceaff7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a2abba5c09e1b0688091225c9d15650a0302ae00",
+                    "timestamp": "2026-05-18T08:08:28Z",
+                    "url": "https://github.com/lidofinance/core/commit/a2abba5c09e1b0688091225c9d15650a0302ae00"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c44ca445f3f32b9a14a6247068f748e211917b60",
+                    "timestamp": "2026-05-18T08:09:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/c44ca445f3f32b9a14a6247068f748e211917b60"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bfc40dfdf6019e612074bf400df3556a01d30340",
+                    "timestamp": "2026-05-18T08:11:37Z",
+                    "url": "https://github.com/lidofinance/core/commit/bfc40dfdf6019e612074bf400df3556a01d30340"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "59ba5eceb8ccf36a60db396c26d133636cd2b232",
+                    "timestamp": "2026-05-19T12:54:35Z",
+                    "url": "https://github.com/lidofinance/core/commit/59ba5eceb8ccf36a60db396c26d133636cd2b232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/sr/SRStorage.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/sr/SRTypes.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/sr/SRUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.25/sr/StakingRouter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "79f963621689f3a5b3e2ac9bbcbd80d2eff8c58f",
+                    "timestamp": "2026-05-18T08:04:44Z",
+                    "url": "https://github.com/lidofinance/core/commit/79f963621689f3a5b3e2ac9bbcbd80d2eff8c58f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3d82cfafe621251edc6123e5c66e7866a1a63888",
+                    "timestamp": "2026-05-18T08:05:39Z",
+                    "url": "https://github.com/lidofinance/core/commit/3d82cfafe621251edc6123e5c66e7866a1a63888"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8c4843c3cbcfca95c7f761fc101bfaee4e5307cc",
+                    "timestamp": "2026-05-19T12:26:11Z",
+                    "url": "https://github.com/lidofinance/core/commit/8c4843c3cbcfca95c7f761fc101bfaee4e5307cc"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "da65aa89e9073bcb5fc1d3c096faa967e65b5016",
+                    "timestamp": "2026-05-19T12:47:55Z",
+                    "url": "https://github.com/lidofinance/core/commit/da65aa89e9073bcb5fc1d3c096faa967e65b5016"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "26d2366f00415f417d7e5420a7f5b5e1ca8c4512",
+                    "timestamp": "2026-05-20T01:40:54Z",
+                    "url": "https://github.com/lidofinance/core/commit/26d2366f00415f417d7e5420a7f5b5e1ca8c4512"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "076092d1b3395a69b4071c0390a1bd1d3b56734e",
+                    "timestamp": "2026-05-20T14:20:24Z",
+                    "url": "https://github.com/lidofinance/core/commit/076092d1b3395a69b4071c0390a1bd1d3b56734e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7b199d1c57b0fc9c5d87d1ae3af82b6cc37daa54",
+                    "timestamp": "2026-06-11T10:49:19Z",
+                    "url": "https://github.com/lidofinance/core/commit/7b199d1c57b0fc9c5d87d1ae3af82b6cc37daa54"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/common/lib/RateLimit.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/common/lib/WithdrawalCredentials.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4920732c74010de7d4ba95cc950e78403d1d5442",
+                    "timestamp": "2026-03-16T19:06:08Z",
+                    "url": "https://github.com/lidofinance/core/commit/4920732c74010de7d4ba95cc950e78403d1d5442"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab",
+                    "timestamp": "2026-03-27T17:17:49Z",
+                    "url": "https://github.com/lidofinance/core/commit/b0c3278d2cac9f9155e79dd8c57bf33a05c9b3ab"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d089ef353067ab4ff493c49c1612aca85a3fec2",
+                    "timestamp": "2026-06-12T16:07:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/2d089ef353067ab4ff493c49c1612aca85a3fec2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a47dc0bb67f7bc8431d92e60e2e312bc29403232",
+                    "timestamp": "2026-06-19T14:59:10Z",
+                    "url": "https://github.com/lidofinance/core/commit/a47dc0bb67f7bc8431d92e60e2e312bc29403232"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e21fe18fd9159f6c06e5d035168d18e6ba62b75e",
+                    "timestamp": "2026-06-29T12:39:41Z",
+                    "url": "https://github.com/lidofinance/core/commit/e21fe18fd9159f6c06e5d035168d18e6ba62b75e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "af095e48bbc1c3841c2c9936219c8461af01056b",
+                    "timestamp": "2026-07-01T09:34:16Z",
+                    "url": "https://github.com/lidofinance/core/commit/af095e48bbc1c3841c2c9936219c8461af01056b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "composable-security-lido-edf-dsm-v5-2026-08",
+      "report_file": "composable-security-lido-edf-dsm-v5-2026-08.md",
+      "title": "Smart Contract Security Review for Lido: Execution Delegation Framework and DSM v5",
+      "description": "Security review and retest of the Execution Delegation Framework (DelegationContract and DelegationFactory) and of the DepositSecurityModule v5 changes in Lido core that put guardians behind delegation contracts.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Composable Security",
+      "report_date": "2026-08-26",
+      "repositories": [
+        {
+          "id": "lidofinance/execution-delegation-framework",
+          "url": "https://github.com/lidofinance/execution-delegation-framework"
+        },
+        {
+          "id": "lidofinance/core",
+          "url": "https://github.com/lidofinance/core"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/execution-delegation-framework",
+          "paths": {
+            "src/DelegationContract.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "557299104ad3eb1a74198933bd016328c490e276",
+                    "timestamp": "2026-08-10T16:21:06Z",
+                    "url": "https://github.com/lidofinance/execution-delegation-framework/commit/557299104ad3eb1a74198933bd016328c490e276"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/DelegationFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "557299104ad3eb1a74198933bd016328c490e276",
+                    "timestamp": "2026-08-10T16:21:06Z",
+                    "url": "https://github.com/lidofinance/execution-delegation-framework/commit/557299104ad3eb1a74198933bd016328c490e276"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "lidofinance/core",
+          "paths": {
+            "contracts/0.8.9/DepositSecurityModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8c4cee2be76a4ed8067026e30b5bdc64a4e3cb29",
+                    "timestamp": "2026-08-11T08:00:02Z",
+                    "url": "https://github.com/lidofinance/core/commit/8c4cee2be76a4ed8067026e30b5bdc64a4e3cb29"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-edf-2026-09",
+      "report_file": "mixbytes-lido-edf-2026-09.md",
+      "title": "Lido Execution Delegation Framework Security Audit Report",
+      "description": "Audit of the Execution Delegation Framework (DelegationContract, DelegationFactory and their interfaces) together with its first consumer, DepositSecurityModule v5 in Lido core, including mainnet deployment verification.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2026-09-11",
+      "repositories": [
+        {
+          "id": "lidofinance/execution-delegation-framework",
+          "url": "https://github.com/lidofinance/execution-delegation-framework"
+        },
+        {
+          "id": "lidofinance/core",
+          "url": "https://github.com/lidofinance/core"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/execution-delegation-framework",
+          "paths": {
+            "src/DelegationContract.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "557299104ad3eb1a74198933bd016328c490e276",
+                    "timestamp": "2026-08-10T16:21:06Z",
+                    "url": "https://github.com/lidofinance/execution-delegation-framework/commit/557299104ad3eb1a74198933bd016328c490e276"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/DelegationFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "557299104ad3eb1a74198933bd016328c490e276",
+                    "timestamp": "2026-08-10T16:21:06Z",
+                    "url": "https://github.com/lidofinance/execution-delegation-framework/commit/557299104ad3eb1a74198933bd016328c490e276"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/IDelegationContract.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "557299104ad3eb1a74198933bd016328c490e276",
+                    "timestamp": "2026-08-10T16:21:06Z",
+                    "url": "https://github.com/lidofinance/execution-delegation-framework/commit/557299104ad3eb1a74198933bd016328c490e276"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/IDelegationFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "557299104ad3eb1a74198933bd016328c490e276",
+                    "timestamp": "2026-08-10T16:21:06Z",
+                    "url": "https://github.com/lidofinance/execution-delegation-framework/commit/557299104ad3eb1a74198933bd016328c490e276"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "lidofinance/core",
+          "paths": {
+            "contracts/0.8.9/DepositSecurityModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8c4cee2be76a4ed8067026e30b5bdc64a4e3cb29",
+                    "timestamp": "2026-08-11T08:00:02Z",
+                    "url": "https://github.com/lidofinance/core/commit/8c4cee2be76a4ed8067026e30b5bdc64a4e3cb29"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-token-rate-notifier-2026-08",
+      "report_file": "mixbytes-lido-token-rate-notifier-2026-08.md",
+      "title": "Lido TokenRateNotifier Security Audit Report",
+      "description": "Audit of the TokenRateNotifier contract in Lido core, extended with a second observer flavor (WithArgs) that receives the full per-rebase payload, and of its two pusher interfaces. Includes a re-audit commit and mainnet deployment verification.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2026-08-04",
+      "repositories": [
+        {
+          "id": "lidofinance/core",
+          "url": "https://github.com/lidofinance/core"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/core",
+          "paths": {
+            "contracts/0.8.9/TokenRateNotifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1572a1a4d9ff0efb9ff9aa2500facc67b7310dfc",
+                    "timestamp": "2026-06-25T14:29:00Z",
+                    "url": "https://github.com/lidofinance/core/commit/1572a1a4d9ff0efb9ff9aa2500facc67b7310dfc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dc9066b6f9b5c6c3b65f4a4aac338427198f0e98",
+                    "timestamp": "2026-07-10T12:53:05Z",
+                    "url": "https://github.com/lidofinance/core/commit/dc9066b6f9b5c6c3b65f4a4aac338427198f0e98"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/interfaces/ITokenRatePusherWithArgs.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1572a1a4d9ff0efb9ff9aa2500facc67b7310dfc",
+                    "timestamp": "2026-06-25T14:29:00Z",
+                    "url": "https://github.com/lidofinance/core/commit/1572a1a4d9ff0efb9ff9aa2500facc67b7310dfc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dc9066b6f9b5c6c3b65f4a4aac338427198f0e98",
+                    "timestamp": "2026-07-10T12:53:05Z",
+                    "url": "https://github.com/lidofinance/core/commit/dc9066b6f9b5c6c3b65f4a4aac338427198f0e98"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/0.8.9/interfaces/ITokenRatePusher.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1572a1a4d9ff0efb9ff9aa2500facc67b7310dfc",
+                    "timestamp": "2026-06-25T14:29:00Z",
+                    "url": "https://github.com/lidofinance/core/commit/1572a1a4d9ff0efb9ff9aa2500facc67b7310dfc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dc9066b6f9b5c6c3b65f4a4aac338427198f0e98",
+                    "timestamp": "2026-07-10T12:53:05Z",
+                    "url": "https://github.com/lidofinance/core/commit/dc9066b6f9b5c6c3b65f4a4aac338427198f0e98"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-ldo-revesting-2025-12",
+      "report_file": "mixbytes-lido-ldo-revesting-2025-12.md",
+      "title": "Lido LDO Revesting Security Audit Report",
+      "description": "Audit of the LDORevesting contract, which re-issues LDO through the Aragon TokenManager and assigns a new vesting schedule with a 1-year cliff and 2-year vesting period.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2025-12-20",
+      "repositories": [
+        {
+          "id": "lidofinance/ldo-revesting",
+          "url": "https://github.com/lidofinance/ldo-revesting"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/ldo-revesting",
+          "paths": {
+            "src/LDORevesting.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6d7e4cb9e971dc4006927ac9ba5447254f9db7a8",
+                    "timestamp": "2025-12-20T06:18:33Z",
+                    "url": "https://github.com/lidofinance/ldo-revesting/commit/6d7e4cb9e971dc4006927ac9ba5447254f9db7a8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

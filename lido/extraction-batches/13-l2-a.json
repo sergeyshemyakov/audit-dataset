@@ -1,0 +1,2939 @@
+{
+  "schema_version": "1.8.0",
+  "project": "lido",
+  "reports": [
+    {
+      "id": "oxorio-lido-l2-2022-07",
+      "report_file": "oxorio-lido-l2-2022-07.md",
+      "title": "Lido L2 Smart Contracts Security Audit Report",
+      "description": "Oxorio audit of the Lido L2 ERC20 token bridges for Arbitrum and Optimism (gateways, bridges, bridged token, ossifiable proxy and bridging manager) in lidofinance/lido-l2, with findings located at commit 83ad656 and the audited commit 082e7eb. One Critical finding was acknowledged and one Major finding was fixed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Oxorio",
+      "report_date": "2022-07-21",
+      "repositories": [
+        {
+          "id": "lidofinance/lido-l2",
+          "url": "https://github.com/lidofinance/lido-l2"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/lido-l2",
+          "paths": {
+            "contracts/BridgeableTokens.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/BridgeableTokens.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/BridgeableTokens.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/BridgeableTokens.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/BridgingManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/BridgingManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/BridgingManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/BridgingManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20Core.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/token/ERC20Core.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/token/ERC20Core.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "451d3ad4e3c66e24fe71fa52aa6b7ebed45179c7",
+                    "timestamp": "2022-06-28T22:59:01Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/451d3ad4e3c66e24fe71fa52aa6b7ebed45179c7/contracts/token/ERC20Core.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/token/ERC20Core.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20Metadata.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/token/ERC20Metadata.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/token/ERC20Metadata.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/token/ERC20Metadata.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20Bridged.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/token/ERC20Bridged.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/token/ERC20Bridged.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "451d3ad4e3c66e24fe71fa52aa6b7ebed45179c7",
+                    "timestamp": "2022-06-28T22:59:01Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/451d3ad4e3c66e24fe71fa52aa6b7ebed45179c7/contracts/token/ERC20Bridged.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/token/ERC20Bridged.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/proxy/OssifiableProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/proxy/OssifiableProxy.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/proxy/OssifiableProxy.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6e243708bf2c46a3bea6d56f281b674e022d9575",
+                    "timestamp": "2022-06-26T15:22:48Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/6e243708bf2c46a3bea6d56f281b674e022d9575/contracts/proxy/OssifiableProxy.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/proxy/OssifiableProxy.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/CrossDomainEnabled.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/optimism/CrossDomainEnabled.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/optimism/CrossDomainEnabled.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/optimism/CrossDomainEnabled.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/L1ERC20TokenBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/optimism/L1ERC20TokenBridge.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/optimism/L1ERC20TokenBridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/optimism/L1ERC20TokenBridge.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/L2ERC20TokenBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/optimism/L2ERC20TokenBridge.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/optimism/L2ERC20TokenBridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/optimism/L2ERC20TokenBridge.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/arbitrum/InterchainERC20TokenGateway.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/arbitrum/InterchainERC20TokenGateway.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/arbitrum/InterchainERC20TokenGateway.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/arbitrum/InterchainERC20TokenGateway.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/arbitrum/L1CrossDomainEnabled.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/arbitrum/L1CrossDomainEnabled.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/arbitrum/L1CrossDomainEnabled.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "65c6d9844b486cb9e2dbd4f361bf8cb94a46a292",
+                    "timestamp": "2022-06-27T14:39:31Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/65c6d9844b486cb9e2dbd4f361bf8cb94a46a292/contracts/arbitrum/L1CrossDomainEnabled.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2d638cd0fac64c229adecf84594288e70d7e4c59",
+                    "timestamp": "2022-06-27T15:43:01Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/2d638cd0fac64c229adecf84594288e70d7e4c59/contracts/arbitrum/L1CrossDomainEnabled.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/arbitrum/L1CrossDomainEnabled.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/arbitrum/L1ERC20TokenGateway.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/arbitrum/L1ERC20TokenGateway.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "2.1.1",
+                    "2.2.1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/arbitrum/L1ERC20TokenGateway.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "2.1.1",
+                    "2.2.1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/arbitrum/L1ERC20TokenGateway.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "2.1.1"
+                  ]
+                }
+              ]
+            },
+            "contracts/arbitrum/L2CrossDomainEnabled.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/arbitrum/L2CrossDomainEnabled.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/arbitrum/L2CrossDomainEnabled.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/arbitrum/L2CrossDomainEnabled.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/arbitrum/L2ERC20TokenGateway.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "83ad65669c25dfa76e793f46b2e54f12c8fee0af",
+                    "timestamp": "2022-06-15T17:46:53Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/83ad65669c25dfa76e793f46b2e54f12c8fee0af/contracts/arbitrum/L2ERC20TokenGateway.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac3d5a28292a1816b90936a822bf424fcf892228",
+                    "timestamp": "2022-06-26T14:21:42Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/ac3d5a28292a1816b90936a822bf424fcf892228/contracts/arbitrum/L2ERC20TokenGateway.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "082e7eb59de63bd376b30886568813408d04f00b",
+                    "timestamp": "2022-07-06T10:20:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/082e7eb59de63bd376b30886568813408d04f00b/contracts/arbitrum/L2ERC20TokenGateway.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "oxorio-lido-governance-crosschain-bridges-2022-08",
+      "report_file": "oxorio-lido-governance-crosschain-bridges-2022-08.md",
+      "title": "Governance Crosschain Bridges Smart Contracts Security Audit Report",
+      "description": "Oxorio audit of the Optimism and Arbitrum governance bridge executors that Lido governance uses to execute proposals on L2 networks, in lidofinance/governance-crosschain-bridges at commit 8fa25b0. No Critical or Major issues were found.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Oxorio",
+      "report_date": "2022-08-15",
+      "repositories": [
+        {
+          "id": "lidofinance/governance-crosschain-bridges",
+          "url": "https://github.com/lidofinance/governance-crosschain-bridges"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/governance-crosschain-bridges",
+          "paths": {
+            "contracts/bridges/OptimismBridgeExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8fa25b0080dd3dcc2390313631aea6796a12c9d8",
+                    "timestamp": "2022-07-20T10:17:27Z",
+                    "url": "https://github.com/lidofinance/governance-crosschain-bridges/blob/8fa25b0080dd3dcc2390313631aea6796a12c9d8/contracts/bridges/OptimismBridgeExecutor.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/bridges/ArbitrumBridgeExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8fa25b0080dd3dcc2390313631aea6796a12c9d8",
+                    "timestamp": "2022-07-20T10:17:27Z",
+                    "url": "https://github.com/lidofinance/governance-crosschain-bridges/blob/8fa25b0080dd3dcc2390313631aea6796a12c9d8/contracts/bridges/ArbitrumBridgeExecutor.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/dependencies/arbitrum/AddressAliasHelper.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8fa25b0080dd3dcc2390313631aea6796a12c9d8",
+                    "timestamp": "2022-07-20T10:17:27Z",
+                    "url": "https://github.com/lidofinance/governance-crosschain-bridges/blob/8fa25b0080dd3dcc2390313631aea6796a12c9d8/contracts/dependencies/arbitrum/AddressAliasHelper.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/bridges/L2BridgeExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8fa25b0080dd3dcc2390313631aea6796a12c9d8",
+                    "timestamp": "2022-07-20T10:17:27Z",
+                    "url": "https://github.com/lidofinance/governance-crosschain-bridges/blob/8fa25b0080dd3dcc2390313631aea6796a12c9d8/contracts/bridges/L2BridgeExecutor.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/bridges/BridgeExecutorBase.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8fa25b0080dd3dcc2390313631aea6796a12c9d8",
+                    "timestamp": "2022-07-20T10:17:27Z",
+                    "url": "https://github.com/lidofinance/governance-crosschain-bridges/blob/8fa25b0080dd3dcc2390313631aea6796a12c9d8/contracts/bridges/BridgeExecutorBase.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "verilog-lido-mantle-l2-erc20-token-bridge-2023-09",
+      "report_file": "verilog-lido-mantle-l2-erc20-token-bridge-2023-09.md",
+      "title": "Mantle L2 ERC20 Token Bridge: Security Review Report",
+      "description": "Verilog Solutions review of the Solidity contracts under the contracts folder of the Mantle fork of the Lido L2 ERC20 token bridge (mantlenetworkio/lido-l2) at commit 0ab4478, with final commit cdd513c. Only Low and Informational findings were reported.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Verilog Solutions",
+      "report_date": "2023-09-28",
+      "repositories": [
+        {
+          "id": "mantlenetworkio/lido-l2",
+          "url": "https://github.com/mantlenetworkio/lido-l2"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mantlenetworkio/lido-l2",
+          "paths": {
+            "contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0ab4478fddaa013fade5b748d84499d565769de7",
+                    "timestamp": "2023-09-04T05:51:39Z",
+                    "url": "https://github.com/mantlenetworkio/lido-l2/tree/0ab4478fddaa013fade5b748d84499d565769de7/contracts"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",
+                    "timestamp": "2023-09-27T07:23:27Z",
+                    "url": "https://github.com/mantlenetworkio/lido-l2/tree/cdd513cd3d25699a8757f8e730b443a495d0240e/contracts"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cantina-lido-zksync-bridge-2023-10",
+      "report_file": "cantina-lido-zksync-bridge-2023-10.md",
+      "title": "zkSync Lido Bridge Security Review",
+      "description": "Cantina Managed review of the zkSync Lido (wstETH) bridge and its L1/L2 governance executors in txfusion/lido-l2 at commit a4d5c58, with fixes up to final commit fa6a77e. One Critical finding (unprotected setGovernance) was reported and fixed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Cantina",
+      "report_date": "2023-10-19",
+      "repositories": [
+        {
+          "id": "txfusion/lido-l2",
+          "url": "https://github.com/txfusion/lido-l2"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "txfusion/lido-l2",
+          "paths": {
+            "zksync/common/BridgeableTokensUpgradable.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/common/BridgeableTokensUpgradable.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0",
+                    "timestamp": "2023-08-30T14:45:55Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0/zksync/common/BridgeableTokensUpgradable.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "zksync/common/BridgingManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/common/BridgingManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1799333748d0cf9e1fcd023d83572ab45a71a4c6",
+                    "timestamp": "2023-08-22T09:09:52Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/1799333748d0cf9e1fcd023d83572ab45a71a4c6/zksync/common/BridgingManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e7361b1650e0e6ec99e10e10d08c2f2dba6087f",
+                    "timestamp": "2023-09-22T13:05:43Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/8e7361b1650e0e6ec99e10e10d08c2f2dba6087f/zksync/common/BridgingManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "zksync/l1/contracts/L1ERC20Bridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l1/contracts/L1ERC20Bridge.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f50f445b403e2a815773040a7d327bb14bca34a9",
+                    "timestamp": "2023-08-23T09:10:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/f50f445b403e2a815773040a7d327bb14bca34a9/zksync/l1/contracts/L1ERC20Bridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0",
+                    "timestamp": "2023-08-30T14:45:55Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0/zksync/l1/contracts/L1ERC20Bridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fa6a77e694a34dc6f03d57bb8c934941e554ac9d",
+                    "timestamp": "2023-10-03T08:37:35Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/fa6a77e694a34dc6f03d57bb8c934941e554ac9d/zksync/l1/contracts/L1ERC20Bridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "zksync/l1/contracts/governance/L1Executor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l1/contracts/governance/L1Executor.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0",
+                    "timestamp": "2023-08-30T14:45:55Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0/zksync/l1/contracts/governance/L1Executor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e7361b1650e0e6ec99e10e10d08c2f2dba6087f",
+                    "timestamp": "2023-09-22T13:05:43Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/8e7361b1650e0e6ec99e10e10d08c2f2dba6087f/zksync/l1/contracts/governance/L1Executor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fa6a77e694a34dc6f03d57bb8c934941e554ac9d",
+                    "timestamp": "2023-10-03T08:37:35Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/fa6a77e694a34dc6f03d57bb8c934941e554ac9d/zksync/l1/contracts/governance/L1Executor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "zksync/l2/contracts/L2CrossDomainEnabled.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l2/contracts/L2CrossDomainEnabled.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0",
+                    "timestamp": "2023-08-30T14:45:55Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0/zksync/l2/contracts/L2CrossDomainEnabled.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "zksync/l2/contracts/L2ERC20Bridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l2/contracts/L2ERC20Bridge.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f50f445b403e2a815773040a7d327bb14bca34a9",
+                    "timestamp": "2023-08-23T09:10:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/f50f445b403e2a815773040a7d327bb14bca34a9/zksync/l2/contracts/L2ERC20Bridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0",
+                    "timestamp": "2023-08-30T14:45:55Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0/zksync/l2/contracts/L2ERC20Bridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fa6a77e694a34dc6f03d57bb8c934941e554ac9d",
+                    "timestamp": "2023-10-03T08:37:35Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/fa6a77e694a34dc6f03d57bb8c934941e554ac9d/zksync/l2/contracts/L2ERC20Bridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "zksync/l2/contracts/governance/BridgeExecutorBase.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l2/contracts/governance/BridgeExecutorBase.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "251bda57166353aa70c9d582d869ef1edaf48180",
+                    "timestamp": "2023-08-23T13:29:53Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/251bda57166353aa70c9d582d869ef1edaf48180/zksync/l2/contracts/governance/BridgeExecutorBase.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6053e2f570ae30e5416f9a95b8a98d30b6368ba4",
+                    "timestamp": "2023-08-30T09:39:55Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/6053e2f570ae30e5416f9a95b8a98d30b6368ba4/zksync/l2/contracts/governance/BridgeExecutorBase.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3d21e510343fdcb50c58de6718f032714315c561",
+                    "timestamp": "2023-08-30T13:42:20Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/3d21e510343fdcb50c58de6718f032714315c561/zksync/l2/contracts/governance/BridgeExecutorBase.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0",
+                    "timestamp": "2023-08-30T14:45:55Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0/zksync/l2/contracts/governance/BridgeExecutorBase.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fa6a77e694a34dc6f03d57bb8c934941e554ac9d",
+                    "timestamp": "2023-10-03T08:37:35Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/fa6a77e694a34dc6f03d57bb8c934941e554ac9d/zksync/l2/contracts/governance/BridgeExecutorBase.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "zksync/l2/contracts/governance/L2BridgeExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l2/contracts/governance/L2BridgeExecutor.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "3.1.1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8af93de464f83f8d0be587cdeaa80f5eba4d9bc9",
+                    "timestamp": "2023-08-04T13:28:14Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/8af93de464f83f8d0be587cdeaa80f5eba4d9bc9/zksync/l2/contracts/governance/L2BridgeExecutor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d8ba7c8eba318b69626f3507bd196466f860ce43",
+                    "timestamp": "2023-08-22T09:24:50Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/d8ba7c8eba318b69626f3507bd196466f860ce43/zksync/l2/contracts/governance/L2BridgeExecutor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3d21e510343fdcb50c58de6718f032714315c561",
+                    "timestamp": "2023-08-30T13:42:20Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/3d21e510343fdcb50c58de6718f032714315c561/zksync/l2/contracts/governance/L2BridgeExecutor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0",
+                    "timestamp": "2023-08-30T14:45:55Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0/zksync/l2/contracts/governance/L2BridgeExecutor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fa6a77e694a34dc6f03d57bb8c934941e554ac9d",
+                    "timestamp": "2023-10-03T08:37:35Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/fa6a77e694a34dc6f03d57bb8c934941e554ac9d/zksync/l2/contracts/governance/L2BridgeExecutor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "zksync/l2/contracts/governance/ZkSyncBridgeExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l2/contracts/governance/ZkSyncBridgeExecutor.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6f8f117759f688249fc091c6fa399f17a48ec1f7",
+                    "timestamp": "2023-08-22T08:28:55Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/6f8f117759f688249fc091c6fa399f17a48ec1f7/zksync/l2/contracts/governance/ZkSyncBridgeExecutor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a01cfe3cb6f9fafa08fc00af1a829e78dd5d5b45",
+                    "timestamp": "2023-10-03T08:28:17Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a01cfe3cb6f9fafa08fc00af1a829e78dd5d5b45/zksync/l2/contracts/governance/ZkSyncBridgeExecutor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "zksync/l2/contracts/interfaces/IL2ERC20Bridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l2/contracts/interfaces/IL2ERC20Bridge.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f50f445b403e2a815773040a7d327bb14bca34a9",
+                    "timestamp": "2023-08-23T09:10:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/f50f445b403e2a815773040a7d327bb14bca34a9/zksync/l2/contracts/interfaces/IL2ERC20Bridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0",
+                    "timestamp": "2023-08-30T14:45:55Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a6dab8d74dfc91e7b3b89a57ab10800a4da37bd0/zksync/l2/contracts/interfaces/IL2ERC20Bridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "zksync/l2/contracts/interfaces/IL2Messenger.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l2/contracts/interfaces/IL2Messenger.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "zksync/l2/contracts/token/ERC20BridgedUpgradeable.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l2/contracts/token/ERC20BridgedUpgradeable.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "zksync/l2/contracts/token/ERC20CoreUpgradeable.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l2/contracts/token/ERC20CoreUpgradeable.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "zksync/l2/contracts/token/ERC20MetadataUpgradeable.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/zksync/l2/contracts/token/ERC20MetadataUpgradeable.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1799333748d0cf9e1fcd023d83572ab45a71a4c6",
+                    "timestamp": "2023-08-22T09:09:52Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/1799333748d0cf9e1fcd023d83572ab45a71a4c6/zksync/l2/contracts/token/ERC20MetadataUpgradeable.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/BridgingManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4d5c5887a7f1fd2407fed00c3507e83eaea34ba",
+                    "timestamp": "2023-07-31T08:44:30Z",
+                    "url": "https://github.com/txfusion/lido-l2/blob/a4d5c5887a7f1fd2407fed00c3507e83eaea34ba/contracts/BridgingManager.sol"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cantina-lido-zksync-bridge-pr85-2026-04",
+      "report_file": "cantina-lido-zksync-bridge-pr85-2026-04.md",
+      "title": "Lido PR85 Security Review",
+      "description": "Cantina Managed review of the fix in lidofinance/lido-l2 PR 85 (commit b5bbb12) that enforces token validation in claimFailedDeposit of the zkSync L1ERC20Bridge, a follow-up to the August 2023 zkSync bridge review. No additional vulnerabilities were identified.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Cantina",
+      "report_date": "2026-04-03",
+      "repositories": [
+        {
+          "id": "lidofinance/lido-l2",
+          "url": "https://github.com/lidofinance/lido-l2"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/lido-l2",
+          "paths": {
+            "zksync/l1/contracts/L1ERC20Bridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b5bbb12982cc5d3279243e271ae69de6e4e6725e",
+                    "timestamp": "2026-03-04T09:24:44Z",
+                    "url": "https://github.com/lidofinance/lido-l2/blob/b5bbb12982cc5d3279243e271ae69de6e4e6725e/zksync/l1/contracts/L1ERC20Bridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "consensys-diligence-lido-linea-governance-executor-2023-10",
+      "report_file": "consensys-diligence-lido-linea-governance-executor-2023-10.md",
+      "title": "Linea Cross-Chain Governance Executor",
+      "description": "Consensys Diligence review of the LineaBridgeExecutor contract (built on Aave's cross-chain governance executors, intended for Lido governance of wstETH on Linea) and its IMessageService interface in Consensys/governance-crosschain-bridges at commit 7d4fd35. Only a NatSpec recommendation was reported, remediated in commit 315308a.",
+      "isRelevant": true,
+      "unlisted": "excluded",
+      "auditor": "Consensys Diligence",
+      "report_date": "2023-11-28",
+      "repositories": [
+        {
+          "id": "Consensys/governance-crosschain-bridges",
+          "url": "https://github.com/Consensys/governance-crosschain-bridges"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Consensys/governance-crosschain-bridges",
+          "paths": {
+            "contracts/bridges/LineaBridgeExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7d4fd35e92688d7aa56ae2f94872f851bacae50c",
+                    "timestamp": "2023-09-28T09:30:04Z",
+                    "url": "https://github.com/Consensys/governance-crosschain-bridges/blob/7d4fd35e92688d7aa56ae2f94872f851bacae50c/contracts/bridges/LineaBridgeExecutor.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "315308a2640c696937185732159b130417f29997",
+                    "timestamp": "2023-10-16T11:22:16Z",
+                    "url": "https://github.com/Consensys/governance-crosschain-bridges/blob/315308a2640c696937185732159b130417f29997/contracts/bridges/LineaBridgeExecutor.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/dependencies/linea/interfaces/IMessageService.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7d4fd35e92688d7aa56ae2f94872f851bacae50c",
+                    "timestamp": "2023-09-28T09:30:04Z",
+                    "url": "https://github.com/Consensys/governance-crosschain-bridges/blob/7d4fd35e92688d7aa56ae2f94872f851bacae50c/contracts/dependencies/linea/interfaces/IMessageService.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "consensys-diligence-lido-linea-custom-bridged-token-2023-12",
+      "report_file": "consensys-diligence-lido-linea-custom-bridged-token-2023-12.md",
+      "title": "Linea Custom Bridged Token",
+      "description": "Consensys Diligence review of the Linea CustomBridgedToken contract (the bridged token variant used for wstETH on Linea, whose ownership is handed to the LineaBridgeExecutor) in Consensys/linea-contracts at commit 3cf8552. No issues were found.",
+      "isRelevant": true,
+      "unlisted": "excluded",
+      "auditor": "Consensys Diligence",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "Consensys/linea-contracts",
+          "url": "https://github.com/Consensys/linea-contracts"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Consensys/linea-contracts",
+          "paths": {
+            "contracts/tokenBridge/CustomBridgedToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3cf85529fd4539eb06ba998030c37e47f98c528a",
+                    "timestamp": "2023-10-18T07:58:12Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/3cf85529fd4539eb06ba998030c37e47f98c528a/contracts/tokenBridge/CustomBridgedToken.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "openzeppelin-lido-linea-bridge-2023-12",
+      "report_file": "openzeppelin-lido-linea-bridge-2023-12.md",
+      "title": "Linea Bridge Audit",
+      "description": "OpenZeppelin audit of the Linea ZkEvmV2 rollup contract, the L1/L2 message services with rate limiter and pause manager, and the canonical TokenBridge (used to bridge wstETH) in Consensys/linea-contracts at commit f08c190, with fixes reviewed in Consensys/linea-contracts-fix up to commit 0949c40. One Critical and three High issues were reported; the Critical and one High were resolved.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "OpenZeppelin",
+      "report_date": "2023-12-07",
+      "repositories": [
+        {
+          "id": "Consensys/linea-contracts",
+          "url": "https://github.com/Consensys/linea-contracts"
+        },
+        {
+          "id": "Consensys/linea-contracts-fix",
+          "url": "https://github.com/Consensys/linea-contracts-fix"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Consensys/linea-contracts",
+          "paths": {
+            "contracts/interfaces/IGenericErrors.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/interfaces/IGenericErrors.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IL1MessageManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/interfaces/IL1MessageManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IL2MessageManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/interfaces/IL2MessageManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IMessageService.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/interfaces/IMessageService.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IPauseManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/interfaces/IPauseManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IRateLimiter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/interfaces/IRateLimiter.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IZkEvmV2.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/interfaces/IZkEvmV2.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/l1/L1MessageManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/messageService/l1/L1MessageManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/l1/L1MessageService.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/messageService/l1/L1MessageService.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                }
+              ]
+            },
+            "contracts/messageService/l2/L2MessageManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/messageService/l2/L2MessageManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/l2/L2MessageService.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/messageService/l2/L2MessageService.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                }
+              ]
+            },
+            "contracts/messageService/lib/Codec.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/messageService/lib/Codec.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/lib/PauseManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/messageService/lib/PauseManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/lib/RateLimiter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/messageService/lib/RateLimiter.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                }
+              ]
+            },
+            "contracts/messageService/lib/Rlp.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/messageService/lib/Rlp.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/lib/TimeLock.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/messageService/lib/TimeLock.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/lib/TransactionDecoder.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/messageService/lib/TransactionDecoder.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/MessageServiceBase.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/messageService/MessageServiceBase.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/tokenBridge/BridgedToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/tokenBridge/BridgedToken.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/tokenBridge/interfaces/ITokenBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/tokenBridge/interfaces/ITokenBridge.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/tokenBridge/TokenBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/tokenBridge/TokenBridge.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "C-01",
+                    "H-02",
+                    "H-03"
+                  ]
+                }
+              ]
+            },
+            "contracts/ZkEvmV2Init.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/ZkEvmV2Init.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/ZkEvmV2.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f08c1906855198e2dc0413a47dcb38291b7087e5",
+                    "timestamp": "2023-07-10T12:19:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts/blob/f08c1906855198e2dc0413a47dcb38291b7087e5/contracts/ZkEvmV2.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "Consensys/linea-contracts-fix",
+          "paths": {
+            "contracts/interfaces/IGenericErrors.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/interfaces/IGenericErrors.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/interfaces/IGenericErrors.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IL1MessageManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/interfaces/IL1MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/interfaces/IL1MessageManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c7633b325542b442f98b9255b415cbe1c2354aa6",
+                    "timestamp": "2023-11-17T12:11:17Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/c7633b325542b442f98b9255b415cbe1c2354aa6/contracts/interfaces/IL1MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "813eaeacc87edddc7b25c7728cf57bce390dd48d",
+                    "timestamp": "2023-11-17T12:11:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/813eaeacc87edddc7b25c7728cf57bce390dd48d/contracts/interfaces/IL1MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IL2MessageManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/interfaces/IL2MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/interfaces/IL2MessageManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c7633b325542b442f98b9255b415cbe1c2354aa6",
+                    "timestamp": "2023-11-17T12:11:17Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/c7633b325542b442f98b9255b415cbe1c2354aa6/contracts/interfaces/IL2MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "813eaeacc87edddc7b25c7728cf57bce390dd48d",
+                    "timestamp": "2023-11-17T12:11:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/813eaeacc87edddc7b25c7728cf57bce390dd48d/contracts/interfaces/IL2MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IMessageService.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/interfaces/IMessageService.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/interfaces/IMessageService.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c7633b325542b442f98b9255b415cbe1c2354aa6",
+                    "timestamp": "2023-11-17T12:11:17Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/c7633b325542b442f98b9255b415cbe1c2354aa6/contracts/interfaces/IMessageService.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IPauseManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/interfaces/IPauseManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/interfaces/IPauseManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0b5eb9870a8ec3805f522fafa3d43650ed019c42",
+                    "timestamp": "2023-11-17T12:12:30Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0b5eb9870a8ec3805f522fafa3d43650ed019c42/contracts/interfaces/IPauseManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IRateLimiter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/interfaces/IRateLimiter.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/interfaces/IRateLimiter.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c7633b325542b442f98b9255b415cbe1c2354aa6",
+                    "timestamp": "2023-11-17T12:11:17Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/c7633b325542b442f98b9255b415cbe1c2354aa6/contracts/interfaces/IRateLimiter.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IZkEvmV2.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/interfaces/IZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/interfaces/IZkEvmV2.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/interfaces/IZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dc62eb9a6e7f0c14bfaa989ade47b53e953e3ec9",
+                    "timestamp": "2023-11-17T12:07:05Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/dc62eb9a6e7f0c14bfaa989ade47b53e953e3ec9/contracts/interfaces/IZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c7633b325542b442f98b9255b415cbe1c2354aa6",
+                    "timestamp": "2023-11-17T12:11:17Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/c7633b325542b442f98b9255b415cbe1c2354aa6/contracts/interfaces/IZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "813eaeacc87edddc7b25c7728cf57bce390dd48d",
+                    "timestamp": "2023-11-17T12:11:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/813eaeacc87edddc7b25c7728cf57bce390dd48d/contracts/interfaces/IZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0b5eb9870a8ec3805f522fafa3d43650ed019c42",
+                    "timestamp": "2023-11-17T12:12:30Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0b5eb9870a8ec3805f522fafa3d43650ed019c42/contracts/interfaces/IZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/l1/L1MessageManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bb3691b67101e5cc9839b781af861defa81a2986",
+                    "timestamp": "2023-07-30T13:35:49Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/bb3691b67101e5cc9839b781af861defa81a2986/contracts/messageService/l1/L1MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2c715748618989e992dfb3bd480edace34ffb958",
+                    "timestamp": "2023-08-22T16:17:46Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/2c715748618989e992dfb3bd480edace34ffb958/contracts/messageService/l1/L1MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/messageService/l1/L1MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/messageService/l1/L1MessageManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/messageService/l1/L1MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/messageService/l1/L1MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "813eaeacc87edddc7b25c7728cf57bce390dd48d",
+                    "timestamp": "2023-11-17T12:11:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/813eaeacc87edddc7b25c7728cf57bce390dd48d/contracts/messageService/l1/L1MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/l1/L1MessageService.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bb3691b67101e5cc9839b781af861defa81a2986",
+                    "timestamp": "2023-07-30T13:35:49Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/bb3691b67101e5cc9839b781af861defa81a2986/contracts/messageService/l1/L1MessageService.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/messageService/l1/L1MessageService.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/messageService/l1/L1MessageService.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/messageService/l1/L1MessageService.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/messageService/l1/L1MessageService.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c14ffa9798eba14c5fdb4a50f8e63d77abaf76ce",
+                    "timestamp": "2023-11-17T12:12:05Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/c14ffa9798eba14c5fdb4a50f8e63d77abaf76ce/contracts/messageService/l1/L1MessageService.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                }
+              ]
+            },
+            "contracts/messageService/l2/L2MessageManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bb3691b67101e5cc9839b781af861defa81a2986",
+                    "timestamp": "2023-07-30T13:35:49Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/bb3691b67101e5cc9839b781af861defa81a2986/contracts/messageService/l2/L2MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/messageService/l2/L2MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/messageService/l2/L2MessageManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/messageService/l2/L2MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/messageService/l2/L2MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c7633b325542b442f98b9255b415cbe1c2354aa6",
+                    "timestamp": "2023-11-17T12:11:17Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/c7633b325542b442f98b9255b415cbe1c2354aa6/contracts/messageService/l2/L2MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "813eaeacc87edddc7b25c7728cf57bce390dd48d",
+                    "timestamp": "2023-11-17T12:11:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/813eaeacc87edddc7b25c7728cf57bce390dd48d/contracts/messageService/l2/L2MessageManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/l2/L2MessageService.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bb3691b67101e5cc9839b781af861defa81a2986",
+                    "timestamp": "2023-07-30T13:35:49Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/bb3691b67101e5cc9839b781af861defa81a2986/contracts/messageService/l2/L2MessageService.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac6185e512ec924ff0df35bf6c68d9dc93422d77",
+                    "timestamp": "2023-08-22T16:06:33Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/ac6185e512ec924ff0df35bf6c68d9dc93422d77/contracts/messageService/l2/L2MessageService.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/messageService/l2/L2MessageService.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/messageService/l2/L2MessageService.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/messageService/l2/L2MessageService.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/messageService/l2/L2MessageService.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c14ffa9798eba14c5fdb4a50f8e63d77abaf76ce",
+                    "timestamp": "2023-11-17T12:12:05Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/c14ffa9798eba14c5fdb4a50f8e63d77abaf76ce/contracts/messageService/l2/L2MessageService.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                }
+              ]
+            },
+            "contracts/messageService/lib/Codec.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac6185e512ec924ff0df35bf6c68d9dc93422d77",
+                    "timestamp": "2023-08-22T16:06:33Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/ac6185e512ec924ff0df35bf6c68d9dc93422d77/contracts/messageService/lib/Codec.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2c715748618989e992dfb3bd480edace34ffb958",
+                    "timestamp": "2023-08-22T16:17:46Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/2c715748618989e992dfb3bd480edace34ffb958/contracts/messageService/lib/Codec.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/messageService/lib/Codec.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/messageService/lib/Codec.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/messageService/lib/Codec.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/messageService/lib/Codec.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/lib/PauseManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/messageService/lib/PauseManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/messageService/lib/PauseManager.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/messageService/lib/PauseManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/messageService/lib/PauseManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/lib/RateLimiter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/messageService/lib/RateLimiter.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/messageService/lib/RateLimiter.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/messageService/lib/RateLimiter.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/messageService/lib/RateLimiter.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
+                }
+              ]
+            },
+            "contracts/messageService/lib/Rlp.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/messageService/lib/Rlp.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/messageService/lib/Rlp.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/messageService/lib/Rlp.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/messageService/lib/Rlp.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/lib/TimeLock.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/messageService/lib/TimeLock.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/messageService/lib/TimeLock.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/messageService/lib/TimeLock.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/messageService/lib/TimeLock.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/lib/TransactionDecoder.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2c715748618989e992dfb3bd480edace34ffb958",
+                    "timestamp": "2023-08-22T16:17:46Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/2c715748618989e992dfb3bd480edace34ffb958/contracts/messageService/lib/TransactionDecoder.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/messageService/lib/TransactionDecoder.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/messageService/lib/TransactionDecoder.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/messageService/lib/TransactionDecoder.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/messageService/lib/TransactionDecoder.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "813eaeacc87edddc7b25c7728cf57bce390dd48d",
+                    "timestamp": "2023-11-17T12:11:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/813eaeacc87edddc7b25c7728cf57bce390dd48d/contracts/messageService/lib/TransactionDecoder.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/messageService/MessageServiceBase.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/messageService/MessageServiceBase.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/messageService/MessageServiceBase.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/messageService/MessageServiceBase.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/messageService/MessageServiceBase.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "813eaeacc87edddc7b25c7728cf57bce390dd48d",
+                    "timestamp": "2023-11-17T12:11:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/813eaeacc87edddc7b25c7728cf57bce390dd48d/contracts/messageService/MessageServiceBase.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/tokenBridge/BridgedToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bb3691b67101e5cc9839b781af861defa81a2986",
+                    "timestamp": "2023-07-30T13:35:49Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/bb3691b67101e5cc9839b781af861defa81a2986/contracts/tokenBridge/BridgedToken.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/tokenBridge/BridgedToken.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/tokenBridge/BridgedToken.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/tokenBridge/interfaces/ITokenBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bb3691b67101e5cc9839b781af861defa81a2986",
+                    "timestamp": "2023-07-30T13:35:49Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/bb3691b67101e5cc9839b781af861defa81a2986/contracts/tokenBridge/interfaces/ITokenBridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "952bf56f92a903c6ce5dbe8ae62b44254fe5066f",
+                    "timestamp": "2023-08-08T18:42:16Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/952bf56f92a903c6ce5dbe8ae62b44254fe5066f/contracts/tokenBridge/interfaces/ITokenBridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dee21ef90436edbdc46b94c82255ec3876355c07",
+                    "timestamp": "2023-11-17T12:01:48Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/dee21ef90436edbdc46b94c82255ec3876355c07/contracts/tokenBridge/interfaces/ITokenBridge.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/tokenBridge/interfaces/ITokenBridge.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/tokenBridge/TokenBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bb3691b67101e5cc9839b781af861defa81a2986",
+                    "timestamp": "2023-07-30T13:35:49Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/bb3691b67101e5cc9839b781af861defa81a2986/contracts/tokenBridge/TokenBridge.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-03"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "952bf56f92a903c6ce5dbe8ae62b44254fe5066f",
+                    "timestamp": "2023-08-08T18:42:16Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/952bf56f92a903c6ce5dbe8ae62b44254fe5066f/contracts/tokenBridge/TokenBridge.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-03"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dee21ef90436edbdc46b94c82255ec3876355c07",
+                    "timestamp": "2023-11-17T12:01:48Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/dee21ef90436edbdc46b94c82255ec3876355c07/contracts/tokenBridge/TokenBridge.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-03"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/tokenBridge/TokenBridge.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-03"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/tokenBridge/TokenBridge.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-03"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c14ffa9798eba14c5fdb4a50f8e63d77abaf76ce",
+                    "timestamp": "2023-11-17T12:12:05Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/c14ffa9798eba14c5fdb4a50f8e63d77abaf76ce/contracts/tokenBridge/TokenBridge.sol"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-03"
+                  ]
+                }
+              ]
+            },
+            "contracts/ZkEvmV2Init.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/ZkEvmV2Init.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/ZkEvmV2Init.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/ZkEvmV2Init.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/ZkEvmV2Init.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/ZkEvmV2.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bb3691b67101e5cc9839b781af861defa81a2986",
+                    "timestamp": "2023-07-30T13:35:49Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/bb3691b67101e5cc9839b781af861defa81a2986/contracts/ZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ac6185e512ec924ff0df35bf6c68d9dc93422d77",
+                    "timestamp": "2023-08-22T16:06:33Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/ac6185e512ec924ff0df35bf6c68d9dc93422d77/contracts/ZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f3fdf32bdd3183d9bfb24e958043821f75144070",
+                    "timestamp": "2023-11-17T12:00:55Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/f3fdf32bdd3183d9bfb24e958043821f75144070/contracts/ZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0949c4096664e613f73ed3ce51c32f97fc56cdef",
+                    "timestamp": "2023-11-17T12:02:22Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0949c4096664e613f73ed3ce51c32f97fc56cdef/contracts/ZkEvmV2.sol"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4f6dc3663c4825c7a51d5ef3c59ffe455ed13285",
+                    "timestamp": "2023-11-17T12:02:43Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/4f6dc3663c4825c7a51d5ef3c59ffe455ed13285/contracts/ZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8b887f7304d96b6c7ac994115287576f3bd59d04",
+                    "timestamp": "2023-11-17T12:09:26Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/8b887f7304d96b6c7ac994115287576f3bd59d04/contracts/ZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c7633b325542b442f98b9255b415cbe1c2354aa6",
+                    "timestamp": "2023-11-17T12:11:17Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/c7633b325542b442f98b9255b415cbe1c2354aa6/contracts/ZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "813eaeacc87edddc7b25c7728cf57bce390dd48d",
+                    "timestamp": "2023-11-17T12:11:42Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/813eaeacc87edddc7b25c7728cf57bce390dd48d/contracts/ZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0b5eb9870a8ec3805f522fafa3d43650ed019c42",
+                    "timestamp": "2023-11-17T12:12:30Z",
+                    "url": "https://github.com/Consensys/linea-contracts-fix/blob/0b5eb9870a8ec3805f522fafa3d43650ed019c42/contracts/ZkEvmV2.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

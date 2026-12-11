@@ -1,0 +1,2404 @@
+{
+  "schema_version": "1.8.0",
+  "project": "lido",
+  "reports": [
+    {
+      "id": "zellic-lido-scroll-lido-gateway-2024-01",
+      "report_file": "zellic-lido-scroll-lido-gateway-2024-01.md",
+      "title": "Lido Gateway Smart Contract Security Assessment",
+      "description": "Security assessment of the Lido wstETH gateway contracts for Scroll (L1/L2 gateways, the L2 wstETH token and gateway manager) and the Scroll governance bridge executor that relays Lido governance proposals.",
+      "isRelevant": true,
+      "unlisted": "excluded",
+      "auditor": "Zellic",
+      "report_date": "2024-01-23",
+      "repositories": [
+        {
+          "id": "scroll-tech/scroll",
+          "url": "https://github.com/scroll-tech/scroll"
+        },
+        {
+          "id": "scroll-tech/governance-crosschain-bridges",
+          "url": "https://github.com/scroll-tech/governance-crosschain-bridges"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "scroll-tech/scroll",
+          "paths": {
+            "contracts/src/lido/L1LidoGateway.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69224ebb935d499c055c7859c1c8ade57244249c",
+                    "timestamp": "2024-01-16T18:25:41Z",
+                    "url": "https://github.com/scroll-tech/scroll/commit/69224ebb935d499c055c7859c1c8ade57244249c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/src/lido/L2LidoGateway.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69224ebb935d499c055c7859c1c8ade57244249c",
+                    "timestamp": "2024-01-16T18:25:41Z",
+                    "url": "https://github.com/scroll-tech/scroll/commit/69224ebb935d499c055c7859c1c8ade57244249c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/src/lido/L2WstETHToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69224ebb935d499c055c7859c1c8ade57244249c",
+                    "timestamp": "2024-01-16T18:25:41Z",
+                    "url": "https://github.com/scroll-tech/scroll/commit/69224ebb935d499c055c7859c1c8ade57244249c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/src/lido/LidoBridgeableTokens.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69224ebb935d499c055c7859c1c8ade57244249c",
+                    "timestamp": "2024-01-16T18:25:41Z",
+                    "url": "https://github.com/scroll-tech/scroll/commit/69224ebb935d499c055c7859c1c8ade57244249c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/src/lido/LidoGatewayManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69224ebb935d499c055c7859c1c8ade57244249c",
+                    "timestamp": "2024-01-16T18:25:41Z",
+                    "url": "https://github.com/scroll-tech/scroll/commit/69224ebb935d499c055c7859c1c8ade57244249c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "scroll-tech/governance-crosschain-bridges",
+          "paths": {
+            "contracts/bridges/ScrollBridgeExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d023beed13f9b7f77c062b8fee43476788e48343",
+                    "timestamp": "2023-12-22T03:32:35Z",
+                    "url": "https://github.com/scroll-tech/governance-crosschain-bridges/commit/d023beed13f9b7f77c062b8fee43476788e48343"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ackee-lido-steth-on-optimism-2024-06",
+      "report_file": "ackee-lido-steth-on-optimism-2024-06.md",
+      "title": "Lido: stETH on Optimism Audit Summary",
+      "description": "Security review of the Lido L2 bridge contracts that bring rebasable stETH to OP Stack chains (token bridges, token rate oracle and pusher, bridged ERC-20 tokens), followed by two fix reviews and an extended-scope review of the remaining contracts.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Ackee Blockchain",
+      "report_date": "2024-06-18",
+      "repositories": [
+        {
+          "id": "lidofinance/lido-l2-with-steth",
+          "url": "https://github.com/lidofinance/lido-l2-with-steth"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/lido-l2-with-steth",
+          "paths": {
+            "contracts/lido/TokenRateNotifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/CrossDomainEnabled.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/L1ERC20ExtendedTokensBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/L1LidoTokensBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/L2ERC20ExtendedTokensBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/OpStackTokenRatePusher.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/RebasableAndNonRebasableTokens.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/TokenRateOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20Bridged.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20BridgedPermit.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20Core.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20Metadata.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20RebasableBridged.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20RebasableBridgedPermit.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/token/PermitExtension.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9d6f66c085c03652345df1c4c948ef45e39db42b",
+                    "timestamp": "2024-05-02T08:15:08Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/9d6f66c085c03652345df1c4c948ef45e39db42b"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/DepositDataCodec.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/UnstructuredRefStorage.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/UnstructuredStorage.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/TokenRateAndUpdateTimestampProvider.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a479315aef0197ccdfa9b87e0eae4eb9e53e3950",
+                    "timestamp": "2024-05-31T15:23:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a479315aef0197ccdfa9b87e0eae4eb9e53e3950"
+                  },
+                  "status": "not_audited"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/proxy/OssifiableProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/utils/Versioned.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/BridgingManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-steth-on-optimism-2024-10",
+      "report_file": "mixbytes-lido-steth-on-optimism-2024-10.md",
+      "title": "Lido stETH on Optimism Security Audit Report",
+      "description": "Audit of the Lido L2 contracts that bridge wstETH and rebasable stETH between Ethereum and OP Stack rollups, including the token bridges, token rate oracle and bridged token implementations, with a re-audit of the fixes and deployment verification.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2024-10-14",
+      "repositories": [
+        {
+          "id": "lidofinance/lido-l2-with-steth",
+          "url": "https://github.com/lidofinance/lido-l2-with-steth"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/lido-l2-with-steth",
+          "paths": {
+            "contracts/BridgingManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/DepositDataCodec.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/ECDSA.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/SignatureChecker.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/UnstructuredRefStorage.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/UnstructuredStorage.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/lido/TokenRateNotifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/CrossDomainEnabled.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/L1ERC20ExtendedTokensBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/L1LidoTokensBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/L2ERC20ExtendedTokensBridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/OpStackTokenRatePusher.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/RebasableAndNonRebasableTokens.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/TokenRateOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20Bridged.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20BridgedPermit.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20Core.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20Metadata.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20RebasableBridged.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c",
+                    "timestamp": "2024-06-18T14:23:10Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/8f19e1101a211c8f3d42af7ffcb87ab0ebcf750c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/token/ERC20RebasableBridgedPermit.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/token/PermitExtension.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/utils/Versioned.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f2ef873244b83971208efb95da3cf672f16f4d8",
+                    "timestamp": "2024-04-22T21:06:45Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/3f2ef873244b83971208efb95da3cf672f16f4d8"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "792071cdeaf61de927cc144e8c1c02d5f5996a01",
+                    "timestamp": "2024-04-24T14:13:49Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/792071cdeaf61de927cc144e8c1c02d5f5996a01"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/optimism/TokenRateAndUpdateTimestampProvider.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a31049ac8828d6d6a214b63279ff678101d55308",
+                    "timestamp": "2024-06-06T12:01:11Z",
+                    "url": "https://github.com/lidofinance/lido-l2-with-steth/commit/a31049ac8828d6d6a214b63279ff678101d55308"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-adi-2024-10",
+      "report_file": "mixbytes-lido-adi-2024-10.md",
+      "title": "Lido a.DI Security Audit Report",
+      "description": "Audit of the Lido fork of the Aave Delivery Infrastructure (a.DI): the cross-chain controller, forwarder, receiver, bridge adapters and the cross-chain executor used to deliver Lido governance decisions to other chains, plus two bgd-labs solidity-utils contracts.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2024-10-14",
+      "repositories": [
+        {
+          "id": "lidofinance/aave-delivery-infrastructure",
+          "url": "https://github.com/lidofinance/aave-delivery-infrastructure"
+        },
+        {
+          "id": "bgd-labs/solidity-utils",
+          "url": "https://github.com/bgd-labs/solidity-utils"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/aave-delivery-infrastructure",
+          "paths": {
+            "src/Lido/contracts/BridgeExecutorBase.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/Lido/contracts/CrossChainExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/BaseCrossChainController.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/CrossChainController.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/CrossChainForwarder.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/CrossChainReceiver.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/BaseAdapter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/ccip/CCIPAdapter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/ccip/ICCIPAdapter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/ccip/lib/Client.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/hyperLane/HyperLaneAdapter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/hyperLane/libs/StandardHookMetadata.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/hyperLane/libs/TypeCasts.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/layerZero/LayerZeroAdapter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/layerZero/libs/BytesLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/layerZero/libs/ExecutorOptions.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/layerZero/libs/OptionsBuilder.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/polygon/PolygonAdapterBase.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/polygon/PolygonAdapterEthereum.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/polygon/PolygonAdapterPolygon.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/polygon/tunnel/FxTunnelEthereum.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/polygon/tunnel/FxTunnelPolygon.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/adapters/wormhole/WormholeAdapter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/libs/ChainIds.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/libs/EncodingUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/libs/Errors.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "41c81975c2ce5b430b283e6f4aab922c3bde1555",
+                    "timestamp": "2024-03-28T16:04:45Z",
+                    "url": "https://github.com/lidofinance/aave-delivery-infrastructure/commit/41c81975c2ce5b430b283e6f4aab922c3bde1555"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "bgd-labs/solidity-utils",
+          "paths": {
+            "src/contracts/access-control/OwnableWithGuardian.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "56720adb8b751c3742a5f9b8c5bcb8a9446ba941",
+                    "timestamp": "2023-08-10T13:16:35Z",
+                    "url": "https://github.com/bgd-labs/solidity-utils/commit/56720adb8b751c3742a5f9b8c5bcb8a9446ba941"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/contracts/utils/Rescuable.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "56720adb8b751c3742a5f9b8c5bcb8a9446ba941",
+                    "timestamp": "2023-08-10T13:16:35Z",
+                    "url": "https://github.com/bgd-labs/solidity-utils/commit/56720adb8b751c3742a5f9b8c5bcb8a9446ba941"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "trail-of-bits-lido-chainlink-csr-direct-staking-2025-02",
+      "report_file": "trail-of-bits-lido-chainlink-csr-direct-staking-2025-02.md",
+      "title": "Chainlink - Custom Senders and Receivers Security Assessment",
+      "description": "Security assessment of the Chainlink Custom Sender-Receiver (CSR) contracts used for L2 direct staking into Lido and other staking protocols over CCIP: senders, receivers, bridge adapters, oracle pool and price oracles. Includes a fix review and a limited review of a later pull request adding referral support to CustomSender.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Trail of Bits",
+      "report_date": "2025-02-25",
+      "repositories": [
+        {
+          "id": "Aphyla/chainlink-csr",
+          "url": "https://github.com/Aphyla/chainlink-csr"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Aphyla/chainlink-csr",
+          "paths": {
+            "contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e08c07ec55bbe32f447b450d915f6813eac6cc7",
+                    "timestamp": "2024-08-10T10:39:39Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/8e08c07ec55bbe32f447b450d915f6813eac6cc7"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "5f28a1e20e2851ec5d442ab97c0bff9db62aacd3",
+                    "timestamp": "2024-09-04T16:41:48Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/5f28a1e20e2851ec5d442ab97c0bff9db62aacd3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/senders/CustomSender.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e08c07ec55bbe32f447b450d915f6813eac6cc7",
+                    "timestamp": "2024-08-10T10:39:39Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/8e08c07ec55bbe32f447b450d915f6813eac6cc7"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bc29a7a46255df6b31866e0673dab5fd91825616",
+                    "timestamp": "2024-09-04T15:45:58Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/bc29a7a46255df6b31866e0673dab5fd91825616"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "5f28a1e20e2851ec5d442ab97c0bff9db62aacd3",
+                    "timestamp": "2024-09-04T16:41:48Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/5f28a1e20e2851ec5d442ab97c0bff9db62aacd3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f26939ca5a9ee0e4642d45459d695fb1b32a3d39",
+                    "timestamp": "2024-09-04T19:24:22Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/f26939ca5a9ee0e4642d45459d695fb1b32a3d39"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eff98953158d96e54f7d8135df7786d08eb888e2",
+                    "timestamp": "2025-03-12T15:56:06Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/eff98953158d96e54f7d8135df7786d08eb888e2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/ccip/CCIPDefensiveReceiverUpgradeable.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e08c07ec55bbe32f447b450d915f6813eac6cc7",
+                    "timestamp": "2024-08-10T10:39:39Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/8e08c07ec55bbe32f447b450d915f6813eac6cc7"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "5f28a1e20e2851ec5d442ab97c0bff9db62aacd3",
+                    "timestamp": "2024-09-04T16:41:48Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/5f28a1e20e2851ec5d442ab97c0bff9db62aacd3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f26939ca5a9ee0e4642d45459d695fb1b32a3d39",
+                    "timestamp": "2024-09-04T19:24:22Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/f26939ca5a9ee0e4642d45459d695fb1b32a3d39"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/utils/OraclePool.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e08c07ec55bbe32f447b450d915f6813eac6cc7",
+                    "timestamp": "2024-08-10T10:39:39Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/8e08c07ec55bbe32f447b450d915f6813eac6cc7"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CHAINLINK-CSR-3"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "5f28a1e20e2851ec5d442ab97c0bff9db62aacd3",
+                    "timestamp": "2024-09-04T16:41:48Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/5f28a1e20e2851ec5d442ab97c0bff9db62aacd3"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "TOB-CHAINLINK-CSR-3"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9566cacf411d2f8324b84d152b82f5ec809abd01",
+                    "timestamp": "2024-09-10T12:56:12Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/9566cacf411d2f8324b84d152b82f5ec809abd01"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/senders/CustomSenderReferral.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eff98953158d96e54f7d8135df7786d08eb888e2",
+                    "timestamp": "2025-03-12T15:56:06Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/eff98953158d96e54f7d8135df7786d08eb888e2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/ICustomSenderReferral.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "eff98953158d96e54f7d8135df7786d08eb888e2",
+                    "timestamp": "2025-03-12T15:56:06Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/eff98953158d96e54f7d8135df7786d08eb888e2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-l2-direct-staking-linea-adapter-2026-08",
+      "report_file": "mixbytes-lido-l2-direct-staking-linea-adapter-2026-08.md",
+      "title": "Lido L2 Direct Staking (Linea Adapter) Security Audit Report",
+      "description": "Audit of the Linea L1-to-L2 bridge adapter and fee codec of the Chainlink CSR-based Lido L2 direct-staking system, later extended to the L2 pricing subsystem (PriceOracle, PriceConverterOracle, their interfaces and OraclePool), with mainnet deployment verification.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded",
+      "auditor": "MixBytes",
+      "report_date": "2026-08-04",
+      "repositories": [
+        {
+          "id": "Aphyla/chainlink-csr",
+          "url": "https://github.com/Aphyla/chainlink-csr"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "Aphyla/chainlink-csr",
+          "paths": {
+            "contracts/adapters/LineaAdapterL1toL2.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "62108f7b6cc664e36dbc8100c4b48974d59f572e",
+                    "timestamp": "2025-10-23T15:04:05Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/62108f7b6cc664e36dbc8100c4b48974d59f572e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/libraries/FeeCodec.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "62108f7b6cc664e36dbc8100c4b48974d59f572e",
+                    "timestamp": "2025-10-23T15:04:05Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/62108f7b6cc664e36dbc8100c4b48974d59f572e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/utils/PriceOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "34344f5b247de110c74c18df6b445ab1cb238f5e",
+                    "timestamp": "2026-03-28T16:52:14Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/34344f5b247de110c74c18df6b445ab1cb238f5e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/utils/PriceConverterOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "34344f5b247de110c74c18df6b445ab1cb238f5e",
+                    "timestamp": "2026-03-28T16:52:14Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/34344f5b247de110c74c18df6b445ab1cb238f5e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IPriceOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "34344f5b247de110c74c18df6b445ab1cb238f5e",
+                    "timestamp": "2026-03-28T16:52:14Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/34344f5b247de110c74c18df6b445ab1cb238f5e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IPriceConverterOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "34344f5b247de110c74c18df6b445ab1cb238f5e",
+                    "timestamp": "2026-03-28T16:52:14Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/34344f5b247de110c74c18df6b445ab1cb238f5e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "34344f5b247de110c74c18df6b445ab1cb238f5e",
+                    "timestamp": "2026-03-28T16:52:14Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/34344f5b247de110c74c18df6b445ab1cb238f5e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/utils/OraclePool.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "34344f5b247de110c74c18df6b445ab1cb238f5e",
+                    "timestamp": "2026-03-28T16:52:14Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/34344f5b247de110c74c18df6b445ab1cb238f5e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/receivers/CustomReceiver.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "62108f7b6cc664e36dbc8100c4b48974d59f572e",
+                    "timestamp": "2025-10-23T15:04:05Z",
+                    "url": "https://github.com/Aphyla/chainlink-csr/commit/62108f7b6cc664e36dbc8100c4b48974d59f572e"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-l2-direct-staking-2026-09",
+      "report_file": "mixbytes-lido-l2-direct-staking-2026-09.md",
+      "title": "Lido L2 Direct Staking Security Audit Report",
+      "description": "Audit of the Lido L2 direct-staking automation layer: CREReceiver, the entry point for Chainlink CRE forwarder reports, and SyncTrigger, the rate-limited contract that triggers CCIP syncs of pooled WETH to L1, with a re-audit and mainnet deployment verification.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded",
+      "auditor": "MixBytes",
+      "report_date": "2026-09-03",
+      "repositories": [
+        {
+          "id": "lidofinance/l2-direct-staking",
+          "url": "https://github.com/lidofinance/l2-direct-staking"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/l2-direct-staking",
+          "paths": {
+            "src/cre/CREReceiver.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1838eb5fb177ec775b268812ae4a9ee5b5d7a62c",
+                    "timestamp": "2026-06-11T07:54:17Z",
+                    "url": "https://github.com/lidofinance/l2-direct-staking/commit/1838eb5fb177ec775b268812ae4a9ee5b5d7a62c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "27dead7488961fa74f47da2687b2d94dd4f83976",
+                    "timestamp": "2026-06-19T08:46:55Z",
+                    "url": "https://github.com/lidofinance/l2-direct-staking/commit/27dead7488961fa74f47da2687b2d94dd4f83976"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/SyncTrigger.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1838eb5fb177ec775b268812ae4a9ee5b5d7a62c",
+                    "timestamp": "2026-06-11T07:54:17Z",
+                    "url": "https://github.com/lidofinance/l2-direct-staking/commit/1838eb5fb177ec775b268812ae4a9ee5b5d7a62c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "27dead7488961fa74f47da2687b2d94dd4f83976",
+                    "timestamp": "2026-06-19T08:46:55Z",
+                    "url": "https://github.com/lidofinance/l2-direct-staking/commit/27dead7488961fa74f47da2687b2d94dd4f83976"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3d1d484c31d39881cdbe8423614e3043e89e027f",
+                    "timestamp": "2026-07-28T16:19:41Z",
+                    "url": "https://github.com/lidofinance/l2-direct-staking/commit/3d1d484c31d39881cdbe8423614e3043e89e027f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

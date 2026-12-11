@@ -1,0 +1,3912 @@
+{
+ "schema_version": "1.8.0",
+ "project": "lido",
+ "reports": [
+  {
+   "id": "ackee-lido-csm-2024-10",
+   "report_file": "ackee-lido-csm-2024-10.md",
+   "title": "Lido Community Staking Module Audit",
+   "description": "Security review with fuzzing of the Lido Community Staking Module contracts (all of src except interfaces) and the CSMSettleELStealingPenalty Easy Track factory. A fix review of the changes at the final commit and a mainnet deployment verification followed.",
+   "isRelevant": true,
+   "unlisted": "not_mentioned",
+   "auditor": "Ackee Blockchain Security",
+   "report_date": "2024-10-14",
+   "repositories": [
+    {
+     "id": "lidofinance/staking-modules",
+     "url": "https://github.com/lidofinance/staking-modules"
+    },
+    {
+     "id": "lidofinance/easy-track",
+     "url": "https://github.com/lidofinance/easy-track"
+    }
+   ],
+   "scopes": [
+    {
+     "repository": "lidofinance/staking-modules",
+     "paths": {
+      "src": {
+       "path_kind": "directory_recursive",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "8ce9441dce1001c93d75d065f051013ad5908976",
+          "timestamp": "2024-07-16T12:01:39Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/8ce9441dce1001c93d75d065f051013ad5908976"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/interfaces": {
+       "path_kind": "directory_recursive",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "8ce9441dce1001c93d75d065f051013ad5908976",
+          "timestamp": "2024-07-16T12:01:39Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/8ce9441dce1001c93d75d065f051013ad5908976"
+         },
+         "status": "not_audited"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "repository": "lidofinance/easy-track",
+     "paths": {
+      "contracts/EVMScriptFactories/CSMSettleELStealingPenalty.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "13f78f1ec44436abfb1b2a55f640e2178f79d029",
+          "timestamp": "2024-07-22T08:42:43Z",
+          "url": "https://github.com/lidofinance/easy-track/commit/13f78f1ec44436abfb1b2a55f640e2178f79d029"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mixbytes-lido-csm-2024-10",
+   "report_file": "mixbytes-lido-csm-2024-10.md",
+   "title": "Lido CSM Security Audit Report",
+   "description": "Audit of the Lido Community Staking Module contracts together with the related Lido core contracts (Staking Router, Node Operators Registry, Deposit Security Module, oracles), two Easy Track factories and the DataBus contract. Fixes were re-audited over several follow-up commits up to the deployed version.",
+   "isRelevant": true,
+   "unlisted": "not_mentioned",
+   "auditor": "MixBytes",
+   "report_date": "2024-10-15",
+   "repositories": [
+    {
+     "id": "lidofinance/staking-modules",
+     "url": "https://github.com/lidofinance/staking-modules"
+    },
+    {
+     "id": "lidofinance/core",
+     "url": "https://github.com/lidofinance/core"
+    },
+    {
+     "id": "lidofinance/easy-track",
+     "url": "https://github.com/lidofinance/easy-track"
+    },
+    {
+     "id": "lidofinance/data-bus",
+     "url": "https://github.com/lidofinance/data-bus"
+    }
+   ],
+   "scopes": [
+    {
+     "repository": "lidofinance/staking-modules",
+     "paths": {
+      "src/CSFeeDistributor.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/CSAccounting.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/CSFeeOracle.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/CSVerifier.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/CSModule.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/CSEarlyAdoption.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/base-oracle/HashConsensus.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/base-oracle/BaseOracle.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/SigningKeys.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/proxy/OssifiableProxy.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/TransientUintUintMapLib.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/NOAddresses.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/ValidatorCountsReport.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/utils/PausableUntil.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/utils/Versioned.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/Types.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/SSZ.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/GIndex.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/QueueLib.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/AssetRecovererLib.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/UnstructuredStorage.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/abstract/CSBondLock.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/abstract/CSBondCurve.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/abstract/CSBondCore.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/abstract/AssetRecoverer.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "repository": "lidofinance/core",
+     "paths": {
+      "contracts/0.4.24/nos/NodeOperatorsRegistry.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "contracts/0.8.9/DepositSecurityModule.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "contracts/0.8.9/StakingRouter.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "contracts/0.8.9/oracle/AccountingOracle.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "contracts/0.8.9/sanity_checks/OracleReportSanityChecker.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "contracts/common/lib/MinFirstAllocationStrategy.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "repository": "lidofinance/easy-track",
+     "paths": {
+      "contracts/EVMScriptFactories/UpdateTargetValidatorLimits.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "6d63d68f8d01668114dc46e170a24e400976d950",
+          "timestamp": "2024-04-15T17:04:30Z",
+          "url": "https://github.com/lidofinance/easy-track/commit/6d63d68f8d01668114dc46e170a24e400976d950"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "contracts/EVMScriptFactories/CSMSettleELStealingPenalty.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "13f78f1ec44436abfb1b2a55f640e2178f79d029",
+          "timestamp": "2024-07-22T08:42:43Z",
+          "url": "https://github.com/lidofinance/easy-track/commit/13f78f1ec44436abfb1b2a55f640e2178f79d029"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "repository": "lidofinance/data-bus",
+     "paths": {
+      "contracts/DataBus.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "638933f0e0740e049328b6e2dba616a4b93d1e64",
+          "timestamp": "2024-08-14T11:48:26Z",
+          "url": "https://github.com/lidofinance/data-bus/commit/638933f0e0740e049328b6e2dba616a4b93d1e64"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ackee-lido-csm-2025-04",
+   "report_file": "ackee-lido-csm-2025-04.md",
+   "title": "Lido Community Staking Module Audit (Revision 3.0)",
+   "description": "Updated edition of the Community Staking Module security review that adds revision 3.0: a review of the removal of validator slashing reporting from CSVerifier ahead of Pectra, with deployment verification of the new CSVerifier. Earlier revisions cover all of src except interfaces and the CSMSettleELStealingPenalty Easy Track factory.",
+   "isRelevant": true,
+   "unlisted": "not_mentioned",
+   "auditor": "Ackee Blockchain Security",
+   "report_date": "2025-04-08",
+   "repositories": [
+    {
+     "id": "lidofinance/staking-modules",
+     "url": "https://github.com/lidofinance/staking-modules"
+    },
+    {
+     "id": "lidofinance/easy-track",
+     "url": "https://github.com/lidofinance/easy-track"
+    }
+   ],
+   "scopes": [
+    {
+     "repository": "lidofinance/staking-modules",
+     "paths": {
+      "src": {
+       "path_kind": "directory_recursive",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "8ce9441dce1001c93d75d065f051013ad5908976",
+          "timestamp": "2024-07-16T12:01:39Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/8ce9441dce1001c93d75d065f051013ad5908976"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/interfaces": {
+       "path_kind": "directory_recursive",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "8ce9441dce1001c93d75d065f051013ad5908976",
+          "timestamp": "2024-07-16T12:01:39Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/8ce9441dce1001c93d75d065f051013ad5908976"
+         },
+         "status": "not_audited"
+        }
+       ]
+      },
+      "src/CSVerifier.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "3469910c0d29a54b37d0c4de3cf527a3e7be2099",
+          "timestamp": "2025-01-17T12:14:53Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/3469910c0d29a54b37d0c4de3cf527a3e7be2099"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "repository": "lidofinance/easy-track",
+     "paths": {
+      "contracts/EVMScriptFactories/CSMSettleELStealingPenalty.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "13f78f1ec44436abfb1b2a55f640e2178f79d029",
+          "timestamp": "2024-07-22T08:42:43Z",
+          "url": "https://github.com/lidofinance/easy-track/commit/13f78f1ec44436abfb1b2a55f640e2178f79d029"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "mixbytes-lido-csm-2025-07",
+   "report_file": "mixbytes-lido-csm-2025-07.md",
+   "title": "Lido CSM Security Audit Report (July 2025 update)",
+   "description": "Updated edition of the Community Staking Module audit covering the CSM contracts, related Lido core contracts, two Easy Track factories and DataBus. It adds the review of two later CSVerifier updates and of the vote script rotating the verifier.",
+   "isRelevant": true,
+   "unlisted": "not_mentioned",
+   "auditor": "MixBytes",
+   "report_date": "2025-07-18",
+   "repositories": [
+    {
+     "id": "lidofinance/staking-modules",
+     "url": "https://github.com/lidofinance/staking-modules"
+    },
+    {
+     "id": "lidofinance/core",
+     "url": "https://github.com/lidofinance/core"
+    },
+    {
+     "id": "lidofinance/easy-track",
+     "url": "https://github.com/lidofinance/easy-track"
+    },
+    {
+     "id": "lidofinance/data-bus",
+     "url": "https://github.com/lidofinance/data-bus"
+    }
+   ],
+   "scopes": [
+    {
+     "repository": "lidofinance/staking-modules",
+     "paths": {
+      "src/CSFeeDistributor.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/CSAccounting.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/CSFeeOracle.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/CSVerifier.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "3469910c0d29a54b37d0c4de3cf527a3e7be2099",
+          "timestamp": "2025-01-17T12:14:53Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/3469910c0d29a54b37d0c4de3cf527a3e7be2099"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d29a0bf4dac8d78550016beb82dbf16431db5ced",
+          "timestamp": "2025-06-30T13:47:35Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d29a0bf4dac8d78550016beb82dbf16431db5ced"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/CSModule.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/CSEarlyAdoption.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/base-oracle/HashConsensus.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/base-oracle/BaseOracle.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/SigningKeys.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/proxy/OssifiableProxy.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/TransientUintUintMapLib.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/NOAddresses.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/ValidatorCountsReport.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/utils/PausableUntil.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/utils/Versioned.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/Types.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/SSZ.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/GIndex.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/QueueLib.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/AssetRecovererLib.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/lib/UnstructuredStorage.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/abstract/CSBondLock.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/abstract/CSBondCurve.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/abstract/CSBondCore.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/abstract/AssetRecoverer.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "a898d045b63303294752d1a60ad9dfe8d8ba69ca",
+          "timestamp": "2024-08-07T10:07:05Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/a898d045b63303294752d1a60ad9dfe8d8ba69ca"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b33a2a0c8679319c4befd0c92c84107fa2bd1",
+          "timestamp": "2024-09-13T07:32:34Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b33a2a0c8679319c4befd0c92c84107fa2bd1"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "cdc6e335ae907a5ba1160091824ce2ebe2e0842f",
+          "timestamp": "2024-09-26T09:41:31Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/cdc6e335ae907a5ba1160091824ce2ebe2e0842f"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "9c7d014844395b37a64b3ca4ed5dc27de0af23a5",
+          "timestamp": "2024-10-01T08:09:41Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/9c7d014844395b37a64b3ca4ed5dc27de0af23a5"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "347496df916c3b987a7f3fe8b0bd85c9b62ad730",
+          "timestamp": "2024-10-04T08:18:50Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/347496df916c3b987a7f3fe8b0bd85c9b62ad730"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "repository": "lidofinance/core",
+     "paths": {
+      "contracts/0.4.24/nos/NodeOperatorsRegistry.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "contracts/0.8.9/DepositSecurityModule.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "contracts/0.8.9/StakingRouter.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "contracts/0.8.9/oracle/AccountingOracle.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "contracts/0.8.9/sanity_checks/OracleReportSanityChecker.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "contracts/common/lib/MinFirstAllocationStrategy.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "fafa232a7b3522fdee5600c345b5186b4bcb7ada",
+          "timestamp": "2024-07-19T15:49:13Z",
+          "url": "https://github.com/lidofinance/core/commit/fafa232a7b3522fdee5600c345b5186b4bcb7ada"
+         },
+         "status": "audited_with_no_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "1ffbb7e49e112fcac678f59bf63ba57a7e522874",
+          "timestamp": "2024-09-25T10:36:16Z",
+          "url": "https://github.com/lidofinance/core/commit/1ffbb7e49e112fcac678f59bf63ba57a7e522874"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "repository": "lidofinance/easy-track",
+     "paths": {
+      "contracts/EVMScriptFactories/UpdateTargetValidatorLimits.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "6d63d68f8d01668114dc46e170a24e400976d950",
+          "timestamp": "2024-04-15T17:04:30Z",
+          "url": "https://github.com/lidofinance/easy-track/commit/6d63d68f8d01668114dc46e170a24e400976d950"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "contracts/EVMScriptFactories/CSMSettleELStealingPenalty.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "13f78f1ec44436abfb1b2a55f640e2178f79d029",
+          "timestamp": "2024-07-22T08:42:43Z",
+          "url": "https://github.com/lidofinance/easy-track/commit/13f78f1ec44436abfb1b2a55f640e2178f79d029"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "repository": "lidofinance/data-bus",
+     "paths": {
+      "contracts/DataBus.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "638933f0e0740e049328b6e2dba616a4b93d1e64",
+          "timestamp": "2024-08-14T11:48:26Z",
+          "url": "https://github.com/lidofinance/data-bus/commit/638933f0e0740e049328b6e2dba616a4b93d1e64"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "code4rena-lido-csm-v2-2025-08",
+   "report_file": "code4rena-lido-csm-v2-2025-08.md",
+   "title": "Lido Finance Smart Contract Security Assessment",
+   "description": "Competitive audit of the Lido Community Staking Module v2 Solidity contracts, taken from a pinned commit of the community-staking-module repository. It reported no High or Medium vulnerabilities.",
+   "isRelevant": true,
+   "unlisted": "not_mentioned",
+   "auditor": "Code4rena",
+   "report_date": null,
+   "repositories": [
+    {
+     "id": "lidofinance/staking-modules",
+     "url": "https://github.com/lidofinance/staking-modules"
+    },
+    {
+     "id": "code-423n4/2025-07-lido-finance",
+     "url": "https://github.com/code-423n4/2025-07-lido-finance"
+    }
+   ],
+   "scopes": [
+    {
+     "repository": "lidofinance/staking-modules",
+     "paths": {
+      "src/CSAccounting.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/CSEjector.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/CSExitPenalties.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/CSFeeDistributor.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/CSFeeOracle.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/CSModule.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/CSParametersRegistry.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/CSStrikes.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/CSVerifier.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/PermissionlessGate.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/VettedGate.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/VettedGateFactory.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/abstract/AssetRecoverer.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/abstract/CSBondCore.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/abstract/CSBondCurve.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/abstract/CSBondLock.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/abstract/ExitTypes.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/AssetRecovererLib.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/GIndex.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/NOAddresses.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/QueueLib.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/SSZ.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/SigningKeys.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/TransientUintUintMapLib.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/Types.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/UnstructuredStorage.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/ValidatorCountsReport.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/base-oracle/BaseOracle.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/base-oracle/HashConsensus.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/base-oracle/interfaces/IConsensusContract.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/base-oracle/interfaces/IReportAsyncProcessor.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/proxy/OssifiableProxy.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/utils/PausableUntil.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/lib/utils/Versioned.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "audited_with_no_major_findings"
+        }
+       ]
+      },
+      "src/interfaces": {
+       "path_kind": "directory_recursive",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "not_audited"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "ackee-lido-csm-v2-2025-09",
+   "report_file": "ackee-lido-csm-v2-2025-09.md",
+   "title": "Lido CSM v2 Audit",
+   "description": "Security review with fuzzing of Lido Community Staking Module v2 (all Solidity files in src except interfaces), followed by a fix review, a focused review of the CSVerifier proving logic, a review of later changes and a mainnet deployment verification. Two High findings in CSModule were fixed in the fix-review revision.",
+   "isRelevant": true,
+   "unlisted": "not_mentioned",
+   "auditor": "Ackee Blockchain Security",
+   "report_date": "2025-09-22",
+   "repositories": [
+    {
+     "id": "lidofinance/staking-modules",
+     "url": "https://github.com/lidofinance/staking-modules"
+    }
+   ],
+   "scopes": [
+    {
+     "repository": "lidofinance/staking-modules",
+     "paths": {
+      "src": {
+       "path_kind": "directory_recursive",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "59dc7845660bef7299bf8cc97f9c831f5588a8ba",
+          "timestamp": "2025-05-26T19:05:36Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/59dc7845660bef7299bf8cc97f9c831f5588a8ba"
+         },
+         "status": "audited_with_major_findings",
+         "major_finding_ids": [
+          "H1",
+          "H2"
+         ]
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b562719cca51070c9cede5e5a8505eca18684",
+          "timestamp": "2025-09-08T12:43:16Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b562719cca51070c9cede5e5a8505eca18684"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/CSModule.sol": {
+       "path_kind": "file",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "59dc7845660bef7299bf8cc97f9c831f5588a8ba",
+          "timestamp": "2025-05-26T19:05:36Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/59dc7845660bef7299bf8cc97f9c831f5588a8ba"
+         },
+         "status": "audited_with_major_findings",
+         "major_finding_ids": [
+          "H1",
+          "H2"
+         ]
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "d63d123f24e2ed2fb2f039238e7562a3d61532b2",
+          "timestamp": "2025-07-10T06:46:14Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/d63d123f24e2ed2fb2f039238e7562a3d61532b2"
+         },
+         "status": "partially_audited_without_major_findings"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b562719cca51070c9cede5e5a8505eca18684",
+          "timestamp": "2025-09-08T12:43:16Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b562719cca51070c9cede5e5a8505eca18684"
+         },
+         "status": "partially_audited_without_major_findings"
+        }
+       ]
+      },
+      "src/interfaces": {
+       "path_kind": "directory_recursive",
+       "kind": "evm",
+       "versions": [
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "59dc7845660bef7299bf8cc97f9c831f5588a8ba",
+          "timestamp": "2025-05-26T19:05:36Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/59dc7845660bef7299bf8cc97f9c831f5588a8ba"
+         },
+         "status": "not_audited"
+        },
+        {
+         "revision": {
+          "kind": "commit",
+          "commit": "0e4b562719cca51070c9cede5e5a8505eca18684",
+          "timestamp": "2025-09-08T12:43:16Z",
+          "url": "https://github.com/lidofinance/staking-modules/commit/0e4b562719cca51070c9cede5e5a8505eca18684"
+         },
+         "status": "not_audited"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

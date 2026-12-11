@@ -1,0 +1,872 @@
+{
+  "schema_version": "1.8.0",
+  "project": "lido",
+  "reports": [
+    {
+      "id": "cyfrin-lido-circuit-breaker-2026-05",
+      "report_file": "cyfrin-lido-circuit-breaker-2026-05.md",
+      "title": "Lido Circuit Breaker Audit Report",
+      "description": "Security audit (manual review plus Certora formal verification) of the Lido CircuitBreaker emergency pause manager and its Registry library. A post-audit fix commit that clears the heartbeat of a pauser left with no contracts was also reviewed and matched against the mainnet deployment.",
+      "isRelevant": true,
+      "unlisted": "excluded",
+      "auditor": "Cyfrin",
+      "report_date": "2026-05-01",
+      "repositories": [
+        {
+          "id": "lidofinance/circuit-breaker",
+          "url": "https://github.com/lidofinance/circuit-breaker"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/circuit-breaker",
+          "paths": {
+            "src/CircuitBreaker.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a9e4d1e30fafaaa4162029fe819833b35b21da0c",
+                    "timestamp": "2026-04-03T09:46:09Z",
+                    "url": "https://github.com/lidofinance/circuit-breaker/commit/a9e4d1e30fafaaa4162029fe819833b35b21da0c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b4b2fbc921b3191560a3fc62d502d4bb98ad99e1",
+                    "timestamp": "2026-04-14T10:55:57Z",
+                    "url": "https://github.com/lidofinance/circuit-breaker/commit/b4b2fbc921b3191560a3fc62d502d4bb98ad99e1"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/Registry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a9e4d1e30fafaaa4162029fe819833b35b21da0c",
+                    "timestamp": "2026-04-03T09:46:09Z",
+                    "url": "https://github.com/lidofinance/circuit-breaker/commit/a9e4d1e30fafaaa4162029fe819833b35b21da0c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b4b2fbc921b3191560a3fc62d502d4bb98ad99e1",
+                    "timestamp": "2026-04-14T10:55:57Z",
+                    "url": "https://github.com/lidofinance/circuit-breaker/commit/b4b2fbc921b3191560a3fc62d502d4bb98ad99e1"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyfrin-lido-circuit-breaker-formal-verification-2026-04",
+      "report_file": "cyfrin-lido-circuit-breaker-formal-verification-2026-04.md",
+      "title": "Formal Verification Report: CircuitBreaker",
+      "description": "Certora formal verification of 41 properties of the Lido CircuitBreaker contract and the registry state it keeps, run at the audit commit and at the mitigation commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Cyfrin",
+      "report_date": "2026-04-06",
+      "repositories": [
+        {
+          "id": "lidofinance/circuit-breaker",
+          "url": "https://github.com/lidofinance/circuit-breaker"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/circuit-breaker",
+          "paths": {
+            "src/CircuitBreaker.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a9e4d1e30fafaaa4162029fe819833b35b21da0c",
+                    "timestamp": "2026-04-03T09:46:09Z",
+                    "url": "https://github.com/lidofinance/circuit-breaker/commit/a9e4d1e30fafaaa4162029fe819833b35b21da0c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b01f13792e73b4dfc50e4aa093ab4dbf36802a",
+                    "timestamp": "2026-04-08T08:13:15Z",
+                    "url": "https://github.com/lidofinance/circuit-breaker/commit/30b01f13792e73b4dfc50e4aa093ab4dbf36802a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/Registry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a9e4d1e30fafaaa4162029fe819833b35b21da0c",
+                    "timestamp": "2026-04-03T09:46:09Z",
+                    "url": "https://github.com/lidofinance/circuit-breaker/commit/a9e4d1e30fafaaa4162029fe819833b35b21da0c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b01f13792e73b4dfc50e4aa093ab4dbf36802a",
+                    "timestamp": "2026-04-08T08:13:15Z",
+                    "url": "https://github.com/lidofinance/circuit-breaker/commit/30b01f13792e73b4dfc50e4aa093ab4dbf36802a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-circuit-breaker-2026-05",
+      "report_file": "mixbytes-lido-circuit-breaker-2026-05.md",
+      "title": "Lido CircuitBreaker Security Audit Report",
+      "description": "Security audit of the Lido CircuitBreaker emergency pause manager (LIP-34) and its Registry library, with a re-audit commit and verification of the mainnet deployment.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2026-05-01",
+      "repositories": [
+        {
+          "id": "lidofinance/circuit-breaker",
+          "url": "https://github.com/lidofinance/circuit-breaker"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/circuit-breaker",
+          "paths": {
+            "src/CircuitBreaker.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b01f13792e73b4dfc50e4aa093ab4dbf36802a",
+                    "timestamp": "2026-04-08T08:13:15Z",
+                    "url": "https://github.com/lidofinance/circuit-breaker/commit/30b01f13792e73b4dfc50e4aa093ab4dbf36802a"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b4b2fbc921b3191560a3fc62d502d4bb98ad99e1",
+                    "timestamp": "2026-04-14T10:55:57Z",
+                    "url": "https://github.com/lidofinance/circuit-breaker/commit/b4b2fbc921b3191560a3fc62d502d4bb98ad99e1"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/Registry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "30b01f13792e73b4dfc50e4aa093ab4dbf36802a",
+                    "timestamp": "2026-04-08T08:13:15Z",
+                    "url": "https://github.com/lidofinance/circuit-breaker/commit/30b01f13792e73b4dfc50e4aa093ab4dbf36802a"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pessimistic-lido-stonks-2023-12",
+      "report_file": "pessimistic-lido-stonks-2023-12.md",
+      "title": "Lido Stonks Security Analysis",
+      "description": "Security analysis of the Lido Stonks contracts, which swap treasury tokens through CoW Swap orders priced with Chainlink feeds, covering the entire repository. An updated version with fixes was reviewed afterwards.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Pessimistic",
+      "report_date": "2023-12-07",
+      "repositories": [
+        {
+          "id": "lidofinance/stonks",
+          "url": "https://github.com/lidofinance/stonks"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/stonks",
+          "paths": {
+            "contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8dc3711a4a11653b3d4e66b4b4e7dc0747e0c86e",
+                    "timestamp": "2023-11-27T12:21:51Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/8dc3711a4a11653b3d4e66b4b4e7dc0747e0c86e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ad6a9e83c095f5052e404bc13585ad2c752f242f",
+                    "timestamp": "2023-12-05T17:56:01Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/ad6a9e83c095f5052e404bc13585ad2c752f242f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ackee-lido-stonks-2024-03",
+      "report_file": "ackee-lido-stonks-2024-03.md",
+      "title": "Lido Finance Stonks",
+      "description": "Security review of the Lido Stonks contracts (Stonks, Order, AmountConverter, AssetRecoverer, Ownable and the factories), followed by a fix review and a verification of the mainnet deployment.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Ackee Blockchain",
+      "report_date": "2024-03-18",
+      "repositories": [
+        {
+          "id": "lidofinance/stonks",
+          "url": "https://github.com/lidofinance/stonks"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/stonks",
+          "paths": {
+            "contracts/Stonks.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4c51f220f5182a8d6a52504a003b610df1663784",
+                    "timestamp": "2024-02-08T07:24:15Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/4c51f220f5182a8d6a52504a003b610df1663784"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Order.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4c51f220f5182a8d6a52504a003b610df1663784",
+                    "timestamp": "2024-02-08T07:24:15Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/4c51f220f5182a8d6a52504a003b610df1663784"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "40af0bb3ede47b7666d402280b96f05e6c897546",
+                    "timestamp": "2024-03-15T13:01:20Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/40af0bb3ede47b7666d402280b96f05e6c897546"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/AmountConverter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4c51f220f5182a8d6a52504a003b610df1663784",
+                    "timestamp": "2024-02-08T07:24:15Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/4c51f220f5182a8d6a52504a003b610df1663784"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "40af0bb3ede47b7666d402280b96f05e6c897546",
+                    "timestamp": "2024-03-15T13:01:20Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/40af0bb3ede47b7666d402280b96f05e6c897546"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/AssetRecoverer.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4c51f220f5182a8d6a52504a003b610df1663784",
+                    "timestamp": "2024-02-08T07:24:15Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/4c51f220f5182a8d6a52504a003b610df1663784"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Ownable.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4c51f220f5182a8d6a52504a003b610df1663784",
+                    "timestamp": "2024-02-08T07:24:15Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/4c51f220f5182a8d6a52504a003b610df1663784"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/factories/StonksFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4c51f220f5182a8d6a52504a003b610df1663784",
+                    "timestamp": "2024-02-08T07:24:15Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/4c51f220f5182a8d6a52504a003b610df1663784"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/factories/AmountConverterFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4c51f220f5182a8d6a52504a003b610df1663784",
+                    "timestamp": "2024-02-08T07:24:15Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/4c51f220f5182a8d6a52504a003b610df1663784"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ackee-lido-stonks-2-2026-07",
+      "report_file": "ackee-lido-stonks-2-2026-07.md",
+      "title": "Lido Stonks 2.0",
+      "description": "Security review of Lido Stonks 2.0 covering all Solidity contracts of the repository except stubs and tests, with a fix review and deployment verification. Revision 2.0 reviews the later changes that add an optional receiver to StonksFactory, Stonks and Order.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Ackee Blockchain Security",
+      "report_date": "2026-07-28",
+      "repositories": [
+        {
+          "id": "lidofinance/stonks",
+          "url": "https://github.com/lidofinance/stonks"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/stonks",
+          "paths": {
+            "contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0c17c1ddd4a8e67e6ecf0f4838c731c84cb0352b",
+                    "timestamp": "2025-11-17T12:32:32Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/0c17c1ddd4a8e67e6ecf0f4838c731c84cb0352b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "325bfa6b87d081ad4d1369bb92c0b6de8e0af89f",
+                    "timestamp": "2025-11-19T16:13:34Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/325bfa6b87d081ad4d1369bb92c0b6de8e0af89f"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0669c4a50660912785e18861d9ef8108a86a3552",
+                    "timestamp": "2025-12-12T13:23:04Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/0669c4a50660912785e18861d9ef8108a86a3552"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/stubs": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0c17c1ddd4a8e67e6ecf0f4838c731c84cb0352b",
+                    "timestamp": "2025-11-17T12:32:32Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/0c17c1ddd4a8e67e6ecf0f4838c731c84cb0352b"
+                  },
+                  "status": "not_audited"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "325bfa6b87d081ad4d1369bb92c0b6de8e0af89f",
+                    "timestamp": "2025-11-19T16:13:34Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/325bfa6b87d081ad4d1369bb92c0b6de8e0af89f"
+                  },
+                  "status": "not_audited"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0669c4a50660912785e18861d9ef8108a86a3552",
+                    "timestamp": "2025-12-12T13:23:04Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/0669c4a50660912785e18861d9ef8108a86a3552"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            },
+            "contracts/test": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0c17c1ddd4a8e67e6ecf0f4838c731c84cb0352b",
+                    "timestamp": "2025-11-17T12:32:32Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/0c17c1ddd4a8e67e6ecf0f4838c731c84cb0352b"
+                  },
+                  "status": "not_audited"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "325bfa6b87d081ad4d1369bb92c0b6de8e0af89f",
+                    "timestamp": "2025-11-19T16:13:34Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/325bfa6b87d081ad4d1369bb92c0b6de8e0af89f"
+                  },
+                  "status": "not_audited"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0669c4a50660912785e18861d9ef8108a86a3552",
+                    "timestamp": "2025-12-12T13:23:04Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/0669c4a50660912785e18861d9ef8108a86a3552"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            },
+            "contracts/Stonks.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "4c6d1955268b8c97df5fd93ea8912878e07a1252",
+                    "start_timestamp": "2026-01-26T07:36:49Z",
+                    "end_commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "end_timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/compare/4c6d1955268b8c97df5fd93ea8912878e07a1252...10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Order.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "4c6d1955268b8c97df5fd93ea8912878e07a1252",
+                    "start_timestamp": "2026-01-26T07:36:49Z",
+                    "end_commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "end_timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/compare/4c6d1955268b8c97df5fd93ea8912878e07a1252...10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/factories/StonksFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit_range",
+                    "start_commit": "4c6d1955268b8c97df5fd93ea8912878e07a1252",
+                    "start_timestamp": "2026-01-26T07:36:49Z",
+                    "end_commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "end_timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/compare/4c6d1955268b8c97df5fd93ea8912878e07a1252...10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "ack3-lido-nest-2026-07",
+      "report_file": "ack3-lido-nest-2026-07.md",
+      "title": "Lido NEST",
+      "description": "Security review of the Lido NEST automated buyback system (BuybackExecutor, BuybackAllocator, revenue sources) in the stonks repository, plus the related changes to Stonks, Order, StonksFactory and to TokenRateNotifier in the core repository. Includes a fix review and deployment verification.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "ack3",
+      "report_date": "2026-07-24",
+      "repositories": [
+        {
+          "id": "lidofinance/stonks",
+          "url": "https://github.com/lidofinance/stonks"
+        },
+        {
+          "id": "lidofinance/core",
+          "url": "https://github.com/lidofinance/core"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/stonks",
+          "paths": {
+            "contracts/automated-buybacks/BuybackExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2e70a1b64b951fd5ba627794c040aab1d37ed77e",
+                    "timestamp": "2026-06-22T14:48:48Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/2e70a1b64b951fd5ba627794c040aab1d37ed77e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/automated-buybacks/BuybackAllocator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2e70a1b64b951fd5ba627794c040aab1d37ed77e",
+                    "timestamp": "2026-06-22T14:48:48Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/2e70a1b64b951fd5ba627794c040aab1d37ed77e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/automated-buybacks/revenue/StakingRevenueSource.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2e70a1b64b951fd5ba627794c040aab1d37ed77e",
+                    "timestamp": "2026-06-22T14:48:48Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/2e70a1b64b951fd5ba627794c040aab1d37ed77e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/automated-buybacks/AssetRecovererACL.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2e70a1b64b951fd5ba627794c040aab1d37ed77e",
+                    "timestamp": "2026-06-22T14:48:48Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/2e70a1b64b951fd5ba627794c040aab1d37ed77e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/automated-buybacks/revenue/RevenueSource.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2e70a1b64b951fd5ba627794c040aab1d37ed77e",
+                    "timestamp": "2026-06-22T14:48:48Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/2e70a1b64b951fd5ba627794c040aab1d37ed77e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/lib/MathHelpers.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2e70a1b64b951fd5ba627794c040aab1d37ed77e",
+                    "timestamp": "2026-06-22T14:48:48Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/2e70a1b64b951fd5ba627794c040aab1d37ed77e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Stonks.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2e70a1b64b951fd5ba627794c040aab1d37ed77e",
+                    "timestamp": "2026-06-22T14:48:48Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/2e70a1b64b951fd5ba627794c040aab1d37ed77e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/factories/StonksFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2e70a1b64b951fd5ba627794c040aab1d37ed77e",
+                    "timestamp": "2026-06-22T14:48:48Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/2e70a1b64b951fd5ba627794c040aab1d37ed77e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Order.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2e70a1b64b951fd5ba627794c040aab1d37ed77e",
+                    "timestamp": "2026-06-22T14:48:48Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/2e70a1b64b951fd5ba627794c040aab1d37ed77e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/routers/OracleRouter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2e70a1b64b951fd5ba627794c040aab1d37ed77e",
+                    "timestamp": "2026-06-22T14:48:48Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/2e70a1b64b951fd5ba627794c040aab1d37ed77e"
+                  },
+                  "status": "not_audited"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "10a249971099be1b36c27f43a3f0a520389fb62e",
+                    "timestamp": "2026-07-15T10:08:01Z",
+                    "url": "https://github.com/lidofinance/stonks/commit/10a249971099be1b36c27f43a3f0a520389fb62e"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "lidofinance/core",
+          "paths": {
+            "contracts/0.8.9/TokenRateNotifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "18ea278ed485cc4c3b82fce3a41561acaa61005a",
+                    "timestamp": "2026-06-19T18:47:29Z",
+                    "url": "https://github.com/lidofinance/core/commit/18ea278ed485cc4c3b82fce3a41561acaa61005a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dc9066b6f9b5c6c3b65f4a4aac338427198f0e98",
+                    "timestamp": "2026-07-10T12:53:05Z",
+                    "url": "https://github.com/lidofinance/core/commit/dc9066b6f9b5c6c3b65f4a4aac338427198f0e98"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

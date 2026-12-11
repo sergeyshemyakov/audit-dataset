@@ -1,0 +1,2328 @@
+{
+  "schema_version": "1.8.0",
+  "project": "lido",
+  "reports": [
+    {
+      "id": "sherlock-lido-mellow-core-vaults-2025-07",
+      "report_file": "sherlock-lido-mellow-core-vaults-2025-07.md",
+      "title": "Security Review For Mellow Protocol",
+      "description": "Public Sherlock audit contest of the Mellow flexible-vaults (Core Vaults) contracts: vaults, subvaults, queues, managers, hooks, oracle, verifiers and factories. Fixes were reviewed up to a final commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Sherlock",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "mellow-finance/flexible-vaults",
+          "url": "https://github.com/mellow-finance/flexible-vaults"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mellow-finance/flexible-vaults",
+          "paths": {
+            "src/factories/Factory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/hooks/BasicRedeemHook.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-3"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/hooks/LidoDepositHook.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/hooks/RedirectingDepositHook.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/FenwickTreeLibrary.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/ShareManagerFlagLibrary.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/libraries/SlotLibrary.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/TransferLibrary.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/BasicShareManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/FeeManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-4",
+                    "H-5"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/RiskManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/ShareManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/TokenizedShareManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/modules/ACLModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/modules/BaseModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/modules/CallModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/modules/ShareModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-3",
+                    "H-4"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/modules/SubvaultModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/modules/VaultModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/modules/VerifierModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/oracles/Oracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-4"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/permissions/BitmaskVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/Consensus.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/permissions/MellowACL.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/protocols/EigenLayerVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/protocols/ERC20Verifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/protocols/OwnedCustomVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/protocols/SymbioticVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/Verifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/queues/DepositQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/queues/Queue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/queues/RedeemQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-2",
+                    "H-6"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/queues/SignatureDepositQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/queues/SignatureQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/queues/SignatureRedeemQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/vaults/Subvault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/vaults/VaultConfigurator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/vaults/Vault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2d66f36333d9f29457399fa54ddc68079d7b0a9",
+                    "timestamp": "2025-07-14T14:38:19Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c2d66f36333d9f29457399fa54ddc68079d7b0a9"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nethermind-lido-mellow-core-vaults-nm-0587-2025-09",
+      "report_file": "nethermind-lido-mellow-core-vaults-nm-0587-2025-09.md",
+      "title": "Security Review Report NM-0587 Mellow Protocol",
+      "description": "End-to-end security review of the Mellow flexible-vaults core contracts (Vault, Subvault, queues, Oracle, Verifier, share, fee and risk managers), with fixes verified at a final commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Nethermind Security",
+      "report_date": "2025-09-03",
+      "repositories": [
+        {
+          "id": "mellow-finance/flexible-vaults",
+          "url": "https://github.com/mellow-finance/flexible-vaults"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mellow-finance/flexible-vaults",
+          "paths": {
+            "src/permissions/BitmaskVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/Consensus.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/Verifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/MellowACL.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/protocols/EigenLayerVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/protocols/OwnedCustomVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/protocols/ERC20Verifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/permissions/protocols/SymbioticVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/strategies/SymbioticStrategy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/queues/SignatureDepositQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/queues/RedeemQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/queues/SignatureQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/queues/Queue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/queues/DepositQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/queues/SignatureRedeemQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/TokenizedShareManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/RiskManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/managers/ShareManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/FeeManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "6.2"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/BasicShareManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/hooks/LidoDepositHook.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/hooks/RedirectingDepositHook.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/hooks/BasicRedeemHook.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/TransferLibrary.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/ShareManagerFlagLibrary.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/SlotLibrary.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/FenwickTreeLibrary.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/permissions/IMellowACL.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/permissions/IConsensus.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/permissions/IVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/permissions/ICustomVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/queues/IQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/queues/IRedeemQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/queues/IDepositQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/queues/ISignatureQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/managers/IRiskManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/managers/ITokenizedShareManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/managers/IShareManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/managers/IFeeManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/hooks/IHook.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/hooks/IRedeemHook.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/factories/IFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/factories/IFactoryEntity.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/oracles/IOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/external/symbiotic/ISymbioticRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/external/symbiotic/ISymbioticVault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/external/symbiotic/ISymbioticStakerRewards.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/external/eigen-layer/IRewardsCoordinator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/external/eigen-layer/IDelegationManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/external/eigen-layer/IAllocationManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/external/eigen-layer/ISignatureUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/external/eigen-layer/IStrategy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/external/eigen-layer/IStrategyManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/external/tokens/IWSTETH.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/external/tokens/IWETH.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/modules/IVerifierModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/modules/IBaseModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/modules/IShareModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/modules/IACLModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/modules/IVaultModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/modules/ISubvaultModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/modules/ICallModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/factories/Factory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/oracles/OracleHelper.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "60c462d6b006b19790b07c009b7a48aa3bcb3e96",
+                    "timestamp": "2025-08-12T09:45:03Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/60c462d6b006b19790b07c009b7a48aa3bcb3e96"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "6.1",
+                    "6.2"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/oracles/Oracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/vaults/Subvault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/vaults/VaultConfigurator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/vaults/Vault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/modules/VerifierModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/modules/SubvaultModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/modules/ACLModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/modules/CallModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/modules/ShareModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "72f689f965e4ac1a4c2bcfb645a8b5416cf740c7",
+                    "timestamp": "2025-08-22T13:35:04Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/72f689f965e4ac1a4c2bcfb645a8b5416cf740c7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/modules/VaultModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/modules/BaseModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69413d545f788c0ad4ff7fe08085fb55589c5c61",
+                    "timestamp": "2025-07-28T16:35:55Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/69413d545f788c0ad4ff7fe08085fb55589c5c61"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nethermind-lido-mellow-oracle-submitter-nm-0703-2025-11",
+      "report_file": "nethermind-lido-mellow-oracle-submitter-nm-0703-2025-11.md",
+      "title": "Security Review Report NM-0703 Mellow Oracle Submitter",
+      "description": "Security review of the OracleSubmitter contract, a Chainlink-compatible price feed adapter that submits and accepts reports on the Mellow flexible-vaults Oracle.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Nethermind Security",
+      "report_date": "2025-11-17",
+      "repositories": [
+        {
+          "id": "mellow-finance/flexible-vaults",
+          "url": "https://github.com/mellow-finance/flexible-vaults"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mellow-finance/flexible-vaults",
+          "paths": {
+            "src/oracles/OracleSubmitter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d3bf39373357f9f2049eddda951c0428ce305b6c",
+                    "timestamp": "2025-11-02T23:42:40Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/d3bf39373357f9f2049eddda951c0428ce305b6c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nethermind-lido-mellow-swap-module-nm-0735-2025-11",
+      "report_file": "nethermind-lido-mellow-swap-module-nm-0735-2025-11.md",
+      "title": "Security Review Report NM-0735 Mellow Swap Module",
+      "description": "Security review of the SwapModule contract, which executes permissioned token swaps for Mellow subvaults through whitelisted routers and CoW Protocol limit orders.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Nethermind Security",
+      "report_date": "2025-11-19",
+      "repositories": [
+        {
+          "id": "mellow-finance/flexible-vaults",
+          "url": "https://github.com/mellow-finance/flexible-vaults"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mellow-finance/flexible-vaults",
+          "paths": {
+            "src/utils/SwapModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "688382ebb8860cb4e0b9336f9f2349e159ac3d05",
+                    "timestamp": "2025-11-13T19:28:18Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/688382ebb8860cb4e0b9336f9f2349e159ac3d05"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nethermind-lido-mellow-sync-deposit-queue-nm-0758-2025-12",
+      "report_file": "nethermind-lido-mellow-sync-deposit-queue-nm-0758-2025-12.md",
+      "title": "Security Review Report NM-0758 Mellow SyncDepositQueue",
+      "description": "Security review of the SyncDepositQueue and SyncQueue contracts, a synchronous deposit queue for Mellow flexible vaults that settles deposits instantly at a penalized oracle price.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Nethermind Security",
+      "report_date": "2025-12-09",
+      "repositories": [
+        {
+          "id": "mellow-finance/flexible-vaults",
+          "url": "https://github.com/mellow-finance/flexible-vaults"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mellow-finance/flexible-vaults",
+          "paths": {
+            "src/queues/SyncDepositQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f4c311b73c3b2eaae01e8e668f6df2fef6aee048",
+                    "timestamp": "2025-12-03T13:22:44Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/f4c311b73c3b2eaae01e8e668f6df2fef6aee048"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/queues/SyncQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f4c311b73c3b2eaae01e8e668f6df2fef6aee048",
+                    "timestamp": "2025-12-03T13:22:44Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/f4c311b73c3b2eaae01e8e668f6df2fef6aee048"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nethermind-lido-mellow-sync-deposit-queue-nm-0758-2026-03",
+      "report_file": "nethermind-lido-mellow-sync-deposit-queue-nm-0758-2026-03.md",
+      "title": "Security Review Report NM-0758 Mellow SyncDepositQueue (updated)",
+      "description": "Updated security review of the SyncDepositQueue and SyncQueue contracts of Mellow flexible vaults, extended to a new commit that fixes an issue identified by the Mellow team.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Nethermind Security",
+      "report_date": "2026-03-02",
+      "repositories": [
+        {
+          "id": "mellow-finance/flexible-vaults",
+          "url": "https://github.com/mellow-finance/flexible-vaults"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mellow-finance/flexible-vaults",
+          "paths": {
+            "src/queues/SyncDepositQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f4c311b73c3b2eaae01e8e668f6df2fef6aee048",
+                    "timestamp": "2025-12-03T13:22:44Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/f4c311b73c3b2eaae01e8e668f6df2fef6aee048"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c9c71818f0a8bead183f9860db3b8bbceb7b8f37",
+                    "timestamp": "2026-02-27T12:25:49Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/c9c71818f0a8bead183f9860db3b8bbceb7b8f37"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/queues/SyncQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f4c311b73c3b2eaae01e8e668f6df2fef6aee048",
+                    "timestamp": "2025-12-03T13:22:44Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/f4c311b73c3b2eaae01e8e668f6df2fef6aee048"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nethermind-lido-mellow-burnable-tokenized-share-manager-nm-0798-2026-01",
+      "report_file": "nethermind-lido-mellow-burnable-tokenized-share-manager-nm-0798-2026-01.md",
+      "title": "Security Review Report NM-0798 Mellow BurnableTokenizedShareManager",
+      "description": "Security review of the BurnableTokenizedShareManager contract, which extends the Mellow TokenizedShareManager with public burn and burnFrom functions.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Nethermind Security",
+      "report_date": "2026-01-07",
+      "repositories": [
+        {
+          "id": "mellow-finance/flexible-vaults",
+          "url": "https://github.com/mellow-finance/flexible-vaults"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mellow-finance/flexible-vaults",
+          "paths": {
+            "src/managers/BurnableTokenizedShareManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "09d81553d719f38ace8a646551d6b043c345df8a",
+                    "timestamp": "2026-01-05T18:57:18Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/tree/09d81553d719f38ace8a646551d6b043c345df8a"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

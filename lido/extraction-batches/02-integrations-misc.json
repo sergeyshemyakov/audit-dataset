@@ -1,0 +1,1440 @@
+{
+  "schema_version": "1.8.0",
+  "project": "lido",
+  "reports": [
+    {
+      "id": "mixbytes-lido-steth-price-oracle-2021-05",
+      "report_file": "mixbytes-lido-steth-price-oracle-2021-05.md",
+      "title": "Lido Finance stETH Price Oracle Smart Contract Audit",
+      "description": "Audit of the trustless stETH/ETH Curve pool price oracle that verifies Merkle Patricia proofs of Ethereum state, including the external RLPReader library it uses. Covers the initial commits and the final commits with fixes.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2021-05-14",
+      "repositories": [
+        {
+          "id": "lidofinance/curve-merkle-oracle",
+          "url": "https://github.com/lidofinance/curve-merkle-oracle"
+        },
+        {
+          "id": "hamdiallam/Solidity-RLP",
+          "url": "https://github.com/hamdiallam/Solidity-RLP"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/curve-merkle-oracle",
+          "paths": {
+            "contracts/StateProofVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ae093b308999a564ed3f23d52c6c5dce946dbfa7",
+                    "timestamp": null,
+                    "url": "https://github.com/lidofinance/curve-merkle-oracle/commit/ae093b308999a564ed3f23d52c6c5dce946dbfa7"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1033b3e84142317ffd8f366b52e489d5eb49c73f",
+                    "timestamp": null,
+                    "url": "https://github.com/lidofinance/curve-merkle-oracle/commit/1033b3e84142317ffd8f366b52e489d5eb49c73f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/StableSwapStateOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ae093b308999a564ed3f23d52c6c5dce946dbfa7",
+                    "timestamp": null,
+                    "url": "https://github.com/lidofinance/curve-merkle-oracle/commit/ae093b308999a564ed3f23d52c6c5dce946dbfa7"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1033b3e84142317ffd8f366b52e489d5eb49c73f",
+                    "timestamp": null,
+                    "url": "https://github.com/lidofinance/curve-merkle-oracle/commit/1033b3e84142317ffd8f366b52e489d5eb49c73f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/StableSwapPriceHelper.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ae093b308999a564ed3f23d52c6c5dce946dbfa7",
+                    "timestamp": null,
+                    "url": "https://github.com/lidofinance/curve-merkle-oracle/commit/ae093b308999a564ed3f23d52c6c5dce946dbfa7"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1033b3e84142317ffd8f366b52e489d5eb49c73f",
+                    "timestamp": null,
+                    "url": "https://github.com/lidofinance/curve-merkle-oracle/commit/1033b3e84142317ffd8f366b52e489d5eb49c73f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/MerklePatriciaProofVerifier.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ae093b308999a564ed3f23d52c6c5dce946dbfa7",
+                    "timestamp": null,
+                    "url": "https://github.com/lidofinance/curve-merkle-oracle/commit/ae093b308999a564ed3f23d52c6c5dce946dbfa7"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1033b3e84142317ffd8f366b52e489d5eb49c73f",
+                    "timestamp": null,
+                    "url": "https://github.com/lidofinance/curve-merkle-oracle/commit/1033b3e84142317ffd8f366b52e489d5eb49c73f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "hamdiallam/Solidity-RLP",
+          "paths": {
+            "contracts/RLPReader.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4fa53119e6dd7c4a950586e21b6068cd9520a649",
+                    "timestamp": "2021-04-03T05:13:05Z",
+                    "url": "https://github.com/hamdiallam/Solidity-RLP/commit/4fa53119e6dd7c4a950586e21b6068cd9520a649"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a2837797e4da79070701339947f32f5725e08b56",
+                    "timestamp": "2021-05-12T21:53:17Z",
+                    "url": "https://github.com/hamdiallam/Solidity-RLP/commit/a2837797e4da79070701339947f32f5725e08b56"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-steth-price-feed-2021-06",
+      "report_file": "mixbytes-lido-steth-price-feed-2021-06.md",
+      "title": "Lido Finance stETH Price Feed Smart Contract Audit",
+      "description": "Audit of the stETH price feed, which aggregates the Curve stETH/ETH pool price and the Lido stETH price oracle with safe price range checks, and its proxy. Covers the initial commit and the final commit with fixes.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2021-06-10",
+      "repositories": [
+        {
+          "id": "lidofinance/steth-price-feed",
+          "url": "https://github.com/lidofinance/steth-price-feed"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/steth-price-feed",
+          "paths": {
+            "contracts/PriceFeedProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "459495f07c97d04f6e3839e7a3b32acfcade22ad",
+                    "timestamp": "2021-05-19T18:54:01Z",
+                    "url": "https://github.com/lidofinance/steth-price-feed/commit/459495f07c97d04f6e3839e7a3b32acfcade22ad"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4a5db9ad4b0c8d815388d087a023f2b390af351a",
+                    "timestamp": "2021-06-09T17:51:10Z",
+                    "url": "https://github.com/lidofinance/steth-price-feed/commit/4a5db9ad4b0c8d815388d087a023f2b390af351a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/StEthPriceFeed.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "459495f07c97d04f6e3839e7a3b32acfcade22ad",
+                    "timestamp": "2021-05-19T18:54:01Z",
+                    "url": "https://github.com/lidofinance/steth-price-feed/commit/459495f07c97d04f6e3839e7a3b32acfcade22ad"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4a5db9ad4b0c8d815388d087a023f2b390af351a",
+                    "timestamp": "2021-06-09T17:51:10Z",
+                    "url": "https://github.com/lidofinance/steth-price-feed/commit/4a5db9ad4b0c8d815388d087a023f2b390af351a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-anchor-collateral-beth-vault-2021-07",
+      "report_file": "mixbytes-lido-anchor-collateral-beth-vault-2021-07.md",
+      "title": "Lido Finance Anchor Collateral Smart Contract Audit",
+      "description": "Audit of the Anchor collateral integration: the AnchorVault, the bETH token and the RewardsLiquidator, InsuranceConnector and BridgeConnectorShuttle delegates. Covers the initial commit and the final commit with fixes.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2021-07-30",
+      "repositories": [
+        {
+          "id": "lidofinance/anchor-collateral-steth",
+          "url": "https://github.com/lidofinance/anchor-collateral-steth"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/anchor-collateral-steth",
+          "paths": {
+            "contracts/AnchorVault.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8384738b043ea139bb0d01f0ccd446204fbfd43e",
+                    "timestamp": "2021-07-01T12:52:25Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/8384738b043ea139bb0d01f0ccd446204fbfd43e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c24beb01afd7f6397e78062dd9a46906d38bc08b",
+                    "timestamp": "2021-07-28T14:36:32Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/c24beb01afd7f6397e78062dd9a46906d38bc08b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/BridgeConnectorShuttle.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8384738b043ea139bb0d01f0ccd446204fbfd43e",
+                    "timestamp": "2021-07-01T12:52:25Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/8384738b043ea139bb0d01f0ccd446204fbfd43e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c24beb01afd7f6397e78062dd9a46906d38bc08b",
+                    "timestamp": "2021-07-28T14:36:32Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/c24beb01afd7f6397e78062dd9a46906d38bc08b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/InsuranceConnector.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8384738b043ea139bb0d01f0ccd446204fbfd43e",
+                    "timestamp": "2021-07-01T12:52:25Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/8384738b043ea139bb0d01f0ccd446204fbfd43e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c24beb01afd7f6397e78062dd9a46906d38bc08b",
+                    "timestamp": "2021-07-28T14:36:32Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/c24beb01afd7f6397e78062dd9a46906d38bc08b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/RewardsLiquidator.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8384738b043ea139bb0d01f0ccd446204fbfd43e",
+                    "timestamp": "2021-07-01T12:52:25Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/8384738b043ea139bb0d01f0ccd446204fbfd43e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c24beb01afd7f6397e78062dd9a46906d38bc08b",
+                    "timestamp": "2021-07-28T14:36:32Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/c24beb01afd7f6397e78062dd9a46906d38bc08b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/bEth.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8384738b043ea139bb0d01f0ccd446204fbfd43e",
+                    "timestamp": "2021-07-01T12:52:25Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/8384738b043ea139bb0d01f0ccd446204fbfd43e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c24beb01afd7f6397e78062dd9a46906d38bc08b",
+                    "timestamp": "2021-07-28T14:36:32Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/c24beb01afd7f6397e78062dd9a46906d38bc08b"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-anchor-collateral-beth-vault-2021-08",
+      "report_file": "mixbytes-lido-anchor-collateral-beth-vault-2021-08.md",
+      "title": "Lido Finance Anchor Collateral Smart Contract Audit",
+      "description": "Follow-up audit of the Anchor collateral integration at a later commit, adding the AnchorVaultProxy and the BridgeConnectorWormhole to the vault, bETH token, rewards liquidator and insurance connector. No issues were found.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2021-08-04",
+      "repositories": [
+        {
+          "id": "lidofinance/anchor-collateral-steth",
+          "url": "https://github.com/lidofinance/anchor-collateral-steth"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/anchor-collateral-steth",
+          "paths": {
+            "contracts/AnchorVault.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20",
+                    "timestamp": "2021-08-02T07:01:55Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/AnchorVaultProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20",
+                    "timestamp": "2021-08-02T07:01:55Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/bEth.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20",
+                    "timestamp": "2021-08-02T07:01:55Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/RewardsLiquidator.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20",
+                    "timestamp": "2021-08-02T07:01:55Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/InsuranceConnector.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20",
+                    "timestamp": "2021-08-02T07:01:55Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/BridgeConnectorWormhole.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20",
+                    "timestamp": "2021-08-02T07:01:55Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/2fed0a0c0ba4ce67c82d0ed49cf6872245f44d20"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-anchor-collateral-steth-2022-01",
+      "report_file": "mixbytes-lido-anchor-collateral-steth-2022-01.md",
+      "title": "Lido Anchor Collateral stETH Smart Contract Audit",
+      "description": "Audit of the updated Anchor collateral stETH integration: AnchorVault and its proxy, the bETH token, RewardsLiquidator, InsuranceConnector and BridgeConnectorWormhole. Covers the initial commit and the final commit with fixes.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2022-01-25",
+      "repositories": [
+        {
+          "id": "lidofinance/anchor-collateral-steth",
+          "url": "https://github.com/lidofinance/anchor-collateral-steth"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/anchor-collateral-steth",
+          "paths": {
+            "contracts/AnchorVault.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8d52ce72cb42d48dff1851222e3b624c941ddb30",
+                    "timestamp": "2021-11-30T08:08:59Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/8d52ce72cb42d48dff1851222e3b624c941ddb30"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "MJR-1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9",
+                    "timestamp": "2022-01-22T10:46:27Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "MJR-1"
+                  ]
+                }
+              ]
+            },
+            "contracts/AnchorVaultProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8d52ce72cb42d48dff1851222e3b624c941ddb30",
+                    "timestamp": "2021-11-30T08:08:59Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/8d52ce72cb42d48dff1851222e3b624c941ddb30"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9",
+                    "timestamp": "2022-01-22T10:46:27Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/bEth.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8d52ce72cb42d48dff1851222e3b624c941ddb30",
+                    "timestamp": "2021-11-30T08:08:59Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/8d52ce72cb42d48dff1851222e3b624c941ddb30"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9",
+                    "timestamp": "2022-01-22T10:46:27Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/RewardsLiquidator.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8d52ce72cb42d48dff1851222e3b624c941ddb30",
+                    "timestamp": "2021-11-30T08:08:59Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/8d52ce72cb42d48dff1851222e3b624c941ddb30"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9",
+                    "timestamp": "2022-01-22T10:46:27Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/InsuranceConnector.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8d52ce72cb42d48dff1851222e3b624c941ddb30",
+                    "timestamp": "2021-11-30T08:08:59Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/8d52ce72cb42d48dff1851222e3b624c941ddb30"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9",
+                    "timestamp": "2022-01-22T10:46:27Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/BridgeConnectorWormhole.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8d52ce72cb42d48dff1851222e3b624c941ddb30",
+                    "timestamp": "2021-11-30T08:08:59Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/8d52ce72cb42d48dff1851222e3b624c941ddb30"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "MJR-1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9",
+                    "timestamp": "2022-01-22T10:46:27Z",
+                    "url": "https://github.com/lidofinance/anchor-collateral-steth/commit/9dd1e3433dd3d0360b95cf9470dd8af29dfce9e9"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "MJR-1"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-1inch-rewards-manager-2021-09",
+      "report_file": "mixbytes-lido-1inch-rewards-manager-2021-09.md",
+      "title": "Lido 1inch Rewards Manager Smart Contract Audit",
+      "description": "Audit of the RewardsManager contract that mediates between Lido DAO voting and the 1inch farming rewards contract to start LDO reward periods.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2021-09-23",
+      "repositories": [
+        {
+          "id": "lidofinance/1inch-rewards-manager",
+          "url": "https://github.com/lidofinance/1inch-rewards-manager"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/1inch-rewards-manager",
+          "paths": {
+            "contracts/RewardsManager.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c2cd9665666deda9452fa9e3461fbf3537413945",
+                    "timestamp": "2021-09-07T15:59:32Z",
+                    "url": "https://github.com/lidofinance/1inch-rewards-manager/commit/c2cd9665666deda9452fa9e3461fbf3537413945"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-aave-steth-2022-02",
+      "report_file": "mixbytes-lido-aave-steth-2022-02.md",
+      "title": "Lido Aave stETH Smart Contract Audit",
+      "description": "Audit of the stETH integration into Aave v2 (AStETH, StableDebtStETH and VariableDebtStETH with the supporting Aave token and math contracts) and of the AStETH incentives controller. Covers the initial commits and the final commits with fixes of both repositories.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2022-02-07",
+      "repositories": [
+        {
+          "id": "lidofinance/aave-protocol-v2",
+          "url": "https://github.com/lidofinance/aave-protocol-v2"
+        },
+        {
+          "id": "lidofinance/aave-asteth-incentives-controller",
+          "url": "https://github.com/lidofinance/aave-asteth-incentives-controller"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/aave-protocol-v2",
+          "paths": {
+            "contracts/dependencies/uFragments/UInt256Lib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IAToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a42cb58d49c350d72c87614f0cf86819b29daa3",
+                    "timestamp": "2022-02-02T08:44:55Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/2a42cb58d49c350d72c87614f0cf86819b29daa3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/ILendingPool.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a42cb58d49c350d72c87614f0cf86819b29daa3",
+                    "timestamp": "2022-02-02T08:44:55Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/2a42cb58d49c350d72c87614f0cf86819b29daa3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/protocol/libraries/math/MathUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a42cb58d49c350d72c87614f0cf86819b29daa3",
+                    "timestamp": "2022-02-02T08:44:55Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/2a42cb58d49c350d72c87614f0cf86819b29daa3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/protocol/libraries/math/WadRayMath.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a42cb58d49c350d72c87614f0cf86819b29daa3",
+                    "timestamp": "2022-02-02T08:44:55Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/2a42cb58d49c350d72c87614f0cf86819b29daa3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/protocol/libraries/types/DataTypes.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a42cb58d49c350d72c87614f0cf86819b29daa3",
+                    "timestamp": "2022-02-02T08:44:55Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/2a42cb58d49c350d72c87614f0cf86819b29daa3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/protocol/tokenization/IncentivizedERC20.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a42cb58d49c350d72c87614f0cf86819b29daa3",
+                    "timestamp": "2022-02-02T08:44:55Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/2a42cb58d49c350d72c87614f0cf86819b29daa3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/protocol/tokenization/StableDebtToken.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a42cb58d49c350d72c87614f0cf86819b29daa3",
+                    "timestamp": "2022-02-02T08:44:55Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/2a42cb58d49c350d72c87614f0cf86819b29daa3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/protocol/tokenization/base/DebtTokenBase.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a42cb58d49c350d72c87614f0cf86819b29daa3",
+                    "timestamp": "2022-02-02T08:44:55Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/2a42cb58d49c350d72c87614f0cf86819b29daa3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/protocol/tokenization/lido/AStETH.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "MJR-1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a42cb58d49c350d72c87614f0cf86819b29daa3",
+                    "timestamp": "2022-02-02T08:44:55Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/2a42cb58d49c350d72c87614f0cf86819b29daa3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/protocol/tokenization/lido/StableDebtStETH.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a42cb58d49c350d72c87614f0cf86819b29daa3",
+                    "timestamp": "2022-02-02T08:44:55Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/2a42cb58d49c350d72c87614f0cf86819b29daa3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/protocol/tokenization/lido/VariableDebtStETH.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "12c9111990c9699e84a36f30ba849486ef8f2a84",
+                    "timestamp": "2021-11-16T10:40:19Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/12c9111990c9699e84a36f30ba849486ef8f2a84"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2a42cb58d49c350d72c87614f0cf86819b29daa3",
+                    "timestamp": "2022-02-02T08:44:55Z",
+                    "url": "https://github.com/lidofinance/aave-protocol-v2/commit/2a42cb58d49c350d72c87614f0cf86819b29daa3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "lidofinance/aave-asteth-incentives-controller",
+          "paths": {
+            "contracts/incentives/AaveAStETHIncentivesController.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f9096e3a66ef96a59147a40f7cd045eb7e90e133",
+                    "timestamp": "2021-11-16T03:21:41Z",
+                    "url": "https://github.com/lidofinance/aave-asteth-incentives-controller/commit/f9096e3a66ef96a59147a40f7cd045eb7e90e133"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f7fab329403553df5a39449735c1d8e2debe403",
+                    "timestamp": "2021-12-20T14:51:07Z",
+                    "url": "https://github.com/lidofinance/aave-asteth-incentives-controller/commit/3f7fab329403553df5a39449735c1d8e2debe403"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/incentives/AaveIncentivesControllerStub.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f9096e3a66ef96a59147a40f7cd045eb7e90e133",
+                    "timestamp": "2021-11-16T03:21:41Z",
+                    "url": "https://github.com/lidofinance/aave-asteth-incentives-controller/commit/f9096e3a66ef96a59147a40f7cd045eb7e90e133"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/utils/RewardsUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f9096e3a66ef96a59147a40f7cd045eb7e90e133",
+                    "timestamp": "2021-11-16T03:21:41Z",
+                    "url": "https://github.com/lidofinance/aave-asteth-incentives-controller/commit/f9096e3a66ef96a59147a40f7cd045eb7e90e133"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3f7fab329403553df5a39449735c1d8e2debe403",
+                    "timestamp": "2021-12-20T14:51:07Z",
+                    "url": "https://github.com/lidofinance/aave-asteth-incentives-controller/commit/3f7fab329403553df5a39449735c1d8e2debe403"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/versioning/UnstructuredStorageVersionised.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f9096e3a66ef96a59147a40f7cd045eb7e90e133",
+                    "timestamp": "2021-11-16T03:21:41Z",
+                    "url": "https://github.com/lidofinance/aave-asteth-incentives-controller/commit/f9096e3a66ef96a59147a40f7cd045eb7e90e133"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "oxorio-lido-jumpgate-2022-05",
+      "report_file": "oxorio-lido-jumpgate-2022-05.md",
+      "title": "Jumpgate Smart Contracts Security Audit Report",
+      "description": "Audit of Jumpgate, a contract that transfers tokens to a predefined recipient on another chain via the Wormhole Token Bridge, and its AssetRecoverer base. Covers the audited commit and the commit with fixes.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Oxorio",
+      "report_date": "2022-05-04",
+      "repositories": [
+        {
+          "id": "lidofinance/jumpgates",
+          "url": "https://github.com/lidofinance/jumpgates"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/jumpgates",
+          "paths": {
+            "contracts/AssetRecoverer.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0802ae168c81c9a4aa32a1b3f1ac0099cd090428",
+                    "timestamp": "2022-04-11T03:43:31Z",
+                    "url": "https://github.com/lidofinance/jumpgates/commit/0802ae168c81c9a4aa32a1b3f1ac0099cd090428"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "3.2.1"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "40f7e708b585238025abd5844a428f231bf3b464",
+                    "timestamp": "2022-04-28T04:00:38Z",
+                    "url": "https://github.com/lidofinance/jumpgates/commit/40f7e708b585238025abd5844a428f231bf3b464"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/Jumpgate.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0802ae168c81c9a4aa32a1b3f1ac0099cd090428",
+                    "timestamp": "2022-04-11T03:43:31Z",
+                    "url": "https://github.com/lidofinance/jumpgates/commit/0802ae168c81c9a4aa32a1b3f1ac0099cd090428"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "40f7e708b585238025abd5844a428f231bf3b464",
+                    "timestamp": "2022-04-28T04:00:38Z",
+                    "url": "https://github.com/lidofinance/jumpgates/commit/40f7e708b585238025abd5844a428f231bf3b464"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "statemind-lido-insurance-fund-2022-09",
+      "report_file": "statemind-lido-insurance-fund-2022-09.md",
+      "title": "Insurance Fund",
+      "description": "Audit of the Lido Insurance Fund contract, a vault that stores funds allocated for self-insurance and lets the owner transfer ether and tokens out. Covers the initial commit and the final commit with fixes.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Statemind",
+      "report_date": "2022-09-15",
+      "repositories": [
+        {
+          "id": "lidofinance/insurance-fund",
+          "url": "https://github.com/lidofinance/insurance-fund"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/insurance-fund",
+          "paths": {
+            "contracts/InsuranceFund.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e2aadf7b548a69860a3f535faaf7170712466463",
+                    "timestamp": "2022-09-12T08:41:29Z",
+                    "url": "https://github.com/lidofinance/insurance-fund/commit/e2aadf7b548a69860a3f535faaf7170712466463"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "625d384f12c3df791085ecc2d15535e2121224d5",
+                    "timestamp": "2022-09-16T08:09:31Z",
+                    "url": "https://github.com/lidofinance/insurance-fund/commit/625d384f12c3df791085ecc2d15535e2121224d5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "statemind-lido-mev-boost-relay-allowlist-2022-09",
+      "report_file": "statemind-lido-mev-boost-relay-allowlist-2022-09.md",
+      "title": "MEV-Boost relay allowlist",
+      "description": "Audit of the on-chain MEV-Boost relay allowed list that Lido node operators use as the source of truth for permitted relays. Covers the initial commit and the commit with fixes.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Statemind",
+      "report_date": "2022-09-09",
+      "repositories": [
+        {
+          "id": "lidofinance/mev-boost-relay-allowed-list",
+          "url": "https://github.com/lidofinance/mev-boost-relay-allowed-list"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/mev-boost-relay-allowed-list",
+          "paths": {
+            "contracts/MEVBoostRelayAllowedList.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "26ec6791c2466e784a894b8867db71d8de620745",
+                    "timestamp": "2022-09-08T18:39:12Z",
+                    "url": "https://github.com/lidofinance/mev-boost-relay-allowed-list/commit/26ec6791c2466e784a894b8867db71d8de620745"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "912f4143387ab04a7042b4887df67d3eecc97179",
+                    "timestamp": "2022-09-12T16:47:10Z",
+                    "url": "https://github.com/lidofinance/mev-boost-relay-allowed-list/commit/912f4143387ab04a7042b4887df67d3eecc97179"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "statemind-lido-trp-vesting-escrow-2023-01",
+      "report_file": "statemind-lido-trp-vesting-escrow-2023-01.md",
+      "title": "TRP vesting escrow",
+      "description": "Audit of the token reward program (TRP) vesting escrow contracts for on-chain distribution and vesting of LDO rewards to Lido DAO contributors: the escrow, its factory and the voting adapter. Covers the initial commit and the final commit with fixes.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Statemind",
+      "report_date": "2023-01-27",
+      "repositories": [
+        {
+          "id": "lidofinance/lido-vesting-escrow",
+          "url": "https://github.com/lidofinance/lido-vesting-escrow"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/lido-vesting-escrow",
+          "paths": {
+            "contracts/VestingEscrow.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dfe7bde8911382525819048b3beda524b2c3a3bf",
+                    "timestamp": "2023-01-25T11:08:58Z",
+                    "url": "https://github.com/lidofinance/lido-vesting-escrow/commit/dfe7bde8911382525819048b3beda524b2c3a3bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69dd13adcd9c5a88da8c134b221209ccded04121",
+                    "timestamp": "2023-01-31T13:13:38Z",
+                    "url": "https://github.com/lidofinance/lido-vesting-escrow/commit/69dd13adcd9c5a88da8c134b221209ccded04121"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/VestingEscrowFactory.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dfe7bde8911382525819048b3beda524b2c3a3bf",
+                    "timestamp": "2023-01-25T11:08:58Z",
+                    "url": "https://github.com/lidofinance/lido-vesting-escrow/commit/dfe7bde8911382525819048b3beda524b2c3a3bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69dd13adcd9c5a88da8c134b221209ccded04121",
+                    "timestamp": "2023-01-31T13:13:38Z",
+                    "url": "https://github.com/lidofinance/lido-vesting-escrow/commit/69dd13adcd9c5a88da8c134b221209ccded04121"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/VotingAdapter.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dfe7bde8911382525819048b3beda524b2c3a3bf",
+                    "timestamp": "2023-01-25T11:08:58Z",
+                    "url": "https://github.com/lidofinance/lido-vesting-escrow/commit/dfe7bde8911382525819048b3beda524b2c3a3bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69dd13adcd9c5a88da8c134b221209ccded04121",
+                    "timestamp": "2023-01-31T13:13:38Z",
+                    "url": "https://github.com/lidofinance/lido-vesting-escrow/commit/69dd13adcd9c5a88da8c134b221209ccded04121"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "statemind-lido-gateseals-2023-04",
+      "report_file": "statemind-lido-gateseals-2023-04.md",
+      "title": "GateSeals",
+      "description": "Audit of GateSeal, a one-time panic button that lets a designated committee pause a set of contracts for a limited duration, and its factory. Covers the initial commit, an intermediate revision in which a High finding was made, and the final commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Statemind",
+      "report_date": "2023-04-20",
+      "repositories": [
+        {
+          "id": "lidofinance/gate-seals",
+          "url": "https://github.com/lidofinance/gate-seals"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/gate-seals",
+          "paths": {
+            "contracts/GateSealFactory.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "08a57c242f902a8a3bc526a851afc32e3f6b6275",
+                    "timestamp": "2023-03-13T10:29:42Z",
+                    "url": "https://github.com/lidofinance/gate-seals/commit/08a57c242f902a8a3bc526a851afc32e3f6b6275"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7e9704d9f40cd17652480a15f2ca9519d6b532d2",
+                    "timestamp": "2023-04-19T10:27:29Z",
+                    "url": "https://github.com/lidofinance/gate-seals/commit/7e9704d9f40cd17652480a15f2ca9519d6b532d2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/GateSeal.vy": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "08a57c242f902a8a3bc526a851afc32e3f6b6275",
+                    "timestamp": "2023-03-13T10:29:42Z",
+                    "url": "https://github.com/lidofinance/gate-seals/commit/08a57c242f902a8a3bc526a851afc32e3f6b6275"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "051593e74df01a4131c485b4fda52e691cd4b7d8",
+                    "timestamp": "2023-04-11T13:23:30Z",
+                    "url": "https://github.com/lidofinance/gate-seals/commit/051593e74df01a4131c485b4fda52e691cd4b7d8"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "Vyper compiler bug"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7e9704d9f40cd17652480a15f2ca9519d6b532d2",
+                    "timestamp": "2023-04-19T10:27:29Z",
+                    "url": "https://github.com/lidofinance/gate-seals/commit/7e9704d9f40cd17652480a15f2ca9519d6b532d2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

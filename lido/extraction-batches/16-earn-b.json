@@ -1,0 +1,1462 @@
+{
+  "schema_version": "1.8.0",
+  "project": "lido",
+  "reports": [
+    {
+      "id": "nethermind-lido-mellow-redeem-queue-nm-0812-2026-01",
+      "report_file": "nethermind-lido-mellow-redeem-queue-nm-0812-2026-01.md",
+      "title": "NM-0812 Mellow Redeem Queue Security Review",
+      "description": "Review of pull request #76 (fixed/redeem-fee-lock) of Mellow flexible-vaults, a two-line change that moves redeem fees from the ShareManager to the fee recipient via burn and mint.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Nethermind Security",
+      "report_date": "2026-01-21",
+      "repositories": [
+        {
+          "id": "mellow-finance/flexible-vaults",
+          "url": "https://github.com/mellow-finance/flexible-vaults"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mellow-finance/flexible-vaults",
+          "paths": {
+            "src/queues/RedeemQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "685be8395aef17e41615cf0bfebfbfbd51c3b582",
+                    "timestamp": "2026-01-19T19:41:49Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/685be8395aef17e41615cf0bfebfbfbd51c3b582"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nethermind-lido-mellow-account-v1-nm-0829-2026-02",
+      "report_file": "nethermind-lido-mellow-account-v1-nm-0829-2026-02.md",
+      "title": "NM-0829 Mellow Finance Security Review",
+      "description": "Review of pull request #81 of Mellow flexible-vaults, which adds MellowAccountV1, a curator smart account that batches Subvault and Vault calls through multicall.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Nethermind Security",
+      "report_date": "2026-02-09",
+      "repositories": [
+        {
+          "id": "mellow-finance/flexible-vaults",
+          "url": "https://github.com/mellow-finance/flexible-vaults"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mellow-finance/flexible-vaults",
+          "paths": {
+            "src/accounts/MellowAccountV1.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6ca2926e5cc2d5a17143c19ede2cb4fd5df58280",
+                    "timestamp": "2026-02-06T12:37:18Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/6ca2926e5cc2d5a17143c19ede2cb4fd5df58280"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "nethermind-lido-mellow-permissioned-chainlink-oracle-nm-0891-2026-04",
+      "report_file": "nethermind-lido-mellow-permissioned-chainlink-oracle-nm-0891-2026-04.md",
+      "title": "NM-0891 Mellow Finance Security Review",
+      "description": "Review of the PermissionedChainlinkOracle contract of Mellow flexible-vaults, an owner-updated price feed with a Chainlink-like interface for assets without a native Chainlink oracle.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Nethermind Security",
+      "report_date": "2026-04-13",
+      "repositories": [
+        {
+          "id": "mellow-finance/flexible-vaults",
+          "url": "https://github.com/mellow-finance/flexible-vaults"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mellow-finance/flexible-vaults",
+          "paths": {
+            "src/oracles/PermissionedChainlinkOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bcf37aef95cefc45be9c4b8988126c5f7d3d6788",
+                    "timestamp": "2026-04-07T16:46:18Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/bcf37aef95cefc45be9c4b8988126c5f7d3d6788"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-atoken-wsteth-swap-2026-04",
+      "report_file": "mixbytes-lido-atoken-wsteth-swap-2026-04.md",
+      "title": "Lido ATokenWstETHSwap Security Audit Report",
+      "description": "Audit of ATokenWstETHSwap, a one-way fixed-rate swap of Aave V3 aEthWETH into aEthwstETH supplied by a counterparty vault, including a re-audit commit and verification of the mainnet deployment.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2026-04-21",
+      "repositories": [
+        {
+          "id": "lidofinance/atoken-wsteth-swap",
+          "url": "https://github.com/lidofinance/atoken-wsteth-swap"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/atoken-wsteth-swap",
+          "paths": {
+            "src/ATokenWstETHSwap.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c63bbcaa60021a43c6d2fc30559c2159aa17dbae",
+                    "timestamp": "2026-04-20T15:10:11Z",
+                    "url": "https://github.com/lidofinance/atoken-wsteth-swap/commit/c63bbcaa60021a43c6d2fc30559c2159aa17dbae"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "00432c9a76049dfd9ab0804dfa892ff3ea4b89af",
+                    "timestamp": "2026-04-20T18:09:35Z",
+                    "url": "https://github.com/lidofinance/atoken-wsteth-swap/commit/00432c9a76049dfd9ab0804dfa892ff3ea4b89af"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-mellow-sync-redeem-queue-2026-07",
+      "report_file": "mixbytes-lido-mellow-sync-redeem-queue-2026-07.md",
+      "title": "Mellow Finance SyncRedeemQueue Security Audit",
+      "description": "Audit of SyncRedeemQueue, the synchronous redemption queue of Mellow Flexible Vaults, and its interface, with the contracts it calls into reviewed only at their integration points. Includes verification of the mainnet deployment.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2026-07-15",
+      "repositories": [
+        {
+          "id": "mellow-finance/flexible-vaults",
+          "url": "https://github.com/mellow-finance/flexible-vaults"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "mellow-finance/flexible-vaults",
+          "paths": {
+            "src/queues/SyncRedeemQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69bbaf17530dc5127ecf9049cceaab141f516a1e",
+                    "timestamp": "2026-07-06T16:03:54Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/69bbaf17530dc5127ecf9049cceaab141f516a1e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/interfaces/queues/ISyncRedeemQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69bbaf17530dc5127ecf9049cceaab141f516a1e",
+                    "timestamp": "2026-07-06T16:03:54Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/69bbaf17530dc5127ecf9049cceaab141f516a1e"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/oracles/Oracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69bbaf17530dc5127ecf9049cceaab141f516a1e",
+                    "timestamp": "2026-07-06T16:03:54Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/69bbaf17530dc5127ecf9049cceaab141f516a1e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/RiskManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69bbaf17530dc5127ecf9049cceaab141f516a1e",
+                    "timestamp": "2026-07-06T16:03:54Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/69bbaf17530dc5127ecf9049cceaab141f516a1e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/FeeManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69bbaf17530dc5127ecf9049cceaab141f516a1e",
+                    "timestamp": "2026-07-06T16:03:54Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/69bbaf17530dc5127ecf9049cceaab141f516a1e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/managers/ShareManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69bbaf17530dc5127ecf9049cceaab141f516a1e",
+                    "timestamp": "2026-07-06T16:03:54Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/69bbaf17530dc5127ecf9049cceaab141f516a1e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/modules/ShareModule.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69bbaf17530dc5127ecf9049cceaab141f516a1e",
+                    "timestamp": "2026-07-06T16:03:54Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/69bbaf17530dc5127ecf9049cceaab141f516a1e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/hooks/BasicRedeemHook.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69bbaf17530dc5127ecf9049cceaab141f516a1e",
+                    "timestamp": "2026-07-06T16:03:54Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/69bbaf17530dc5127ecf9049cceaab141f516a1e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/queues/RedeemQueue.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "69bbaf17530dc5127ecf9049cceaab141f516a1e",
+                    "timestamp": "2026-07-06T16:03:54Z",
+                    "url": "https://github.com/mellow-finance/flexible-vaults/commit/69bbaf17530dc5127ecf9049cceaab141f516a1e"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "oxorio-lido-earn-2026-01",
+      "report_file": "oxorio-lido-earn-2026-01.md",
+      "title": "Lido Earn Smart Contracts Security Audit Report",
+      "description": "Audit of the Lido Earn vault contracts (Vault, EmergencyVault, RewardDistributor and the ERC4626Adapter), which wrap ERC-4626 target vaults with fee, reward-distribution and emergency-recovery logic. Covers the initial commit, the fix commits and the final re-audited commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded",
+      "auditor": "Oxorio",
+      "report_date": "2026-01-15",
+      "repositories": [
+        {
+          "id": "lidofinance/defi-interface",
+          "url": "https://github.com/lidofinance/defi-interface"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/defi-interface",
+          "paths": {
+            "src/adapters/ERC4626Adapter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "831fb72cb3a5a9ec0ae6d5b19848ac4e15e0311a",
+                    "timestamp": "2025-12-02T21:54:00Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/831fb72cb3a5a9ec0ae6d5b19848ac4e15e0311a"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d6f7a6a2381da706b17c7f2164e297bf0e6fdf1d",
+                    "timestamp": "2025-12-08T18:02:16Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/d6f7a6a2381da706b17c7f2164e297bf0e6fdf1d"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d81dbdf61ec6002d87ad0fa51ec8ec2631770346",
+                    "timestamp": "2025-12-11T12:50:01Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/d81dbdf61ec6002d87ad0fa51ec8ec2631770346"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fc15b104d3859955ed341e2785059e2806c6aa36",
+                    "timestamp": "2025-12-19T22:38:02Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/fc15b104d3859955ed341e2785059e2806c6aa36"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/EmergencyVault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "831fb72cb3a5a9ec0ae6d5b19848ac4e15e0311a",
+                    "timestamp": "2025-12-02T21:54:00Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/831fb72cb3a5a9ec0ae6d5b19848ac4e15e0311a"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f4c398f877aca5fd0308b3a531efd560ecbd27b2",
+                    "timestamp": "2025-12-08T13:19:30Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/f4c398f877aca5fd0308b3a531efd560ecbd27b2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fc15b104d3859955ed341e2785059e2806c6aa36",
+                    "timestamp": "2025-12-19T22:38:02Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/fc15b104d3859955ed341e2785059e2806c6aa36"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/RewardDistributor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "831fb72cb3a5a9ec0ae6d5b19848ac4e15e0311a",
+                    "timestamp": "2025-12-02T21:54:00Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/831fb72cb3a5a9ec0ae6d5b19848ac4e15e0311a"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f4c398f877aca5fd0308b3a531efd560ecbd27b2",
+                    "timestamp": "2025-12-08T13:19:30Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/f4c398f877aca5fd0308b3a531efd560ecbd27b2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d6f7a6a2381da706b17c7f2164e297bf0e6fdf1d",
+                    "timestamp": "2025-12-08T18:02:16Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/d6f7a6a2381da706b17c7f2164e297bf0e6fdf1d"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "766eefdd6e1c5c9fd17e26aec01cf2ccd3b392f5",
+                    "timestamp": "2025-12-08T18:38:34Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/766eefdd6e1c5c9fd17e26aec01cf2ccd3b392f5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fc15b104d3859955ed341e2785059e2806c6aa36",
+                    "timestamp": "2025-12-19T22:38:02Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/fc15b104d3859955ed341e2785059e2806c6aa36"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/Vault.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "831fb72cb3a5a9ec0ae6d5b19848ac4e15e0311a",
+                    "timestamp": "2025-12-02T21:54:00Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/831fb72cb3a5a9ec0ae6d5b19848ac4e15e0311a"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3dbef1424817cba2877f831f3a40809e07334992",
+                    "timestamp": "2025-12-04T11:07:53Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/3dbef1424817cba2877f831f3a40809e07334992"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "fc15b104d3859955ed341e2785059e2806c6aa36",
+                    "timestamp": "2025-12-19T22:38:02Z",
+                    "url": "https://github.com/lidofinance/defi-interface/commit/fc15b104d3859955ed341e2785059e2806c6aa36"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "cyfrin-lido-lend-2026-10",
+      "report_file": "cyfrin-lido-lend-2026-10.md",
+      "title": "Lido Lend Audit Report",
+      "description": "Two-phase audit with formal verification of the Lido Lend protocol: the Morpho-derived lending core, its interest rate models, and the markets layer (market controller, ERC-4626 vault, guardian signals, exit books, factory and adapters). Covers the initial review, a follow-up review of changes and fixes, and checksum verification of the published repositories.",
+      "isRelevant": true,
+      "unlisted": "excluded",
+      "dependencies": "excluded",
+      "auditor": "Cyfrin",
+      "report_date": "2026-10-26",
+      "repositories": [
+        {
+          "id": "lidofinance/lend-markets",
+          "url": "https://github.com/lidofinance/lend-markets"
+        },
+        {
+          "id": "lidofinance/lend",
+          "url": "https://github.com/lidofinance/lend"
+        },
+        {
+          "id": "lidofinance/lend-irm",
+          "url": "https://github.com/lidofinance/lend-irm"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/lend-markets",
+          "paths": {
+            "src/controllers/LidoLendMarketController.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/LidoLendERC4626.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/GuardianSignals.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/oracle/WstEthRateOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/oracle/UsdyStableOracle.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libs/CollateralActivationLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libs/SettlementQueueLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libs/ExitBookLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libs/MaxHeapLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libs/Constants.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/types/SettlementTypes.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/types/CollateralActivationTypes.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/types/ExitBookTypes.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/types/GuardianSignalsTypes.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/periphery/ExitBookBase.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/periphery/Erc4626ExitBook.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/periphery/LidoLendOwner.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/periphery/MorphoExitBook.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/periphery/RiskStewardDashboard.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/utils/PausableUntil.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/utils/AssetRecoverer.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/proxy/OssifiableProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/adapters/EthereumGeneralAdapter1.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/adapters/LidoLendVaultAdapter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/periphery/LidoLendMarketFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23416c43c4038ea3c00a13d6203949c8f88905cc",
+                    "timestamp": "2026-10-26T15:34:36Z",
+                    "url": "https://github.com/lidofinance/lend-markets/commit/23416c43c4038ea3c00a13d6203949c8f88905cc"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "lidofinance/lend",
+          "paths": {
+            "src/LidoLend.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "490f9d7b3aba2edde9403f90ffa6a69628fdd44f",
+                    "timestamp": "2026-08-10T11:28:18Z",
+                    "url": "https://github.com/lidofinance/lend/commit/490f9d7b3aba2edde9403f90ffa6a69628fdd44f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/libraries/MarketParamsLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/MathLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/SharesMathLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/ConstantsLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/ErrorsLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "490f9d7b3aba2edde9403f90ffa6a69628fdd44f",
+                    "timestamp": "2026-08-10T11:28:18Z",
+                    "url": "https://github.com/lidofinance/lend/commit/490f9d7b3aba2edde9403f90ffa6a69628fdd44f"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "422d589f9d098124249b54b55306884165833207",
+                    "timestamp": "2026-09-03T08:42:24Z",
+                    "url": "https://github.com/lidofinance/lend/commit/422d589f9d098124249b54b55306884165833207"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/libraries/UtilsLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/EventsLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "422d589f9d098124249b54b55306884165833207",
+                    "timestamp": "2026-09-03T08:42:24Z",
+                    "url": "https://github.com/lidofinance/lend/commit/422d589f9d098124249b54b55306884165833207"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/libraries/SafeTransferLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/periphery/MorphoStorageLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/periphery/MorphoBalancesLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/libraries/periphery/MorphoLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec7171654bdb7211e07bf696a813f2e7a290a1e2",
+                    "timestamp": "2026-07-03T17:35:47Z",
+                    "url": "https://github.com/lidofinance/lend/commit/ec7171654bdb7211e07bf696a813f2e7a290a1e2"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "lidofinance/lend-irm",
+          "paths": {
+            "src/adaptive-curve-irm/AdaptiveCurveIrm.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ad62ada691bd9cf729bb65f21f1800ad45439065",
+                    "timestamp": "2026-07-29T23:32:38Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ad62ada691bd9cf729bb65f21f1800ad45439065"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "998de75d94702eee47e37a12b96b7a449052f87c",
+                    "timestamp": "2026-08-10T14:01:44Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/998de75d94702eee47e37a12b96b7a449052f87c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/adaptive-curve-irm/AdaptiveCurveConfig.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "566d31f7dfdf83d07a6593f641f7474c263a7f89",
+                    "timestamp": "2026-09-03T09:36:07Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/566d31f7dfdf83d07a6593f641f7474c263a7f89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/adaptive-curve-irm/libraries/periphery/AdaptiveCurveIrmLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ad62ada691bd9cf729bb65f21f1800ad45439065",
+                    "timestamp": "2026-07-29T23:32:38Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ad62ada691bd9cf729bb65f21f1800ad45439065"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "998de75d94702eee47e37a12b96b7a449052f87c",
+                    "timestamp": "2026-08-10T14:01:44Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/998de75d94702eee47e37a12b96b7a449052f87c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/adaptive-curve-irm/libraries/ExpLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/adaptive-curve-irm/libraries/MathLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/adaptive-curve-irm/libraries/ErrorsLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/adaptive-curve-irm/libraries/UtilsLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/common/OwnerManagerBase.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "566d31f7dfdf83d07a6593f641f7474c263a7f89",
+                    "timestamp": "2026-09-03T09:36:07Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/566d31f7dfdf83d07a6593f641f7474c263a7f89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/common/OwnerManagerErrors.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/irm-router/IrmRouter.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "566d31f7dfdf83d07a6593f641f7474c263a7f89",
+                    "timestamp": "2026-09-03T09:36:07Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/566d31f7dfdf83d07a6593f641f7474c263a7f89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/irm-router/libraries/ErrorsLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/linear-kink-irm/LinearKinkIrm.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "998de75d94702eee47e37a12b96b7a449052f87c",
+                    "timestamp": "2026-08-10T14:01:44Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/998de75d94702eee47e37a12b96b7a449052f87c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/linear-kink-irm/libraries/ErrorsLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ce459215fd045dfd4c6a84f5460904d24650f8bf",
+                    "timestamp": "2026-07-06T07:23:28Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/ce459215fd045dfd4c6a84f5460904d24650f8bf"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "566d31f7dfdf83d07a6593f641f7474c263a7f89",
+                    "timestamp": "2026-09-03T09:36:07Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/566d31f7dfdf83d07a6593f641f7474c263a7f89"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "src/adaptive-curve-irm/libraries/AdaptiveCurveMathLib.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "998de75d94702eee47e37a12b96b7a449052f87c",
+                    "timestamp": "2026-08-10T14:01:44Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/998de75d94702eee47e37a12b96b7a449052f87c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/irm-config-factory/IrmConfigFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "998de75d94702eee47e37a12b96b7a449052f87c",
+                    "timestamp": "2026-08-10T14:01:44Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/998de75d94702eee47e37a12b96b7a449052f87c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "src/linear-kink-irm/LinearKinkConfig.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "998de75d94702eee47e37a12b96b7a449052f87c",
+                    "timestamp": "2026-08-10T14:01:44Z",
+                    "url": "https://github.com/lidofinance/lend-irm/commit/998de75d94702eee47e37a12b96b7a449052f87c"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

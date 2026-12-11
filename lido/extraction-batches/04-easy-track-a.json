@@ -1,0 +1,1920 @@
+{
+  "schema_version": "1.8.0",
+  "project": "lido",
+  "reports": [
+    {
+      "id": "mixbytes-lido-easy-track-2021-09",
+      "report_file": "mixbytes-lido-easy-track-2021-09.md",
+      "title": "Lido Easy Track Smart Contract Audit",
+      "description": "Audit of the Lido Easy Track motion contracts (EasyTrack, EVMScriptExecutor, EVMScript factories, registries and libraries) in lidofinance/easy-track. No critical or major issues were found, and the fixes were re-checked at a final commit.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2021-09-06",
+      "repositories": [
+        {
+          "id": "lidofinance/easy-track",
+          "url": "https://github.com/lidofinance/easy-track"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/easy-track",
+          "paths": {
+            "contracts/ContractProxy.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactoriesRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EasyTrack.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EasyTrackStorage.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EvmScriptExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/MotionSettings.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/RewardProgramsRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/TrustedCaller.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/AddRewardProgram.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/IncreaseNodeOperatorStakingLimit.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/RemoveRewardProgram.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/TopUpLegoProgram.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/TopUpRewardPrograms.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/libraries/BytesUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/libraries/EVMScriptCreator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/libraries/EVMScriptPermissions.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "ec694adb872877db814da960d96ce767ccbdf462",
+                    "timestamp": "2021-07-19T16:50:57Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/ec694adb872877db814da960d96ce767ccbdf462"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3",
+                    "timestamp": "2021-08-31T15:45:34Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/7acdfe0cc9d0f2fc34b03e094c8225c0c9c659a3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "sigma-prime-lido-easy-track-2021-10",
+      "report_file": "sigma-prime-lido-easy-track-2021-10.md",
+      "title": "Easy Track Smart Contract Security Review (v2.0)",
+      "description": "Security review of the Lido Easy Track smart contracts in lidofinance/easy-track at commit bc0904c, with retesting of the fixes. One high-severity issue (uninitialized upgradeable EasyTrack implementation) was resolved by removing upgradability.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "dependencies": "excluded",
+      "auditor": "Sigma Prime",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "lidofinance/easy-track",
+          "url": "https://github.com/lidofinance/easy-track"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/easy-track",
+          "paths": {
+            "contracts": {
+              "path_kind": "directory_recursive",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bc0904c57c27ddadef058a641eb6fbe311a2f3e2",
+                    "timestamp": "2021-08-06T10:56:30Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/bc0904c57c27ddadef058a641eb6fbe311a2f3e2"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "LET-01"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6393f37c57e6eab20dd8497ac3bfe2909947a313",
+                    "timestamp": "2021-09-27T11:37:06Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/6393f37c57e6eab20dd8497ac3bfe2909947a313"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "1358fdcf1992cf797075f925c52f42663ebdbf2d",
+                    "timestamp": "2021-09-27T12:28:39Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/1358fdcf1992cf797075f925c52f42663ebdbf2d"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bc15d5792316e758042d5387e9088a1355757e6d",
+                    "timestamp": "2021-09-27T16:09:23Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/bc15d5792316e758042d5387e9088a1355757e6d"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d7c0b24776c5d6c673236ac70a15c6d1c17d2520",
+                    "timestamp": "2021-09-28T11:10:17Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/d7c0b24776c5d6c673236ac70a15c6d1c17d2520"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "statemind-lido-easy-track-payment-processor-limits-2022-09",
+      "report_file": "statemind-lido-easy-track-payment-processor-limits-2022-09.md",
+      "title": "Easy Track",
+      "description": "Audit of the Lido Easy Track contracts in lidofinance/easy-track, including the new allowed-recipients registry, limits checker and top-up factories. One high-severity finding (motion griefing through same-block objections) was acknowledged and left unfixed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Statemind",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "lidofinance/easy-track",
+          "url": "https://github.com/lidofinance/easy-track"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/easy-track",
+          "paths": {
+            "contracts/EVMScriptFactories/AddAllowedRecipient.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/AddRewardProgram.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/IncreaseNodeOperatorStakingLimit.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/RemoveAllowedRecipient.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/RemoveRewardProgram.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/TopUpAllowedRecipients.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/TopUpLegoProgram.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/TopUpRewardPrograms.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IBokkyPooBahsDateTimeContract.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IEVMScriptExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IEVMScriptFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/interfaces/IFinance.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/libraries/BytesUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/libraries/EVMScriptCreator.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/libraries/EVMScriptPermissions.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/AllowedRecipientsRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptExecutor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactoriesRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EasyTrack.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "Possible griefing attack to cancel motions"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "Possible griefing attack to cancel motions"
+                  ]
+                }
+              ]
+            },
+            "contracts/LimitsChecker.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/MotionSettings.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/RewardProgramsRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/TrustedCaller.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "22c955540e6b9fb5cb46b2ea40bebf367d38eb24",
+                    "timestamp": "2022-09-21T07:00:58Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/22c955540e6b9fb5cb46b2ea40bebf367d38eb24"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf5e7887b60a3043f92f6cc0c25b5b4034431556",
+                    "timestamp": "2022-11-21T14:27:33Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/cf5e7887b60a3043f92f6cc0c25b5b4034431556"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "oxorio-lido-easy-track-2023-10",
+      "report_file": "oxorio-lido-easy-track-2023-10.md",
+      "title": "Lido EasyTrack Smart Contracts Security Audit Report",
+      "description": "Audit of the Easy Track multi-token payment contracts in lidofinance/easy-track: AllowedTokensRegistry, TopUpAllowedRecipients, AllowedRecipientsBuilder and AllowedRecipientsFactory. No critical or major issues were found.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Oxorio",
+      "report_date": "2023-10-18",
+      "repositories": [
+        {
+          "id": "lidofinance/easy-track",
+          "url": "https://github.com/lidofinance/easy-track"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/easy-track",
+          "paths": {
+            "contracts/AllowedTokensRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "425f4a254ceb2be389f669580b9dc76618e92756",
+                    "timestamp": "2023-10-09T08:27:02Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/425f4a254ceb2be389f669580b9dc76618e92756"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "52b1b1d99531a7aa46d8474bef56b157b83f318a",
+                    "timestamp": "2023-10-24T10:53:48Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/52b1b1d99531a7aa46d8474bef56b157b83f318a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/TopUpAllowedRecipients.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "425f4a254ceb2be389f669580b9dc76618e92756",
+                    "timestamp": "2023-10-09T08:27:02Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/425f4a254ceb2be389f669580b9dc76618e92756"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "feb440dbe79031ca75d6956c08ce0c7d7f376ff7",
+                    "timestamp": "2023-10-24T08:20:53Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/feb440dbe79031ca75d6956c08ce0c7d7f376ff7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f4efe8e49aa23fe4f1f161386b750659100f39d7",
+                    "timestamp": "2023-10-24T09:27:06Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/f4efe8e49aa23fe4f1f161386b750659100f39d7"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3b718ad094ed54da1d7e216c03b38b856dcac7a6",
+                    "timestamp": "2023-10-24T10:22:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/3b718ad094ed54da1d7e216c03b38b856dcac7a6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "52b1b1d99531a7aa46d8474bef56b157b83f318a",
+                    "timestamp": "2023-10-24T10:53:48Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/52b1b1d99531a7aa46d8474bef56b157b83f318a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/AllowedRecipientsBuilder.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "425f4a254ceb2be389f669580b9dc76618e92756",
+                    "timestamp": "2023-10-09T08:27:02Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/425f4a254ceb2be389f669580b9dc76618e92756"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3b718ad094ed54da1d7e216c03b38b856dcac7a6",
+                    "timestamp": "2023-10-24T10:22:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/3b718ad094ed54da1d7e216c03b38b856dcac7a6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "52b1b1d99531a7aa46d8474bef56b157b83f318a",
+                    "timestamp": "2023-10-24T10:53:48Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/52b1b1d99531a7aa46d8474bef56b157b83f318a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/AllowedRecipientsFactory.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "425f4a254ceb2be389f669580b9dc76618e92756",
+                    "timestamp": "2023-10-09T08:27:02Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/425f4a254ceb2be389f669580b9dc76618e92756"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "3b718ad094ed54da1d7e216c03b38b856dcac7a6",
+                    "timestamp": "2023-10-24T10:22:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/3b718ad094ed54da1d7e216c03b38b856dcac7a6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "52b1b1d99531a7aa46d8474bef56b157b83f318a",
+                    "timestamp": "2023-10-24T10:53:48Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/52b1b1d99531a7aa46d8474bef56b157b83f318a"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/AllowedRecipientsRegistry.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "425f4a254ceb2be389f669580b9dc76618e92756",
+                    "timestamp": "2023-10-09T08:27:02Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/425f4a254ceb2be389f669580b9dc76618e92756"
+                  },
+                  "status": "not_audited"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "statemind-lido-easy-track-simple-dvt-factories-2023-12",
+      "report_file": "statemind-lido-easy-track-simple-dvt-factories-2023-12.md",
+      "title": "EasyTrack: Simple DVT factories",
+      "description": "Audit of nine Easy Track EVMScript factories in lidofinance/easy-track that let a committee multisig manage the Simple DVT Node Operators Registry. Only informational issues were found.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "Statemind",
+      "report_date": null,
+      "repositories": [
+        {
+          "id": "lidofinance/easy-track",
+          "url": "https://github.com/lidofinance/easy-track"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/easy-track",
+          "paths": {
+            "contracts/EVMScriptFactories/ActivateNodeOperators.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43",
+                    "timestamp": "2023-11-26T23:48:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3edfe605cad21646240c3be7e4f5ebf35126723",
+                    "timestamp": "2023-12-21T05:59:35Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/a3edfe605cad21646240c3be7e4f5ebf35126723"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "176dc362bb660269d361c221d9c628064e3fd2f6",
+                    "timestamp": "2023-12-21T08:12:54Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/176dc362bb660269d361c221d9c628064e3fd2f6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bccc99912b8cd03cb152ebc13295cc3a3ea28664",
+                    "timestamp": "2023-12-25T17:57:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/bccc99912b8cd03cb152ebc13295cc3a3ea28664"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/AddNodeOperators.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43",
+                    "timestamp": "2023-11-26T23:48:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3edfe605cad21646240c3be7e4f5ebf35126723",
+                    "timestamp": "2023-12-21T05:59:35Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/a3edfe605cad21646240c3be7e4f5ebf35126723"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c9015ad2d3d89b97419c9fe602d49d02092689fe",
+                    "timestamp": "2023-12-21T06:06:13Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/c9015ad2d3d89b97419c9fe602d49d02092689fe"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "176dc362bb660269d361c221d9c628064e3fd2f6",
+                    "timestamp": "2023-12-21T08:12:54Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/176dc362bb660269d361c221d9c628064e3fd2f6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0ebb5e99fc0d9d4967164c321b5c2fa6052acad0",
+                    "timestamp": "2023-12-21T08:13:13Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/0ebb5e99fc0d9d4967164c321b5c2fa6052acad0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bccc99912b8cd03cb152ebc13295cc3a3ea28664",
+                    "timestamp": "2023-12-25T17:57:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/bccc99912b8cd03cb152ebc13295cc3a3ea28664"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/ChangeNodeOperatorManagers.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43",
+                    "timestamp": "2023-11-26T23:48:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3edfe605cad21646240c3be7e4f5ebf35126723",
+                    "timestamp": "2023-12-21T05:59:35Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/a3edfe605cad21646240c3be7e4f5ebf35126723"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f6b982e4c6ee807e12be40f7ed8e9c732810a7bb",
+                    "timestamp": "2023-12-21T06:04:18Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/f6b982e4c6ee807e12be40f7ed8e9c732810a7bb"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "176dc362bb660269d361c221d9c628064e3fd2f6",
+                    "timestamp": "2023-12-21T08:12:54Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/176dc362bb660269d361c221d9c628064e3fd2f6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bccc99912b8cd03cb152ebc13295cc3a3ea28664",
+                    "timestamp": "2023-12-25T17:57:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/bccc99912b8cd03cb152ebc13295cc3a3ea28664"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/DeactivateNodeOperators.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43",
+                    "timestamp": "2023-11-26T23:48:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3edfe605cad21646240c3be7e4f5ebf35126723",
+                    "timestamp": "2023-12-21T05:59:35Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/a3edfe605cad21646240c3be7e4f5ebf35126723"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "176dc362bb660269d361c221d9c628064e3fd2f6",
+                    "timestamp": "2023-12-21T08:12:54Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/176dc362bb660269d361c221d9c628064e3fd2f6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bccc99912b8cd03cb152ebc13295cc3a3ea28664",
+                    "timestamp": "2023-12-25T17:57:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/bccc99912b8cd03cb152ebc13295cc3a3ea28664"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/IncreaseVettedValidatorsLimit.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43",
+                    "timestamp": "2023-11-26T23:48:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c206eae75d290b05cef5ee4785c665bfe9f497f2",
+                    "timestamp": "2023-12-21T06:04:56Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/c206eae75d290b05cef5ee4785c665bfe9f497f2"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "176dc362bb660269d361c221d9c628064e3fd2f6",
+                    "timestamp": "2023-12-21T08:12:54Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/176dc362bb660269d361c221d9c628064e3fd2f6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bccc99912b8cd03cb152ebc13295cc3a3ea28664",
+                    "timestamp": "2023-12-25T17:57:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/bccc99912b8cd03cb152ebc13295cc3a3ea28664"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/SetNodeOperatorNames.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43",
+                    "timestamp": "2023-11-26T23:48:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3edfe605cad21646240c3be7e4f5ebf35126723",
+                    "timestamp": "2023-12-21T05:59:35Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/a3edfe605cad21646240c3be7e4f5ebf35126723"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "176dc362bb660269d361c221d9c628064e3fd2f6",
+                    "timestamp": "2023-12-21T08:12:54Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/176dc362bb660269d361c221d9c628064e3fd2f6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bccc99912b8cd03cb152ebc13295cc3a3ea28664",
+                    "timestamp": "2023-12-25T17:57:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/bccc99912b8cd03cb152ebc13295cc3a3ea28664"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/SetNodeOperatorRewardAddresses.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43",
+                    "timestamp": "2023-11-26T23:48:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3edfe605cad21646240c3be7e4f5ebf35126723",
+                    "timestamp": "2023-12-21T05:59:35Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/a3edfe605cad21646240c3be7e4f5ebf35126723"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "176dc362bb660269d361c221d9c628064e3fd2f6",
+                    "timestamp": "2023-12-21T08:12:54Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/176dc362bb660269d361c221d9c628064e3fd2f6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bccc99912b8cd03cb152ebc13295cc3a3ea28664",
+                    "timestamp": "2023-12-25T17:57:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/bccc99912b8cd03cb152ebc13295cc3a3ea28664"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/SetVettedValidatorsLimits.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43",
+                    "timestamp": "2023-11-26T23:48:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3edfe605cad21646240c3be7e4f5ebf35126723",
+                    "timestamp": "2023-12-21T05:59:35Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/a3edfe605cad21646240c3be7e4f5ebf35126723"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "176dc362bb660269d361c221d9c628064e3fd2f6",
+                    "timestamp": "2023-12-21T08:12:54Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/176dc362bb660269d361c221d9c628064e3fd2f6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0ebb5e99fc0d9d4967164c321b5c2fa6052acad0",
+                    "timestamp": "2023-12-21T08:13:13Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/0ebb5e99fc0d9d4967164c321b5c2fa6052acad0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bccc99912b8cd03cb152ebc13295cc3a3ea28664",
+                    "timestamp": "2023-12-25T17:57:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/bccc99912b8cd03cb152ebc13295cc3a3ea28664"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/UpdateTargetValidatorLimits.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43",
+                    "timestamp": "2023-11-26T23:48:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/8e1c2aa5dbfcdf18c2511badd28dbe07daa6be43"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a3edfe605cad21646240c3be7e4f5ebf35126723",
+                    "timestamp": "2023-12-21T05:59:35Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/a3edfe605cad21646240c3be7e4f5ebf35126723"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "176dc362bb660269d361c221d9c628064e3fd2f6",
+                    "timestamp": "2023-12-21T08:12:54Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/176dc362bb660269d361c221d9c628064e3fd2f6"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "bccc99912b8cd03cb152ebc13295cc3a3ea28664",
+                    "timestamp": "2023-12-25T17:57:11Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/bccc99912b8cd03cb152ebc13295cc3a3ea28664"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-easy-track-rmc-2025-05",
+      "report_file": "mixbytes-lido-easy-track-rmc-2025-05.md",
+      "title": "Lido EasyTrack Security Audit Report",
+      "description": "Audit of the Easy Track EVMScript factories for the MEV Boost Relay Allowed List (add, edit and remove relays) and their input-validation library in lidofinance/easy-track. No issues were found.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2025-05-13",
+      "repositories": [
+        {
+          "id": "lidofinance/easy-track",
+          "url": "https://github.com/lidofinance/easy-track"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/easy-track",
+          "paths": {
+            "contracts/EVMScriptFactories/AddMEVBoostRelays.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "96606b69371268e5e3db3175bd1004d55c033a31",
+                    "timestamp": "2025-03-21T16:50:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/96606b69371268e5e3db3175bd1004d55c033a31"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/EditMEVBoostRelays.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "96606b69371268e5e3db3175bd1004d55c033a31",
+                    "timestamp": "2025-03-21T16:50:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/96606b69371268e5e3db3175bd1004d55c033a31"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/RemoveMEVBoostRelays.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "96606b69371268e5e3db3175bd1004d55c033a31",
+                    "timestamp": "2025-03-21T16:50:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/96606b69371268e5e3db3175bd1004d55c033a31"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "contracts/libraries/MEVBoostRelaysInputUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "96606b69371268e5e3db3175bd1004d55c033a31",
+                    "timestamp": "2025-03-21T16:50:20Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/96606b69371268e5e3db3175bd1004d55c033a31"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mixbytes-lido-easy-track-2025-09",
+      "report_file": "mixbytes-lido-easy-track-2025-09.md",
+      "title": "Lido Easy Track Security Audit Report",
+      "description": "Audit of the Easy Track EVMScript factories that submit validator exit request hashes for the Curated and Simple DVT modules, and their validation library, in lidofinance/easy-track. Only low-severity issues were found and fixed.",
+      "isRelevant": true,
+      "unlisted": "not_mentioned",
+      "auditor": "MixBytes",
+      "report_date": "2025-09-16",
+      "repositories": [
+        {
+          "id": "lidofinance/easy-track",
+          "url": "https://github.com/lidofinance/easy-track"
+        }
+      ],
+      "scopes": [
+        {
+          "repository": "lidofinance/easy-track",
+          "paths": {
+            "contracts/EVMScriptFactories/CuratedSubmitExitRequestHashes.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "941c1dd6231b9bbb6ae42291b0696ecb1bc26a40",
+                    "timestamp": "2025-06-23T12:45:21Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/941c1dd6231b9bbb6ae42291b0696ecb1bc26a40"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "860a2f6a61288a237ac1912c70385660bb0ecefe",
+                    "timestamp": "2025-06-27T15:57:17Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/860a2f6a61288a237ac1912c70385660bb0ecefe"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b1d96bd02ff3f0ad07602bc3dce0ab3eae4aacfd",
+                    "timestamp": "2025-07-04T16:19:35Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/b1d96bd02ff3f0ad07602bc3dce0ab3eae4aacfd"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4bbe78934bdec534c4b78871f0bdce57467eab1",
+                    "timestamp": "2025-07-10T14:41:55Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/a4bbe78934bdec534c4b78871f0bdce57467eab1"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/EVMScriptFactories/SDVTSubmitExitRequestHashes.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "941c1dd6231b9bbb6ae42291b0696ecb1bc26a40",
+                    "timestamp": "2025-06-23T12:45:21Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/941c1dd6231b9bbb6ae42291b0696ecb1bc26a40"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "860a2f6a61288a237ac1912c70385660bb0ecefe",
+                    "timestamp": "2025-06-27T15:57:17Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/860a2f6a61288a237ac1912c70385660bb0ecefe"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b1d96bd02ff3f0ad07602bc3dce0ab3eae4aacfd",
+                    "timestamp": "2025-07-04T16:19:35Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/b1d96bd02ff3f0ad07602bc3dce0ab3eae4aacfd"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4bbe78934bdec534c4b78871f0bdce57467eab1",
+                    "timestamp": "2025-07-10T14:41:55Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/a4bbe78934bdec534c4b78871f0bdce57467eab1"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/libraries/SubmitExitRequestHashesUtils.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "941c1dd6231b9bbb6ae42291b0696ecb1bc26a40",
+                    "timestamp": "2025-06-23T12:45:21Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/941c1dd6231b9bbb6ae42291b0696ecb1bc26a40"
+                  },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "860a2f6a61288a237ac1912c70385660bb0ecefe",
+                    "timestamp": "2025-06-27T15:57:17Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/860a2f6a61288a237ac1912c70385660bb0ecefe"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b1d96bd02ff3f0ad07602bc3dce0ab3eae4aacfd",
+                    "timestamp": "2025-07-04T16:19:35Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/b1d96bd02ff3f0ad07602bc3dce0ab3eae4aacfd"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "a4bbe78934bdec534c4b78871f0bdce57467eab1",
+                    "timestamp": "2025-07-10T14:41:55Z",
+                    "url": "https://github.com/lidofinance/easy-track/commit/a4bbe78934bdec534c4b78871f0bdce57467eab1"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
