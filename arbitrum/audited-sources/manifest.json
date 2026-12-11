@@ -15587,6 +15587,21 @@
     {
       "repository": "OffchainLabs/token-bridge-contracts",
       "repository_url": "https://github.com/OffchainLabs/token-bridge-contracts",
+      "source_path": "contracts/tokenbridge/arbitrum/gateway/L2ArbitrumGateway.sol",
+      "path_kind": "file",
+      "commit": "b30dfcda019a5756061638677dae9b28384c7275",
+      "files": [
+        {
+          "path": "contracts/tokenbridge/arbitrum/gateway/L2ArbitrumGateway.sol",
+          "git_object": "b717c49241c8666182ad99825c9d066963addfee",
+          "git_mode": "100644",
+          "sha256": "24b8c68ea215f9dc5d85c1a4dd29f714f359aefa8d5a2ec0eccfe97d7012641c"
+        }
+      ]
+    },
+    {
+      "repository": "OffchainLabs/token-bridge-contracts",
+      "repository_url": "https://github.com/OffchainLabs/token-bridge-contracts",
       "source_path": "contracts/tokenbridge/ethereum",
       "path_kind": "directory_recursive",
       "commit": "b30dfcda019a5756061638677dae9b28384c7275",

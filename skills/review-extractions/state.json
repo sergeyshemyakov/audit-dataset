@@ -1,0 +1,620 @@
+{
+  "units": {
+    "arbitrum/chainsecurity-fund-distribution-nova-fee-router-2024-03": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/chainsecurity-security-council-aip-2024-03": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/code4rena-bold-2024-06": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/code4rena-security-council-election-system-2023-09": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/consensys-arbitrum-core-token-bridge-2021-11": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/consensys-nitro-contracts-2022-06": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/offbeat-governor-cancel-upgrade-2025-10": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-002"
+      ]
+    },
+    "arbitrum/openzeppelin-contracts-for-stylus-v0-1-0-2024-10": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/openzeppelin-stylus-contracts-library-v0-2-0-2025-06": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/openzeppelin-stylus-contracts-library-v0-3-0-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/openzeppelin-stylus-rust-sdk-2024-09": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/openzeppelin-stylus-sdk-pr-370-2025-12": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/openzeppelin-stylus-sdk-v0-10-2025-12": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-aip-1-1-and-1-2-2023-05": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-arbitrum-quorum-changes-2026-02": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-arbos-20-2024-02": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-arbos-30-nitro-upgrade-2024-07": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-arbos-31-stylus-bold-prs-2024-07": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-arbos-40-2025-05": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-arbos-50-and-51-2025-12": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-003"
+      ]
+    },
+    "arbitrum/trailofbits-arbos-60-and-61-2026-07": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-block-hash-pusher-2025-06": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-bold-dac-rewards-updates-2024-08": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-bold-fixes-2024-12": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-bold-optimized-history-commitment-2024-11": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-bold-updates-staking-pool-delay-buffer-2024-05": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-challenge-protocol-v2-2023-08": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-custom-fee-erc20-bridge-upgrade-eip7702-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-custom-fee-token-2024-08": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-custom-fee-token-exchange-rate-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-disable-gateway-action-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-genesis-file-generator-2025-12": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-geth-14-4-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-glamsterdam-gas-parameters-2026-10": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-governance-actions-2023-08": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-governance-token-bridge-2023-06": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-001"
+      ]
+    },
+    "arbitrum/trailofbits-l1-l3-teleporter-2024-03": {
+      "reviews": 0,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "failed",
+      "attempts": 1,
+      "reason": "Could not start an independent review subagent: agent thread limit reached. Existing reviewers had already seen part of the collection summary, so reusing one would violate the blind-review requirement."
+    },
+    "arbitrum/trailofbits-l1-voting-system-2026-11": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-mint-burn-precompile-2025-06": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-nitro-1-of-2-2022-03": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-nitro-2-of-2-2022-10": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-nitro-contracts-3-2-0-upgrade-action-2026-07": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-nitro-contracts-with-bold-2024-10": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-nitro-external-da-2026-01": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-office-hours-governance-action-2024-10": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-orbit-actions-2024-08": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-osp-soundness-guard-2026-09": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-register-and-set-arb-custom-gateway-action-2024-09": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-reward-distributor-fixes-2025-04": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-reward-distributor-fixes-extended-2026-06": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-security-council-elections-2023-08": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-security-council-elections-upgrade-2024-01": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-security-council-rotation-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-security-council-update-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-sequencer-feed-ticketing-2026-07": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-sequencer-liveness-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-set-core-governor-quorum-action-2025-06": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-stylus-2024-06": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-stylus-emergency-fixes-2024-10": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-stylus-permissioned-deployer-2026-11": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-stylus-sdk-cargo-stylus-2026-04": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-timeboost-auction-contracts-2024-09": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-tip-collection-toggler-2026-08": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-004"
+      ]
+    },
+    "arbitrum/trailofbits-token-bridge-creator-2024-07": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-upgrade-executor-2025-07": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-usdc-custom-gateway-2024-08": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "arbitrum/trailofbits-yield-bearing-bridge-2026-08": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "tornado-cash/abdk-tornado-anonymity-mining-recheck-2020-12-22": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "tornado-cash/abdk-tornado-smart-contract-audit-2019-11-19": {
+      "reviews": 0,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "failed",
+      "attempts": 1,
+      "reason": "not blind: the subagent printed the repo's entry before its own extraction validated"
+    },
+    "tornado-cash/zeropool-tornado-anonymity-mining-2020-10-15": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "zksync2/audittens-zksync-gateway-2024-12": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "zksync2/codehawks-zksync-era-2024-10": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "zksync2/openzeppelin-zksync-era-v34-upgrade-2026-10": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "zksync2/openzeppelin-zksync-v29-release-2025-06": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "zksync2/openzeppelin-zksync-v31-release-2026-05": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "zksync2/openzeppelin-zksync-v32-atomic-interop-2026-09": {
+      "reviews": 1,
+      "last_review": "2026-12-11",
+      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    }
+  }
+}

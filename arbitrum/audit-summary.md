@@ -91,7 +91,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 
 | Revision | Commit date | Audited files or directories |
 | --- | --- | --- |
-| <a href="https://github.com/OffchainLabs/token-bridge-contracts/commit/b30dfcda019a5756061638677dae9b28384c7275"><code>b30dfcda019a5756061638677dae9b28384c7275</code></a> | November 13, 2022 | <code>contracts/tokenbridge/arbitrum</code> (recursive directory)<br><code>contracts/tokenbridge/ethereum</code> (recursive directory)<br><code>contracts/tokenbridge/libraries</code> (recursive directory) |
+| <a href="https://github.com/OffchainLabs/token-bridge-contracts/commit/b30dfcda019a5756061638677dae9b28384c7275"><code>b30dfcda019a5756061638677dae9b28384c7275</code></a> | November 13, 2022 | <code>contracts/tokenbridge/arbitrum</code> (recursive directory)<br><code>contracts/tokenbridge/arbitrum/gateway/L2ArbitrumGateway.sol</code><br><code>contracts/tokenbridge/ethereum</code> (recursive directory)<br><code>contracts/tokenbridge/libraries</code> (recursive directory) |
 
 ## Offchain Labs AIP 1.1 and 1.2 Security Assessment Summary Report (May 2023)
 
@@ -588,7 +588,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 
 ## Offchain Labs Office Hours Governance Action Review (2024)
 
-- Report: [irrelevant/2024-08-offchainlabs-office-hours-governance-action-securityreview.md](<reports/irrelevant/2024-08-offchainlabs-office-hours-governance-action-securityreview.md>)
+- Report: [2024-08-offchainlabs-office-hours-governance-action-securityreview.md](<reports/2024-08-offchainlabs-office-hours-governance-action-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2024-10-01
 - Description: Three engineer-day Trail of Bits review of the reusable Office Hours governance action (governance PR #311), which lets a batch of governance actions execute only during certain hours of the day, focused on timezone and time edge cases. No findings were reported.
@@ -665,7 +665,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 
 ## Offchain Labs Geth 14.4 Summary Report (March 2025)
 
-- Report: [irrelevant/2025-03-offchain-geth-14.4-securityreview.md](<reports/irrelevant/2025-03-offchain-geth-14.4-securityreview.md>)
+- Report: [2025-03-offchain-geth-14.4-securityreview.md](<reports/2025-03-offchain-geth-14.4-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2025-03-12
 - Description: Four engineer-day Trail of Bits review of the consensus-related changes adding Geth 1.14.4 support to the ArbOS go-ethereum fork (nitro 53f5c56, go-ethereum b6f989a), bounded by client-provided diffs of changes impacting the replay executable. No findings were reported; the only file the report names is state_transition.
@@ -721,7 +721,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 
 ## Offchain Labs ArbOS 40 Nitro Security Assessment Summary Report (May 2025)
 
-- Report: [irrelevant/2025-05-offchainlabs-arbos40nitro-securityreview.md](<reports/irrelevant/2025-05-offchainlabs-arbos40nitro-securityreview.md>)
+- Report: [2025-05-offchainlabs-arbos40nitro-securityreview.md](<reports/2025-05-offchainlabs-arbos40nitro-securityreview.md>)
 - Auditor: Trail of Bits
 - Date: 2025-05-06
 - Description: Eleven engineer-week Trail of Bits review of ArbOS 40 (Pectra hard fork support and go-ethereum merges) at two nitro and two go-ethereum fork commits, plus the fix PRs go-ethereum #444, nitro #3129 and #3132 and sys-asm #6, focused on EIP implementations, precompiles and the state transition function. One High finding (EIP-2935 block hash history update never called by ArbOS) and five Informational findings were reported.

@@ -30,3 +30,23 @@ In this repo I have extracted exact file versions that are covered by project au
 6. Do not check the correctness of other metadata extracted from audits, it is not relevant.
 
 Prepare a report of your findings.
+
+## Single report mode
+
+When you are given one report of the collection (its `id` and `report_file`) instead of the whole collection, double check only that report. Everything above applies, with these changes:
+
+1. Copy only that report's Markdown file into `<scratchpad>/<collection>/reports/`, under its file name without any `irrelevant/` directory. Whether the repo keeps the file under `reports/irrelevant` is the repo's verdict on its relevance: do not let it influence yours.
+
+2. Extract a `<scratchpad>/<collection>/audit-summary.json` that holds this one report, and validate it with `render` as above. When the report refers to another report of the collection (a fix review that points at the original audit), you may read that other report in the repo's `reports` directory. You still MUST NOT open the collection's audit-summary.json or .md in the repo before your own extraction validates.
+
+3. Compare with the repo's entry of this report only. Print it, after your extraction validates, with:
+
+   ```bash
+   python3 -c '
+   import json, sys
+   reports = json.load(open(sys.argv[1] + "/audit-summary.json"))["reports"]
+   print(json.dumps(next(r for r in reports if r["id"] == sys.argv[2]), indent=2))
+   ' <collection> <report id>
+   ```
+
+   Compare the two entries as JSON: `isRelevant`, then the repositories, paths, revisions, statuses, `major_finding_ids`, `kind`, `unlisted`, `dependencies` and the `not_audited` paths, following steps 1 to 6 of the difference analysis. There is no need to read the rendered .md files.

@@ -1,0 +1,4 @@
+{
+  "dashboard_checkout": "~/Documents/l2beat-audits-prototype",
+  "coverage_glob": "packages/config/src/projects/*/audit-coverage.json"
+}

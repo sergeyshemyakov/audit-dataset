@@ -11,7 +11,7 @@ The dataset records audit evidence only. Comparing it with the code deployed onc
 - **Code the report does not list.** Audited files import other files, and reports rarely say whether those were reviewed. The dataset does not decide this. It records what the report says about unlisted code and third-party dependencies, follows the imports of the audited files, and labels each file it reaches: implied by the report, excluded by the report, or only visible to the audited code. The consumer chooses how strictly to read a report.
 - **Independent checks.** A second agent can redo an extraction from scratch and compare the two results.
 
-The full rules are in `skills/audit-extract/SKILL.md` and `skills/double-check-extraction/SKILL.md`.
+The full rules are in `skills/audit-extract/SKILL.md` and `skills/double-check-extraction/SKILL.md`. `skills/review-extractions/SKILL.md` runs the independent check over many reports.
 
 ## Repository layout
 
@@ -44,6 +44,8 @@ Requirements: Python 3.14, git, Foundry's `forge`, the authenticated GitHub CLI 
 `pipeline` also takes several collections or `--all`: it then fetches up to four collections side by side (`--jobs N`), and runs `repositories` and `export` once at the end. `repositories` asks GitHub for fork lineage only for repositories that are new to `repositories.json`; pass `--refresh` to ask again for all of them.
 
 To look for newly published audits, run an agent with the `check-new-audits` skill. It checks the pages listed in `skills/check-new-audits/sources.json`, adds the reports you approve, and performs the steps above for them.
+
+To check existing extractions in bulk, run an agent with the `review-extractions` skill and a number of reports. It redoes each extraction independently, starting with the collections the dashboard relies on most, and logs significant disagreements to `skills/review-extractions/findings/` without changing any summary. Applying a finding is left to a human.
 
 `python3 -m audit_dataset --help` lists every command. `export --check` verifies that the committed export is up to date.
 

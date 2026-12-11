@@ -6840,7 +6840,7 @@
       "title": "Offchain Labs ArbOS 40 Nitro Security Assessment Summary Report (May 2025)",
       "auditor": "Trail of Bits",
       "date": "2025-05-06",
-      "document": "arbitrum/reports/irrelevant/2025-05-offchainlabs-arbos40nitro-securityreview.pdf",
+      "document": "arbitrum/reports/2025-05-offchainlabs-arbos40nitro-securityreview.pdf",
       "evm_scope": "partial",
       "unlisted": "not_mentioned",
       "dependencies": null
@@ -7008,7 +7008,7 @@
       "title": "Offchain Labs Geth 14.4 Summary Report (March 2025)",
       "auditor": "Trail of Bits",
       "date": "2025-03-12",
-      "document": "arbitrum/reports/irrelevant/2025-03-offchain-geth-14.4-securityreview.pdf",
+      "document": "arbitrum/reports/2025-03-offchain-geth-14.4-securityreview.pdf",
       "evm_scope": "none",
       "unlisted": "not_mentioned",
       "dependencies": null
@@ -7140,7 +7140,7 @@
       "title": "Offchain Labs Office Hours Governance Action Review (2024)",
       "auditor": "Trail of Bits",
       "date": "2024-10-01",
-      "document": "arbitrum/reports/irrelevant/2024-08-offchainlabs-office-hours-governance-action-securityreview.pdf",
+      "document": "arbitrum/reports/2024-08-offchainlabs-office-hours-governance-action-securityreview.pdf",
       "evm_scope": "full",
       "unlisted": "not_mentioned",
       "dependencies": null
@@ -29572,7 +29572,8 @@
         "audits": {
           "trailofbits-governance-token-bridge-2023-06": {
             "listed": {
-              "contracts/tokenbridge/arbitrum": [
+              "contracts/tokenbridge/arbitrum": [],
+              "contracts/tokenbridge/arbitrum/gateway/L2ArbitrumGateway.sol": [
                 "TOB-ARBGOV-11"
               ],
               "contracts/tokenbridge/ethereum": [],
@@ -29580,6 +29581,7 @@
             },
             "partial": [
               "contracts/tokenbridge/arbitrum",
+              "contracts/tokenbridge/arbitrum/gateway/L2ArbitrumGateway.sol",
               "contracts/tokenbridge/ethereum",
               "contracts/tokenbridge/libraries"
             ]
