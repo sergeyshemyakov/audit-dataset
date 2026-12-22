@@ -3616,6 +3616,21 @@
                 }
               ]
             },
+            "contracts/handler/CompatibilityFallbackHandler.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+                    "timestamp": "2025-04-10T11:30:43Z",
+                    "url": "https://github.com/safe-fndn/safe-smart-account/commit/d89d1569fdacdd1d8a2788c2d5db50e873d30560"
+                  },
+                  "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
             "contracts/test": {
               "path_kind": "directory_recursive",
               "kind": "evm",
@@ -3806,6 +3821,21 @@
                   "major_finding_ids": [
                     "8"
                   ]
+                }
+              ]
+            },
+            "contracts/base/Executor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "427d6f7e779431333c54bcb4d4cde31e4d57ce96",
+                    "timestamp": "2018-11-25T22:24:30Z",
+                    "url": "https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             }
@@ -4928,6 +4958,21 @@
                   "major_finding_ids": [
                     "8"
                   ]
+                }
+              ]
+            },
+            "contracts/base/Executor.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "427d6f7e779431333c54bcb4d4cde31e4d57ce96",
+                    "timestamp": "2018-11-25T22:24:30Z",
+                    "url": "https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             }

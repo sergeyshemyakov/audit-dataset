@@ -3864,6 +3864,15 @@
                 {
                   "revision": {
                     "kind": "commit",
+                    "commit": "5dc80679654e6d6fa59ac664f0e2646a25605df0",
+                    "timestamp": "2023-04-11T12:35:44Z",
+                    "url": "https://github.com/matter-labs/era-contracts/commit/5dc80679654e6d6fa59ac664f0e2646a25605df0"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
                     "commit": "fbc9c01c0580404e6b50a4f809d5da60dde03550",
                     "timestamp": "2023-04-12T14:57:09Z",
                     "url": "https://github.com/matter-labs/era-contracts/commit/fbc9c01c0580404e6b50a4f809d5da60dde03550"
@@ -9306,6 +9315,15 @@
                     "url": "https://github.com/matter-labs/era-contracts/commit/df439112970dd8376502feab53b28a80f3b7d9e8"
                   },
                   "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b34ca08fc6a38a25223f0e19ebe0ff11622e07b6",
+                    "timestamp": "2024-01-08T12:15:33Z",
+                    "url": "https://github.com/matter-labs/era-contracts/commit/b34ca08fc6a38a25223f0e19ebe0ff11622e07b6"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             },
@@ -13675,6 +13693,15 @@
                 {
                   "revision": {
                     "kind": "commit",
+                    "commit": "f37e3dcdb99600e73a13851d066b10f86e3c6427",
+                    "timestamp": "2024-03-14T19:35:43Z",
+                    "url": "https://github.com/zksync-association/zk-governance/commit/f37e3dcdb99600e73a13851d066b10f86e3c6427"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
                     "commit": "08ec4e7548c83572e6f09c8344f6e3390bb1b27a",
                     "timestamp": "2024-03-20T03:40:50Z",
                     "url": "https://github.com/zksync-association/zk-governance/commit/08ec4e7548c83572e6f09c8344f6e3390bb1b27a"
@@ -16279,6 +16306,57 @@
         {
           "repository": "matter-labs/era-contracts",
           "paths": {
+            "l1-contracts/contracts/bridge/L1ERC20Bridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "d397b7f0b4d608d20d403554a30e3659a326309b",
+                    "timestamp": "2024-06-26T15:33:42Z",
+                    "url": "https://github.com/matter-labs/era-contracts/commit/d397b7f0b4d608d20d403554a30e3659a326309b"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-02"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f80c0fb992f5780ad1aa8bb929808e45624682c4",
+                    "timestamp": "2024-07-22T16:50:04Z",
+                    "url": "https://github.com/matter-labs/era-contracts/commit/f80c0fb992f5780ad1aa8bb929808e45624682c4"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-02"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "992c85a7b5acb4f09fd8286c3c10c6ec9aa1dfb5",
+                    "timestamp": "2024-07-31T11:31:08Z",
+                    "url": "https://github.com/matter-labs/era-contracts/commit/992c85a7b5acb4f09fd8286c3c10c6ec9aa1dfb5"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f43178f5154cbe61201628ed1fd52e5e596c3436",
+                    "timestamp": "2024-08-05T13:04:05Z",
+                    "url": "https://github.com/matter-labs/era-contracts/commit/f43178f5154cbe61201628ed1fd52e5e596c3436"
+                  },
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-02"
+                  ]
+                }
+              ]
+            },
             "l1-contracts/contracts/bridge/L1NativeTokenVault.sol": {
               "path_kind": "file",
               "kind": "evm",
@@ -16637,6 +16715,30 @@
                     "commit": "16241e4616075d53de9a958c3a4eb107bfe28e3c",
                     "timestamp": "2024-08-02T08:51:34Z",
                     "url": "https://github.com/matter-labs/era-contracts/commit/16241e4616075d53de9a958c3a4eb107bfe28e3c"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "l1-contracts/contracts/bridge/interfaces/IL1ERC20Bridge.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f80c0fb992f5780ad1aa8bb929808e45624682c4",
+                    "timestamp": "2024-07-22T16:50:04Z",
+                    "url": "https://github.com/matter-labs/era-contracts/commit/f80c0fb992f5780ad1aa8bb929808e45624682c4"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "992c85a7b5acb4f09fd8286c3c10c6ec9aa1dfb5",
+                    "timestamp": "2024-07-31T11:31:08Z",
+                    "url": "https://github.com/matter-labs/era-contracts/commit/992c85a7b5acb4f09fd8286c3c10c6ec9aa1dfb5"
                   },
                   "status": "partially_audited_without_major_findings"
                 }
@@ -35265,6 +35367,21 @@
                 }
               ]
             },
+            "l1-contracts/contracts/governance/restriction/IRestriction.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e3dd33ceee8f803510cbd0debb8ed55fef4007e8",
+                    "timestamp": "2025-02-10T10:07:54Z",
+                    "url": "https://github.com/matter-labs/era-contracts/commit/e3dd33ceee8f803510cbd0debb8ed55fef4007e8"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
             "l1-contracts/contracts/state-transition/ChainTypeManager.sol": {
               "path_kind": "file",
               "kind": "evm",
@@ -36369,6 +36486,21 @@
               ]
             },
             "l1-contracts/contracts/governance/TransitionaryOwner.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "91631aa5acfcd044bd71d0b6cf362ee6064f8319",
+                    "timestamp": "2025-01-24T16:57:36Z",
+                    "url": "https://github.com/matter-labs/era-contracts/commit/91631aa5acfcd044bd71d0b6cf362ee6064f8319"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "l1-contracts/contracts/governance/restriction/IRestriction.sol": {
               "path_kind": "file",
               "kind": "evm",
               "versions": [

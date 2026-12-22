@@ -708,6 +708,7 @@ _Commit dates unavailable: 1 revision(s) have no timestamp._
 | --- | --- | --- |
 | <a href="https://github.com/mantlenetworkio/lido-l2/tree/0ab4478fddaa013fade5b748d84499d565769de7/contracts"><code>0ab4478fddaa013fade5b748d84499d565769de7</code></a> | September 4, 2023 | <code>contracts</code> (recursive directory) |
 | <a href="https://github.com/mantlenetworkio/lido-l2/tree/cdd513cd3d25699a8757f8e730b443a495d0240e/contracts"><code>cdd513cd3d25699a8757f8e730b443a495d0240e</code></a> | September 27, 2023 | <code>contracts</code> (recursive directory) |
+| <a href="https://github.com/mantlenetworkio/lido-l2/commit/c02d936ff4f33dfb7292e66a9ff460e5678c5376"><code>c02d936ff4f33dfb7292e66a9ff460e5678c5376</code></a> | September 27, 2023 | <code>contracts/token/ERC20BridgedPermit.sol</code> |
 
 ## zkSync Lido Bridge Security Review
 

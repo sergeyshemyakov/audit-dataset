@@ -2867,6 +2867,21 @@
     {
       "repository": "defi-wonderland/optimism",
       "repository_url": "https://github.com/defi-wonderland/optimism",
+      "source_path": "packages/contracts-bedrock/src/L2/L2ToL2CrossDomainMessenger.sol",
+      "path_kind": "file",
+      "commit": "440077189818cd31a101b274984cf6f77170c4fd",
+      "files": [
+        {
+          "path": "packages/contracts-bedrock/src/L2/L2ToL2CrossDomainMessenger.sol",
+          "git_object": "95c23bb3c9572ee527e06e23c9e9f543fc3a1557",
+          "git_mode": "100644",
+          "sha256": "cb78d84f49d9f0768f0f5b38d9654c71be0c56feb210a72114eb17d459860e29"
+        }
+      ]
+    },
+    {
+      "repository": "defi-wonderland/optimism",
+      "repository_url": "https://github.com/defi-wonderland/optimism",
       "source_path": "packages/contracts-bedrock/src/L1/ETHLockbox.sol",
       "path_kind": "file",
       "commit": "9df1fc15d0bf0dc9464db249ce06424607d5f399",
@@ -3644,15 +3659,15 @@
     {
       "repository": "ethereum-optimism/contracts",
       "repository_url": "https://github.com/ethereum-optimism/contracts",
-      "source_path": "contracts/optimistic-ethereum/OVM/verification/OVM_StateTransitioner.sol",
+      "source_path": "contracts/optimistic-ethereum/OVM/chain/OVM_CanonicalTransactionChain.sol",
       "path_kind": "file",
       "commit": "8da1c24bb08b8a10b56747add78c414e58ebadf4",
       "files": [
         {
-          "path": "contracts/optimistic-ethereum/OVM/verification/OVM_StateTransitioner.sol",
-          "git_object": "05bf801c1cdff3761a6c4ba143966f9872121d4f",
+          "path": "contracts/optimistic-ethereum/OVM/chain/OVM_CanonicalTransactionChain.sol",
+          "git_object": "6c75bb678a5e7630282d1d5793b5c760e77d9d79",
           "git_mode": "100644",
-          "sha256": "727bb4ed20a3239cd9e5df29bf9878b4fbca910c268960ddd6556ceacb49f610"
+          "sha256": "29969ddf29f2c446d4ddab50ec05ff2db19bbf918c41941cac35e7cadc57513f"
         }
       ]
     },
@@ -31340,6 +31355,21 @@
           "git_object": "793bbcc66c53a4bdcfd06259a573bcaa6ade096a",
           "git_mode": "100644",
           "sha256": "b7e7e42bd7e945e81090b6f9e4afff49b8d303ec3ddaef1c5baedaba899ee5e5"
+        }
+      ]
+    },
+    {
+      "repository": "voteagora/optimism-gov",
+      "repository_url": "https://github.com/voteagora/optimism-gov",
+      "source_path": "src/lib/v2/GovernorUpgradeableV2.sol",
+      "path_kind": "file",
+      "commit": "cf1a0ded961f6c617642bb00ed14e3ca87a7a715",
+      "files": [
+        {
+          "path": "src/lib/v2/GovernorUpgradeableV2.sol",
+          "git_object": "f11242d4c59d69ea7466ffc1f0e549a5fe71d7d7",
+          "git_mode": "100644",
+          "sha256": "7976102070e19e8dedd056458d3c2c687076f4c3eab92ea98e9dce5f88355d27"
         }
       ]
     },

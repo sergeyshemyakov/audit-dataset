@@ -23,7 +23,7 @@
     "uniswapv3": 106,
     "zksync2": 236
   },
-  "computed": "2026-12-11",
+  "computed": "2026-12-22",
   "dashboard_projects": 8,
   "reports": {
     "_libs/openzeppelin/contracts__audits__2018-10": 7,

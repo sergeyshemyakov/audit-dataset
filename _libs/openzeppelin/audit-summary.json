@@ -74,10 +74,77 @@
                     "timestamp": "2018-09-18T22:22:04Z",
                     "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/tree/dac5bccf803696d9d98d269b8c27c7aac5fa1c5c/contracts"
                   },
+                  "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6d415c508be94ef8391ed6525df365452466da76",
+                    "timestamp": "2018-10-19T20:42:20Z",
+                    "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/tree/6d415c508be94ef8391ed6525df365452466da76/contracts"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/crowdsale/Crowdsale.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dac5bccf803696d9d98d269b8c27c7aac5fa1c5c",
+                    "timestamp": "2018-09-18T22:22:04Z",
+                    "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/tree/dac5bccf803696d9d98d269b8c27c7aac5fa1c5c/contracts"
+                  },
                   "status": "audited_with_major_findings",
                   "major_finding_ids": [
-                    "Avoid frontrunning by a malicious actor or the contract owner",
-                    "Stop crowdsale manipulation via reentrancy by adding the nonReentrant modifier to the buyTokens() function",
+                    "Stop crowdsale manipulation via reentrancy by adding the nonReentrant modifier to the buyTokens() function"
+                  ]
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6d415c508be94ef8391ed6525df365452466da76",
+                    "timestamp": "2018-10-19T20:42:20Z",
+                    "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/tree/6d415c508be94ef8391ed6525df365452466da76/contracts"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/drafts/BreakInvariantBounty.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dac5bccf803696d9d98d269b8c27c7aac5fa1c5c",
+                    "timestamp": "2018-09-18T22:22:04Z",
+                    "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/tree/dac5bccf803696d9d98d269b8c27c7aac5fa1c5c/contracts"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
+                    "Avoid frontrunning by a malicious actor or the contract owner"
+                  ]
+                }
+              ]
+            },
+            "contracts/token/ERC20/SafeERC20.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "dac5bccf803696d9d98d269b8c27c7aac5fa1c5c",
+                    "timestamp": "2018-09-18T22:22:04Z",
+                    "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/tree/dac5bccf803696d9d98d269b8c27c7aac5fa1c5c/contracts"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
                     "Allow for safe changes to allowances through the SafeERC20 interface"
                   ]
                 },
@@ -1622,6 +1689,15 @@
                     "commit": "d83cf9f6dd17eac960248b93b8a0b3fe6d2ff49f",
                     "timestamp": "2023-09-08T20:49:48Z",
                     "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/blob/d83cf9f6dd17eac960248b93b8a0b3fe6d2ff49f/contracts/access/manager/AccessManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "5d02a36303a7476a4ad98227dca1847ad35a11f5",
+                    "timestamp": "2023-09-13T19:48:58Z",
+                    "url": "https://github.com/OpenZeppelin/openzeppelin-contracts/commit/5d02a36303a7476a4ad98227dca1847ad35a11f5"
                   },
                   "status": "partially_audited_without_major_findings"
                 },
@@ -14437,10 +14513,7 @@
                     "timestamp": "2025-02-01T16:12:19Z",
                     "url": "https://github.com/OpenZeppelin/uniswap-hooks/blob/6887feb3ed363c614c27429c34d188f60ddc8508/src/base/BaseCustomAccounting.sol"
                   },
-                  "status": "partially_audited_with_major_findings",
-                  "major_finding_ids": [
-                    "H-01"
-                  ]
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -14449,10 +14522,7 @@
                     "timestamp": "2025-02-03T14:46:02Z",
                     "url": "https://github.com/OpenZeppelin/uniswap-hooks/blob/315e0e40cf19269ea88d8d12b9bd0aea554eb773/src/base/BaseCustomAccounting.sol"
                   },
-                  "status": "partially_audited_with_major_findings",
-                  "major_finding_ids": [
-                    "H-01"
-                  ]
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -14461,10 +14531,7 @@
                     "timestamp": "2025-02-03T14:52:37Z",
                     "url": "https://github.com/OpenZeppelin/uniswap-hooks/blob/9cef4757999b5bca92967854ba25196e80e6aace/src/base/BaseCustomAccounting.sol"
                   },
-                  "status": "partially_audited_with_major_findings",
-                  "major_finding_ids": [
-                    "H-01"
-                  ]
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -14473,10 +14540,7 @@
                     "timestamp": "2025-02-03T14:58:48Z",
                     "url": "https://github.com/OpenZeppelin/uniswap-hooks/blob/6d1e94ba58ff11be76446f3bb4da98f785a292f0/src/base/BaseCustomAccounting.sol"
                   },
-                  "status": "partially_audited_with_major_findings",
-                  "major_finding_ids": [
-                    "H-01"
-                  ]
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {

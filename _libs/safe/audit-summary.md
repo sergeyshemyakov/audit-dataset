@@ -215,6 +215,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Ackee Blockchain
 - Date: 2023-11-08
 - Description: Reviews the Safe ERC-4337 module and module-enabling library, then checks the initial remediation revision.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -229,6 +230,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Ackee Blockchain
 - Date: 2023-12-05
 - Description: Reviews the Safe ERC-4337 module across its original, compatibility-fix, v0.2.0, and immediate-fix revisions.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -246,12 +248,15 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: OpenZeppelin
 - Date: 2024-02-07
 - Description: Reviews the Safe4337Module and AddModulesLib implementation at the pinned repository revision.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
 | Revision | Commit date | Audited files or directories |
 | --- | --- | --- |
 | <a href="https://github.com/safe-fndn/safe-modules/commit/3853f34f31837e0a0aee47a4452564278f8c62ba"><code>3853f34f31837e0a0aee47a4452564278f8c62ba</code></a> | January 15, 2024 | <code>modules/4337/contracts/AddModulesLib.sol</code><br><code>modules/4337/contracts/Safe4337Module.sol</code> |
+| <a href="https://github.com/safe-fndn/safe-modules/commit/df64c63de3cb9417cb02b4ec290f01f1a40a246e"><code>df64c63de3cb9417cb02b4ec290f01f1a40a246e</code></a> | January 26, 2024 | <code>modules/4337/contracts/AddModulesLib.sol</code><br><code>modules/4337/contracts/Safe4337Module.sol</code> |
+| <a href="https://github.com/safe-fndn/safe-modules/commit/b2ff7241b2806d827e73f9922ffa56247ad5d5e2"><code>b2ff7241b2806d827e73f9922ffa56247ad5d5e2</code></a> | January 29, 2024 | <code>modules/4337/contracts/Safe4337Module.sol</code> |
 
 ## Safe ERC-4337 Module Audit v3.0
 
@@ -259,6 +264,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Ackee Blockchain
 - Date: 2024-03-14
 - Description: Consolidates the earlier ERC-4337 module reviews and adds an incremental v0.3.0 review of Safe4337Module.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -277,6 +283,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Certora
 - Date: 2026-08-11
 - Description: Manually reviews the Safe ERC-4337 v0.3.0 module and setup helper and verifies the finding-remediation revision.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -291,6 +298,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Nethermind Security
 - Date: 2026-08-17
 - Description: Reviews the Safe4337Module and SafeModuleSetup contracts at the pinned v0.3.0 revision.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -303,6 +311,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Report: [safe-modules__modules__allowances__docs__v0.1.0__audit-report-g0.md](<reports/safe-modules__modules__allowances__docs__v0.1.0__audit-report-g0.md>)
 - Auditor: G0 Group
 - Description: Reviews all Solidity sources in the then-current Safe Modules repository and verifies fixes to the reported allowance issues.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -317,6 +326,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Ackee Blockchain Security
 - Date: 2024-09-09
 - Description: Reviews the changed allowance-transfer type hash and then verifies its remediation.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -331,6 +341,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Certora
 - Date: 2026-02-16
 - Description: Manually reviews the three listed Allowance Module contracts and checks the final remediation revision.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -345,6 +356,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Nethermind Security
 - Date: 2026-08-17
 - Description: Reviews the AllowanceModule, Enum, and SignatureDecoder contracts at the pinned revision.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -358,6 +370,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Certora
 - Date: 2024-06-13
 - Description: Formally verifies and manually reviews the listed Passkey Module contracts and libraries.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -371,6 +384,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Hats.finance
 - Date: 2024-07-03
 - Description: A public audit competition reviewing the listed Safe Passkey Module sources, including the shared signer and FCL verifier.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac"><code>hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac</code></a>
 
@@ -384,6 +398,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Certora
 - Date: 2024-07-25
 - Description: Reviews fixes and changes since the first Passkey audit and adds the shared ERC-4337 signer to the formally verified and manually reviewed scope.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -398,6 +413,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Nethermind Security
 - Date: 2026-08-17
 - Description: Reviews the nine listed Passkey Module implementation, signer, verifier, and library contracts.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -411,6 +427,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Ackee Blockchain
 - Date: 2024-06-14
 - Description: Reviews Candide&#x27;s Social Recovery Module and guardian storage implementation and verifies the reported fixes.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/5afe/CandideWalletContracts"><code>5afe/CandideWalletContracts</code></a>
 
@@ -425,6 +442,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Certora
 - Date: 2026-08-05
 - Description: Reviews the Safe Recovery integration and the SocialRecoveryModule and GuardianStorage dependency sources in the release environment.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/safe-fndn/safe-modules"><code>safe-fndn/safe-modules</code></a>
 
@@ -444,6 +462,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Nethermind Security
 - Date: 2026-08-17
 - Description: Reviews the Social Recovery Module and its guardian-storage contracts as used by the Safe recovery release.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/5afe/CandideWalletContracts"><code>5afe/CandideWalletContracts</code></a>
 
@@ -457,6 +476,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: G0 Group
 - Date: 2021-09-01
 - Description: Reviews Delay.sol and verifies the fixes for its critical, major, and lower-severity issues.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/gnosis/zodiac-modifier-delay"><code>gnosis/zodiac-modifier-delay</code></a>
 
@@ -471,6 +491,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: G0 Group
 - Date: 2023-04-01
 - Description: Reviews all Solidity contracts in the Zodiac Roles v2 EVM package and verifies the remediation revision.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/gnosis/zodiac-modifier-roles"><code>gnosis/zodiac-modifier-roles</code></a>
 
@@ -485,6 +506,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Omniscia
 - Date: 2023-05-09
 - Description: Reviews the 17 listed Zodiac Roles contracts and evaluates the revised commit containing finding alleviations.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/gnosis/zodiac-modifier-roles"><code>gnosis/zodiac-modifier-roles</code></a>
 
@@ -499,12 +521,13 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Omniscia
 - Date: 2023-11-06
 - Description: Reviews PR #206 changes to nine contracts covered by the original Zodiac Roles audit and checks two remediation revisions.
+- Code the report does not list: excluded by the report
 
 ### Repository: <a href="https://github.com/gnosis/zodiac-modifier-roles"><code>gnosis/zodiac-modifier-roles</code></a>
 
 | Revision | Commit date | Audited files or directories |
 | --- | --- | --- |
-| <a href="https://github.com/gnosis/zodiac-modifier-roles/commit/6a7fb909a1a5dc55d5cfbe759a624ce20c625f46"><code>6a7fb909a1a5dc55d5cfbe759a624ce20c625f46</code></a> | September 18, 2023 | <code>packages/evm/contracts/adapters/AvatarIsOwnerOfERC721.sol</code><br><code>packages/evm/contracts/Decoder.sol</code><br><code>packages/evm/contracts/Integrity.sol</code><br><code>packages/evm/contracts/packers/Packer.sol</code><br><code>packages/evm/contracts/PermissionBuilder.sol</code><br><code>packages/evm/contracts/PermissionChecker.sol</code><br><code>packages/evm/contracts/adapters/Types.sol</code><br><code>packages/evm/contracts/Types.sol</code><br><code>packages/evm/contracts/Topology.sol</code> |
+| <a href="https://github.com/gnosis/zodiac-modifier-roles/commit/6a7fb909a1a5dc55d5cfbe759a624ce20c625f46"><code>6a7fb909a1a5dc55d5cfbe759a624ce20c625f46</code></a> | September 18, 2023 | <code>packages/evm/contracts/adapters/AvatarIsOwnerOfERC721.sol</code><br><code>packages/evm/contracts/Decoder.sol</code><br><code>packages/evm/contracts/Integrity.sol</code><br><code>packages/evm/contracts/packers/Packer.sol</code><br><code>packages/evm/contracts/PermissionBuilder.sol</code><br><code>packages/evm/contracts/PermissionChecker.sol</code><br><code>packages/evm/contracts/adapters/Types.sol</code><br><code>packages/evm/contracts/Types.sol</code><br><code>packages/evm/contracts/Topology.sol</code><br><code>packages/evm/contracts/AllowanceTracker.sol</code> (explicitly not audited) |
 | <a href="https://github.com/gnosis/zodiac-modifier-roles/commit/e6d315f9170dcf4c622d504bd2fb6eafbdac9b75"><code>e6d315f9170dcf4c622d504bd2fb6eafbdac9b75</code></a> | October 11, 2023 | <code>packages/evm/contracts/adapters/AvatarIsOwnerOfERC721.sol</code><br><code>packages/evm/contracts/Decoder.sol</code><br><code>packages/evm/contracts/Integrity.sol</code><br><code>packages/evm/contracts/packers/Packer.sol</code><br><code>packages/evm/contracts/PermissionBuilder.sol</code><br><code>packages/evm/contracts/PermissionChecker.sol</code><br><code>packages/evm/contracts/adapters/Types.sol</code><br><code>packages/evm/contracts/Types.sol</code><br><code>packages/evm/contracts/Topology.sol</code> |
 | <a href="https://github.com/gnosis/zodiac-modifier-roles/commit/4d851d2a8425ee29a6f35b2561d775b52d7523ce"><code>4d851d2a8425ee29a6f35b2561d775b52d7523ce</code></a> | October 31, 2023 | <code>packages/evm/contracts/adapters/AvatarIsOwnerOfERC721.sol</code><br><code>packages/evm/contracts/Decoder.sol</code><br><code>packages/evm/contracts/Integrity.sol</code><br><code>packages/evm/contracts/packers/Packer.sol</code><br><code>packages/evm/contracts/PermissionBuilder.sol</code><br><code>packages/evm/contracts/PermissionChecker.sol</code><br><code>packages/evm/contracts/adapters/Types.sol</code><br><code>packages/evm/contracts/Types.sol</code><br><code>packages/evm/contracts/Topology.sol</code> |
 
@@ -514,6 +537,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: G0 Group
 - Date: 2023-11-01
 - Description: Reviews all Solidity contracts in the Zodiac Roles v2.1 EVM package and verifies the reported fix.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/gnosis/zodiac-modifier-roles"><code>gnosis/zodiac-modifier-roles</code></a>
 
@@ -528,6 +552,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: G0 Group
 - Date: 2021-09-01
 - Description: Reviews all Solidity contracts in the Zodiac repository and verifies the finding-remediation revision.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/gnosis/zodiac"><code>gnosis/zodiac</code></a>
 
@@ -542,6 +567,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: Côme du Crest
 - Date: 2026-06-12
 - Description: Checks that patched deployed Delay v1.1.1 and Roles v2.1.0 contracts fix the SignatureChecker vulnerability, relying on earlier audits for all other behavior.
+- Code the report does not list: not mentioned by the report
 
 ## Zodiac Modifier Update Security Review
 
@@ -549,6 +575,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 - Auditor: G0 Group
 - Date: 2023-02-01
 - Description: Reviews the Modifier.sol update at the pinned repository revision.
+- Code the report does not list: not mentioned by the report
 
 ### Repository: <a href="https://github.com/gnosis/zodiac"><code>gnosis/zodiac</code></a>
 

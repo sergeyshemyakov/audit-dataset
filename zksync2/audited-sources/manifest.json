@@ -40589,6 +40589,21 @@
     {
       "repository": "matter-labs/era-contracts",
       "repository_url": "https://github.com/matter-labs/era-contracts",
+      "source_path": "ethereum/contracts/bridge/L1WethBridge.sol",
+      "path_kind": "file",
+      "commit": "5dc80679654e6d6fa59ac664f0e2646a25605df0",
+      "files": [
+        {
+          "path": "ethereum/contracts/bridge/L1WethBridge.sol",
+          "git_object": "1245920082b7dd98b331ec33ab7df063fa2294a8",
+          "git_mode": "100644",
+          "sha256": "7e5389ca3808132ea97aa5fd5ae0c9921254a340fd72b72c42052ab3fe445bee"
+        }
+      ]
+    },
+    {
+      "repository": "matter-labs/era-contracts",
+      "repository_url": "https://github.com/matter-labs/era-contracts",
       "source_path": "zksync/contracts/bridge/L2WethBridge.sol",
       "path_kind": "file",
       "commit": "5dc80679654e6d6fa59ac664f0e2646a25605df0",
@@ -53729,6 +53744,21 @@
     {
       "repository": "matter-labs/era-contracts",
       "repository_url": "https://github.com/matter-labs/era-contracts",
+      "source_path": "l1-contracts/contracts/governance/restriction/IRestriction.sol",
+      "path_kind": "file",
+      "commit": "91631aa5acfcd044bd71d0b6cf362ee6064f8319",
+      "files": [
+        {
+          "path": "l1-contracts/contracts/governance/restriction/IRestriction.sol",
+          "git_object": "9124d1f672ce16bab2d86c47b4c462a3ed187833",
+          "git_mode": "100644",
+          "sha256": "88b021865496bba2edaf67928fa7dc3a33e58734a6db64f78d5d009a779f1cfc"
+        }
+      ]
+    },
+    {
+      "repository": "matter-labs/era-contracts",
+      "repository_url": "https://github.com/matter-labs/era-contracts",
       "source_path": "l1-contracts/contracts/state-transition/ChainTypeManager.sol",
       "path_kind": "file",
       "commit": "91631aa5acfcd044bd71d0b6cf362ee6064f8319",
@@ -55034,6 +55064,21 @@
     {
       "repository": "matter-labs/era-contracts",
       "repository_url": "https://github.com/matter-labs/era-contracts",
+      "source_path": "l1-contracts/contracts/bridge/L1ERC20Bridge.sol",
+      "path_kind": "file",
+      "commit": "992c85a7b5acb4f09fd8286c3c10c6ec9aa1dfb5",
+      "files": [
+        {
+          "path": "l1-contracts/contracts/bridge/L1ERC20Bridge.sol",
+          "git_object": "ad93093f1e575eb0c069f5bf7e6f6147b4f544f2",
+          "git_mode": "100644",
+          "sha256": "6a067f0a9ea2b0317d0b20d63098c9e09e37f0474997e8d85a74a3576218593d"
+        }
+      ]
+    },
+    {
+      "repository": "matter-labs/era-contracts",
+      "repository_url": "https://github.com/matter-labs/era-contracts",
       "source_path": "l1-contracts/contracts/bridge/L1SharedBridge.sol",
       "path_kind": "file",
       "commit": "992c85a7b5acb4f09fd8286c3c10c6ec9aa1dfb5",
@@ -55043,6 +55088,21 @@
           "git_object": "73c21773fc141405a0b4739706e19ab65fb14e1f",
           "git_mode": "100644",
           "sha256": "6e0c7b4abea63ae9c7677366ef5a444ba17017d0b1bc3c9319303bfdafdde9b6"
+        }
+      ]
+    },
+    {
+      "repository": "matter-labs/era-contracts",
+      "repository_url": "https://github.com/matter-labs/era-contracts",
+      "source_path": "l1-contracts/contracts/bridge/interfaces/IL1ERC20Bridge.sol",
+      "path_kind": "file",
+      "commit": "992c85a7b5acb4f09fd8286c3c10c6ec9aa1dfb5",
+      "files": [
+        {
+          "path": "l1-contracts/contracts/bridge/interfaces/IL1ERC20Bridge.sol",
+          "git_object": "a6292f1e59a175e02b4d87921b2c8e416e070d4b",
+          "git_mode": "100644",
+          "sha256": "7358c61436d84ce241c33515c3860cd0b8141b0495d5ab23fa26ba805fea6803"
         }
       ]
     },
@@ -57788,6 +57848,21 @@
           "git_object": "56989c1bd3976e4be73037416b9149fa8dc0751e",
           "git_mode": "100644",
           "sha256": "7421d6c2ce9ffafb708f30a70a64bf0771c60595fb3a79e718c741e899a52deb"
+        }
+      ]
+    },
+    {
+      "repository": "matter-labs/era-contracts",
+      "repository_url": "https://github.com/matter-labs/era-contracts",
+      "source_path": "ethereum/contracts/upgrades/DefaultUpgrade.sol",
+      "path_kind": "file",
+      "commit": "b34ca08fc6a38a25223f0e19ebe0ff11622e07b6",
+      "files": [
+        {
+          "path": "ethereum/contracts/upgrades/DefaultUpgrade.sol",
+          "git_object": "790a9aa7dedd2c0530f69ec8c11959cafecf3a39",
+          "git_mode": "100644",
+          "sha256": "a99924dff2b210959aaddfc4efeb5b5bc795170b8472747d51ede544fd5382a1"
         }
       ]
     },
@@ -60728,6 +60803,21 @@
           "git_object": "71f92e12b5fd6e73db0331b0e83da398872e3d90",
           "git_mode": "100644",
           "sha256": "1d08c486552a6435c9c41c78b40bb1d54011ed36962ee1b742caa2c4b95fa8a3"
+        }
+      ]
+    },
+    {
+      "repository": "matter-labs/era-contracts",
+      "repository_url": "https://github.com/matter-labs/era-contracts",
+      "source_path": "l1-contracts/contracts/bridge/L1ERC20Bridge.sol",
+      "path_kind": "file",
+      "commit": "d397b7f0b4d608d20d403554a30e3659a326309b",
+      "files": [
+        {
+          "path": "l1-contracts/contracts/bridge/L1ERC20Bridge.sol",
+          "git_object": "73c532965644f6c6ae21510499a1ddf895767238",
+          "git_mode": "100644",
+          "sha256": "6ce3c5f7218227a71821889ed4953f4e277de25a9b7e48db0e8bda1ac6024494"
         }
       ]
     },
@@ -66269,6 +66359,21 @@
     {
       "repository": "matter-labs/era-contracts",
       "repository_url": "https://github.com/matter-labs/era-contracts",
+      "source_path": "l1-contracts/contracts/governance/restriction/IRestriction.sol",
+      "path_kind": "file",
+      "commit": "e3dd33ceee8f803510cbd0debb8ed55fef4007e8",
+      "files": [
+        {
+          "path": "l1-contracts/contracts/governance/restriction/IRestriction.sol",
+          "git_object": "9124d1f672ce16bab2d86c47b4c462a3ed187833",
+          "git_mode": "100644",
+          "sha256": "88b021865496bba2edaf67928fa7dc3a33e58734a6db64f78d5d009a779f1cfc"
+        }
+      ]
+    },
+    {
+      "repository": "matter-labs/era-contracts",
+      "repository_url": "https://github.com/matter-labs/era-contracts",
       "source_path": "l1-contracts/contracts/state-transition/ChainTypeManager.sol",
       "path_kind": "file",
       "commit": "e3dd33ceee8f803510cbd0debb8ed55fef4007e8",
@@ -69989,6 +70094,21 @@
     {
       "repository": "matter-labs/era-contracts",
       "repository_url": "https://github.com/matter-labs/era-contracts",
+      "source_path": "l1-contracts/contracts/bridge/L1ERC20Bridge.sol",
+      "path_kind": "file",
+      "commit": "f43178f5154cbe61201628ed1fd52e5e596c3436",
+      "files": [
+        {
+          "path": "l1-contracts/contracts/bridge/L1ERC20Bridge.sol",
+          "git_object": "f597c71625689b881e5b015c9dbde9a42b07bfac",
+          "git_mode": "100644",
+          "sha256": "1867894d7baa4f6b02726157f4d9fbdccbe4713f2b6dc05e56fd343b54dca41d"
+        }
+      ]
+    },
+    {
+      "repository": "matter-labs/era-contracts",
+      "repository_url": "https://github.com/matter-labs/era-contracts",
       "source_path": "l1-contracts/contracts/bridge/L1NativeTokenVault.sol",
       "path_kind": "file",
       "commit": "f43178f5154cbe61201628ed1fd52e5e596c3436",
@@ -70244,6 +70364,21 @@
     {
       "repository": "matter-labs/era-contracts",
       "repository_url": "https://github.com/matter-labs/era-contracts",
+      "source_path": "l1-contracts/contracts/bridge/L1ERC20Bridge.sol",
+      "path_kind": "file",
+      "commit": "f80c0fb992f5780ad1aa8bb929808e45624682c4",
+      "files": [
+        {
+          "path": "l1-contracts/contracts/bridge/L1ERC20Bridge.sol",
+          "git_object": "c556552ed5d345117ed6d08d7d319eec79a1d2b6",
+          "git_mode": "100644",
+          "sha256": "322fa7920d7583984f20477c2cc851125980fa75c0c83a069ade1f54300d13a8"
+        }
+      ]
+    },
+    {
+      "repository": "matter-labs/era-contracts",
+      "repository_url": "https://github.com/matter-labs/era-contracts",
       "source_path": "l1-contracts/contracts/bridge/L1SharedBridge.sol",
       "path_kind": "file",
       "commit": "f80c0fb992f5780ad1aa8bb929808e45624682c4",
@@ -70253,6 +70388,21 @@
           "git_object": "2321730e1a71a8483d9eb9f766ee36217ae5c6e1",
           "git_mode": "100644",
           "sha256": "2e4c30a234baa787c74360c5ce63a832bab7976ee6be7c427170edd9d45284e4"
+        }
+      ]
+    },
+    {
+      "repository": "matter-labs/era-contracts",
+      "repository_url": "https://github.com/matter-labs/era-contracts",
+      "source_path": "l1-contracts/contracts/bridge/interfaces/IL1ERC20Bridge.sol",
+      "path_kind": "file",
+      "commit": "f80c0fb992f5780ad1aa8bb929808e45624682c4",
+      "files": [
+        {
+          "path": "l1-contracts/contracts/bridge/interfaces/IL1ERC20Bridge.sol",
+          "git_object": "03b9d261dbe5fc66b74012ba69bae6da669a5ddc",
+          "git_mode": "100644",
+          "sha256": "f9969edff1ac0e421f059536e37ed41675ce8428229207e222017cca1d174483"
         }
       ]
     },
@@ -77768,6 +77918,21 @@
           "git_object": "e8007349ed2efe043bddcbfc8dc04a042dbec05f",
           "git_mode": "100644",
           "sha256": "95328bf345b8d546cba41d709ddb9645ffb77fb1ac483eab8798c82f677e6bbc"
+        }
+      ]
+    },
+    {
+      "repository": "zksync-association/zk-governance",
+      "repository_url": "https://github.com/zksync-association/zk-governance",
+      "source_path": "src/ZkTokenV1.sol",
+      "path_kind": "file",
+      "commit": "f37e3dcdb99600e73a13851d066b10f86e3c6427",
+      "files": [
+        {
+          "path": "src/ZkTokenV1.sol",
+          "git_object": "359a5306452d86ff213598c50b7df777a52dee61",
+          "git_mode": "100644",
+          "sha256": "23220cb8c6eac18317f64b35b78a028b489a0a5fd68a9dd114e4e970c3db26bf"
         }
       ]
     },

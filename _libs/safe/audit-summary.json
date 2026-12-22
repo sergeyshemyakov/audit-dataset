@@ -4893,7 +4893,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "ackee-safe-4337-v0-2-0",
@@ -5023,7 +5024,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "openzeppelin-safe-4337-v0-2-0",
@@ -5055,6 +5057,15 @@
                     "url": "https://github.com/safe-fndn/safe-modules/commit/3853f34f31837e0a0aee47a4452564278f8c62ba"
                   },
                   "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "df64c63de3cb9417cb02b4ec290f01f1a40a246e",
+                    "timestamp": "2024-01-26T14:50:50Z",
+                    "url": "https://github.com/safe-fndn/safe-modules/commit/df64c63de3cb9417cb02b4ec290f01f1a40a246e"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             },
@@ -5070,12 +5081,31 @@
                     "url": "https://github.com/safe-fndn/safe-modules/commit/3853f34f31837e0a0aee47a4452564278f8c62ba"
                   },
                   "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "df64c63de3cb9417cb02b4ec290f01f1a40a246e",
+                    "timestamp": "2024-01-26T14:50:50Z",
+                    "url": "https://github.com/safe-fndn/safe-modules/commit/df64c63de3cb9417cb02b4ec290f01f1a40a246e"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "b2ff7241b2806d827e73f9922ffa56247ad5d5e2",
+                    "timestamp": "2024-01-29T12:06:49Z",
+                    "url": "https://github.com/safe-fndn/safe-modules/commit/b2ff7241b2806d827e73f9922ffa56247ad5d5e2"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "ackee-safe-4337-v0-3-0",
@@ -5220,7 +5250,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "certora-safe-4337-v0-3-0",
@@ -5290,7 +5321,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "nethermind-safe-4337-v0-3-0",
@@ -5342,7 +5374,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "g0-safe-allowance-v0-1-0",
@@ -5844,7 +5877,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "ackee-safe-allowance-v0-1-1",
@@ -5890,7 +5924,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "certora-safe-allowance-v1-0-0",
@@ -5984,7 +6019,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "nethermind-safe-allowance-v1-0-0",
@@ -6051,7 +6087,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "certora-safe-passkey-v0-2-0",
@@ -6223,7 +6260,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "hats-safe-passkey-v0-2-1",
@@ -6440,7 +6478,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "certora-safe-passkey-v0-2-1",
@@ -6717,7 +6756,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "nethermind-safe-passkey-v0-2-1",
@@ -6874,7 +6914,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "ackee-safe-recovery-v0-1-0",
@@ -6944,7 +6985,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "certora-safe-recovery-v0-1-0",
@@ -7020,7 +7062,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "nethermind-safe-recovery-v0-1-0",
@@ -7087,7 +7130,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "g0-zodiac-delay-2021-09",
@@ -7138,7 +7182,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "g0-zodiac-roles-v2-2023-04",
@@ -7184,7 +7229,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "omniscia-zodiac-roles-v2-2023-05",
@@ -7605,7 +7651,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "omniscia-zodiac-roles-v2-1-2023-11",
@@ -7921,10 +7968,26 @@
                   "status": "partially_audited_without_major_findings"
                 }
               ]
+            },
+            "packages/evm/contracts/AllowanceTracker.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "6a7fb909a1a5dc55d5cfbe759a624ce20c625f46",
+                    "timestamp": "2023-09-18T16:04:24Z",
+                    "url": "https://github.com/gnosis/zodiac-modifier-roles/commit/6a7fb909a1a5dc55d5cfbe759a624ce20c625f46"
+                  },
+                  "status": "not_audited"
+                }
+              ]
             }
           }
         }
-      ]
+      ],
+      "unlisted": "excluded"
     },
     {
       "id": "g0-zodiac-roles-v2-1-2023-11",
@@ -7970,7 +8033,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "g0-zodiac-2021-09",
@@ -8016,7 +8080,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "come-du-crest-zodiac-signature-patch-2026-06",
@@ -8027,7 +8092,8 @@
       "auditor": "Côme du Crest",
       "report_date": "2026-06-12",
       "repositories": [],
-      "scopes": []
+      "scopes": [],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "g0-zodiac-modifier-update-2023-02",
@@ -8064,7 +8130,8 @@
             }
           }
         }
-      ]
+      ],
+      "unlisted": "not_mentioned"
     },
     {
       "id": "come-du-crest-zodiac-roles-v3-2026-08",

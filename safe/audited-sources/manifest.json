@@ -1925,6 +1925,21 @@
     {
       "repository": "safe-fndn/safe-smart-account",
       "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/base/Executor.sol",
+      "path_kind": "file",
+      "commit": "427d6f7e779431333c54bcb4d4cde31e4d57ce96",
+      "files": [
+        {
+          "path": "contracts/base/Executor.sol",
+          "git_object": "8b2d872694122b1f3ec01b9174e98a1841474ab9",
+          "git_mode": "100644",
+          "sha256": "1d20ab9615eb7d98e17cc1e97db5fbc0c39b1d1380f7a890f9d1acfc83b1753f"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
       "source_path": "contracts/base/ModuleManager.sol",
       "path_kind": "file",
       "commit": "427d6f7e779431333c54bcb4d4cde31e4d57ce96",
@@ -5873,6 +5888,216 @@
     {
       "repository": "safe-fndn/safe-smart-account",
       "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/handler/CompatibilityFallbackHandler.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/handler/CompatibilityFallbackHandler.sol",
+          "git_object": "3b90f68a9fc8a717d3e0ce872816ede1e79702ae",
+          "git_mode": "100644",
+          "sha256": "557e316b8b6608cb2958e417c83ae83ef448970af38317c9ff7f7caa569c99c4"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/handler/HandlerContext.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/handler/HandlerContext.sol",
+          "git_object": "8abc22ae2c6823863b7c47c197334264b8368078",
+          "git_mode": "100644",
+          "sha256": "8d580e5fe5b55f2d91f43cdba600c0d82ec12fced8f3d928b34dd493128c7ab9"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/handler/TokenCallbackHandler.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/handler/TokenCallbackHandler.sol",
+          "git_object": "4f8bc55578e62d83d5aa52ecb7e6d316eaf3119a",
+          "git_mode": "100644",
+          "sha256": "4376613ff7f24f4dd2db6ac38631bd65434dcafadef6c6b47088bdc016435f29"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/interfaces/ERC1155TokenReceiver.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/interfaces/ERC1155TokenReceiver.sol",
+          "git_object": "6a13ebd1e875d44d53067035f938e61c3f1d9ff0",
+          "git_mode": "100644",
+          "sha256": "658334bb10cfe8c64193d8e6f6df65898671f93a101ef3e2b386059426f75019"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/interfaces/ERC721TokenReceiver.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/interfaces/ERC721TokenReceiver.sol",
+          "git_object": "a575050265ca5b41c03fbe9d0551e6e9ef9da52d",
+          "git_mode": "100644",
+          "sha256": "ba8b296279c87d4b22a6f110ec657c6352cabc93bebaf24dd87d30f6379fcc83"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/interfaces/ERC777TokensRecipient.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/interfaces/ERC777TokensRecipient.sol",
+          "git_object": "ac790c9f8d20d3d433c3fb9a0dab38502f1d0509",
+          "git_mode": "100644",
+          "sha256": "3bfd575aec28b870cba4c331c09af441ab16434d37f584dae412ecbbc821cf03"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/interfaces/IERC165.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/interfaces/IERC165.sol",
+          "git_object": "732cc02b109aec16f55b6851bbdc1aaea463a5f5",
+          "git_mode": "100644",
+          "sha256": "a3c2a6c79e818860d6c1f8e404e1c95cbd4aec57131882e78e94ce212e021e38"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/interfaces/IFallbackManager.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/interfaces/IFallbackManager.sol",
+          "git_object": "5e696465e640f2d4051fb7bbdb5f4a3dcd9239c8",
+          "git_mode": "100644",
+          "sha256": "8a7ae8c6ced3800defeea2ae5ffc57ed1714e0b5441a9dd2c84f5054bdd08112"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/interfaces/IGuardManager.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/interfaces/IGuardManager.sol",
+          "git_object": "f5f12542408fa49fefed2be47354f02d8a889d16",
+          "git_mode": "100644",
+          "sha256": "a817f0249d5c4bf40fb53da3e2d779fca9d6a49921d9ce1a0c1bfeeacc3feed9"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/interfaces/IModuleManager.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/interfaces/IModuleManager.sol",
+          "git_object": "a28b9bde695c11973d6789469e00a355dc696ebd",
+          "git_mode": "100644",
+          "sha256": "89b3d64d79620634be0dbbc9765e0fff80deb6769f79e43bfc160952d6a1eb01"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/interfaces/IOwnerManager.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/interfaces/IOwnerManager.sol",
+          "git_object": "7737e794dd8d32253d6a75b6e3c20d097ce2f38e",
+          "git_mode": "100644",
+          "sha256": "8bfcb4f34996ad2569da4fef5dcca16b41f50d8154f8cc81b321a303572fb87a"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/interfaces/ISafe.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/interfaces/ISafe.sol",
+          "git_object": "4630c2aa1659f75791225ae7a7d73f71b7e9e9a9",
+          "git_mode": "100644",
+          "sha256": "dd31764a42ad0d57220696d6122d5a11b720a3951921963f23bea9bea4347003"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/interfaces/ISignatureValidator.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/interfaces/ISignatureValidator.sol",
+          "git_object": "6ee2d6a0b42828ed74193cf8a0def736f70101cc",
+          "git_mode": "100644",
+          "sha256": "4720968bfb36625fb9d2f28f94459c969c65410fab343f291a65dbc904aae512"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
+      "source_path": "contracts/libraries/Enum.sol",
+      "path_kind": "file",
+      "commit": "d89d1569fdacdd1d8a2788c2d5db50e873d30560",
+      "files": [
+        {
+          "path": "contracts/libraries/Enum.sol",
+          "git_object": "0acd2cf2ad54cec14966747cd4a9261819b010ec",
+          "git_mode": "100644",
+          "sha256": "128b018da7ca5751a5ea7976e881afe4cdca65970d97ae8f73667f5700b3a7de"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-smart-account",
+      "repository_url": "https://github.com/safe-fndn/safe-smart-account",
       "source_path": "contracts/Safe.sol",
       "path_kind": "file",
       "commit": "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9",
@@ -8280,6 +8505,82 @@
         ],
         "contracts/libraries/MultiSend.sol": []
       },
+      "d89d1569fdacdd1d8a2788c2d5db50e873d30560": {
+        "contracts/handler/CompatibilityFallbackHandler.sol": [
+          {
+            "import": "./../interfaces/ISafe.sol",
+            "path": "contracts/interfaces/ISafe.sol"
+          },
+          {
+            "import": "./../interfaces/ISignatureValidator.sol",
+            "path": "contracts/interfaces/ISignatureValidator.sol"
+          },
+          {
+            "import": "./HandlerContext.sol",
+            "path": "contracts/handler/HandlerContext.sol"
+          },
+          {
+            "import": "./TokenCallbackHandler.sol",
+            "path": "contracts/handler/TokenCallbackHandler.sol"
+          }
+        ],
+        "contracts/handler/HandlerContext.sol": [],
+        "contracts/handler/TokenCallbackHandler.sol": [
+          {
+            "import": "../interfaces/ERC1155TokenReceiver.sol",
+            "path": "contracts/interfaces/ERC1155TokenReceiver.sol"
+          },
+          {
+            "import": "../interfaces/ERC721TokenReceiver.sol",
+            "path": "contracts/interfaces/ERC721TokenReceiver.sol"
+          },
+          {
+            "import": "../interfaces/ERC777TokensRecipient.sol",
+            "path": "contracts/interfaces/ERC777TokensRecipient.sol"
+          },
+          {
+            "import": "../interfaces/IERC165.sol",
+            "path": "contracts/interfaces/IERC165.sol"
+          }
+        ],
+        "contracts/interfaces/ERC1155TokenReceiver.sol": [],
+        "contracts/interfaces/ERC721TokenReceiver.sol": [],
+        "contracts/interfaces/ERC777TokensRecipient.sol": [],
+        "contracts/interfaces/IERC165.sol": [],
+        "contracts/interfaces/IFallbackManager.sol": [],
+        "contracts/interfaces/IGuardManager.sol": [],
+        "contracts/interfaces/IModuleManager.sol": [
+          {
+            "import": "../libraries/Enum.sol",
+            "path": "contracts/libraries/Enum.sol"
+          }
+        ],
+        "contracts/interfaces/IOwnerManager.sol": [],
+        "contracts/interfaces/ISafe.sol": [
+          {
+            "import": "./../libraries/Enum.sol",
+            "path": "contracts/libraries/Enum.sol"
+          },
+          {
+            "import": "./IFallbackManager.sol",
+            "path": "contracts/interfaces/IFallbackManager.sol"
+          },
+          {
+            "import": "./IGuardManager.sol",
+            "path": "contracts/interfaces/IGuardManager.sol"
+          },
+          {
+            "import": "./IModuleManager.sol",
+            "path": "contracts/interfaces/IModuleManager.sol"
+          },
+          {
+            "import": "./IOwnerManager.sol",
+            "path": "contracts/interfaces/IOwnerManager.sol"
+          }
+        ],
+        "contracts/interfaces/ISignatureValidator.sol": [],
+        "contracts/libraries/Enum.sol": []
+      },
       "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9": {
         "contracts/Safe.sol": [
           {
@@ -8526,6 +8827,13 @@
         "vendored": [],
         "packages": {
           "": "gnosis-safe"
+        }
+      },
+      "d89d1569fdacdd1d8a2788c2d5db50e873d30560": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@safe-global/safe-smart-account"
         }
       },
       "eb93dbb0f62e2dc1b308ac4c110038062df0a8c9": {

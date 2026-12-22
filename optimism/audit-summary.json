@@ -99,7 +99,6 @@
                   },
                   "status": "audited_with_major_findings",
                   "major_finding_ids": [
-                    "TOB-OVM-003",
                     "TOB-OVM-007",
                     "TOB-OVM-008"
                   ]
@@ -668,6 +667,21 @@
                 }
               ]
             },
+            "contracts/optimistic-ethereum/OVM/chain/OVM_CanonicalTransactionChain.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "8da1c24bb08b8a10b56747add78c414e58ebadf4",
+                    "timestamp": "2021-04-07T01:52:35Z",
+                    "url": "https://github.com/ethereum-optimism/contracts/commit/8da1c24bb08b8a10b56747add78c414e58ebadf4"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
             "contracts/optimistic-ethereum/OVM/execution/OVM_ExecutionManager.sol": {
               "path_kind": "file",
               "kind": "evm",
@@ -740,21 +754,6 @@
                     "url": "https://github.com/ethereum-optimism/contracts/commit/18e128343731b9bde23812ce932e24d81440b6b7"
                   },
                   "status": "not_audited"
-                }
-              ]
-            },
-            "contracts/optimistic-ethereum/OVM/verification/OVM_StateTransitioner.sol": {
-              "path_kind": "file",
-              "kind": "evm",
-              "versions": [
-                {
-                  "revision": {
-                    "kind": "commit",
-                    "commit": "8da1c24bb08b8a10b56747add78c414e58ebadf4",
-                    "timestamp": "2021-04-07T01:52:35Z",
-                    "url": "https://github.com/ethereum-optimism/contracts/commit/8da1c24bb08b8a10b56747add78c414e58ebadf4"
-                  },
-                  "status": "partially_audited_without_major_findings"
                 }
               ]
             },
@@ -1159,8 +1158,7 @@
                   "status": "audited_with_major_findings",
                   "major_finding_ids": [
                     "TOB-OPT-1",
-                    "TOB-OPT-3",
-                    "TOB-OPT-6"
+                    "TOB-OPT-3"
                   ]
                 },
                 {
@@ -1172,8 +1170,7 @@
                   },
                   "status": "partially_audited_with_major_findings",
                   "major_finding_ids": [
-                    "TOB-OPT-3",
-                    "TOB-OPT-6"
+                    "TOB-OPT-3"
                   ]
                 },
                 {
@@ -1183,10 +1180,7 @@
                     "timestamp": "2022-04-26T18:00:40Z",
                     "url": "https://github.com/ethereum-optimism/optimistic-specs/commit/bbefaa80b59c6b3ecd0e18d0862e859be9f92aa9"
                   },
-                  "status": "partially_audited_with_major_findings",
-                  "major_finding_ids": [
-                    "TOB-OPT-6"
-                  ]
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             }
@@ -2123,6 +2117,21 @@
                 }
               ]
             },
+            "src/lib/v2/GovernorUpgradeableV2.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "cf1a0ded961f6c617642bb00ed14e3ca87a7a715",
+                    "timestamp": "2023-06-21T17:49:45Z",
+                    "url": "https://github.com/voteagora/optimism-gov/commit/cf1a0ded961f6c617642bb00ed14e3ca87a7a715"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
             "src/modules/ApprovalVotingModule.sol": {
               "path_kind": "file",
               "kind": "evm",
@@ -2446,6 +2455,21 @@
                     "url": "https://github.com/ethereum-optimism/optimism/commit/382d38b7d45bcbf73cb5e1e3f28cbd45d24e8a59"
                   },
                   "status": "audited_with_no_major_findings"
+                }
+              ]
+            },
+            "packages/contracts-bedrock/contracts/legacy/AddressManager.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "382d38b7d45bcbf73cb5e1e3f28cbd45d24e8a59",
+                    "timestamp": "2023-05-15T22:36:46Z",
+                    "url": "https://github.com/ethereum-optimism/optimism/commit/382d38b7d45bcbf73cb5e1e3f28cbd45d24e8a59"
+                  },
+                  "status": "not_audited"
                 }
               ]
             },
@@ -4851,6 +4875,10 @@
         {
           "id": "ethereum-optimism/optimism",
           "url": "https://github.com/ethereum-optimism/optimism"
+        },
+        {
+          "id": "defi-wonderland/optimism",
+          "url": "https://github.com/defi-wonderland/optimism"
         }
       ],
       "scopes": [
@@ -5053,6 +5081,26 @@
                     "commit": "6c80f23ab3074b5c66ff06e390ae2448bd4d2240",
                     "timestamp": "2025-02-07T03:44:43Z",
                     "url": "https://github.com/ethereum-optimism/optimism/commit/6c80f23ab3074b5c66ff06e390ae2448bd4d2240"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "repository": "defi-wonderland/optimism",
+          "paths": {
+            "packages/contracts-bedrock/src/L2/L2ToL2CrossDomainMessenger.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "440077189818cd31a101b274984cf6f77170c4fd",
+                    "timestamp": "2025-03-07T17:44:36Z",
+                    "url": "https://github.com/defi-wonderland/optimism/commit/440077189818cd31a101b274984cf6f77170c4fd"
                   },
                   "status": "partially_audited_without_major_findings"
                 }

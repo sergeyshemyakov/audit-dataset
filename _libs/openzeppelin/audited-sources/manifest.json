@@ -7025,6 +7025,21 @@
     {
       "repository": "OpenZeppelin/openzeppelin-contracts",
       "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/access/manager/AccessManager.sol",
+      "path_kind": "file",
+      "commit": "5d02a36303a7476a4ad98227dca1847ad35a11f5",
+      "files": [
+        {
+          "path": "contracts/access/manager/AccessManager.sol",
+          "git_object": "7c70b52b4b4b3511c381007b8e4f3fd762108beb",
+          "git_mode": "100644",
+          "sha256": "13a83033a050c6ea406fa5a4d6b609dcc606dbf467790647ce66f2582e614a55"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
       "source_path": "contracts/governance/extensions/GovernorTimelockAccess.sol",
       "path_kind": "file",
       "commit": "5d02a36303a7476a4ad98227dca1847ad35a11f5",
@@ -11663,6 +11678,36 @@
           "git_object": "7a2895da2d3b29e0a991b59686fcd3e5ca76e9f8",
           "git_mode": "100644",
           "sha256": "b6538785468c5c9bc946f7ded43b2740fee992cf139f16f358a82bb47655b20a"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/crowdsale/Crowdsale.sol",
+      "path_kind": "file",
+      "commit": "6d415c508be94ef8391ed6525df365452466da76",
+      "files": [
+        {
+          "path": "contracts/crowdsale/Crowdsale.sol",
+          "git_object": "a0c2276075f0e1cb0e8a91c8f560d9fcddf6a1c9",
+          "git_mode": "100644",
+          "sha256": "59b7278993f59615669714693e42a491eb126127c3ce186b55ea62f9a03114f6"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/SafeERC20.sol",
+      "path_kind": "file",
+      "commit": "6d415c508be94ef8391ed6525df365452466da76",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/SafeERC20.sol",
+          "git_object": "2774afa08017e2bedf9b43cd61369e300c9fe5c3",
+          "git_mode": "100644",
+          "sha256": "7dc6017fdc9d5e2ddd63e24b3493e52bfc30c2894f4074c81896acc691d51555"
         }
       ]
     },
@@ -18911,6 +18956,51 @@
           "git_object": "7f232cce57913b2db110c715208ef91001c71de3",
           "git_mode": "100644",
           "sha256": "e260e367cb451c6f89d30c312cbb367a901dedb8c09f689eb118677130d53a68"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/crowdsale/Crowdsale.sol",
+      "path_kind": "file",
+      "commit": "dac5bccf803696d9d98d269b8c27c7aac5fa1c5c",
+      "files": [
+        {
+          "path": "contracts/crowdsale/Crowdsale.sol",
+          "git_object": "dd036a35226029472ab2563c90dea2fd554880c9",
+          "git_mode": "100644",
+          "sha256": "e4b489263ab445c001969041dae0a54ad599c551713c44bede30bb4443bdd55b"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/drafts/BreakInvariantBounty.sol",
+      "path_kind": "file",
+      "commit": "dac5bccf803696d9d98d269b8c27c7aac5fa1c5c",
+      "files": [
+        {
+          "path": "contracts/drafts/BreakInvariantBounty.sol",
+          "git_object": "58d72598048705b0651b9f3bd38c304a6b9b63d4",
+          "git_mode": "100644",
+          "sha256": "39009fed9a9146bc0ec9a0f1a950d15c552251438c0e6a0d1b47e34504d35a76"
+        }
+      ]
+    },
+    {
+      "repository": "OpenZeppelin/openzeppelin-contracts",
+      "repository_url": "https://github.com/OpenZeppelin/openzeppelin-contracts",
+      "source_path": "contracts/token/ERC20/SafeERC20.sol",
+      "path_kind": "file",
+      "commit": "dac5bccf803696d9d98d269b8c27c7aac5fa1c5c",
+      "files": [
+        {
+          "path": "contracts/token/ERC20/SafeERC20.sol",
+          "git_object": "48b15fba9336362c67e7a2cea2a31e15ab54d99b",
+          "git_mode": "100644",
+          "sha256": "220f2d3556e475523451a8514272223d1dd1e34d7142ea8d8f41fda1d2ba1990"
         }
       ]
     },

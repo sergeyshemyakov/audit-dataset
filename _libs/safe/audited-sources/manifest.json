@@ -50,6 +50,81 @@
     {
       "repository": "5afe/CandideWalletContracts",
       "repository_url": "https://github.com/5afe/CandideWalletContracts",
+      "source_path": "contracts/interfaces/IFallbackManager.sol",
+      "path_kind": "file",
+      "commit": "e6d45c8ca0c07f90204408f79684c7fed737944e",
+      "files": [
+        {
+          "path": "contracts/interfaces/IFallbackManager.sol",
+          "git_object": "ed82232805a84af67fb4ddc4311b28e33ba43646",
+          "git_mode": "100644",
+          "sha256": "e15ba7178a1d1b2e29d159d22f5f51d49eea6d7a187de95ba10f99603342bb5d"
+        }
+      ]
+    },
+    {
+      "repository": "5afe/CandideWalletContracts",
+      "repository_url": "https://github.com/5afe/CandideWalletContracts",
+      "source_path": "contracts/interfaces/IGuardManager.sol",
+      "path_kind": "file",
+      "commit": "e6d45c8ca0c07f90204408f79684c7fed737944e",
+      "files": [
+        {
+          "path": "contracts/interfaces/IGuardManager.sol",
+          "git_object": "051135a1176f6ef524181a19adca598be7bcbf1b",
+          "git_mode": "100644",
+          "sha256": "a817f0249d5c4bf40fb53da3e2d779fca9d6a49921d9ce1a0c1bfeeacc3feed9"
+        }
+      ]
+    },
+    {
+      "repository": "5afe/CandideWalletContracts",
+      "repository_url": "https://github.com/5afe/CandideWalletContracts",
+      "source_path": "contracts/interfaces/IModuleManager.sol",
+      "path_kind": "file",
+      "commit": "e6d45c8ca0c07f90204408f79684c7fed737944e",
+      "files": [
+        {
+          "path": "contracts/interfaces/IModuleManager.sol",
+          "git_object": "6de714eb7a0d438356eac4904767e6d8cedd0608",
+          "git_mode": "100644",
+          "sha256": "639609abed8015a3442025978bd5e3b9c2caf0c075d8ed68e8e5025b407398e5"
+        }
+      ]
+    },
+    {
+      "repository": "5afe/CandideWalletContracts",
+      "repository_url": "https://github.com/5afe/CandideWalletContracts",
+      "source_path": "contracts/interfaces/IOwnerManager.sol",
+      "path_kind": "file",
+      "commit": "e6d45c8ca0c07f90204408f79684c7fed737944e",
+      "files": [
+        {
+          "path": "contracts/interfaces/IOwnerManager.sol",
+          "git_object": "922ec29c1d295347f2668a501ff7ddfa97acf783",
+          "git_mode": "100644",
+          "sha256": "3d5fd905b1a4a0196d7374c3849b66addc147f3b63bd338153e039a881ae3cdb"
+        }
+      ]
+    },
+    {
+      "repository": "5afe/CandideWalletContracts",
+      "repository_url": "https://github.com/5afe/CandideWalletContracts",
+      "source_path": "contracts/interfaces/ISafe.sol",
+      "path_kind": "file",
+      "commit": "e6d45c8ca0c07f90204408f79684c7fed737944e",
+      "files": [
+        {
+          "path": "contracts/interfaces/ISafe.sol",
+          "git_object": "1d37ea0ca8261e56698e69bb7c82e4204fc54f4f",
+          "git_mode": "100644",
+          "sha256": "6dd003f1839914845461c1593e4b4241d4f5c4e8de5d0cce044844889b88d8d3"
+        }
+      ]
+    },
+    {
+      "repository": "5afe/CandideWalletContracts",
+      "repository_url": "https://github.com/5afe/CandideWalletContracts",
       "source_path": "contracts/modules/social_recovery/SocialRecoveryModule.sol",
       "path_kind": "file",
       "commit": "e6d45c8ca0c07f90204408f79684c7fed737944e",
@@ -78,6 +153,21 @@
       ]
     },
     {
+      "repository": "5afe/CandideWalletContracts",
+      "repository_url": "https://github.com/5afe/CandideWalletContracts",
+      "source_path": "contracts/modules/social_recovery/storage/IGuardianStorage.sol",
+      "path_kind": "file",
+      "commit": "e6d45c8ca0c07f90204408f79684c7fed737944e",
+      "files": [
+        {
+          "path": "contracts/modules/social_recovery/storage/IGuardianStorage.sol",
+          "git_object": "5670cbf2788ef471485de73804938560bb04cc0f",
+          "git_mode": "100644",
+          "sha256": "741760bf22f36ef0ef5f4c0039f940fcf0cb56d91d6813576a49663818e52b2c"
+        }
+      ]
+    },
+    {
       "repository": "gnosis/zodiac",
       "repository_url": "https://github.com/gnosis/zodiac",
       "source_path": "contracts/core/Modifier.sol",
@@ -89,6 +179,96 @@
           "git_object": "3139a58c3031f5b75a2699ef6f54b099fa837480",
           "git_mode": "100644",
           "sha256": "c15672e152d7b624e60d441b769acc2932b6bfd8b97d7fca183da79d5509e551"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac",
+      "repository_url": "https://github.com/gnosis/zodiac",
+      "source_path": "contracts/core/Module.sol",
+      "path_kind": "file",
+      "commit": "2ddb81b9dab11821aaef3011d83ed7acce63cff9",
+      "files": [
+        {
+          "path": "contracts/core/Module.sol",
+          "git_object": "43419c364497d017a542d7c47cb35bde02512a39",
+          "git_mode": "100644",
+          "sha256": "7f9505cd4defb85f21262c7be0ee39131bcdc5148b81e8886dc73a13e702493c"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac",
+      "repository_url": "https://github.com/gnosis/zodiac",
+      "source_path": "contracts/factory/FactoryFriendly.sol",
+      "path_kind": "file",
+      "commit": "2ddb81b9dab11821aaef3011d83ed7acce63cff9",
+      "files": [
+        {
+          "path": "contracts/factory/FactoryFriendly.sol",
+          "git_object": "1f736df6d751ce38643500a125af8b1981b9e9d0",
+          "git_mode": "100644",
+          "sha256": "44cd0d1625d10dd3482d41cd3d6197df1a1d2e51ed6d78f9e63b2cbd3890866d"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac",
+      "repository_url": "https://github.com/gnosis/zodiac",
+      "source_path": "contracts/guard/BaseGuard.sol",
+      "path_kind": "file",
+      "commit": "2ddb81b9dab11821aaef3011d83ed7acce63cff9",
+      "files": [
+        {
+          "path": "contracts/guard/BaseGuard.sol",
+          "git_object": "96d3d8c7c7fd8e7a0721357e6381da0e4e61de15",
+          "git_mode": "100644",
+          "sha256": "76059c444e721efb3acc47a93c227ebbca8d2e40b0bae7fad4bbc87ae6ef593a"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac",
+      "repository_url": "https://github.com/gnosis/zodiac",
+      "source_path": "contracts/guard/Guardable.sol",
+      "path_kind": "file",
+      "commit": "2ddb81b9dab11821aaef3011d83ed7acce63cff9",
+      "files": [
+        {
+          "path": "contracts/guard/Guardable.sol",
+          "git_object": "886f85c69d85f85f73dcb897fdc51319696b306f",
+          "git_mode": "100644",
+          "sha256": "78ec1ce21673cfcb36baa04d30e348e817a7cd610a6dc2230d32a439b0a2ab3d"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac",
+      "repository_url": "https://github.com/gnosis/zodiac",
+      "source_path": "contracts/interfaces/IAvatar.sol",
+      "path_kind": "file",
+      "commit": "2ddb81b9dab11821aaef3011d83ed7acce63cff9",
+      "files": [
+        {
+          "path": "contracts/interfaces/IAvatar.sol",
+          "git_object": "c757611d0a9d5a1f10fa6f04b7ff771f6be1c69c",
+          "git_mode": "100644",
+          "sha256": "f6bc3ad061c1106ed9e1211d1009a2a8b769c5b47777e32e6d51308ca5591f5d"
+        }
+      ]
+    },
+    {
+      "repository": "gnosis/zodiac",
+      "repository_url": "https://github.com/gnosis/zodiac",
+      "source_path": "contracts/interfaces/IGuard.sol",
+      "path_kind": "file",
+      "commit": "2ddb81b9dab11821aaef3011d83ed7acce63cff9",
+      "files": [
+        {
+          "path": "contracts/interfaces/IGuard.sol",
+          "git_object": "b3926126bfb4a6308531fd5fd180d620f4b8f969",
+          "git_mode": "100644",
+          "sha256": "4cbc6a20cd34b90ef2db9c36ef047551a37d353364d93798daf0bd32c95c1fe7"
         }
       ]
     },
@@ -4160,6 +4340,36 @@
     {
       "repository": "hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac",
       "repository_url": "https://github.com/hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac",
+      "source_path": "modules/passkey/contracts/vendor/FCL/FCL_ecdsa.sol",
+      "path_kind": "file",
+      "commit": "2c03e35cd1f93de704136ab6e54ae42971a69465",
+      "files": [
+        {
+          "path": "modules/passkey/contracts/vendor/FCL/FCL_ecdsa.sol",
+          "git_object": "e355f5fa21e555931ea61678e20b5b7e9a271fb8",
+          "git_mode": "100644",
+          "sha256": "e428059aba4a1b7ce4a6ff1f94bb310446b538424fb1641d1758c096d57dc184"
+        }
+      ]
+    },
+    {
+      "repository": "hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac",
+      "repository_url": "https://github.com/hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac",
+      "source_path": "modules/passkey/contracts/vendor/FCL/FCL_elliptic.sol",
+      "path_kind": "file",
+      "commit": "2c03e35cd1f93de704136ab6e54ae42971a69465",
+      "files": [
+        {
+          "path": "modules/passkey/contracts/vendor/FCL/FCL_elliptic.sol",
+          "git_object": "e3256ef5ef1fd002104a9657538074806f9f548c",
+          "git_mode": "100644",
+          "sha256": "97fc082ef9cece228977f38e33abdfa32613efb80fdfbd479e9af564a35d1c1f"
+        }
+      ]
+    },
+    {
+      "repository": "hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac",
+      "repository_url": "https://github.com/hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac",
       "source_path": "modules/passkey/contracts/verifiers/FCLP256Verifier.sol",
       "path_kind": "file",
       "commit": "2c03e35cd1f93de704136ab6e54ae42971a69465",
@@ -4385,6 +4595,21 @@
     {
       "repository": "safe-fndn/safe-modules",
       "repository_url": "https://github.com/safe-fndn/safe-modules",
+      "source_path": "modules/4337/contracts/interfaces/Safe.sol",
+      "path_kind": "file",
+      "commit": "3853f34f31837e0a0aee47a4452564278f8c62ba",
+      "files": [
+        {
+          "path": "modules/4337/contracts/interfaces/Safe.sol",
+          "git_object": "53c0536ae6567935d2e218fe992a76a45b83f9ae",
+          "git_mode": "100644",
+          "sha256": "0a60dc1483f0ca5cc26f5de1e0881fa11ef6e58aefd680731b99d26bd32307f3"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-modules",
+      "repository_url": "https://github.com/safe-fndn/safe-modules",
       "source_path": "4337/contracts/AddModulesLib.sol",
       "path_kind": "file",
       "commit": "53211cc3dc12a0f5ffadb2bdce9089403fdc8bdd",
@@ -4409,6 +4634,21 @@
           "git_object": "bb5e4307e74d9398c4e3b73fc82cea31392eae87",
           "git_mode": "100644",
           "sha256": "2fc2f3f48ffdbbb6c3f44ebfe96c80bf3f7773fe0ab3fe5f30f149aa1d9f2021"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-modules",
+      "repository_url": "https://github.com/safe-fndn/safe-modules",
+      "source_path": "4337/contracts/interfaces/Safe.sol",
+      "path_kind": "file",
+      "commit": "53211cc3dc12a0f5ffadb2bdce9089403fdc8bdd",
+      "files": [
+        {
+          "path": "4337/contracts/interfaces/Safe.sol",
+          "git_object": "b473ab81f62abdd85b8fe0e34635f05387dfab90",
+          "git_mode": "100644",
+          "sha256": "cd79286521b3bfb3b15f78038978c45a26e8198c8cbd40770ef0a15d957c99a3"
         }
       ]
     },
@@ -4454,6 +4694,21 @@
           "git_object": "749376d6e7e577e815116312414484dbd9911a9d",
           "git_mode": "100644",
           "sha256": "4f1bbef4c38ddd86142840c9104c91524df3f74182d00df3608f6f657c923816"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-modules",
+      "repository_url": "https://github.com/safe-fndn/safe-modules",
+      "source_path": "modules/4337/contracts/interfaces/Safe.sol",
+      "path_kind": "file",
+      "commit": "5931a275c9f8638cb8c62b366744f4c9fd72533d",
+      "files": [
+        {
+          "path": "modules/4337/contracts/interfaces/Safe.sol",
+          "git_object": "53c0536ae6567935d2e218fe992a76a45b83f9ae",
+          "git_mode": "100644",
+          "sha256": "0a60dc1483f0ca5cc26f5de1e0881fa11ef6e58aefd680731b99d26bd32307f3"
         }
       ]
     },
@@ -4634,6 +4889,21 @@
           "git_object": "a4b2d0044d140dbc682cbe91722ffb44a1c2be45",
           "git_mode": "100644",
           "sha256": "1e54a5954ce47811c87ecb7daecb4bab70645983aec41d02f778bc0a1e93b07e"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-modules",
+      "repository_url": "https://github.com/safe-fndn/safe-modules",
+      "source_path": "modules/4337/contracts/Safe4337Module.sol",
+      "path_kind": "file",
+      "commit": "b2ff7241b2806d827e73f9922ffa56247ad5d5e2",
+      "files": [
+        {
+          "path": "modules/4337/contracts/Safe4337Module.sol",
+          "git_object": "15d9e679a1461a8a4f8f20298d1cbf1a4302daeb",
+          "git_mode": "100644",
+          "sha256": "c9f351b47c0d64e20b3128391efd7435a5ae0223c9208231de11f2b10a65c5ec"
         }
       ]
     },
@@ -5495,6 +5765,36 @@
     {
       "repository": "safe-fndn/safe-modules",
       "repository_url": "https://github.com/safe-fndn/safe-modules",
+      "source_path": "modules/4337/contracts/AddModulesLib.sol",
+      "path_kind": "file",
+      "commit": "df64c63de3cb9417cb02b4ec290f01f1a40a246e",
+      "files": [
+        {
+          "path": "modules/4337/contracts/AddModulesLib.sol",
+          "git_object": "86e8d3729da5fe708fc24bc21a1611eb0f61b1c2",
+          "git_mode": "100644",
+          "sha256": "a73a474d58fc98bc3b1186661cec112320bdf56c4324d1ea07880d035abd56c3"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-modules",
+      "repository_url": "https://github.com/safe-fndn/safe-modules",
+      "source_path": "modules/4337/contracts/Safe4337Module.sol",
+      "path_kind": "file",
+      "commit": "df64c63de3cb9417cb02b4ec290f01f1a40a246e",
+      "files": [
+        {
+          "path": "modules/4337/contracts/Safe4337Module.sol",
+          "git_object": "7c06dd32b7732542d65e85406c3903d1a963c259",
+          "git_mode": "100644",
+          "sha256": "3f4f55d4d056c92f9ac7f4b5a27358a58f24f97daaabf98cefb9bc642c84206d"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-modules",
+      "repository_url": "https://github.com/safe-fndn/safe-modules",
       "source_path": "modules/passkey/contracts/4337/SafeWebAuthnSharedSigner.sol",
       "path_kind": "file",
       "commit": "dfd3b05966e727dbb7a2fdeef52e4b230f63304e",
@@ -5570,6 +5870,51 @@
     {
       "repository": "safe-fndn/safe-modules",
       "repository_url": "https://github.com/safe-fndn/safe-modules",
+      "source_path": "modules/passkey/contracts/interfaces/IP256Verifier.sol",
+      "path_kind": "file",
+      "commit": "dfd3b05966e727dbb7a2fdeef52e4b230f63304e",
+      "files": [
+        {
+          "path": "modules/passkey/contracts/interfaces/IP256Verifier.sol",
+          "git_object": "9accdd320fe5bfa6588bac9fe7e0ad364b309286",
+          "git_mode": "100644",
+          "sha256": "d07c126c0695c64a4e864e4b270753b21ce61a4e7efe5736a6f4d4648f0e33ba"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-modules",
+      "repository_url": "https://github.com/safe-fndn/safe-modules",
+      "source_path": "modules/passkey/contracts/interfaces/ISafe.sol",
+      "path_kind": "file",
+      "commit": "dfd3b05966e727dbb7a2fdeef52e4b230f63304e",
+      "files": [
+        {
+          "path": "modules/passkey/contracts/interfaces/ISafe.sol",
+          "git_object": "30396667df363f4a00c3a0ad03e773ba037e7908",
+          "git_mode": "100644",
+          "sha256": "86a038891d96f5ab4857a5bd161fa893beceb4f9e68f86df0f90e6a7ebf1bc38"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-modules",
+      "repository_url": "https://github.com/safe-fndn/safe-modules",
+      "source_path": "modules/passkey/contracts/interfaces/ISafeSignerFactory.sol",
+      "path_kind": "file",
+      "commit": "dfd3b05966e727dbb7a2fdeef52e4b230f63304e",
+      "files": [
+        {
+          "path": "modules/passkey/contracts/interfaces/ISafeSignerFactory.sol",
+          "git_object": "5f00a7ea8f1bf6aa83fcb72bd37d9f1914aa4658",
+          "git_mode": "100644",
+          "sha256": "bda82182cad1645dacecee5bca619a7775959b4871740843f9be517fe468a04e"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-modules",
+      "repository_url": "https://github.com/safe-fndn/safe-modules",
       "source_path": "modules/passkey/contracts/libraries/ERC1271.sol",
       "path_kind": "file",
       "commit": "dfd3b05966e727dbb7a2fdeef52e4b230f63304e",
@@ -5609,6 +5954,36 @@
           "git_object": "c0efe5f99a149c663f8267f21a92c56263ac599c",
           "git_mode": "100644",
           "sha256": "8baea91d736dd38a1ee268573516efa9a892d476922533a70fceb6e5055d981a"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-modules",
+      "repository_url": "https://github.com/safe-fndn/safe-modules",
+      "source_path": "modules/passkey/contracts/vendor/FCL/FCL_ecdsa.sol",
+      "path_kind": "file",
+      "commit": "dfd3b05966e727dbb7a2fdeef52e4b230f63304e",
+      "files": [
+        {
+          "path": "modules/passkey/contracts/vendor/FCL/FCL_ecdsa.sol",
+          "git_object": "e355f5fa21e555931ea61678e20b5b7e9a271fb8",
+          "git_mode": "100644",
+          "sha256": "e428059aba4a1b7ce4a6ff1f94bb310446b538424fb1641d1758c096d57dc184"
+        }
+      ]
+    },
+    {
+      "repository": "safe-fndn/safe-modules",
+      "repository_url": "https://github.com/safe-fndn/safe-modules",
+      "source_path": "modules/passkey/contracts/vendor/FCL/FCL_elliptic.sol",
+      "path_kind": "file",
+      "commit": "dfd3b05966e727dbb7a2fdeef52e4b230f63304e",
+      "files": [
+        {
+          "path": "modules/passkey/contracts/vendor/FCL/FCL_elliptic.sol",
+          "git_object": "e3256ef5ef1fd002104a9657538074806f9f548c",
+          "git_mode": "100644",
+          "sha256": "97fc082ef9cece228977f38e33abdfa32613efb80fdfbd479e9af564a35d1c1f"
         }
       ]
     },
@@ -11957,6 +12332,714 @@
   ],
   "unavailable": [],
   "imports": {
+    "5afe/CandideWalletContracts": {
+      "e6d45c8ca0c07f90204408f79684c7fed737944e": {
+        "contracts/interfaces/IFallbackManager.sol": [],
+        "contracts/interfaces/IGuardManager.sol": [],
+        "contracts/interfaces/IModuleManager.sol": [
+          {
+            "import": "@safe-global/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: @safe-global/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "./IGuardManager.sol",
+            "path": "contracts/interfaces/IGuardManager.sol"
+          }
+        ],
+        "contracts/interfaces/IOwnerManager.sol": [],
+        "contracts/interfaces/ISafe.sol": [
+          {
+            "import": "@safe-global/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: @safe-global/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "./IModuleManager.sol",
+            "path": "contracts/interfaces/IModuleManager.sol"
+          },
+          {
+            "import": "./IOwnerManager.sol",
+            "path": "contracts/interfaces/IOwnerManager.sol"
+          },
+          {
+            "import": "./IFallbackManager.sol",
+            "path": "contracts/interfaces/IFallbackManager.sol"
+          }
+        ],
+        "contracts/modules/social_recovery/SocialRecoveryModule.sol": [
+          {
+            "import": "./storage/IGuardianStorage.sol",
+            "path": "contracts/modules/social_recovery/storage/IGuardianStorage.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/SignatureChecker.sol"
+          },
+          {
+            "import": "./../../interfaces/ISafe.sol",
+            "path": "contracts/interfaces/ISafe.sol"
+          }
+        ],
+        "contracts/modules/social_recovery/storage/GuardianStorage.sol": [
+          {
+            "import": "./IGuardianStorage.sol",
+            "path": "contracts/modules/social_recovery/storage/IGuardianStorage.sol"
+          },
+          {
+            "import": "./../../../interfaces/ISafe.sol",
+            "path": "contracts/interfaces/ISafe.sol"
+          }
+        ],
+        "contracts/modules/social_recovery/storage/IGuardianStorage.sol": []
+      }
+    },
+    "gnosis/zodiac": {
+      "2ddb81b9dab11821aaef3011d83ed7acce63cff9": {
+        "contracts/core/Modifier.sol": [
+          {
+            "import": "../interfaces/IAvatar.sol",
+            "path": "contracts/interfaces/IAvatar.sol"
+          },
+          {
+            "import": "./Module.sol",
+            "path": "contracts/core/Module.sol"
+          }
+        ],
+        "contracts/core/Module.sol": [
+          {
+            "import": "../interfaces/IAvatar.sol",
+            "path": "contracts/interfaces/IAvatar.sol"
+          },
+          {
+            "import": "../factory/FactoryFriendly.sol",
+            "path": "contracts/factory/FactoryFriendly.sol"
+          },
+          {
+            "import": "../guard/Guardable.sol",
+            "path": "contracts/guard/Guardable.sol"
+          }
+        ],
+        "contracts/factory/FactoryFriendly.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          }
+        ],
+        "contracts/guard/BaseGuard.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/utils/introspection/IERC165.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/introspection/IERC165.sol"
+          },
+          {
+            "import": "../interfaces/IGuard.sol",
+            "path": "contracts/interfaces/IGuard.sol"
+          }
+        ],
+        "contracts/guard/Guardable.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./BaseGuard.sol",
+            "path": "contracts/guard/BaseGuard.sol"
+          }
+        ],
+        "contracts/interfaces/IAvatar.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          }
+        ],
+        "contracts/interfaces/IGuard.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          }
+        ]
+      },
+      "67a0956e2bce11b5945cc79f1aff4ee3a0a4ea2a": {
+        "contracts/core/Modifier.sol": [
+          {
+            "import": "../interfaces/IAvatar.sol",
+            "path": "contracts/interfaces/IAvatar.sol"
+          },
+          {
+            "import": "./Module.sol",
+            "path": "contracts/core/Module.sol"
+          }
+        ],
+        "contracts/core/Module.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "../interfaces/IAvatar.sol",
+            "path": "contracts/interfaces/IAvatar.sol"
+          },
+          {
+            "import": "../factory/FactoryFriendly.sol",
+            "path": "contracts/factory/FactoryFriendly.sol"
+          },
+          {
+            "import": "../guard/Guardable.sol",
+            "path": "contracts/guard/Guardable.sol"
+          }
+        ],
+        "contracts/factory/FactoryFriendly.sol": [],
+        "contracts/factory/ModuleProxyFactory.sol": [],
+        "contracts/guard/BaseGuard.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/interfaces/IERC165.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/interfaces/IERC165.sol"
+          },
+          {
+            "import": "../interfaces/IGuard.sol",
+            "path": "contracts/interfaces/IGuard.sol"
+          }
+        ],
+        "contracts/guard/Guardable.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/interfaces/IERC165.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/interfaces/IERC165.sol"
+          },
+          {
+            "import": "./BaseGuard.sol",
+            "path": "contracts/guard/BaseGuard.sol"
+          }
+        ],
+        "contracts/interfaces/IAvatar.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          }
+        ],
+        "contracts/interfaces/IGuard.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: @gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          }
+        ]
+      }
+    },
+    "gnosis/zodiac-modifier-delay": {
+      "bde282125ebbe119df4bfd6374e097007a13fb8a": {
+        "contracts/Delay.sol": [
+          {
+            "import": "@gnosis/zodiac/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: @gnosis/zodiac/contracts/core/Modifier.sol"
+          }
+        ]
+      }
+    },
+    "gnosis/zodiac-modifier-roles": {
+      "5d218a4b6b6d01412abac07a2a7582d07dd35a65": {
+        "packages/evm/contracts/Core.sol": [
+          {
+            "import": "@gnosis.pm/zodiac/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/zodiac/contracts/core/Modifier.sol"
+          },
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/Decoder.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          },
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/Topology.sol"
+          }
+        ],
+        "packages/evm/contracts/Integrity.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          },
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/Topology.sol"
+          }
+        ],
+        "packages/evm/contracts/Periphery.sol": [
+          {
+            "import": "@gnosis.pm/zodiac/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/zodiac/contracts/core/Modifier.sol"
+          },
+          {
+            "import": "./adapters/Types.sol",
+            "path": "packages/evm/contracts/adapters/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/PermissionBuilder.sol": [
+          {
+            "import": "./Core.sol",
+            "path": "packages/evm/contracts/Core.sol"
+          },
+          {
+            "import": "./Integrity.sol",
+            "path": "packages/evm/contracts/Integrity.sol"
+          },
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/Topology.sol"
+          },
+          {
+            "import": "./ScopeConfig.sol",
+            "path": "packages/evm/contracts/ScopeConfig.sol"
+          }
+        ],
+        "packages/evm/contracts/PermissionChecker.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "./Core.sol",
+            "path": "packages/evm/contracts/Core.sol"
+          },
+          {
+            "import": "./Periphery.sol",
+            "path": "packages/evm/contracts/Periphery.sol"
+          },
+          {
+            "import": "./Decoder.sol",
+            "path": "packages/evm/contracts/Decoder.sol"
+          },
+          {
+            "import": "./ScopeConfig.sol",
+            "path": "packages/evm/contracts/ScopeConfig.sol"
+          }
+        ],
+        "packages/evm/contracts/PermissionLoader.sol": [
+          {
+            "import": "@gnosis.pm/zodiac/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/zodiac/contracts/core/Modifier.sol"
+          },
+          {
+            "import": "./WriteOnce.sol",
+            "path": "packages/evm/contracts/WriteOnce.sol"
+          },
+          {
+            "import": "./Core.sol",
+            "path": "packages/evm/contracts/Core.sol"
+          },
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/Topology.sol"
+          },
+          {
+            "import": "./ScopeConfig.sol",
+            "path": "packages/evm/contracts/ScopeConfig.sol"
+          }
+        ],
+        "packages/evm/contracts/Roles.sol": [
+          {
+            "import": "./PermissionLoader.sol",
+            "path": "packages/evm/contracts/PermissionLoader.sol"
+          },
+          {
+            "import": "./PermissionBuilder.sol",
+            "path": "packages/evm/contracts/PermissionBuilder.sol"
+          },
+          {
+            "import": "./PermissionChecker.sol",
+            "path": "packages/evm/contracts/PermissionChecker.sol"
+          }
+        ],
+        "packages/evm/contracts/ScopeConfig.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/Topology.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/Types.sol": [],
+        "packages/evm/contracts/WriteOnce.sol": [],
+        "packages/evm/contracts/adapters/MultiSendUnwrapper.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/adapters/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/adapters/Types.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          }
+        ]
+      },
+      "a9f65e8f058dae654eb873bf333c223a0f3db70c": {
+        "packages/evm/contracts/Consumptions.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/Core.sol": [
+          {
+            "import": "@gnosis.pm/zodiac/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/zodiac/contracts/core/Modifier.sol"
+          },
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/Decoder.sol": [
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/Topology.sol"
+          }
+        ],
+        "packages/evm/contracts/Integrity.sol": [
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/Topology.sol"
+          }
+        ],
+        "packages/evm/contracts/Periphery.sol": [
+          {
+            "import": "@gnosis.pm/zodiac/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/zodiac/contracts/core/Modifier.sol"
+          },
+          {
+            "import": "./adapters/Types.sol",
+            "path": "packages/evm/contracts/adapters/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/PermissionBuilder.sol": [
+          {
+            "import": "./Core.sol",
+            "path": "packages/evm/contracts/Core.sol"
+          },
+          {
+            "import": "./Integrity.sol",
+            "path": "packages/evm/contracts/Integrity.sol"
+          },
+          {
+            "import": "./packers/BufferPacker.sol",
+            "path": "packages/evm/contracts/packers/BufferPacker.sol"
+          }
+        ],
+        "packages/evm/contracts/PermissionChecker.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "./Consumptions.sol",
+            "path": "packages/evm/contracts/Consumptions.sol"
+          },
+          {
+            "import": "./Core.sol",
+            "path": "packages/evm/contracts/Core.sol"
+          },
+          {
+            "import": "./Decoder.sol",
+            "path": "packages/evm/contracts/Decoder.sol"
+          },
+          {
+            "import": "./Periphery.sol",
+            "path": "packages/evm/contracts/Periphery.sol"
+          },
+          {
+            "import": "./packers/BufferPacker.sol",
+            "path": "packages/evm/contracts/packers/BufferPacker.sol"
+          }
+        ],
+        "packages/evm/contracts/PermissionLoader.sol": [
+          {
+            "import": "@gnosis.pm/zodiac/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/zodiac/contracts/core/Modifier.sol"
+          },
+          {
+            "import": "./Consumptions.sol",
+            "path": "packages/evm/contracts/Consumptions.sol"
+          },
+          {
+            "import": "./Core.sol",
+            "path": "packages/evm/contracts/Core.sol"
+          },
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/Topology.sol"
+          },
+          {
+            "import": "./WriteOnce.sol",
+            "path": "packages/evm/contracts/WriteOnce.sol"
+          },
+          {
+            "import": "./packers/Packer.sol",
+            "path": "packages/evm/contracts/packers/Packer.sol"
+          }
+        ],
+        "packages/evm/contracts/PermissionTracker.sol": [
+          {
+            "import": "./Core.sol",
+            "path": "packages/evm/contracts/Core.sol"
+          }
+        ],
+        "packages/evm/contracts/Roles.sol": [
+          {
+            "import": "./PermissionBuilder.sol",
+            "path": "packages/evm/contracts/PermissionBuilder.sol"
+          },
+          {
+            "import": "./PermissionChecker.sol",
+            "path": "packages/evm/contracts/PermissionChecker.sol"
+          },
+          {
+            "import": "./PermissionLoader.sol",
+            "path": "packages/evm/contracts/PermissionLoader.sol"
+          },
+          {
+            "import": "./PermissionTracker.sol",
+            "path": "packages/evm/contracts/PermissionTracker.sol"
+          }
+        ],
+        "packages/evm/contracts/Topology.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/Types.sol": [],
+        "packages/evm/contracts/WriteOnce.sol": [],
+        "packages/evm/contracts/adapters/MultiSendUnwrapper.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/adapters/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/adapters/Types.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          }
+        ],
+        "packages/evm/contracts/packers/BufferPacker.sol": [
+          {
+            "import": "../Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/packers/Packer.sol": [
+          {
+            "import": "@gnosis.pm/zodiac/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/zodiac/contracts/core/Modifier.sol"
+          },
+          {
+            "import": "./BufferPacker.sol",
+            "path": "packages/evm/contracts/packers/BufferPacker.sol"
+          }
+        ]
+      },
+      "d4b6539bdb742cf20d29425bbfdfd06acebda7d1": {
+        "packages/evm/contracts/AllowanceTracker.sol": [
+          {
+            "import": "./Core.sol",
+            "path": "packages/evm/contracts/Core.sol"
+          }
+        ],
+        "packages/evm/contracts/Consumptions.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/Core.sol": [
+          {
+            "import": "@gnosis.pm/zodiac/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/zodiac/contracts/core/Modifier.sol"
+          },
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/Decoder.sol": [
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/Topology.sol"
+          }
+        ],
+        "packages/evm/contracts/Integrity.sol": [
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/Topology.sol"
+          }
+        ],
+        "packages/evm/contracts/Periphery.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+            "skipped": "not in the repository: packages/evm/@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol"
+          },
+          {
+            "import": "./adapters/Types.sol",
+            "path": "packages/evm/contracts/adapters/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/PermissionBuilder.sol": [
+          {
+            "import": "./Core.sol",
+            "path": "packages/evm/contracts/Core.sol"
+          },
+          {
+            "import": "./Integrity.sol",
+            "path": "packages/evm/contracts/Integrity.sol"
+          },
+          {
+            "import": "./packers/BufferPacker.sol",
+            "path": "packages/evm/contracts/packers/BufferPacker.sol"
+          }
+        ],
+        "packages/evm/contracts/PermissionChecker.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "./Consumptions.sol",
+            "path": "packages/evm/contracts/Consumptions.sol"
+          },
+          {
+            "import": "./Core.sol",
+            "path": "packages/evm/contracts/Core.sol"
+          },
+          {
+            "import": "./Decoder.sol",
+            "path": "packages/evm/contracts/Decoder.sol"
+          },
+          {
+            "import": "./Periphery.sol",
+            "path": "packages/evm/contracts/Periphery.sol"
+          },
+          {
+            "import": "./packers/BufferPacker.sol",
+            "path": "packages/evm/contracts/packers/BufferPacker.sol"
+          }
+        ],
+        "packages/evm/contracts/PermissionLoader.sol": [
+          {
+            "import": "@gnosis.pm/zodiac/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/zodiac/contracts/core/Modifier.sol"
+          },
+          {
+            "import": "./Consumptions.sol",
+            "path": "packages/evm/contracts/Consumptions.sol"
+          },
+          {
+            "import": "./Core.sol",
+            "path": "packages/evm/contracts/Core.sol"
+          },
+          {
+            "import": "./Topology.sol",
+            "path": "packages/evm/contracts/Topology.sol"
+          },
+          {
+            "import": "./WriteOnce.sol",
+            "path": "packages/evm/contracts/WriteOnce.sol"
+          },
+          {
+            "import": "./packers/Packer.sol",
+            "path": "packages/evm/contracts/packers/Packer.sol"
+          }
+        ],
+        "packages/evm/contracts/Roles.sol": [
+          {
+            "import": "./AllowanceTracker.sol",
+            "path": "packages/evm/contracts/AllowanceTracker.sol"
+          },
+          {
+            "import": "./PermissionBuilder.sol",
+            "path": "packages/evm/contracts/PermissionBuilder.sol"
+          },
+          {
+            "import": "./PermissionChecker.sol",
+            "path": "packages/evm/contracts/PermissionChecker.sol"
+          },
+          {
+            "import": "./PermissionLoader.sol",
+            "path": "packages/evm/contracts/PermissionLoader.sol"
+          }
+        ],
+        "packages/evm/contracts/Topology.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/Types.sol": [],
+        "packages/evm/contracts/WriteOnce.sol": [],
+        "packages/evm/contracts/adapters/AvatarIsOwnerOfERC721.sol": [
+          {
+            "import": "@openzeppelin/contracts/interfaces/IERC721.sol",
+            "skipped": "not in the repository: packages/evm/@openzeppelin/contracts/interfaces/IERC721.sol"
+          },
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/adapters/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/adapters/MultiSendUnwrapper.sol": [
+          {
+            "import": "./Types.sol",
+            "path": "packages/evm/contracts/adapters/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/adapters/Types.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          }
+        ],
+        "packages/evm/contracts/packers/BufferPacker.sol": [
+          {
+            "import": "../Types.sol",
+            "path": "packages/evm/contracts/Types.sol"
+          }
+        ],
+        "packages/evm/contracts/packers/Packer.sol": [
+          {
+            "import": "@gnosis.pm/zodiac/contracts/core/Modifier.sol",
+            "skipped": "not in the repository: packages/evm/@gnosis.pm/zodiac/contracts/core/Modifier.sol"
+          },
+          {
+            "import": "./BufferPacker.sol",
+            "path": "packages/evm/contracts/packers/BufferPacker.sol"
+          }
+        ]
+      }
+    },
     "gnosis/zodiac-module-bridge": {
       "397f05763ac10aacce726ac28b315cea89633ac6": {
         "contracts/AMBModule.sol": [
@@ -12671,6 +13754,573 @@
           {
             "import": "./RolesEvent.sol",
             "path": "packages/evm/contracts/types/RolesEvent.sol"
+          }
+        ]
+      }
+    },
+    "hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac": {
+      "2c03e35cd1f93de704136ab6e54ae42971a69465": {
+        "modules/passkey/contracts/4337/SafeWebAuthnSharedSigner.sol": [
+          {
+            "import": "../base/SignatureValidator.sol",
+            "path": "modules/passkey/contracts/base/SignatureValidator.sol"
+          },
+          {
+            "import": "../interfaces/ISafe.sol",
+            "path": "modules/passkey/contracts/interfaces/ISafe.sol"
+          },
+          {
+            "import": "../libraries/WebAuthn.sol",
+            "path": "modules/passkey/contracts/libraries/WebAuthn.sol"
+          }
+        ],
+        "modules/passkey/contracts/SafeWebAuthnSignerFactory.sol": [
+          {
+            "import": "./interfaces/ISafeSignerFactory.sol",
+            "path": "modules/passkey/contracts/interfaces/ISafeSignerFactory.sol"
+          },
+          {
+            "import": "./SafeWebAuthnSignerProxy.sol",
+            "path": "modules/passkey/contracts/SafeWebAuthnSignerProxy.sol"
+          },
+          {
+            "import": "./SafeWebAuthnSignerSingleton.sol",
+            "path": "modules/passkey/contracts/SafeWebAuthnSignerSingleton.sol"
+          },
+          {
+            "import": "./libraries/P256.sol",
+            "path": "modules/passkey/contracts/libraries/P256.sol"
+          }
+        ],
+        "modules/passkey/contracts/SafeWebAuthnSignerProxy.sol": [
+          {
+            "import": "./libraries/WebAuthn.sol",
+            "path": "modules/passkey/contracts/libraries/WebAuthn.sol"
+          }
+        ],
+        "modules/passkey/contracts/SafeWebAuthnSignerSingleton.sol": [
+          {
+            "import": "./base/SignatureValidator.sol",
+            "path": "modules/passkey/contracts/base/SignatureValidator.sol"
+          },
+          {
+            "import": "./libraries/WebAuthn.sol",
+            "path": "modules/passkey/contracts/libraries/WebAuthn.sol"
+          }
+        ],
+        "modules/passkey/contracts/base/SignatureValidator.sol": [
+          {
+            "import": "../libraries/ERC1271.sol",
+            "path": "modules/passkey/contracts/libraries/ERC1271.sol"
+          }
+        ],
+        "modules/passkey/contracts/interfaces/IP256Verifier.sol": [],
+        "modules/passkey/contracts/interfaces/ISafe.sol": [],
+        "modules/passkey/contracts/interfaces/ISafeSignerFactory.sol": [
+          {
+            "import": "../libraries/P256.sol",
+            "path": "modules/passkey/contracts/libraries/P256.sol"
+          }
+        ],
+        "modules/passkey/contracts/libraries/ERC1271.sol": [],
+        "modules/passkey/contracts/libraries/P256.sol": [
+          {
+            "import": "../interfaces/IP256Verifier.sol",
+            "path": "modules/passkey/contracts/interfaces/IP256Verifier.sol"
+          }
+        ],
+        "modules/passkey/contracts/libraries/WebAuthn.sol": [
+          {
+            "import": "./P256.sol",
+            "path": "modules/passkey/contracts/libraries/P256.sol"
+          }
+        ],
+        "modules/passkey/contracts/vendor/FCL/FCL_ecdsa.sol": [
+          {
+            "import": "./FCL_elliptic.sol",
+            "path": "modules/passkey/contracts/vendor/FCL/FCL_elliptic.sol"
+          }
+        ],
+        "modules/passkey/contracts/vendor/FCL/FCL_elliptic.sol": [],
+        "modules/passkey/contracts/verifiers/FCLP256Verifier.sol": [
+          {
+            "import": "../interfaces/IP256Verifier.sol",
+            "path": "modules/passkey/contracts/interfaces/IP256Verifier.sol"
+          },
+          {
+            "import": "../vendor/FCL/FCL_ecdsa.sol",
+            "path": "modules/passkey/contracts/vendor/FCL/FCL_ecdsa.sol"
+          }
+        ]
+      }
+    },
+    "safe-fndn/safe-modules": {
+      "252e864496d3a7659195ab5b4418985678887ece": {
+        "modules/allowances/contracts/AllowanceModule.sol": [
+          {
+            "import": "./Enum.sol",
+            "path": "modules/allowances/contracts/Enum.sol"
+          },
+          {
+            "import": "./SignatureDecoder.sol",
+            "path": "modules/allowances/contracts/SignatureDecoder.sol"
+          }
+        ],
+        "modules/allowances/contracts/Enum.sol": [],
+        "modules/allowances/contracts/SignatureDecoder.sol": []
+      },
+      "3853f34f31837e0a0aee47a4452564278f8c62ba": {
+        "modules/4337/contracts/AddModulesLib.sol": [
+          {
+            "import": "./interfaces/Safe.sol",
+            "path": "modules/4337/contracts/interfaces/Safe.sol"
+          }
+        ],
+        "modules/4337/contracts/Safe4337Module.sol": [
+          {
+            "import": "@safe-global/safe-contracts/contracts/handler/HandlerContext.sol",
+            "skipped": "not in the repository: modules/4337/@safe-global/safe-contracts/contracts/handler/HandlerContext.sol"
+          },
+          {
+            "import": "@safe-global/safe-contracts/contracts/handler/CompatibilityFallbackHandler.sol",
+            "skipped": "not in the repository: modules/4337/@safe-global/safe-contracts/contracts/handler/CompatibilityFallbackHandler.sol"
+          },
+          {
+            "import": "@account-abstraction/contracts/interfaces/IAccount.sol",
+            "skipped": "not in the repository: modules/4337/@account-abstraction/contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "@account-abstraction/contracts/interfaces/UserOperation.sol",
+            "skipped": "not in the repository: modules/4337/@account-abstraction/contracts/interfaces/UserOperation.sol"
+          },
+          {
+            "import": "@account-abstraction/contracts/core/Helpers.sol",
+            "skipped": "not in the repository: modules/4337/@account-abstraction/contracts/core/Helpers.sol"
+          },
+          {
+            "import": "./interfaces/Safe.sol",
+            "path": "modules/4337/contracts/interfaces/Safe.sol"
+          }
+        ],
+        "modules/4337/contracts/interfaces/Safe.sol": []
+      },
+      "53211cc3dc12a0f5ffadb2bdce9089403fdc8bdd": {
+        "4337/contracts/AddModulesLib.sol": [
+          {
+            "import": "./interfaces/Safe.sol",
+            "path": "4337/contracts/interfaces/Safe.sol"
+          }
+        ],
+        "4337/contracts/EIP4337Module.sol": [
+          {
+            "import": "@safe-global/safe-contracts/contracts/handler/HandlerContext.sol",
+            "skipped": "not in the repository: 4337/@safe-global/safe-contracts/contracts/handler/HandlerContext.sol"
+          },
+          {
+            "import": "@safe-global/safe-contracts/contracts/handler/CompatibilityFallbackHandler.sol",
+            "skipped": "not in the repository: 4337/@safe-global/safe-contracts/contracts/handler/CompatibilityFallbackHandler.sol"
+          },
+          {
+            "import": "@account-abstraction/contracts/interfaces/IAccount.sol",
+            "skipped": "not in the repository: 4337/@account-abstraction/contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "@account-abstraction/contracts/interfaces/UserOperation.sol",
+            "skipped": "not in the repository: 4337/@account-abstraction/contracts/interfaces/UserOperation.sol"
+          },
+          {
+            "import": "./interfaces/Safe.sol",
+            "path": "4337/contracts/interfaces/Safe.sol"
+          }
+        ],
+        "4337/contracts/interfaces/Safe.sol": []
+      },
+      "5931a275c9f8638cb8c62b366744f4c9fd72533d": {
+        "modules/4337/contracts/Safe4337Module.sol": [
+          {
+            "import": "@safe-global/safe-contracts/contracts/handler/HandlerContext.sol",
+            "skipped": "not in the repository: modules/4337/@safe-global/safe-contracts/contracts/handler/HandlerContext.sol"
+          },
+          {
+            "import": "@safe-global/safe-contracts/contracts/handler/CompatibilityFallbackHandler.sol",
+            "skipped": "not in the repository: modules/4337/@safe-global/safe-contracts/contracts/handler/CompatibilityFallbackHandler.sol"
+          },
+          {
+            "import": "@account-abstraction/contracts/interfaces/IAccount.sol",
+            "skipped": "not in the repository: modules/4337/@account-abstraction/contracts/interfaces/IAccount.sol"
+          },
+          {
+            "import": "@account-abstraction/contracts/interfaces/PackedUserOperation.sol",
+            "skipped": "not in the repository: modules/4337/@account-abstraction/contracts/interfaces/PackedUserOperation.sol"
+          },
+          {
+            "import": "@account-abstraction/contracts/core/Helpers.sol",
+            "skipped": "not in the repository: modules/4337/@account-abstraction/contracts/core/Helpers.sol"
+          },
+          {
+            "import": "@account-abstraction/contracts/core/UserOperationLib.sol",
+            "skipped": "not in the repository: modules/4337/@account-abstraction/contracts/core/UserOperationLib.sol"
+          },
+          {
+            "import": "./interfaces/Safe.sol",
+            "path": "modules/4337/contracts/interfaces/Safe.sol"
+          }
+        ],
+        "modules/4337/contracts/SafeModuleSetup.sol": [
+          {
+            "import": "./interfaces/Safe.sol",
+            "path": "modules/4337/contracts/interfaces/Safe.sol"
+          }
+        ],
+        "modules/4337/contracts/interfaces/Safe.sol": []
+      },
+      "8076191f93e88eefaae3508efa8b12a091158c68": {
+        "modules/recovery/contracts/SocialRecoveryModule.sol": [
+          {
+            "import": "candide-contracts/contracts/modules/social_recovery/SocialRecoveryModule.sol",
+            "skipped": "not in the repository: modules/recovery/candide-contracts/contracts/modules/social_recovery/SocialRecoveryModule.sol"
+          }
+        ]
+      },
+      "8a906605010520bed5b532c9d2feb04fdf237832": {
+        "modules/passkey/contracts/SafeWebAuthnSignerFactory.sol": [
+          {
+            "import": "./interfaces/ISafeSignerFactory.sol",
+            "path": "modules/passkey/contracts/interfaces/ISafeSignerFactory.sol"
+          },
+          {
+            "import": "./SafeWebAuthnSignerProxy.sol",
+            "path": "modules/passkey/contracts/SafeWebAuthnSignerProxy.sol"
+          },
+          {
+            "import": "./SafeWebAuthnSignerSingleton.sol",
+            "path": "modules/passkey/contracts/SafeWebAuthnSignerSingleton.sol"
+          },
+          {
+            "import": "./libraries/P256.sol",
+            "path": "modules/passkey/contracts/libraries/P256.sol"
+          }
+        ],
+        "modules/passkey/contracts/SafeWebAuthnSignerProxy.sol": [
+          {
+            "import": "./libraries/WebAuthn.sol",
+            "path": "modules/passkey/contracts/libraries/WebAuthn.sol"
+          }
+        ],
+        "modules/passkey/contracts/SafeWebAuthnSignerSingleton.sol": [
+          {
+            "import": "./base/SignatureValidator.sol",
+            "path": "modules/passkey/contracts/base/SignatureValidator.sol"
+          },
+          {
+            "import": "./libraries/WebAuthn.sol",
+            "path": "modules/passkey/contracts/libraries/WebAuthn.sol"
+          }
+        ],
+        "modules/passkey/contracts/base/SignatureValidator.sol": [
+          {
+            "import": "../libraries/ERC1271.sol",
+            "path": "modules/passkey/contracts/libraries/ERC1271.sol"
+          }
+        ],
+        "modules/passkey/contracts/interfaces/IP256Verifier.sol": [],
+        "modules/passkey/contracts/interfaces/ISafe.sol": [],
+        "modules/passkey/contracts/interfaces/ISafeSignerFactory.sol": [
+          {
+            "import": "../libraries/P256.sol",
+            "path": "modules/passkey/contracts/libraries/P256.sol"
+          }
+        ],
+        "modules/passkey/contracts/libraries/ERC1271.sol": [],
+        "modules/passkey/contracts/libraries/P256.sol": [
+          {
+            "import": "../interfaces/IP256Verifier.sol",
+            "path": "modules/passkey/contracts/interfaces/IP256Verifier.sol"
+          }
+        ],
+        "modules/passkey/contracts/libraries/WebAuthn.sol": [
+          {
+            "import": "./P256.sol",
+            "path": "modules/passkey/contracts/libraries/P256.sol"
+          }
+        ]
+      },
+      "c75f190e5d55e88e98c20f802e3e9eadedfb52f6": {
+        "allowances/contracts/AlowanceModule.sol": [
+          {
+            "import": "./Enum.sol",
+            "path": "allowances/contracts/Enum.sol"
+          },
+          {
+            "import": "./SignatureDecoder.sol",
+            "path": "allowances/contracts/SignatureDecoder.sol"
+          }
+        ],
+        "allowances/contracts/Enum.sol": [],
+        "allowances/contracts/Migrations.sol": [],
+        "allowances/contracts/SignatureDecoder.sol": [],
+        "allowances/contracts/test/TestToken.sol": [
+          {
+            "import": "@openzeppelin/contracts/token/ERC20/ERC20.sol",
+            "skipped": "not in the repository: allowances/@openzeppelin/contracts/token/ERC20/ERC20.sol"
+          }
+        ],
+        "dutchx_seller/contracts/DutchXBaseModule.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/base/Module.sol",
+            "skipped": "not in the repository: dutchx_seller/@gnosis.pm/safe-contracts/contracts/base/Module.sol"
+          }
+        ],
+        "dutchx_seller/contracts/DutchXCompleteModule.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: dutchx_seller/@gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "./DutchXBaseModule.sol",
+            "path": "dutchx_seller/contracts/DutchXBaseModule.sol"
+          },
+          {
+            "import": "./DutchXInterface.sol",
+            "path": "dutchx_seller/contracts/DutchXInterface.sol"
+          },
+          {
+            "import": "./DutchXTokenInterface.sol",
+            "path": "dutchx_seller/contracts/DutchXTokenInterface.sol"
+          }
+        ],
+        "dutchx_seller/contracts/DutchXInterface.sol": [],
+        "dutchx_seller/contracts/DutchXSellerModule.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: dutchx_seller/@gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "./DutchXBaseModule.sol",
+            "path": "dutchx_seller/contracts/DutchXBaseModule.sol"
+          },
+          {
+            "import": "./DutchXInterface.sol",
+            "path": "dutchx_seller/contracts/DutchXInterface.sol"
+          },
+          {
+            "import": "./DutchXTokenInterface.sol",
+            "path": "dutchx_seller/contracts/DutchXTokenInterface.sol"
+          }
+        ],
+        "dutchx_seller/contracts/DutchXTokenInterface.sol": [],
+        "dutchx_seller/contracts/Imports.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/base/ModuleManager.sol",
+            "skipped": "not in the repository: dutchx_seller/@gnosis.pm/safe-contracts/contracts/base/ModuleManager.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/base/OwnerManager.sol",
+            "skipped": "not in the repository: dutchx_seller/@gnosis.pm/safe-contracts/contracts/base/OwnerManager.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/libraries/CreateAndAddModules.sol",
+            "skipped": "not in the repository: dutchx_seller/@gnosis.pm/safe-contracts/contracts/libraries/CreateAndAddModules.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/GnosisSafe.sol",
+            "skipped": "not in the repository: dutchx_seller/@gnosis.pm/safe-contracts/contracts/GnosisSafe.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/proxies/ProxyFactory.sol",
+            "skipped": "not in the repository: dutchx_seller/@gnosis.pm/safe-contracts/contracts/proxies/ProxyFactory.sol"
+          },
+          {
+            "import": "@gnosis.pm/mock-contract/contracts/MockContract.sol",
+            "skipped": "not in the repository: dutchx_seller/@gnosis.pm/mock-contract/contracts/MockContract.sol"
+          }
+        ],
+        "dutchx_seller/contracts/Migrations.sol": [],
+        "recurring_transfers/contracts/Imports.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/base/ModuleManager.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/safe-contracts/contracts/base/ModuleManager.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/base/OwnerManager.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/safe-contracts/contracts/base/OwnerManager.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/libraries/CreateAndAddModules.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/safe-contracts/contracts/libraries/CreateAndAddModules.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/GnosisSafe.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/safe-contracts/contracts/GnosisSafe.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/proxies/ProxyFactory.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/safe-contracts/contracts/proxies/ProxyFactory.sol"
+          },
+          {
+            "import": "@gnosis.pm/mock-contract/contracts/MockContract.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/mock-contract/contracts/MockContract.sol"
+          }
+        ],
+        "recurring_transfers/contracts/Migrations.sol": [],
+        "recurring_transfers/contracts/RecurringTransfersModule.sol": [
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/base/ModuleManager.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/safe-contracts/contracts/base/ModuleManager.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/base/OwnerManager.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/safe-contracts/contracts/base/OwnerManager.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/base/Module.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/safe-contracts/contracts/base/Module.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/SecuredTokenTransfer.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/safe-contracts/contracts/common/SecuredTokenTransfer.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/Enum.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/safe-contracts/contracts/common/Enum.sol"
+          },
+          {
+            "import": "@gnosis.pm/safe-contracts/contracts/common/SignatureDecoder.sol",
+            "skipped": "not in the repository: recurring_transfers/@gnosis.pm/safe-contracts/contracts/common/SignatureDecoder.sol"
+          },
+          {
+            "import": "./external/DateTime.sol",
+            "path": "recurring_transfers/contracts/external/DateTime.sol"
+          },
+          {
+            "import": "./external/DutchExchangeInterface.sol",
+            "path": "recurring_transfers/contracts/external/DutchExchangeInterface.sol"
+          },
+          {
+            "import": "./external/SafeMath.sol",
+            "path": "recurring_transfers/contracts/external/SafeMath.sol"
+          },
+          {
+            "import": "./TokenPriceOracle.sol",
+            "path": "recurring_transfers/contracts/TokenPriceOracle.sol"
+          }
+        ],
+        "recurring_transfers/contracts/TokenPriceOracle.sol": [],
+        "recurring_transfers/contracts/external/DateTime.sol": [],
+        "recurring_transfers/contracts/external/DutchExchangeInterface.sol": [],
+        "recurring_transfers/contracts/external/SafeMath.sol": [],
+        "recurring_transfers/contracts/test/ExposedRecurringTransfersModule.sol": [
+          {
+            "import": "../RecurringTransfersModule.sol",
+            "path": "recurring_transfers/contracts/RecurringTransfersModule.sol"
+          }
+        ]
+      },
+      "c95f03900bff99be090dadb9de1c74b162365485": {
+        "modules/allowances/contracts/AllowanceModule.sol": [
+          {
+            "import": "./Enum.sol",
+            "path": "modules/allowances/contracts/Enum.sol"
+          },
+          {
+            "import": "./SignatureDecoder.sol",
+            "path": "modules/allowances/contracts/SignatureDecoder.sol"
+          }
+        ],
+        "modules/allowances/contracts/Enum.sol": [],
+        "modules/allowances/contracts/SignatureDecoder.sol": []
+      },
+      "dfd3b05966e727dbb7a2fdeef52e4b230f63304e": {
+        "modules/passkey/contracts/4337/SafeWebAuthnSharedSigner.sol": [
+          {
+            "import": "../base/SignatureValidator.sol",
+            "path": "modules/passkey/contracts/base/SignatureValidator.sol"
+          },
+          {
+            "import": "../interfaces/ISafe.sol",
+            "path": "modules/passkey/contracts/interfaces/ISafe.sol"
+          },
+          {
+            "import": "../libraries/WebAuthn.sol",
+            "path": "modules/passkey/contracts/libraries/WebAuthn.sol"
+          }
+        ],
+        "modules/passkey/contracts/SafeWebAuthnSignerFactory.sol": [
+          {
+            "import": "./interfaces/ISafeSignerFactory.sol",
+            "path": "modules/passkey/contracts/interfaces/ISafeSignerFactory.sol"
+          },
+          {
+            "import": "./SafeWebAuthnSignerProxy.sol",
+            "path": "modules/passkey/contracts/SafeWebAuthnSignerProxy.sol"
+          },
+          {
+            "import": "./SafeWebAuthnSignerSingleton.sol",
+            "path": "modules/passkey/contracts/SafeWebAuthnSignerSingleton.sol"
+          },
+          {
+            "import": "./libraries/P256.sol",
+            "path": "modules/passkey/contracts/libraries/P256.sol"
+          }
+        ],
+        "modules/passkey/contracts/SafeWebAuthnSignerProxy.sol": [
+          {
+            "import": "./libraries/WebAuthn.sol",
+            "path": "modules/passkey/contracts/libraries/WebAuthn.sol"
+          }
+        ],
+        "modules/passkey/contracts/SafeWebAuthnSignerSingleton.sol": [
+          {
+            "import": "./base/SignatureValidator.sol",
+            "path": "modules/passkey/contracts/base/SignatureValidator.sol"
+          },
+          {
+            "import": "./libraries/WebAuthn.sol",
+            "path": "modules/passkey/contracts/libraries/WebAuthn.sol"
+          }
+        ],
+        "modules/passkey/contracts/base/SignatureValidator.sol": [
+          {
+            "import": "../libraries/ERC1271.sol",
+            "path": "modules/passkey/contracts/libraries/ERC1271.sol"
+          }
+        ],
+        "modules/passkey/contracts/interfaces/IP256Verifier.sol": [],
+        "modules/passkey/contracts/interfaces/ISafe.sol": [],
+        "modules/passkey/contracts/interfaces/ISafeSignerFactory.sol": [
+          {
+            "import": "../libraries/P256.sol",
+            "path": "modules/passkey/contracts/libraries/P256.sol"
+          }
+        ],
+        "modules/passkey/contracts/libraries/ERC1271.sol": [],
+        "modules/passkey/contracts/libraries/P256.sol": [
+          {
+            "import": "../interfaces/IP256Verifier.sol",
+            "path": "modules/passkey/contracts/interfaces/IP256Verifier.sol"
+          }
+        ],
+        "modules/passkey/contracts/libraries/WebAuthn.sol": [
+          {
+            "import": "./P256.sol",
+            "path": "modules/passkey/contracts/libraries/P256.sol"
+          }
+        ],
+        "modules/passkey/contracts/vendor/FCL/FCL_ecdsa.sol": [
+          {
+            "import": "./FCL_elliptic.sol",
+            "path": "modules/passkey/contracts/vendor/FCL/FCL_elliptic.sol"
+          }
+        ],
+        "modules/passkey/contracts/vendor/FCL/FCL_elliptic.sol": [],
+        "modules/passkey/contracts/verifiers/FCLP256Verifier.sol": [
+          {
+            "import": "../interfaces/IP256Verifier.sol",
+            "path": "modules/passkey/contracts/interfaces/IP256Verifier.sol"
+          },
+          {
+            "import": "../vendor/FCL/FCL_ecdsa.sol",
+            "path": "modules/passkey/contracts/vendor/FCL/FCL_ecdsa.sol"
           }
         ]
       }
@@ -14838,6 +16488,75 @@
     }
   },
   "trees": {
+    "5afe/CandideWalletContracts": {
+      "e6d45c8ca0c07f90204408f79684c7fed737944e": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "candide-contracts"
+        }
+      }
+    },
+    "gnosis/zodiac": {
+      "2ddb81b9dab11821aaef3011d83ed7acce63cff9": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@gnosis.pm/zodiac"
+        }
+      },
+      "67a0956e2bce11b5945cc79f1aff4ee3a0a4ea2a": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@gnosis/zodiac"
+        }
+      }
+    },
+    "gnosis/zodiac-modifier-delay": {
+      "bde282125ebbe119df4bfd6374e097007a13fb8a": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@zodiac/delay"
+        }
+      }
+    },
+    "gnosis/zodiac-modifier-roles": {
+      "5d218a4b6b6d01412abac07a2a7582d07dd35a65": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "zodiac-roles-monorepo",
+          "packages/app": "zodiac-roles-app",
+          "packages/evm": "@gnosis.pm/zodiac-modifier-roles",
+          "packages/sdk": "zodiac-roles-sdk",
+          "packages/subgraph": "zodiac-roles-subgraph"
+        }
+      },
+      "a9f65e8f058dae654eb873bf333c223a0f3db70c": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "zodiac-roles-monorepo",
+          "packages/app": "zodiac-roles-app",
+          "packages/evm": "@gnosis.pm/zodiac-modifier-roles",
+          "packages/sdk": "zodiac-roles-sdk",
+          "packages/subgraph": "zodiac-roles-subgraph"
+        }
+      },
+      "d4b6539bdb742cf20d29425bbfdfd06acebda7d1": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "zodiac-roles-monorepo",
+          "packages/app": "zodiac-roles-app",
+          "packages/evm": "@gnosis.pm/zodiac-modifier-roles",
+          "packages/sdk": "zodiac-roles-sdk",
+          "packages/subgraph": "zodiac-roles-subgraph"
+        }
+      }
+    },
     "gnosis/zodiac-module-bridge": {
       "397f05763ac10aacce726ac28b315cea89633ac6": {
         "mounts": {},
@@ -14886,6 +16605,149 @@
           "packages/evm": "@gnosis-guild/zodiac-core-modifier-roles",
           "packages/integration-tests": "zodiac-roles-integration-tests",
           "packages/sdk": "zodiac-roles-sdk"
+        }
+      }
+    },
+    "hats-finance/Safe-0x2909fdefd24a1ced675cb1444918fa766d76bdac": {
+      "2c03e35cd1f93de704136ab6e54ae42971a69465": {
+        "mounts": {},
+        "vendored": [
+          "modules/passkey/contracts/vendor/FCL/FCL_ecdsa.sol",
+          "modules/passkey/contracts/vendor/FCL/FCL_elliptic.sol"
+        ],
+        "packages": {
+          "": "@safe-global/safe-modules",
+          "examples/4337-gas-metering": "@safe-global/safe-modules-example-4337-gas-metering",
+          "examples/4337-passkeys": "@safe-global/safe-modules-example-4337-passkeys",
+          "modules/4337": "@safe-global/safe-4337",
+          "modules/allowances": "@safe-global/safe-allowance-module",
+          "modules/passkey": "@safe-global/safe-passkey",
+          "modules/recovery": "@safe-global/safe-recovery",
+          "packages/4337-local-bundler": "@safe-global/safe-4337-local-bundler",
+          "packages/4337-provider": "@safe-global/safe-4337-provider"
+        }
+      }
+    },
+    "safe-fndn/safe-modules": {
+      "252e864496d3a7659195ab5b4418985678887ece": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@safe-global/safe-modules",
+          "examples/4337-gas-metering": "@safe-global/safe-modules-example-4337-gas-metering",
+          "examples/4337-passkeys": "@safe-global/safe-modules-example-4337-passkeys",
+          "modules/4337": "@safe-global/safe-4337",
+          "modules/allowances": "@safe-global/safe-allowance-module",
+          "modules/passkey": "@safe-global/safe-passkey",
+          "modules/recovery": "@safe-global/safe-recovery",
+          "packages/4337-local-bundler": "@safe-global/safe-4337-local-bundler",
+          "packages/4337-provider": "@safe-global/safe-4337-provider"
+        }
+      },
+      "3853f34f31837e0a0aee47a4452564278f8c62ba": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@safe-global/safe-modules",
+          "modules/4337": "@safe-global/safe-eip4337",
+          "modules/4337-gas-metering": "@safe-global/4337-gas-metering",
+          "modules/allowances": "@safe-global/safe-allowance-module"
+        }
+      },
+      "53211cc3dc12a0f5ffadb2bdce9089403fdc8bdd": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "4337": "@safe-global/safe-eip4337",
+          "allowances": "@safe-global/safe-allowance-module",
+          "dutchx_seller": "@gnosis.pm/safe-modules",
+          "recurring_transfers": "@gnosis.pm/safe-modules"
+        }
+      },
+      "5931a275c9f8638cb8c62b366744f4c9fd72533d": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@safe-global/safe-modules",
+          "examples/4337-gas-metering": "@safe-global/safe-modules-example-4337-gas-metering",
+          "examples/4337-passkeys": "@safe-global/safe-modules-example-4337-passkeys",
+          "modules/4337": "@safe-global/safe-4337",
+          "modules/allowances": "@safe-global/safe-allowance-module",
+          "modules/passkey": "@safe-global/safe-passkey",
+          "packages/4337-local-bundler": "@safe-global/safe-4337-local-bundler",
+          "packages/4337-provider": "@safe-global/safe-4337-provider"
+        }
+      },
+      "8076191f93e88eefaae3508efa8b12a091158c68": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@safe-global/safe-modules",
+          "examples/4337-gas-metering": "@safe-global/safe-modules-example-4337-gas-metering",
+          "examples/4337-passkeys": "@safe-global/safe-modules-example-4337-passkeys",
+          "modules/4337": "@safe-global/safe-4337",
+          "modules/allowances": "@safe-global/safe-allowance-module",
+          "modules/passkey": "@safe-global/safe-passkey",
+          "modules/recovery": "@safe-global/safe-recovery",
+          "packages/4337-local-bundler": "@safe-global/safe-4337-local-bundler",
+          "packages/4337-provider": "@safe-global/safe-4337-provider"
+        }
+      },
+      "8a906605010520bed5b532c9d2feb04fdf237832": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@safe-global/safe-modules",
+          "examples/4337-gas-metering": "@safe-global/safe-modules-example-4337-gas-metering",
+          "examples/4337-passkeys": "@safe-global/safe-modules-example-4337-passkeys",
+          "examples/4337-passkeys-singleton-signer": "@safe-global/safe-modules-example-4337-passkeys-singleton-signer",
+          "modules/4337": "@safe-global/safe-4337",
+          "modules/allowances": "@safe-global/safe-allowance-module",
+          "modules/passkey": "@safe-global/safe-passkey",
+          "packages/4337-local-bundler": "@safe-global/safe-4337-local-bundler",
+          "packages/4337-provider": "@safe-global/safe-4337-provider"
+        }
+      },
+      "c75f190e5d55e88e98c20f802e3e9eadedfb52f6": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "allowances": "@gnosis.pm/safe-allowance-module",
+          "dutchx_seller": "@gnosis.pm/safe-modules",
+          "recurring_transfers": "@gnosis.pm/safe-modules"
+        }
+      },
+      "c95f03900bff99be090dadb9de1c74b162365485": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "@safe-global/safe-modules",
+          "examples/4337-gas-metering": "@safe-global/safe-modules-example-4337-gas-metering",
+          "examples/4337-passkeys": "@safe-global/safe-modules-example-4337-passkeys",
+          "modules/4337": "@safe-global/safe-4337",
+          "modules/allowances": "@safe-global/safe-allowance-module",
+          "modules/passkey": "@safe-global/safe-passkey",
+          "modules/recovery": "@safe-global/safe-recovery",
+          "packages/4337-local-bundler": "@safe-global/safe-4337-local-bundler",
+          "packages/4337-provider": "@safe-global/safe-4337-provider"
+        }
+      },
+      "dfd3b05966e727dbb7a2fdeef52e4b230f63304e": {
+        "mounts": {},
+        "vendored": [
+          "modules/passkey/contracts/vendor/FCL/FCL_ecdsa.sol",
+          "modules/passkey/contracts/vendor/FCL/FCL_elliptic.sol"
+        ],
+        "packages": {
+          "": "@safe-global/safe-modules",
+          "examples/4337-gas-metering": "@safe-global/safe-modules-example-4337-gas-metering",
+          "examples/4337-passkeys": "@safe-global/safe-modules-example-4337-passkeys",
+          "modules/4337": "@safe-global/safe-4337",
+          "modules/allowances": "@safe-global/safe-allowance-module",
+          "modules/passkey": "@safe-global/safe-passkey",
+          "modules/recovery": "@safe-global/safe-recovery",
+          "packages/4337-local-bundler": "@safe-global/safe-4337-local-bundler",
+          "packages/4337-provider": "@safe-global/safe-4337-provider"
         }
       }
     },

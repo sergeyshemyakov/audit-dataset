@@ -67127,6 +67127,21 @@
     {
       "repository": "mantlenetworkio/lido-l2",
       "repository_url": "https://github.com/mantlenetworkio/lido-l2",
+      "source_path": "contracts/token/ERC20BridgedPermit.sol",
+      "path_kind": "file",
+      "commit": "c02d936ff4f33dfb7292e66a9ff460e5678c5376",
+      "files": [
+        {
+          "path": "contracts/token/ERC20BridgedPermit.sol",
+          "git_object": "e115baa2fe62283f374a4c6ce6c66ee0cca6cfc8",
+          "git_mode": "100644",
+          "sha256": "b51cb55204e40c41a863e101ebdc647ef79fbdaf5606e7f635beda6155c99d34"
+        }
+      ]
+    },
+    {
+      "repository": "mantlenetworkio/lido-l2",
+      "repository_url": "https://github.com/mantlenetworkio/lido-l2",
       "source_path": "contracts",
       "path_kind": "directory_recursive",
       "commit": "cdd513cd3d25699a8757f8e730b443a495d0240e",

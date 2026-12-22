@@ -13625,6 +13625,21 @@
                   "status": "partially_audited_without_major_findings"
                 }
               ]
+            },
+            "contracts/token/ERC20BridgedPermit.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c02d936ff4f33dfb7292e66a9ff460e5678c5376",
+                    "timestamp": "2023-09-27T07:23:06Z",
+                    "url": "https://github.com/mantlenetworkio/lido-l2/commit/c02d936ff4f33dfb7292e66a9ff460e5678c5376"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
             }
           }
         }

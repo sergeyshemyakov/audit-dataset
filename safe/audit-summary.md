@@ -148,6 +148,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 
 | Revision | Commit date | Audited files or directories |
 | --- | --- | --- |
+| <a href="https://github.com/safe-fndn/safe-smart-account/commit/d89d1569fdacdd1d8a2788c2d5db50e873d30560"><code>d89d1569fdacdd1d8a2788c2d5db50e873d30560</code></a> | April 10, 2025 | <code>contracts/handler/CompatibilityFallbackHandler.sol</code> |
 | <a href="https://github.com/safe-fndn/safe-smart-account/commit/b115c4c5fe23dca6aefeeccc73d312ddd23322c2"><code>b115c4c5fe23dca6aefeeccc73d312ddd23322c2</code></a> | April 29, 2025 | <code>contracts</code> (recursive directory)<br><code>contracts/examples</code> (recursive directory) (explicitly not audited)<br><code>contracts/test</code> (recursive directory) (explicitly not audited) |
 | <a href="https://github.com/safe-fndn/safe-smart-account/commit/5d26505388e9ee014ad9ac497aa48e3a13426eb1"><code>5d26505388e9ee014ad9ac497aa48e3a13426eb1</code></a> | May 27, 2025 | <code>contracts</code> (recursive directory)<br><code>contracts/examples</code> (recursive directory) (explicitly not audited)<br><code>contracts/test</code> (recursive directory) (explicitly not audited) |
 
@@ -177,7 +178,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 
 | Revision | Commit date | Audited files or directories |
 | --- | --- | --- |
-| <a href="https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"><code>427d6f7e779431333c54bcb4d4cde31e4d57ce96</code></a> | November 25, 2018 | <code>contracts/GnosisSafe.sol</code><br><code>contracts/base/OwnerManager.sol</code><br><code>contracts/base/ModuleManager.sol</code><br><code>contracts/common/MasterCopy.sol</code><br><code>contracts/common/SignatureDecoder.sol</code> |
+| <a href="https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"><code>427d6f7e779431333c54bcb4d4cde31e4d57ce96</code></a> | November 25, 2018 | <code>contracts/GnosisSafe.sol</code><br><code>contracts/base/OwnerManager.sol</code><br><code>contracts/base/ModuleManager.sol</code><br><code>contracts/common/MasterCopy.sol</code><br><code>contracts/common/SignatureDecoder.sol</code><br><code>contracts/base/Executor.sol</code> |
 
 ## Safe Smart Account v1.5.0 Formal Verification and Audit
 
@@ -221,4 +222,4 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 
 | Revision | Commit date | Audited files or directories |
 | --- | --- | --- |
-| <a href="https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"><code>427d6f7e779431333c54bcb4d4cde31e4d57ce96</code></a> | November 25, 2018 | <code>contracts/GnosisSafe.sol</code><br><code>contracts/common/MasterCopy.sol</code><br><code>contracts/base/OwnerManager.sol</code><br><code>contracts/base/ModuleManager.sol</code><br><code>contracts/common/SignatureDecoder.sol</code> |
+| <a href="https://github.com/safe-fndn/safe-smart-account/commit/427d6f7e779431333c54bcb4d4cde31e4d57ce96"><code>427d6f7e779431333c54bcb4d4cde31e4d57ce96</code></a> | November 25, 2018 | <code>contracts/GnosisSafe.sol</code><br><code>contracts/common/MasterCopy.sol</code><br><code>contracts/base/OwnerManager.sol</code><br><code>contracts/base/ModuleManager.sol</code><br><code>contracts/common/SignatureDecoder.sol</code><br><code>contracts/base/Executor.sol</code> |
