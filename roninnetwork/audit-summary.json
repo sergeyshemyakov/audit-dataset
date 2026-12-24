@@ -765,11 +765,10 @@
                 },
                 {
                   "revision": {
-                    "kind": "pull_request",
-                    "value": "#23",
-                    "commit": null,
-                    "timestamp": null,
-                    "url": "https://github.com/axieinfinity/ronin-smart-contracts-v2/pull/23"
+                    "kind": "commit",
+                    "commit": "431406749aa480fe427b8d163788a77e685db2ac",
+                    "timestamp": "2022-06-21T04:57:36Z",
+                    "url": "https://github.com/axieinfinity/ronin-smart-contracts/blob/431406749aa480fe427b8d163788a77e685db2ac/contracts/v0.8/library/Token.sol"
                   },
                   "status": "audited_with_no_major_findings"
                 },
@@ -935,11 +934,10 @@
                 },
                 {
                   "revision": {
-                    "kind": "pull_request",
-                    "value": "#23",
-                    "commit": null,
-                    "timestamp": null,
-                    "url": "https://github.com/axieinfinity/ronin-smart-contracts-v2/pull/23"
+                    "kind": "commit",
+                    "commit": "431406749aa480fe427b8d163788a77e685db2ac",
+                    "timestamp": "2022-06-21T04:57:36Z",
+                    "url": "https://github.com/axieinfinity/ronin-smart-contracts/blob/431406749aa480fe427b8d163788a77e685db2ac/contracts/v0.8/common/GovernanceAdmin.sol"
                   },
                   "status": "audited_with_major_findings",
                   "major_finding_ids": [

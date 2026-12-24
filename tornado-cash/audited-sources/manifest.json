@@ -675,6 +675,105 @@
           "sha256": "dc108ea28bf4245b868a05e80c81c06c3368ef57ffc2f0900f58b75b7e81b674"
         }
       ]
+    },
+    {
+      "repository": "tornadocash/tornado-pool",
+      "repository_url": "https://github.com/tornadocash/tornado-pool",
+      "source_path": "contracts",
+      "path_kind": "directory_recursive",
+      "commit": "9931fdebefa6de3a0e4f8884406f593b354d3ddf",
+      "files": [
+        {
+          "path": "contracts/CrossChainUpgradeableProxy.sol",
+          "git_object": "07c8cc2f66b7031f6f8c680f5a678667128c66f6",
+          "git_mode": "100644",
+          "sha256": "defd8d2288f8f32dcc7d583f7de443fa0092ff8b5a76c846233134359db4239b"
+        },
+        {
+          "path": "contracts/Mocks/MockOVM_CrossDomainMessenger.sol",
+          "git_object": "f8ec03cf06a4b0a2f7916bc764d22d026f907d2c",
+          "git_mode": "100644",
+          "sha256": "bd09c41db5ba4788f9ef29f945de7e431c965ce7087257dfbc3fc9dbafecc318"
+        },
+        {
+          "path": "contracts/TornadoPool.sol",
+          "git_object": "98946f4d889c6c5ac90a171a0a082c52182ed12e",
+          "git_mode": "100644",
+          "sha256": "ffb42604a3a99bf927f40b79d75f570b25ce3970a8961e94dc660d1c35784192"
+        }
+      ],
+      "omitted_files": [
+        {
+          "path": "contracts/Verifier16.sol",
+          "git_object": "8c5020b0ea715f3dbc1aa329d99450a7a35b5d46",
+          "git_mode": "120000",
+          "reason": "symlink target is missing at 'artifacts/circuits/Verifier16.sol' in commit 9931fdebefa6de3a0e4f8884406f593b354d3ddf"
+        },
+        {
+          "path": "contracts/Verifier2.sol",
+          "git_object": "54f1602d3481b39c4191ba618ff2105b1ca9735d",
+          "git_mode": "120000",
+          "reason": "symlink target is missing at 'artifacts/circuits/Verifier2.sol' in commit 9931fdebefa6de3a0e4f8884406f593b354d3ddf"
+        }
+      ]
+    },
+    {
+      "repository": "tornadocash/tornado-pool",
+      "repository_url": "https://github.com/tornadocash/tornado-pool",
+      "source_path": "contracts",
+      "path_kind": "directory_recursive",
+      "commit": "a976b9b383d5b7110a1d513a21953d3c317377a2",
+      "files": [
+        {
+          "path": "contracts/TornadoPool.sol",
+          "git_object": "09681030ab917cd3d2fb0ffc9444ce55a156ef65",
+          "git_mode": "100644",
+          "sha256": "56317e188cfefc7be94bedf4ca51fafd75fffd9d8ded31b7f4c21e8f8e6cd770"
+        }
+      ],
+      "omitted_files": [
+        {
+          "path": "contracts/Verifier16.sol",
+          "git_object": "8c5020b0ea715f3dbc1aa329d99450a7a35b5d46",
+          "git_mode": "120000",
+          "reason": "symlink target is missing at 'artifacts/circuits/Verifier16.sol' in commit a976b9b383d5b7110a1d513a21953d3c317377a2"
+        },
+        {
+          "path": "contracts/Verifier2.sol",
+          "git_object": "54f1602d3481b39c4191ba618ff2105b1ca9735d",
+          "git_mode": "120000",
+          "reason": "symlink target is missing at 'artifacts/circuits/Verifier2.sol' in commit a976b9b383d5b7110a1d513a21953d3c317377a2"
+        }
+      ]
+    },
+    {
+      "repository": "tornadocash/tornado-pool",
+      "repository_url": "https://github.com/tornadocash/tornado-pool",
+      "source_path": "contracts",
+      "path_kind": "directory_recursive",
+      "commit": "b085ab398eaeefff98771f5dad893cb804d98e70",
+      "files": [
+        {
+          "path": "contracts/TornadoPool.sol",
+          "git_object": "7377ccfac7c13071d11acdbd7728d0f702dcce4c",
+          "git_mode": "100644",
+          "sha256": "3cfd9a38d589c9441431204d726a6c71b4c93a197b6f9a8a472489c497ad3edc"
+        }
+      ],
+      "omitted_files": [
+        {
+          "path": "contracts/Verifier16.sol",
+          "git_object": "8c5020b0ea715f3dbc1aa329d99450a7a35b5d46",
+          "git_mode": "120000",
+          "reason": "symlink target is missing at 'artifacts/circuits/Verifier16.sol' in commit b085ab398eaeefff98771f5dad893cb804d98e70"
+        },
+        {
+          "path": "contracts/Verifier2.sol",
+          "git_object": "54f1602d3481b39c4191ba618ff2105b1ca9735d",
+          "git_mode": "120000",
+          "reason": "symlink target is missing at 'artifacts/circuits/Verifier2.sol' in commit b085ab398eaeefff98771f5dad893cb804d98e70"
+        }
+      ]
     }
   ],
   "skipped": [
@@ -824,6 +923,27 @@
       "revision_kind": "tag",
       "revision": "audit",
       "reason": "revision is not a commit"
+    },
+    {
+      "repository": "tornadocash/tornado-pool",
+      "source_path": "circuits",
+      "revision_kind": "commit",
+      "revision": "9931fdebefa6de3a0e4f8884406f593b354d3ddf",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "tornadocash/tornado-pool",
+      "source_path": "circuits",
+      "revision_kind": "commit",
+      "revision": "a976b9b383d5b7110a1d513a21953d3c317377a2",
+      "reason": "path kind zk is not fetched"
+    },
+    {
+      "repository": "tornadocash/tornado-pool",
+      "source_path": "circuits",
+      "revision_kind": "commit",
+      "revision": "b085ab398eaeefff98771f5dad893cb804d98e70",
+      "reason": "path kind zk is not fetched"
     }
   ],
   "unavailable": [],
@@ -1144,6 +1264,34 @@
           }
         ]
       }
+    },
+    "tornadocash/tornado-pool": {
+      "9931fdebefa6de3a0e4f8884406f593b354d3ddf": {
+        "contracts/CrossChainUpgradeableProxy.sol": [
+          {
+            "import": "@openzeppelin/contracts/contracts/proxy/TransparentUpgradeableProxy.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/contracts/proxy/TransparentUpgradeableProxy.sol"
+          }
+        ],
+        "contracts/TornadoPool.sol": [
+          {
+            "import": "@openzeppelin/contracts-upgradeable/proxy/Initializable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts-upgradeable/proxy/Initializable.sol"
+          }
+        ],
+        "contracts/Verifier16.sol": [],
+        "contracts/Verifier2.sol": []
+      },
+      "a976b9b383d5b7110a1d513a21953d3c317377a2": {
+        "contracts/TornadoPool.sol": [],
+        "contracts/Verifier16.sol": [],
+        "contracts/Verifier2.sol": []
+      },
+      "b085ab398eaeefff98771f5dad893cb804d98e70": {
+        "contracts/TornadoPool.sol": [],
+        "contracts/Verifier16.sol": [],
+        "contracts/Verifier2.sol": []
+      }
     }
   },
   "trees": {
@@ -1218,6 +1366,29 @@
         "vendored": [],
         "packages": {
           "": "tornado-cash-anonymity-mining"
+        }
+      }
+    },
+    "tornadocash/tornado-pool": {
+      "9931fdebefa6de3a0e4f8884406f593b354d3ddf": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "tornado-pool"
+        }
+      },
+      "a976b9b383d5b7110a1d513a21953d3c317377a2": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "tornado-pool"
+        }
+      },
+      "b085ab398eaeefff98771f5dad893cb804d98e70": {
+        "mounts": {},
+        "vendored": [],
+        "packages": {
+          "": "tornado-pool"
         }
       }
     }

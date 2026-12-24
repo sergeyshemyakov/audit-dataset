@@ -1633,6 +1633,15 @@
                 {
                   "revision": {
                     "kind": "commit",
+                    "commit": "23958838c51170ca7e680ff405f3c68dfee4e7b9",
+                    "timestamp": "2023-07-10T05:25:06Z",
+                    "url": "https://github.com/scroll-tech/scroll/blob/23958838c51170ca7e680ff405f3c68dfee4e7b9/contracts/src/libraries/ScrollMessengerBase.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
                     "commit": "c89704c5713f31083ba8f709bd74053e92d71708",
                     "timestamp": "2023-07-11T19:05:54Z",
                     "url": "https://github.com/scroll-tech/scroll/blob/c89704c5713f31083ba8f709bd74053e92d71708/contracts/src/libraries/ScrollMessengerBase.sol"
@@ -1800,6 +1809,15 @@
                     "url": "https://github.com/scroll-tech/scroll/blob/3bc8a3f5c6ac816ddffadca41024331dcf4d3064/contracts/src/libraries/gateway/ScrollGatewayBase.sol"
                   },
                   "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "23958838c51170ca7e680ff405f3c68dfee4e7b9",
+                    "timestamp": "2023-07-10T05:25:06Z",
+                    "url": "https://github.com/scroll-tech/scroll/blob/23958838c51170ca7e680ff405f3c68dfee4e7b9/contracts/src/libraries/gateway/ScrollGatewayBase.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             },
@@ -7246,7 +7264,10 @@
                     "timestamp": "2024-02-01T06:33:33Z",
                     "url": "https://github.com/scroll-tech/scroll/blob/223538de478e26415fe57682254cdfb9469a5d79/contracts/src/L1/gateways/L1GatewayRouter.sol"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H-01"
+                  ]
                 },
                 {
                   "revision": {
@@ -9958,6 +9979,15 @@
                     "commit": "27a4597ee0d1848dd18a840079e7bad091f7029b",
                     "timestamp": "2026-03-20T03:18:49Z",
                     "url": "https://github.com/scroll-tech/usx-contracts/blob/27a4597ee0d1848dd18a840079e7bad091f7029b/src/cloak"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "c303fda6de3ec79bc92d7f0a78a121acde5a63e8",
+                    "timestamp": "2026-03-20T04:43:35Z",
+                    "url": "https://github.com/scroll-tech/usx-contracts/blob/c303fda6de3ec79bc92d7f0a78a121acde5a63e8/src/cloak"
                   },
                   "status": "partially_audited_without_major_findings"
                 }

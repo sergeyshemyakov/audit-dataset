@@ -126,14 +126,23 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 | --- | --- | --- |
 | <a href="https://github.com/tornadocash/tornado-anonymity-mining/blob/9ec05a681d9699a11733b3163dd44a1e90abc345/contracts/interfaces/IHasher.sol"><code>9ec05a681d9699a11733b3163dd44a1e90abc345</code></a> | November 2, 2020 | <code>contracts/interfaces/IHasher.sol</code><br><code>contracts/interfaces/IRewardSwap.sol</code><br><code>contracts/interfaces/IVerifier.sol</code><br><code>contracts/interfaces/ITornado.sol</code><br><code>contracts/Miner.sol</code><br><code>contracts/TornadoTrees.sol</code><br><code>contracts/utils/MerkleTreeWithHistory.sol</code><br><code>contracts/TornadoProxy.sol</code><br><code>contracts/RewardSwap.sol</code><br><code>contracts/utils/OwnableMerkleTree.sol</code> |
 
-## Irrelevant reports
+## Tornado pool audit
 
-### Tornado pool audit
-
-- Report: [irrelevant/Zeropool-Tornado.pool-audit.md](<reports/irrelevant/Zeropool-Tornado.pool-audit.md>)
+- Report: [Zeropool-Tornado.pool-audit.md](<reports/Zeropool-Tornado.pool-audit.md>)
 - Auditor: Igor Gulamov (Zeropool)
 - Date: 2021-08-01
 - Description: Independent audit of the tornado-pool zkSNARK circuits (merkleTree.circom, transaction.circom) and Solidity contracts, including the pull request adding OVM support. No critical or major issues were found.
+- Code the report does not list: not mentioned by the report
+
+### Repository: <a href="https://github.com/tornadocash/tornado-pool"><code>tornadocash/tornado-pool</code></a>
+
+| Revision | Commit date | Audited files or directories |
+| --- | --- | --- |
+| <a href="https://github.com/tornadocash/tornado-pool/tree/a976b9b383d5b7110a1d513a21953d3c317377a2/contracts"><code>a976b9b383d5b7110a1d513a21953d3c317377a2</code></a> | July 6, 2021 | <code>contracts</code> (recursive directory)<br><code>circuits</code> (recursive directory) (zk) |
+| <a href="https://github.com/tornadocash/tornado-pool/tree/9931fdebefa6de3a0e4f8884406f593b354d3ddf/contracts"><code>9931fdebefa6de3a0e4f8884406f593b354d3ddf</code></a> | August 19, 2021 | <code>contracts</code> (recursive directory)<br><code>circuits</code> (recursive directory) (zk) |
+| <a href="https://github.com/tornadocash/tornado-pool/tree/b085ab398eaeefff98771f5dad893cb804d98e70/contracts"><code>b085ab398eaeefff98771f5dad893cb804d98e70</code></a> | August 25, 2021 | <code>contracts</code> (recursive directory)<br><code>circuits</code> (recursive directory) (zk) |
+
+## Irrelevant reports
 
 ### Frontend Security Audit Report: Tornado Cash
 

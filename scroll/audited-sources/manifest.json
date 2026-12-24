@@ -1100,6 +1100,36 @@
     {
       "repository": "scroll-tech/scroll",
       "repository_url": "https://github.com/scroll-tech/scroll",
+      "source_path": "contracts/src/libraries/ScrollMessengerBase.sol",
+      "path_kind": "file",
+      "commit": "23958838c51170ca7e680ff405f3c68dfee4e7b9",
+      "files": [
+        {
+          "path": "contracts/src/libraries/ScrollMessengerBase.sol",
+          "git_object": "63a47bb12a964c97552fe2ec5a1d7bf50d4a6516",
+          "git_mode": "100644",
+          "sha256": "0f9e1a0e356be82a0add732ccebc0fc372375c107ddc44f082da41bb746dce6e"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/scroll",
+      "repository_url": "https://github.com/scroll-tech/scroll",
+      "source_path": "contracts/src/libraries/gateway/ScrollGatewayBase.sol",
+      "path_kind": "file",
+      "commit": "23958838c51170ca7e680ff405f3c68dfee4e7b9",
+      "files": [
+        {
+          "path": "contracts/src/libraries/gateway/ScrollGatewayBase.sol",
+          "git_object": "296c4c1da96a2e7b2fc914b093e3e916e87db148",
+          "git_mode": "100644",
+          "sha256": "9bc83f3d376a74ca018bd00c3fb4298cc6f510be486df1fee1fa792d4b0b8111"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/scroll",
+      "repository_url": "https://github.com/scroll-tech/scroll",
       "source_path": "contracts/src/L1/gateways/L1ERC20Gateway.sol",
       "path_kind": "file",
       "commit": "23bf84a634065df5c4db7f90e2d8b4a07160a604",
@@ -7778,6 +7808,51 @@
           "git_object": "7c9f0801a85a1dd735747574c8a42b00615c13f2",
           "git_mode": "100644",
           "sha256": "4432268caa9e9ae717ea5772e03acf84b450625b463b7f54779795d73f996c68"
+        }
+      ]
+    },
+    {
+      "repository": "scroll-tech/usx-contracts",
+      "repository_url": "https://github.com/scroll-tech/usx-contracts",
+      "source_path": "src/cloak",
+      "path_kind": "directory_recursive",
+      "commit": "c303fda6de3ec79bc92d7f0a78a121acde5a63e8",
+      "files": [
+        {
+          "path": "src/cloak/IL1ERC20GatewayValidium.sol",
+          "git_object": "f5e3d0e392ceeec5b75c20b49d43fd93d998366c",
+          "git_mode": "100644",
+          "sha256": "2e70cf6683ac8c99e88d7491249d60e9d14e88f963ee359a3a20a102b91163ba"
+        },
+        {
+          "path": "src/cloak/IL2ERC20GatewayValidium.sol",
+          "git_object": "902753c886de154a57a132044df76b68ae8d8d10",
+          "git_mode": "100644",
+          "sha256": "1c8415de1d971b7de1fcce03d69207aac3e1bf5d501bc06436a8ecd16910a1cf"
+        },
+        {
+          "path": "src/cloak/IScrollMessengerValidium.sol",
+          "git_object": "82828bf336e2bcffc6f7a04c99b36e07ee63ab48",
+          "git_mode": "100644",
+          "sha256": "32869868402847270644b6a27f1849cf458545ad005029cc032107738a1a6ace"
+        },
+        {
+          "path": "src/cloak/PrivateGatewayCloak.sol",
+          "git_object": "71b3bdd3fb568b26a80098f5f5260d7f784916d8",
+          "git_mode": "100644",
+          "sha256": "f77428f2fbc86142d255a8456ccd5fa236f1b538a46b707edf84ddae0d6ae6d8"
+        },
+        {
+          "path": "src/cloak/PrivateGatewayScroll.sol",
+          "git_object": "1e5f73fb68d7bb577922c053cae7ef9a76a0e059",
+          "git_mode": "100644",
+          "sha256": "e9f42ef1d0eab87c2c7510ef86bd3d1bee86ef018ff94a9daf1f8835f9a6a8ad"
+        },
+        {
+          "path": "src/cloak/USXRebalancer.sol",
+          "git_object": "243066b5747cdf9da3c920efd973811717492922",
+          "git_mode": "100644",
+          "sha256": "d043f25f1ffb73033e73147c77381c404744384a8aaee7b5a89c358058bb642c"
         }
       ]
     },

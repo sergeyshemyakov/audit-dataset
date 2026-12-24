@@ -556,7 +556,24 @@
                   },
                   "status": "audited_with_major_findings",
                   "major_finding_ids": [
-                    "18",
+                    "18"
+                  ]
+                }
+              ]
+            },
+            "contracts/Comptroller.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "f385d71983ae5c5799faae9b2dfea43e5cf75262",
+                    "timestamp": "2019-08-05T20:20:27Z",
+                    "url": "https://github.com/compound-finance/compound-protocol/blob/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts/Comptroller.sol"
+                  },
+                  "status": "audited_with_major_findings",
+                  "major_finding_ids": [
                     "22",
                     "Compound-TOB-026"
                   ]

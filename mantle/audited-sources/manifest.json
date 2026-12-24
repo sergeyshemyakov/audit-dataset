@@ -8753,33 +8753,6 @@
     {
       "repository": "mantlenetworkio/mantle",
       "repository_url": "https://github.com/mantlenetworkio/mantle",
-      "source_path": "l2geth",
-      "path_kind": "directory_recursive",
-      "commit": "3e2b6dbcac7df08353d81d53ee41405211305432",
-      "files": [
-        {
-          "path": "l2geth/contracts/checkpointoracle/contract/oracle.sol",
-          "git_object": "010644727374bf5dbc6f33c8cf7a1f3e1b97c689",
-          "git_mode": "100644",
-          "sha256": "b8bcdc64657e261f81fcc2e70c654de1b6d355e4ce611793a4c9d4772a692472"
-        },
-        {
-          "path": "l2geth/tests/solidity/contracts/Migrations.sol",
-          "git_object": "c378ffb0284191447e14808aff6c05377144d45c",
-          "git_mode": "100644",
-          "sha256": "e6fb9b2e2ac87548b8368ac1f85030e5c602d53a4a14d21dad604d7f5e112ee8"
-        },
-        {
-          "path": "l2geth/tests/solidity/contracts/OpCodes.sol",
-          "git_object": "9e3a0ebb020228526013839d3174387a94263343",
-          "git_mode": "100644",
-          "sha256": "c7ed012f66ac7a07cc6fb29beb27d447ace7dbc44c09c6636163c03443194152"
-        }
-      ]
-    },
-    {
-      "repository": "mantlenetworkio/mantle",
-      "repository_url": "https://github.com/mantlenetworkio/mantle",
       "source_path": "l2geth/contracts/checkpointoracle/contract/oracle.sol",
       "path_kind": "file",
       "commit": "3e2b6dbcac7df08353d81d53ee41405211305432",
@@ -11636,33 +11609,6 @@
           "git_object": "f8cd9a2005f2bd3c802dc93c3e44fd7e4d631fcb",
           "git_mode": "100644",
           "sha256": "5e7618c364b5c987cfb9d348e3e936888ee8339aab33451a0acaeb1f851bd474"
-        }
-      ]
-    },
-    {
-      "repository": "mantlenetworkio/mantle",
-      "repository_url": "https://github.com/mantlenetworkio/mantle",
-      "source_path": "l2geth",
-      "path_kind": "directory_recursive",
-      "commit": "c4a8fd856aab7fd6eedb0c8bc2a8129d252de24b",
-      "files": [
-        {
-          "path": "l2geth/contracts/checkpointoracle/contract/oracle.sol",
-          "git_object": "010644727374bf5dbc6f33c8cf7a1f3e1b97c689",
-          "git_mode": "100644",
-          "sha256": "b8bcdc64657e261f81fcc2e70c654de1b6d355e4ce611793a4c9d4772a692472"
-        },
-        {
-          "path": "l2geth/tests/solidity/contracts/Migrations.sol",
-          "git_object": "c378ffb0284191447e14808aff6c05377144d45c",
-          "git_mode": "100644",
-          "sha256": "e6fb9b2e2ac87548b8368ac1f85030e5c602d53a4a14d21dad604d7f5e112ee8"
-        },
-        {
-          "path": "l2geth/tests/solidity/contracts/OpCodes.sol",
-          "git_object": "9e3a0ebb020228526013839d3174387a94263343",
-          "git_mode": "100644",
-          "sha256": "c7ed012f66ac7a07cc6fb29beb27d447ace7dbc44c09c6636163c03443194152"
         }
       ]
     },
@@ -21611,6 +21557,20 @@
     {
       "repository": "mantlenetworkio/mantle",
       "source_path": "gas-oracle",
+      "revision_kind": "commit",
+      "revision": "c4a8fd856aab7fd6eedb0c8bc2a8129d252de24b",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "mantlenetworkio/mantle",
+      "source_path": "l2geth",
+      "revision_kind": "commit",
+      "revision": "3e2b6dbcac7df08353d81d53ee41405211305432",
+      "reason": "path kind other is not fetched"
+    },
+    {
+      "repository": "mantlenetworkio/mantle",
+      "source_path": "l2geth",
       "revision_kind": "commit",
       "revision": "c4a8fd856aab7fd6eedb0c8bc2a8129d252de24b",
       "reason": "path kind other is not fetched"

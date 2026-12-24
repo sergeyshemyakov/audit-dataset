@@ -15512,6 +15512,21 @@
     {
       "repository": "axieinfinity/ronin-smart-contracts",
       "repository_url": "https://github.com/axieinfinity/ronin-smart-contracts",
+      "source_path": "contracts/v0.8/common/GovernanceAdmin.sol",
+      "path_kind": "file",
+      "commit": "431406749aa480fe427b8d163788a77e685db2ac",
+      "files": [
+        {
+          "path": "contracts/v0.8/common/GovernanceAdmin.sol",
+          "git_object": "e0c2e61f084936b5519cfffa32ff055c1fa5a8b2",
+          "git_mode": "100644",
+          "sha256": "996ba0abcc4c42c612d61722cdf94092c0c104fc06f3d9bb9f1111650b7b3d97"
+        }
+      ]
+    },
+    {
+      "repository": "axieinfinity/ronin-smart-contracts",
+      "repository_url": "https://github.com/axieinfinity/ronin-smart-contracts",
       "source_path": "contracts/v0.8/extensions/GatewayV2.sol",
       "path_kind": "file",
       "commit": "431406749aa480fe427b8d163788a77e685db2ac",
@@ -15557,6 +15572,21 @@
     {
       "repository": "axieinfinity/ronin-smart-contracts",
       "repository_url": "https://github.com/axieinfinity/ronin-smart-contracts",
+      "source_path": "contracts/v0.8/extensions/TransparentUpgradeableProxyV2.sol",
+      "path_kind": "file",
+      "commit": "431406749aa480fe427b8d163788a77e685db2ac",
+      "files": [
+        {
+          "path": "contracts/v0.8/extensions/TransparentUpgradeableProxyV2.sol",
+          "git_object": "62ad56ea156c8ef10f5978e1debc9a507535eadd",
+          "git_mode": "100644",
+          "sha256": "cd0697b6212b58cce0619f04ac3e40fb3e3c9879bb4f0742c5722ae06b581a31"
+        }
+      ]
+    },
+    {
+      "repository": "axieinfinity/ronin-smart-contracts",
+      "repository_url": "https://github.com/axieinfinity/ronin-smart-contracts",
       "source_path": "contracts/v0.8/extensions/WithdrawalLimitation.sol",
       "path_kind": "file",
       "commit": "431406749aa480fe427b8d163788a77e685db2ac",
@@ -15566,6 +15596,51 @@
           "git_object": "915afff94af71490a29dd995ae96a72aa855af0b",
           "git_mode": "100644",
           "sha256": "1e4a8533d90a8b6c8f0748fb639a929a9f080e43d6737a090c21515c4c80af6a"
+        }
+      ]
+    },
+    {
+      "repository": "axieinfinity/ronin-smart-contracts",
+      "repository_url": "https://github.com/axieinfinity/ronin-smart-contracts",
+      "source_path": "contracts/v0.8/extensions/governance/GlobalProposalGovernance.sol",
+      "path_kind": "file",
+      "commit": "431406749aa480fe427b8d163788a77e685db2ac",
+      "files": [
+        {
+          "path": "contracts/v0.8/extensions/governance/GlobalProposalGovernance.sol",
+          "git_object": "e92584127f388bc9de3c2e70535e9d2bbe6c2d40",
+          "git_mode": "100644",
+          "sha256": "5d090cbd1df210a787cddd817937507c6518ddc8feb4706304e659846cbe649d"
+        }
+      ]
+    },
+    {
+      "repository": "axieinfinity/ronin-smart-contracts",
+      "repository_url": "https://github.com/axieinfinity/ronin-smart-contracts",
+      "source_path": "contracts/v0.8/extensions/governance/Governance.sol",
+      "path_kind": "file",
+      "commit": "431406749aa480fe427b8d163788a77e685db2ac",
+      "files": [
+        {
+          "path": "contracts/v0.8/extensions/governance/Governance.sol",
+          "git_object": "55f30c089892967afacb2666d6d1f39965eceea9",
+          "git_mode": "100644",
+          "sha256": "307a87ee11e780031403aaa2a4406a7da3d0daf3a72c49817d597f379e78a3f1"
+        }
+      ]
+    },
+    {
+      "repository": "axieinfinity/ronin-smart-contracts",
+      "repository_url": "https://github.com/axieinfinity/ronin-smart-contracts",
+      "source_path": "contracts/v0.8/extensions/governance/ProposalGovernance.sol",
+      "path_kind": "file",
+      "commit": "431406749aa480fe427b8d163788a77e685db2ac",
+      "files": [
+        {
+          "path": "contracts/v0.8/extensions/governance/ProposalGovernance.sol",
+          "git_object": "e25cb923e0981fb0aa7a1238f0ab90036e819824",
+          "git_mode": "100644",
+          "sha256": "a07cc93fd4ef804108ea1adfe12dd03378d52720f1180c3a851a9c6d80728173"
         }
       ]
     },
@@ -15611,6 +15686,66 @@
           "git_object": "c042152a9db3f0fa4e23a52b95400253e71e45f7",
           "git_mode": "100644",
           "sha256": "2e89b2c9b7be09683a4b6a8a67896c758489953f1de75cdfbf534594fe2fa7c9"
+        }
+      ]
+    },
+    {
+      "repository": "axieinfinity/ronin-smart-contracts",
+      "repository_url": "https://github.com/axieinfinity/ronin-smart-contracts",
+      "source_path": "contracts/v0.8/interfaces/SignatureConsumer.sol",
+      "path_kind": "file",
+      "commit": "431406749aa480fe427b8d163788a77e685db2ac",
+      "files": [
+        {
+          "path": "contracts/v0.8/interfaces/SignatureConsumer.sol",
+          "git_object": "91c4989c0a4ead20a1e47a5d2eba0299067b4814",
+          "git_mode": "100644",
+          "sha256": "850c480022f14d9ca69f26b7ce9d22458ce91160d052747bb956c455c1179c24"
+        }
+      ]
+    },
+    {
+      "repository": "axieinfinity/ronin-smart-contracts",
+      "repository_url": "https://github.com/axieinfinity/ronin-smart-contracts",
+      "source_path": "contracts/v0.8/library/Ballot.sol",
+      "path_kind": "file",
+      "commit": "431406749aa480fe427b8d163788a77e685db2ac",
+      "files": [
+        {
+          "path": "contracts/v0.8/library/Ballot.sol",
+          "git_object": "fce5752a25f10cb926a21758293e85913a8044e4",
+          "git_mode": "100644",
+          "sha256": "dc73413fa32b14ab480dbdc897068f9242cdb41590196642c0b40a119293d282"
+        }
+      ]
+    },
+    {
+      "repository": "axieinfinity/ronin-smart-contracts",
+      "repository_url": "https://github.com/axieinfinity/ronin-smart-contracts",
+      "source_path": "contracts/v0.8/library/GlobalProposal.sol",
+      "path_kind": "file",
+      "commit": "431406749aa480fe427b8d163788a77e685db2ac",
+      "files": [
+        {
+          "path": "contracts/v0.8/library/GlobalProposal.sol",
+          "git_object": "53ab74633e74ace83ef1d1686547e40ae7768082",
+          "git_mode": "100644",
+          "sha256": "4a7c2ac37aac0ce4d5041fd9abeeb76a2bf453ace64b449afe0de0e0165e9bbc"
+        }
+      ]
+    },
+    {
+      "repository": "axieinfinity/ronin-smart-contracts",
+      "repository_url": "https://github.com/axieinfinity/ronin-smart-contracts",
+      "source_path": "contracts/v0.8/library/Proposal.sol",
+      "path_kind": "file",
+      "commit": "431406749aa480fe427b8d163788a77e685db2ac",
+      "files": [
+        {
+          "path": "contracts/v0.8/library/Proposal.sol",
+          "git_object": "680a4c2edc8b830af0c777a3cf9396666eb741a8",
+          "git_mode": "100644",
+          "sha256": "ce807d76fe193455a39bdbd32260e15e219819758f1e31429c9cbb7da359a46a"
         }
       ]
     },
@@ -20804,13 +20939,6 @@
     },
     {
       "repository": "axieinfinity/ronin-smart-contracts",
-      "source_path": "contracts/v0.8/common/GovernanceAdmin.sol",
-      "revision_kind": "pull_request",
-      "revision": "https://github.com/axieinfinity/ronin-smart-contracts-v2/pull/23",
-      "reason": "revision is not a commit"
-    },
-    {
-      "repository": "axieinfinity/ronin-smart-contracts",
       "source_path": "contracts/v0.8/common/RoninValidator.sol",
       "revision_kind": "pull_request",
       "revision": "https://github.com/axieinfinity/ronin-smart-contracts-v2/pull/7",
@@ -20842,13 +20970,6 @@
       "source_path": "contracts/v0.8/library/Token.sol",
       "revision_kind": "pull_request",
       "revision": "https://github.com/axieinfinity/ronin-smart-contracts-v2/pull/15",
-      "reason": "revision is not a commit"
-    },
-    {
-      "repository": "axieinfinity/ronin-smart-contracts",
-      "source_path": "contracts/v0.8/library/Token.sol",
-      "revision_kind": "pull_request",
-      "revision": "https://github.com/axieinfinity/ronin-smart-contracts-v2/pull/23",
       "reason": "revision is not a commit"
     },
     {
@@ -28761,6 +28882,40 @@
     },
     "axieinfinity/ronin-smart-contracts": {
       "431406749aa480fe427b8d163788a77e685db2ac": {
+        "contracts/v0.8/common/GovernanceAdmin.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "@openzeppelin/contracts/access/AccessControlEnumerable.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/access/AccessControlEnumerable.sol"
+          },
+          {
+            "import": "../library/GlobalProposal.sol",
+            "path": "contracts/v0.8/library/GlobalProposal.sol"
+          },
+          {
+            "import": "../interfaces/IQuorum.sol",
+            "path": "contracts/v0.8/interfaces/IQuorum.sol"
+          },
+          {
+            "import": "../interfaces/IWeightedValidator.sol",
+            "path": "contracts/v0.8/interfaces/IWeightedValidator.sol"
+          },
+          {
+            "import": "../extensions/governance/ProposalGovernance.sol",
+            "path": "contracts/v0.8/extensions/governance/ProposalGovernance.sol"
+          },
+          {
+            "import": "../extensions/governance/GlobalProposalGovernance.sol",
+            "path": "contracts/v0.8/extensions/governance/GlobalProposalGovernance.sol"
+          },
+          {
+            "import": "../extensions/TransparentUpgradeableProxyV2.sol",
+            "path": "contracts/v0.8/extensions/TransparentUpgradeableProxyV2.sol"
+          }
+        ],
         "contracts/v0.8/extensions/GatewayV2.sol": [
           {
             "import": "@openzeppelin/contracts/security/Pausable.sol",
@@ -28795,10 +28950,50 @@
             "path": "contracts/v0.8/library/Transfer.sol"
           }
         ],
+        "contracts/v0.8/extensions/TransparentUpgradeableProxyV2.sol": [
+          {
+            "import": "@openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/proxy/transparent/TransparentUpgradeableProxy.sol"
+          }
+        ],
         "contracts/v0.8/extensions/WithdrawalLimitation.sol": [
           {
             "import": "./HasProxyAdmin.sol",
             "path": "contracts/v0.8/extensions/HasProxyAdmin.sol"
+          }
+        ],
+        "contracts/v0.8/extensions/governance/GlobalProposalGovernance.sol": [
+          {
+            "import": "./Governance.sol",
+            "path": "contracts/v0.8/extensions/governance/Governance.sol"
+          }
+        ],
+        "contracts/v0.8/extensions/governance/Governance.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Strings.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Strings.sol"
+          },
+          {
+            "import": "../../library/Proposal.sol",
+            "path": "contracts/v0.8/library/Proposal.sol"
+          },
+          {
+            "import": "../../library/GlobalProposal.sol",
+            "path": "contracts/v0.8/library/GlobalProposal.sol"
+          },
+          {
+            "import": "../../library/Ballot.sol",
+            "path": "contracts/v0.8/library/Ballot.sol"
+          },
+          {
+            "import": "../../interfaces/SignatureConsumer.sol",
+            "path": "contracts/v0.8/interfaces/SignatureConsumer.sol"
+          }
+        ],
+        "contracts/v0.8/extensions/governance/ProposalGovernance.sol": [
+          {
+            "import": "./Governance.sol",
+            "path": "contracts/v0.8/extensions/governance/Governance.sol"
           }
         ],
         "contracts/v0.8/interfaces/IQuorum.sol": [],
@@ -28807,6 +29002,29 @@
           {
             "import": "./IQuorum.sol",
             "path": "contracts/v0.8/interfaces/IQuorum.sol"
+          }
+        ],
+        "contracts/v0.8/interfaces/SignatureConsumer.sol": [],
+        "contracts/v0.8/library/Ballot.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          }
+        ],
+        "contracts/v0.8/library/GlobalProposal.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/cryptography/ECDSA.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/cryptography/ECDSA.sol"
+          },
+          {
+            "import": "./Proposal.sol",
+            "path": "contracts/v0.8/library/Proposal.sol"
+          }
+        ],
+        "contracts/v0.8/library/Proposal.sol": [
+          {
+            "import": "@openzeppelin/contracts/utils/Address.sol",
+            "skipped": "not in the repository: @openzeppelin/contracts/utils/Address.sol"
           }
         ],
         "contracts/v0.8/library/Token.sol": [

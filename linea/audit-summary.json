@@ -12650,6 +12650,51 @@
                   "status": "partially_audited_without_major_findings"
                 }
               ]
+            },
+            "contracts/contracts/yield/libs/vendor/lido/SSZ.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9e171e9f902c5e2644be9fee3cc8cc74a8c51115",
+                    "timestamp": "2025-12-16T07:44:09Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/9e171e9f902c5e2644be9fee3cc8cc74a8c51115/contracts/contracts/yield/libs/vendor/lido/SSZ.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/contracts/yield/libs/vendor/lido/GIndex.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9e171e9f902c5e2644be9fee3cc8cc74a8c51115",
+                    "timestamp": "2025-12-16T07:44:09Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/9e171e9f902c5e2644be9fee3cc8cc74a8c51115/contracts/contracts/yield/libs/vendor/lido/GIndex.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
+            },
+            "contracts/contracts/yield/libs/vendor/lido/BeaconTypes.sol": {
+              "path_kind": "file",
+              "kind": "evm",
+              "versions": [
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9e171e9f902c5e2644be9fee3cc8cc74a8c51115",
+                    "timestamp": "2025-12-16T07:44:09Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/9e171e9f902c5e2644be9fee3cc8cc74a8c51115/contracts/contracts/yield/libs/vendor/lido/BeaconTypes.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                }
+              ]
             }
           }
         }
@@ -14086,6 +14131,60 @@
                 {
                   "revision": {
                     "kind": "commit",
+                    "commit": "9f32daf25bf053bd099314bd1db974415a98c7fe",
+                    "timestamp": "2025-11-05T13:50:32Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/9f32daf25bf053bd099314bd1db974415a98c7fe/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "5b5595062d4c4f37ceb8e23fc737e34239f7b232",
+                    "timestamp": "2025-11-06T05:17:02Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/5b5595062d4c4f37ceb8e23fc737e34239f7b232/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "5cbe6b5e71d9425f2c22f4ea9e33fc85c71936cd",
+                    "timestamp": "2025-11-07T07:03:59Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/5cbe6b5e71d9425f2c22f4ea9e33fc85c71936cd/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0e46ee6efe6ed79526f2a2ed55c1ca82f7e0e663",
+                    "timestamp": "2025-11-07T08:01:43Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/0e46ee6efe6ed79526f2a2ed55c1ca82f7e0e663/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "2b99f9bf08aaecf0c28cb399064b821f42340e32",
+                    "timestamp": "2025-11-11T05:56:02Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/2b99f9bf08aaecf0c28cb399064b821f42340e32/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "becfd75633a2d46de9fa1d9b02554aef9be1cbde",
+                    "timestamp": "2025-11-11T10:28:46Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/becfd75633a2d46de9fa1d9b02554aef9be1cbde/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
                     "commit": "40b3328912d17a745182e58d84e21d65cdc31589",
                     "timestamp": "2025-11-13T12:09:34Z",
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/40b3328912d17a745182e58d84e21d65cdc31589/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
@@ -14095,9 +14194,36 @@
                 {
                   "revision": {
                     "kind": "commit",
+                    "commit": "f45bdfc74a90704f4f6320b1dc6683f2b1517338",
+                    "timestamp": "2025-11-14T09:32:35Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/f45bdfc74a90704f4f6320b1dc6683f2b1517338/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "55fe25aef79d9ec76b0cf8441933045b2bf86ee5",
+                    "timestamp": "2025-11-14T10:06:59Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/55fe25aef79d9ec76b0cf8441933045b2bf86ee5/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
                     "commit": "9e171e9f902c5e2644be9fee3cc8cc74a8c51115",
                     "timestamp": "2025-12-16T07:44:09Z",
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/9e171e9f902c5e2644be9fee3cc8cc74a8c51115/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06ae1b46faa502eb211665334d53c477b87edc4f",
+                    "timestamp": "2025-12-19T12:45:34Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/06ae1b46faa502eb211665334d53c477b87edc4f/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
                   },
                   "status": "partially_audited_without_major_findings"
                 },
@@ -14185,6 +14311,51 @@
                 {
                   "revision": {
                     "kind": "commit",
+                    "commit": "b4b8ef57cbb870d9601a3a6e1d5b725be91de8c8",
+                    "timestamp": "2025-11-05T12:23:30Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/b4b8ef57cbb870d9601a3a6e1d5b725be91de8c8/contracts/contracts/yield/YieldManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "e832420b45c5513d8d19adc74e0db4492917c2d5",
+                    "timestamp": "2025-11-05T12:35:45Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/e832420b45c5513d8d19adc74e0db4492917c2d5/contracts/contracts/yield/YieldManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "5cbe6b5e71d9425f2c22f4ea9e33fc85c71936cd",
+                    "timestamp": "2025-11-07T07:03:59Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/5cbe6b5e71d9425f2c22f4ea9e33fc85c71936cd/contracts/contracts/yield/YieldManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4fd227022a84bf8c8ae981980d3600dd5baecb42",
+                    "timestamp": "2025-11-11T09:56:07Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/4fd227022a84bf8c8ae981980d3600dd5baecb42/contracts/contracts/yield/YieldManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "0c17a98aaca91a81d6fe081c23c125ad7bea5c01",
+                    "timestamp": "2025-11-13T10:24:35Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/0c17a98aaca91a81d6fe081c23c125ad7bea5c01/contracts/contracts/yield/YieldManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
                     "commit": "40b3328912d17a745182e58d84e21d65cdc31589",
                     "timestamp": "2025-11-13T12:09:34Z",
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/40b3328912d17a745182e58d84e21d65cdc31589/contracts/contracts/yield/YieldManager.sol"
@@ -14197,6 +14368,15 @@
                     "commit": "9e171e9f902c5e2644be9fee3cc8cc74a8c51115",
                     "timestamp": "2025-12-16T07:44:09Z",
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/9e171e9f902c5e2644be9fee3cc8cc74a8c51115/contracts/contracts/yield/YieldManager.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "06ae1b46faa502eb211665334d53c477b87edc4f",
+                    "timestamp": "2025-12-19T12:45:34Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/06ae1b46faa502eb211665334d53c477b87edc4f/contracts/contracts/yield/YieldManager.sol"
                   },
                   "status": "partially_audited_without_major_findings"
                 },
@@ -14238,6 +14418,15 @@
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/4360e31fa8c8259f6b6cbccdd45bb94032a792c6/contracts/contracts/yield/YieldManagerStorageLayout.sol"
                   },
                   "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "4fd227022a84bf8c8ae981980d3600dd5baecb42",
+                    "timestamp": "2025-11-11T09:56:07Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/4fd227022a84bf8c8ae981980d3600dd5baecb42/contracts/contracts/yield/YieldManagerStorageLayout.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -14329,6 +14518,15 @@
                 {
                   "revision": {
                     "kind": "commit",
+                    "commit": "b4b8ef57cbb870d9601a3a6e1d5b725be91de8c8",
+                    "timestamp": "2025-11-05T12:23:30Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/b4b8ef57cbb870d9601a3a6e1d5b725be91de8c8/contracts/contracts/LineaRollup.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
                     "commit": "25e323d055dec40ef167a190c71c30aa9bf92c23",
                     "timestamp": "2026-01-14T11:30:47Z",
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/25e323d055dec40ef167a190c71c30aa9bf92c23/contracts/contracts/LineaRollup.sol"
@@ -14403,6 +14601,24 @@
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/4360e31fa8c8259f6b6cbccdd45bb94032a792c6/contracts/contracts/LineaRollupYieldExtension.sol"
                   },
                   "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9722a2a048c9e0c0f0dd8bf959a37516e7590b8d",
+                    "timestamp": "2025-11-05T12:45:21Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/9722a2a048c9e0c0f0dd8bf959a37516e7590b8d/contracts/contracts/LineaRollupYieldExtension.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9876bc50dec4e614ad103d336361592a36a007bc",
+                    "timestamp": "2025-11-05T12:50:42Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/9876bc50dec4e614ad103d336361592a36a007bc/contracts/contracts/LineaRollupYieldExtension.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -16993,6 +17209,15 @@
                 {
                   "revision": {
                     "kind": "commit",
+                    "commit": "cdfb9c3d0781dc5e3f02de8026c6063b07330838",
+                    "timestamp": "2025-12-03T03:55:14Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/cdfb9c3d0781dc5e3f02de8026c6063b07330838/contracts/contracts/messageService/lib/MessageHashing.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
                     "commit": "25e323d055dec40ef167a190c71c30aa9bf92c23",
                     "timestamp": "2026-01-14T11:30:47Z",
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/25e323d055dec40ef167a190c71c30aa9bf92c23/contracts/contracts/messageService/lib/MessageHashing.sol"
@@ -17028,6 +17253,15 @@
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/4360e31fa8c8259f6b6cbccdd45bb94032a792c6/contracts/contracts/LineaRollupYieldExtension.sol"
                   },
                   "status": "audited_with_no_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "9722a2a048c9e0c0f0dd8bf959a37516e7590b8d",
+                    "timestamp": "2025-11-05T12:45:21Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/9722a2a048c9e0c0f0dd8bf959a37516e7590b8d/contracts/contracts/LineaRollupYieldExtension.sol"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -17074,21 +17308,6 @@
                     "commit": "4360e31fa8c8259f6b6cbccdd45bb94032a792c6",
                     "timestamp": "2025-10-31T12:31:32Z",
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/4360e31fa8c8259f6b6cbccdd45bb94032a792c6/contracts/contracts/yield/YieldManager.sol"
-                  },
-                  "status": "audited_with_major_findings",
-                  "major_finding_ids": [
-                    "5.1",
-                    "5.2",
-                    "5.3",
-                    "6.1"
-                  ]
-                },
-                {
-                  "revision": {
-                    "kind": "commit",
-                    "commit": "2b99f9bf08aaecf0c28cb399064b821f42340e32",
-                    "timestamp": "2025-11-11T05:56:02Z",
-                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/2b99f9bf08aaecf0c28cb399064b821f42340e32/contracts/contracts/yield/YieldManager.sol"
                   },
                   "status": "audited_with_major_findings",
                   "major_finding_ids": [
@@ -17167,15 +17386,6 @@
                     "commit": "4360e31fa8c8259f6b6cbccdd45bb94032a792c6",
                     "timestamp": "2025-10-31T12:31:32Z",
                     "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/4360e31fa8c8259f6b6cbccdd45bb94032a792c6/contracts/contracts/yield/YieldManagerStorageLayout.sol"
-                  },
-                  "status": "audited_with_no_major_findings"
-                },
-                {
-                  "revision": {
-                    "kind": "commit",
-                    "commit": "2b99f9bf08aaecf0c28cb399064b821f42340e32",
-                    "timestamp": "2025-11-11T05:56:02Z",
-                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/2b99f9bf08aaecf0c28cb399064b821f42340e32/contracts/contracts/yield/YieldManagerStorageLayout.sol"
                   },
                   "status": "audited_with_no_major_findings"
                 },
@@ -17274,11 +17484,11 @@
                 {
                   "revision": {
                     "kind": "commit",
-                    "commit": "2b99f9bf08aaecf0c28cb399064b821f42340e32",
-                    "timestamp": "2025-11-11T05:56:02Z",
-                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/2b99f9bf08aaecf0c28cb399064b821f42340e32/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
+                    "commit": "1b682ff4ad2cf4ccf7ff61dcc521241dcee1a13d",
+                    "timestamp": "2025-12-05T01:40:36Z",
+                    "url": "https://github.com/LFDT-Lineth/lineth-monorepo/blob/1b682ff4ad2cf4ccf7ff61dcc521241dcee1a13d/contracts/contracts/yield/LidoStVaultYieldProvider.sol"
                   },
-                  "status": "audited_with_major_findings",
+                  "status": "partially_audited_with_major_findings",
                   "major_finding_ids": [
                     "5.2",
                     "5.3",

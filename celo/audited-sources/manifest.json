@@ -16155,6 +16155,66 @@
     {
       "repository": "celo-org/staked-celo",
       "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/Account.sol",
+      "path_kind": "file",
+      "commit": "51ce968ed1c22031dd3080f6171ebd7176720960",
+      "files": [
+        {
+          "path": "contracts/Account.sol",
+          "git_object": "e1cb4e02f8ee1250e129599c857eaa0e71d352ad",
+          "git_mode": "100644",
+          "sha256": "947d8ea539676a1d6977fd7a58e01d5a109cff648772732479fa1f07b4d0bc85"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/DefaultStrategy.sol",
+      "path_kind": "file",
+      "commit": "51ce968ed1c22031dd3080f6171ebd7176720960",
+      "files": [
+        {
+          "path": "contracts/DefaultStrategy.sol",
+          "git_object": "f3b40c2ab3404654d4b3b3fd811aae9323df570f",
+          "git_mode": "100644",
+          "sha256": "4c3a2d3ddeb9b0d6fe64ccef2eee5ecfeeb73802238d443515309dc6dc28f2e1"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/RebasedStakedCelo.sol",
+      "path_kind": "file",
+      "commit": "51ce968ed1c22031dd3080f6171ebd7176720960",
+      "files": [
+        {
+          "path": "contracts/RebasedStakedCelo.sol",
+          "git_object": "66774aa77a815b142ab2adf8d2bb0021954a3490",
+          "git_mode": "100644",
+          "sha256": "1798c14d9a9e74392dbcff43a9a87bd2cf74bdf8969d373e822ac3efe77555b1"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
+      "source_path": "contracts/Vote.sol",
+      "path_kind": "file",
+      "commit": "51ce968ed1c22031dd3080f6171ebd7176720960",
+      "files": [
+        {
+          "path": "contracts/Vote.sol",
+          "git_object": "49817c7deaaa609bd48837c35d8670eaede9d089",
+          "git_mode": "100644",
+          "sha256": "1e8193e846941922197071ff7482d4d10699c571503fe1b74701fe3e55c79222"
+        }
+      ]
+    },
+    {
+      "repository": "celo-org/staked-celo",
+      "repository_url": "https://github.com/celo-org/staked-celo",
       "source_path": "contracts/Vote.sol",
       "path_kind": "file",
       "commit": "5aba3e309cbf94334036e0be928264251c8316e3",

@@ -73,7 +73,10 @@
                     "timestamp": "2024-03-14T13:34:49Z",
                     "url": "https://github.com/semaphore-protocol/semaphore/commit/b12dd0fd984fa3d5de9f2c2bd17f1e470cd6f4d1"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "Missing admin access check"
+                  ]
                 },
                 {
                   "revision": {

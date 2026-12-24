@@ -1,5 +1,93 @@
 {
   "units": {
+    "_libs/agora/openzeppelin-agora-partial-delegation-2024-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/agora/trust-agora-governor-2024-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/eth-infinitism/cantina-erc4337-v0.9-security-review-2025-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/eth-infinitism/openzeppelin-eip4337-account-abstraction-2022-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/eth-infinitism/openzeppelin-eip4337-incremental-audit-2023-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/eth-infinitism/openzeppelin-erc4337-account-abstraction-audit-2024-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/eth-infinitism/spearbit-account-abstraction-security-review-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/op-succinct/cantina-op-succinct-2024-12": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/op-succinct/cantina-op-succinct-lite-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/op-succinct/zellic-op-succinct-altda-2026-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/op-succinct/zellic-op-succinct-v3-2025-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "_libs/openzeppelin/contracts__audits__2017-03": {
       "reviews": 1,
       "last_review": "2026-12-22",
@@ -575,6 +663,304 @@
       "findings": 0,
       "finding_ids": []
     },
+    "_libs/solady/ackee-blockchain-solady-report": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/solady/cantina-solady-report": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/solady/cantina-spearbit-coinbase-solady-report": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/solady/shung-solady-erc721-audit": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/solady/xuwinnie-solady-cbrt-proof": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/solmate/solmate-v6__audits__v6-Fixed-Point-Solutions": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/cantina-sp1-competition-2024": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/code4rena-sp1-hypercube-2025": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/kalos-rkm0959-core-vm-appendix-2024": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/kalos-rkm0959-recursion-vm-2024": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/rkm0959-sp1-v3-2024": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/rkm0959-sp1-v4-2024": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/veridise-sp1-call-contract-2025": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/veridise-sp1-recursion-and-contracts-2024": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/veridise-telepathy-circuits-2023": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/zellic-sp1-design-review-2024": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/zellic-sp1-hypercube-2025": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/sp1/zenith-sp1-tee-contracts-2025": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "_libs/zk-kit/pse-semaphore-4-0-0-audit-2024-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-001"
+      ]
+    },
+    "agglayer/hexens-polygon-lxly-bridge-and-call-2024-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/hexens-polygon-zkevm-2023-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-agglayer-contracts-v035-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-agglayer-exit-tool-2026-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-agglayer-v030-offchain-part-1-2025-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-agglayer-v030-offchain-part-2-2025-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-agglayer-v030-smart-contract-updates-2025-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-aggoraclecommittee-2025-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-lxly-upgradeable-wrapped-tokens-2025-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-polygon-aggregation-layer-2024-12": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-polygon-lxly-banana-upgrade-2024-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-polygon-lxly-bridge-2024-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-polygon-lxly-sovereign-chains-2025-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-polygon-pol-token-2023-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/sigmaprime-pr-478-zkevm-to-pp-migration-2025-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/spearbit-agglayer-v030-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/spearbit-polygon-zkevm-contracts-2023-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "agglayer/trailofbits-polygon-pessimistic-proofs-2024-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "arbitrum/chainsecurity-fund-distribution-nova-fee-router-2024-03": {
       "reviews": 1,
       "last_review": "2026-12-11",
@@ -870,12 +1256,12 @@
       ]
     },
     "arbitrum/trailofbits-l1-l3-teleporter-2024-03": {
-      "reviews": 0,
-      "last_review": "2026-12-11",
-      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
-      "outcome": "failed",
-      "attempts": 1,
-      "reason": "Could not start an independent review subagent: agent thread limit reached. Existing reviewers had already seen part of the collection summary, so reusing one would violate the blind-review requirement."
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
     },
     "arbitrum/trailofbits-l1-voting-system-2026-11": {
       "reviews": 1,
@@ -1417,6 +1803,518 @@
       "findings": 0,
       "finding_ids": []
     },
+    "base/cantina-aggregateverifier-2026-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-base-200ms-blocks-2026-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-base-b20-v3-2026-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-base-node-dynamic-upgrades-2026-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-base-precompile-macros-storage-2026-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-base-precompiles-diff-2026-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-base-precompiles-src-2026-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-cobalt-contracts-2026-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-dynamic-upgrades-2026-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-multiproof-2026-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-nitro-enclave-tee-2026-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-nitro-validator-2024-12": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-nitro-validator-2026-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-nitroenclaveverifier-2026-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/cantina-proof-contracts-update-2026-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/coinbase-fcl-secp256r1-review-2024-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/coinbase-fcl-secp256r1-test-plan-2024-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/immunefi-base-azul-2026-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "base/spearbit-op-enclave-2025-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/certora-celo-governance-formal-verification": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/fti-consulting-staked-celo-phase-2": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/hacken-celo-contracts-release-8-2022": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/hashlock-celo-optimism-superchain-2026-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/hashlock-celo-staked-celo-2025-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/hashlock-celosuperchainconfig-2026-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/hexens-celo-staking-2024-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/hexens-clabs-core-contracts-2023-07-14": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-003"
+      ]
+    },
+    "celo/immunefi-celo-audit-competition-2024-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/ncc-celo-security-assessment-2020": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/nethermind-nm-0561-celo-custom-gas-token-2025-07-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/nethermind-nm-0579-celo-contracts-13-2025-07-25": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/nethermind-nm-0679-celo-hokulea-integration-2025-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/openzeppelin-celo-contracts-release-4": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/openzeppelin-celo-contracts-release-5": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/openzeppelin-celo-contracts-release-6": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/openzeppelin-celo-contracts-release-7-part-i": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/openzeppelin-celo-contracts-release-7-part-ii": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/oz-celo-contracts-mainnet-releases-1-3": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-002"
+      ]
+    },
+    "celo/trail-of-bits-2024-02-equivalent-tokens-release-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/trail-of-bits-celo-l2-2024-12-19": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/trail-of-bits-celo-oracle-2020": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/trail-of-bits-celo-security-assessment-2019-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/verilog-celo-contracts-pr-9740": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/verilog-celo-monorepo-prs-9798-10159-2023-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "celo/verilog-staked-celo-prs-72-120-2023": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-001"
+      ]
+    },
+    "compound/abdk-compound-quark-2024-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "compound/openzeppelin-compound-alpha-governance-2020-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "compound/openzeppelin-compound-audit-2019-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "compound/openzeppelin-compound-comp-distribution-system-2020-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "compound/openzeppelin-compound-governor-bravo-2021-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "compound/openzeppelin-compound-governor-bravo-signature-voting-2023-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "compound/openzeppelin-compound-mcd-dsr-integration-2020-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "compound/openzeppelin-compound-tether-integration-2020-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "compound/openzeppelin-compound-timelock-2019-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "compound/trailofbits-compound-governance-2020-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "compound/trailofbits-compound-protocol-2019-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-001"
+      ]
+    },
+    "compound/trailofbits-compound-v2-2019-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/ack3-lido-nest-2026-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/ackee-lido-csm-2024-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/ackee-lido-csm-2025-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/ackee-lido-csm-v2-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/ackee-lido-simple-delegation-2024-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/ackee-lido-staking-router-v2-2024-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "lido/ackee-lido-steth-on-optimism-2024-06": {
       "reviews": 1,
       "last_review": "2026-12-22",
@@ -1425,10 +2323,90 @@
       "findings": 0,
       "finding_ids": []
     },
+    "lido/ackee-lido-stonks-2-2026-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/ackee-lido-stonks-2024-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/ackee-lido-triggerable-withdrawals-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/ackee-lido-vault-wrapper-2026-02": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "lido/cantina-lido-zksync-bridge-2023-10": {
       "reviews": 1,
       "last_review": "2026-12-22",
       "dataset_commit": "6a3ac49829c188f4bc52653d10b93012538b875a",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/cantina-lido-zksync-bridge-pr85-2026-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/certora-lido-csm-v3-cm-v2-2026-06": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/certora-lido-dual-governance-2025-02": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/certora-lido-dual-governance-draft-2024-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/certora-lido-dual-governance-v1.0.1-hotfix-2025-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/certora-lido-staking-router-v3-2026-06": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
       "outcome": "clean",
       "findings": 0,
       "finding_ids": []
@@ -1449,6 +2427,124 @@
       "findings": 0,
       "finding_ids": []
     },
+    "lido/certora-lido-v3-fix-review-2026-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/certora-lido-v3-formal-verification-2025-12": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-003"
+      ]
+    },
+    "lido/chainsecurity-lido-lip-23-negative-rebase-checks-2024-06": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/chainsecurity-lido-smart-contracts-2022-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/chainsecurity-lido-staking-router-2023-02": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/code4rena-lido-csm-v2-2025-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/composable-security-lido-edf-dsm-v5-2026-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/composable-security-lido-oracle-v8.3.0-consultation-2026-11": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/consensys-diligence-lido-linea-custom-bridged-token-2023-12": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/consensys-diligence-lido-linea-governance-executor-2023-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/consensys-diligence-lido-v3-2025-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-002"
+      ]
+    },
+    "lido/cyfrin-lido-circuit-breaker-2026-05": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-004"
+      ]
+    },
+    "lido/cyfrin-lido-circuit-breaker-formal-verification-2026-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/cyfrin-lido-lend-2026-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "lido/hexens-lido-v2-2023-04": {
       "reviews": 1,
       "last_review": "2026-12-22",
@@ -1461,6 +2557,14 @@
       "reviews": 1,
       "last_review": "2026-12-22",
       "dataset_commit": "6a3ac49829c188f4bc52653d10b93012538b875a",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-1inch-rewards-manager-2021-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
       "outcome": "clean",
       "findings": 0,
       "finding_ids": []
@@ -1481,10 +2585,266 @@
       "findings": 0,
       "finding_ids": []
     },
+    "lido/mixbytes-lido-anchor-collateral-beth-vault-2021-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-anchor-collateral-beth-vault-2021-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-anchor-collateral-steth-2022-01": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-aragon-voting-2021-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-atoken-wsteth-swap-2026-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-circuit-breaker-2026-05": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-cmv2-curated-verifier-2026-11": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-cmv2-top-up-control-2026-11": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-csm-2024-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-csm-2025-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-defi-wrapper-2026-02": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-defi-wrapper-mellow-strategy-2026-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-deposit-security-module-2022-02": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-easy-track-2021-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-easy-track-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-easy-track-2026-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-easy-track-csm-v2-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-easy-track-deposit-reserve-target-2026-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-easy-track-factories-srv3-cmv2-2026-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-easy-track-rmc-2025-05": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-easy-track-stvaults-2026-01": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-easy-track-stvaults-2026-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-edf-2026-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-eth2-oracle-2021-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-in-protocol-coverage-2022-02": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-kusama-2022-02": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-l2-direct-staking-2026-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-l2-direct-staking-linea-adapter-2026-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-ldo-revesting-2025-12": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "lido/mixbytes-lido-lend-easy-track-factories-2026-11": {
       "reviews": 1,
       "last_review": "2026-12-22",
       "dataset_commit": "6a3ac49829c188f4bc52653d10b93012538b875a",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-mellow-sync-redeem-queue-2026-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-protocol-2022-05": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-sanity-checker-2024-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
       "outcome": "clean",
       "findings": 0,
       "finding_ids": []
@@ -1497,10 +2857,210 @@
       "findings": 0,
       "finding_ids": []
     },
+    "lido/mixbytes-lido-steth-price-feed-2021-06": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-steth-price-oracle-2021-05": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-token-rate-notifier-2026-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-two-phase-voting-2022-06": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-v3-2026-01": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-v3-2026-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-withdrawals-manager-stub-2021-05": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-wsteth-2021-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/mixbytes-lido-wsteth-staker-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/nethermind-lido-accounting-zk-oracle-nm-0530-2025-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/nethermind-lido-mellow-account-v1-nm-0829-2026-02": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/nethermind-lido-mellow-burnable-tokenized-share-manager-nm-0798-2026-01": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/nethermind-lido-mellow-core-vaults-nm-0587-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/nethermind-lido-mellow-oracle-submitter-nm-0703-2025-11": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/nethermind-lido-mellow-permissioned-chainlink-oracle-nm-0891-2026-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/nethermind-lido-mellow-redeem-queue-nm-0812-2026-01": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/nethermind-lido-mellow-swap-module-nm-0735-2025-11": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/nethermind-lido-mellow-sync-deposit-queue-nm-0758-2025-12": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/nethermind-lido-mellow-sync-deposit-queue-nm-0758-2026-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/openzeppelin-lido-dual-governance-2024-11": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/openzeppelin-lido-dual-governance-update-2025-02": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/openzeppelin-lido-linea-bridge-2023-12": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/oxorio-lido-earn-2026-01": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/oxorio-lido-easy-track-2023-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "lido/oxorio-lido-governance-crosschain-bridges-2022-08": {
       "reviews": 1,
       "last_review": "2026-12-22",
       "dataset_commit": "6a3ac49829c188f4bc52653d10b93012538b875a",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/oxorio-lido-jumpgate-2022-05": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
       "outcome": "clean",
       "findings": 0,
       "finding_ids": []
@@ -1513,6 +3073,158 @@
       "findings": 0,
       "finding_ids": []
     },
+    "lido/oxorio-lido-polygon-2022-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/oxorio-lido-polygon-pr67-2022-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/oxorio-lido-polygon-pr69-2022-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/oxorio-lido-polygon-requestwithdraw-fix-2023-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/oxorio-lido-polygon-v2-2022-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/oxorio-lido-v2-on-chain-2023-05": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/pessimistic-lido-stonks-2023-12": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/quantstamp-lido-dao-2020-12": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/runtime-verification-lido-dual-governance-formal-verification-2025-02": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/sherlock-lido-mellow-core-vaults-2025-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/sigma-prime-lido-bls-library-2026-01": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/sigma-prime-lido-dao-2020-12": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/sigma-prime-lido-easy-track-2021-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/statemind-lido-csm-v3-cm-v2-2026-06": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/statemind-lido-dual-governance-2024-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/statemind-lido-dual-governance-escrow-fix-review-2025-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/statemind-lido-easy-track-payment-processor-limits-2022-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/statemind-lido-easy-track-simple-dvt-factories-2023-12": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/statemind-lido-gateseals-2023-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "lido/statemind-lido-insurance-fund-2022-09": {
       "reviews": 1,
       "last_review": "2026-12-22",
@@ -1521,10 +3233,66 @@
       "findings": 0,
       "finding_ids": []
     },
+    "lido/statemind-lido-mev-boost-relay-allowlist-2022-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/statemind-lido-polygon-v2-2023-05": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/statemind-lido-simple-delegation-2024-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "lido/statemind-lido-staking-router-v3-2026-07": {
       "reviews": 1,
       "last_review": "2026-12-22",
       "dataset_commit": "6a3ac49829c188f4bc52653d10b93012538b875a",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/statemind-lido-triggerable-withdrawals-csm-v2-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/statemind-lido-trp-vesting-escrow-2023-01": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/statemind-lido-v2-2023-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lido/trail-of-bits-lido-chainlink-csr-direct-staking-2025-02": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
       "outcome": "clean",
       "findings": 0,
       "finding_ids": []
@@ -1538,6 +3306,595 @@
       "finding_ids": [
         "F-001"
       ]
+    },
+    "lido/zellic-lido-scroll-lido-gateway-2024-01": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lighter/nethermind-nm-0560-lighter-core-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lighter/nethermind-nm-0620-zklighter-bridge-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lighter/zellic-lighter-evm-migration-2026-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lighter/zellic-lighter-evm-spot-contracts-2026-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lighter/zksecurity-lighter-block-and-delta-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lighter/zksecurity-lighter-block-circuits-2025-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lighter/zksecurity-lighter-exit-hatch-2025-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lighter/zksecurity-lighter-spot-market-circuits-2025-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lighter/zksecurity-lighter-wrapper-circuits-2025-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "lighter/zksecurity-zklighter-circuits-2024-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-burn-mechanism-2025-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-canonical-token-bridge-2023-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-contracts-update-2024-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-cross-chain-governance-executor-2023-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-custom-bridged-token-2023-12": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-forced-transactions-2026-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-message-service-2023-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-plonk-verifier-2023-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-poseidon2-2026-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-rollup-update-2024-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-rollup-update-2024-12": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-rollup-update-2026-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-token-airdrop-2025-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/consensys-diligence-linea-yield-manager-2025-12": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 2,
+      "finding_ids": [
+        "F-003",
+        "F-004"
+      ]
+    },
+    "linea/cyfrin-linea-burn-mechanism-2025-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/cyfrin-linea-contracts-2024-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/cyfrin-linea-forced-transactions-2026-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/cyfrin-linea-mixed-upgrade-2026-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/cyfrin-linea-role-upgrade-2025-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/cyfrin-linea-tokens-2025-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/cyfrin-linea-yield-manager-2026-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-002"
+      ]
+    },
+    "linea/kudelski-algorand-gnark-crypto-2022-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/least-authority-linea-gnark-arithm-and-gkr-2024-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/least-authority-linea-limitless-prover-2025-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/least-authority-linea-zkevm-crypto-beta-v1-2024-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/least-authority-worldcoin-groth16-verifier-2023-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/openzeppelin-linea-blob-submission-2024-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/openzeppelin-linea-bridge-2023-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/openzeppelin-linea-burn-mechanism-2025-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/openzeppelin-linea-gas-optimizations-2024-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/openzeppelin-linea-plonk-prover-verifier-2024-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/openzeppelin-linea-rollup-tokenbridge-role-upgrade-2024-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/openzeppelin-linea-tge-2025-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/openzeppelin-linea-v2-2024-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/openzeppelin-linea-verifier-2023-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/openzeppelin-linea-yield-manager-2025-12": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-001"
+      ]
+    },
+    "linea/sigma-prime-ethereum-foundation-c-kzg-go-kzg-2023-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/zksecurity-linea-gnark-std-2024-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "linea/zksecurity-linea-wizard-crypto-math-2024-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/blocksec-mantle-reth-elysium-2026-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/blocksec-mantle-v2-elysium-2026-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/certik-mantle-network-arsia-2026-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/etherauthority-mantle-token-2024-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/openzeppelin-mantle-node-batcher-proposer-tooling-2024-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/openzeppelin-mantle-op-geth-2024-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/openzeppelin-mantle-op-geth-op-stack-diff-2025-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/openzeppelin-mantle-pre-confirmation-transactions-2025-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/openzeppelin-mantle-token-and-bridge-2023-06": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/openzeppelin-mantle-v2-solidity-contracts-2024-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/quantstamp-mantle-bridge-contracts-2023-06": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/quantstamp-mantle-token-migration-2023-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/secure3-mantle-v1-contest-2023-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-001"
+      ]
+    },
+    "mantle/secure3-mantle-v2-public-contest-2024-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/secure3-mantle-v2-public-contest-final-2024-05": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/secure3-mantle-v2-tectonic-2024-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-003"
+      ]
+    },
+    "mantle/sherlock-mantle-skadi-op-succinct-2025-12": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/sigmaprime-mantle-eigenda-integration-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/sigmaprime-mantle-l2-rollup-2023-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-002"
+      ]
+    },
+    "mantle/sigmaprime-mantle-l2-rollup-v2-2024-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/zellic-mantle-token-and-bridge-2023-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "mantle/zenith-mantle-euboea-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
     },
     "optimism/3docsecurity-cannon-fgetfd-2024-10": {
       "reviews": 1,
@@ -2025,6 +4382,272 @@
         "F-006"
       ]
     },
+    "privacy-pools-v2/auditware-privacy-pools-v2-2026-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "privacy-pools-v2/consensys-diligence-privacy-pools-v2-2026-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "privacy-pools/auditware-privacy-pools-batch-relayer-2025": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "privacy-pools/auditware-privacy-pools-core-2025": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "privacy-pools/auditware-privacy-pools-seed-phrase-generation-2025": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "privacy-pools/oxorio-privacy-pools-circuits-2025-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "privacy-pools/oxorio-privacy-pools-core-contracts-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "privacy-pools/oxorio-privacy-pools-precommitment-pr-2025-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "privacy-pools/oxorio-privacy-pools-v1-2024-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "railgun/abdk-railgun-circom-solidity-2021-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "railgun/hacken-railgun-contracts-2021-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "railgun/hashcloak-railgun-v2-circuits-governance-2022-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "railgun/zokyo-rail-token-2022-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "railgun/zokyo-railgun-arbitrum-governance-2023-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "railgun/zokyo-railgun-contracts-2021-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "railgun/zokyo-railgun-logic-2022-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "railgun/zokyo-railgun-logic-commitments-2021-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "railgun/zokyo-railgun-smart-wallet-2022-12": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "railgun/zokyo-railgun-voting-2022-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/beosin-ronin-bridge-2023-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/beosin-ronin-bridge-2024-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/beosin-ronin-network-2023-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/certik-axie-infinity-ronin-bridge-2022-06": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-001"
+      ]
+    },
+    "roninnetwork/certik-ronin-dpos-contracts-2023-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/code4rena-ronin-katana-v3-2024-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/openzeppelin-axie-infinity-staking": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/quantstamp-axie-infinity-axs-token-2020-10": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/verichains-ronin-bridge-smart-contracts-2022-06": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/verichains-ronin-bridge-smart-contracts-2024-08": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/verichains-ronin-marketplace-2024-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/verichains-ronin-mavis-launchpad-2024-06": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/verichains-ronin-mobile-wallet-2022-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "roninnetwork/verichains-ronin-wallet-extension-2022-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "safe/ackee-safe-1-4-0": {
       "reviews": 1,
       "last_review": "2026-12-18",
@@ -2151,6 +4774,587 @@
         "F-003"
       ]
     },
+    "scroll/openzeppelin-scroll-batch-token-bridge-audit": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/openzeppelin-scroll-bridge-gas-optimizations-audit-2024-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-003"
+      ]
+    },
+    "scroll/openzeppelin-scroll-diff-audit-2023-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/openzeppelin-scroll-eip4844-support-audit-2024-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/openzeppelin-scroll-gasswap-multiverifier-weth-diff-audit-2023-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/openzeppelin-scroll-layer1-audit-2023-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 2,
+      "finding_ids": [
+        "F-001",
+        "F-002"
+      ]
+    },
+    "scroll/openzeppelin-scroll-layer2-audit-2023-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/openzeppelin-scroll-owner-rate-limiter-audit-2023-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/openzeppelin-scroll-usdc-gateway-audit-2023-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/openzeppelin-scroll-zktrieverifier-audit": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/scroll-internal-feynman-upgrade-audit": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/scroll-internal-galileo-upgrade-audit": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/trailofbits-scroll-euclid-phase1-2025-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/trailofbits-scroll-euclid-phase2-2025-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/trailofbits-scroll-feynman-upgrade": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/trailofbits-scroll-l2geth-diff-2023-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/trailofbits-scroll-l2geth-initial-2023-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/trailofbits-scroll-zkevm-circuits-wave1-2023-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/trailofbits-scroll-zkevm-circuits-wave2-2023-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/trailofbits-scroll-zkevm-circuits-wave3-2023-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/trailofbits-scroll-zkevm-eip4844-blob-2024-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/trailofbits-scroll-zktrie-2023-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/zellic-kalos-scroll-zkevm-circuits-part1": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/zellic-kalos-scroll-zkevm-circuits-part2": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/zellic-scroll-bridge-rollup-audit-2023-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/zellic-scroll-bridge-rollup-audit-2023-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/zellic-scroll-lido-gateway-audit": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/zellic-scroll-private-transfer-usx-2026-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-004"
+      ]
+    },
+    "scroll/zellic-scroll-usx-2025-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "scroll/zellic-scroll-zkevm-proof-circuit-2024-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/abdk-stark-perpetual-cairo-2022-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/abdk-stark-perpetual-v3-1-2023-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/abdk-stark-perpetual-v3-2-2023-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/abdk-starknet-os-cryptography-2024-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/cairosecurityclan-starknet-utils-v1-2025-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/chainsecurity-makerdao-starknet-dai-bridge-2022-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/chainsecurity-makerdao-starknet-teleport-2022-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/chainsecurity-strkbtc-bridge-2026-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/codehawks-starknet-staking-part-2-2025-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/cryptoexperts-cairo-sharp-verifiers-v3-2022-12": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/cryptoexperts-evm-stark-verifier-v4-2022-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-001"
+      ]
+    },
+    "starknet/cryptoexperts-stark-cairo-verifier-in-cairo-2022-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/kudelski-micro-starknet-2023-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/nethermind-starkgate-2022-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/nethermind-starkgate-l1-l2-2022-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/nethermind-starknet-token-distributor-2024-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/openzeppelin-starknet-privacy-2026-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/openzeppelin-usdc-token-migration-2025-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/pashov-starknet-btc-staking-2025-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/peckshield-starkex-v1-0-2020-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/peckshield-starkex-v2-0-2020-10": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/peckshield-starkex-v3-0-2021-07": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/peckshield-starkex-v4-0-2021-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/peckshield-starkex-v4-5-2022-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/peckshield-starkperpetual-v1-0-2021-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/zellic-starknet-staking-v1-2024-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/zellic-starkware-erc20-2026-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/zksecurity-herodotus-integrity-2024-09": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "starknet/zksecurity-stwo-cairo-verifier-2025-08": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "taiko/code4rena-taiko-2024-04": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "taiko/halborn-taiko-alethia-pacaya-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-001"
+      ]
+    },
+    "taiko/halborn-taiko-dao-contracts-2025-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "taiko/halborn-taiko-dao-contracts-draft-2025-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "taiko/openzeppelin-taiko-ontake-fork-2024-11": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "taiko/openzeppelin-taiko-protocol-2024-06": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "taiko/openzeppelin-taiko-shasta-protocol-2026-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-002"
+      ]
+    },
+    "taiko/openzeppelin-taiko-shasta-protocol-re-audit-2026-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "taiko/quillaudits-taiko-bridge-vaults-2024-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "taiko/sigma-prime-taiko-smart-contracts-2024-02": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "tornado-cash/abdk-tornado-anonymity-mining-final-audit-2020-09-15": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "tornado-cash/abdk-tornado-anonymity-mining-first-audit-2020-09-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "tornado-cash/abdk-tornado-anonymity-mining-recheck-2020-12-22": {
       "reviews": 1,
       "last_review": "2026-12-11",
@@ -2159,18 +5363,164 @@
       "findings": 0,
       "finding_ids": []
     },
+    "tornado-cash/abdk-tornado-circuit-audit-2019-11-25": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "tornado-cash/abdk-tornado-cryptographic-review-2019-11-29": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
     "tornado-cash/abdk-tornado-smart-contract-audit-2019-11-19": {
-      "reviews": 0,
-      "last_review": "2026-12-11",
-      "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
-      "outcome": "failed",
-      "attempts": 1,
-      "reason": "not blind: the subagent printed the repo's entry before its own extraction validated"
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "tornado-cash/decurity-tornado-cash-classic-ui-2022": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
     },
     "tornado-cash/zeropool-tornado-anonymity-mining-2020-10-15": {
       "reviews": 1,
       "last_review": "2026-12-11",
       "dataset_commit": "e8369d0aed5462321978ee75b7dbfcceace40b8d",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "tornado-cash/zeropool-tornado-pool-audit-2021-08-01": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "findings",
+      "findings": 1,
+      "finding_ids": [
+        "F-001"
+      ]
+    },
+    "umbra/consensys-diligence-umbra-smart-contracts-2021-03": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "umbra/least-authority-umbra-js-2021-05-25": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv2/dapp-org-uniswap-v2-2020-05": {
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv3/abdk-uniswap-permit2-2022-11": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv3/abdk-uniswap-token-launcher-2025-11": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv3/abdk-uniswap-twap-auction-2025-11": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv3/abdk-uniswap-uniswapx-2023-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv3/abdk-uniswap-uniswapx-v1.1-2023-07": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv3/abdk-uniswap-universal-router-2022-11": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv3/abdk-uniswap-v3-core-2021-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv3/abdk-uniswap-v3-periphery-part1-2021-04": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv3/abdk-uniswap-v4-core-2024-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv3/abdk-uniswap-v4-periphery-universal-router-2024-09": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
+    },
+    "uniswapv3/trailofbits-uniswap-v3-core-2021-03": {
+      "reviews": 1,
+      "last_review": "2026-12-22",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
       "outcome": "clean",
       "findings": 0,
       "finding_ids": []
@@ -2775,12 +6125,12 @@
       ]
     },
     "zksync2/openzeppelin-zksync-zkchain-upgrades-libraries-diff-2024-10": {
-      "reviews": 0,
-      "last_review": "2026-12-13",
-      "dataset_commit": "6a3ac49829c188f4bc52653d10b93012538b875a",
-      "outcome": "failed",
-      "attempts": 1,
-      "reason": "Reviewer was interrupted before returning its final result and is no longer available after session resume."
+      "reviews": 1,
+      "last_review": "2026-12-23",
+      "dataset_commit": "c4cb2dfd4716317bbfa73df9f9f25f64be2df983",
+      "outcome": "clean",
+      "findings": 0,
+      "finding_ids": []
     },
     "zksync2/secure3-zksync-competitive-assessment-2022-12": {
       "reviews": 1,

@@ -9610,6 +9610,21 @@
       "repository_url": "https://github.com/lidofinance/circuit-breaker",
       "source_path": "src/CircuitBreaker.sol",
       "path_kind": "file",
+      "commit": "11aea853b83408c4f7902ee2289e77034aa87638",
+      "files": [
+        {
+          "path": "src/CircuitBreaker.sol",
+          "git_object": "a9b811f06043efaccd2b1f977b24fe95fc013226",
+          "git_mode": "100644",
+          "sha256": "4b41167ceb96062b70f6653790fe0e5d114004f9cce48080ded1819be643de54"
+        }
+      ]
+    },
+    {
+      "repository": "lidofinance/circuit-breaker",
+      "repository_url": "https://github.com/lidofinance/circuit-breaker",
+      "source_path": "src/CircuitBreaker.sol",
+      "path_kind": "file",
       "commit": "30b01f13792e73b4dfc50e4aa093ab4dbf36802a",
       "files": [
         {

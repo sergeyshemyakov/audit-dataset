@@ -97,7 +97,7 @@ Commit dates use Git committer timestamps (UTC). Paths are EVM contracts unless 
 
 | Revision | Commit date | Audited files or directories |
 | --- | --- | --- |
-| <a href="https://github.com/compound-finance/compound-protocol/tree/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts"><code>f385d71983ae5c5799faae9b2dfea43e5cf75262</code></a> | August 5, 2019 | <code>contracts</code> (recursive directory) |
+| <a href="https://github.com/compound-finance/compound-protocol/tree/f385d71983ae5c5799faae9b2dfea43e5cf75262/contracts"><code>f385d71983ae5c5799faae9b2dfea43e5cf75262</code></a> | August 5, 2019 | <code>contracts</code> (recursive directory)<br><code>contracts/Comptroller.sol</code> |
 
 ## Governor Bravo Signature Voting Audit
 

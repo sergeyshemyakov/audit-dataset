@@ -3028,11 +3028,7 @@
                     "timestamp": "2023-08-04T15:10:32Z",
                     "url": "https://github.com/celo-org/celo-monorepo/blob/d23a0805c50aed116451020a3cb2edf8be816d25/packages/protocol/contracts/governance/Governance.sol"
                   },
-                  "status": "partially_audited_with_major_findings",
-                  "major_finding_ids": [
-                    "CLAB-8",
-                    "CLAB-19"
-                  ]
+                  "status": "partially_audited_without_major_findings"
                 },
                 {
                   "revision": {
@@ -3074,13 +3070,7 @@
                     "timestamp": "2023-08-04T15:10:32Z",
                     "url": "https://github.com/celo-org/celo-monorepo/blob/d23a0805c50aed116451020a3cb2edf8be816d25/packages/protocol/contracts/governance/LockedGold.sol"
                   },
-                  "status": "partially_audited_with_major_findings",
-                  "major_finding_ids": [
-                    "CLAB-6",
-                    "CLAB-9",
-                    "CLAB-21",
-                    "CLAB-23"
-                  ]
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             },
@@ -3314,6 +3304,15 @@
                     "url": "https://github.com/celo-org/staked-celo/pull/88/commits/e129acd8d1efb9434dfdaeb667ad28ecc6eeabf3"
                   },
                   "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "51ce968ed1c22031dd3080f6171ebd7176720960",
+                    "timestamp": "2023-05-17T14:22:58Z",
+                    "url": "https://github.com/celo-org/staked-celo/commit/51ce968ed1c22031dd3080f6171ebd7176720960"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             },
@@ -3327,6 +3326,15 @@
                     "commit": "e129acd8d1efb9434dfdaeb667ad28ecc6eeabf3",
                     "timestamp": "2023-03-02T17:23:10Z",
                     "url": "https://github.com/celo-org/staked-celo/pull/88/commits/e129acd8d1efb9434dfdaeb667ad28ecc6eeabf3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "51ce968ed1c22031dd3080f6171ebd7176720960",
+                    "timestamp": "2023-05-17T14:22:58Z",
+                    "url": "https://github.com/celo-org/staked-celo/commit/51ce968ed1c22031dd3080f6171ebd7176720960"
                   },
                   "status": "partially_audited_without_major_findings"
                 }
@@ -3470,6 +3478,15 @@
                     "url": "https://github.com/celo-org/staked-celo/pull/88/commits/e129acd8d1efb9434dfdaeb667ad28ecc6eeabf3"
                   },
                   "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "51ce968ed1c22031dd3080f6171ebd7176720960",
+                    "timestamp": "2023-05-17T14:22:58Z",
+                    "url": "https://github.com/celo-org/staked-celo/commit/51ce968ed1c22031dd3080f6171ebd7176720960"
+                  },
+                  "status": "partially_audited_without_major_findings"
                 }
               ]
             },
@@ -3558,6 +3575,15 @@
                     "commit": "5aba3e309cbf94334036e0be928264251c8316e3",
                     "timestamp": "2023-03-03T17:30:00Z",
                     "url": "https://github.com/celo-org/staked-celo/pull/120/commits/5aba3e309cbf94334036e0be928264251c8316e3"
+                  },
+                  "status": "partially_audited_without_major_findings"
+                },
+                {
+                  "revision": {
+                    "kind": "commit",
+                    "commit": "51ce968ed1c22031dd3080f6171ebd7176720960",
+                    "timestamp": "2023-05-17T14:22:58Z",
+                    "url": "https://github.com/celo-org/staked-celo/commit/51ce968ed1c22031dd3080f6171ebd7176720960"
                   },
                   "status": "partially_audited_without_major_findings"
                 }
@@ -6990,7 +7016,8 @@
                   },
                   "status": "partially_audited_with_major_findings",
                   "major_finding_ids": [
-                    "H01"
+                    "H01",
+                    "H03"
                   ]
                 }
               ]
@@ -8578,7 +8605,10 @@
                     "timestamp": "2020-02-24T19:10:48Z",
                     "url": "https://github.com/celo-org/celo-monorepo/blob/c88a69faabcac749a85a9279770f4f8c12d90f7c/packages/protocol/contracts/governance/Election.sol"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -8635,7 +8665,10 @@
                     "timestamp": "2020-08-03T02:22:20Z",
                     "url": "https://github.com/celo-org/celo-monorepo/tree/b2f0a58fcc7667d41585123aae5b24c47aa894f6"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -8644,7 +8677,10 @@
                     "timestamp": "2020-09-10T22:21:08Z",
                     "url": "https://github.com/celo-org/celo-monorepo/blob/69afcba5e70a8fc3f7eb84b29eea80d1dba14a43/packages/protocol/contracts/governance/Election.sol"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -8653,7 +8689,10 @@
                     "timestamp": "2020-09-11T20:18:46Z",
                     "url": "https://github.com/celo-org/celo-monorepo/blob/9270c70b7c3802db3103cabf7e6b663d0c60a309/packages/protocol/contracts/governance/Election.sol"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -8662,7 +8701,10 @@
                     "timestamp": "2020-09-24T23:56:14Z",
                     "url": "https://github.com/celo-org/celo-monorepo/tree/ce93c3fcbdc4072b0cf4aea731bc1af0a8068fe6"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -8671,7 +8713,10 @@
                     "timestamp": "2020-10-07T08:37:19Z",
                     "url": "https://github.com/celo-org/celo-monorepo/tree/da72e7e85ca95f3a17269e0fe905ffee4ff30822"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 }
               ]
             },
@@ -8830,7 +8875,10 @@
                     "timestamp": "2020-08-03T02:22:20Z",
                     "url": "https://github.com/celo-org/celo-monorepo/tree/b2f0a58fcc7667d41585123aae5b24c47aa894f6"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H01"
+                  ]
                 },
                 {
                   "revision": {
@@ -8839,7 +8887,10 @@
                     "timestamp": "2020-09-24T23:56:14Z",
                     "url": "https://github.com/celo-org/celo-monorepo/tree/ce93c3fcbdc4072b0cf4aea731bc1af0a8068fe6"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H01"
+                  ]
                 },
                 {
                   "revision": {
@@ -8848,7 +8899,10 @@
                     "timestamp": "2020-10-07T08:37:19Z",
                     "url": "https://github.com/celo-org/celo-monorepo/tree/da72e7e85ca95f3a17269e0fe905ffee4ff30822"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H01"
+                  ]
                 },
                 {
                   "revision": {
@@ -8858,7 +8912,10 @@
                     "timestamp": "2021-01-28T22:32:43Z",
                     "url": "https://github.com/celo-org/celo-monorepo/releases/tag/celo-core-contracts-v3.pre-audit"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H01"
+                  ]
                 },
                 {
                   "revision": {
@@ -8867,7 +8924,10 @@
                     "timestamp": "2021-02-16T16:33:00Z",
                     "url": "https://github.com/celo-org/celo-monorepo/tree/64e618b9b856073305dd5748fc04fc772ff72714"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H01"
+                  ]
                 }
               ]
             },
@@ -9284,7 +9344,10 @@
                     "timestamp": "2020-08-03T02:22:20Z",
                     "url": "https://github.com/celo-org/celo-monorepo/tree/b2f0a58fcc7667d41585123aae5b24c47aa894f6"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -9293,7 +9356,10 @@
                     "timestamp": "2020-09-10T22:23:52Z",
                     "url": "https://github.com/celo-org/celo-monorepo/blob/9b22e590ec55685d061585b6f0197c3397fdc791/packages/protocol/contracts/governance/Validators.sol"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -9302,7 +9368,10 @@
                     "timestamp": "2020-09-14T17:23:52Z",
                     "url": "https://github.com/celo-org/celo-monorepo/blob/0ccb483e34a61fa59a8a2f063fa5924fe68c35fb/packages/protocol/contracts/governance/Validators.sol"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -9311,7 +9380,10 @@
                     "timestamp": "2020-09-24T23:56:14Z",
                     "url": "https://github.com/celo-org/celo-monorepo/tree/ce93c3fcbdc4072b0cf4aea731bc1af0a8068fe6"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -9320,7 +9392,10 @@
                     "timestamp": "2020-10-07T08:37:19Z",
                     "url": "https://github.com/celo-org/celo-monorepo/tree/da72e7e85ca95f3a17269e0fe905ffee4ff30822"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -9330,7 +9405,10 @@
                     "timestamp": "2021-01-28T22:32:43Z",
                     "url": "https://github.com/celo-org/celo-monorepo/releases/tag/celo-core-contracts-v3.pre-audit"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -9339,7 +9417,10 @@
                     "timestamp": "2021-02-16T15:51:05Z",
                     "url": "https://github.com/celo-org/celo-monorepo/blob/585ee978b0730e800d765004d7e7d6220c8a82bf/packages/protocol/contracts/governance/Validators.sol"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 },
                 {
                   "revision": {
@@ -9348,7 +9429,10 @@
                     "timestamp": "2021-02-16T16:33:00Z",
                     "url": "https://github.com/celo-org/celo-monorepo/tree/64e618b9b856073305dd5748fc04fc772ff72714"
                   },
-                  "status": "partially_audited_without_major_findings"
+                  "status": "partially_audited_with_major_findings",
+                  "major_finding_ids": [
+                    "H03"
+                  ]
                 }
               ]
             },

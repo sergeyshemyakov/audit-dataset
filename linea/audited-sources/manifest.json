@@ -3275,6 +3275,36 @@
     {
       "repository": "LFDT-Lineth/lineth-monorepo",
       "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+      "path_kind": "file",
+      "commit": "06ae1b46faa502eb211665334d53c477b87edc4f",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+          "git_object": "9080ab58f5ecd53d61a4c718a67ac2f36624ba73",
+          "git_mode": "100644",
+          "sha256": "0192d360cf74ed16265c5c6d2e17000cfef2f8d872a71eed16fe2bbcd7db5c48"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/YieldManager.sol",
+      "path_kind": "file",
+      "commit": "06ae1b46faa502eb211665334d53c477b87edc4f",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/YieldManager.sol",
+          "git_object": "ac9a2b9b37fe6ac7651b3d95fe231b406fede1c8",
+          "git_mode": "100644",
+          "sha256": "8742eb8f57f25c93e37a5b30133af8b32d9b25916295603feac6e4b81682d2a8"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
       "source_path": "contracts/src/bridging/token/BridgedToken.sol",
       "path_kind": "file",
       "commit": "08622461a7de6160250c2eadc94efd47fd3a5a8d",
@@ -4310,6 +4340,36 @@
     {
       "repository": "LFDT-Lineth/lineth-monorepo",
       "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/YieldManager.sol",
+      "path_kind": "file",
+      "commit": "0c17a98aaca91a81d6fe081c23c125ad7bea5c01",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/YieldManager.sol",
+          "git_object": "6bca6088a22cfd9b65007691dab792d4a3563eee",
+          "git_mode": "100644",
+          "sha256": "227239bdd7e7b2fb0a21533fc4d54598dd034f881c06c779addf7f4bc3b63b85"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+      "path_kind": "file",
+      "commit": "0e46ee6efe6ed79526f2a2ed55c1ca82f7e0e663",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+          "git_object": "e035914f899dadaca322dd1a139e35b8f92e22bf",
+          "git_mode": "100644",
+          "sha256": "63a5d6dfad966662062ffe6775646b832afb0682848395ce5993c0dde5ba61ca"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
       "source_path": "contracts/contracts/messageService/l2/L2MessageManager.sol",
       "path_kind": "file",
       "commit": "0ffc752c126c419d67d70260065996d4ad2545b5",
@@ -4319,6 +4379,21 @@
           "git_object": "1739a72a10e5442921b9ee3a7b5ffdb525b0bbfe",
           "git_mode": "100644",
           "sha256": "9bf82da79caecc8f19d1aa8c94581777a7ccf738730139e77b899a03c217a5dc"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+      "path_kind": "file",
+      "commit": "1b682ff4ad2cf4ccf7ff61dcc521241dcee1a13d",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+          "git_object": "1257fe1de5449bb16491c96c51518486139ad363",
+          "git_mode": "100644",
+          "sha256": "cce00a1fc32be516f47f95b2c32c7a49509bf1e0f454c068f82286fbb95c5d9b"
         }
       ]
     },
@@ -4694,36 +4769,6 @@
           "git_object": "9e28dd142601015e3cda6ef5c9269f1ff49b544b",
           "git_mode": "100644",
           "sha256": "1a75dabd2342e42277b913f134cd5f8d667ff41eef13985d8da4bc55cf42f74e"
-        }
-      ]
-    },
-    {
-      "repository": "LFDT-Lineth/lineth-monorepo",
-      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
-      "source_path": "contracts/contracts/yield/YieldManager.sol",
-      "path_kind": "file",
-      "commit": "2b99f9bf08aaecf0c28cb399064b821f42340e32",
-      "files": [
-        {
-          "path": "contracts/contracts/yield/YieldManager.sol",
-          "git_object": "fa4ff916f64def209253d4e1319e4e9fd47887f2",
-          "git_mode": "100644",
-          "sha256": "f7404118f8ad6859c1741203163671b0f2370b94220da2ef9513dc883ac09740"
-        }
-      ]
-    },
-    {
-      "repository": "LFDT-Lineth/lineth-monorepo",
-      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
-      "source_path": "contracts/contracts/yield/YieldManagerStorageLayout.sol",
-      "path_kind": "file",
-      "commit": "2b99f9bf08aaecf0c28cb399064b821f42340e32",
-      "files": [
-        {
-          "path": "contracts/contracts/yield/YieldManagerStorageLayout.sol",
-          "git_object": "569666f4b1282e2b39253d707b0f9bc19f16315c",
-          "git_mode": "100644",
-          "sha256": "0c72c9107552e332942d6088a49d6c1637b7d886ae778d6792d04750d59c2089"
         }
       ]
     },
@@ -5570,6 +5615,36 @@
     {
       "repository": "LFDT-Lineth/lineth-monorepo",
       "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/YieldManager.sol",
+      "path_kind": "file",
+      "commit": "4fd227022a84bf8c8ae981980d3600dd5baecb42",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/YieldManager.sol",
+          "git_object": "94af1efd25ce627038e14f18f347011d148647bc",
+          "git_mode": "100644",
+          "sha256": "ac10b7bb89d7d8e3bea52587b28716b19b03c2fa45d4a354465f1150efec2aa0"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/YieldManagerStorageLayout.sol",
+      "path_kind": "file",
+      "commit": "4fd227022a84bf8c8ae981980d3600dd5baecb42",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/YieldManagerStorageLayout.sol",
+          "git_object": "335da9eb4b53bce95b0d3d71a1ac8d7e0addcc63",
+          "git_mode": "100644",
+          "sha256": "5a671c5ee8c7907f18389a4216aedbbdc0c51e6bd538f24848d837de0c220a41"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
       "source_path": "contracts/src/bridging/token/TokenBridge.sol",
       "path_kind": "file",
       "commit": "5074237b71b9b799e9b1ef68ae2b902e20dd9b13",
@@ -5945,6 +6020,21 @@
     {
       "repository": "LFDT-Lineth/lineth-monorepo",
       "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+      "path_kind": "file",
+      "commit": "55fe25aef79d9ec76b0cf8441933045b2bf86ee5",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+          "git_object": "de2ce78f36dc420c690750a7b77f14a4fcd37e81",
+          "git_mode": "100644",
+          "sha256": "572c3af35ec955bd783dfa1ff6bd93c9aa46061686039858acf69c2b69f8ea1a"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
       "source_path": "contracts/contracts/LineaRollup.sol",
       "path_kind": "file",
       "commit": "57732a9da963c38fd83018103ead7fc7ba4d279d",
@@ -6119,6 +6209,51 @@
           "git_object": "ed3e004f7b95f34f92621a906b8b5792ecb55365",
           "git_mode": "100644",
           "sha256": "c52e372ad88502533f209707395eba7a8a6de51fceac6f631e162c4b6c05214a"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+      "path_kind": "file",
+      "commit": "5b5595062d4c4f37ceb8e23fc737e34239f7b232",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+          "git_object": "068bbe0a28cad7cd31768978642e6b03a59429e3",
+          "git_mode": "100644",
+          "sha256": "b32728b75cc12b4b6e532434f651e55ce88d53eea0681fd6c06c7ef2ba3c9548"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+      "path_kind": "file",
+      "commit": "5cbe6b5e71d9425f2c22f4ea9e33fc85c71936cd",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+          "git_object": "32ed95165117b5819b8a0f1b5b80c79222683bab",
+          "git_mode": "100644",
+          "sha256": "2d5c6b17c9647e1e8749ad4f29992f176d48bbeacd20c52d58e0295a8ad89133"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/YieldManager.sol",
+      "path_kind": "file",
+      "commit": "5cbe6b5e71d9425f2c22f4ea9e33fc85c71936cd",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/YieldManager.sol",
+          "git_object": "d0dabdd24c2cd7ed030d431133dbd8fdea293f06",
+          "git_mode": "100644",
+          "sha256": "47c08e73e550dbde13579b7e70e8a95ab7ca85c291c432f3d6bf1c67b2aee9d8"
         }
       ]
     },
@@ -8615,6 +8750,36 @@
     {
       "repository": "LFDT-Lineth/lineth-monorepo",
       "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/LineaRollupYieldExtension.sol",
+      "path_kind": "file",
+      "commit": "9722a2a048c9e0c0f0dd8bf959a37516e7590b8d",
+      "files": [
+        {
+          "path": "contracts/contracts/LineaRollupYieldExtension.sol",
+          "git_object": "23424badf2f3e7ef8d7993bb494aa623a5a676c1",
+          "git_mode": "100644",
+          "sha256": "3996470a9b0a3c0c70951de5fe06b0834ec22a608ea30fa70ca465a35b8a5ec5"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/LineaRollupYieldExtension.sol",
+      "path_kind": "file",
+      "commit": "9876bc50dec4e614ad103d336361592a36a007bc",
+      "files": [
+        {
+          "path": "contracts/contracts/LineaRollupYieldExtension.sol",
+          "git_object": "c0d220b519e0ef7f3e558f6377456e4a69ce3334",
+          "git_mode": "100644",
+          "sha256": "8fc30bf0b381d4527d2284f5aab6bcc946530e5663ba04731a547f20ecff35f3"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
       "source_path": "contracts/src/libraries/FinalizedStateHashing.sol",
       "path_kind": "file",
       "commit": "990f688e957632d27b3d9a86aec932a419041484",
@@ -9074,6 +9239,66 @@
           "git_object": "d7634eb70919f296db8f5a1b904d68d74229bb4e",
           "git_mode": "100644",
           "sha256": "eaa45f329e364ec4f6d72e4e04c4d21b80b0d44e9b5740cdae5e57746874301b"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/libs/vendor/lido/BeaconTypes.sol",
+      "path_kind": "file",
+      "commit": "9e171e9f902c5e2644be9fee3cc8cc74a8c51115",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/libs/vendor/lido/BeaconTypes.sol",
+          "git_object": "38ff56ec488191a4d7267d187666813866c3a8a3",
+          "git_mode": "100644",
+          "sha256": "ab0c0bdafed84cf6da42b2c7d95a048bebc8b963e865a7ebb597011b70a0ba22"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/libs/vendor/lido/GIndex.sol",
+      "path_kind": "file",
+      "commit": "9e171e9f902c5e2644be9fee3cc8cc74a8c51115",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/libs/vendor/lido/GIndex.sol",
+          "git_object": "585cee64604cfdca2a79f6c1362f9d49f8adb8be",
+          "git_mode": "100644",
+          "sha256": "aeb65980cf5677f39bc6990a1ec458305ee8d9a3a050cb47570a5ec5bc7d48f7"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/libs/vendor/lido/SSZ.sol",
+      "path_kind": "file",
+      "commit": "9e171e9f902c5e2644be9fee3cc8cc74a8c51115",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/libs/vendor/lido/SSZ.sol",
+          "git_object": "8bbfc1221922cb55dd8d452989c17e946d35322b",
+          "git_mode": "100644",
+          "sha256": "701450f6ac2236fe1a4d0d56f208e6458f06277b2424365d129c6ced09325bab"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+      "path_kind": "file",
+      "commit": "9f32daf25bf053bd099314bd1db974415a98c7fe",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+          "git_object": "eab7066b8b95bad3b78b4157c606c478760e685e",
+          "git_mode": "100644",
+          "sha256": "9dd326ce7beee23d1700e8c9c14349611520638978485e7654da93b25d16140f"
         }
       ]
     },
@@ -11165,6 +11390,36 @@
     {
       "repository": "LFDT-Lineth/lineth-monorepo",
       "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/LineaRollup.sol",
+      "path_kind": "file",
+      "commit": "b4b8ef57cbb870d9601a3a6e1d5b725be91de8c8",
+      "files": [
+        {
+          "path": "contracts/contracts/LineaRollup.sol",
+          "git_object": "3e3d44e673c65db3f49d74f6b89667dbba3dc0d9",
+          "git_mode": "100644",
+          "sha256": "d638cf2e26cdfe9e05c01c0ae11f0c3ea13d80e34d265223d8ea5465b46c7d36"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/YieldManager.sol",
+      "path_kind": "file",
+      "commit": "b4b8ef57cbb870d9601a3a6e1d5b725be91de8c8",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/YieldManager.sol",
+          "git_object": "1a298ab3447d1bb728fdeb45f9ad09ad584f2c34",
+          "git_mode": "100644",
+          "sha256": "b6bf6850bf01288b967f9e4bb9baf4ce5e51e7c16e6ce72da640c7a30fd7bd41"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
       "source_path": "contracts/contracts/messageService/l1/L1MessageService.sol",
       "path_kind": "file",
       "commit": "b875723765ceeeccbbdf1a0a747884ad7589001e",
@@ -11504,6 +11759,21 @@
           "git_object": "355f0e3331e4dee08e5125d43538c6497db5ebbf",
           "git_mode": "100644",
           "sha256": "a234f4f437dd4e562091797dcd32a76f291256390361c8c4b0468982e89a33c4"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+      "path_kind": "file",
+      "commit": "becfd75633a2d46de9fa1d9b02554aef9be1cbde",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+          "git_object": "970467628fe46e11e1e534b024f1204fbd0d0ed2",
+          "git_mode": "100644",
+          "sha256": "fda7a69becdf343ec19e8c6aa05ccd8b13394e3f41fb1a48d6debb2245fd432b"
         }
       ]
     },
@@ -11855,6 +12125,21 @@
     {
       "repository": "LFDT-Lineth/lineth-monorepo",
       "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/messageService/lib/MessageHashing.sol",
+      "path_kind": "file",
+      "commit": "cdfb9c3d0781dc5e3f02de8026c6063b07330838",
+      "files": [
+        {
+          "path": "contracts/contracts/messageService/lib/MessageHashing.sol",
+          "git_object": "67a8ec224ca1a9a278820f7b267dc26447e127c8",
+          "git_mode": "100644",
+          "sha256": "ae4e12406dae1fa1bca973b566a6ea864066ad00e32db7d8079cf45d9f85804c"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
       "source_path": "contracts/src/bridging/token/TokenBridge.sol",
       "path_kind": "file",
       "commit": "d99f5906ec95102cdc67fb27039b26d15ef52a1e",
@@ -12155,6 +12440,21 @@
     {
       "repository": "LFDT-Lineth/lineth-monorepo",
       "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/YieldManager.sol",
+      "path_kind": "file",
+      "commit": "e832420b45c5513d8d19adc74e0db4492917c2d5",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/YieldManager.sol",
+          "git_object": "18c8b7dc41ac7064342320493e04caba4af3c4f1",
+          "git_mode": "100644",
+          "sha256": "f45ebe07e7a3b33adcfb866e4d20e0f1b827bf3dbd89f6fd6243dd67cacb616c"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
       "source_path": "contracts/src/operational/L1LineaTokenBurner.sol",
       "path_kind": "file",
       "commit": "efe83ff992b38eda5fd5a58220acb6952c519f75",
@@ -12344,6 +12644,21 @@
           "git_object": "841143ecb768a2d00260bb5a8ab80ab202991d10",
           "git_mode": "100644",
           "sha256": "0f39a309d3f3a0b500713e7361883e3bae4629eeb100c6e385c27ad357ee02e9"
+        }
+      ]
+    },
+    {
+      "repository": "LFDT-Lineth/lineth-monorepo",
+      "repository_url": "https://github.com/LFDT-Lineth/lineth-monorepo",
+      "source_path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+      "path_kind": "file",
+      "commit": "f45bdfc74a90704f4f6320b1dc6683f2b1517338",
+      "files": [
+        {
+          "path": "contracts/contracts/yield/LidoStVaultYieldProvider.sol",
+          "git_object": "1df6219fece57f7798b555366a73f6c974f44877",
+          "git_mode": "100644",
+          "sha256": "1437e4ef990318e48decd3df9f19ba816fd232c5c6cdc34bdcbff8fbee3c1431"
         }
       ]
     },

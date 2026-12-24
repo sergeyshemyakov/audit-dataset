@@ -760,7 +760,7 @@
             },
             "l2geth": {
               "path_kind": "directory_recursive",
-              "kind": "evm",
+              "kind": "other",
               "versions": [
                 {
                   "revision": {
@@ -1528,7 +1528,8 @@
                   },
                   "status": "audited_with_major_findings",
                   "major_finding_ids": [
-                    "MNT-1"
+                    "MNT-1",
+                    "MNT-5"
                   ]
                 },
                 {
@@ -6849,7 +6850,7 @@
             },
             "l2geth": {
               "path_kind": "directory_recursive",
-              "kind": "evm",
+              "kind": "other",
               "versions": [
                 {
                   "revision": {
